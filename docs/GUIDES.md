@@ -50,7 +50,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. |
+| `links` | Optional list of links to other guides. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. |
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
 | `end` | Format 2 only. Set to `true` to finish a path. |
@@ -58,7 +58,13 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `timerEnd` | Format 1 only. Optional message in both guide languages on a step with a timer. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
+| `shortcuts` | Format 1 only. Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
+| `regional` | Both formats. Optional map from the current two-letter country code to bilingual `text` and its own `support`. Use the default text elsewhere. A regional instruction keeps the step destinations. Do not use the default speech, image or study for it. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+Before approval, check every guide title in the instructions, speech, labels and regional text.
+The verifier checks each named guide, including the second title in a pair.
+A guide that the text names must be available even if the button for it is optional.
 
 ### Links and choices
 
@@ -76,7 +82,7 @@ For water, hygiene and sanitation, speech includes the scope and the selected ch
 
 Use format 2 for explicit destinations, as in [Fire at home](../Luchina/Resources/Guides/home-fire.json).
 A reader that cannot follow these branches must reject format 2.
-Do not use `choice`, `anchor`, `timerEnd` or links to named steps in this format.
+Do not use `choice`, `anchor`, `timerEnd`, `shortcuts` or links to named steps in this format.
 
 - `choices` replaces Next. Supply at least two distinct labels in English and
   Russian. For each choice, set either `step` (a later step, counted from one)

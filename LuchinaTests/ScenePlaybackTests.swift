@@ -261,6 +261,10 @@ import UIKit
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
+            ("earthquake-prepare", [(.householdDrill, 3)]),
+            ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
+            ("food-after-flood", [(.floodTin, 4)]),
+            ("after-flood", [(.cleanupHands, 12)]),
             ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
             ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),
             ("trapped-by-fire", [(.sealDoor, 2), (.windowSignal, 3)]),
@@ -313,6 +317,14 @@ import UIKit
                 #expect(label.contains(guide.render(scope, language)))
                 #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))
                 #expect(!label.contains("{"))
+                if let variants = guide.steps[step - 1].regional {
+                    for (region, variant) in variants {
+                        let local = Guide(guide, language, region: region)
+                        #expect(local.steps[step - 1].isRegional)
+                        #expect(local.steps[step - 1].text == guide.render(variant.text, language))
+                        #expect(VisualScene.guideScene(for: local, step: step - 1, in: review) == nil)
+                    }
+                }
             }
         }
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))

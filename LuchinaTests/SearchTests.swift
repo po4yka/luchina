@@ -88,7 +88,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test(arguments: AppLanguage.guideLanguages)
     func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
-        for id in GuideTopics.fireIDs {
+        for id in SearchTerms.fireSubjects {
             let phrases = try #require(GuidePhrases.bundled[language.rawValue]?[id])
             for phrase in phrases {
                 #expect(search.find(phrase.text + "!").first?.id == id, "\(id) — \(phrase.text)")

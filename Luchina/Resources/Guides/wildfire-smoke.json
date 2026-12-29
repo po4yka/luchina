@@ -70,6 +70,24 @@
       "published": "2026-03-25",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "sl": {
+      "title": "Wildfires",
+      "publisher": "Salt Lake County Emergency Management",
+      "url": "https://saltlakecountyem.gov/be-prepared-community-outreach/wildfires/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "wildfire": {
+      "title": "Wildfires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/wildfires",
+      "region": "US",
+      "published": "2026-11-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -101,14 +119,14 @@
     "ru": "Если снаружи дым от лесного, травяного или торфяного пожара."
   },
   "terms": {
-    "en": "wildfire smoke outdoors forest fire peat smog haze air quality air cleaner indoor respirator outdoor pollution",
+    "en": "wildfire smoke outdoors forest fire peat smog haze air quality air cleaner indoor respirator outdoor pollution grass",
     "ru": "лесной пожар торфяной дым с улицы смог окна гарь задымление природный пожар травяной качество воздуха очиститель респиратор"
   },
   "steps": [
     {
       "text": {
-        "en": "For wildfire smoke outside, stay indoors with windows and doors shut only if the building is safe. Monitor local alerts and nearby fires. If fire threatens or you are told to leave, evacuate by a safe route now. Call the emergency number for severe trouble breathing or if a child struggles to breathe.",
-        "ru": "При дыме от природного пожара снаружи оставайтесь в помещении с закрытыми окнами и дверями, только если там безопасно. Следите за местными оповещениями и пожарами поблизости. При угрозе огня или указании эвакуироваться сразу уходите безопасным путём. При тяжёлом нарушении дыхания или если ребёнку трудно дышать, звоните в экстренную службу."
+        "en": "If fire threatens or you are told to leave, evacuate by a safe route now. If trapped, take cover and call the emergency number. Give your location. In a safe building, leave lights on for rescuers if possible. With smoke alone, shut windows and doors. Move to cleaner, cooler air if too hot or smoky. Monitor alerts and nearby fires. Call the emergency number for severe breathing trouble or if a child struggles to breathe.",
+        "ru": "При угрозе огня или указании об эвакуации сразу уходите безопасным путём. Если путь отрезан, укройтесь и вызовите экстренную службу. Назовите место. В безопасном здании по возможности оставьте свет для спасателей. Если снаружи только дым, закройте окна и двери. Если жарко или дымно, перейдите в прохладное место с более чистым воздухом. Следите за оповещениями и пожарами поблизости. При тяжёлой одышке или если ребёнку трудно дышать, вызывайте скорую."
       },
       "support": [
         {
@@ -126,6 +144,14 @@
         {
           "source": "smoke",
           "passage": "Monitor fires and emergency alerts"
+        },
+        {
+          "source": "sl",
+          "passage": "If trapped and Evacuation and smoky conditions"
+        },
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
         }
       ],
       "choices": [
@@ -138,10 +164,24 @@
         },
         {
           "label": {
-            "en": "Someone feels ill",
-            "ru": "Стало плохо"
+            "en": "An adult or child feels ill",
+            "ru": "Взрослому или ребёнку плохо"
           },
           "step": 3
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Air conditioning",
+            "ru": "Кондиционер"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Masks and respirators",
+            "ru": "Маски и респираторы"
+          }
         },
         {
           "label": {
@@ -152,7 +192,8 @@
         }
       ],
       "links": [
-        "home-fire"
+        "home-fire",
+        "wildfire-near-home"
       ]
     },
     {
@@ -204,13 +245,17 @@
     },
     {
       "text": {
-        "en": "Call the emergency number now for severe breathing trouble, gasping, inability to speak, chest tightness or heaviness, pain spreading to arms, back, neck or jaw, sudden confusion or very pale, blue or grey lips or skin. On darker skin check palms. Also call if a child struggles to breathe, grunts, pulls in under the ribs, goes limp or responds abnormally. Do not drive yourself. Get urgent medical advice for other breathing trouble, nausea, vomiting, coughing up blood, pain or swelling in one leg or palpitations.",
-        "ru": "Срочно вызовите скорую при сильной одышке, судорожных вдохах, невозможности говорить, сдавлении или тяжести в груди, боли, отдающей в руки, спину, шею или челюсть, внезапной спутанности сознания, резкой бледности, синеве или сером оттенке губ или кожи. На тёмной коже проверьте ладони. Вызывайте скорую и если ребёнку трудно дышать, он стонет при дыхании, под рёбрами втягивается живот, ребёнок обмяк или необычно реагирует. Не садитесь за руль. При других затруднениях дыхания, тошноте, рвоте, кашле с кровью, боли или отёке одной ноги либо перебоях в работе сердца срочно обратитесь к врачу."
+        "en": "Call the emergency number now for severe breathing trouble, gasping, choking, inability to speak, chest tightness or heaviness, pain spreading to arms, back, neck or jaw, sudden confusion or very pale, blue or grey lips or skin. On darker skin check palms. Also call if a child struggles to breathe, grunts, pulls in under the ribs, becomes suddenly confused, cries constantly, goes limp or responds abnormally. Do not drive yourself. Get urgent medical advice for other breathing trouble, nausea, vomiting, coughing up blood, pain or swelling in one leg or palpitations. See a doctor for new or worsening symptoms.",
+        "ru": "Срочно вызовите скорую при сильной одышке, судорожных вдохах, невозможности говорить, сдавлении или тяжести в груди, боли, отдающей в руки, спину, шею или челюсть, внезапной спутанности сознания, резкой бледности, синеве или сером оттенке губ или кожи. На тёмной коже проверьте ладони. Вызывайте скорую и если ребёнку трудно дышать, он стонет при дыхании, под рёбрами втягивается живот, ребёнок внезапно дезориентирован, непрерывно плачет, обмяк или необычно реагирует. Не садитесь за руль. При других затруднениях дыхания, тошноте, рвоте, кашле с кровью, боли или отёке одной ноги либо перебоях в работе сердца срочно обратитесь к врачу. При новых симптомах или ухудшении обратитесь к врачу."
       },
       "support": [
         {
           "source": "breath",
           "passage": "Immediate action required for adults and children and Urgent advice"
+        },
+        {
+          "source": "smoke",
+          "passage": "Pay attention to health symptoms"
         }
       ],
       "end": true,
@@ -257,8 +302,8 @@
     },
     {
       "text": {
-        "en": "Never delay evacuation. For routine trips check air quality and choose cleaner times. In smoke use a NIOSH-approved N{mask} respirator. Check the seal each time. Try another model or size if it leaks. Do not use a tight-fitting model if facial hair breaks the seal. It filters particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water to avoid overheating. Children aged {child} years or older can wear a mask or respirator over the nose and under the chin without blocking vision. NIOSH-approved respirators do not fit very young children.",
-        "ru": "Не откладывайте эвакуацию. Для обычного выхода проверьте качество воздуха и выберите время, когда дыма меньше. В дыму используйте респиратор N{mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. Если есть зазоры, попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если борода или щетина нарушает прилегание. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. От перегрева чаще отдыхайте и пейте воду. Детям от {child} лет можно носить маску или респиратор. Они должны закрывать нос и подбородок, не мешая обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
+        "en": "Never delay evacuation. For routine trips check air quality and choose cleaner times. In smoke use a NIOSH-approved N{mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
+        "ru": "Не откладывайте эвакуацию. Для обычного выхода проверьте качество воздуха и выберите время, когда дыма меньше. В дыму используйте респиратор N{mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос и подбородок и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
       },
       "support": [
         {
@@ -280,14 +325,22 @@
         {
           "source": "smoke",
           "passage": "Evacuate safely"
+        },
+        {
+          "source": "masks",
+          "passage": "Masks and respirators for children and potential risks when wearing a respirator"
         }
       ],
-      "end": true
+      "end": true,
+      "speech": {
+        "en": "Never delay evacuation. For routine trips check air quality and choose cleaner times. In smoke use a NIOSH-approved N {mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
+        "ru": "Не откладывайте эвакуацию. Для обычного выхода проверьте качество воздуха и выберите время, когда дыма меньше. В дыму используйте респиратор эн {mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос и подбородок и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
+      }
     },
     {
       "text": {
-        "en": "Avoid smoking, vaping, candles, incense, sprays, frying, broiling and strenuous exercise. Avoid stoves and furnaces that burn gas, propane or wood. Vacuum only with a HEPA filter. Check air quality. Air out the room when outside air improves. Close it again if smoke returns. Take extra care with children, older adults, pregnant people and anyone with heart or lung disease, kidney disease or diabetes.",
-        "ru": "Не курите, не используйте вейпы, свечи, благовония и аэрозоли. Не жарьте еду на сковороде или гриле. Избегайте нагрузок, печей и плит на газе, пропане или дровах. Пылесос используйте только с фильтром HEPA. Проверяйте качество воздуха. Проветривайте, когда воздух снаружи станет чище. Снова закройте окна, если вернётся дым. Особо берегите детей, пожилых, беременных и людей с заболеваниями сердца, лёгких, почек или диабетом."
+        "en": "Avoid smoking, vaping, candles, incense, sprays, frying, broiling and strenuous exercise. Avoid stoves and furnaces that burn gas, propane or wood. Avoid vacuuming. Never vacuum without a HEPA filter. Check air quality. Air out the room when outside air improves, even briefly. Close it again if smoke returns. Take extra care with children, older adults, pregnant people and anyone with heart or lung disease, kidney disease or diabetes. If evacuated, return only with official clearance.",
+        "ru": "Не курите, не используйте вейпы, свечи, благовония и аэрозоли. Не жарьте еду на сковороде или гриле. Избегайте нагрузок, печей и плит на газе, пропане или дровах. Старайтесь не пылесосить. Без фильтра HEPA пылесос не используйте. Проверяйте качество воздуха. Проветривайте, когда воздух снаружи станет чище, даже ненадолго. Снова закройте окна, если вернётся дым. Особо берегите детей, пожилых, беременных и людей с заболеваниями сердца, лёгких, почек или диабетом. После эвакуации возвращайтесь только с разрешения властей."
       },
       "support": [
         {
@@ -297,6 +350,10 @@
         {
           "source": "smoke",
           "passage": "Reduce your exposure to wildfire smoke and Check the air quality in your community"
+        },
+        {
+          "source": "wildfire",
+          "passage": "Returning Home After a Wildfire"
         }
       ]
     }

@@ -272,9 +272,12 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("menstrual-hygiene", ["change-low": 4, "change-high": 8, "alcohol": 60]),
     ("shelter-hygiene", ["wash": 20, "alcohol": 60]),
     ("earthquake-prepare", ["days": 3]),
-    ("after-flood", ["air": 30, "low": 24, "high": 48]),
+    ("after-flood", ["air": 30, "low": 24, "high": 48, "distance": 20, "mask": 95]),
+    ("after-earthquake", ["away": 6, "away-feet": 20, "first": 2, "last": 3]),
+    ("tsunami", ["offshore": 180]),
+    ("volcanic-ash", ["mask": 95]),
     ("heatstroke", ["rest": 30, "fan": 35]),
-    ("hot-weather", ["fan": 35, "low": 2, "high": 3]),
+    ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3]),
     ("car-in-snow", ["run": 10]),
     ("extreme-cold", ["infant": 1]),
     ("go-bag", ["days": 3]),
@@ -285,7 +288,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("power-cut", ["away-feet": 20, "away": 6]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
-    ("avalanche", ["time": 15, "slope": 30]),
+    ("avalanche", ["time": 15, "slope": 30, "strip": 40, "edge": 20]),
     ("camp-site", ["food": 100]),
     ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
@@ -299,7 +302,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100, "clear": 300]),
-    ("wildfire-near-home", [:]),
+    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
     ("after-fire", ["mask": 95]),
     ("vehicle-fire", ["metres": 30, "distance": 100]),
@@ -589,7 +592,7 @@ private final class ClickRecorder: @unchecked Sendable {
             for language in AppLanguage.guideLanguages {
                 let guide = Guide(document, language)
                 let scope = try #require(guide.scope)
-                #expect(guide.steps[0].spoken.hasPrefix(scope), "\(id)")
+                #expect(guide.instruction(at: 0).hasPrefix(scope + " "), "\(id)")
                 var visited = Set<Int>()
                 var queue = [OpenGuide(guide: guide)]
                 while let position = queue.popLast() {
@@ -604,7 +607,7 @@ private final class ClickRecorder: @unchecked Sendable {
                         place.advance(to: target)
                         #expect(place.step == target && target > origin)
                         queue.append(place)
-                        place.back()
+                        place.goBack()
                         #expect(place == position)
                     }
                     for link in step.links + step.choices.compactMap(\.guide) {
@@ -614,6 +617,26 @@ private final class ClickRecorder: @unchecked Sendable {
                 }
                 #expect(visited.count == guide.steps.count, "\(id)")
             }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func fireRoutesKeepRegionalTextAndHistory(_ language: AppLanguage) throws {
+        let document = try load("wildfire-near-home")
+        let general = Guide(document, language, region: "001")
+        let local = Guide(document, language, region: "GE")
+        #expect(local.steps[0].isRegional && !general.steps[0].isRegional)
+        #expect(local.steps[0].text != general.steps[0].text)
+        #expect(local.steps[0].choices.compactMap(\.step) == general.steps[0].choices.compactMap(\.step))
+        let first = OpenGuide(guide: local)
+        let scope = try #require(local.scope)
+        #expect(first.spoken == scope + " " + local.steps[0].text)
+        for target in local.steps[0].choices.compactMap(\.step) {
+            var place = first
+            place.advance(to: target)
+            #expect(place.step == target)
+            place.goBack()
+            #expect(place == first)
         }
     }
 

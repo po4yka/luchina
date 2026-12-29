@@ -274,10 +274,11 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first
         #expect(other?.guide.id == id && other?.isDanger == false, "\(plain.text)")
     }
-    /// The app has no guide for a tornado, and the guide for strong wind is wrong there.
-    @Test(arguments: ["en", "ru"]) func aTornadoHasNoAnswer(_ language: String) async throws {
+    @Test(arguments: ["en", "ru"]) func aTornadoNeedsItsOwnUrgentGuide(_ language: String) async throws {
         let question = language == "en" ? "What should I do if a tornado is coming?" : "Что делать, если идёт торнадо?"
-        #expect(try await !ask(question, language == "en" ? english : russian, books: [book(language)], library: everyGuide).isEnough)
+        let result = try await ask(question, language == "en" ? english : russian, books: [book(language)], library: everyGuide)
+        #expect(result.isUrgent && result.urgent?.id == "tornado")
+        #expect(result.evidence.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
     @Test(arguments: AppLanguage.allCases) func anEmergencyIsUrgentInEachLanguage(_ language: AppLanguage) throws {

@@ -10,6 +10,9 @@ struct SearchTerms {
 
     static let call = "emergency-call"
 
+    // The trail guide belongs to Natural disasters. It can compete with the home and car guides in search.
+    static let fireSubjects = GuideTopics.fireIDs.union(["wildfire-outdoors"])
+
     static let bundled: [String: [String: Words]] = Bundle.main.url(forResource: "SearchTerms", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: Words]].self, from: Data(contentsOf: $0)) } ?? [:]
 
@@ -38,7 +41,7 @@ struct GuidePhrases: Decodable {
     private static let firePhrases: [String: String] = {
         var result: [String: String] = [:]
         for guides in bundled.values {
-            for (id, phrases) in guides where GuideTopics.fireIDs.contains(id) {
+            for (id, phrases) in guides where SearchTerms.fireSubjects.contains(id) {
                 for phrase in phrases { result[key(phrase.text)] = id }
             }
         }
@@ -76,17 +79,17 @@ struct GuideSearch: Sendable {
         self.guides = Dictionary(guides.map { ($0.id, $0) }) { first, _ in first }
         func terms(_ guide: GuideDocument) -> String {
             let extra = SearchTerms.join(guide.id, languages, \.terms)
-            if GuideTopics.fireIDs.contains(guide.id) { return extra }
+            if SearchTerms.fireSubjects.contains(guide.id) { return extra }
             return (languages.compactMap { guide.terms[$0.rawValue] } + [extra]).joined(separator: " ")
         }
         let calls = SearchTerms.urgent.filter { !shown.contains($0.id) }.map { guide in
-            SearchEntry(id: GuideTopics.fireIDs.contains(guide.id) ? Self.hiddenFire : SearchTerms.call,
+            SearchEntry(id: SearchTerms.fireSubjects.contains(guide.id) ? Self.hiddenFire : SearchTerms.call,
                         title: "", names: SearchTerms.join(guide.id, languages, \.names), terms: terms(guide),
                         text: "", urgent: true, general: false)
         }
         // Fire entries already have their own fallback. Combining words from all of them can
         // give the emergency call a higher score than a preparation or recovery guide.
-        let callTerms = SearchTerms.urgent.filter { !GuideTopics.fireIDs.contains($0.id) }.map {
+        let callTerms = SearchTerms.urgent.filter { !SearchTerms.fireSubjects.contains($0.id) }.map {
             SearchTerms.join($0.id, languages, \.names) + " " + terms($0)
         }.joined(separator: " ")
         // A birth or a suicide has no guide. Without an entry of its own, a guide with a similar word would be first.
@@ -99,7 +102,7 @@ struct GuideSearch: Sendable {
             let names = SearchTerms.join(guide.id, languages, \.names)
             // Names identify the fire scenario. Full instructions also mention unrelated dangers
             // (for example, abnormal breathing), so keep them in the lower-weight text.
-            let fire = GuideTopics.fireIDs.contains(guide.id)
+            let fire = SearchTerms.fireSubjects.contains(guide.id)
             return SearchEntry(id: guide.id, title: fire ? "" : guide.title,
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? callTerms
@@ -168,7 +171,7 @@ struct GuideSearch: Sendable {
         // A general call can also match "fire" in a question about cleanup or a drill.
         // A hidden emergency matched above has only the call and cannot enter this path.
         if results.first?.id == SearchTerms.call, results.count > 1,
-           results[1].urgency != .immediate, GuideTopics.fireIDs.contains(results[1].id),
+           results[1].urgency != .immediate, SearchTerms.fireSubjects.contains(results[1].id),
            let names = SearchTerms.bundled[results[1].id]?[language]?.names {
             let query = Set(text.lowercased().split { !$0.isLetter && !$0.isNumber })
             let topic = Set(names.lowercased().split { !$0.isLetter && !$0.isNumber })
@@ -176,7 +179,7 @@ struct GuideSearch: Sendable {
         }
         // For a specific fire, a second guide can give the opposite advice. For example,
         // shelter in a car during an external wildfire, but leave a burning car.
-        if let first = results.first, first.urgency == .immediate, GuideTopics.fireIDs.contains(first.id),
+        if let first = results.first, first.urgency == .immediate, SearchTerms.fireSubjects.contains(first.id),
            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
             return results.filter { $0.id == first.id || $0.id == SearchTerms.call }
         }

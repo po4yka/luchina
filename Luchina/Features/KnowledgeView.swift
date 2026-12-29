@@ -16,13 +16,14 @@ struct Guide: Identifiable {
         var timer: TimeInterval?
         var timerEnd: String?
         var rhythm: Double?
+        var shortcuts: [(step: Int, label: String)] = []
+        var isRegional = false
         var anchor: String?
         var links: [String] = []
         var choice: String?
         var choices: [Choice] = []
         var end = false
 
-        var spoken: String { speech ?? text }
         var hasNext: Bool { !end && choices.isEmpty }
     }
 
@@ -52,7 +53,7 @@ struct Guide: Identifiable {
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
-        let guides = library.guides.map { Guide($0, app.language) }
+        let guides = library.guides.map { Guide($0, app.language, region: app.region) }
         let order = GuideLibrary.urgentOrder
         let sorted = GuideDocument.Urgency.allCases.flatMap { urgency in
             guides.filter { $0.urgency == urgency }.sorted {
@@ -82,7 +83,13 @@ struct Guide: Identifiable {
 }
 
 extension Guide {
-    init(_ guide: GuideDocument, _ language: AppLanguage) {
+    func instruction(at index: Int) -> String {
+        let action = steps[index].speech ?? steps[index].text
+        guard index == 0, let scope else { return action }
+        return scope + " " + action
+    }
+
+    init(_ guide: GuideDocument, _ language: AppLanguage, region: String = AppLocale.worldwide) {
         id = guide.id
         title = guide.render(guide.title, language)
         icon = guide.symbol
@@ -98,22 +105,20 @@ extension Guide {
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
-        let firstScope = guide.format == 2 ? scope : nil
-        steps = guide.steps.enumerated().map { index, step in
-            let text = guide.render(step.text, language)
-            var speech = step.speech.map { guide.render($0, language) }
-            if index == 0, let firstScope { speech = firstScope + " " + (speech ?? text) }
-            return Step(text: text,
-                 speech: speech,
-                 illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
-                 timer: step.timer.flatMap(guide.seconds),
-                 timerEnd: step.timerEnd.map { guide.render($0, language) },
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
-                 anchor: step.anchor, links: step.links ?? [],
-                 choice: step.choice.map { guide.render($0, language) },
-                 choices: (step.choices ?? []).map {
-                     Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
-                 }, end: step.end == true)
+        steps = guide.steps.map { step in
+            let regional = step.regional?[region]
+            return Step(text: guide.render(regional?.text ?? step.text, language),
+                        speech: regional == nil ? step.speech.map { guide.render($0, language) } : nil,
+                        illustration: regional == nil ? step.illustration.map { ($0.name, guide.render($0.label, language)) } : nil,
+                        timer: step.timer.flatMap(guide.seconds),
+                        timerEnd: step.timerEnd.map { guide.render($0, language) },
+                        rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
+                        shortcuts: (step.shortcuts ?? []).map { ($0.step - 1, guide.render($0.label, language)) },
+                        isRegional: regional != nil, anchor: step.anchor, links: step.links ?? [],
+                        choice: step.choice.map { guide.render($0, language) },
+                        choices: (step.choices ?? []).map {
+                            Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
+                        }, end: step.end == true)
         }
     }
 }
@@ -286,31 +291,46 @@ struct OpenGuide: Identifiable, Equatable {
     let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
-    var history: [Int] = []
+    var jumps: [Int: Int] = [:]
+
+    mutating func jump(to destination: Int) {
+        guard destination > step, path.contains(destination) else { return }
+        let current = guide.steps[step]
+        if !current.choices.isEmpty || current.end {
+            guard current.choices.contains(where: { $0.step == destination }) else { return }
+        }
+        jumps[destination] = step
+        step = destination
+    }
+
+    mutating func goBack() {
+        guard let previous else { return }
+        jumps.removeValue(forKey: step)
+        step = previous
+    }
 
     var canAdvance: Bool { next != nil }
 
     mutating func advance(to target: Int) {
-        let current = guide.steps[step]
-        guard guide.steps.indices.contains(target),
-              (canAdvance && target == step + 1) || current.choices.contains(where: { $0.step == target }) else { return }
-        history.append(step)
-        step = target
+        if guide.steps[step].choices.contains(where: { $0.step == target }) {
+            jump(to: target)
+        } else if next == target {
+            step = target
+        }
     }
 
-    mutating func back() {
-        // A search result can open a step without a previous choice.
-        step = history.popLast() ?? previous ?? 0
-    }
     var id: String { guide.id }
 
     /// A choice replaces the linear sequence with the selected branch. Never continue into a different notice.
     var choices: [Int] { guide.steps.indices.filter { guide.steps[$0].choice != nil } }
     var selecting: Bool { step == 0 && !choices.isEmpty }
     var previous: Int? {
-        if let last = history.last { return last }
         guard step > 0 else { return nil }
-        return guide.steps[step].choice != nil || guide.steps.contains(where: { !$0.choices.isEmpty }) ? 0 : step - 1
+        if let origin = jumps[step] { return origin }
+        if guide.steps[step].choice != nil { return 0 }
+        if guide.steps[step - 1].hasNext { return step - 1 }
+        // A direct entry cannot infer the reader's choice.
+        return 0
     }
     var next: Int? {
         guard guide.steps[step].hasNext, step + 1 < guide.steps.count, guide.steps[step + 1].choice == nil else { return nil }
@@ -325,11 +345,13 @@ struct OpenGuide: Identifiable, Equatable {
     var spoken: String {
         let current = guide.steps[step]
         let text = current.speech ?? current.text
-        guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding" else { return text }
+        guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding" else { return guide.instruction(at: step) }
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
     }
 
-    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers && one.history == other.history }
+    static func == (one: Self, other: Self) -> Bool {
+        one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps
+    }
 }
 
 extension Notification.Name {
@@ -473,7 +495,7 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
                     if let choice = guide.steps[place.path.lowerBound].choice {
                         Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
                     }
@@ -493,6 +515,7 @@ struct GuideView: View {
                 }
                 .padding(.vertical, 8)
                 destinations
+                shortcuts
                 if place.selecting {
                     ForEach(place.choices, id: \.self) { index in
                         Button { place.step = index } label: {
@@ -581,6 +604,16 @@ struct GuideView: View {
         if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
     }
 
+    @ViewBuilder private var shortcuts: some View {
+        ForEach(guide.steps[step].shortcuts, id: \.step) { choice in
+            Button { place.jump(to: choice.step) } label: {
+                Label(choice.label, systemImage: "arrow.turn.down.right")
+                    .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("guide.jump.\(choice.step + 1)")
+        }
+    }
+
     @ViewBuilder private var scope: some View {
         if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
     }
@@ -624,10 +657,11 @@ struct GuideView: View {
             layout {
                 if guide.discreet { quickClose }
                 HStack {
-                    if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { place.back() }
+                    if place.previous != nil {
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.goBack() }
                             .labelStyle(.iconOnly).buttonStyle(.glass)
-                            .accessibilityLabel(app.text("Previous step")).accessibilityIdentifier("guide.previous")
+                            .accessibilityLabel(app.text("Previous step"))
+                            .accessibilityIdentifier("guide.previous")
                     }
                     Spacer()
                     if let target = guide.steps[step].choices.compactMap(\.step).first {

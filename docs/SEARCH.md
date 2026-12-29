@@ -30,6 +30,8 @@ The search uses the words in the language of the interface, in the language of t
 
 Keep separate entries for a burning vehicle and a wildfire around a vehicle,
 a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
+Keep the trail guide under Natural disasters. Use trail and hiking terms to
+distinguish it from a wildfire near a home.
 Use the complete example phrases in both guide languages before ranking single
 words. Index the scenario names separately from low-weight words in the full
 instructions. For example, a breathing check by itself does not imply smoke.

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "square.stack.3d.down.right.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "explosions": {
       "title": "Explosions",
@@ -14,7 +14,7 @@
       "url": "https://www.ready.gov/explosions",
       "region": "US",
       "published": "2025-07-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "eqready": {
@@ -23,7 +23,7 @@
       "url": "https://www.ready.gov/earthquakes",
       "region": "US",
       "published": "2026-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdceqafter": {
@@ -32,7 +32,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kzquakeb": {
@@ -41,7 +41,7 @@
       "url": "https://www.gov.kz/org/emer-zhambyl/press/news/details/690427?lang=ru",
       "region": "KZ",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdceqduring": {
@@ -50,7 +50,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kgbag": {
@@ -59,7 +59,7 @@
       "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
       "region": "KG",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -79,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Cover your mouth and nose with clothing or a cloth to keep out dust. Protect your eyes too.",
-        "ru": "Прикройте рот и нос одеждой или тканью, чтобы не вдыхать пыль. Берегите и глаза."
+        "en": "Cover your nose and mouth against dust. Protect your eyes. Avoid unnecessary movement. Tap on a pipe or wall or use a whistle so rescuers can find you.",
+        "ru": "Прикройте нос и рот тканью от пыли. Берегите глаза. Не двигайтесь без необходимости. Стучите по трубе или стене либо свистите в свисток, чтобы спасатели вас нашли."
       },
       "support": [
         {
@@ -94,6 +94,40 @@
         {
           "source": "cdceqafter",
           "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "eqready",
+          "passage": "If trapped"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Trapped under rubble"
+        }
+      ],
+      "links": [
+        "severe-bleeding"
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Phone available",
+            "ru": "Есть телефон"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Signal for help",
+            "ru": "Подать сигнал"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Another tremor",
+            "ru": "Новые толчки"
+          }
         }
       ]
     },
@@ -123,6 +157,9 @@
           "source": "eqready",
           "passage": "After an Earthquake"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
