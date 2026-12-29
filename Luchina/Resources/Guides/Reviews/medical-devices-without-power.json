@@ -1,5 +1,5 @@
 {
-  "content": "801f385c08cb0d35",
+  "content": "1c6e59936bc2c012",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1308,6 +1308,43 @@
         },
         {
           "text": "Step 6 (canada): Transport planning omits an evacuation route that does not require elevators.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "801f385c08cb0d35",
+      "findings": [
+        {
+          "text": "Step 2 (devices L81): Neither language explains how to verify backup compatibility through device instructions or the manufacturer before connection.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Step 2 (devices L72, canada): Immediate transport to a care facility is presented unconditionally. Neither extract establishes this requirement for every powered device.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Steps 2–3 (devices L73): The oxygen flame prohibition comes after equipment inspection and connection, allowing unsafe lighting during those actions.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Steps 2–4 (devices L75, wet): The warning to avoid wet circuits and exposed wiring comes after instructions to inspect equipment and connect backup power.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Step 4 (devices L75, wet): Both languages omit switching off the main electrical supply when circuits or equipment are wet, only if safe.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Steps 4–7 (wet): Neither language prohibits resuming mains-powered operation after flooding until an electrician confirms safety, even if equipment appears dry.",
+          "resolution": "Step two now places oxygen and moisture precautions before backup connection and requires the manual or supplier. Transfer is conditional. Steps four and seven require electrical clearance after flooding."
+        },
+        {
+          "text": "Step 5 (devices L92–99): Both languages omit precautions for contaminated water used to clean or maintain equipment and restrictions pending confirmation of water safety.",
           "resolution": null
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "content": "82a4f9831aa25dc7",
+  "content": "24a13e877dfba623",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -336,6 +336,27 @@
         {
           "text": "Steps 9–10 (line): The unconditional shuffle instruction follows a conditional stay-inside instruction. Specify that shuffling applies only after an unavoidable emergency exit.",
           "resolution": "The witness tells the occupants what to do. The last shuffle is conditional on an emergency jump. See BC Hydro instructions for occupants and witnesses."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "82a4f9831aa25dc7",
+      "findings": [
+        {
+          "text": "Steps 6–8 (line): The vehicle branch directs occupants to stay unless fire forces evacuation, excluding other immediate threats recognized in step 1.",
+          "resolution": "Both vehicle steps allow for any immediate threat. The driving step excludes water with fallen lines. The exit step includes the utility report from safety."
+        },
+        {
+          "text": "Step 6 (electric): The vehicle branch can bypass step 3's prohibition on driving through standing water containing fallen lines.",
+          "resolution": "Both vehicle steps allow for any immediate threat. The driving step excludes water with fallen lines. The exit step includes the utility report from safety."
+        },
+        {
+          "text": "Steps 8–10 (electric): The direct emergency-exit branch omits reporting the fallen line to the utility after reaching safety.",
+          "resolution": "Both vehicle steps allow for any immediate threat. The driving step excludes water with fallen lines. The exit step includes the utility report from safety."
         }
       ]
     }

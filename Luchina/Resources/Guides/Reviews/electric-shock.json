@@ -542,6 +542,39 @@
           "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5cdd0f0142a37d59",
+      "findings": [
+        {
+          "text": "Step 2 (hd, electric, bhc): For dry household shocks, the guide omits the nonconductive separation option when power cannot be disconnected.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (bhc, rcuk): Assessment omits opening and checking the airway before evaluating breathing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (rcuk): Life-threatening bleeding appears after breathing assessment and CPR instructions instead of receiving immediate attention alongside responsiveness.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (rcuk): The recovery-position branch excludes people with reduced responsiveness who still respond and do not require CPR.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (electric, burns): Burn care omits leaving adherent clothing in place and avoiding breaking blisters.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (burns, hd): The supplied extracts support avoiding self-driving for emergency burn care but do not establish a blanket prohibition after every shock.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

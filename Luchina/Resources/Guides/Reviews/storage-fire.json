@@ -53,6 +53,23 @@
           "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4af98b51dc0146a8",
+      "findings": [
+        {
+          "text": "Step 1 (escape) requires calling from outside without explaining what to do if the battery fire blocks escape.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (pv) permits shutdown when deemed safe without specifying professional shutdown when floodwater threatens photovoltaic inverters or cables.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

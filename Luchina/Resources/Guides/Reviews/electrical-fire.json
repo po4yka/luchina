@@ -1,5 +1,5 @@
 {
-  "content": "803e3ecdcab15c00",
+  "content": "79f5389b8a5e2247",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -76,6 +76,31 @@
         {
           "text": "Step 3 (wet): Russian 'искры' excludes audible arcing without visible sparks. Buzzing or crackling at the panel also warrants staying away.",
           "resolution": "Step three now excludes wet footing and panel noise in both languages. See wet and canada."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "803e3ecdcab15c00",
+      "findings": [
+        {
+          "text": "Step 1 (escape, fires): Smoke evacuation omits crawling low and avoiding warm doors or doors with smoke around them.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Step 1 (escape, fires): Evacuation omits immediately reporting missing occupants and their known locations to emergency responders.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Steps 2–3 (gasleak): Suspected gas instructions omit avoiding phones and other spark-producing equipment indoors and awaiting clearance before returning.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Steps 2–3 (escape): Repeated unconditional evacuation instructions contradict the preceding trapped-by-fire branch when escape remains impossible.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
         }
       ]
     }

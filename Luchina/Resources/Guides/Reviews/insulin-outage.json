@@ -118,6 +118,35 @@
           "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "910c98a25c99f4e9",
+      "findings": [
+        {
+          "text": "Step 1 (devices L72): Pump failure directs users to urgent care without explicitly requiring immediate emergency services when life depends on the pump.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (insulin L72): Both languages omit the two-week discard limit for diluted insulin or insulin removed from its original vial.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (insulin L76, daily): Both languages prohibit frozen insulin ambiguously. Insulin that previously froze remains unusable after thawing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (insulin L75): Neither language explains that heat-exposed injectable insulin may still be necessary during emergencies when properly stored replacement is unavailable.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (insulin L96): The extract does not establish filling versus fitting as interchangeable starting points for the 48-hour limit.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

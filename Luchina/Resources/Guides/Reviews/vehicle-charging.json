@@ -82,6 +82,35 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "221c9b367a6156ed",
+      "findings": [
+        {
+          "text": "Step 1 (devices) Russian prohibits leaving the engine running, potentially implying brief operation inside a garage is acceptable.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (signs) omits extreme battery heat, leakage, unusual odour, cracking and popping from the emergency response triggers.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (charging, signs) immediately follows emergency instructions with routine charging advice without excluding the affected device from further use.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (charging) omits unusually slow or incomplete charging as reasons to disconnect safely and stop using the device.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (auto, cpsc) lacks direct evidence about vehicle inverter ratings or inverter backfeeding. The extracts address socket capacity and generator backfeeding.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

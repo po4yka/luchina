@@ -1,5 +1,5 @@
 {
-  "content": "399219b4d9f91c40",
+  "content": "b49cc82afd190463",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -644,6 +644,63 @@
         {
           "text": "Step 13 (restore, wet): The supplied extracts do not establish persistent flicker as the threshold for leaving appliances off. Russian applies this to any flicker.",
           "resolution": "Both versions now use flicker without an additional duration threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "399219b4d9f91c40",
+      "findings": [
+        {
+          "text": "Step 1 (escape, gasleak): Evacuation instructions omit the prohibition on using lifts during fires or suspected gas leaks.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 1 (carbon, escape): Russian requests reporting people known to remain inside, potentially excluding unaccounted-for people.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Russian omits the pedestrian condition before shuffling away, potentially directing vehicle occupants to exit.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Emergency jumping instructions omit the prohibition on simultaneous vehicle and ground contact, including through clothing.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Restricting emergency exit to fire excludes other immediate dangers that make remaining inside unsafe.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 3 (outage): Outdoor grills and camping stoves also require at least 20 feet of separation from windows.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (cobasics, cohome): Generator instructions omit using a working battery-powered or battery-backed carbon monoxide alarm indoors.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 4 (electric, canada): Prohibiting outlet backfeeding alone omits the approved transfer equipment required for any connection to household circuits.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (outage): Generator operation instructions omit protection from rain and flooding and cooling before refuelling.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (electric, wet): Main supply shutdown lacks a triggering condition, potentially prompting unnecessary disconnection during an ordinary outage.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodafter): Planning extra cooling omits transferring refrigerated perishables to available ice-cooled storage at four hours.",
+          "resolution": null
+        },
+        {
+          "text": "Step 13 (electric): Reconnection instructions omit immediate safe shutdown for sparks, frayed wiring or burning odour without visible fire.",
+          "resolution": null
         }
       ]
     }

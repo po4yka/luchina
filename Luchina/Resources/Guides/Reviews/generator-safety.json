@@ -440,6 +440,43 @@
           "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "700001826a630d3b",
+      "findings": [
+        {
+          "text": "Step 1 (carbon) omits the prohibition on restarting a malfunctioning generator until trained personnel have serviced it.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (cohome, canada) omits selecting a generator that automatically shuts down when carbon monoxide levels become high.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (devices) never identifies the device as medical equipment, making the emergency trigger and compatibility instructions ambiguous.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (devices) omits notifying the electricity supplier and fire department about dependence on powered medical equipment.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (electric) omits the specified automatic interruption requirement for connecting a generator to household circuits.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (outage) omits the minimum 20-foot clearance from windows, doors and attached garages when using fuel.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (cpsc) says to check plug contacts without requiring all three prongs, potentially overlooking a missing grounding prong.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

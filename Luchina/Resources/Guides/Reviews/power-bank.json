@@ -98,6 +98,35 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "259c6579a21dee9d",
+      "findings": [
+        {
+          "text": "Step 1 (signs, charging) omits immediate shutdown and safe disconnection for non-burning devices showing warning signs.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 (signs, charging) omits cracking sounds as a warning sign requiring immediate action.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–3 (lithium, charging) omit unusually slow or incomplete charging as reasons to stop using and charging the battery.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (lithium) permits hard, uncovered surfaces near combustible materials other than bedding, despite the broader fire precaution.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (runtime) lacks supporting evidence for conversion losses. The supplied extract discusses power-station capacity and appliance wattage.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

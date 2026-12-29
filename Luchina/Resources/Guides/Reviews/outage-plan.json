@@ -90,6 +90,27 @@
           "resolution": "Step four asks the household to check emergency calling and personal alarms before an outage."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "23dc083cc9b40506",
+      "findings": [
+        {
+          "text": "Step 1 (devices) omits notifying the electricity supplier and fire department about household dependence on powered medical equipment.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 (outage) omits establishing how long refrigerated medicines tolerate higher temperatures and obtaining specific instructions for life-critical medicines.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (kitready, powercut) gives no minimum supply duration or water quantity, despite both sources specifying at least three days.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

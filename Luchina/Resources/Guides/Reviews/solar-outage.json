@@ -82,6 +82,27 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f279763216f2736f",
+      "findings": [
+        {
+          "text": "Step 1 (lithium, bess) omits extreme battery heat from emergency triggers, unlike the linked home battery guide.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–3 (pv) omit arranging professional photovoltaic shutdown when floodwater threatens inverters or cables.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (solar, station) lacks evidence for reduced photovoltaic output in poor light and zero nighttime generation. Neither supplied extract addresses illumination.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

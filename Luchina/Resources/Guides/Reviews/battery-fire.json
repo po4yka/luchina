@@ -421,6 +421,35 @@
           "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a236758354afefc0",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (escape, signs) delay warning others until after evacuation instructions, potentially leaving other occupants unaware of the fire.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1 and 6 (signs) defer leaks, unusual odours and popping until after rescue instructions, despite requiring immediate evacuation and emergency contact.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1 and 6 (lithium, signs) omit cracking sounds as a warning sign requiring immediate action.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (signs, charging) omits stopping use and safely disconnecting a failing device before leaving when no fire is present.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 7–8 (lithium) never explicitly prohibit using or charging a suspected damaged battery without listed warning signs before giving routine charging instructions.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

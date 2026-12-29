@@ -359,15 +359,15 @@
   },
   "power-line-down": {
     "version": 2,
-    "content": "82a4f9831aa25dc7",
+    "content": "24a13e877dfba623",
     "steps": [
       ["terrain", "The bars show the difference between two points. No ring marks a safe distance.", "Compare the two column heights at equal and unequal radii. The contours have no distance scale."],
       ["body", "Inside the boundary, a close view tracks short shuffling steps with feet together and grounded until the specified distance.", "Lower the camera to ground level and track both soles throughout the shuffle."],
       ["decision", "Assume the line is live even without sparks. Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Stay at least 10 metres away. Call emergency services and the utility. Tell occupants to stay in. If forced out by fire, they must jump clear without touching the car and ground together, land with feet together and shuffle away. Do not fight the fire.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "If someone may have had a shock, do not touch or go near them until the electricity company says it is safe: the current can go into you. Call the emergency number.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "If fire forces you out, choose “The vehicle is on fire” now. Otherwise stay inside. Drive clear only if uninjured and the route is safe. Stop at least 10 metres away and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If fire forces you out, choose “The vehicle is on fire” now. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or the line.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If fire or another immediate danger forces you out, choose “I must get out now”. Otherwise stay in. Drive clear only if uninjured and the route is safe. Never drive through water with fallen lines. Stop at least 10 metres away. Call emergency services and the utility. If stalled, leave the ignition on.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If fire or another immediate danger forces you out, choose “I must get out now”. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or line.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Get out only if you must, for example in a fire. No part of your body or clothes may touch the car and the ground at once. Take off loose clothes.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["body", "Only unavoidable escape reveals loose clothing removal and door opening. Arms stay close during the jump. Car contact ends before feet land together.", "Pause between leaving the car and touching the ground. Check both hands and both feet from the side."],
       ["body", "After landing, the camera follows the feet shuffling together on the ground to the specified distance.", "Replay the landing from below the door and track foot spacing to the distance boundary."]
@@ -778,24 +778,24 @@
   },
   "medical-devices-without-power": {
     "version": 2,
-    "content": "801f385c08cb0d35",
+    "content": "1c6e59936bc2c012",
     "steps": [
       ["decision", "If a life depends on the device, call the emergency number now, even if the battery still works.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Before connecting an approved backup, check the device, cord and battery for moisture or damage. If unsafe do not connect. Get help now to reach a facility that can provide your care.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If life depends on the device, call emergency services immediately, even on backup. Near oxygen use battery lights only. Avoid wet circuits and exposed wires. Check the manual or ask the supplier before using backup power. If the device, cord or battery is wet or damaged, do not connect. Ask for urgent help to reach care if needed.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Where oxygen is in use, use only battery lights: no flames.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Keep away from wet circuits and exposed wires. Check the device, battery and cord for water or damage before use. If affected, keep them disconnected and ask the supplier for a replacement. Have flooded wiring inspected by an electrician.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay away from wet circuits and exposed wires. If circuits are wet, switch off mains power only if safe from a dry place at a dry panel. Otherwise stay away and ask an electrician. Do not restore power after flooding until an electrician clears it. Keep wet or damaged equipment disconnected and request a replacement.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "If the device needs water, ask your care team which water is safe before use. Do not assume drinking water meets a medical device’s requirements.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Before an outage, plan backup power and transport with the care team and supplier. Notify the utility and fire department about the device via routine contacts. Save these contacts.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. When power returns, check the settings against your care plan. They can reset. If unsure, get immediate help from your care team.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. After flooding, wait for electrical clearance. When power returns, check the settings against your care plan. They can reset. If unsure, get immediate help from your care team.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "electrical-fire": {
     "version": 1,
-    "content": "803e3ecdcab15c00",
+    "content": "79f5389b8a5e2247",
     "steps": [
-      ["decision", "For smoke or fire get out now. Close doors behind you. Call emergency services outside. Stay out. If trapped, close the door, call now and signal at a window.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "For smoke, fire or suspected gas, leave immediately and call outside. Otherwise stop using the affected circuit. Do not touch a hot plug or damaged outlet. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "For smoke, fire or suspected gas, leave now without using switches or lifts. Call outside. Otherwise switch off only with dry hands on dry ground at a safe dry panel. Stay away in a storm or if there is water, heat, arcing or crackling at the panel.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For smoke or fire, leave now. Crawl low under smoke. Do not open warm or smoky doors. Close doors behind you. Call emergency services outside. Report anyone missing and their last location. Stay out. If trapped, close the door, call now and signal at a window.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If trapped by fire, close the door and call now. For smoke, fire or suspected gas, leave by a safe route. For gas, avoid switches and phones indoors. Call outside and stay out. Otherwise stop using the circuit. Do not touch a hot plug or damaged outlet. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "For fire, smoke or suspected gas, leave by a safe route without using switches, lifts or phones inside. Call outside. Stay out. If trapped by fire, close the door and call now. Otherwise switch off only with dry hands on dry ground at a safe dry panel. Stay away in a storm or if there is water, heat, arcing or crackling.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Do not reset a breaker that trips repeatedly. Have a qualified electrician check the circuit before use.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },

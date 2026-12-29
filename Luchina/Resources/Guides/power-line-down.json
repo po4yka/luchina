@@ -164,8 +164,8 @@
     },
     {
       "text": {
-        "en": "If fire forces you out, choose “The vehicle is on fire” now. Otherwise stay inside. Drive clear only if uninjured and the route is safe. Stop at least {line} metres away and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.",
-        "ru": "Если из-за огня нужно срочно покинуть машину, сразу выберите «Машина горит». Иначе оставайтесь внутри. Отъезжайте только без травм и при свободном безопасном пути. Остановитесь минимум в {line} м от опасности. Вызовите экстренную службу и сетевую компанию. Если мотор заглох, не выключайте зажигание. Не подпускайте людей."
+        "en": "If fire or another immediate danger forces you out, choose “I must get out now”. Otherwise stay in. Drive clear only if uninjured and the route is safe. Never drive through water with fallen lines. Stop at least {line} metres away. Call emergency services and the utility. If stalled, leave the ignition on.",
+        "ru": "Если пожар или другая прямая угроза вынуждает выйти, выберите «Нужно срочно выйти». Иначе оставайтесь внутри. Отъезжайте только без травм и при безопасном пути. Не въезжайте в воду с упавшими проводами. Остановитесь минимум в {line} м от опасности. Вызовите экстренную службу и сетевую компанию. Если мотор заглох, не выключайте зажигание."
       },
       "support": [
         {
@@ -185,8 +185,8 @@
     },
     {
       "text": {
-        "en": "If fire forces you out, choose “The vehicle is on fire” now. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or the line.",
-        "ru": "Если из-за огня нужно срочно покинуть машину, сразу выберите «Машина горит». Иначе, если отъехать нельзя, оставайтесь внутри. Вызовите экстренную службу и сетевую компанию. Дождитесь спасателей. Предупредите окружающих, чтобы не касались машины и провода."
+        "en": "If fire or another immediate danger forces you out, choose “I must get out now”. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or line.",
+        "ru": "Если пожар или другая прямая угроза вынуждает выйти, выберите «Нужно срочно выйти». Иначе, если отъехать нельзя, оставайтесь внутри. Вызовите экстренную службу и сетевую компанию. Дождитесь спасателей. Предупредите окружающих, чтобы не касались машины и провода."
       },
       "support": [
         {
@@ -211,8 +211,8 @@
         }
       ],
       "choice": {
-        "en": "The vehicle is on fire",
-        "ru": "Машина горит"
+        "en": "I must get out now",
+        "ru": "Нужно срочно выйти"
       },
       "anchor": "forced-exit"
     },
@@ -230,13 +230,17 @@
     },
     {
       "text": {
-        "en": "Only after an emergency jump, shuffle away with feet touching each other and the ground. Keep one heel against the other foot’s toes. Once at least {line} metres from the car and line, call emergency services.",
-        "ru": "Только после вынужденного прыжка уходите скользящими шажками, не отрывая стоп от земли и друг от друга. Пятка одной ноги касается носка другой. Отойдите минимум на {line} метров от машины и провода и вызовите экстренную службу."
+        "en": "Only after an emergency jump, shuffle away with feet touching each other and the ground. Keep one heel against the other foot’s toes. Once at least {line} metres from the car and line, call emergency services and the utility.",
+        "ru": "Только после вынужденного прыжка уходите скользящими шажками, не отрывая стоп от земли и друг от друга. Пятка одной ноги касается носка другой. Отойдите минимум на {line} метров от машины и провода и вызовите экстренную службу и сетевую компанию."
       },
       "support": [
         {
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     }
