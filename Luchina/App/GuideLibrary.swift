@@ -45,14 +45,19 @@ struct GuideDocument: Decodable {
         }
 
         let choices: [Choice]?
-        let links: [String]?
         let end: Bool?
         let text: [String: String]
         let speech: [String: String]?
         let support: [Support]?
         let illustration: Illustration?
         let timer: String?
+        let timerEnd: [String: String]?
         let rhythm: String?
+        /// A named entry point remains valid when a new version moves the step.
+        let anchor: String?
+        let links: [String]?
+        /// A choice starts an alternative path. It ends before the next choice.
+        let choice: [String: String]?
     }
 
     let format: Int
@@ -88,11 +93,15 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+        let anchors = steps.compactMap(\.anchor)
+        let choices = steps.indices.filter { steps[$0].choice != nil }
+        guard Set(anchors).count == anchors.count,
+              choices.isEmpty || (format == 1 && choices.first == 1 && choices.count > 1) else { return false }
         if let callWarning, format != 2 || !readable(callWarning) { return false }
         var reachable: Set = [0]
         for (index, step) in steps.enumerated() {
             guard reachable.contains(index), valid(step) else { return false }
-            if format == 1, step.choices != nil || step.links != nil || step.end != nil { return false }
+            if format == 1, step.choices != nil || step.end != nil { return false }
             if let end = step.end, !end || step.choices != nil { return false }
             var links = step.links ?? []
             if let choices = step.choices {
@@ -103,7 +112,10 @@ struct GuideDocument: Decodable {
                         guard target > index + 1, target <= steps.count else { return false }
                         reachable.insert(target - 1)
                     }
-                    if let key = choice.guide { links.append(key) }
+                    if let key = choice.guide {
+                        guard key != id, key.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil else { return false }
+                        links.append(key)
+                    }
                 }
                 for language in AppLanguage.guideLanguages {
                     let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
@@ -112,7 +124,7 @@ struct GuideDocument: Decodable {
             } else if step.end != true {
                 reachable.insert(index + 1)
             }
-            guard Set(links).count == links.count, links.allSatisfy({ $0 != id && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil }),
+            guard Set(links).count == links.count,
                   links.isEmpty || discreet != true else { return false }
         }
         return true
@@ -122,6 +134,13 @@ struct GuideDocument: Decodable {
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+        if let choice = step.choice, !readable(choice) { return false }
+        if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
+        if let links = step.links {
+            guard !links.isEmpty,
+                  links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
+        }
+        if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }

@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "id": "shelter-hygiene",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.3.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "shelter": {
+      "title": "Guidelines for Staying Safe at a Disaster Shelter",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/staying-safe-at-a-disaster-shelter.html",
+      "region": "US",
+      "published": "2026-04-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "period": {
+      "title": "Managing Your Period During a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/managing-your-period-during-a-natural-disaster.html",
+      "region": "US",
+      "published": "2026-11-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcsanit": {
+      "title": "Hand Sanitizer Guidelines and Recommendations",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "clean": {
+      "title": "When and How to Clean and Disinfect Your Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "cdcsanit",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    }
+  },
+  "title": {
+    "en": "Stay clean in a shared shelter",
+    "ru": "Гигиена в общем убежище"
+  },
+  "scope": {
+    "en": "For people who share toilets, washing areas and sleeping space after evacuation.",
+    "ru": "Если после эвакуации у вас общие туалеты, умывальники и места для сна."
+  },
+  "terms": {
+    "en": "evacuation centre shelter shared toilet wash area hygiene infection bedding supplies germs",
+    "ru": "эвакуация убежище укрытие пункт временного размещения гигиена общий туалет умывальник инфекция вещи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you feel ill or have been near someone who is ill, tell shelter staff. Ask where to wash and use the toilet. Tell staff if you need help.",
+        "ru": "Если вы заболели или были рядом с заболевшим, скажите сотрудникам убежища. Спросите, где можно вымыться и где туалет. Скажите, если нужна помощь."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Protect your health and avoid germs"
+        },
+        {
+          "source": "shelter",
+          "passage": "Manage medical conditions and medication"
+        },
+        {
+          "source": "period",
+          "passage": "Stay safe in a shelter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only drink water supplied by the shelter or marked safe to drink. Eat food from safe sources. If possible, do not share food, drinks, bedding, towels or other personal items. Wear a well-fitting mask for extra protection.",
+        "ru": "Пейте только воду, которую выдают в убежище или которая помечена как питьевая. Берите еду из безопасных источников. По возможности не делитесь едой, напитками, постельным бельём, полотенцами и личными вещами. Для дополнительной защиты наденьте плотно прилегающую маску."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Protect your health and avoid germs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash hands often with soap and clean running water. Wash before eating and after the toilet, a nappy change, coughing, sneezing or blowing your nose. Scrub for at least {wash} seconds. Rinse and dry with a clean towel.",
+        "ru": "Часто мойте руки под чистой струёй с мылом. Мойте перед едой, после туалета, смены подгузника, кашля, чихания и сморкания. Трите не меньше {wash} секунд. Смойте мыло и вытрите руки чистым полотенцем."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Protect your health and avoid germs"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "Key times to wash hands"
+        }
+      ],
+      "timer": "wash"
+    },
+    {
+      "text": {
+        "en": "Supervise children so they do not swallow sanitizer. If soap or water is unavailable and hands have no visible dirt or grease, use hand sanitizer with at least {alcohol} percent alcohol. Rub all surfaces until dry. Sanitizer alone works poorly against norovirus.",
+        "ru": "Следите, чтобы дети не проглотили антисептик. Если нет мыла или воды и на руках нет видимой грязи и жира, используйте антисептик для рук с содержанием спирта не менее {alcohol} процентов. Растирайте по всей поверхности рук до высыхания. Против норовируса этого недостаточно."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Protect your health and avoid germs"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Dos"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "How it works"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Keep in mind"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Don'ts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Clean dirty surfaces first. If you have disinfecting wipes, follow the label. Ventilate the room and use the specified protection. Keep surfaces wet for the time on the label. Immediately wash hands with soap and water for {wash} seconds.",
+        "ru": "Сначала очистите грязные поверхности. Дезинфицирующие салфетки применяйте по инструкции. Проветривайте помещение и наденьте указанную защиту. Сохраняйте поверхность влажной указанное время. Сразу вымойте руки водой с мылом в течение {wash} секунд."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Protect your health and avoid germs"
+        },
+        {
+          "source": "clean",
+          "passage": "Disinfecting"
+        },
+        {
+          "source": "clean",
+          "passage": "Before use, During use and After use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask staff where to change nappies and clean bottles. Follow the shelter’s instructions. Ask for period products and a safe, private space to change if needed.",
+        "ru": "Спросите сотрудников, где менять подгузники и мыть бутылочки. Следуйте правилам убежища. При необходимости попросите средства для менструации и безопасное место, где можно уединиться."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Keep babies safe"
+        },
+        {
+          "source": "period",
+          "passage": "Stay safe in a shelter"
+        }
+      ],
+      "links": [
+        "diaper-change",
+        "menstrual-hygiene"
+      ]
+    }
+  ]
+}

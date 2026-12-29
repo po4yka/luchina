@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "water-uses",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "drop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nps": {
+      "title": "Two Ways to Purify Water",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/2wayspurifywater.htm",
+      "region": "US",
+      "published": "2022-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "algae": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Which water can I use?",
+    "ru": "Какую воду можно использовать"
+  },
+  "scope": {
+    "en": "Choose water for a specific task during an outage or warning. Local restrictions come first.",
+    "ru": "Как выбрать воду для каждой задачи при отключении или предупреждении. В первую очередь соблюдайте местные ограничения."
+  },
+  "terms": {
+    "en": "water use drinkable potable unsafe safe dirty technical pool wash tap tank cooking flush clean",
+    "ru": "вода питьевая техническая употребление можно пить мыться бассейн бачок унитаз грязная чистая кипячение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check the local warning. During any warning, avoid water and ice from appliances connected to the supply. If the notice says “do not use” or is unclear, avoid all tap water contact. Use commercial bottled water for everything.",
+        "ru": "Уточните тип предупреждения. При любом предупреждении не берите воду и лёд из приборов, подключённых к водопроводу. Если воду запрещено использовать или тип предупреждения неизвестен, не касайтесь воды из крана. Для всего берите бутилированную воду из магазина."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water or ice from your fridge"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "If fuel, toxic chemicals, radioactivity or an algal bloom is possible, avoid that source. Do not try to make it safe by boiling or disinfection. Ask local health officials.",
+        "ru": "Если возможны топливо, ядовитые химикаты, радиоактивное загрязнение или цветение, не берите эту воду. Кипячение и обеззараживание не помогут. Обратитесь в местную санитарную службу."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "algae",
+          "passage": "Do not boil water containing toxins"
+        }
+      ],
+      "links": [
+        "chemical-water",
+        "algae-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "For drinks, ice, meals, baby formula, teeth, dishes and pets, use only safe drinking water. During a “do not drink” notice, use commercial bottled water for these needs. During an outage without restrictions, a safe stored supply is also suitable.",
+        "ru": "Для питья, льда, еды, детской смеси, чистки зубов, посуды и животных нужна безопасная питьевая вода. При запрете пить берите для этого только бутилированную воду из магазина. При отключении без ограничений подойдёт и безопасный домашний запас."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Caring for pets"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Bottled water"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask officials before washing hands or showering with tap water. Keep water out of your mouth and eyes. Never bathe in floodwater or water that may contain sewage, animal waste or toxic chemicals.",
+        "ru": "Уточните у властей, можно ли мыть руки и принимать душ с водой из крана. Не глотайте воду, берегите глаза. Не мойтесь в паводковой воде или там, где возможны сточные воды, помёт животных или токсичные вещества."
+      },
+      "support": [
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the sewer works, rain barrel water can be used to flush. Reserve uncontaminated pool water for cleaning floors. Never use either for meals, dishes or drinking.",
+        "ru": "Если канализация исправна, дождевой водой из бочки можно смывать. Незагрязнённую воду из бассейна оставьте для мытья полов. Не берите ни ту ни другую для еды, посуды и питья."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not rely on toilet water for drinking. Never drink from the bowl. Clear tank water can still contain cleaning chemicals. Never take water from heating systems.",
+        "ru": "Не рассчитывайте на воду из унитаза как на питьевую. Из чаши не пейте никогда. Даже в прозрачной воде бачка могут быть чистящие средства. Не берите воду из отопительной системы."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If only germs are a risk, treat water from natural sources even if it looks clear. Filtration alone is insufficient. Follow it with boiling or appropriate disinfection. See “Make water safer”.",
+        "ru": "Если опасность только в микробах, обработайте даже прозрачную воду из природных источников. Одного фильтра мало. После фильтрации прокипятите воду или обеззаразьте подходящим средством. См. «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Outside the home"
+        },
+        {
+          "source": "nps",
+          "passage": "Introduction"
+        },
+        {
+          "source": "nps",
+          "passage": "Step 2: Filter the water"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "support": [
+        {
+          "source": "cdchandemerg",
+          "passage": "Protect wounds"
+        }
+      ],
+      "text": {
+        "en": "Keep open wounds away from floodwater, salt water and brackish water. Wash them with soap and clean, safe water. Cover clean wounds with a waterproof dressing. Seek immediate medical care for redness, swelling or discharge.",
+        "ru": "Избегайте контакта открытых ран с паводковой, солёной и солоноватой водой. Вымойте их с мылом чистой безопасной водой. Закройте чистые раны водонепроницаемой повязкой. При покраснении, отёке или выделениях срочно обратитесь к врачу."
+      }
+    }
+  ]
+}
