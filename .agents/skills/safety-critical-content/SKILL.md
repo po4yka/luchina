@@ -17,7 +17,7 @@ Find the exact Russian text, its presentation and its spoken form. Check
    units and conditions. Avoid unsupported certainty about connectivity or rescue.
    If sources conflict or are unavailable, flag the specific gap and withhold the change.
 3. Complete the medical content review in `docs/SPECIFICATION.md` before adding medical instructions.
-   The owner makes the final decision. Never describe the result as a professional review.
+   Resolve each finding before the merge, because the release shows each merged card. Never describe the result as a professional review.
    Never derive medication doses from stock or household size.
    For the guide format, value table, review record and withdrawal, follow `docs/GUIDES.md`.
 4. Check offline reading, search, expanded text and speech. Listen for ambiguous

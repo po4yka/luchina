@@ -154,7 +154,7 @@ struct ReadinessLine: Identifiable, Equatable {
 
     private func unavailable(_ app: AppLocale) -> Value {
         var items = missing
-        if hiddenGuides > 0 { items.append(app.text("Guides not shown (withdrawn or without a complete review) — \(hiddenGuides)", table: "Experience")) }
+        if hiddenGuides > 0 { items.append(app.text("Withdrawn guides — \(hiddenGuides)", table: "Experience")) }
         return items.isEmpty ? (app.text("All functions are available", table: "Experience"), .good) : (items.joined(separator: "\n"), .info)
     }
 }

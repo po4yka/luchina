@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -289,4 +288,3 @@ extension SceneDrawing {
         limb(joint, point([-0.085, -0.245, 0.227]), width: 0.044, overlap: 0.034, profile: .knuckle, tint: .skin)
     }
 }
-#endif
