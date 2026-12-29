@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cloud.heavyrain.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -23,7 +23,7 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "lfbflood": {
@@ -32,7 +32,7 @@
       "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
       "region": "GB",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdcfloodwater": {
@@ -41,8 +41,35 @@
       "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "floodnow": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "beforewater": {
+      "title": "What to do before or during a flood",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/help-during-flood",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "nwsroof": {
+      "title": "Floods",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/pbz/floods",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {},
@@ -61,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "If officials tell you to leave, leave at once. If the water rises or you are in danger, do not wait for an order: go to higher ground or a higher floor. Use the card “Evacuation”.",
-        "ru": "Если власти велят уходить, уходите сразу. Если вода поднимается или вам грозит опасность, не ждите приказа: уходите на возвышенность или верхний этаж. Действуйте по карточке «Эвакуация»."
+        "en": "If water starts rising or you are ordered to evacuate, move uphill now by a safe dry route. Do not wait for an order. If trapped indoors, go to the highest safe floor, never a closed attic. Call emergency services immediately if anyone is in danger.",
+        "ru": "Если вода начала подниматься или объявлена эвакуация, сразу уходите на возвышенность по безопасному сухому пути. Не ждите приказа. Если выход отрезан, поднимитесь на самый высокий безопасный этаж. Избегайте закрытого чердака. При угрозе людям сразу вызовите экстренную службу."
       },
       "support": [
         {
@@ -76,7 +103,21 @@
         {
           "source": "floodready",
           "passage": "If you are under a flood warning"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        },
+        {
+          "source": "beforewater",
+          "passage": "Before or during a flood"
         }
+      ],
+      "links": [
+        "flash-flood",
+        "flood-at-home",
+        "evacuation",
+        "dam-failure"
       ]
     },
     {
@@ -88,6 +129,10 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Stay informed"
         }
       ]
     },
@@ -109,8 +154,8 @@
     },
     {
       "text": {
-        "en": "Turn off the gas, electricity and water if you can do it safely. Never touch a wet switch, or any switch while you stand in water.",
-        "ru": "Отключите газ, электричество и воду, если это можно сделать безопасно. Никогда не трогайте мокрые щиток и выключатели, а стоя в воде — никакие."
+        "en": "Never enter rooms or basements where cords or outlets are underwater. Shut off utilities only if safe. Do not touch wet switches or use switches while standing in water.",
+        "ru": "Не заходите в помещения и подвалы, если провода или розетки под водой. Отключайте газ, свет и воду, только если безопасно. Не трогайте мокрые выключатели и не пользуйтесь выключателями, стоя в воде."
       },
       "support": [
         {
@@ -120,6 +165,10 @@
         {
           "source": "lfbflood",
           "passage": "What should I do if water is coming into my home?"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Practice electrical safety"
         }
       ]
     },
@@ -133,6 +182,9 @@
           "source": "beflood",
           "passage": "Actions you can take to prepare if you live in an area at risk of flooding"
         }
+      ],
+      "links": [
+        "go-bag"
       ]
     },
     {
@@ -164,6 +216,10 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Do not drive around a barricade"
         }
       ]
     },
@@ -176,7 +232,14 @@
         {
           "source": "floodready",
           "passage": "If you are under a flood warning"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "Trapped in a building"
         }
+      ],
+      "links": [
+        "flood-at-home"
       ]
     }
   ]

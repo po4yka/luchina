@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "evacuation-route-blocked",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "arrow.triangle.turn.up.right.diamond.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nws": {
+      "title": "During a Flood",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nj": {
+      "title": "Evacuation",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan-prepare/evacuation.shtml",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gecall": {
+      "title": "FAQ",
+      "publisher": "Public Safety Command Center of Georgia",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "highrise": {
+      "title": "High-Rise Apartment and Condominium Fire Safety",
+      "publisher": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/downloads/pdf/publications/high-rise-fire-safety-infographic.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "home": {
+      "title": "Safety Guidelines: Returning Home After a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+      "region": "US",
+      "published": "2026-04-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "privacy": {
+      "title": "Technology Safety Plan",
+      "publisher": "National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuation route blocked",
+    "ru": "Маршрут эвакуации перекрыт"
+  },
+  "scope": {
+    "en": "If you cannot use the planned way out.",
+    "ru": "Если привычный путь из опасной зоны недоступен."
+  },
+  "terms": {
+    "en": "road closure blocked evacuation route barricade bridge detour flooded shortcut",
+    "ru": "закрытая дорога перекрыли путь маршрут эвакуации объезд блок преграда заграждение мост разрушен тупик"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never go around a barrier. Do not walk or drive through floodwater. Turn back if safe. Avoid damaged bridges and fallen wires.",
+        "ru": "Не обходите и не объезжайте заграждения. Не идите и не езжайте через паводковую воду. Если безопасно, поверните назад. Избегайте повреждённых мостов и упавших проводов."
+      },
+      "support": [
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped by moving water, get as high as possible. If trapped and in danger, call emergency services now. Give your location, the hazard and how many people need help.",
+        "ru": "Если поток воды отрезал путь, поднимитесь как можно выше. Если вам грозит опасность и выхода нет, сразу вызовите спасателей. Скажите, где вы, что вам угрожает и скольким людям нужна помощь."
+      },
+      "support": [
+        {
+          "source": "gecall",
+          "passage": "WHEN TO CALL 112"
+        },
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        },
+        {
+          "source": "highrise",
+          "passage": "If you cannot get out of your apartment because of fire, smoke or if you have a disability"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the official route on local radio or with officials on site. Follow that route. Do not take shortcuts.",
+        "ru": "Уточните официальный маршрут по местному радио или у сотрудников служб на месте. Следуйте этим маршрутом. Не срезайте путь."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use another route or destination only if safe and consistent with current instructions. Return home only when officials say it is safe.",
+        "ru": "Выбирайте другой маршрут или пункт назначения, только если это безопасно и соответствует текущим указаниям. Возвращайтесь домой только с разрешения властей."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, tell your trusted contact that the plan has changed. Share your new meeting place only if safe.",
+        "ru": "Когда это безопасно, предупредите доверенного человека об изменении плана. Сообщите новое место встречи, только если это безопасно."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "privacy",
+          "passage": "Steps to Increase Privacy"
+        }
+      ]
+    }
+  ]
+}

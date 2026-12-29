@@ -1,5 +1,5 @@
 {
-  "content": "de670fde2ddc9f61",
+  "content": "d55a1726e321025e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -427,6 +427,110 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58ff10cf66b84404",
+      "findings": [
+        {
+          "text": "Step 3, medium: Both text and speech present sanitizer as an equal alternative to washing. CDC disaster, Formula feeding, reserves it for when soap and safe water are unavailable. CDC cdcheight, Practice good hygiene, warns it does not kill Crypto.",
+          "resolution": "Step 3 and speech reserve sanitizer for lack of soap or safe water and flag its limitation against Cryptosporidium (CDC, Formula feeding and Practice good hygiene)."
+        },
+        {
+          "text": "Step 3, medium: Omits cleaning and sanitizing the formula preparation surface before use (CDC formula, Preparation).",
+          "resolution": "Step 3 now includes cleaning and sanitizing the workspace (CDC, Preparation)."
+        },
+        {
+          "text": "Step 4, medium: Omits cleaning feeding equipment before each use and discarding disposable cups after one use (CDC disaster, Breastfeeding and formula feeding; CDC special, Water safety considerations).",
+          "resolution": "Step 4 requires cleaning before each use and disposal after one cup feeding (CDC, Breastfeeding and formula feeding and Water safety considerations)."
+        },
+        {
+          "text": "Step 5, medium: Omits package-specific storage instructions for opened ready-to-feed formula and the separate use-after-opening limit for powder. The printed expiry date alone is insufficient (CDC special, Transporting infant formula and supplies; CDC formula, Use quickly or store safely).",
+          "resolution": "Step 5 refers to the storage label after opening liquid formula and the separate use period for opened powder (CDC, Transporting infant formula and supplies and Use quickly or store safely)."
+        },
+        {
+          "text": "Step 7, high: The instruction to boil unsafe water lacks an explicit germs-only condition. Radioactive contamination is not excluded in Step 2 and cannot be removed by boiling (CDC cdcwatersafe, Water with fuel or toxic chemicals in it).",
+          "resolution": "Steps 2 and 7 now exclude radioactive hazards and limit emergency boiling to microbial risk (CDC, Water with fuel or toxic chemicals in it)."
+        },
+        {
+          "text": "Step 7, medium: The five-minute timer shares a step with boiling instructions that refer forward to Step 8. Explicitly start it after boiling ends to prevent confusing the cooling interval with the boiling duration (CDC formula, Extra precautions for some infants).",
+          "resolution": "Step 7 and speech explicitly start the cooling timer after boiling ends (CDC, Extra precautions for some infants)."
+        },
+        {
+          "text": "Step 8, medium: Omits filtering cloudy water or letting it settle and drawing off clear water before boiling (CDC cdcwatersafe, Steps for boiling water).",
+          "resolution": "Step 6 now separates the clear layer from cloudy water before the boiling steps (CDC, Steps for boiling water)."
+        },
+        {
+          "text": "Step 11, high: The 24-hour breast milk limit lacks its starting point. Count from complete thawing, not discovery or power restoration (CDC special, Transporting breast milk and supplies).",
+          "resolution": "Step 12 starts the cold storage period at complete thawing (CDC, Transporting breast milk and supplies)."
+        },
+        {
+          "text": "Step 11, medium: Omits keeping the freezer closed and checking for ice crystals. Milk that still contains ice crystals can be refrozen (CDC special, Power outage considerations).",
+          "resolution": "Steps 11 and 12 now keep both doors shut and distinguish milk with ice crystals from fully thawed milk (CDC, Power outage considerations)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e4a9ab52e0f2347c",
+      "findings": [
+        {
+          "text": "Step 6, high: Measuring water before settling and boiling can leave too little water for the measured powder, risking dehydration. Measure the required volume after treatment. CDC formula, Preparation.",
+          "resolution": "Step 6 now measures the water after treatment, before the powder, to preserve the ratio on the label (CDC Infant Formula Preparation and Storage, Preparation)."
+        },
+        {
+          "text": "Step 11, medium: The discard rule misses opened formula held at exactly 40°F (4°C) for more than two hours during a shorter outage. FoodSafety.gov, Refrigerated Food and Power Outages, Baby formula, opened.",
+          "resolution": "Step 11 and speech now discard opened formula held exactly at the threshold for more than two hours (FoodSafety.gov, Baby formula, opened). The CDC rules for warmer temperatures and longer outages still apply."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ae72bac2c28f488",
+      "findings": [
+        {
+          "text": "Step 6, high: The instruction to check only the next step before mixing can lead caregivers of other infants to mix powder immediately after boiling. Their room-temperature cooling instruction appears only in Step 8 (CDC Infant Formula Preparation and Storage, Extra steps in an emergency).",
+          "resolution": "Step 6 now directs readers to both temperature instructions and explicitly requires room-temperature cooling before mixing for infants outside the higher-risk group (CDC, Extra steps in an emergency and Extra precautions for some infants)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f60b0554eb0159c",
+      "findings": [
+        {
+          "text": "Step 4, high: Both languages require discarding food after floodwater exposure but omit suspected exposure. CDC Special Considerations, 'Water safety considerations', requires discarding food that may have contacted flood or storm water.",
+          "resolution": "Step 4 now discards food on suspected flood or storm water exposure (CDC Special Considerations, Water safety considerations)."
+        },
+        {
+          "text": "Step 5, medium: Opened powder storage instructions omit keeping it tightly closed in a cool, dry place and avoiding refrigeration. CDC Infant Formula Preparation and Storage, 'Use quickly or store safely', explicitly requires these precautions.",
+          "resolution": "Step 5 now keeps opened powder tightly closed, cool, dry and out of the refrigerator (CDC Infant Formula Preparation and Storage, Use quickly or store safely)."
+        },
+        {
+          "text": "Step 6, high: The boiling instructions omit checking local advisories before treating tap water. A caregiver could boil and use water under a do-not-use advisory caused by germs. CDC 'Formula feeding' requires checking local advice, and CDC 'Do not use water advisory' prohibits all tap water use.",
+          "resolution": "Step 1 now links to tap-water-notice and prohibits contact under a do-not-use advisory. Step 6 checks local restrictions before boiling (CDC, Formula feeding and Do not use water advisory)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d55a1726e321025e",
+      "findings": []
     }
   ],
   "decision": null

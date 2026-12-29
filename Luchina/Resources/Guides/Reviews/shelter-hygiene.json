@@ -1,0 +1,35 @@
+{
+  "content": "43254c7aacbef3f1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7d849c36adddbb50",
+      "findings": [
+        {
+          "text": "Step 3, medium: Omits frequent handwashing and washing after coughing, sneezing or blowing the nose, important in crowded accommodation (shelter, Protect your health and avoid germs; cdchandwash, Key times to wash hands).",
+          "resolution": "Corrected. Step 3 now calls for frequent washing, including after coughing, sneezing and blowing the nose, as specified in CDC Key times to wash hands."
+        },
+        {
+          "text": "Step 4, medium: Omits covering all hand surfaces and supervising young children to prevent sanitizer ingestion (cdcsanit, How it works and Dos).",
+          "resolution": "Corrected. Step 4 starts with the child swallowing precaution and specifies rubbing all surfaces until dry, in line with CDC Dos and How it works."
+        },
+        {
+          "text": "Step 5, medium: Omits cleaning dirty surfaces before disinfection, maintaining wet contact for the labelled duration and washing hands immediately afterwards (clean, How to disinfect safely, During use and After use).",
+          "resolution": "Corrected. Step 5 requires prior cleaning, protection, ventilation, wet contact for the time on the label and immediate handwashing, as in CDC How to disinfect safely."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "43254c7aacbef3f1",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "spigot.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "beready_water": {
       "title": "Water supply interruptions or outages",
@@ -14,7 +14,7 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "waterready": {
@@ -32,17 +32,8 @@
       "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
       "region": "US",
       "published": "2025-06-25",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
-    },
-    "dohwater": {
-      "title": "Water Sources",
-      "publisher": "Washington State Department of Health",
-      "url": "https://doh.wa.gov/tsz/node/6453",
-      "region": "US",
-      "published": "2012-07-01",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdcwatersafe": {
       "title": "How to Make Water Safe in an Emergency",
@@ -50,7 +41,7 @@
       "url": "https://www.cdc.gov/water-emergency/about/index.html",
       "region": "US",
       "published": "2026-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "dohtoilet": {
@@ -61,6 +52,78 @@
       "published": "2026-12-26",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "algae": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "sewer": {
+      "title": "Sewer",
+      "publisher": "City of Sunnyvale",
+      "url": "https://www.sunnyvale.ca.gov/homes-streets-and-property/water-and-sewer/sewer",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nj": {
+      "title": "Guidance for Draining and Flushing Your Water Heater",
+      "publisher": "New Jersey Department of Health",
+      "url": "https://www.nj.gov/health/cd/documents/topics/legion/legionella_water_heater_guidance.pdf",
+      "region": "US",
+      "published": "2024-07-18",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "special": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
+      "region": "US",
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -79,26 +142,49 @@
   "steps": [
     {
       "text": {
-        "en": "Find out from your water company or local officials when the water returns and where you can collect water.",
-        "ru": "Узнайте в водоканале или у местных властей, когда дадут воду и где её можно набрать."
+        "en": "Check local water warnings first. Ask the supplier when water will return, where to collect safe water and whether to close your main inlet valve.",
+        "ru": "Сначала проверьте предупреждения о воде. Спросите в водоканале, когда дадут воду, где взять безопасную воду и нужно ли перекрыть её подачу в дом."
       },
       "support": [
         {
           "source": "beready_water",
           "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Pay attention to reports from local officials"
         }
+      ],
+      "links": [
+        "tap-water-notice"
       ]
     },
     {
       "text": {
-        "en": "Use bottled water and other safe water only for drinking, cooking and washing hands.",
-        "ru": "Бутилированную и другую безопасную воду тратьте только на питьё, готовку и мытьё рук."
+        "en": "Reserve bottled or known safe water for drinking, meals, hands, teeth and dishes. Do not use it for flushing. Continue breastfeeding. For babies who take formula, prefer ready-to-feed liquid formula. Never add water to it.",
+        "ru": "Берегите бутилированную или заведомо безопасную воду для питья, еды, мытья рук и посуды, чистки зубов. Не тратьте её на смыв. Продолжайте кормить грудью. Если ребёнок получает смесь, лучше взять готовую жидкую. Не добавляйте в неё воду."
       },
       "support": [
         {
           "source": "beready_water",
           "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        },
+        {
+          "source": "special",
+          "passage": "Transporting infant formula and supplies"
+        },
+        {
+          "source": "special",
+          "passage": "Evacuation considerations"
         }
+      ],
+      "links": [
+        "water-uses",
+        "water-transport"
       ]
     },
     {
@@ -115,56 +201,71 @@
     },
     {
       "text": {
-        "en": "Look for clean water at home: ice cubes made from clean water, liquid from canned fruit and vegetables, water in the tank of a tap water heater.",
-        "ru": "Поищите чистую воду дома. Подойдут лёд из чистой воды, жидкость из банок с консервированными фруктами и овощами, вода из бака водонагревателя (бойлера)."
+        "en": "If your supply runs low, use ice made from safe water before the incident, or liquid from intact cans of fruit or vegetables. Avoid anything touched by floodwater.",
+        "ru": "Если запас кончается, подойдут лёд из безопасной воды, сделанный до аварии, и жидкость из целых банок с фруктами или овощами. Не берите то, чего коснулась паводковая вода."
       },
       "support": [
         {
           "source": "cdcfindwater",
           "passage": "Inside the home"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Before you drain the water heater, turn off its electricity or gas. Drain the water into a clean container that never had chemicals in it. If you use a hose, boil the water as the card “Make water safer” shows.",
-        "ru": "Прежде чем сливать воду из водонагревателя, отключите его от электричества или газа. Сливайте воду в чистую ёмкость, в которой никогда не было химии. Если сливали через шланг, прокипятите воду, как сказано в карточке «Как сделать воду безопаснее»."
+        "en": "Suspect a gas leak? Avoid switches and sparks. Leave and call for help from safety. Never touch switches while standing in water. Never drain a heating system. For a tank that supplies hot taps, follow “Emergency water from a water heater”. Do not drain until electricity and gas are off and the water is cold.",
+        "ru": "Подозреваете утечку газа? Не трогайте выключатели, избегайте искр. Выйдите и вызовите помощь снаружи. Стоя в воде, не трогайте выключатели. Не сливайте воду из отопления. Для бака горячей воды см. «Аварийный запас воды из бойлера». До слива нужно отключить питание и газ и полностью остудить воду."
       },
       "support": [
         {
-          "source": "dohwater",
-          "passage": "What are some alternative sources of water inside your home?"
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "nj",
+          "passage": "Shut off the power and let stored water cool"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your home"
         }
+      ],
+      "links": [
+        "heater-water"
       ]
     },
     {
       "text": {
-        "en": "Never use water from radiators or from the boiler of the heating system, not even for washing.",
-        "ru": "Никогда не берите воду из батарей и отопительного котла, даже для мытья."
+        "en": "If you suspect fuel, chemicals, radioactive contamination or an algal bloom, do not use the water. Boiling cannot make it safe. Get water from another source.",
+        "ru": "При подозрении на топливо, химикаты, радиоактивное загрязнение или цветение не используйте воду. Кипячение не поможет. Найдите другой источник."
       },
       "support": [
         {
           "source": "cdcwatersafe",
-          "passage": "Overview"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "You can also use water from the toilet tank, not from the bowl, if it is clear and no toilet cleaner was in the tank.",
-        "ru": "Можно взять воду и из бачка унитаза (не из чаши), если она прозрачная и в бачок не клали чистящее средство."
-      },
-      "support": [
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
         {
-          "source": "cdcfindwater",
-          "passage": "Inside the home"
+          "source": "algae",
+          "passage": "Do not boil water containing toxins"
         }
+      ],
+      "links": [
+        "chemical-water",
+        "algae-water"
       ]
     },
     {
       "text": {
-        "en": "Use rainwater and water from a river, a lake or a spring to drink, cook or wash only after the treatment on the card “Make water safer”. Do not take water that is dark, smells or has solid material in it. If fuel or chemicals may be in the water, do not use it for anything: treatment does not help.",
-        "ru": "Дождевую воду и воду из реки, озера или родника берите для питья, готовки и мытья только после обработки, как в карточке «Как сделать воду безопаснее». Не берите тёмную воду, воду с запахом или с твёрдыми частицами. Если в воду могли попасть топливо или химия, не используйте её ни для чего: обработка не поможет."
+        "en": "For germs only, treat water from a river, lake or spring before drinking, cooking or washing. See the card “Make water safer”. Never drink from a rain barrel.",
+        "ru": "Если опасность только в микробах, перед питьём, готовкой и мытьём обработайте воду из реки, озера или родника по карточке «Как сделать воду безопаснее». Не пейте воду из бочки для сбора дождя."
       },
       "support": [
         {
@@ -172,37 +273,66 @@
           "passage": "Outside the home"
         },
         {
-          "source": "dohwater",
-          "passage": "What are water sources to be avoided?"
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
         }
+      ],
+      "links": [
+        "safer-water"
       ]
     },
     {
       "text": {
-        "en": "Do not drink water from a swimming pool. You can use it to clean and to wash.",
-        "ru": "Не пейте воду из бассейна. Она годится только для уборки и мытья."
+        "en": "Reserve uncontaminated pool water for household cleaning. Never use it for drinking, food, dishes, teeth, wounds or baby care.",
+        "ru": "Незагрязнённую воду из бассейна оставьте для уборки. Не берите её для питья, еды, мытья посуды, чистки зубов, промывания ран или ухода за младенцем."
       },
       "support": [
         {
           "source": "cdcfindwater",
           "passage": "Inside the home"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wound care"
         }
       ]
     },
     {
       "text": {
-        "en": "For the toilet, use the card “Toilet without running water”. For a baby, use the card “Feed an infant without safe water”.",
-        "ru": "Если не работает туалет, действуйте по карточке «Туалет без воды». Если дома младенец, действуйте по карточке «Как кормить младенца без безопасной воды»."
+        "en": "If the sewer may be blocked or sewage backs up, stop using all drains, including toilets, sinks, showers and laundry. Call the sewer service. Wait for clearance before using them again.",
+        "ru": "При возможном засоре или обратном токе стоков прекратите любой слив воды. Не смывайте унитаз, не пользуйтесь раковиной, душем и стиральной машиной. Вызовите аварийную службу канализации и дождитесь разрешения."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "If my toilet does not work"
+        },
+        {
+          "source": "sewer",
+          "passage": "Sewer backups"
+        }
+      ],
+      "links": [
+        "toilet-without-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "For an infant on formula, prefer ready-to-feed liquid formula. See the card “Feed an infant without safe water”.",
+        "ru": "Если ребёнок на смеси, по возможности берите готовую жидкую смесь. См. карточку «Как кормить младенца без безопасной воды»."
       },
       "support": [
         {
           "source": "beready_water",
           "passage": "Actions to take during a water outage"
-        },
-        {
-          "source": "dohtoilet",
-          "passage": "If my toilet doesn't work, how do I go to the bathroom?"
         }
+      ],
+      "links": [
+        "infant-feeding"
       ]
     },
     {
@@ -219,8 +349,8 @@
     },
     {
       "text": {
-        "en": "When the water returns and has a colour, run the cold tap for a while. If the colour stays, ask the water company. Before you drink it, ask if the water is safe.",
-        "ru": "Если после включения идёт вода с необычным цветом, откройте холодный кран и дайте ей стечь. Если цвет не пропал, обратитесь в водоканал. Прежде чем пить, узнайте, безопасна ли вода."
+        "en": "When water returns, check any restrictions before you use it. Follow the instructions from the water supplier. Clear water alone does not prove it is safe.",
+        "ru": "Когда воду дадут, перед использованием уточните ограничения. Выполните указания водоканала. Прозрачность сама по себе не доказывает безопасность воды."
       },
       "support": [
         {
@@ -228,9 +358,16 @@
           "passage": "Actions to take after a water outage"
         },
         {
-          "source": "cdcwatersafe",
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "algae",
           "passage": "Overview"
         }
+      ],
+      "links": [
+        "water-restored"
       ]
     }
   ]

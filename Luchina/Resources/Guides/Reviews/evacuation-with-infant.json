@@ -1,0 +1,59 @@
+{
+  "content": "6722812711a1ae50",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "703b197b2f7f5e78",
+      "findings": [
+        {
+          "text": "Step 3 (sling): Both languages omit keeping carrier material off the baby's head and restricting back carriers to older babies with adequate head and back control, typically around six months. The card explicitly covers newborns.",
+          "resolution": "Step 3 is now explicitly for a front carrier or sling. It keeps fabric off the head and does not advise carrying a newborn on the back."
+        },
+        {
+          "text": "Step 5 (feeding): Hand hygiene is specified only before feeding. It is also required before preparing formula. The card omits the fallback of hand sanitizer containing at least 60% alcohol when soap and safe water are unavailable.",
+          "resolution": "Step 5 now includes both handwashing occasions and the CDC minimum alcohol content when washing is impossible."
+        },
+        {
+          "text": "Step 6 (feeding, kit): The powdered-formula branch omits checking local drinking-water advisories, preferring bottled water when tap water is unsafe, and taking extra precautions for infants under two months, premature infants and those with weakened immunity.",
+          "resolution": "Step 6 now lists vulnerable groups, prioritizes ready-to-feed formula and adds local alerts and the CDC preference for bottled water when powder must be used."
+        },
+        {
+          "text": "Step 7 (feeding): Both languages omit discarding bottle nipples and pacifiers that contacted floodwater. The general washing instruction could lead caregivers to reuse them.",
+          "resolution": "Step 7 now requires disposal of teats and pacifiers exposed to floodwater before the washing instructions."
+        },
+        {
+          "text": "Steps 5 and 8 (special): The card covers freshly expressed milk only and omits transport rules for previously frozen milk. Refreezing is permitted if ice crystals remain. Fully thawed milk must stay cold and be used within 24 hours of complete thawing.",
+          "resolution": "Steps 8 and 9 separate fresh and frozen milk, including CDC checks for ice crystals and the time limit from complete thawing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6722812711a1ae50",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6722812711a1ae50",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6722812711a1ae50",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

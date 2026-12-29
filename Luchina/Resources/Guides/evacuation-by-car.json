@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "evacuation-by-car",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nj": {
+      "title": "Evacuation",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan-prepare/evacuation.shtml",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ev": {
+      "title": "Staying Safe with Electric Vehicles",
+      "publisher": "Hillsborough County",
+      "url": "https://hcfl.gov/residents/sustainability-and-green/green-hillsborough/staying-safe-with-electric-vehicles",
+      "region": "US",
+      "published": "2026-12-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "buckle": {
+      "title": "Seat Belts",
+      "publisher": "National Highway Traffic Safety Administration",
+      "url": "https://www.nhtsa.gov/vehicle-safety/seat-belts",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcpets": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kitready": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "Useful Tips",
+      "publisher": "Public Safety Command Center of Georgia",
+      "url": "https://112.gov.ge/?lang=en&page_id=3216",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nws": {
+      "title": "During a Flood",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuation by car",
+    "ru": "Эвакуация на автомобиле"
+  },
+  "scope": {
+    "en": "When it is safe to leave by road.",
+    "ru": "Если можно безопасно выехать по дороге."
+  },
+  "terms": {
+    "en": "car driving family fuel charge battery electric vehicle passengers evacuation traffic",
+    "ru": "эвакуация автомобилем машина водитель дорога пассажир топливо бензин заправка зарядка электромобиль"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check the current official route. Do not delay urgent evacuation to pack or refuel.",
+        "ru": "Уточните текущий маршрут по указаниям властей. При срочной эвакуации не тратьте время на сборы и заправку."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never drive or charge a flooded electric car. Check fuel or battery range without relying on pumps or chargers. If you cannot reach safety by car, ask about evacuation transport.",
+        "ru": "Если электромобиль был затоплен, не ездите на нём и не заряжайте его. Проверьте запас хода без расчёта на заправки и зарядные станции. Если на машине не добраться до безопасного места, узнайте о транспорте для эвакуации."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "ev",
+          "passage": "Evacuating in an EV"
+        },
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "ev",
+          "passage": "EVs and flooding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Buckle up everyone. Use the right restraint for each child. Secure pets in carriers or car harnesses. Check where pets can stay only if it will not delay departure.",
+        "ru": "Пристегнитесь и проверьте ремни пассажиров. Для каждого ребёнка используйте подходящее удерживающее устройство. Закрепите переноски или используйте автомобильные шлейки для животных. Уточняйте, где примут питомцев, только если это не задержит выезд."
+      },
+      "support": [
+        {
+          "source": "buckle",
+          "passage": "Overview"
+        },
+        {
+          "source": "buckle",
+          "passage": "Seat belt safety for children and pregnant women"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Steps to take before an emergency"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Make a plan"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If ready, take water, food, medicines, phone and charger. Leave promptly on the official route. Ask a passenger to monitor alerts.",
+        "ru": "Если всё готово, возьмите воду, еду, лекарства, телефон и зарядку. Сразу выезжайте по официальному маршруту. Попросите пассажира следить за оповещениями."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        },
+        {
+          "source": "ge",
+          "passage": "In case of frequent threat of flood"
+        },
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not drive through floodwater, past a barrier or over damaged bridges. Stay away from fallen wires. Follow the official detour.",
+        "ru": "Не въезжайте в паводковую воду, не объезжайте заграждения и не выезжайте на повреждённые мосты. Держитесь подальше от упавших проводов. Следуйте официальному объезду."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        }
+      ]
+    }
+  ]
+}
