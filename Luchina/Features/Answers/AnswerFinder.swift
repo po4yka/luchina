@@ -112,7 +112,9 @@ final class AnswerFinder {
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
-            return (result, Self.steps(Guide.catalog(app, library: library), app), certain, best)
+            // A word in a surveillance warning is not a reason to show that warning for an unrelated question.
+            let candidates = Guide.catalog(app, library: library).filter { $0.digitalSection == nil || $0.id == best }
+            return (result, Self.steps(candidates, app), certain, best)
         }.value
         guard number == self.number else { return }
         var next = found.0
@@ -171,7 +173,7 @@ final class AnswerFinder {
             let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
             // Never present a treatment quantity without the source exclusions or the applicable warning.
             // Match the whole water guide but open it at the first decision.
-            let startAtBeginning = guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
+            let startAtBeginning = guide.digitalSection != nil || guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
             let entries = startAtBeginning ? guide.steps.prefix(1) : guide.steps[...]
             let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
             return entries.enumerated().map { index, step in

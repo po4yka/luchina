@@ -360,7 +360,8 @@ enum DigitalSection: String, CaseIterable, Decodable {
     static func related(to id: String, in catalog: [Guide]) -> [Guide] {
         guard let group = sections[id] else { return [] }
         let links: [String: [String]] = [
-            "hidden-tracker": ["being-followed", "digital-evidence"],
+            "hidden-tracker": ["phone-surveillance", "being-followed", "digital-evidence"],
+            "location-sharing": ["safe-location-sharing", "leaving-safely-online"],
             "phone-surveillance": ["known-passcode", "leaving-safely-online", "digital-evidence"],
             "leaving-safely-online": ["danger-at-home", "phone-surveillance", "location-sharing"],
             "digital-evidence": ["phone-surveillance", "intimate-image-threats"],
@@ -373,8 +374,10 @@ enum DigitalSection: String, CaseIterable, Decodable {
             "intimate-images-shared": ["digital-evidence"],
             "doxxing": ["digital-evidence", "being-followed"],
         ]
-        return catalog.filter {
-            $0.id != id && ($0.digitalSection == group || links[id]?.contains($0.id) == true)
+        let targets = links[id] ?? []
+        let direct = targets.compactMap { target in catalog.first { $0.id == target && $0.id != id } }
+        return direct + catalog.filter {
+            $0.id != id && $0.digitalSection == group && !targets.contains($0.id)
         }
     }
 }

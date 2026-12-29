@@ -93,6 +93,7 @@ struct GuideBrowser: View {
         Section {
             rowTitle(label.title, symbol: label.symbol)
                 .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .accessibilityAddTraits(.isHeader)
             if app.guides.language != app.language {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)

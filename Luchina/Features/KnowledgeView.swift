@@ -392,6 +392,7 @@ struct DiscreetCloseButton: View {
             dismissDiscreetScreens()
         } label: {
             Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark")
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .frame(maxWidth: .infinity, minHeight: 32)
         }
         .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
@@ -541,7 +542,7 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+                    if step == 0 && !digital { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
                     if let choice = guide.steps[place.path.lowerBound].choice {
                         Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
                     }
@@ -557,7 +558,7 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || digital { scope }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -639,9 +640,9 @@ struct GuideView: View {
                     }
                 }
             }
+            if digital { digitalLinks }
             HelplineSection(guide: guide.id)
             if digital {
-                digitalLinks
                 Section {
                     VStack(alignment: .leading, spacing: 4) { sourceLinks }.font(.footnote)
                 }

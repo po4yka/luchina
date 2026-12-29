@@ -51,7 +51,8 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         let search = GuideSearch(app(language), library: complete)
         for id in DigitalSection.sections.keys {
             let guide = try #require(complete.guides.first { $0.id == id })
-            let query = SearchTerms.bundled[id]?[language.rawValue]?.names ?? guide.title[language.rawValue]
+            let words = SearchTerms.bundled[id]?[language.rawValue]
+            let query = words?.names ?? words?.terms ?? guide.title[language.rawValue]
             let text = try #require(query)
             let results = search.find(text).prefix(3).map(\.id)
             #expect(results.contains(id), "\(text) → \(results)")
