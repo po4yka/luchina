@@ -31,6 +31,8 @@ final class DiscreetFlowTests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.appears() && field.becomesHittable(timeout: 6))
         field.tap()
+        // A slow simulator can lose the first tap.
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { field.tap() }
         // Text that comes while the keyboard still opens can leave a keyboard without a field on the screen.
         Thread.sleep(forTimeInterval: 2)
         field.typeText(word)
