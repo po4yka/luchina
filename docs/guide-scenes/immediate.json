@@ -42,7 +42,7 @@
   },
   "battery-fire": {
     "version": 1,
-    "content": "b1cdd893e758725d",
+    "content": "0e212b0851e93c03",
     "steps": [
       ["equipment", "The exit marker moves away from a smoking battery. The device stays in place.", "Follow the marker through the opening without a hand or tool approaching the battery."],
       ["decision", "Fire may return after the visible flames stop.", "Text first. Find the call from outside even when there is no more smoke."],
@@ -122,7 +122,7 @@
   },
   "clothes-on-fire": {
     "version": 1,
-    "content": "756c734f8ea0406f",
+    "content": "7157165bd71366f1",
     "steps": [
       ["body", "A single motion stops the stride, lowers the body with the face covered and rolls from side to side.", "Pause during both turns. Check both hands and the flame marker. No second step starts the roll."],
       ["decision", "Another person cannot roll.", "Text first. Check the condition for helping safely and the emergency call. Do not show a second person approaching an active fire."],
@@ -295,7 +295,7 @@
   },
   "home-fire": {
     "version": 1,
-    "content": "de90efc078cbc83b",
+    "content": "5cc3ca7ce8c88492",
     "steps": [
       ["decision", "Everyone needs a safe way out.", "Text first. Keep the warning to sleepers, the exit and the blocked route in the first decision."],
       ["hand", "The back of the hand checks the panel and then the handle. Smoke appears at different times.", "Check both contacts. Smoke around the closed door keeps it shut. Smoke seen after opening causes immediate closure."],
@@ -426,7 +426,7 @@
   },
   "trapped-by-fire": {
     "version": 1,
-    "content": "5dceb4bff38171f6",
+    "content": "56a30bae2aa1a02e",
     "steps": [
       ["decision", "Every exit is blocked by smoke or fire.", "Text first. Find the closed room, immediate call and exact location report."],
       ["home", "A closed door separates the room from the fire. A towel covers the bottom gap.", "Pause after the latch stops. The towel meets the floor and covers the full width of the gap."],
@@ -744,16 +744,18 @@
   },
   "wildfire-near-home": {
     "version": 1,
-    "content": "b36e23b90b1116f6",
+    "content": "55dc2c87d3ddc034",
     "steps": [
       ["terrain", "The household and pet start to leave as soon as the route is available.", "Move the bag out of reach. Check that the start time does not change."],
       ["communication", "An official notice identifies an open shelter while a phone charges.", "Withdraw the notice. The shelter loses its check mark. The example cannot confirm a real opening."],
-      ["decision", "A wildfire blocks the route.", "Text first. Compare shelter in a building with a vehicle and open ground. Keep details in the trapped wildfire guide."]
+      ["decision", "A wildfire blocks the exit from a building.", "Text first. Check the evacuation and trapped branches if the building catches fire."],
+      ["decision", "A wildfire surrounds a car.", "Text first. Check that staying inside depends on the car remaining safe."],
+      ["decision", "A wildfire cuts off a person on foot.", "Text first. Verify that open ground is a last resort."]
     ]
   },
   "battery-warning": {
     "version": 1,
-    "content": "cb815cffb32e6d17",
+    "content": "c1ccbdfbd815db61",
     "steps": [
       ["decision", "Smoke, flames and warning signs have different responses.", "Text first. Check that immediate evacuation and the call take priority for smoke or fire."],
       ["decision", "A battery begins to smoke or burn.", "Text first. Find the immediate exit and blocked route instructions."],
@@ -764,7 +766,7 @@
   },
   "electrical-fire": {
     "version": 1,
-    "content": "94288be957fe7a6c",
+    "content": "c99921e4a87e17a0",
     "steps": [
       ["decision", "Electrical equipment smokes or burns.", "Text first. Check that the instruction rules out water and does not require approaching the equipment."],
       ["decision", "The person has a safe way out.", "Text first. Check that switching off the mains never delays the exit and that a warm door stays closed."],
@@ -776,17 +778,17 @@
   },
   "oven-fire": {
     "version": 1,
-    "content": "16ce93656967dfff",
+    "content": "6b3d7d83f11d6332",
     "steps": [
       ["equipment", "The front pane shows a fire inside the oven while the person leaves.", "Check the handle, hinges and pane throughout. The door stays closed."],
+      ["decision", "A closed door is on the escape route.", "Text first. Check when to keep it closed and try another exit. The appliance door stays shut throughout."],
       ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
-      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."],
-      ["decision", "A closed door is on the escape route.", "Text first. Check when to keep it closed and try another exit. The appliance door stays shut throughout."]
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
     ]
   },
   "public-building-fire": {
     "version": 1,
-    "content": "810211b5d9fef047",
+    "content": "cd33830ced079506",
     "steps": [
       ["decision", "A public building sounds its alarm.", "Text first. Find the building plan, announcements and the safe exit signs."],
       ["decision", "The route to an exit may change.", "Text first. Check when to take a different route and what to leave behind."],
@@ -797,7 +799,7 @@
   },
   "smoke-inhalation": {
     "version": 1,
-    "content": "3e61c8eff68c0033",
+    "content": "b2b164f5f4228b8b",
     "steps": [
       ["decision", "A person has breathed fire smoke.", "Text first. Locate safe fresh air and the criteria for an immediate call. Do not send a rescuer into smoke."],
       ["decision", "A person does not respond.", "Text first. Find the call and breathing check. No diagram can confirm normal breathing."],
@@ -807,7 +809,7 @@
   },
   "stairwell-smoke": {
     "version": 1,
-    "content": "9b451f6aa53dab12",
+    "content": "29ed66f3f23a88ec",
     "steps": [
       ["decision", "Smoke or a fire is outside the flat.", "Text first. Check that the first decision keeps people out of smoke."],
       ["decision", "The building has a plan to stay in place.", "Text first. Find both the plan requirement and the condition that the flat is safe."],
@@ -826,7 +828,7 @@
   },
   "wildfire-trapped": {
     "version": 1,
-    "content": "28d1030058c618e7",
+    "content": "eac94ea0acc7c0ba",
     "steps": [
       ["decision", "A wildfire cuts off evacuation.", "Text first. Check the options in order of safe access. Do not show a route through flames."],
       ["home", "The windows of one closed house light up as its occupants report their location.", "Identify the house without opening a window. The light does not confirm rescue."],

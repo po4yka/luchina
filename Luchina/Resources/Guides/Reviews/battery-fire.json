@@ -1,5 +1,5 @@
 {
-  "content": "b1cdd893e758725d",
+  "content": "0e212b0851e93c03",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -377,6 +377,19 @@
         {
           "text": "Step 1 scope, especially in Russian, can exclude a battery that has stopped smoking or burning. Explicitly include recent smoke or flames and require an emergency call even if they have stopped, before the branch choices, because the battery can reignite (nsw L43).",
           "resolution": "The scope now includes recent smoke or flames. The opening instruction requires an emergency call even after these signs disappear and explains the possibility of reignition. See Fire and Rescue NSW, If overheating."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b1cdd893e758725d",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy spoken scope delays the first evacuation command during a potentially rapidly developing fire. NSW L17 and L22 and Scottish Fire and Rescue L75–79 prioritise immediate evacuation. Shorten the scope and retain the extinguished-fire qualification in the action text.",
+          "resolution": "The first spoken sentence is shorter. Step 1 still requires the call after smoke or fire stops, as in NSW."
         }
       ]
     }

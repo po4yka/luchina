@@ -1,5 +1,5 @@
 {
-  "content": "5dceb4bff38171f6",
+  "content": "56a30bae2aa1a02e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -329,6 +329,23 @@
         {
           "text": "Step 1: Neither language tells everyone to gather in the safest room. The no-call branch also bypasses the instruction to keep children nearby. Scottish Fire and Rescue L115–116 and Leicestershire L80 require gathering everyone. Add this before the call choices.",
           "resolution": "The reader gathers everyone nearby and keeps children with them before either call path, as in High and Escapeplan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5dceb4bff38171f6",
+      "findings": [
+        {
+          "text": "Step 1 gives room-based instructions and a lengthy call checklist before addressing people still exposed in a smoky corridor or stairwell. Cheshire L82 and L105 and Ready.gov fires support staying low and reaching safe shelter. Put the location-dependent action first and move detailed reporting to the call branch.",
+          "resolution": "Step 1 starts with the exposed corridor and stairs case from Cheshire. It keeps the call and the exact location. Step 2 lists the details to give the operator as in High rise."
+        },
+        {
+          "text": "Step 1 in English checks the handle but only explicitly prohibits opening warm or smoke-leaking doors. Ready.gov fires says heat in either the handle or door is sufficient. State this explicitly, as the Russian version does.",
+          "resolution": "Step 1 now requires the door to stay closed if the handle alone is warm, as in During a Fire."
         }
       ]
     }

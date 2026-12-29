@@ -912,10 +912,12 @@ extension XCUIApplication {
     }
 
     /// Scrolls down until a tap can reach the element.
-    func reach(_ element: XCUIElement) -> Bool {
+    func reach(_ element: XCUIElement, shortDrags: Bool = false) -> Bool {
         _ = element.appears(timeout: 4)
         for swipes in 0 ... 12 {
-            if swipes > 0 { scrollDown() }
+            if swipes > 0 {
+                if shortDrags { dragUp() } else { scrollDown() }
+            }
             // The list still moves after XCTest reports that the app is idle.
             let end = Date(timeIntervalSinceNow: 5)
             var frame = CGRect.null

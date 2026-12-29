@@ -76,8 +76,8 @@
     "ru": "Горит одежда"
   },
   "scope": {
-    "en": "For you or someone else in burning clothes.",
-    "ru": "Когда одежда горит на вас или другом человеке."
+    "en": "Clothes on fire.",
+    "ru": "Горит одежда."
   },
   "terms": {
     "en": "clothes fire burning person stop drop roll flames jacket sleeve child blanket",
@@ -86,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "If your clothes catch fire, stop. Do not run. Drop to the ground. Cover your face with your hands. Roll until the flames go out.\nShout these steps to anyone on fire. If you or they cannot roll, smother the flames with a blanket if safe. Ask someone to call the fire service now. Alone? Call as soon as safe.\nOnce the flames are out, get everyone out of the burning building by a safe exit. If trapped, shut the door and call now.",
-        "ru": "Если на вас горит одежда, остановитесь. Не бегите. Лягте на землю или на пол. Закройте лицо руками. Перекатывайтесь, пока огонь не погаснет.\nЕсли горит другой человек, крикните ему, что делать. Если вы или он не можете перекатываться, накройте пламя одеялом, если это безопасно. Попросите сразу вызвать пожарных. Если вы одни, звоните, как только это безопасно.\nКак только огонь на одежде погаснет, выведите всех из горящего здания безопасным путём. Если выход отрезан, закройте дверь и звоните сразу."
+        "en": "Stop! Shout these steps to anyone on fire. Do not run. Drop to the ground. Cover your face with your hands. Roll until the flames go out.\nIf you or they cannot roll, smother the flames with a blanket if safe. Ask someone to call the fire service now. Alone? Call as soon as safe.\nOnce the flames are out, get everyone out of the burning building by a safe exit. If trapped, shut the door and call now.",
+        "ru": "Стойте! Крикните эти указания тому, кто горит. Не бегите. Лягте на землю или на пол. Закройте лицо руками. Перекатывайтесь, пока огонь не погаснет.\nЕсли вы или другой человек не можете перекатываться, накройте пламя одеялом, если это безопасно. Попросите сразу вызвать пожарных. Если вы одни, звоните, как только это безопасно.\nКак только огонь на одежде погаснет, выведите всех из горящего здания безопасным путём. Если выход отрезан, закройте дверь и звоните сразу."
       },
       "support": [
         {
@@ -226,8 +226,8 @@
     },
     {
       "text": {
-        "en": "If you cannot get out, gather everyone in a room with a window if possible. Close the door. Call the emergency number now. Report your location, the blocked exit and any burns.\nCover vents and door gaps with cloth. Signal from the window. Do not jump.\nOnce safe, immediately cool burns under cool running water for {cooling} minutes. Keep the rest of the person warm. Get urgent medical help.",
-        "ru": "Если выйти нельзя, соберитесь по возможности в комнате с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и есть ли ожоги.\nЗакройте тканью вентиляционные отверстия и щели у двери. Подайте сигнал из окна. Не прыгайте.\nКак только окажетесь в безопасности, сразу охлаждайте ожоги прохладной проточной водой {cooling} минут. Остальное тело держите в тепле. Срочно обратитесь за медицинской помощью."
+        "en": "If you cannot get out, gather everyone in a room with a window if possible. Close the door. Call the emergency number now. Report your location, the blocked exit and any burns.\nCover vents and door gaps with cloth. Signal from the window. Do not jump.\nOnce safe, immediately cool burns under cool running water for {cooling} minutes. No running water? Use cool bottled water or a wet towel. Leave anything stuck to the burn in place. Keep the rest of the person warm. Get urgent medical help.",
+        "ru": "Если выйти нельзя, соберитесь по возможности в комнате с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и есть ли ожоги.\nЗакройте тканью вентиляционные отверстия и щели у двери. Подайте сигнал из окна. Не прыгайте.\nКак только окажетесь в безопасности, сразу охлаждайте ожоги прохладной проточной водой {cooling} минут. Нет проточной воды? Используйте прохладную воду из бутылки или мокрое полотенце. Не отрывайте ничего прилипшего. Остальное тело держите в тепле. Срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -241,6 +241,10 @@
         {
           "source": "cool",
           "passage": "What should I do if my clothing catches fire?"
+        },
+        {
+          "source": "nhs",
+          "passage": "What to do if you have a burn or scald"
         }
       ],
       "timer": "cooling",

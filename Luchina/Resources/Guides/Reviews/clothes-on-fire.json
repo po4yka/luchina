@@ -1,5 +1,5 @@
 {
-  "content": "756c734f8ea0406f",
+  "content": "7157165bd71366f1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -222,6 +222,23 @@
         {
           "text": "Step 3 requests an emergency call without explicitly requesting urgent medical assistance. The preceding call may have requested firefighters only. Tell callers to report burns and request urgent medical help (cool L206).",
           "resolution": "Step 3 now asks the caller to report the burns and request urgent medical help, alongside immediate cooling. See Buckinghamshire Fire and Rescue, What should I do if my clothing catches fire?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "756c734f8ea0406f",
+      "findings": [
+        {
+          "text": "Step 1: The spoken scope and repeated condition delay stop, drop and roll, while instructions for a bystander come only after the full self-rescue sequence. USFA L171 and Buckinghamshire L201–206 require immediate action. Shorten the opening and direct both audiences to the manoeuvre immediately.",
+          "resolution": "The scope is now a short warning. The first line gives the stop command and prompts a bystander to coach the same sequence. See USFA and Buckinghamshire."
+        },
+        {
+          "text": "Step 4: The trapped branch ends without the alternative cooling methods or warning against removing stuck clothing supplied in step 3. NHS L26–27 supports cool bottled water or a wet towel when running water is unavailable and leaving stuck material in place. Include these precautions once safe.",
+          "resolution": "Step 4 now covers both alternatives and stuck material only after reaching safety, as in NHS, What to do if you have a burn or scald."
         }
       ]
     }

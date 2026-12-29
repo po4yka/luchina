@@ -101,8 +101,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a vehicle burns, stop safely, turn off the engine and get everyone out. If a building burns, leave by a safe exit. On foot, seek a sturdy building or a nonburning car in a clearing if safely accessible. Without shelter, lie face down and cover up where there is little to burn. Once protected, call the emergency number. Report the wildfire and your exact location. Follow instructions and stay on the line until released.",
-        "ru": "Если горит машина, безопасно остановитесь, заглушите двигатель и выведите всех. Из горящего здания уходите безопасным путём. Если вы пешком, укройтесь в прочном здании или в негорящей машине на открытом месте, если до них безопасно добраться. Без укрытия лягте лицом вниз и накройтесь там, где почти нечему гореть. Укрывшись, вызовите спасателей. Сообщите о пожаре и где именно вы. Следуйте указаниям и не кладите трубку без разрешения."
+        "en": "Car not burning? Park clear of vegetation. Shut windows and vents. Cover up and lie on the floor.\nCar burning? Stop safely. Switch off the engine. Get everyone out and at least {metres} metres ({distance} feet) away, clear of traffic. This does not protect you from the wildfire.\nBuilding burning? Escape if safe. Otherwise shelter in a room with a window away from flames. Shut the door and call now.\nOnce protected, call the emergency number and give your location.",
+        "ru": "Машина не горит? Остановитесь вдали от растительности. Закройте окна и приток воздуха. Накройтесь и лягте на пол.\nМашина горит? Безопасно остановитесь. Заглушите двигатель. Выведите всех минимум на {metres} метров ({distance} футов) от машины, подальше от проезжей части. Это не защитит от природного пожара.\nЗдание горит? Выходите, если безопасно. Иначе укройтесь вдали от огня в комнате с окном. Закройте дверь и звоните сразу.\nУкрывшись, вызовите спасателей и назовите точное место."
       },
       "support": [
         {
@@ -169,8 +169,8 @@
         },
         {
           "label": {
-            "en": "The building is on fire",
-            "ru": "Горит само здание"
+            "en": "Building burning, with or without an exit",
+            "ru": "Здание горит, есть выход или он отрезан"
           },
           "step": 6
         }
@@ -294,8 +294,8 @@
     },
     {
       "text": {
-        "en": "If the car catches fire, signal and pull over if quick and safe. Stop safely and switch off the engine. Get everyone out now. Stay at least {metres} metres ({distance} feet) away and clear of traffic. That distance does not protect you from the wildfire. If safe, reach a sturdy building or a nonburning car in a clearing. Without shelter, move to a large area with little to burn. Lie face down and cover up. Call the emergency number or update the operator if you have called. Report both fires and your exact location. Do not open the hood or trunk, fight the fire or return.",
-        "ru": "Если машина загорелась и можно быстро и безопасно съехать на обочину, включите поворотник и съезжайте. Безопасно остановитесь и заглушите двигатель. Сразу выведите всех. Отойдите минимум на {metres} метров ({distance} футов) от машины и подальше от проезжей части. Это расстояние не защитит от природного пожара. Если безопасно, укройтесь в прочном здании или негорящей машине на открытом месте. Без укрытия найдите большой участок, где почти нечему гореть. Лягте лицом вниз и накройтесь. Вызовите экстренную службу. Если уже звонили, сообщите диспетчеру об изменениях. Сообщите об обоих пожарах и назовите точное место. Не открывайте капот и багажник, не тушите и не возвращайтесь."
+        "en": "If the car catches fire, signal and pull over if quick and safe. Stop safely and switch off the engine. Get everyone out now. Stay at least {metres} metres ({distance} feet) away and clear of traffic. That distance does not protect you from the wildfire. If safe, reach a sturdy building or a nonburning car in a clearing. In a building, shut windows and doors without locking them. Stay low away from windows and outer walls. In a nonburning car, shut windows and vents. Cover up with a wool blanket or jacket and lie on the floor. Stay inside while safe until the fire passes. Without shelter, move to a large area with little to burn. Lie face down and cover up. Call the emergency number or update the operator if you have called. Report both fires and your exact location. Do not open the hood or trunk, fight the fire or return.",
+        "ru": "Если машина загорелась и можно быстро и безопасно съехать на обочину, включите поворотник и съезжайте. Безопасно остановитесь и заглушите двигатель. Сразу выведите всех. Отойдите минимум на {metres} метров ({distance} футов) от машины и подальше от проезжей части. Это расстояние не защитит от природного пожара. Если безопасно, укройтесь в прочном здании или негорящей машине на открытом месте. В здании закройте окна и двери, не запирая. Держитесь ниже, подальше от окон и наружных стен. В негорящей машине закройте окна и приток воздуха. Укройтесь шерстяным одеялом или курткой и лягте на пол. Оставайтесь внутри, пока огонь не пройдёт, если там безопасно. Без укрытия найдите большой участок, где почти нечему гореть. Лягте лицом вниз и накройтесь. Вызовите экстренную службу. Если уже звонили, сообщите диспетчеру об изменениях. Сообщите об обоих пожарах и назовите точное место. Не открывайте капот и багажник, не тушите и не возвращайтесь."
       },
       "support": [
         {
@@ -312,7 +312,7 @@
         },
         {
           "source": "cal",
-          "passage": "Tips if trapped, On foot"
+          "passage": "Tips if trapped, in a vehicle, on foot or in a home"
         },
         {
           "source": "uc",

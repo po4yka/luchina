@@ -1,5 +1,5 @@
 {
-  "content": "b36e23b90b1116f6",
+  "content": "55dc2c87d3ddc034",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -613,6 +613,27 @@
         {
           "text": "Step 3 omits monitoring for embers entering the building, allowing an indoor fire to develop unnoticed while occupants shelter. UC L36 specifically calls for watching for embers and addressing spot fires. Add the monitoring instruction and clarify what to do if shelter becomes unsafe.",
           "resolution": "The reader watches for embers and reports a new fire. UC covers embers. The guide does not direct an untrained reader to fight a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b36e23b90b1116f6",
+      "findings": [
+        {
+          "text": "Step 3 tells occupants to alert the operator before leaving a burning building, potentially delaying escape. The cited excerpts do not support that order. Fire Kills L56–62 in the supplied companion evidence directs immediate escape and calling from safety. Reverse the order and add that source.",
+          "resolution": "The burning-building branch now says to leave before calling from safety. Fire Kills supports this order and the separate immediate call when trapped."
+        },
+        {
+          "text": "Step 3 combines three urgent situations in one long terminal step, delaying instructions for people exposed outdoors. CAL FIRE L275–297 separates vehicle, outdoor and home actions. Provide situation-specific choices so readers can reach the relevant protection immediately.",
+          "resolution": "The initial choices now lead directly to three separate CAL FIRE situations, with the relevant protection first."
+        },
+        {
+          "text": "Step 3 does not tell people on foot to seek an accessible sturdy building or a car parked in a clearing before resorting to open ground. CFA L134–148 identifies open exposure as a last resort. Make the shelter priority explicit.",
+          "resolution": "The foot route now gives the CFA shelter options before the open-ground fallback."
         }
       ]
     }

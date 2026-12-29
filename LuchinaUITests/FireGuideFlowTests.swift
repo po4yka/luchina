@@ -125,7 +125,7 @@ final class FireGuideFlowTests: XCTestCase {
             let jump = app.buttons["guide.choices"].firstMatch
             XCTAssertTrue(jump.becomesHittable(timeout: 5), locale)
             jump.tap()
-            let outside = app.buttons["guide.choice.2"].firstMatch
+            let outside = app.buttons["guide.choice.3"].firstMatch
             XCTAssertTrue(outside.becomesHittable(timeout: 5), locale)
             XCTAssertFalse(app.buttons["guide.previous"].exists, locale)
             XCTAssertFalse(next.exists, locale)

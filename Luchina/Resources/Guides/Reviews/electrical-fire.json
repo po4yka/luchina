@@ -1,5 +1,5 @@
 {
-  "content": "94288be957fe7a6c",
+  "content": "c99921e4a87e17a0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -131,6 +131,31 @@
         {
           "text": "Steps 3 and 4 defer ambulance advice for a conscious shock victim with severe breathing or heartbeat abnormalities, a previous blackout or a fall until after other tasks and another choice. Healthdirect lines 40 and 80–85 require an ambulance for these conditions. Give the criteria during the initial emergency call or route immediately to shock assessment.",
           "resolution": "Steps 3 and 4 now include the ambulance criteria from Healthdirect immediately after the check for response and breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94288be957fe7a6c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The scope and long opening instructions delay access to the trapped and electric-shock branches. Fire Kills requires rapid escape and Healthdirect requires immediate assessment once safe. Shorten the opening and move conditional details to the relevant branches.",
+          "resolution": "The shorter opening puts immediate escape and the risk of contact first. The fixed Choices control takes readers to the applicable step without scrolling. Fire Kills and Healthdirect support the order."
+        },
+        {
+          "text": "Step 4 (EN/RU): The ambulance criteria delay instructions to block smoke entry for everyone trapped, including those without an electric shock. Ready.gov and Leicestershire Fire and Rescue advise sealing gaps promptly. Move smoke protection before the extended shock criteria.",
+          "resolution": "The trapped route now covers smoke protection directly after the call and location, before shock criteria, as in During a Fire."
+        },
+        {
+          "text": "Step 4 (EN/RU): The shelter instruction omits gathering everyone in the safe room, risking separation during rescue. Leicestershire and Scottish Fire and Rescue explicitly require this. Tell readers to gather everyone they can safely reach.",
+          "resolution": "The first sentence of step 4 now includes everyone within safe reach, as in Escape Routes and Bedtime Checks."
+        },
+        {
+          "text": "Steps 1–2 → 5 (EN/RU): The direct shock branch bypasses instructions to keep away from the building and report trapped pets. Fire Kills and Ready.gov specify both. Add them to step 5 for those outside, without interrupting first aid.",
+          "resolution": "The direct route now specifies the meeting distance and the report of missing people and pets without stopping first aid. See After you’ve escaped and During a Fire."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "3e61c8eff68c0033",
+  "content": "b2b164f5f4228b8b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -130,6 +130,31 @@
         {
           "text": "Step 3 presents 24–36 hours as the onset window, potentially obscuring earlier deterioration. Say serious symptoms can take up to 24–36 hours to appear (eci, What to expect).",
           "resolution": "Step 3 now explains that serious lung irritation may develop early or with a delay of up to 24–36 hours. The medical assessment and urgent symptom advice precede this warning. See NSW Emergency Care Institute, What to expect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3e61c8eff68c0033",
+      "findings": [
+        {
+          "text": "Step 1: The long spoken introduction places escape precautions after medical instructions, delaying guidance on crawling under smoke and checking doors. Fire Kills L63–67 and Ready.gov require these precautions during escape. Put them before post-escape care and shorten the opening.",
+          "resolution": "The shorter text now puts escape precautions before care in safety. See Fire Kills and During a Fire."
+        },
+        {
+          "text": "Step 2: Telling rescuers to alternate child compressions and breaths without a ratio risks ineffective CPR. PLS L334 and L346 specify 30:2 unless specifically trained in paediatric BLS, then 15:2. Include both ratios.",
+          "resolution": "The two compression counts and breath count now follow the RCUK paediatric basic life support ratios."
+        },
+        {
+          "text": "Step 2: For a child in the recovery position, 'keep checking' leaves potentially dangerous monitoring gaps. PLS L352 requires continuous checks or at least every minute and reopening the airway if breathing or positioning becomes uncertain. State these actions.",
+          "resolution": "The same RCUK section supports continuous observation, turning the child back and reopening the airway when in doubt."
+        },
+        {
+          "text": "Step 3: If a responsive person deteriorates, this terminal branch does not explain that gasping, panting or uncertain breathing requires immediate CPR when unresponsive. ABLS L93–95 and PLS L356 support this distinction. Add the recognition criteria here.",
+          "resolution": "The deterioration path now names gasps, panting and uncertain breathing while preserving the unresponsiveness condition. See RCUK, Recognising cardiac arrest and Paediatric basic life support."
         }
       ]
     }

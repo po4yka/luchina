@@ -1,5 +1,5 @@
 {
-  "content": "810211b5d9fef047",
+  "content": "cd33830ced079506",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -123,6 +123,23 @@
         {
           "text": "Step 5: Calling before moving to a directed floor can delay an ordered relocation. USFA high L162–166 and L171 support prompt movement and calling from safety. Separate the shelter call from the relocation instructions and call immediately if movement is blocked.",
           "resolution": "The relocation instructions now direct the person to move immediately and call from safety, as in High."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "810211b5d9fef047",
+      "findings": [
+        {
+          "text": "Step 2 sends readers whose current route becomes blocked directly to the trapped branch, even if another safe exit exists. Fire Kills escape L23 and Texas exit L39 support alternative routes. Change the button to 'No safe exit' in both languages and direct readers to try another safe exit first.",
+          "resolution": "Step 2 now offers a different safe exit before the no-safe-exit choice. See Fire Kills, Identify escape routes."
+        },
+        {
+          "text": "Step 5 in English checks handles but only explicitly prohibits opening warm or smoke-leaking doors. Ready.gov fires in the enclosed excerpts treats a hot handle alone as sufficient. Specify either door or handle in both languages.",
+          "resolution": "Added Ready.gov, During a Fire, to the sources for steps 2 and 5. A warm handle alone keeps the door closed in both languages."
         }
       ]
     }

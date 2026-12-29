@@ -88,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Gather everyone nearby in a safe room with a window if possible. Keep children with you. Close the door. Call the emergency number now. Report the fire, address, floor, flat, room, total number trapped and what blocks your exit.\n\nIf still on stairs or in a corridor, stay low under smoke. Reach your flat or a safer neighbour’s flat only if safe. Before opening a door, check it and the handle with the back of your hand. Keep warm or smoke-leaking doors shut. Otherwise open slowly and shut it at once against fire or thick smoke.",
-        "ru": "Соберите всех рядом в безопасной комнате, лучше с окном. Держите детей при себе. Закройте дверь. Сразу вызовите спасателей. Сообщите о пожаре, назовите адрес, этаж, квартиру, комнату, сколько вас всего и что мешает выйти.\n\nЕсли ещё на лестнице или в коридоре, в дыму держитесь ниже. Доберитесь до своей квартиры или укройтесь у соседей, только если безопасно. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Иначе открывайте медленно. При огне или густом дыме сразу закройте."
+        "en": "On stairs or in a corridor? Stay low under smoke. Reach your flat or a neighbour’s flat only if safe. Check the door and handle with the back of your hand. Keep it shut if either is warm or smoke comes through. Otherwise open slowly. Shut it at once against fire or thick smoke.\n\nGather everyone nearby in a safe room, preferably with a window. Keep children with you. Close the door. Call the emergency number now and give your exact location.",
+        "ru": "На лестнице или в коридоре? В дыму держитесь ниже. Доберитесь до своей квартиры или укройтесь у соседей, только если безопасно. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Иначе открывайте медленно. При огне или густом дыме сразу закройте.\n\nСоберите всех рядом в безопасной комнате, лучше с окном. Держите детей рядом. Закройте дверь. Сразу вызовите спасателей и назовите точное место."
       },
       "support": [
         {
@@ -132,8 +132,8 @@
     },
     {
       "text": {
-        "en": "Tell the operator about any agreed evacuation arrangements, who needs help to move and where missing people may be. Follow their instructions. Keep the door closed. Seal gaps and vents with cloth. Keep children with you.",
-        "ru": "Сообщите диспетчеру о согласованном порядке эвакуации, кому нужна помощь при движении и где могут быть пропавшие. Следуйте его указаниям. Держите дверь закрытой. Закройте тканью щели и вентиляцию. Держите детей рядом."
+        "en": "Report the fire, address, floor, flat, room, total number trapped and what blocks your exit. Tell the operator about any agreed evacuation arrangements, who needs help to move and where missing people may be. Follow their instructions. Keep the door closed. Seal gaps and vents with cloth. Keep children with you.",
+        "ru": "Сообщите о пожаре, назовите адрес, этаж, квартиру, комнату, сколько вас всего и что мешает выйти. Сообщите диспетчеру о согласованном порядке эвакуации, кому нужна помощь при движении и где могут быть пропавшие. Следуйте его указаниям. Держите дверь закрытой. Закройте тканью щели и вентиляцию. Держите детей рядом."
       },
       "support": [
         {
@@ -151,6 +151,10 @@
         {
           "source": "fires",
           "passage": "During a Fire"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "content": "9b451f6aa53dab12",
+  "content": "29ed66f3f23a88ec",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -119,6 +119,19 @@
         {
           "text": "Step 1: The instruction to keep the door closed and call before checking the building plan can delay mandatory evacuation on an alarm. Oxford L40 and L75 require immediate departure in such buildings. Include plan-required evacuation in the initial leave condition.",
           "resolution": "Plan requirements now trigger evacuation directly on step 1, as in Diverse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9b451f6aa53dab12",
+      "findings": [
+        {
+          "text": "Step 1 uses undefined 'danger' to decide whether to evacuate or stay. Scottish high L107–110 identifies direct exposure to heat, smoke or fire. Name these triggers immediately in both languages so affected residents do not mistakenly stay inside.",
+          "resolution": "Step 1 now names direct heat, smoke and fire as in Scottish Fire and Rescue, High rise."
         }
       ]
     }

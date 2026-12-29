@@ -1,5 +1,5 @@
 {
-  "content": "16ce93656967dfff",
+  "content": "6b3d7d83f11d6332",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -95,6 +95,23 @@
         {
           "text": "Steps 1 and 4 use an ambiguous closed-door choice immediately after instructions about the appliance door. Readers could apply the slow-opening instruction to the oven or microwave, contrary to Overland Park line 51. Label the choice explicitly as a closed door on the escape route in both languages.",
           "resolution": "The choice now identifies a door on the escape route. The appliance stays shut throughout, as in Overland Park."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "16ce93656967dfff",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The scope and lengthy opening instructions delay access to the trapped and closed-door branches. Overland Park and Fire Kills call for immediate evacuation. Keep the appliance, evacuation and emergency-call instructions upfront and shorten the remaining text.",
+          "resolution": "The shorter opening keeps the appliance shut and puts the evacuation and call before other precautions. The exit door check is a separate choice. See Overland Park and Fire Kills."
+        },
+        {
+          "text": "Step 4 (EN/RU): This terminal branch bypasses step 3 and gives outside instructions before trapped-person protection. Fire Kills and Leicestershire Fire and Rescue advise gathering everyone in a safe room with a window if possible. Route readers to steps 2 or 3 after the door check so trapped readers receive those instructions promptly and escaped readers receive the full reporting guidance.",
+          "resolution": "The door check is now step 2. It leads to the full outdoor or trapped instructions, including the safe room and window in Escape Routes and Bedtime Checks."
         }
       ]
     }

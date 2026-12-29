@@ -1,5 +1,5 @@
 {
-  "content": "de90efc078cbc83b",
+  "content": "5cc3ca7ce8c88492",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -417,6 +417,23 @@
         {
           "text": "Step 1: The long opening delays the outside call and access to branch instructions. USFA plan L128–129 warns that escape may take less than two minutes. Put the immediate escape, trapped and outside actions first, and move secondary details into their branches.",
           "resolution": "The opening now gives evacuation and both call conditions before the secondary details. Door and smoke precautions remain available even to readers who leave without pressing a button, as in Fires and Plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "de90efc078cbc83b",
+      "findings": [
+        {
+          "text": "Step 1 is long for immediate evacuation, especially when read aloud. The door and smoke precautions come after the instruction to leave. USFA plan L128–129 and Ready.gov fires stress urgent escape and checks before opening doors. Shorten the opening and put essential precautions before movement.",
+          "resolution": "The opening separates people outside, people trapped and people leaving. It puts smoke and door checks before movement. The alarm time and immediate call stay in step 1 as in USFA and Fire Kills. Choices are available without a scroll."
+        },
+        {
+          "text": "Step 1 can prompt someone already outside to approach others before reaching the stay-out instruction in step 4. Fire Kills escape L77 prohibits re-entry even for people. Qualify the initial warning instruction for those still inside.",
+          "resolution": "Only people still inside are told to wake others. The first line tells people outside to stay out, as in Fire Kills."
         }
       ]
     }

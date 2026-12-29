@@ -239,7 +239,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("older-fall", ["move": 30]),
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2, "merv": 13]),
-    ("smoke-inhalation", ["check": 10, "breaths": 5, "early": 24, "late": 36]),
+    ("smoke-inhalation", ["check": 10, "breaths": 5, "standard": 30, "trained": 15, "pair": 2, "early": 24, "late": 36]),
     ("battery-warning", ["cooling": 20]),
     ("battery-fire", ["cooling": 20]),
     ("wildfire-trapped", ["metres": 30, "distance": 100]),

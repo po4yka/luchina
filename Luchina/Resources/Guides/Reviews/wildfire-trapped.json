@@ -1,5 +1,5 @@
 {
-  "content": "28d1030058c618e7",
+  "content": "eac94ea0acc7c0ba",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -146,6 +146,31 @@
         {
           "text": "Step 6 omits seeking medical attention after smoke exposure, leaving the burning-building escape branch without this warning. Fire Kills L86 explicitly recommends medical attention for anyone affected by smoke. Add it after escape.",
           "resolution": "Step 6 includes medical care after smoke exposure, as in Escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28d1030058c618e7",
+      "findings": [
+        {
+          "text": "Step 1 delays vehicle protection with unrelated scenarios and calling instructions. CAL FIRE L278–282 puts parking, closing vents, covering up and lying down before calling. Shorten the opening and route readers immediately to their situation.",
+          "resolution": "Step 1 now leads with vehicle protection before the call as in CAL FIRE. The pinned button goes straight to the situation choices."
+        },
+        {
+          "text": "Step 1 tells occupants to leave a burning car but delays the minimum distance and traffic warning until step 5. USFA L138–144 and Zorra steps 3–4 require immediate separation before calling. Give the distance and traffic warning with the exit instruction.",
+          "resolution": "Step 1 now includes both source distances and the traffic warning at the point of exit, as in USFA and Zorra."
+        },
+        {
+          "text": "Steps 1 and 6 give no immediate fallback when a burning building has no safe exit. Readers must pass unrelated shelter and escape instructions before reaching it. Fire Kills L69–74 calls for immediate refuge in a room with a window. Separate the blocked-exit path at the outset.",
+          "resolution": "The initial building instruction now includes the no-exit response from Fire Kills before the reader selects a route."
+        },
+        {
+          "text": "Step 5 ends after directing people into another car or building without explaining how to shelter there. CAL FIRE L275–297 requires specific protective actions. Route readers who reach shelter to step 2 or 3 instead of ending the branch.",
+          "resolution": "Step 5 now includes the CAL FIRE shelter actions for both destinations. A return to steps 2 or 3 could cycle back into the burning vehicle route. The forward-only path retains all three outcomes."
         }
       ]
     }

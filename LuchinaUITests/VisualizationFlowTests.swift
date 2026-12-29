@@ -13,7 +13,9 @@ import XCTest
 
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[id].firstMatch
-        XCTAssertTrue(app.reach(button), id, file: file, line: line)
+        // A full swipe can skip a group before the list creates its row.
+        let isGroup = id.hasPrefix("scene.") && id.hasSuffix("Studies")
+        XCTAssertTrue(app.reach(button, shortDrags: isGroup), id, file: file, line: line)
         button.tap()
     }
 

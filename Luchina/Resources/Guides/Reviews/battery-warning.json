@@ -1,5 +1,5 @@
 {
-  "content": "cb815cffb32e6d17",
+  "content": "c1ccbdfbd815db61",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -98,6 +98,27 @@
         {
           "text": "Step 1 buries the instruction to leave and call for non-fire warning signs after a long symptom list and power-disconnection instructions. Put evacuation and calling prominently before optional disconnection, given the risk of rapid violent failure (nsw L22, signs L93–98).",
           "resolution": "Step 1 puts leaving and calling before the warning-sign list and optional shutdown. It prohibits any delay or return to unplug the device. The advice applies the rapid-failure warning from Fire and Rescue NSW and the New York shutdown sequence only when disconnection is safe before leaving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb815cffb32e6d17",
+      "findings": [
+        {
+          "text": "Step 1: The long spoken warning list and unplugging instructions delay access to the trapped response in step 2. NSW L17–18 and escapeplan L80–82 prioritise evacuation or immediate shelter and rescue. Move the essential trapped instructions forward and defer non-fire details.",
+          "resolution": "The opening now gives the trapped action before the list and removes the extra unplugging procedure, as in NSW and Escape Routes and Bedtime Checks."
+        },
+        {
+          "text": "Steps 1 and 4: The damage-only choice can include a ruptured or leaking battery, sending users to disposal advice instead of emergency action. New York signs L86–98 identifies leakage as a fire warning, and NSW L27–31 identifies dangerous casing changes. Explicitly exclude active warning signs from the damage-only branch.",
+          "resolution": "Both the choice and the destination exclude active warning signs. Steps 1 and 4 include leaks and rupture, as in New York and NSW."
+        },
+        {
+          "text": "Step 5: The charging branch omits damaged chargers, overloaded sockets and unsuitable or coiled extension leads, leaving preventable charging-fire risks. Scottish Fire and Rescue L96–97 advises replacing damaged chargers, avoiding overload and using correctly rated, uncoiled leads. Add these safeguards.",
+          "resolution": "Added charger replacement, socket load, cable rating and full unwinding in the intact-device branch, as in Scottish Fire and Rescue, Charging a lithium-ion battery."
         }
       ]
     }

@@ -123,6 +123,24 @@
       "unit": "hour",
       "source": "eci",
       "quote": "up to 24—36 hours"
+    },
+    "standard": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
+    },
+    "trained": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "15:2"
+    },
+    "pair": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
     }
   },
   "title": {
@@ -140,8 +158,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get to fresh air safely. Trapped? Shut the door and call for rescue now. Never enter smoke to rescue anyone.\nIn safety, call an ambulance now for no response, trouble breathing, hoarseness, prolonged coughing or confusion. If unresponsive and not breathing normally, start CPR now.\nOn your way out, crawl low under smoke. Use stairs, never lifts. Check the door and handle with the back of your hand. If either is warm or smoke seeps around the door, keep it shut. Try another safe exit. Stay out. Report the fire and where missing people may be.",
-        "ru": "Выйдите на свежий воздух безопасным путём. Выход отрезан? Закройте дверь и сразу вызовите спасателей. Не идите за людьми в дым.\nВ безопасном месте сразу вызовите скорую, если человек не реагирует, ему трудно дышать, осип голос, начался затяжной кашель или спуталось сознание. Нет реакции и нормального дыхания? Немедленно начните реанимацию.\nНа пути к выходу ползите под дымом. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если дверь или ручка тёплая либо из щелей идёт дым, не открывайте. Ищите другой безопасный выход. Не возвращайтесь. Сообщите о пожаре и где искать пропавших."
+        "en": "Trapped? Shut the door and call for rescue now. Never go into smoke to rescue someone. Get to fresh air safely. Crawl low under smoke. Use stairs, never lifts. Check doors and handles with the back of your hand. If either is warm or smoke comes through, try another exit. Stay out.\nCall an ambulance immediately for no response, trouble breathing, hoarseness, prolonged coughing or confusion. If unresponsive and not breathing normally, start CPR now. Report the fire and missing people.",
+        "ru": "Выход отрезан? Закройте дверь и сразу вызовите спасателей. Не идите за людьми в дым. Выйдите на свежий воздух безопасным путём. В дыму ползите низко. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна тёплая или идёт дым, ищите другой выход. Не возвращайтесь.\nСразу вызывайте скорую, если нет реакции, трудно дышать, осип голос, начался затяжной кашель или спуталось сознание. Нет реакции и нормального дыхания? Начните реанимацию. Сообщите о пожаре и пропавших."
       },
       "support": [
         {
@@ -211,8 +229,8 @@
     },
     {
       "text": {
-        "en": "No response? Call the emergency number on speaker. Check breathing as you call. Report smoke inhalation. Follow the operator.\nFor a child, lift the chin and tilt the head. Keep an infant’s head neutral. In children, check breathing for up to {check} seconds.\nSlow, laboured breaths, gasps or panting are abnormal. If breathing is abnormal, absent or uncertain, start CPR now.\nFor an adult, press the centre of the chest. If untrained, press continuously.\nFor a child or infant, give {breaths} rescue breaths first if able. Start compressions. Alternate compressions with rescue breaths. If unable to give breaths, compress continuously.\nFollow any available defibrillator’s prompts. Continue CPR until clear signs of life such as normal breathing, speech, eye opening or purposeful movement. Stop if professionals take over or tell you to stop, or you are exhausted.\nNormal breathing? Turn them on their side unless you suspect injury. Keep checking breathing.",
-        "ru": "Нет реакции? Вызовите скорую по громкой связи. Пока звоните, проверьте дыхание. Скажите, что человек вдохнул дым. Следуйте указаниям диспетчера.\nРебёнку приподнимите подбородок и запрокиньте голову. Голову младенца держите на линии шеи. У детей проверяйте дыхание до {check} секунд.\nРедкие, натужные вдохи, судорожные вздохи и частое поверхностное дыхание ненормальны. Нет нормального дыхания или сомневаетесь? Начните реанимацию.\nВзрослому нажимайте на центр груди. Если не обучены, нажимайте непрерывно.\nРебёнку, включая младенца, сначала сделайте {breaths} вдохов, если можете. Сразу начните нажатия. Чередуйте нажатия со вдохами. Если не можете делать вдохи, сразу начните непрерывные нажатия.\nЕсли есть автоматический дефибриллятор, следуйте подсказкам. Продолжайте реанимацию до явных признаков жизни — нормального дыхания, речи, открывания глаз или осознанных движений. Остановитесь, если медики сменили вас или велели остановиться либо у вас совсем не осталось сил.\nДышит нормально? Поверните на бок, если не подозреваете травму. Следите за дыханием."
+        "en": "No response? Call the emergency number on speaker. Check breathing as you call. Report smoke inhalation. Follow the operator.\nFor a child, lift the chin and tilt the head. Keep an infant’s head neutral. In children, check breathing for up to {check} seconds.\nSlow, laboured breaths, gasps or panting are abnormal. If breathing is abnormal, absent or uncertain, start CPR now.\nFor an adult, press the centre of the chest. If untrained, press continuously.\nFor a child or infant, give {breaths} rescue breaths first if able. Give {standard} compressions then {pair} breaths. Repeat. If trained in paediatric basic life support, use {trained} compressions instead. If unable to give breaths, compress continuously.\nFollow any available defibrillator’s prompts. Continue CPR until clear signs of life such as normal breathing, speech, eye opening or purposeful movement. Stop if professionals take over or tell you to stop, or you are exhausted.\nNormal breathing? Turn them on their side unless you suspect injury. Watch breathing continuously. If unsure of a child’s position or breathing, turn them onto their back, open the airway again and recheck breathing.",
+        "ru": "Нет реакции? Вызовите скорую по громкой связи. Пока звоните, проверьте дыхание. Скажите, что человек вдохнул дым. Следуйте указаниям диспетчера.\nРебёнку приподнимите подбородок и запрокиньте голову. Голову младенца держите на линии шеи. У детей проверяйте дыхание до {check} секунд.\nРедкие, натужные вдохи, судорожные вздохи и частое поверхностное дыхание ненормальны. Нет нормального дыхания или сомневаетесь? Начните реанимацию.\nВзрослому нажимайте на центр груди. Если не обучены, нажимайте непрерывно.\nРебёнку, включая младенца, сначала сделайте {breaths} вдохов, если можете. Далее повторяйте по {standard} нажатий и {pair} вдоха. Если обучены именно базовой реанимации детей, делайте по {trained} нажатий вместо {standard}. Если не можете делать вдохи, сразу начните непрерывные нажатия.\nЕсли есть автоматический дефибриллятор, следуйте подсказкам. Продолжайте реанимацию до явных признаков жизни — нормального дыхания, речи, открывания глаз или осознанных движений. Остановитесь, если медики сменили вас или велели остановиться либо у вас совсем не осталось сил.\nДышит нормально? Поверните на бок, если не подозреваете травму. Постоянно следите за дыханием. Если сомневаетесь в положении или дыхании ребёнка, поверните его на спину, снова откройте дыхательные пути и проверьте дыхание."
       },
       "support": [
         {
@@ -273,8 +291,8 @@
     },
     {
       "text": {
-        "en": "Call an ambulance now for trouble breathing, hoarseness, prolonged coughing, confusion or no response. Report smoke inhalation. Watch breathing. If the person vomits, keep their head turned to the side to prevent choking.\nIf the person responds less than usual or not at all but breathes normally, turn them on their side unless you suspect injury. If unresponsive and not breathing normally, start CPR immediately.\nGet urgent care for any other symptoms. Even if well, seek medical attention. Serious lung irritation can start early or take up to {early}–{late} hours to appear.",
-        "ru": "Сразу вызывайте скорую, если трудно дышать, осип голос, начался затяжной кашель, спуталось сознание или нет реакции. Сообщите о вдыхании дыма. Следите за дыханием. При рвоте поверните голову человека набок, чтобы он не захлебнулся.\nЕсли человек реагирует слабее обычного или не реагирует совсем, но дышит нормально, поверните его на бок, если нет подозрения на травму. Нет реакции и нормального дыхания? Сразу начните реанимацию.\nПри других симптомах срочно обратитесь к врачу. Даже при хорошем самочувствии обратитесь за медицинской помощью. Признаки серьёзного раздражения лёгких могут появиться вскоре после пожара или с задержкой до {early}–{late} часов."
+        "en": "Call an ambulance now for trouble breathing, hoarseness, prolonged coughing, confusion or no response. Report smoke inhalation. Watch breathing. If the person vomits, keep their head turned to the side to prevent choking.\nIf the person responds less than usual or not at all but breathes normally, turn them on their side unless you suspect injury. If unresponsive and breathing is absent, abnormal or uncertain, start CPR immediately. Gasps and panting are abnormal.\nGet urgent care for any other symptoms. Even if well, seek medical attention. Serious lung irritation can start early or take up to {early}–{late} hours to appear.",
+        "ru": "Сразу вызывайте скорую, если трудно дышать, осип голос, начался затяжной кашель, спуталось сознание или нет реакции. Сообщите о вдыхании дыма. Следите за дыханием. При рвоте поверните голову человека набок, чтобы он не захлебнулся.\nЕсли человек реагирует слабее обычного или не реагирует совсем, но дышит нормально, поверните его на бок, если нет подозрения на травму. Нет реакции и нет нормального дыхания или вы сомневаетесь, что человек дышит нормально? Сразу начните реанимацию. Судорожные вздохи и частое поверхностное дыхание ненормальны.\nПри других симптомах срочно обратитесь к врачу. Даже при хорошем самочувствии обратитесь за медицинской помощью. Признаки серьёзного раздражения лёгких могут появиться вскоре после пожара или с задержкой до {early}–{late} часов."
       },
       "support": [
         {

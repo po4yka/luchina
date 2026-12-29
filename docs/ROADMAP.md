@@ -328,16 +328,16 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The bundle contains **144 guides and 1,201 steps**. The design register contains 136 records with 1,051 rows. Only **65 complete records with 460 steps** match the current guides. Another 71 records with 645 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
+The bundle contains **144 guides and 1,203 steps**. The design register contains 136 records with 1,053 rows. Only **65 complete records with 462 steps** match the current guides. Another 71 records with 645 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 63 | 461 | 0 | 371 | 90 |
+| [Immediate](guide-scenes/immediate.json) | 63 | 463 | 0 | 371 | 92 |
 | [Soon](guide-scenes/soon.json) | 47 | 387 | 0 | 348 | 39 |
 | [Plan](guide-scenes/plan.json) | 26 | 203 | 6 | 161 | 36 |
-| Total | 136 | 1,051 | 6 | 880 | 165 |
+| Total | 136 | 1,053 | 6 | 880 | 167 |
 
 #### The next 45 cards before the fire audit
 
@@ -352,7 +352,7 @@ Before the fire audit, the 45 additional guides contained 357 steps. The table c
 
 For the 11 home and camp guides, 84 steps had a model for design review. Keep the call and the next cards (camping carbon monoxide, step 2), shelter timing (radiation emergency, step 3), burns referral (road crash, step 7), reporting conditions (suspected explosive object, step 5) as text. Inspect the 35 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
-The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers 23 models for 20 of 82 steps. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
+The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers 23 models for 20 of 84 steps. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
 The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 87 models, including 24 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 51 pairs of conditions at the same position in the player. Eight steps keep the text first.
 
