@@ -965,7 +965,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: "person.wave.2"
         case .fieldVerge: "car.side"
         case .fieldBoundaries: "building.2"
-        case .waterCircuits: "radiator"
+        case .waterCircuits: "heater.vertical"
         case .separateWater: "waterbottle"
         case .washStation: "spigot"
         case .linedBucket: "toilet"
