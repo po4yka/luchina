@@ -31,6 +31,8 @@ private func model(_ text: String = "STAND-IN", id: String = "model.test") throw
 private let english = AppLocale(language: .english, region: "US")
 private let russian = AppLocale(language: .russian, region: "RU")
 private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+/// A library where all other guides are withdrawn.
+private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide) async throws -> AnswerFinder.Result {
     let finder = AnswerFinder()
@@ -60,9 +62,8 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// The control of subjects reads all guides. Its text must not reach the screen or the model.
-    @Test func aHiddenGuideIsNeverAPassage() async throws {
-        // Without a review record, a release shows only these guides.
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    @Test func aWithdrawnGuideIsNeverAPassage() async throws {
+        let library = appGuides
         let visible: Set = ["meeting-point", "share-status", "emergency-call"]
         #expect(Set(Guide.catalog(english, library: library).map(\.id)).isSubset(of: visible))
         for question in ["How do I treat a burn?", "How do I clean a wound?", "How do I store water?", "What do I pack for an evacuation?", "Is boiled water safe?"] {
@@ -71,7 +72,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
                 let steps = result.passages.compactMap { if case let .step(guide, _) = $0.target { guide.id } else { nil } }
                 return Set(steps + result.guides.map(\.id) + result.danger.map(\.id) + [result.urgent?.id].compactMap(\.self))
             }
-            // The question has a hidden guide, and only the complete library shows it.
+            // The question has a withdrawn guide, and only the complete library shows it.
             #expect(try await !guides(everyGuide).subtracting(visible).isEmpty, "\(question)")
             #expect(try await guides(library).isSubset(of: visible), "\(question)")
         }
@@ -264,8 +265,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let question = "Our house is flooding"
         let full = try await ask(question, app, books: [], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "flood-at-home")
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == (region == "GE" ? SearchTerms.call : nil))
         #expect(limited.danger.isEmpty)
     }
@@ -275,8 +275,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = AppLocale(language: language == "en" ? .english : .russian, region: "GE")
         let full = try await ask(question, app, books: [book(language)], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "tornado" && full.evidence.isEmpty)
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == "emergency-call" && limited.danger.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
