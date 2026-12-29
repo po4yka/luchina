@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "eye.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "eye": {
       "title": "Eye injuries",
@@ -34,6 +34,12 @@
       "source": "eye",
       "quote": "over your eyeball for at least 20 minutes"
     },
+    "chemical": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
     "better": {
       "amount": 24,
       "unit": "hour",
@@ -56,8 +62,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number (for shampoo, see the step about dust). Do not get the chemical on yourself: wear gloves if you have them. Hold the eye open and use plenty of clean, cool or lukewarm water, without a strong flow, for at least {rinse} minutes, and continue until medical help takes over.",
-        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу (про шампунь есть в шаге о пыли). Следите, чтобы вещество не попало на вас: наденьте перчатки, если они есть. Держите глаз открытым и промывайте большим количеством чистой прохладной или чуть тёплой воды без сильной струи не меньше {rinse} минут, и продолжайте, пока вас не сменят медики."
+        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number (for shampoo, see the step about dust). Do not get the chemical on yourself: wear gloves if you have them. Hold the eye open and use plenty of clean, cool or lukewarm water, without a strong flow, for about {chemical} hour, and continue until medical help takes over.",
+        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу (про шампунь есть в шаге о пыли). Следите, чтобы вещество не попало на вас: наденьте перчатки, если они есть. Держите глаз открытым и промывайте большим количеством чистой прохладной или чуть тёплой воды без сильной струи примерно {chemical} час, и продолжайте, пока вас не сменят медики."
       },
       "support": [
         {
@@ -77,7 +83,11 @@
           "passage": "First aid for an acid or chemical burn"
         }
       ],
-      "timer": "rinse"
+      "timer": "rinse",
+      "timerEnd": {
+        "en": "{rinse} minutes have passed. Do not stop: rinse a chemical out for about {chemical} hour, until medical help takes over.",
+        "ru": "Прошло {rinse} минут. Не останавливайтесь: химическое вещество вымывайте примерно {chemical} час, пока вас не сменят медики."
+      }
     },
     {
       "text": {
@@ -145,8 +155,8 @@
     },
     {
       "text": {
-        "en": "If there is only dust, shampoo or something that has not pierced the eye, hold the eye open and rinse it with plenty of clean water that is not hot, without a strong flow, for at least {rinse} minutes. Do not rub the eye.",
-        "ru": "Если в глазу только пыль, шампунь или то, что не проткнуло глаз, держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз."
+        "en": "If there is no sign from the steps above, and only dust, shampoo or something that has not pierced the eye, hold the eye open and rinse it with plenty of clean water that is not hot, without a strong flow, for at least {rinse} minutes. Do not rub the eye.",
+        "ru": "Если нет признаков из шагов выше и в глазу только пыль, шампунь или то, что не проткнуло глаз, держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз."
       },
       "support": [
         {

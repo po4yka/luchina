@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "powercut": {
       "title": "Power cuts",
@@ -118,13 +118,17 @@
     },
     {
       "text": {
-        "en": "Keep {water} litres of bottled water per person per day, for at least {days} days.",
-        "ru": "Держите по {water} литра бутилированной воды на человека в день, не меньше чем на {days} дня."
+        "en": "Keep at least {water} litres of bottled drinking water per person per day, for at least {days} days. Washing and cooking need extra water.",
+        "ru": "Держите не меньше {water} литров бутилированной питьевой воды на человека в день, не меньше чем на {days} дня. Для мытья и готовки нужна вода сверх этого."
       },
       "support": [
         {
           "source": "powercut",
           "passage": "Actions to take to prepare for a power cut"
+        },
+        {
+          "source": "kit",
+          "passage": "Basic Disaster Supplies Kit"
         }
       ]
     },

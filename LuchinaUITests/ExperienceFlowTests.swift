@@ -7,7 +7,7 @@ final class ExperienceFlowTests: XCTestCase {
 
     /// A widget, a control or Siri can ask while a private screen and Settings are open.
     func testASystemRequestLocksThePlanAndClosesSettings() throws {
-        launch("en-GE", arguments: ["-simulateLight", "-showHiddenGuides"])
+        launch("en-GE", arguments: ["-simulateLight"])
         app.tabBars.buttons["Supplies"].tap()
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(app.buttons["private.unlock"].disappears())
@@ -57,7 +57,7 @@ final class ExperienceFlowTests: XCTestCase {
 
     /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
     func testUrgentRequestAfterTheBackgroundHasNoQuestion() {
-        launch("en-GE", arguments: ["-showHiddenGuides"])
+        launch("en-GE")
         app.navigationBars.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].appears())
         app.sendToBackground()
@@ -167,7 +167,7 @@ final class ExperienceFlowTests: XCTestCase {
     }
 
     func testOutageLinksAndVehicleChoice() {
-        launch("en-GE", arguments: ["-showHiddenGuides"])
+        launch("en-GE")
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
         tap(app.buttons["now.mode"])
         tap(app.buttons["Power outage"])
@@ -204,7 +204,7 @@ final class ExperienceFlowTests: XCTestCase {
 
     /// A locked plan shows only public lines in the mode that the user selected. The simple view keeps Urgent and asks to unlock for the plan.
     func testLockedModeAndSimpleView() {
-        launch("en-GE", arguments: ["-showHiddenGuides"])
+        launch("en-GE")
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
         app.buttons["now.declineNext"].tap()
         XCTAssertTrue(app.buttons["now.next"].disappears())

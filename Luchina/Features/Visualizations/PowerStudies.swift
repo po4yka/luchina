@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 
 /// Illustrations for the source comparison gallery. The display has no distance scale.
@@ -177,4 +176,3 @@ extension SceneDrawing {
         box(hinge + turn.act([1.08, 0, 0.2]), [0.056, 0.55, 0.103], .slate, radius: 0.02, rotation: turn)
     }
 }
-#endif

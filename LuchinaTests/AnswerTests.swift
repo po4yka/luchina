@@ -30,12 +30,11 @@ private func model(_ text: String = "STAND-IN", id: String = "model.test") throw
 
 private let english = AppLocale(language: .english, region: "US")
 private let russian = AppLocale(language: .russian, region: "RU")
-/// The guides that a release shows.
-private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews, withdrawals: GuideLibrary.bundledWithdrawals)
-/// Also the guides that wait for a review.
-private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+/// A library where all other guides are withdrawn.
+private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
-@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = reviewed) async throws -> AnswerFinder.Result {
+@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide) async throws -> AnswerFinder.Result {
     let finder = AnswerFinder()
     await finder.ask(question, app: app, library: library, packages: books)
     return try #require(finder.result)
@@ -58,14 +57,13 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let result = try await ask("How much is a ferry ticket?", books: [])
         #expect(!result.isEnough && result.evidence.isEmpty)
         let finder = AnswerFinder()
-        await finder.ask("  ", app: english, library: reviewed, packages: [])
+        await finder.ask("  ", app: english, library: everyGuide, packages: [])
         #expect(finder.result == nil && !finder.isSearching)
     }
 
     /// The control of subjects reads all guides. Its text must not reach the screen or the model.
-    @Test func aHiddenGuideIsNeverAPassage() async throws {
-        // Without a review record, a release shows only these guides.
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    @Test func aWithdrawnGuideIsNeverAPassage() async throws {
+        let library = appGuides
         let visible: Set = ["meeting-point", "share-status", "emergency-call"]
         #expect(Set(Guide.catalog(english, library: library).map(\.id)).isSubset(of: visible))
         for question in ["How do I treat a burn?", "How do I clean a wound?", "How do I store water?", "What do I pack for an evacuation?", "Is boiled water safe?"] {
@@ -74,7 +72,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
                 let steps = result.passages.compactMap { if case let .step(guide, _) = $0.target { guide.id } else { nil } }
                 return Set(steps + result.guides.map(\.id) + result.danger.map(\.id) + [result.urgent?.id].compactMap(\.self))
             }
-            // The question has a hidden guide, and only the complete library shows it.
+            // The question has a withdrawn guide, and only the complete library shows it.
             #expect(try await !guides(everyGuide).subtracting(visible).isEmpty, "\(question)")
             #expect(try await guides(library).isSubset(of: visible), "\(question)")
         }
@@ -132,7 +130,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide).urgent == nil)
         // A withdrawn guide is not on the screen, but the subject is still urgent.
         let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8)
-        let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list, showHidden: true))
+        let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })
     }
@@ -153,20 +151,20 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     @Test func allBooksHaveAnAnswerInTheirLanguage() async throws {
         let books = try (1 ... 7).map { try book($0 == 7 ? "ru" : "en", id: "book.valley\($0)") }
         let finder = AnswerFinder()
-        await finder.ask("Паром", app: russian, library: reviewed, packages: books)
+        await finder.ask("Паром", app: russian, library: everyGuide, packages: books)
         #expect(finder.result?.passages.first?.language == "ru" && finder.result?.passages.first?.spoken.languageIdentifier == "ru")
         let slow = AnswerFinder(timeout: .zero)
-        await slow.ask("ferry", app: english, library: reviewed, packages: books)
+        await slow.ask("ferry", app: english, library: everyGuide, packages: books)
         #expect(slow.result?.slow.count == 7)
     }
     @Test func aNewQuestionStopsTheEarlierOne() async throws {
         let finder = AnswerFinder(), books = try [book("en")]
-        let first = Task { await finder.ask("How much is a ferry ticket?", app: english, library: reviewed, packages: books) }
+        let first = Task { await finder.ask("How much is a ferry ticket?", app: english, library: everyGuide, packages: books) }
         while !finder.isSearching { await Task.yield() }
-        await finder.ask("Where is the public well?", app: english, library: reviewed, packages: books)
+        await finder.ask("Where is the public well?", app: english, library: everyGuide, packages: books)
         await first.value
         #expect(finder.result?.question == "Where is the public well?" && !finder.isSearching)
-        let second = Task { await finder.ask("How much is a ferry ticket?", app: english, library: reviewed, packages: books) }
+        let second = Task { await finder.ask("How much is a ferry ticket?", app: english, library: everyGuide, packages: books) }
         while !finder.isSearching { await Task.yield() }
         finder.clear()
         await second.value
@@ -206,28 +204,6 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
-    @Test func aReleaseShowsOnlyMeasuredLanguages() {
-        for language in AppLanguage.allCases {
-            #expect(AnswerRelease.isAvailable(language, isDebug: true))
-            #expect(AnswerRelease.isAvailable(language, isDebug: false) == AnswerRelease.languages.contains(language))
-        }
-        // No language has reached the targets. `docs/ANSWERS.md` has the numbers.
-        #expect(AnswerRelease.languages.isEmpty)
-    }
-
-    /// Only the answers use the model, so a release must not offer a download of 2.48 GB without them.
-    @Test func aReleaseWithoutAnswersOffersNoModel() throws {
-        let model = try model().manifest, book = try book("en").manifest
-        #expect(!AnswerRelease.offers(model, .english, isDebug: false) && AnswerRelease.offers(book, .english, isDebug: false))
-        #expect(AnswerRelease.offers(model, .english, isDebug: true))
-    }
-
-    @Test func theLinkIsOnlyInAnOpenAppWithoutDanger() {
-        #expect(AnswerRelease.hasLink(.english, isUrgent: false, isDebug: true))
-        for isUrgent in [true, nil] { #expect(!AnswerRelease.hasLink(.english, isUrgent: isUrgent, isDebug: true)) }
-        for language in AppLanguage.allCases { #expect(!AnswerRelease.hasLink(language, isUrgent: false, isDebug: false)) }
-    }
-
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)
@@ -248,9 +224,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let foreign = try await ask("Who won the chess championship?", books: [book("en")], library: everyGuide)
         #expect(!foreign.isEnough && foreign.guides.isEmpty, "\(foreign.guides.map(\.id))")
         // A guide that the user cannot open is not a link.
-        let visible = Set(Guide.catalog(english, library: reviewed).map(\.id))
+        let visible = Set(Guide.catalog(english, library: everyGuide).map(\.id))
         for phrases in try #require(GuidePhrases.bundled["en"]).values {
-            #expect(GuideSearch(english, library: reviewed).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
+            #expect(GuideSearch(english, library: everyGuide).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
         }
     }
     @Test(arguments: [("en", "the lake looks like green paint", "algae-water"), ("ru", "озеро стало похоже на зелёную краску", "algae-water"),
@@ -294,8 +270,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let question = "Our house is flooding"
         let full = try await ask(question, app, books: [], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "flood-at-home")
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == (region == "GE" ? SearchTerms.call : nil))
         #expect(limited.danger.isEmpty)
     }
@@ -305,8 +280,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = AppLocale(language: language == "en" ? .english : .russian, region: "GE")
         let full = try await ask(question, app, books: [book(language)], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "tornado" && full.evidence.isEmpty)
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == "emergency-call" && limited.danger.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
@@ -385,8 +359,7 @@ func independentQuestions(_ language: String) async throws {
     let all = everyGuide
     let subjects = GuideSearch(app, library: all)
     let urgentGuides = Set(Guide.catalog(app, library: all).filter { $0.urgency == .immediate }.map { "guide:" + $0.id })
-    // A release hides the guides without an approval, so it can find fewer sources.
-    for (name, library) in [("all guides", all), ("release", reviewed)] {
+    for (name, library) in [("all guides", all)] {
         let known = Set(Guide.catalog(app, library: library).map { "guide:" + $0.id })
         var counts: [String: Int] = [:]
         for item in items {

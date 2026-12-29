@@ -2,7 +2,7 @@
 
 The [register](../ROADMAP.md#phase-4-guide-coverage) covers the 45 additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show all 267 studies on 266 steps. See the [current viewer checks](revisions.json) for the restored models. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
-Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
+Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. The gallery is available in each build. The sources below support design review only.
 
 ## At home and at camp
 
@@ -17,7 +17,7 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. This group shows 80 studies from the 11 guides below and five more about water and sanitation. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. `crashIgnition` stays hidden, because the guide no longer tells the reader to switch off the engines. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 80 studies from the 11 guides below and five more about water and sanitation. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. `crashIgnition` stays hidden, because the guide no longer tells the reader to switch off the engines. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
 
 Use the same camera position and time when you change a condition. The 36 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
@@ -37,7 +37,7 @@ Use the same camera position and time when you change a condition. The 36 switch
 
 ### Wildfire near your home
 
-On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources/Guides/wildfire-near-home.json) against the [models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift). Steps 3–5 have no model. They cover shelter while the fire passes, shelter in a car and shelter in the open. In Debug, open **Home, camp and roadside → Wildfire near home**. Use the controls below the model to compare the same instant. These checks cover design only.
+On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources/Guides/wildfire-near-home.json) against the [models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift). Steps 3–5 have no model. They cover shelter while the fire passes, shelter in a car and shelter in the open. Open **Home, camp and roadside → Wildfire near home**. Use the controls below the model to compare the same instant. These checks cover design only.
 
 | Step | What to check | US source |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 ## Snow, water and natural hazards
 
-Open **Now → Tools → 3D examples → Snow, water and natural hazards** in a Debug session with `-showHiddenGuides`. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
+Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
 Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. The references below are for review. No study has approval for public use.
 
@@ -108,7 +108,7 @@ The 11 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`
 
 ## Care, search and personal safety
 
-In a Debug session with `-showHiddenGuides`, open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. The 21 guides have 166 steps. They now have 90 models and 76 text steps. All 91 text steps in the 45 guides stay outside the scene list.
+Open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. The 21 guides have 166 steps. They now have 90 models and 76 text steps. All 91 text steps in the 45 guides stay outside the scene list.
 
 A model can show one part of a step. Read the scope and the full source below it. Compare the 52 pairs at the same playback position. For the other 31, rotate the model and inspect the same contact or path from another angle. The start, middle and end positions remain available with Reduce Motion. The markings show sequence or attention. They do not give a duration, a distance, a dose or a prediction. A source change or withdrawal disables a study until review.
 
@@ -147,7 +147,7 @@ All steps of `after-sexual-assault` keep the text first. The movement storyboard
 2. For a [human movement](people/README.md), set the scene field on its storyboard. For other models, add the guide ID, step number and scene name to [studies.json](studies.json). Match the [source record](../../Luchina/Resources/StudySources.json) to the exact guide version and content code. For a discreet guide, the code covers the extra privacy controls in the DiscreetGuides catalog as well as the common interface. After a guide changes, the script lists the studies that stay hidden until somebody compares them with the new text. Do not change a code without that comparison.
    Record the viewer check and current guide and step in [revisions.json](revisions.json). If a model moved and the design still refers to an earlier revision, put its old step in `designStep`. Remove that field when the full design matches the guide. If the separate design row no longer exists, use `companion` to name the primary study on the same step. Each model still needs its own source record.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
-4. Check the [approval gate](../GUIDES.md#approval-gate) and [medical review](../SPECIFICATION.md#medical-content-review) before any change to public access.
+4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
 
 
 ## Power outage

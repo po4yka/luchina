@@ -41,12 +41,11 @@ import Testing
         #expect(plan.estimate(in: ru) == nil)
     }
 
-    #if DEBUG
     @Test(arguments: [AppLanguage.english, .russian])
     func separateMedicalQuestionsAndWithdrawnTargets(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let files = GuideLibrary.bundledFiles
-        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
         let search = GuideSearch(app, library: library)
         for id in ["medical-devices-without-power", "cold-medicines", "insulin-outage"] {
             let example = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
@@ -55,7 +54,7 @@ import Testing
             #expect(best.isDanger == (id == "medical-devices-without-power"))
         }
         let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"insulin-outage","versions":[1]}]}"#.utf8)
-        let limited = GuideLibrary(files: files, withdrawals: withdrawn, showHidden: true)
+        let limited = GuideLibrary(files: files, withdrawals: withdrawn)
         let catalog = Guide.catalog(app, library: limited)
         let main = try #require(catalog.first { $0.id == "power-cut" })
         let step = try #require(main.steps.firstIndex { $0.links.contains("insulin-outage") })
@@ -70,7 +69,7 @@ import Testing
         let app = AppLocale(language: language, region: "GE")
         let files = GuideLibrary.bundledFiles
         let withdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
-        let library = GuideLibrary(files: files, withdrawals: withdrawals, showHidden: true)
+        let library = GuideLibrary(files: files, withdrawals: withdrawals)
         let catalog = Guide.catalog(app, library: library)
         let groups = OutageGroup.allCases
         #expect(groups.count == 6)
@@ -91,5 +90,4 @@ import Testing
             }
         }
     }
-    #endif
 }

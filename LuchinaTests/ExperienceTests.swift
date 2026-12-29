@@ -119,7 +119,7 @@ private func manifest(files: [String]) throws -> PackageManifest {
 
 @MainActor @Test func `missing functions are named`() {
     let value = line(.unavailable, ReadinessFacts(hiddenGuides: 3, missing: ["Compass"]))
-    #expect(value.state == .info && value.detail == "Compass\nGuides not shown (withdrawn or without a complete review) — 3")
+    #expect(value.state == .info && value.detail == "Compass\nWithdrawn guides — 3")
     #expect(line(.unavailable, ReadinessFacts()).state == .good)
     #expect(line(.maps, ReadinessFacts()).state == .info)
     #expect(line(.rehearsal, ReadinessFacts(plan: Household(), rehearsal: .now - 2000 * day)).state == .attention)

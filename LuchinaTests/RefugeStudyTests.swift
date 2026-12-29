@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -191,4 +190,3 @@ import Testing
         #expect(parts(.refugeRecall, 1).filter { $0.size.x == 1.214 }.count == 6)
     }
 }
-#endif

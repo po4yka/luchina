@@ -116,7 +116,7 @@ import UIKit
         let replacement = try #require(changed.guides.first)
         #expect(VisualScene.guideScene(for: Guide(replacement, .english), step: 0, in: changed) == nil)
         let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(document.version)],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
-        let removed = GuideLibrary(files: files, withdrawals: withdrawal, showHidden: true)
+        let removed = GuideLibrary(files: files, withdrawals: withdrawal)
         #expect(removed.withdrawals.contains(id, document.version))
         for current in [changed, removed, GuideLibrary(files: files, withdrawals: Data())] {
             #expect(VisualScene.available(in: current) == VisualScene.examples)
@@ -126,31 +126,24 @@ import UIKit
         }
     }
 
-    @Test func showingHiddenGuidesNeverEnablesTheirModels() {
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals,
-                                   showHidden: true)
+    @Test func aSafetyGuideNeverShowsAModelInAStep() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         #expect(VisualScene.available(in: library) == VisualScene.examples +
                 [.meeting, .checkInTime, .planCopies, .localStatus, .messageDraft, .awaitReply])
         for document in library.guides where document.medical {
             let guide = Guide(document, .english)
             #expect(guide.steps.indices.allSatisfy { VisualScene.guideScene(for: guide, step: $0, in: library) == nil })
         }
-        #if DEBUG
         #expect(VisualScene.previews == [.backpack, .apartment, .filter, .hand, .body, .pair])
-        #else
-        #expect(VisualScene.previews.isEmpty)
-        #endif
         #expect(Set(VisualScene.previews).isDisjoint(with: VisualScene.available(in: library)))
     }
 
-    // The app hides a study when its guide changes. The study returns after a new review renews its source.
-    @Test func studiesRequireTheExactBundledSourceInTheReviewSession() throws {
+    // The app hides a study when its guide changes. The study returns after a new comparison renews its source.
+    @Test func studiesRequireTheExactBundledSource() throws {
         let files = GuideLibrary.bundledFiles
         let list = GuideLibrary.bundledWithdrawals
-        #expect(VisualScene.studies(in: GuideLibrary(files: files, withdrawals: list)).isEmpty)
-        let review = GuideLibrary(files: files, withdrawals: list, showHidden: true)
+        let review = GuideLibrary(files: files, withdrawals: list)
         let studies = VisualScene.studies(in: review)
-        #if DEBUG
         let all: [VisualScene] = [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
                             .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer,
                             .adultResponse, .adultHeel, .adultRecoil,
@@ -290,7 +283,7 @@ import UIKit
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
         #expect(protection.filter { $0.comparison != nil }.count == 52)
-        let hidden = GuideLibrary(files: files, withdrawals: list)
+        let hidden = GuideLibrary(files: [:], withdrawals: list)
         for scene in all {
             #expect(scene.reviewSource(in: hidden, language: .english) == nil)
         }
@@ -375,23 +368,18 @@ import UIKit
         let id = source.guide
         let original = try #require(files[id])
         let selected = [id: original]
-        let exact = GuideLibrary(files: selected, withdrawals: list, showHidden: true)
+        let exact = GuideLibrary(files: selected, withdrawals: list)
         #expect(VisualScene.studies(in: exact) == current.filter { sources[$0.id]?.guide == id })
-        let replacement = GuideLibrary(files: [id: original + Data([32])], withdrawals: list, showHidden: true)
+        let replacement = GuideLibrary(files: [id: original + Data([32])], withdrawals: list)
         #expect(replacement.guides.count == 1)
         #expect(VisualScene.studies(in: replacement).isEmpty)
         let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(source.version)],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
-        let removed = GuideLibrary(files: selected, withdrawals: withdrawn, showHidden: true)
+        let removed = GuideLibrary(files: selected, withdrawals: withdrawn)
         #expect(removed.withdrawals.contains(id, source.version))
         #expect(VisualScene.studies(in: removed).isEmpty)
-        #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data(), showHidden: true)).isEmpty)
-        #else
-        #expect(studies.isEmpty)
-        #expect(VisualScene(rawValue: "alarmPress") == nil)
-        #endif
+        #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data())).isEmpty)
     }
 
-    #if DEBUG
     @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups + VisualScene.protectionGroups).flatMap(\.scenes))
     func groupedModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
         #expect(UIImage(systemName: scene.symbol) != nil)
@@ -407,7 +395,6 @@ import UIKit
         }
         #expect(differs)
     }
-    #endif
 
     @Test(arguments: VisualScene.allCases)
     func zoomAndLocalization(_ scene: VisualScene) {

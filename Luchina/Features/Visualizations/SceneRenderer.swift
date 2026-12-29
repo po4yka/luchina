@@ -24,7 +24,6 @@ struct SceneViewpoint: Equatable {
         case .body: (1.02, 0.16)
         case .pair: (0.31, 0.28)
         case .filter: (0.24, 0.19)
-        #if DEBUG
         case .alarmPress: (0.76, 0.34)
         case .pipeTap: (0.42, 0.36)
         case .canOpener: (0.27, 0.96)
@@ -445,7 +444,6 @@ struct SceneViewpoint: Equatable {
         case .groundGradient, .swollenCell, .daylightArray: (-0.27, 0.85)
         case .cableHeating: (-0.82, 0.44)
         case .reverseSupply, .wetPanel, .exhaustPath, .usableCharge, .coolerSeal: (0.32, 0.33)
-        #endif
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }

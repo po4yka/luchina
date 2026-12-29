@@ -88,7 +88,7 @@ extension Mode {
         }
     }
 
-    /// The guides that apply to the mode. A guide without a complete review is not in the library, so it does not show here.
+    /// The guides that apply to the mode. A withdrawn guide is not in the library, so it does not show here.
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
@@ -324,7 +324,7 @@ struct ModeSection: View {
         switch store.check {
         case .none: app.text("Not checked. The app checks only when you ask.", table: "Experience")
         case .running: app.text("Checking…")
-        case .done: app.text("Available — \(store.available.count { AnswerRelease.offers($0, app.language) })", table: "Experience")
+        case .done: app.text("Available — \(store.available.count)", table: "Experience")
         case let .failed(error): PackagesView.message(error, app)
         }
     }
