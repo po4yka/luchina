@@ -1,0 +1,119 @@
+{
+  "format": 2,
+  "id": "safe-swimming",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.open.water.swim",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rnliwater": {
+      "title": "Open water swimming",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/open-water-swimming",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coast": {
+      "title": "Beach safety",
+      "publisher": "HM Coastguard",
+      "url": "https://hmcoastguard.uk/on-the-beach",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdc": {
+      "title": "Preventing Drowning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/drowning/prevention/index.html",
+      "region": "US",
+      "published": "2025-09-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swimming in open water",
+    "ru": "Безопасное купание"
+  },
+  "scope": {
+    "en": "Before a swim in a lake, a river or the sea.",
+    "ru": "Перед купанием в озере, реке или море."
+  },
+  "terms": {
+    "en": "swim swimming beach waves wind lifeguard water depth flags buddy",
+    "ru": "купание плавание пляж море озеро речка флаги волны глубина спасатели можно ли купаться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Choose a swimming area with lifeguards. Check the local signs, flags, weather, waves and tides. Stay out if conditions are rough or you are unsure.",
+        "ru": "Выберите место для купания со спасателями. Проверьте местные знаки и флаги, прогноз погоды, волны и приливы. При сильном волнении или сомнениях в воду не заходите."
+      },
+      "speech": {
+        "en": "Before you swim, check the signs, flags, weather, waves and tides. Choose a place with lifeguards. If the water is rough or you are unsure, stay out.",
+        "ru": "Перед купанием проверьте знаки, флаги, погоду, волны и приливы. Выберите место со спасателями. При сильных волнах или сомнениях оставайтесь на берегу."
+      },
+      "support": [
+        {
+          "source": "rnliwater",
+          "passage": "Choose your spot and Check the weather and tides"
+        },
+        {
+          "source": "coast",
+          "passage": "Beach flags and rip currents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Swim with someone. Tell a person on shore where you will swim and when you expect to return. Take a whistle and a phone in a waterproof pouch. Avoid alcohol before and during swimming.",
+        "ru": "Купайтесь с напарником. Скажите кому-нибудь на берегу, где будете плавать и когда вернётесь. Возьмите свисток и телефон в водонепроницаемом чехле. Не пейте алкоголь перед купанием и во время него."
+      },
+      "support": [
+        {
+          "source": "rnliwater",
+          "passage": "Before you go"
+        },
+        {
+          "source": "cdc",
+          "passage": "Avoid alcohol"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Enter slowly so you can get used to the cold. Do not jump or dive in. Stay where you can stand and swim along the shore. Keep your exit in sight and allow for the wind.",
+        "ru": "Входите в воду медленно, чтобы привыкнуть к холоду. Не прыгайте и не ныряйте. Плывите вдоль берега там, где можете встать на дно. Не теряйте из виду место выхода и учитывайте, куда вас сносит ветер."
+      },
+      "support": [
+        {
+          "source": "rnliwater",
+          "passage": "Acclimatisation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get out if you feel unsafe. If you are in trouble, float on your back. Tilt your head back, relax and move your hands to stay afloat. Control your breathing, then call for help or swim to safety if you can.",
+        "ru": "Если чувствуете опасность, выходите из воды. Если вы в беде, лягте на спину, откиньте голову, расслабьтесь и помогайте себе кистями рук держаться на воде. Выровняйте дыхание, затем зовите на помощь или плывите в безопасное место, если можете."
+      },
+      "support": [
+        {
+          "source": "rnliwater",
+          "passage": "Acclimatisation and Float to Live"
+        }
+      ],
+      "links": [
+        "spot-drowning",
+        "rip-current",
+        "children-near-water"
+      ]
+    }
+  ]
+}

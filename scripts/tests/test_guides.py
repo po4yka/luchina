@@ -90,6 +90,43 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_a_second_title_in_speech_cannot_bypass_review(self):
+        for language, line in [("ru", "Откройте карточку «A» или «B»."), ("en", "Open cards “A” or “B”.")]:
+            guides = {key: dict(id=key, title=dict(ru=key, en=key), scope={}, steps=[]) for key in "ABC"}
+            guides["C"]["steps"] = [{"text": {}, "speech": {language: line}}]
+            with self.assertRaisesRegex(ValueError, "hidden card B"):
+                verifier["check_references"](guides, {"A", "C"})
+            del guides["B"]
+            with self.assertRaisesRegex(ValueError, "unknown card B"):
+                verifier["check_references"](guides, set())
+
+    def test_steps_have_valid_choices_and_no_unreachable_instructions(self):
+        self.guide["format"] = 2
+        labels = [dict(en="A", ru="А"), dict(en="B", ru="Б")]
+        choices = [dict(label=label, step=n) for n, label in enumerate(labels, 2)]
+        self.guide["steps"][0]["choices"] = choices
+        verifier["check_guide"](self.guide, "burns")
+        self.reject("invalid step destination", lambda g: g["steps"][0]["choices"][0].update(step=1))
+        self.reject("one destination", lambda g: g["steps"][0]["choices"][0].update(guide="other"))
+        self.reject("duplicate choice", lambda g: g["steps"][0]["choices"][1].update(label=labels[0]))
+        self.reject("unreachable", lambda g: g["steps"][0]["choices"][0].update(step=3))
+        self.reject("invalid end", lambda g: g["steps"][0].update(end=True))
+        self.reject("unknown step field", lambda g: g.update(format=1))
+
+    def test_continuation_requires_the_exact_visible_destination(self):
+        guides = {key: dict(id=key, title=dict(ru=key, en=key), scope={}, steps=[{"text": {}}]) for key in "AB"}
+        link = dict(guide="B", step=1, content="a" * 16, label=dict(ru="Б", en="B"))
+        guides["A"]["steps"][0]["continuations"] = [link]
+        codes = {"B": link["content"]}
+        verifier["check_references"](guides, set(guides), codes)
+        with self.assertRaisesRegex(ValueError, "approved card"):
+            verifier["check_references"](guides, {"A"}, codes)
+        with self.assertRaisesRegex(ValueError, "invalid continuation"):
+            verifier["check_references"](guides, set(), {"B": "b" * 16})
+        link["step"] = 2
+        with self.assertRaisesRegex(ValueError, "invalid continuation"):
+            verifier["check_references"](guides, set(), codes)
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
@@ -106,7 +143,7 @@ class GuideTests(unittest.TestCase):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
-            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "month": "month|месяц", "year": "year|лет|год", "degree": "degree|градус", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }

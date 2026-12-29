@@ -1,0 +1,27 @@
+{
+  "content": "a67f941ff44cb64c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c32e0f48e13806e7",
+      "findings": [
+        {
+          "text": "Scope, Steps 1 and 3, English and Russian: the card covers any pet but calls the animal a dog and gives dog-specific recall/lead advice; this does not fit other pets.",
+          "resolution": "The instruction to stay on land applies to any pet. Steps 1 and 3 now limit the RNLI recall and lead advice explicitly to dogs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a67f941ff44cb64c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

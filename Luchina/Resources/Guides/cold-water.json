@@ -1,39 +1,75 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "cold-water",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "water.waves.and.arrow.down",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "alaska": {
+      "title": "Emergencies",
+      "publisher": "Alaska Department of Natural Resources",
+      "url": "https://dnr.alaska.gov/parks/boating/pdf/kbaysupplement.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coastbeach": {
+      "title": "Beach safety",
+      "publisher": "HM Coastguard",
+      "url": "https://hmcoastguard.uk/on-the-beach",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "metcold": {
       "title": "Cold water shock: what it is and how to stay safe",
       "publisher": "UK Met Office",
       "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
       "region": "GB",
       "published": "2025-07-10",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npsboat": {
+      "title": "Man Overboard!",
+      "publisher": "US National Park Service",
+      "url": "https://home.nps.gov/articles/man-overboard.htm",
+      "region": "US",
+      "published": "2018-06-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "nwscold": {
       "title": "Cold Water Hazards and Safety",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/coldwater",
       "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "armycold": {
-      "title": "Cold water survival tips from USACE and USCG",
-      "publisher": "US Army",
-      "url": "https://www.army.mil/article/51309/cold_water_survival_tips_from_usace_and_uscg",
-      "region": "US",
-      "published": "2011-07-22",
-      "checked": "2026-12-27",
-      "license": "US public domain"
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -42,58 +78,93 @@
     "ru": "Вы в холодной воде"
   },
   "scope": {
-    "en": "For you if you are in cold water. Read it before a trip near water. If somebody else is in the water, use the card “Somebody is in trouble in water”.",
-    "ru": "Для вас, если вы оказались в холодной воде. Прочитайте до поездки к воде. Если в воде другой человек, откройте карточку «Человек тонет»."
+    "en": "For you after a sudden fall into cold water.",
+    "ru": "Если вы внезапно оказались в холодной воде."
   },
   "terms": {
-    "en": "cold water shock in river lake sea boat overboard float gasp",
-    "ru": "холодная вода упал в воду упала шок лодка за борт река озеро море держаться на воде"
+    "en": "cold water shock gasping fell in lake cold river sea freezing life jacket",
+    "ru": "холодная ледяная вода упал в воду упала шок перехватило дыхание озеро море замерзаю жилет"
   },
   "steps": [
     {
       "text": {
-        "en": "Do not panic, do not thrash about and do not swim hard. The cold makes you gasp and breathe fast, and you can inhale water. This first shock passes.",
-        "ru": "Не паникуйте, не барахтайтесь и не пытайтесь плыть изо всех сил. От холода человек невольно делает резкий вдох и часто дышит, поэтому можно вдохнуть воду. Этот первый шок пройдёт."
+        "en": "Lean back and float. Keep your mouth and nose clear. Control your breathing before swimming. Cold can make you gasp and inhale water. Do not thrash about.",
+        "ru": "Лягте на спину и держитесь на воде. Рот и нос держите над водой. Прежде чем плыть, выровняйте дыхание. От холода можно резко вдохнуть и захлебнуться. Не барахтайтесь."
+      },
+      "speech": {
+        "en": "Float on your back. Keep your mouth and nose above water. Do not thrash. Control your breathing before you swim.",
+        "ru": "Лягте на спину. Рот и нос держите над водой. Не барахтайтесь. Прежде чем плыть, выровняйте дыхание."
       },
       "support": [
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
+        },
         {
           "source": "metcold",
           "passage": "What happens during cold water shock?"
         },
         {
-          "source": "metcold",
-          "passage": "What to do if you fall into cold water"
+          "source": "cheswater",
+          "passage": "Float to Live"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am in the water",
+            "ru": "Я в воде"
+          },
+          "step": 2
         },
         {
-          "source": "metcold",
-          "passage": "Fight the instinct to swim hard or thrash about"
+          "label": {
+            "en": "I am out",
+            "ru": "Я на суше"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "I am planning a trip",
+            "ru": "Я готовлюсь к выходу"
+          },
+          "step": 7
         }
       ]
     },
     {
       "text": {
-        "en": "Lean back and float with your head back and your ears in the water. Stretch out your arms and legs. Control your breathing. Do not take off your clothes or shoes: they help to keep you warm.",
-        "ru": "Лягте на спину и держитесь на воде, откинув голову так, чтобы уши были в воде. Раскиньте руки и ноги. Выровняйте дыхание. Не снимайте одежду и обувь: они помогают сохранить тепло."
+        "en": "Tilt your head back with your ears in the water. Spread your arms and legs. Gently move your hands and feet to stay afloat. Keep your clothes and shoes on.",
+        "ru": "Откиньте голову, погрузите уши в воду. Раскиньте руки и ноги. Слегка шевелите кистями и стопами, чтобы оставаться на плаву. Не снимайте одежду и обувь."
+      },
+      "speech": {
+        "en": "Head back, ears in the water. Arms and legs apart. Gently move your hands and feet. Keep clothes and shoes on.",
+        "ru": "Голову назад, уши в воду. Руки и ноги в стороны. Слегка двигайте кистями и стопами. Не снимайте одежду и обувь."
       },
       "support": [
         {
-          "source": "metcold",
-          "passage": "What to do if you fall into cold water"
+          "source": "coastbeach",
+          "passage": "Float to Live"
         },
         {
-          "source": "metcold",
-          "passage": "Tilt your head back with ears submerged and try to relax and control your breathing"
+          "source": "cheswater",
+          "passage": "Float to Live"
         },
         {
-          "source": "armycold",
-          "passage": "Don't discard clothing. Clothing layers provide some warmth that may actually assist you in fighting hypothermia. This includes shoes and hats"
+          "source": "npsboat",
+          "passage": "If you do fall overboard"
         }
       ]
     },
     {
       "text": {
-        "en": "When your breathing is calm, call for help or hold on to something that floats. Get as much of your body out of the water as you can.",
-        "ru": "Когда дыхание успокоится, зовите на помощь или схватитесь за то, что плавает. Поднимите из воды как можно большую часть тела."
+        "en": "Once your breathing settles, shout for help. Hold on to something that floats. If you can, use it to get as much of your body out of the water as possible.",
+        "ru": "Когда выровняете дыхание, зовите на помощь. Держитесь за плавучий предмет. По возможности обопритесь на него, чтобы поднять из воды как можно большую часть тела."
+      },
+      "speech": {
+        "en": "When breathing is calm, shout for help. Hold on to something that floats. Use it to lift yourself out as far as possible.",
+        "ru": "Когда выровняете дыхание, зовите на помощь. Ухватитесь за плавучий предмет. Приподнимитесь на нём над водой, насколько сможете."
       },
       "support": [
         {
@@ -102,54 +173,105 @@
         },
         {
           "source": "nwscold",
-          "passage": "+Take Action"
+          "passage": "Take Action"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I can reach safety",
+            "ru": "Могу добраться до безопасного места"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "I need to wait for rescue",
+            "ru": "Нужно ждать спасателей"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "I am out",
+            "ru": "Я на суше"
+          },
+          "step": 6
         }
       ]
     },
     {
       "text": {
-        "en": "Get out of the water as soon as you safely can. Swim only when your breathing is calm and you can reach a safe place.",
-        "ru": "Выбирайтесь из воды, как только сможете сделать это безопасно. Плывите, только когда дыхание успокоилось и вы можете добраться до безопасного места."
+        "en": "Get out as soon as it is safe. Swim only if breathing is under control and you can reach a safe place. Otherwise stay afloat, conserve your energy and wait for rescue.",
+        "ru": "Выбирайтесь, как только это будет безопасно. Плывите, только если выровняли дыхание и можете добраться до безопасного места. Иначе держитесь на воде, берегите силы и ждите спасателей."
+      },
+      "speech": {
+        "en": "Get out when safe. Swim only with calm breathing and safety within reach. Otherwise float, save energy and wait for help.",
+        "ru": "Выбирайтесь, когда безопасно. Плывите лишь при ровном дыхании и если можете добраться до безопасного места. Иначе держитесь на воде, берегите силы и ждите помощи."
+      },
+      "support": [
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am out",
+            "ru": "Я на суше"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "I cannot swim to safety",
+            "ru": "Не могу доплыть"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If your life jacket keeps your face clear, draw your knees towards your chest, legs together, arms close to your sides. If this is unstable or you have no jacket, float on your back or hold on to a float. Huddle together if you can stay afloat.",
+        "ru": "Если жилет удерживает лицо над водой, подтяните колени к груди, сведите ноги и прижмите руки к бокам. Если положение неустойчиво или жилета нет, держитесь на спине или за плавучий предмет. Если вас несколько, прижмитесь друг к другу, только если все удерживаются на плаву."
+      },
+      "speech": {
+        "en": "If your life jacket keeps your face clear, knees towards your chest, legs together, arms close. If unstable or without a jacket, float on your back or hold a float. Huddle if safe.",
+        "ru": "Если жилет удерживает лицо над водой, подтяните колени к груди, сведите ноги, прижмите руки к бокам. Если неустойчиво или жилета нет, держитесь на спине или за плавучий предмет. Прижмитесь друг к другу, если безопасно."
       },
       "support": [
         {
           "source": "nwscold",
-          "passage": "+Take Action"
+          "passage": "Take Action"
+        },
+        {
+          "source": "alaska",
+          "passage": "Heat Escape Lessening Position"
         },
         {
           "source": "metcold",
           "passage": "What to do if you fall into cold water"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot reach a safe place, save your strength and heat and wait for help. In a life jacket, pull your knees up to your chin, keep your legs together, press your arms against your sides, and keep your head out of the water. Without one, float on your back or hold on to something that floats. If there are more people, press close together.",
-        "ru": "Если до безопасного места не добраться, берегите силы и тепло и ждите помощи. В спасательном жилете подтяните колени к подбородку, ноги держите вместе, руки прижмите к бокам, голову держите над водой. Без жилета лежите на спине или держитесь за то, что плавает. Если вас несколько, прижмитесь друг к другу."
+        "en": "Once out, call the emergency number. Get to a dry shelter. Remove wet clothing, dry off and wrap up in blankets or dry clothes. Warm your trunk first. Warm up slowly. Do not get into warm water.",
+        "ru": "На суше звоните в экстренную службу. Укройтесь от ветра и осадков. Снимите мокрую одежду, вытритесь и завернитесь в одеяла или наденьте сухое. Постепенно согревайте сначала туловище. Не погружайтесь в тёплую воду."
       },
-      "support": [
-        {
-          "source": "nwscold",
-          "passage": "H.E.L.P position means:"
-        },
-        {
-          "source": "armycold",
-          "passage": "enables you to easily put yourself into the HELP position"
-        },
-        {
-          "source": "metcold",
-          "passage": "What to do if you fall into cold water"
-        },
-        {
-          "source": "nwscold",
-          "passage": "Press both arms against your side and keep your head out of the water"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When you are out, call the emergency number. Go to a warm, dry place, take off the wet clothes and warm up slowly in dry clothes or blankets. Do not get into warm water. The body can continue to cool after you get out. Use the card “Hypothermia”.",
-        "ru": "Когда выбрались, звоните в экстренную службу. Перейдите в тёплое сухое место, снимите мокрую одежду и согревайтесь постепенно, в сухой одежде или одеялах. Не залезайте в тёплую воду. Тело может остывать и после выхода из воды. Действуйте по карточке «Переохлаждение»."
+      "speech": {
+        "en": "Once out, call emergency services. Get under cover, remove wet clothes, dry off and cover yourself. Warm the trunk first, slowly. Do not get into warm water.",
+        "ru": "На суше вызовите экстренную помощь. В укрытии снимите мокрое, вытритесь и укутайтесь. Постепенно согревайте сначала туловище. Не погружайтесь в тёплую воду."
       },
       "support": [
         {
@@ -157,21 +279,39 @@
           "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
         },
         {
-          "source": "nwscold",
-          "passage": "After escaping from cold water"
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
         }
+      ],
+      "end": true,
+      "links": [
+        "hypothermia",
+        "drowning-symptoms"
       ]
     },
     {
       "text": {
-        "en": "Before you go near cold water or on a boat, put on a life jacket. Dress for the temperature of the water, not of the air.",
-        "ru": "Прежде чем идти к холодной воде или садиться в лодку, наденьте спасательный жилет. Одевайтесь по температуре воды, а не воздуха."
+        "en": "Check the weather and water temperature. If the water is too cold, consider postponing the trip. Wear a life jacket near cold water and on a boat. Dress for the water temperature. Tell someone your route and return time.",
+        "ru": "Проверьте погоду и температуру воды. Если вода слишком холодная, подумайте, стоит ли отложить выход. У холодной воды и в лодке надевайте спасательный жилет. Одевайтесь по температуре воды. Сообщите близким маршрут и время возвращения."
+      },
+      "speech": {
+        "en": "Check the weather and water temperature. If the water is too cold, consider postponing the trip. Wear a life jacket near cold water and on a boat. Dress for the water temperature. Tell someone your route and return time.",
+        "ru": "Проверьте погоду и температуру воды. Если вода слишком холодная, подумайте, стоит ли отложить выход. У холодной воды и в лодке надевайте спасательный жилет. Одевайтесь по температуре воды. Сообщите близким маршрут и время возвращения."
       },
       "support": [
         {
           "source": "nwscold",
-          "passage": "+Preparedness"
+          "passage": "Preparedness"
+        },
+        {
+          "source": "metcold",
+          "passage": "Stay together, stay close"
         }
+      ],
+      "end": true,
+      "links": [
+        "life-jacket",
+        "boating-safety"
       ]
     }
   ]

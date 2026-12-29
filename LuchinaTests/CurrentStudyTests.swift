@@ -57,6 +57,10 @@ import Testing
             let feet = soles(parts)
             try #require(feet.count == 2)
             #expect(tip.x < -1.2 && feet.allSatisfy { $0.z < tip.z })
+            let span = axis * pole.size.y
+            let horizontal = simd_length(V3(span.x, 0, span.z))
+            #expect(span.x > 0 && span.z < 0)
+            #expect(abs(span.y - horizontal) < 0.0001)
             #expect(feet.contains { abs($0.y - 0.029) < 0.0001 })
             if feet.contains(where: { $0.y > 0.030 }) {
                 moved = true

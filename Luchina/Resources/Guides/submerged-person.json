@@ -1,0 +1,176 @@
+{
+  "format": 2,
+  "id": "submerged-person",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "eye.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cambs": {
+      "title": "Someone in trouble in water",
+      "publisher": "Cambridgeshire Fire and Rescue Service",
+      "url": "https://cambsfire.gov.uk/home-safety/what-to-do-in-the-event-of/someone-in-trouble-in-water/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "chesice": {
+      "title": "Ice safety",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lfb": {
+      "title": "Water safety",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/media/4897/f5341-lfb-water-safety-booklet-june-2019.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
+  "title": {
+    "en": "Someone went under and did not surface",
+    "ru": "Человек ушёл под воду и не всплыл"
+  },
+  "scope": {
+    "en": "You saw someone disappear under water. You are on shore or at a pool.",
+    "ru": "Вы на берегу или у бассейна и видели, как человек скрылся под водой."
+  },
+  "terms": {
+    "en": "submerged missing swimmer child dived underwater disappeared sank not resurfacing lost sight last seen",
+    "ru": "нырнул и не всплыл ушёл под воду утонул пропал ребёнок скрылся под водой потерял из виду место погружения"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep looking at the spot where you last saw the person. Stay on land. Do not dive in or go onto ice. Shout for a lifeguard and call emergency services now. Give the exact location and a landmark. No phone? Shout and send someone for help. If alone and unable to call, get help.",
+        "ru": "Не упускайте из виду место, где человек скрылся. Оставайтесь на суше. Не ныряйте и не выходите на лёд. Зовите спасателя и сразу звоните в экстренную службу. Назовите точное место и ориентир. Нет телефона — зовите людей, пошлите кого-нибудь за помощью. Если вы одни и позвонить нельзя, сходите за помощью."
+      },
+      "speech": {
+        "en": "Keep watching the last spot. Stay out of the water and off ice. Shout for a lifeguard. Call emergency services now with your location and a landmark. No phone, shout and send for help. If alone and unable to call, go for help.",
+        "ru": "Следите за местом исчезновения. Не входите в воду и не выходите на лёд. Зовите спасателя. Сразу вызовите экстренную помощь. Назовите место и ориентир. Нет телефона — зовите людей, пошлите за помощью. Вы одни и позвонить нельзя — сходите за помощью."
+      },
+      "support": [
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "cambs",
+          "passage": "What to do if you see someone in trouble"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "chesice",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ],
+      "links": [
+        "person-in-water",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, mark the place on the bank opposite the last sighting with an item of clothing. Point out where the person went under. Send someone to meet the rescue team and guide them to you.",
+        "ru": "Если безопасно, отметьте на берегу место напротив точки исчезновения, например одеждой. Укажите, где человек скрылся. Попросите кого-нибудь встретить спасателей и привести к вам."
+      },
+      "speech": {
+        "en": "If safe, mark the bank with clothing and point to where the person went under. Send someone to meet rescuers.",
+        "ru": "Если безопасно, оставьте на берегу одежду как отметку. Покажите, где человек скрылся. Пошлите кого-нибудь встретить спасателей."
+      },
+      "support": [
+        {
+          "source": "cambs",
+          "passage": "What to do if you see someone in trouble"
+        },
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person surfaces, tell the operator. If they respond, throw a lifebuoy or anything that floats from dry land. As soon as they are out, check response and breathing. If there is no response and no normal breathing, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Если человек всплыл, сообщите оператору. Если он реагирует, бросьте с суши спасательный круг или другой плавучий предмет. Как только человека достали, проверьте реакцию и дыхание. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "speech": {
+        "en": "If they surface, tell the operator. If responsive, throw a float from land. Once out, check response and breathing. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Если человек всплыл, сообщите оператору. Если реагирует, бросьте с суши круг. Вне воды проверьте реакцию и дыхание. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "support": [
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "cambs",
+          "passage": "What to do if you see someone in trouble"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ],
+      "links": [
+        "person-in-water",
+        "after-drowning"
+      ]
+    }
+  ]
+}

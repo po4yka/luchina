@@ -40,6 +40,38 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    func testWaterChoiceAndBackWithLockedPlan() {
+        launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        tap(any("public.urgent"))
+        tap(any("guides.waterSafety"))
+        capture("Water groups")
+        tap(any("guide.ice-self-rescue"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        capture("Ice first action")
+        tap(any("guide.read"))
+        tap(any("guide.stopReading"))
+        XCTAssertTrue(any("guide.read").appears())
+        tap(any("guide.next"))
+        tap(any("guide.choice.4"))
+        XCTAssertFalse(any("guide.choice.3").exists)
+        tap(any("guide.previous"))
+        XCTAssertTrue(any("guide.choice.3").appears())
+        XCTAssertFalse(any("inventory.add").exists)
+    }
+
+    func testWaterSearchOpensCompressionsAfterBreaths() {
+        launch("en-001", ["-showHiddenGuides"])
+        app.openTab(4)
+        search("pulled from water not breathing")
+        tap(any("guide.after-drowning"))
+        tap(any("guide.choice.6"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        XCTAssertFalse(any("guide.call").exists)
+        capture("Child compressions")
+    }
+
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
             ("en-GE", "Health and first aid"), ("ru-KZ", "Здоровье и первая помощь"),

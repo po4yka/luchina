@@ -1,0 +1,385 @@
+{
+  "format": 2,
+  "id": "after-drowning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsbreath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "red": {
+      "title": "Debunking the Existence of Dry or Delayed/Secondary Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/articles/dry-or-delayed-secondary-drowning",
+      "region": "US",
+      "published": "2024-08-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjahelp": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
+    }
+  },
+  "title": {
+    "en": "Someone is out of the water",
+    "ru": "Человека достали из воды"
+  },
+  "scope": {
+    "en": "For an adult, child or infant on land or in a rescue boat after trouble in water.",
+    "ru": "Помощь взрослому, ребёнку или младенцу на суше или в спасательной лодке."
+  },
+  "terms": {
+    "en": "drowning resuscitation rescued pulled out pool child unconscious not breathing gasping swallowed water CPR rescue breaths",
+    "ru": "утопление спасли вытащили из воды утопающего захлебнулся ребёнок без сознания не дышит хрипит реанимация СЛР искусственное дыхание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check safety. Speak and touch gently. Call emergency services on speaker now. Send someone for a defibrillator. No phone or signal? Shout and send someone for help. Check breathing while the call connects. Gasps are abnormal. No response and no normal breathing, or in doubt about breathing? Start resuscitation now. Follow the operator.",
+        "ru": "Убедитесь, что вы в безопасности. Заговорите с человеком и осторожно коснитесь его. Сразу вызовите экстренную помощь по громкой связи. Пошлите кого-нибудь за дефибриллятором. Без телефона или связи зовите людей и отправьте кого-нибудь за помощью. Пока идёт вызов, проверьте дыхание. Судорожные вздохи не норма. Если нет реакции, а дыхание ненормальное или вызывает сомнение, сразу начинайте реанимацию. Слушайте оператора."
+      },
+      "speech": {
+        "en": "Check safety and response. Call emergency services on speaker. Send for a defibrillator. No signal or phone, shout and send for help. Check breathing now. Gasps are abnormal. No response and no normal breathing or unsure about breathing, start resuscitation. Follow the operator.",
+        "ru": "Проверьте безопасность и реакцию. Вызовите экстренную помощь по громкой связи. Пошлите за дефибриллятором. Нет связи или телефона — зовите людей, пошлите за помощью. Проверьте дыхание. Судорожные вздохи не норма. Нет реакции, дыхание ненормальное или под сомнением — сразу начинайте реанимацию. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Adult unresponsive, not breathing normally",
+            "ru": "Взрослый не реагирует и не дышит нормально"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Child or baby unresponsive, not breathing normally",
+            "ru": "Ребёнок или младенец не реагирует и не дышит нормально"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "Unresponsive, breathing normally",
+            "ru": "Не реагирует, дышит нормально"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Responsive, breathing abnormally",
+            "ru": "Реагирует, дыхание нарушено"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Responsive, breathing normally",
+            "ru": "Реагирует, дышит нормально"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If initial breaths are already attempted or impossible, start compressions now. Otherwise lift the chin, pinch the nose, seal over the mouth and give {breaths} breaths, each just enough to raise the chest. Start compressions immediately. Dry the chest before attaching defibrillator pads.",
+        "ru": "Взрослый. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью, вернитесь и проверьте снова. Уже пробовали начальные вдохи или не можете их сделать? Сразу нажимайте на грудь. Иначе поднимите подбородок, зажмите нос, обхватите губами рот и сделайте {breaths} вдохов, каждый до подъёма груди. Сразу начинайте нажатия. Перед наклейкой электродов дефибриллятора вытрите грудь."
+      },
+      "speech": {
+        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If initial breaths are already attempted or impossible, start compressions now. Otherwise lift the chin, pinch the nose, seal over the mouth and give {breaths} breaths, each just enough to raise the chest. Start compressions immediately. Dry the chest before attaching defibrillator pads.",
+        "ru": "Взрослый. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью, вернитесь и проверьте снова. Уже пробовали начальные вдохи или не можете их сделать? Сразу нажимайте на грудь. Иначе поднимите подбородок, зажмите нос, обхватите губами рот и сделайте {breaths} вдохов, каждый до подъёма груди. Сразу начинайте нажатия. Перед наклейкой электродов дефибриллятора вытрите грудь."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "abls",
+          "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        }
+      ],
+      "end": true,
+      "continuations": [
+        {
+          "guide": "cpr-adult",
+          "step": 4,
+          "content": "dea0d6b0d60e7ab1",
+          "label": {
+            "en": "Start adult chest compressions",
+            "ru": "Начать нажатия взрослому"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response but breathing normally. Keep the airway open. Use the recovery position unless injury is possible. After a dive or other trauma, keep the head and neck still unless you must move the person to clear the airway. Watch breathing continuously. If it stops being normal and there is no response, start resuscitation immediately.",
+        "ru": "Не реагирует, но дышит нормально. Следите, чтобы дыхательные пути оставались свободны. Если нет признаков или риска травмы, придайте устойчивое боковое положение. После прыжка в воду или другой возможной травмы придерживайте голову и шею. Перемещайте только для освобождения дыхательных путей. Постоянно следите за дыханием. Если нормальное дыхание исчезнет, а реакции нет, сразу начинайте реанимацию."
+      },
+      "speech": {
+        "en": "No response but normal breathing. Keep the airway clear. Use the recovery position only if injury is unlikely. After a dive or trauma, support the head and neck. The airway comes first. Watch breathing. No response and no normal breathing, start resuscitation.",
+        "ru": "Нет реакции, дыхание нормальное. Освободите дыхательные пути. Устойчивое боковое положение только при отсутствии риска травмы. После прыжка в воду или травмы придерживайте голову и шею. Дыхание важнее. Следите за ним. Нет реакции и нормального дыхания — начинайте реанимацию."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        }
+      ],
+      "end": true,
+      "links": [
+        "recovery-position",
+        "hypothermia"
+      ],
+      "continuations": [
+        {
+          "guide": "recovery-position",
+          "step": 4,
+          "content": "101afcf0362886aa",
+          "label": {
+            "en": "Baby breathing normally, no injury risk. How to hold them",
+            "ru": "Младенец дышит нормально, риска травмы нет. Как его держать"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Responsive but breathing abnormally. Tell the emergency operator now. Report gasping, difficulty speaking, blue or grey lips or confusion. Stay with the person and keep checking breathing and response. After a dive, ask them to keep their neck still. If they stop responding and breathing is still abnormal, start resuscitation.",
+        "ru": "Человек реагирует, но дышит ненормально. Сразу скажите об этом оператору экстренной службы. Сообщите, если человек хватает воздух, не может говорить, губы посинели или посерели, сознание спутано. Оставайтесь рядом, проверяйте дыхание и реакцию. После прыжка в воду попросите не двигать шеей. Если реакция исчезнет, а дыхание ещё ненормальное, начинайте реанимацию."
+      },
+      "speech": {
+        "en": "Responsive but breathing abnormally. Tell the emergency operator about breathing, speech, lip colour and confusion. After a dive, keep the neck still. Stay and monitor. If response stops and breathing is still abnormal, start resuscitation.",
+        "ru": "Человек реагирует, но дышит ненормально. Сообщите оператору о дыхании, речи, цвете губ и спутанности сознания. После прыжка в воду попросите не двигать шеей. Оставайтесь рядом. Если реакция исчезнет, а дыхание ещё ненормальное, начинайте реанимацию."
+      },
+      "support": [
+        {
+          "source": "nhsbreath",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        }
+      ],
+      "end": true,
+      "links": [
+        "drowning-symptoms"
+      ]
+    },
+    {
+      "text": {
+        "en": "Responsive and breathing normally. If breathing was affected in the water, get medical advice now, even after recovery. Shelter from wind. Replace wet clothes with dry layers if you can do so safely. Wrap the person in a blanket. Stay with them and monitor breathing and response. Report any deterioration to emergency services immediately.",
+        "ru": "Реагирует и дышит нормально. Если в воде нарушалось дыхание, сразу обратитесь за медицинской помощью, даже если человеку стало хорошо. Защитите от ветра. Если это безопасно, смените мокрую одежду на сухую. Укутайте одеялом. Оставайтесь рядом, следите за дыханием и реакцией. Об ухудшении сразу сообщите в экстренную службу."
+      },
+      "speech": {
+        "en": "Responsive and breathing normally. Get medical advice now if breathing was affected, even after recovery. Shelter from wind, change into dry clothes if safe and cover with a blanket. Watch breathing and response. Tell emergency services immediately if worse.",
+        "ru": "Есть реакция и нормальное дыхание. Если дыхание нарушалось, сразу нужна медицинская помощь, даже после улучшения. Защитите от ветра. Смените одежду на сухую, если безопасно, укутайте. Следите за дыханием и реакцией. При ухудшении сразу сообщите в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "red",
+          "passage": "What to watch for after a person was submerged and then rescued"
+        }
+      ],
+      "end": true,
+      "links": [
+        "drowning-symptoms",
+        "hypothermia"
+      ]
+    },
+    {
+      "text": {
+        "en": "Child or baby. If initial breaths are already attempted or impossible, start compressions now. Otherwise give {breaths} rescue breaths, then start compressions. Alone without a phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, reassess and continue if needed. Dry the chest before attaching defibrillator pads.",
+        "ru": "Ребёнок или младенец. Начальные вдохи уже пробовали или не можете их сделать? Сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов и сразу начинайте нажатия. Если вы одни без телефона или связи, проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте. Перед наклейкой электродов дефибриллятора вытрите грудь."
+      },
+      "speech": {
+        "en": "Child or baby. If initial breaths are already attempted or impossible, start compressions now. Otherwise give {breaths} rescue breaths, then start compressions. Alone without a phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, reassess and continue if needed. Dry the chest before attaching defibrillator pads.",
+        "ru": "Ребёнок или младенец. Начальные вдохи уже пробовали или не можете их сделать? Сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов и сразу начинайте нажатия. Если вы одни без телефона или связи, проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте. Перед наклейкой электродов дефибриллятора вытрите грудь."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Role of ambulance service call handlers"
+        },
+        {
+          "source": "pls",
+          "passage": "A single rescuer without a mobile phone"
+        }
+      ],
+      "end": true,
+      "continuations": [
+        {
+          "guide": "cpr-child",
+          "step": 7,
+          "content": "442d438b56597008",
+          "label": {
+            "en": "Breaths attempted or impossible. Start compressions",
+            "ru": "Вдохи уже пробовали или не можете их сделать. Начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "step": 3,
+          "content": "442d438b56597008",
+          "label": {
+            "en": "No attempts yet. Open the airway and give breaths",
+            "ru": "Вдохи ещё не пробовали. Открыть дыхательные пути и сделать вдохи"
+          }
+        }
+      ]
+    }
+  ]
+}

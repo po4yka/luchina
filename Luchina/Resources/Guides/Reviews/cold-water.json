@@ -1,5 +1,5 @@
 {
-  "content": "da7311e230cce281",
+  "content": "ff3426fb5c808879",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 1, both, 1 medium: The card gives no duration for the first shock.",
-          "resolution": null
+          "resolution": "Use breathing control as the cue to act, as in Met Office, What to do if you fall into cold water. Its typical time is not a deadline."
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: Disorientation and heart effects are not listed.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: The sources do not show that the knees-to-chest position is only for a life jacket, or give the alternative without one.",
-          "resolution": null
+          "resolution": "Step 5 now checks whether the jacket keeps the face clear, as in Alaska DNR, Emergencies. Met Office and HM Coastguard explain how to float without this posture."
         },
         {
           "text": "Step 5, en, 1 medium: The English does not say to press the arms to the body, the Russian does.",
@@ -66,7 +66,7 @@
         },
         {
           "text": "Step 6, both, 1 low: Hot drink and brisk walk are omitted.",
-          "resolution": null
+          "resolution": "NWS, Cold Water Hazards and Safety, advises gradual warming after immersion. NPS, Man Overboard!, warns against hot drinks after prolonged immersion. The Met Office advice for swimmers who notice early symptoms does not apply to all survivors."
         },
         {
           "text": "Step 7, both, 8 medium, 4 low: Many preparation measures are missing.",
@@ -208,6 +208,43 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied Coastguard and Cheshire passages do not contain the detailed Float to Live technique cited here. The Met Office supports extending the limbs, but the supplied passages do not establish immersing the ears or gently moving the hands and feet.",
+          "resolution": "HM Coastguard, Float to Live, explicitly includes ears under water and gentle movements of extended limbs. Cheshire, Float to Live, specifies hand and foot movements."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The claim that body cooling can continue after leaving the water is not present in the supplied NWS or RCUK passages. The cited NWS section on understanding cold-water danger is absent from the supplied extract.",
+          "resolution": "Step 6 now focuses on actions after leaving the water. NWS, Take Action, covers slow warming and insulation. Removed the additional explanation about cooling."
+        },
+        {
+          "text": "Step 7, EN/RU text and speech: The preparation branch omits checking the weather and water temperature before departure and considering staying out if the water is too cold. Both NWS and the Met Office identify checking conditions as a pre-trip safety decision.",
+          "resolution": "Step 7 now includes the weather, water temperature and option to postpone per NWS, Know Before You Go."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ff3426fb5c808879",
+      "findings": []
     }
   ],
   "decision": null

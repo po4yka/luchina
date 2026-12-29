@@ -1,0 +1,158 @@
+{
+  "format": 2,
+  "id": "capsized-boat",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "sailboat.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "tx": {
+      "title": "Boating Safety Manual",
+      "publisher": "Texas Parks and Wildlife Department",
+      "url": "https://tpwd.texas.gov/education/boater-education/tpwd-boating-safety-manual-2026-v1-2-3.pdf#page=86",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliwater": {
+      "title": "Open water swimming",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/open-water-swimming",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pa": {
+      "title": "Paddlesports Safety",
+      "publisher": "Pennsylvania Fish and Boat Commission",
+      "url": "https://www.pa.gov/agencies/fishandboat/boating/paddlesports/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliboat": {
+      "title": "Boating skills",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/yacht-sailing-and-motorboating/enjoy-the-sea-trouble-free",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Your boat has capsized",
+    "ru": "Лодка перевернулась"
+  },
+  "scope": {
+    "en": "If you are in the water beside a capsized boat, canoe or kayak.",
+    "ru": "Если вы в воде рядом с перевёрнутой лодкой, байдаркой или каяком."
+  },
+  "terms": {
+    "en": "boat capsized canoe kayak dinghy overturned flipped boat swamped sinking hull",
+    "ru": "лодка перевернулась опрокинулась затонула каноэ каяк байдарка катер за бортом вверх дном"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get your face clear of the water. Float and steady your breathing. Keep your life jacket on. Put one on if you can reach it. Count everyone. Is anyone missing?",
+        "ru": "Поднимите лицо над водой. Удержитесь на плаву и выровняйте дыхание. Не снимайте спасательный жилет. Если вы без жилета и можете до него дотянуться, наденьте его. Пересчитайте людей. Все ли на месте?"
+      },
+      "speech": {
+        "en": "If your boat capsizes, keep your face above water. Float and steady your breathing. Wear your life jacket. Count everyone and check who is missing.",
+        "ru": "Если лодка перевернулась, держите лицо над водой. Удержитесь на плаву и выровняйте дыхание. Если жилет под рукой, наденьте его. Пересчитайте людей и проверьте, кого не хватает."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "What to do if your boat capsizes, life jacket and head count"
+        },
+        {
+          "source": "rnliwater",
+          "passage": "Float to Live"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am next to the boat",
+            "ru": "Я рядом с лодкой"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Someone is missing. Call for rescue",
+            "ru": "Кто-то пропал. Вызвать спасателей"
+          },
+          "step": 3
+        }
+      ],
+      "links": [
+        "cold-water",
+        "man-overboard"
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold on to the floating hull unless it puts you in danger. It is easier to see than a swimmer. Do not try a long swim to shore. If the boat is stable and it is safe, climb back on.",
+        "ru": "Держитесь за корпус лодки, пока она на плаву и это безопасно. Лодку заметить легче, чем пловца. Не плывите к далёкому берегу. Если лодка устойчива и на неё безопасно забраться, сделайте это."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "What to do if your boat capsizes, stay with the boat"
+        },
+        {
+          "source": "pa",
+          "passage": "If you capsize, avoid a life-threatening situation"
+        }
+      ],
+      "links": [
+        "cold-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call for rescue by radio or phone. Give your location, the number of people and who is missing. Use a whistle to attract attention.",
+        "ru": "Вызовите спасателей по рации или телефону. Сообщите, где вы, сколько всего людей и кого не хватает. Привлеките внимание свистком."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "What to do if your boat capsizes, signal for help and head count"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Mayday call, position and people"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "man-overboard"
+      ]
+    },
+    {
+      "text": {
+        "en": "If the current makes it dangerous to stay with the boat, let go. Keep your feet up at the surface and swim for a safe bank.",
+        "ru": "Если на течении опасно держаться за лодку, отпустите её. Держите ноги у поверхности воды и плывите к безопасному берегу."
+      },
+      "support": [
+        {
+          "source": "pa",
+          "passage": "Falling out in a current and holding on after a capsize"
+        }
+      ],
+      "links": [
+        "swept-downstream",
+        "cold-water"
+      ]
+    }
+  ]
+}

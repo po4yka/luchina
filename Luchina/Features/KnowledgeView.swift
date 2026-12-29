@@ -3,12 +3,32 @@ import SwiftUI
 
 /// A guide in one language, ready to show, search and read aloud.
 struct Guide: Identifiable {
+    struct Choice {
+        let label: String
+        let step: Int?
+        let guide: String?
+    }
+
+    struct Continuation {
+        let label: String
+        let guide: String
+        let step: Int
+        let content: String
+    }
+
     struct Step {
         let text: String
         var speech: String?
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
+        var continuations: [Continuation] = []
+        var choices: [Choice] = []
+        var links: [String] = []
+        var end = false
+
+        var spoken: String { speech ?? text }
+        var hasNext: Bool { !end && choices.isEmpty }
     }
 
     struct Source: Identifiable {
@@ -25,6 +45,7 @@ struct Guide: Identifiable {
     let icon: String
     let keywords: String
     let steps: [Step]
+    var actionFirst = false
     var scope: String?
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
@@ -72,6 +93,7 @@ extension Guide {
         title = guide.render(guide.title, language)
         icon = guide.symbol
         keywords = guide.render(guide.terms, language)
+        actionFirst = guide.format == 2 && guide.urgency == .immediate
         scope = guide.scope.map { guide.render($0, language) }
         urgency = guide.urgency
         medical = guide.medical
@@ -83,12 +105,25 @@ extension Guide {
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
-        steps = guide.steps.map { step in
-            Step(text: guide.render(step.text, language),
-                 speech: step.speech.map { guide.render($0, language) },
+        let readActionFirst = actionFirst
+        let firstScope = guide.format == 2 ? scope : nil
+        steps = guide.steps.enumerated().map { index, step in
+            let text = guide.render(step.text, language)
+            var speech = step.speech.map { guide.render($0, language) }
+            if index == 0, let firstScope {
+                speech = readActionFirst ? (speech ?? text) + " " + firstScope : firstScope + " " + (speech ?? text)
+            }
+            return Step(text: text,
+                 speech: speech,
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
+                 continuations: (step.continuations ?? []).map {
+                     Continuation(label: guide.render($0.label, language), guide: $0.guide, step: $0.step - 1, content: $0.content)
+                 },
+                 choices: (step.choices ?? []).map {
+                     Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
+                 }, links: step.links ?? [], end: step.end == true)
         }
     }
 }
@@ -148,6 +183,16 @@ struct KnowledgeView: View {
                         }
                     }
                     .accessibilityIdentifier("guides.browse")
+                }
+            }
+            if words.isEmpty, session?.urgent != false,
+               cards.contains(where: { GuideTopics.membership[$0.id]?.contains(.waterSafety) == true }) {
+                Section {
+                    NavigationLink(value: GuideBrowser.Page.collection(.waterSafety)) {
+                        let label = GuideGroup.waterSafety.label(app)
+                        Label(label.title, systemImage: label.symbol).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guides.waterSafety")
                 }
             }
             Section {
@@ -250,14 +295,78 @@ struct OpenGuide: Identifiable, Equatable {
     let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
+    var history: [Int] = []
+    /// A reviewed continuation must not lead back into an action already completed.
+    var entryStep = 0
+    var canGoBack: Bool { step > entryStep }
+
+    var canAdvance: Bool { guide.steps[step].hasNext && step + 1 < guide.steps.count }
+
+    mutating func advance(to target: Int) {
+        let current = guide.steps[step]
+        guard guide.steps.indices.contains(target),
+              (canAdvance && target == step + 1) || current.choices.contains(where: { $0.step == target }) else { return }
+        history.append(step)
+        step = target
+    }
+
+    mutating func back() {
+        guard canGoBack else { return }
+        // A search result can open a step without a previous choice.
+        step = history.popLast() ?? (guide.steps.contains(where: { !$0.choices.isEmpty }) ? entryStep : max(entryStep, step - 1))
+    }
     var id: String { guide.id }
 
-    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
+    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers && one.history == other.history && one.entryStep == other.entryStep }
 }
 
 extension Notification.Name {
     /// Closes each screen above the start screen. A discreet guide can be open in the tabs, in a sheet, in a tool or in the setup.
     static let quickClose = Notification.Name("luchina.quickClose")
+}
+
+/// Keep the guide in silent mode. A late voice lookup must not read a previous instruction.
+@MainActor @Observable
+private final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
+    @ObservationIgnored private let speaker = AVSpeechSynthesizer()
+    private var lookup: Task<Void, Never>?
+    private var current: ObjectIdentifier?
+    var active: Bool { lookup != nil || current != nil }
+
+    func read(_ text: String, language: String) {
+        stop()
+        lookup = Task { [weak self] in
+            let voice = await Task.detached { AVSpeechSynthesisVoice(language: language) }.value
+            guard let self, !Task.isCancelled else { return }
+            lookup = nil
+            let speech = AVSpeechUtterance(string: text)
+            speech.voice = voice
+            current = ObjectIdentifier(speech)
+            speaker.delegate = self
+            speaker.speak(speech)
+        }
+    }
+
+    func stop() {
+        lookup?.cancel()
+        lookup = nil
+        current = nil
+        speaker.stopSpeaking(at: .immediate)
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        finished(ObjectIdentifier(utterance))
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        finished(ObjectIdentifier(utterance))
+    }
+
+    private nonisolated func finished(_ id: ObjectIdentifier) {
+        Task { @MainActor in
+            if current == id { current = nil }
+        }
+    }
 }
 
 struct GuideView: View {
@@ -267,8 +376,7 @@ struct GuideView: View {
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
-    @State private var speaker = AVSpeechSynthesizer()
-    @State private var speechStart: Task<Void, Never>?
+    @State private var reader = GuideReader()
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
     @AccessibilityFocusState private var reading: Bool
@@ -313,26 +421,30 @@ struct GuideView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
         .onChange(of: step) {
-            stopReading()
+            reader.stop()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
         }
         .onChange(of: isWithdrawn) {
-            stopReading()
+            reader.stop()
             rhythm.stop()
             AccessibilityNotification.Announcement(app.text("This guide was withdrawn", table: "Packages")).post()
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onChange(of: place, initial: true) { session?.guide = place }
+        .onAppear { session?.guide = place }
+        .onChange(of: place) { session?.guide = place }
         .onDisappear {
-            stopReading()
+            reader.stop()
             rhythm.stop()
-            session?.guide = nil
-            session?.leaveGuide()
+            if session?.guide?.id == guide.id || session?.guide == nil {
+                session?.guide = nil
+                session?.leaveGuide()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
+            reader.stop()
             // The lock keeps Settings and the tour open, and the setup has no lock.
             if guide.discreet { closeQuickly() }
         }
@@ -350,7 +462,7 @@ struct GuideView: View {
     }
 
     private func closeQuickly() {
-        stopReading()
+        reader.stop()
         rhythm.stop()
         // An animation would show the guide for a moment longer.
         var transaction = Transaction()
@@ -359,22 +471,7 @@ struct GuideView: View {
     }
 
     private func readAloud() {
-        stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
-        let language = app.guides.language.voice
-        speechStart = Task {
-            // The voice service can take minutes to answer. The buttons must work during this time.
-            let voice = await Task.detached { AVSpeechSynthesisVoice(language: language) }.value
-            guard !Task.isCancelled else { return }
-            let speech = AVSpeechUtterance(string: text)
-            speech.voice = voice
-            speaker.speak(speech)
-        }
-    }
-
-    private func stopReading() {
-        speechStart?.cancel()
-        speaker.stopSpeaking(at: .immediate)
+        reader.read(guide.steps[step].spoken, language: app.guides.language.voice)
     }
 
     private var instructions: some View {
@@ -386,28 +483,34 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    if step == 0 && !guide.actionFirst { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].spoken)"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 && !guide.actionFirst { scope }
                 }
                 .padding(.vertical, 8)
+                destinations
+                if guide.actionFirst { scope }
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
-                Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
-                    if guide.discreet { asksToRead = true } else { readAloud() }
+                Group {
+                    if !guide.actionFirst || guide.discreet {
+                        Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
+                            if guide.discreet { asksToRead = true } else { readAloud() }
+                        }
+                        .accessibilityIdentifier("guide.read")
+                    }
                 }
-                .accessibilityIdentifier("guide.read")
                 // A dialog at the row is too small for large text.
                 .alert(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead) {
                     Button(app.text("Read aloud"), action: readAloud)
@@ -457,6 +560,41 @@ struct GuideView: View {
         if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
     }
 
+    /// Links have no independent content. A withdrawal removes the related button.
+    @ViewBuilder private var destinations: some View {
+        let current = guide.steps[step]
+        ForEach(current.choices.indices, id: \.self) { index in
+            let choice = current.choices[index]
+            if let target = choice.step {
+                Button { place.advance(to: target) } label: {
+                    Label(choice.label, systemImage: "arrow.turn.down.right")
+                        .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guide.choice.\(target + 1)")
+            } else if let id = choice.guide {
+                related(id, label: choice.label)
+            }
+        }
+        ForEach(current.continuations.indices, id: \.self) { index in
+            let link = current.continuations[index]
+            related(link.guide, label: link.label, step: link.step, content: link.content)
+        }
+        ForEach(current.links, id: \.self) { id in related(id) }
+    }
+
+    @ViewBuilder private func related(_ id: String, label: String? = nil, step: Int = 0, content: String? = nil) -> some View {
+        if !guide.discreet, let document = GuideLibrary.bundled.destination(id, step: step, content: content) {
+            let target = Guide(document, app.guides.language)
+            NavigationLink {
+                GuideView(place: OpenGuide(guide: target, step: step, entryStep: step))
+            } label: {
+                Label(label ?? target.title, systemImage: target.icon)
+                    .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("guide.link.\(id)" + (content == nil ? "" : ".\(step + 1)"))
+        }
+    }
+
     private var stepControls: some View {
         // A landscape screen is too short for two rows.
         let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
@@ -464,15 +602,25 @@ struct GuideView: View {
             layout {
                 if guide.discreet { quickClose }
                 HStack {
-                    if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
+                    if place.canGoBack {
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.back() }
                             .labelStyle(.iconOnly).buttonStyle(.glass)
-                            .accessibilityLabel(app.text("Previous step"))
+                            .accessibilityLabel(app.text("Previous step")).accessibilityIdentifier("guide.previous")
+                    }
+                    if guide.actionFirst && !guide.discreet {
+                        Button(reader.active ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
+                               systemImage: reader.active ? "stop.fill" : "speaker.wave.2.fill") {
+                            if reader.active { reader.stop() } else { readAloud() }
+                        }
+                        .labelStyle(.iconOnly).buttonStyle(.glass)
+                        .accessibilityIdentifier(reader.active ? "guide.stopReading" : "guide.read")
                     }
                     Spacer()
-                    Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                        if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
-                    }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
+                    if guide.steps[step].choices.isEmpty {
+                        Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
+                            if place.canAdvance { place.advance(to: step + 1) } else { dismiss() }
+                        }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
+                    }
                 }
             }
         }

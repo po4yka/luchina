@@ -169,7 +169,9 @@ final class AnswerFinder {
         let languages = [app.language, app.guides.language].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         return guides.flatMap { guide in
             let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
-            return guide.steps.enumerated().map { index, step in
+            // An isolated answer must not skip the choice that makes a later instruction safe.
+            let count = guide.steps.contains { !$0.choices.isEmpty } ? 1 : guide.steps.count
+            return guide.steps.prefix(count).enumerated().map { index, step in
                 AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: terms, text: step.text,
                               date: guide.updated ?? guide.sources.first?.checked, language: app.guides.language.rawValue, isForModel: !guide.medical && guide.urgency != .immediate)
             }

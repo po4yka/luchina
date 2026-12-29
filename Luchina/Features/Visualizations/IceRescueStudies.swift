@@ -9,7 +9,13 @@ private let acrossBank = V3(1, 0, 0)
 
 extension SceneDrawing {
     mutating func coldGasp(_ t: Float) {
-        immersionBreath(t, ice: false)
+        rescueWater(-1.58, 1.58, depth: 2.92, ice: false, t: t)
+        backFloat(t, center: 0, yaw: 1.04, scull: false, cold: true)
+    }
+
+    mutating func floatFirst(_ t: Float) {
+        rescueWater(-1.63, 1.63, depth: 3.16, ice: false, t: t)
+        backFloat(t, center: 0, yaw: 0.92, scull: true)
     }
 
     mutating func coldRecline(_ t: Float) {
@@ -146,29 +152,27 @@ extension SceneDrawing {
     }
 }
 
-private extension SceneDrawing {
-    func coldBreath(_ t: Float) -> Float {
+extension SceneDrawing {
+    private func coldBreath(_ t: Float) -> Float {
         let cycle = t * (6.24 - 2.87 * t)
         return (0.5 - 0.5 * cos(cycle * 2 * .pi)) * (1 - 0.71 * phase(t, 0.19, 0.83))
     }
 
-    mutating func immersionBreath(_ t: Float, ice: Bool) {
-        rescueWater(-1.16, 1.27, depth: 1.92, ice: ice, t: t)
+    mutating func iceCollar(_ t: Float) {
+        rescueWater(-1.16, 1.27, depth: 1.92, ice: true, t: t)
         let gasp = coldBreath(t)
-        let call = ice ? phase(t, 0.73, 0.94) : 0
+        let call = phase(t, 0.56, 0.84)
         let chest = V3(-0.104, -0.071 + 0.057 * gasp + 0.127 * phase(t, 0.46, 0.89), 0)
         let body = RescuePose(chest, yaw: 0.83, pitch: -0.13, gaze: -0.045 - 0.24 * phase(t, 0.17, 0.86))
         rescueTorso(body, breathing: gasp, speaking: max(gasp, call))
         rescueRipple(chest, 0.37 + 0.43 * gasp, radius: 0.541)
-        if ice {
-            rescueVoice(body.mouth, direction: [1, 0.27, 0.41], progress: call)
-            // A transparent patch shows pockets between the coat layers, not air escaping.
-            let patch = body.point(-0.169, -0.236, 0.17 + 0.05 * gasp)
-            box(patch, [0.243, 0.498, 0.088], .glass, radius: 0.04, rotation: body.frame)
-            for i in 0 ... 3 {
-                let p = patch + body.frame.act([0.037 * sin(Float(i) * 3.8), Float(i) * 0.108 - 0.16, 0.032])
-                ball(p, [0.127, 0.077, 0.046], .porcelain, rotation: body.frame)
-            }
+        rescueVoice(body.mouth, direction: [1, 0.27, 0.41], progress: call)
+        // A transparent patch shows pockets between the coat layers, not air escaping.
+        let patch = body.point(-0.169, -0.236, 0.17 + 0.05 * gasp)
+        box(patch, [0.243, 0.498, 0.088], .glass, radius: 0.04, rotation: body.frame)
+        for i in 0 ... 3 {
+            let p = patch + body.frame.act([0.037 * sin(Float(i) * 3.8), Float(i) * 0.108 - 0.16, 0.032])
+            ball(p, [0.127, 0.077, 0.046], .porcelain, rotation: body.frame)
         }
         for side: Float in [-1, 1] {
             rescueLeg(body, side, flex: 0.17, bend: 0.32, spread: 0.08)
@@ -177,12 +181,13 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func backFloat(_ t: Float, center: Float, yaw: Float, scull: Bool) {
+    private mutating func backFloat(_ t: Float, center: Float, yaw: Float, scull: Bool, cold: Bool = false) {
         let rise = phase(t, 0.07, 0.73)
         let spread = phase(t, 0.12, 0.89)
         let chest = V3(center - 0.593 * rise * sin(yaw), 0.068 - 0.081 * rise, 0)
         let body = RescuePose(chest, yaw: yaw, pitch: -0.22 - 1.295 * rise, gaze: -0.31 - 1.21 * rise)
-        rescueTorso(body, breathing: 0.54 * coldBreath(t))
+        let breath = coldBreath(t)
+        rescueTorso(body, breathing: (cold ? 1 : 0.54) * breath, speaking: cold ? breath : 0)
         rescueRipple(chest, rise, radius: 0.444)
         for side: Float in [-1, 1] {
             let sweep: Float = scull ? side * sin(19 * t) * spread : 0
@@ -192,11 +197,10 @@ private extension SceneDrawing {
             let wrist = body.point(side * reach, -0.491 + spread * 0.465 + 0.154 * sweep, -0.031)
             rescueArm(body, side, wrist: wrist, pole: body.frame.act([side, -1, -0.24]),
                       along: body.frame.act([side, 0.391 * sweep, 0.13 * sweep]), palm: -surfaceUp)
-            if scull {
-                group(visible: spread > 0.54) { d in
-                    d.rescueRipple(ankle, abs(sweep), radius: 0.175)
-                    d.rescueRipple(wrist, abs(sweep), radius: 0.196)
-                }
+            // Both variants of the shore call share a mesh for each ripple.
+            group(visible: scull && spread > 0.54) { d in
+                d.rescueRipple(ankle, abs(sweep), radius: 0.175)
+                d.rescueRipple(wrist, abs(sweep), radius: 0.196)
             }
         }
     }
@@ -205,11 +209,22 @@ private extension SceneDrawing {
 // MARK: - Rescue from firm ground
 
 extension SceneDrawing {
-    mutating func iceBeacon(_ t: Float, alternate: Bool) { callFromBank(t, ice: true, pet: alternate) }
+    mutating func iceBeacon(_ t: Float) { callFromBank(t, ice: true, pet: false) }
+    mutating func petFromShore(_ t: Float) { callFromBank(t, ice: true, pet: true) }
     mutating func bankBeacon(_ t: Float) { callFromBank(t, ice: false, pet: false) }
 
-    mutating func iceVoice(_ t: Float, alternate: Bool) { callToFloat(t, ice: true, shallow: alternate) }
-    mutating func bankVoice(_ t: Float, alternate: Bool) { callToFloat(t, ice: false, shallow: alternate) }
+    mutating func iceVoice(_ t: Float, alternate: Bool) {
+        // The tracks start at the bank. Neither foot of the caller touches the ice.
+        rescueBank(ice: true, edge: -3.02, width: 1.71, depth: 2.99)
+        callFromLand(t, x: -3.88)
+        iceLip(phase(t, 0.12, 1), alternate: alternate)
+    }
+
+    mutating func bankVoice(_ t: Float, alternate: Bool) {
+        bankSection(t, ice: false)
+        callFromLand(t, x: -1.55)
+        backFloat(phase(t, 0.19, 1), center: 0.814, yaw: -.pi / 2, scull: alternate)
+    }
 
     mutating func iceReach(_ t: Float, alternate: Bool) { poleRescue(t, ice: true, release: alternate) }
     mutating func bankReach(_ t: Float, alternate: Bool) { poleRescue(t, ice: false, release: alternate) }
@@ -265,27 +280,26 @@ private extension SceneDrawing {
         cylinder(post + [0, 1.512, 0], radius: 0.132, height: 0.064, .graphite)
         rescueVoice(witness.mouth, direction: [1, -0.39, -0.49], progress: locate)
         let chest = V3(0.97, 0.034 + 0.038 * sin(6 * t), 0)
-        group(visible: !pet) { $0.waitingSwimmer(chest, t: t) }
-        if ice {
-            group(visible: pet) { d in
-                let neck = chest + [0, 0.026, 0]
-                let head = neck + [-0.164, 0.178, 0]
-                d.ball(neck + [0.311, -0.147, 0], [0.912, 0.421, 0.36], .sand)
-                d.ball(neck, [0.334, 0.419, 0.33], .sand)
-                d.cylinder(neck, radius: 0.193, height: 0.064, .blue)
-                d.ball(head, [0.371, 0.391, 0.37], .sand)
-                d.ball(head + [-0.184, -0.047, 0], [0.25, 0.154, 0.207], .bone)
-                d.ball(head + [-0.291, -0.012, 0], [0.082, 0.064, 0.098], .ink)
-                for side: Float in [-1, 1] {
-                    d.ball(head + [-0.147, 0.041, 0.091 * side], V3(repeating: 0.046), .ink)
-                    d.ball(head + [0.056, 0.043, side * 0.158], [0.154, 0.268, 0.091], .leather)
-                    let shoulder = neck + [0.108, -0.103, side * 0.112]
-                    let knee = shoulder + [0, -0.239, 0]
-                    let beat = 0.76 * sin(t * 14) * side
-                    d.rod(shoulder, knee, radius: 0.069, .sand)
-                    d.rod(knee, knee + [-0.262 * cos(beat), 0.262 * sin(beat), 0], radius: 0.049, .clay)
-                }
+        if pet {
+            let neck = chest + [0, 0.026, 0]
+            let head = neck + [-0.164, 0.178, 0]
+            ball(neck + [0.311, -0.147, 0], [0.912, 0.421, 0.36], .sand)
+            ball(neck, [0.334, 0.419, 0.33], .sand)
+            cylinder(neck, radius: 0.193, height: 0.064, .blue)
+            ball(head, [0.371, 0.391, 0.37], .sand)
+            ball(head + [-0.184, -0.047, 0], [0.25, 0.154, 0.207], .bone)
+            ball(head + [-0.291, -0.012, 0], [0.082, 0.064, 0.098], .ink)
+            for side: Float in [-1, 1] {
+                ball(head + [-0.147, 0.041, 0.091 * side], V3(repeating: 0.046), .ink)
+                ball(head + [0.056, 0.043, side * 0.158], [0.154, 0.268, 0.091], .leather)
+                let shoulder = neck + [0.108, -0.103, side * 0.112]
+                let knee = shoulder + [0, -0.239, 0]
+                let beat = 0.76 * sin(t * 14) * side
+                rod(shoulder, knee, radius: 0.069, .sand)
+                rod(knee, knee + [-0.262 * cos(beat), 0.262 * sin(beat), 0], radius: 0.049, .clay)
             }
+        } else {
+            waitingSwimmer(chest, t: t)
         }
         rescueRipple(chest, locate, radius: 0.69)
     }
@@ -300,35 +314,13 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func callToFloat(_ t: Float, ice: Bool, shallow: Bool) {
-        bankSection(t, ice: ice)
+    mutating func callFromLand(_ t: Float, x: Float) {
         let call = phase(t, 0.04, 0.37)
-        let helper = shoreHelper(-1.55, lean: 0.096, low: false, gaze: 0.606, voice: call)
+        let helper = shoreHelper(x, lean: 0.096, low: false, gaze: 0.606, voice: call)
         rescueVoice(helper.mouth, direction: [1, -0.74, 0], progress: call)
         for side: Float in [-1, 1] {
             rescueArm(helper, side, wrist: helper.chest + [0.302, -0.384 + 0.588 * call, -0.21 * side],
                       pole: [0.43, -1, -side], along: [1, 1 - call, 0], palm: [0, 0, side])
-        }
-        let pose = phase(t, 0.19, 1)
-        group(visible: !shallow) { $0.backFloat(pose, center: 0.814, yaw: -.pi / 2, scull: false) }
-        // The soles have a support only in the shallow section. As the legs
-        // extend, the chest is derived from the ankle, never the reverse.
-        group(visible: shallow) { d in
-            let floor: Float = -1.39
-            d.box([0.85, floor - 0.077, 0], [3.06, 0.154, 3.16], .sand, radius: 0.068)
-            let shin = 0.573 - 0.51 * pose
-            let thigh = 0.891 - 0.809 * pose
-            let pitch = 0.385 - 0.331 * pose
-            let stance = Mannequin(x: 1, yaw: -.pi / 2, shirt: .teal, shin: shin, thigh: thigh,
-                                   lean: pitch, gaze: -0.36, floorY: floor)
-            let body = RescuePose(stance.chest, frame: stance.torso, look: stance.look, coat: .teal)
-            d.rescueTorso(body)
-            for side: Float in [-1, 1] {
-                d.rescueLeg(body, side, flex: thigh + pitch, bend: thigh + shin, foot: -shin)
-                d.rescueArm(body, side, wrist: body.point(side * 0.697, -0.305, 0.25),
-                            pole: [0.21, -1, side], along: [-1, 0, side], palm: -surfaceUp)
-            }
-            d.rescueRipple(body.chest, pose, radius: 0.601)
         }
     }
 
@@ -451,10 +443,20 @@ private extension SceneDrawing {
         let chest = V3(-0.212, 0.014 + 0.017 * sin(7 * t), 0)
         let body = RescuePose(chest, yaw: .pi / 2, pitch: -1.436)
         rescueTorso(body, breathing: 0.41 * coldBreath(t))
+        // The float supports the shoulders while the face remains clear. Its
+        // vertical motion follows the swimmer, independent of the caller.
+        let support = body.point(0, 0.036, -0.278)
+        box(support, [0.386, 0.196, 1.236], .amber, radius: 0.088)
+        for side: Float in [-1, 1] {
+            let end = support + [0.196, 0.124, side * 0.556]
+            rod(support + [0, 0, side * 0.556], end, radius: 0.097, .amber)
+            rod(end, end + [0.365, 0, 0], radius: 0.097, .amber)
+            rod(end + [0.176, 0, 0], end + [0.259, 0, 0], radius: 0.099, .porcelain)
+        }
         let helper = shoreHelper(-1.392, lean: 1.185, low: true, gaze: 0.82)
         for side: Float in [-1, 1] {
             rescueLeg(body, side, flex: 0.12, bend: 0.235, spread: 0.149)
-            rescueArm(body, side, wrist: body.point(0.726 * side, -0.354, 0.012),
+            rescueArm(body, side, wrist: support + [0.375, 0.276, -0.556 * side],
                       pole: [0.35, -1, -side], along: [1, 0, -side], palm: -surfaceUp)
             let rest = helper.chest + [0.127, -0.572, -0.283 * side]
             let lift = ice && side < 0 ? phase(t, 0.11, 0.583) : 0
@@ -478,10 +480,6 @@ private extension SceneDrawing {
 // MARK: - Self-rescue on ice
 
 extension SceneDrawing {
-    mutating func iceCollar(_ t: Float) {
-        immersionBreath(t, ice: true)
-    }
-
     mutating func iceLip(_ t: Float, alternate: Bool) {
         let turn = phase(t, 0.024, 0.21)
         let brace = phase(t, 0.198, 0.362)

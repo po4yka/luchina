@@ -1,0 +1,107 @@
+{
+  "format": 2,
+  "id": "quarry-swimming",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "quarry": {
+      "title": "Mining and quarrying",
+      "publisher": "Health and Safety Executive for Northern Ireland",
+      "url": "https://www.hseni.gov.uk/articles/mining-and-quarrying",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "reservoir": {
+      "title": "Warning to those tempted to swim in reservoirs this summer",
+      "publisher": "North Yorkshire Fire and Rescue Service",
+      "url": "https://www.northyorksfire.gov.uk/warning-to-those-tempted-to-swim-in-reservoirs-this-summer/",
+      "region": "GB",
+      "published": "2023-04-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliwater": {
+      "title": "Open water swimming",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/open-water-swimming",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swimming hazards in quarries and reservoirs",
+    "ru": "Опасности купания в карьерах и водохранилищах"
+  },
+  "scope": {
+    "en": "For flooded quarries and reservoirs outside designated swimming areas.",
+    "ru": "Для затопленных карьеров и водохранилищ вне оборудованных мест для купания."
+  },
+  "terms": {
+    "en": "quarry reservoir pit swimming deep water hidden equipment rocks steep sides",
+    "ru": "карьер водохранилище затопленный котлован купаться глубина обрыв плиты подводное течение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay out of flooded quarries and unguarded water supply reservoirs. Choose a swimming area with lifeguards. Even in hot weather the water can be cold enough to make you gasp and lose control of your breathing.",
+        "ru": "Не купайтесь в затопленных карьерах и неохраняемых водохранилищах питьевой воды. Выбирайте место со спасателями. Даже в жару от холодной воды можно непроизвольно вдохнуть и потерять контроль над дыханием."
+      },
+      "speech": {
+        "en": "Do not swim in a flooded quarry or an unguarded water supply reservoir. Cold water can make you gasp even in hot weather. Choose a swimming area with lifeguards.",
+        "ru": "Не купайтесь в затопленном карьере или неохраняемом водохранилище питьевой воды. Даже в жару от холодной воды может перехватить дыхание. Выберите место со спасателями."
+      },
+      "support": [
+        {
+          "source": "quarry",
+          "passage": "Disused quarries, cold water and submerged machinery"
+        },
+        {
+          "source": "reservoir",
+          "passage": "Cold water shock"
+        },
+        {
+          "source": "rnliwater",
+          "passage": "Choose your spot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not jump or dive into a quarry. The depth can change abruptly. Rock ledges and machinery can be hidden just below the surface.",
+        "ru": "Не прыгайте и не ныряйте в карьер. Глубина может резко меняться. Под самой поверхностью могут скрываться каменные уступы и техника."
+      },
+      "support": [
+        {
+          "source": "quarry",
+          "passage": "Dangers of quarry water, machinery and excavated steps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a reservoir, pipes can create currents that you cannot see or hear. Steep banks can prevent you from getting out. Help can take time to reach an isolated site.",
+        "ru": "В водохранилище трубы могут создавать течение, которого не видно и не слышно. На крутой берег бывает невозможно выбраться. До удалённого места помощь может добираться долго."
+      },
+      "support": [
+        {
+          "source": "reservoir",
+          "passage": "Hidden currents, steep sides and isolated places"
+        }
+      ],
+      "links": [
+        "cold-water",
+        "diving-injury",
+        "person-in-water"
+      ]
+    }
+  ]
+}

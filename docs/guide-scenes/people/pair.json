@@ -384,15 +384,15 @@
     "scene": "shelterWatch"
   },
   "fell-through-ice/2": {
-    "content": "ef52524fc767087d",
+    "content": "d828295098465817",
     "view": "High side view along the line from the shore over the ice to the hole.",
-    "start": "The caller stands on land. The person is in the hole and faces the side from which they came.",
-    "motion": "The breathing settles. The hands hold the edge, the legs kick and the body slides out flat. In the other case the edge gives no way out and the person reclines to float.",
-    "check": "The person stays flat on the ice and the caller stays off it. The float must not look like the first choice.",
-    "scene": null
+    "start": "The caller stands on dry ground. Footprints lead across the ice to the broken edge.",
+    "motion": "The caller shouts. The person turns towards the tracks and braces on the ice. A kick brings the trunk onto intact ice. If the lip breaks, both arms move fragments aside.",
+    "check": "The caller stays on the bank. The person never stands. Compare the position of the torso on intact ice and after the edge breaks.",
+    "scene": "iceVoice"
   },
   "fell-through-ice/3": {
-    "content": "ef52524fc767087d",
+    "content": "d828295098465817",
     "view": "Side view through the reach line with a top inset of the bank boundary.",
     "start": "The helper lies or crouches on the firm bank and holds a pole with no tether.",
     "motion": "The pole reaches the person. The helper draws it toward the bank or opens the grip if pulled toward the hole.",
@@ -400,7 +400,7 @@
     "scene": "iceReach"
   },
   "fell-through-ice/4": {
-    "content": "ef52524fc767087d",
+    "content": "d828295098465817",
     "view": "Overhead line of throw and a profile through the chest and ice edge.",
     "start": "The caller remains low on the bank. The person floats in the hole. An untethered float can replace the rope.",
     "motion": "The free end travels beyond the person. The person reclines with the rope across the chest and the helper draws in slack before pulling.",
@@ -416,7 +416,7 @@
     "scene": "listeningPause"
   },
   "person-in-water/3": {
-    "content": "3e1e6496cba82c71",
+    "content": "d5a446c0e9089d91",
     "view": "Profile across firm bank, both grips and waterline.",
     "start": "The rescuer lies or crouches with weight on the bank. The other person remains waterborne.",
     "motion": "The rescuer extends the pole, then bends the elbows as the other person approaches. The fingers open if pulled in.",
@@ -424,7 +424,7 @@
     "scene": "bankReach"
   },
   "person-in-water/4": {
-    "content": "3e1e6496cba82c71",
+    "content": "d5a446c0e9089d91",
     "view": "High oblique view of the full throw with a closer view of the chest and rope.",
     "start": "The rescuer stays on land holding one end. The other person is afloat.",
     "motion": "The loose end travels beyond the person. After the shouted cue the person lies back and holds the rope across the chest. A low pull draws them toward safety.",
@@ -432,23 +432,15 @@
     "scene": "bankCast"
   },
   "person-in-water/5": {
-    "content": "3e1e6496cba82c71",
+    "content": "d5a446c0e9089d91",
     "view": "Side view along the edge at the waterline.",
-    "start": "The rescuer is low on land beside a person who responds. Help is near.",
-    "motion": "A second helper approaches on the bank while the first holds position. The study stops before the lift.",
-    "check": "Confirm that support stays with the water and that no unreviewed lifting technique appears.",
+    "start": "The rescuer crouches on the bank and watches the person with a float under the shoulders.",
+    "motion": "The float follows the shoulders as another helper approaches on dry ground. The action stops before the lift.",
+    "check": "Look along the surface. The float supports the shoulders and leaves the mouth clear. Neither helper enters the water.",
     "scene": "bankWait"
   },
-  "person-in-water/7": {
-    "content": "3e1e6496cba82c71",
-    "view": "Side view of a clothed figure at rest with an observer and a torso detail.",
-    "start": "The person is out of the water and breathing. The observer has a clear view of the chest.",
-    "motion": "The helper watches the chest in a warm location. Wet outer layers give way to a towel and dry cover over the trunk, as in the hypothermia card.",
-    "check": "Keep the observer in view. Check that the cover settles gently and no temperature or warming time is inferred.",
-    "scene": "bankLayers"
-  },
   "river-crossing/5": {
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "view": "Raised view across the current with a belt-level inset.",
     "start": "Adults and children stand side by side on dry ground before the crossing.",
     "motion": "Shoulders draw close. Hands close on neighbouring belts or clothes. The line moves together only after practice and agreement.",
@@ -478,5 +470,29 @@
     "motion": "Flex the elbow and rotate the forearm to bring the phone to the ear. Keep the helper seated beside the person.",
     "check": "The phone stays in the same grip and clears the cheek. Both seats remain occupied. No keypad, real call or reply is shown.",
     "scene": "callBeside"
+  },
+  "after-drowning/5": {
+    "content": "2acf1ebcb13f5074",
+    "view": "Side view of a clothed figure at rest with an observer and a torso detail.",
+    "start": "The person responds and breathes normally on dry land. The helper can see the chest.",
+    "motion": "The helper watches the chest in a warm location. Wet outer layers give way to a towel and dry cover over the trunk, as in the hypothermia card.",
+    "check": "Keep the observer in view. Check that the cover settles gently and no temperature or warming time is inferred.",
+    "scene": "bankLayers"
+  },
+  "man-overboard/1": {
+    "content": "32721c5b9669ff21",
+    "view": "High view across a boat rail towards a person moving in the water.",
+    "start": "The witness has both feet on deck and faces the person overboard.",
+    "motion": "The witness calls out and keeps one arm pointed towards the person as the position changes.",
+    "check": "Compare the direction of the arm with the person at the start and the end. The witness stays aboard.",
+    "scene": "overboardPoint"
+  },
+  "life-jacket/2": {
+    "content": "6e47b414ef5ad2c0",
+    "view": "Front and side views of a wearer and a helper on dry land.",
+    "start": "The jacket is fastened below the chin. The helper stands behind the wearer.",
+    "motion": "The wearer raises and lowers both arms. The helper then lifts the jacket gently at the shoulders.",
+    "check": "Inspect the buckle and the gap below the chin. Read what to do if the jacket rides up.",
+    "scene": "jacketFit"
   }
 }

@@ -1,0 +1,113 @@
+{
+  "format": 2,
+  "id": "man-overboard",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "sailboat.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "tx": {
+      "title": "Boating Safety Manual",
+      "publisher": "Texas Parks and Wildlife Department",
+      "url": "https://tpwd.texas.gov/education/boater-education/tpwd-boating-safety-manual-2026-v1-2-3.pdf#page=86",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliboat": {
+      "title": "Boating skills",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/yacht-sailing-and-motorboating/enjoy-the-sea-trouble-free",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Person overboard",
+    "ru": "Человек за бортом"
+  },
+  "scope": {
+    "en": "If someone falls from your boat and you are still on board.",
+    "ru": "Если человек упал с лодки, а вы остались на борту."
+  },
+  "terms": {
+    "en": "man overboard fell off boat yacht passenger crew propeller person rescue lifebuoy mob",
+    "ru": "человек за бортом упал выпал с лодки катера с яхты винт спасательный круг утопающий"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Shout “Man overboard!” Point at the person and keep them in sight. Throw a life ring or another flotation aid immediately. If there is another crew member, have them keep pointing.",
+        "ru": "Крикните «Человек за бортом!» Укажите на человека рукой и не теряйте его из виду. Сразу бросьте спасательный круг или другое плавучее средство. Если есть помощник, поручите ему всё время указывать на человека."
+      },
+      "speech": {
+        "en": "Shout “Man overboard!” Point at the person and keep watching. Throw a life ring or another flotation aid now. Ask someone on board to keep pointing.",
+        "ru": "Крикните «Человек за бортом!» Покажите на человека рукой и следите за ним. Сразу бросьте спасательный круг или другое плавучее средство. Попросите помощника всё время указывать на человека."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "Passenger briefing, man overboard"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Man overboard, throw and point"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Send a distress call by marine radio or phone. Give your position and say someone is overboard. If available, use the man overboard button on the chart plotter to mark the position.",
+        "ru": "Передайте сигнал бедствия по морской рации или телефону. Назовите своё местоположение и сообщите, что человек за бортом. Если на навигаторе есть кнопка «Человек за бортом», отметьте место падения."
+      },
+      "support": [
+        {
+          "source": "rnliboat",
+          "passage": "Man overboard, mark position and send distress message"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Mayday call, position and nature of distress"
+        },
+        {
+          "source": "tx",
+          "passage": "Signal for help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the propeller away from the person. Stop the engine before they come aboard. Help them back on board with a ladder away from the propeller. If you cannot bring them aboard safely, keep them in sight and tell rescuers.",
+        "ru": "Держите винт подальше от человека. Перед подъёмом на борт заглушите двигатель. Помогите человеку подняться по трапу в стороне от винта. Если безопасно поднять его не получается, не теряйте его из виду и сообщите спасателям."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "Man overboard, approach and stop engine"
+        },
+        {
+          "source": "tx",
+          "passage": "Propeller safety, reboarding ladder"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Man overboard, recover the person"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    }
+  ]
+}

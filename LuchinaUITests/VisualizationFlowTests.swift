@@ -167,6 +167,26 @@ import XCTest
         XCTAssertTrue(source.label.contains("1/8"))
     }
 
+    func testWaterGalleryShowsTheDrowningSignsAndSource() {
+        launch("en-001", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.outdoorStudies")
+        tap("scene.lowHead")
+        let play = app.buttons["scene.play"].firstMatch
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        let slider = app.sliders["scene.progress"].firstMatch
+        slider.adjust(toNormalizedSliderPosition: 0.25)
+        capture("water-low-head")
+        slider.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
+        play.tap()
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
+        checkSource("1/3")
+        XCTAssertTrue(app.staticTexts["scene.reviewSource"].firstMatch.label.contains("How to spot drowning"))
+    }
+
     func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() {
         checkSideView(group: "homeStudies", scene: "campDaylight", image: "camp-daylight")
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))

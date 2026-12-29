@@ -1,0 +1,39 @@
+{
+  "content": "79ca8f0e7f045fa7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "55762ae260bf32d2",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU text and speech: The cited Cheshire and Coastguard passages do not contain the detailed Float to Live instructions attributed to them. The Met Office supports leaning back and extending the limbs, but the supplied passages do not establish submerging the ears, lifting the belly or moving the hands and feet as prescribed.",
+          "resolution": "HM Coastguard, Float to Live, explicitly includes ears under water and gentle movements of extended limbs. Cheshire, What to do in a water emergency, Float to Live, specifies lifting the stomach and moving hands and feet."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The cited passages support shouting or waving for help. The NWS phone instruction is for a companion on shore. The supplied passages do not establish using a phone while struggling in the water, even with the safety qualifier.",
+          "resolution": "Step 3 now limits signalling to a shout and a wave if safe, as in NWS and HM Coastguard, Rip currents."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "55762ae260bf32d2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "79ca8f0e7f045fa7",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

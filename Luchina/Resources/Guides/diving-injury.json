@@ -1,0 +1,182 @@
+{
+  "format": 2,
+  "id": "diving-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "spine": {
+      "title": "Spinal injury",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/spinal-injury/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
+  "title": {
+    "en": "Head or neck injury after a dive",
+    "ru": "Удар головой при нырянии"
+  },
+  "scope": {
+    "en": "Someone hit their head or may have injured their neck diving into water.",
+    "ru": "При прыжке в воду человек ударился головой или мог повредить шею."
+  },
+  "terms": {
+    "en": "diving jumped shallow pool hit head neck back injury spine spinal cord numbness tingling",
+    "ru": "нырнул мелководье прыгнул в воду ударился головой о дно боль в шее спина травма позвоночника онемение покалывание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services now. Report a possible neck injury after a dive. If the person is still in the water, shout for a lifeguard. Stay on land. If they respond, offer a float from a safe place. On land, avoid moving them unless in immediate danger or to protect breathing.",
+        "ru": "Сразу вызовите экстренную помощь. Сообщите о возможной травме шеи после прыжка в воду. Если человек ещё в воде, зовите спасателя. Оставайтесь на суше. Если человек реагирует, с безопасного места подайте плавучий предмет. На суше перемещайте только при непосредственной опасности или ради свободного дыхания."
+      },
+      "speech": {
+        "en": "Call emergency services now for a possible neck injury. Still in water, shout for a lifeguard. Stay on land. If responsive, offer a float. On land move only for immediate danger or breathing.",
+        "ru": "Сразу вызовите экстренную помощь. Возможна травма шеи. Человек ещё в воде — зовите спасателя. Оставайтесь на суше. Если он реагирует, подайте плавучий предмет. На суше перемещайте только при опасности или для дыхания."
+      },
+      "support": [
+        {
+          "source": "spine",
+          "passage": "What to do if they are responsive"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ],
+      "links": [
+        "person-in-water",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once out, check response and breathing immediately. An open airway comes first. If face down and you need to open the airway, roll the person onto their back as a unit, with help if possible. Keep the neck in line with the body. If there is no response and no normal breathing, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now. Gasps are abnormal.",
+        "ru": "Вне воды сразу проверьте реакцию и дыхание. Важнее всего освободить дыхательные пути. Если для этого нужно повернуть человека с живота на спину, поворачивайте всё тело вместе, по возможности с помощниками. Держите шею на одной линии с туловищем. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия. Судорожные вздохи не норма."
+      },
+      "speech": {
+        "en": "Out of the water, check response and breathing. The airway comes first. If face down and the airway is blocked, roll onto the back as a unit with help if possible. Keep the neck in line. Gasps are abnormal. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Вне воды проверьте реакцию и дыхание. Дыхательные пути важнее всего. Если для дыхания нужно повернуть с живота на спину, поворачивайте всё тело вместе, лучше с помощниками. Шея на одной линии с телом. Судорожные вздохи не норма. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "support": [
+        {
+          "source": "spine",
+          "passage": "What to do if they are unresponsive"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ],
+      "links": [
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "If alert, ask them to keep their neck still in a comfortable position. Do not force it straight. If unresponsive but breathing normally, support both sides of the head and keep the neck still. Do not turn them on their side unless the airway will not stay clear. Monitor response and breathing until help arrives.",
+        "ru": "Если человек в сознании, попросите держать шею неподвижно в удобном положении. Не выпрямляйте её силой. Если человек не реагирует, но дышит нормально, придерживайте голову с обеих сторон, чтобы шея не двигалась. Поворачивайте на бок, только если иначе не сохранить дыхательные пути свободными. Следите за реакцией и дыханием до прибытия помощи."
+      },
+      "speech": {
+        "en": "If alert, keep the neck still and comfortable. Never force it straight. If unresponsive but breathing normally, steady the head and neck. Turn on the side only to keep the airway clear. Watch breathing and response until help arrives.",
+        "ru": "Если человек в сознании, попросите не двигать шеей. Не выпрямляйте силой. Нет реакции, но дыхание нормальное — придерживайте голову и шею. На бок поворачивайте только ради свободного дыхания. Следите за дыханием и реакцией до прибытия помощи."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "spine",
+          "passage": "What to do if they are responsive"
+        },
+        {
+          "source": "spine",
+          "passage": "What to do if they are unresponsive"
+        },
+        {
+          "source": "spine",
+          "passage": "Recovery position for spinal injury"
+        }
+      ],
+      "links": [
+        "after-drowning",
+        "recovery-position"
+      ]
+    }
+  ]
+}

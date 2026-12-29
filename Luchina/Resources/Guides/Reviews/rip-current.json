@@ -1,5 +1,5 @@
 {
-  "content": "4e9ceaeb0d18ccc1",
+  "content": "5bb2de7517eac0ee",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 4, both, 2 high: Float first until breathing is under control, or swim out first.",
-          "resolution": null
+          "resolution": "Revised the opening and the choices. HM Coastguard, Float to Live, applies to distress. Its Rip currents section and NWS allow swimming parallel to shore if able. A tired or breathless reader can float at once."
         },
         {
           "text": "Step 4, both, 1 medium: The step does not say how to keep floating.",
@@ -135,6 +135,51 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e6171112c368b8f8",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU choices: A person who cannot stand or swim but is still breathing calmly and is not tired has no matching choice. NWS advises floating or signalling when unable to reach shore. The route to step 4 is limited to fatigue or breathlessness.",
+          "resolution": "The float choice now includes anyone unable to swim clear, per NWS, How to Survive a Rip Current."
+        },
+        {
+          "text": "Step 1, RU text and choices: “Не достаю дна” means the person cannot reach the bottom. It excludes someone who can touch the bottom but cannot stand securely in the current, unlike the English inability-to-stand condition.",
+          "resolution": "The Russian condition now tests firm footing, consistent with the Coastguard instruction to stand if able."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied Coastguard and NWS passages do not prescribe wading to safety or categorically prohibiting swimming whenever the person can stand. Coastguard advises staying within depth as prevention, without giving this escape procedure.",
+          "resolution": "HM Coastguard, Rip currents, explicitly instructs those able to stand to wade to safety without swimming. Step 2 is limited to firm footing."
+        },
+        {
+          "text": "Step 4, EN/RU text and speech: The supplied Coastguard passage does not contain the cited Float to Live technique. The passages do not establish the detailed instruction to immerse the ears and move the spread limbs gently.",
+          "resolution": "HM Coastguard, Float to Live, explicitly includes ears under water and gentle movements of extended limbs."
+        },
+        {
+          "text": "Step 5, EN/RU text and speech: The bystander advice limits thrown assistance to a life ring. Cheshire explicitly recommends any floating object when rescue equipment is unavailable, an important fallback for a witness without a ring.",
+          "resolution": "Step 5 includes any float and gives a ball as an example. See Cheshire, Throw."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e6171112c368b8f8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5bb2de7517eac0ee",
+      "findings": []
     }
   ],
   "decision": null

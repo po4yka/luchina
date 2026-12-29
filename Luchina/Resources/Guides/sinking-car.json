@@ -1,0 +1,170 @@
+{
+  "format": 2,
+  "id": "sinking-car",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "car": {
+      "title": "My car is sinking: automobile submersion, lessons in vehicle escape",
+      "publisher": "Giesbrecht and McDonald, Aviation, Space, and Environmental Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20681239/",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rac": {
+      "title": "How to escape from a car that’s sinking",
+      "publisher": "RAC Western Australia",
+      "url": "https://rac.com.au/horizons/drive/escape-from-a-sinking-car",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "glass": {
+      "title": "AAA: Vehicle Escape Tools can Save Lives – Depending on the Vehicle’s Glass",
+      "publisher": "AAA Oregon/Idaho",
+      "url": "https://info.oregon.aaa.com/aaa-vehicle-escape-tools-can-save-lives-depending-on-the-vehicles-glass/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "A car is sinking",
+    "ru": "Машина тонет"
+  },
+  "scope": {
+    "en": "If you are inside a vehicle that has just gone into deep water.",
+    "ru": "Если вы в машине, которая только что упала в глубокую воду."
+  },
+  "terms": {
+    "en": "vehicle submerged car sinking lake underwater seat belt window flooded river trapped escape",
+    "ru": "авто автомобиль упал в воду машина тонет под водой в реке озере затопило окно стекло ремень выбраться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Unbuckle your seat belt. Open a front side window immediately, even if it is electric. Get out before you call for help. Do not wait for the car to fill.",
+        "ru": "Отстегните ремень. Сразу опустите переднее боковое стекло, даже если стеклоподъёмник электрический. Звоните спасателям после выхода. Не ждите, пока салон заполнится водой."
+      },
+      "speech": {
+        "en": "If your car is sinking, unbuckle now. Open a front side window immediately. Try the electric switch. Escape before you call. Do not wait for the car to fill.",
+        "ru": "Если машина тонет, отстегнитесь. Сразу опустите переднее боковое стекло. Попробуйте и электрический стеклоподъёмник. Сначала выберитесь, затем звоните спасателям. Не ждите, пока вода заполнит салон."
+      },
+      "support": [
+        {
+          "source": "car",
+          "passage": "Conclusions, escape sequence and floating phase"
+        },
+        {
+          "source": "rac",
+          "passage": "Escape through a side window"
+        },
+        {
+          "source": "glass",
+          "passage": "Escape before calling"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "The window is open",
+            "ru": "Окно открыто"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "The window will not open",
+            "ru": "Окно не открывается"
+          },
+          "step": 2
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it will not open, try another side window. Use a glass breaker on a tempered side window if necessary. It will not cut through laminated glass. Do not waste time on the windscreen.",
+        "ru": "Если окно не открывается, попробуйте другое боковое окно. При необходимости разбейте закалённое боковое стекло аварийным стеклобоем. Многослойное стекло он не пробьёт. Не тратьте время на лобовое стекло."
+      },
+      "support": [
+        {
+          "source": "glass",
+          "passage": "Tempered and laminated glass, escape tools"
+        },
+        {
+          "source": "rac",
+          "passage": "Front and rear side windows"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "The exit is open",
+            "ru": "Выход через окно открыт"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No window exit",
+            "ru": "Через окно выйти невозможно"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once the window is open, free children from their restraints and bring them close. Help children out through the window first, then get out yourself. Call emergency services as soon as you are out.",
+        "ru": "Как только откроете окно, отстегните детей от ремней и детских кресел. Держите их рядом с собой. Сначала помогите детям выбраться через окно, затем выбирайтесь сами. Сразу после выхода вызовите спасателей."
+      },
+      "support": [
+        {
+          "source": "car",
+          "passage": "Conclusions, release children and exit"
+        },
+        {
+          "source": "rac",
+          "passage": "Child restraints and exit order"
+        },
+        {
+          "source": "glass",
+          "passage": "Call after escape"
+        }
+      ],
+      "end": true,
+      "links": [
+        "ice-self-rescue",
+        "cold-water",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if no window exit is possible, move to the remaining air pocket. As the pressure inside and outside equalizes, try to open a door and get out. The door may still be stuck.",
+        "ru": "Только если выхода через окно нет, переместитесь туда, где остался воздух. Когда давление внутри и снаружи выровняется, попробуйте открыть дверь и выбраться. Дверь может остаться заблокированной."
+      },
+      "support": [
+        {
+          "source": "glass",
+          "passage": "If no window will open or break, air pocket and pressure"
+        }
+      ],
+      "end": true,
+      "links": [
+        "ice-self-rescue",
+        "cold-water",
+        "after-drowning"
+      ]
+    }
+  ]
+}

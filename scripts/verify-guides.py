@@ -15,7 +15,7 @@ INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
-         "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+         "day", "month", "degree", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -116,13 +116,39 @@ def check_review(review, guide, code):
     return True
 
 
-def check_references(guides, approved):
+def named_cards(text, language):
+    """Read each title in a list such as 'cards “A” or “B”'."""
+    prefix, title, join = (r"cards?", r"“([^”]+)”", r"(?:and|or)") if language == "en" else (
+        r"карточ\w+", r"«([^»]+)»", r"(?:и|или)")
+    for first in re.finditer(rf"\b{prefix}\s+{title}", text, re.I):
+        yield first[1]
+        pos = first.end()
+        following = re.compile(rf"(?:\s*[,/]\s*(?:{join}\s+)?|\s+{join}\s+){title}", re.I)
+        while item := following.match(text, pos):
+            yield item[1]
+            pos = item.end()
+
+
+def check_references(guides, approved, codes=None):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
     for guide in guides.values():
-        for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
+        for step in guide["steps"]:
+            # Buttons are optional. A withdrawal removes the button, not the instruction.
+            links = step.get("links", []) + [c["guide"] for c in step.get("choices", []) if "guide" in c]
+            for target in links:
+                require(target in guides and target != guide["id"] and not guides[target].get("discreet"),
+                        f"{guide['id']} has an invalid guide link to {target}")
+            require(len(set(links)) == len(links), f"{guide['id']} has duplicate guide links")
+            for link in step.get("continuations", []):
+                target = link["guide"]
+                require(target in guides and target != guide["id"] and not guides[target].get("discreet")
+                        and link["step"] <= len(guides[target]["steps"]) and codes and codes.get(target) == link["content"],
+                        f"{guide['id']} has an invalid continuation to {target}")
+                require(guide["id"] not in approved or target in approved, f"{guide['id']} needs the approved card {target}")
+        for language in LANGUAGES:
             titles = {other["title"][language]: name for name, other in guides.items()}
-            for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
-                for title in re.findall(pattern, text.get(language, "")):
+            for text in [guide["scope"] or {}] + [step[key] for step in guide["steps"] for key in ("text", "speech") if step.get(key)]:
+                for title in named_cards(text.get(language, ""), language):
                     require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
                     require(guide["id"] not in approved or titles[title] in approved,
                             f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
@@ -133,7 +159,7 @@ def check_guide(guide, stem, resources=RESOURCES):
     fields = set(guide) - {"discreet"}
     require(fields == FIELDS, f"{stem} has missing or unknown fields: {fields ^ FIELDS}")
     require(isinstance(guide.get("discreet", False), bool), f"{stem} needs true or false in discreet")
-    require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
+    require(type(guide["format"]) is int and guide["format"] in (1, 2) and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
     require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
     require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")
     require(guide["medical"] is (name not in APP_GUIDES), f"{name} must use the reviewed format")
@@ -153,9 +179,48 @@ def check_guide(guide, stem, resources=RESOURCES):
     for text in texts:
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
-    for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+    fields = {"text", "speech", "support", "illustration", "timer", "rhythm"}
+    if guide["format"] == 2:
+        fields |= {"choices", "links", "continuations", "end"}
+    reachable = {1}
+    for number, step in enumerate(guide["steps"], 1):
+        require(number in reachable, f"{name} has an unreachable step {number}")
+        require({"text"} <= set(step) <= fields, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
+        jumps = step.get("continuations", [])
+        require(isinstance(jumps, list), f"{name} needs a list of continuations")
+        seen = set()
+        for link in jumps:
+            require(isinstance(link, dict) and set(link) == {"guide", "step", "label", "content"}
+                    and isinstance(link["guide"], str) and link["guide"] and type(link["step"]) is int and link["step"] > 0
+                    and isinstance(link["content"], str) and re.fullmatch("[0-9a-f]{16}", link["content"])
+                    and (link["guide"], link["step"]) not in seen, f"{name} has an invalid continuation")
+            seen.add((link["guide"], link["step"]))
+            check_text(guide, link["label"], used)
+        choices, links = step.get("choices", []), step.get("links", [])
+        require(isinstance(links, list) and all(isinstance(key, str) and key for key in links),
+                f"{name} has invalid links")
+        require(isinstance(choices, list) and ("end" not in step or step["end"] is True and not choices),
+                f"{name} has an invalid end or choice list")
+        if "choices" in step:
+            require(len(choices) >= 2 and any(isinstance(c, dict) and "step" in c for c in choices),
+                    f"{name} needs a choice inside the guide")
+            for choice in choices:
+                require(isinstance(choice, dict) and set(choice) in ({"label", "step"}, {"label", "guide"}),
+                        f"{name} needs one destination per choice")
+                check_text(guide, choice["label"], used)
+                if "step" in choice:
+                    target = choice["step"]
+                    require(type(target) is int and number < target <= len(guide["steps"]),
+                            f"{name} has an invalid step destination")
+                    reachable.add(target)
+                else:
+                    require(isinstance(choice["guide"], str) and choice["guide"], f"{name} has an invalid guide link")
+            for language in LANGUAGES:
+                require(len({c["label"][language].strip() for c in choices}) == len(choices),
+                        f"{name} has duplicate choice labels")
+        elif not step.get("end"):
+            reachable.add(number + 1)
         if "speech" in step:
             check_text(guide, step["speech"], used)
         support = step.get("support", [])
@@ -189,7 +254,7 @@ def main():
     withdrawals = load(RESOURCES / "GuideWithdrawals.json")
     check_withdrawals(withdrawals)
     folder = RESOURCES / "Guides"
-    guides, approved = {}, set()
+    guides, approved, codes = {}, set(), {}
     require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
     for path in sorted(folder.glob("*.json")):
         guide = load(path)
@@ -200,14 +265,14 @@ def main():
     require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
     for name, guide in guides.items():
         state = "about the app"
-        code = content((folder / f"{name}.json").read_bytes())
+        code = codes[name] = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
             if check_review(load(folder / "Reviews" / f"{name}.json"), guide, code):
                 approved.add(name)
             state = "approved" if name in approved else "hidden, no approval by the owner"
         print(f"{name} version {guide['version']}, content {code}: {state}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, approved - withdrawn)
+    check_references(guides, approved - withdrawn, codes)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "content": "3e1e6496cba82c71",
+  "content": "d5a446c0e9089d91",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 5, both, 2 high: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on land. Cheshire, Shout, Reach, Throw, Don’t Go, says to wait for assistance before lifting. RCUK, Drowning, distinguishes trained rescuers from bystanders. Removed the distance and response rule."
         },
         {
           "text": "Step 5, both, 2 medium: Head support while waiting and the seizure exception are missing.",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: The rule that splits on 'responds and help is near' against 'does not respond or help is not near' is not in any passage. Cheshire says to wait for assistance before lifting the casualty, and RCUK says to retrieve the person as soon as possible (in its part for trained rescuers).",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on land. Cheshire, Shout, Reach, Throw, Don’t Go, says to wait for assistance before lifting. RCUK, Drowning, distinguishes trained rescuers from bystanders. Removed the distance and response rule."
         },
         {
           "text": "Step 5, both, 1 low: The scope includes a rescue from a boat, but step 5 allows getting the person out only 'from firm ground' (step 3 also assumes firm ground). A reader on a boat has no instruction for an unresponsive person.",
@@ -205,7 +205,7 @@
       "findings": [
         {
           "text": "Step 5, both, 1 medium: The rule for lifting the person out (lift at once if unresponsive or if help is not near; wait only if responsive and help is near) is a condition the passages do not give. Cheshire says without condition to wait for assistance before lifting; Resuscitation Council UK says to retrieve as soon as possible, in the context of trained rescuers. \"Near\" is also undefined.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on land. Cheshire, Shout, Reach, Throw, Don’t Go, says to wait for assistance before lifting. RCUK, Drowning, distinguishes trained rescuers from bystanders. Removed the distance and response rule."
         },
         {
           "text": "Step 6, both, 1 medium: Step 1 lets a reader with no signal move on without calling, and no later step says to call or send for help as soon as possible; step 6 (not breathing) has no call instruction, and step 7 calls only for possibly swallowed or inhaled water.",
@@ -286,7 +286,7 @@
         },
         {
           "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on land. Cheshire, Shout, Reach, Throw, Don’t Go, says to wait for assistance before lifting. RCUK, Drowning, distinguishes trained rescuers from bystanders. Removed the distance and response rule."
         },
         {
           "text": "Step 5, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -428,7 +428,7 @@
         },
         {
           "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on land. Cheshire, Shout, Reach, Throw, Don’t Go, says to wait for assistance before lifting. RCUK, Drowning, distinguishes trained rescuers from bystanders. Removed the distance and response rule."
         },
         {
           "text": "Step 5, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -463,6 +463,93 @@
           "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9d0b36bd4a318d24",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The failed-call fallback assumes another person is available. London Fire Brigade also advises going to get help if necessary. A lone witness without a phone or connection has no actionable fallback if shouting fails.",
+          "resolution": "Step 1 now includes going for help if shouting fails, as in London Fire Brigade, Another person or pet needs rescuing from the water."
+        },
+        {
+          "text": "Step 1, RU choice: “Человек скрылся под водой” requires apparent submersion. The English choice covers any loss of sight. London Fire Brigade advises watching the last known position even when submersion was not observed.",
+          "resolution": "Both choices now cover losing sight for any reason. London Fire Brigade uses the last known position."
+        },
+        {
+          "text": "Steps 2–3, EN/RU choices: Neither step provides a clear route for a visible person within reach who cannot grip the pole. The card itself warns that drowning people may be unable to hold on. Cheshire recommends throwing flotation to help keep their head above water.",
+          "resolution": "Both choices now offer flotation if the person cannot grip, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 3, EN speech: “Let go if you are pulled in” can delay release until the rescuer enters the water. Cheshire and Minnesota DNR advise releasing as soon as the person starts pulling the rescuer in.",
+          "resolution": "Step 3 now says to release at the first pull towards water, in both languages and speech, as in Cheshire, Reach."
+        },
+        {
+          "text": "Steps 3–6, EN/RU: A successful pole rescue goes directly to step 6, bypassing the warning to wait for assistance before lifting the person from the water. Cheshire gives this precaution for extraction.",
+          "resolution": "Step 3 now requires help before lifting after a pole rescue, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 4, EN/RU text and speech: The throw-line instructions omit pulling an arm’s length of rope from the bag and showing the bag to the person before throwing, both preparation steps specified by Cheshire.",
+          "resolution": "Step 4 now covers pulling out rope and showing the bag, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 5, RU text and speech: “Не вставайте” assumes the rescuer is already down. The direct route from step 2 through step 4 never instructs them to get low before pulling, as Cheshire requires.",
+          "resolution": "Step 5 now gives the low starting position on every route, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: “Start resuscitation” omits the drowning-specific sequence of opening the airway, giving five initial rescue breaths when able, then starting compressions. RCUK and St John Ambulance also advise using an available AED after drying the chest. The optional follow-up card cannot guarantee these instructions are available.",
+          "resolution": "Step 6 now includes opening the airway, the single initial set of rescue breaths, compressions and drying the chest before defibrillation. RCUK, Drowning and basic life support, support the sequence and compression-only fallback."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: There is no action for an unresponsive person breathing normally. RCUK advises maintaining the airway, using the recovery position when appropriate and excluding trauma or agonal breathing. St John Ambulance also advises continued monitoring and readiness to resume CPR.",
+          "resolution": "Step 6 adds airway protection, recovery position only without trauma and monitoring as in RCUK, Recovery position and paediatric basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9d0b36bd4a318d24",
+      "findings": [
+        {
+          "text": "Step 2, English and Russian: Both the screen text and speech tell the person to lie back and float; the cited Cheshire passage also says to ask them to stand or swim toward shore if possible. The card omits that conditional escape option and presents floating as the only instruction.",
+          "resolution": "Step 2 now includes standing or swimming when safe after breathing settles. Use river-rescue for moving water."
+        },
+        {
+          "text": "Step 6, English and Russian: CPR starts without the five initial rescue breaths specified for drowning by the cited Resuscitation Council UK passage. The card does say to follow the operator, but its direct instruction omits this drowning-specific first action.",
+          "resolution": "Step 6 now includes the RCUK initial rescue breaths and the transition to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b3f77477ec507cd3",
+      "findings": [
+        {
+          "text": "Step 4, EN speech: It omits the text's instruction to grab the rope, not the bag; the Cheshire Fire passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        },
+        {
+          "text": "Step 4, RU speech: It omits the text's instruction to take the rope, not the bag; the Cheshire Fire passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5a446c0e9089d91",
+      "findings": []
     }
   ],
   "decision": null

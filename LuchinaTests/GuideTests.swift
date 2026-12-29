@@ -178,7 +178,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     let source = try #require(GuideLibrary.bundledFiles["burns"])
     let text = try #require(String(data: source, encoding: .utf8))
     let changes = [
-        ("\"format\": 1", "\"format\": 2"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
+        ("\"format\": 1", "\"format\": 3"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
         ("{cooling} minutes", "30 minutes"), ("{cooling} minutes", "{missing} minutes"), ("\"timer\": \"cooling\"", "\"timer\": \"child\""),
         ("\"source\": \"nhs\"", "\"source\": \"none\""), ("\"soon\"", "\"later\""), ("\"scope\"", "\"range\""),
     ]
@@ -277,7 +277,14 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("radiation-emergency", ["arrive": 10, "stay": 24]),
     ("fell-through-ice", ["breaths": 5]),
     ("person-in-water", ["breaths": 5]),
-    ("river-crossing", ["pole": 2]),
+    ("water-seizure", ["breaths": 5]),
+    ("diving-injury", ["breaths": 5]),
+    ("submerged-person", ["breaths": 5]),
+    ("river-rescue", ["breaths": 5]),
+    ("drowning-symptoms", ["breaths": 5]),
+    ("children-near-water", ["fence": 4]),
+    ("after-drowning", ["breaths": 5, "alone": 1]),
+    ("river-crossing", ["angle": 45, "pole": 2, "adults": 3, "children": 2, "group": 5]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100, "clear": 300]),
     ("wildfire-near-home", ["mask": 95, "zone": 10]),

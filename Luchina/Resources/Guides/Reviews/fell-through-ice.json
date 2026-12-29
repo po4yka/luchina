@@ -1,5 +1,5 @@
 {
-  "content": "ef52524fc767087d",
+  "content": "d828295098465817",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on shore. Cheshire, Ice safety, requires help before lifting. RCUK, Drowning, gives rapid retrieval instructions to trained rescuers. Removed the distance and response rule."
         },
         {
           "text": "Step 5, ru, 1 medium: The Russian says help is far, the English says help is not near.",
@@ -192,7 +192,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: The rule that splits on 'responds and help is near' against 'does not respond or help is not near' is not in any passage. Cheshire says to wait for assistance before lifting the casualty, and RCUK says to retrieve the person as soon as possible (in its part for trained rescuers).",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on shore. Cheshire, Ice safety, requires help before lifting. RCUK, Drowning, gives rapid retrieval instructions to trained rescuers. Removed the distance and response rule."
         },
         {
           "text": "Step 7, both, 1 low: Ice picks (or a pair of nails or screwdrivers) to pull yourself onto the ice are not mentioned.",
@@ -217,7 +217,7 @@
       "findings": [
         {
           "text": "Step 5, both, 1 medium: The source says to wait for assistance before trying to lift the casualty from the water. The card limits this to a responsive person with help near and otherwise tells the rescuer to get the person out at once; the passages give this exception only loosely (RCUK: remove from water).",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on shore. Cheshire, Ice safety, requires help before lifting. RCUK, Drowning, gives rapid retrieval instructions to trained rescuers. Removed the distance and response rule."
         },
         {
           "text": "Step 8, both, 1 medium: A person who got out alone is told only to call the emergency number; nothing here or in steps 6-9 sends them to get warm and dry, or to the hospital instruction, which sits at the end of the rescuer's step 11.",
@@ -282,7 +282,7 @@
         },
         {
           "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
-          "resolution": null
+          "resolution": "Revised step 5 for bystanders on shore. Cheshire, Ice safety, requires help before lifting. RCUK, Drowning, gives rapid retrieval instructions to trained rescuers. Removed the distance and response rule."
         },
         {
           "text": "Step 5, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -323,6 +323,102 @@
         {
           "text": "Step 11, both, 3 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "481e87a6d918b25e",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The failed-call fallback assumes another person is available. London Fire Brigade also advises going to get help if necessary when a lone witness cannot call or attract help.",
+          "resolution": "Step 1 now includes going for help if shouting fails, as in London Fire Brigade, Another person or pet needs rescuing from the water."
+        },
+        {
+          "text": "Step 1, RU choice: “Человек скрылся под водой” excludes loss of sight without confirmed submersion. London Fire Brigade advises watching the last known position whenever the person disappears.",
+          "resolution": "Both choices now cover losing sight for any reason. London Fire Brigade uses the last known position."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied ice passages do not instruct the person to push broken ice aside towards shore. Minnesota DNR directs them back towards the ice they came from. Both speech versions also drop the condition that the edge keeps breaking.",
+          "resolution": "Cheshire, If you fall through the ice, gives this alternative for ice that keeps breaking. Both speech versions now retain the condition after the turn back."
+        },
+        {
+          "text": "Step 2, EN/RU: The instructions end when the person slides onto the ice. Cheshire and Minnesota DNR advise remaining flat and moving or rolling away from the hole. Neither choice covers someone who has climbed onto the ice but has not reached the bank.",
+          "resolution": "Step 2 includes rolling away and staying flat to shore. The bank choice leads to step 6. See Minnesota DNR, If you fall through the ice, and Cheshire, Ice safety."
+        },
+        {
+          "text": "Steps 2–3, EN/RU choices: There is no clear route for a person within reach who cannot grip a pole. Minnesota DNR identifies loss of grip from cold, and Cheshire recommends throwing flotation to support the head.",
+          "resolution": "Both choices now offer flotation if the person cannot grip, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 3, EN speech: “Let go if you are pulled in” can delay release. Minnesota DNR says to release the object when the person starts pulling the rescuer in.",
+          "resolution": "Step 3 now says to release at the first pull towards water, in both languages and speech, as in Cheshire, Reach."
+        },
+        {
+          "text": "Steps 4–5, EN/RU text and speech: The cited Cheshire ice passage mentions a throw line but does not describe the bag, chest placement or pulling technique. Those details appear in Cheshire’s separate water-emergency passage. Minnesota DNR gives different ice-specific rope instructions. The card does not establish which technique applies.",
+          "resolution": "Cheshire, Ice safety, Throw, explicitly gives the throw bag technique. Step 4 names the bag, preparation and grip. Step 5 gives the low pull from land. No loose rope technique is mixed in."
+        },
+        {
+          "text": "Step 5, RU text and speech: “Не вставайте” assumes the rescuer is already down. The direct route through step 4 never tells them to get low before pulling.",
+          "resolution": "Step 5 now gives the low starting position on every route, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: Mandatory immediate hospital assessment for everyone who falls through ice is unsupported by the supplied Cheshire ice passage. The Minnesota excerpt also does not establish this universal requirement.",
+          "resolution": "The final instruction in Cheshire, If you fall through the ice, calls for an immediate hospital check once safe."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: “Start resuscitation” omits the drowning-specific five initial rescue breaths when able, followed by CPR, and the use of an available AED after drying the chest. RCUK specifies these actions. The follow-up link is conditional.",
+          "resolution": "Step 6 now includes opening the airway, the single initial set of rescue breaths, compressions and drying the chest before defibrillation. RCUK, Drowning and basic life support, support the sequence and compression-only fallback."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: No action is given for an unresponsive person breathing normally or for preventing further cooling. RCUK advises airway protection, appropriate recovery positioning when trauma is absent, monitoring, wind protection and dry insulation.",
+          "resolution": "Step 6 adds airway protection, recovery position only without trauma and monitoring as in RCUK, Recovery position and paediatric basic life support. Wind protection and dry layers follow RCUK, Prevention of hypothermia."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "481e87a6d918b25e",
+      "findings": [
+        {
+          "text": "Step 6, English and Russian: For an unresponsive person without normal breathing, the instruction moves directly to resuscitation and omits the five initial rescue breaths specified for drowning by the cited Resuscitation Council UK passage.",
+          "resolution": "Step 6 now includes the RCUK initial rescue breaths and the transition to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c27412b57b27821a",
+      "findings": [
+        {
+          "text": "Step 4, EN speech: It omits the text's instruction to grab the rope, not the bag; the Cheshire Fire ice-safety passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        },
+        {
+          "text": "Step 4, RU speech: It omits the text's instruction to take the rope, not the bag; the Cheshire Fire ice-safety passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fddd35c1f93ec8cf",
+      "findings": [
+        {
+          "text": "Step 2: The fallback instruction for someone unable to get out says only to float on their back. The cited Cheshire passage specifies keeping the airways clear, pushing the stomach up, extending the limbs, and moving hands and feet to stay afloat. Omitting those actions leaves the trapped-person branch materially underspecified.",
+          "resolution": "Added the airway, stomach and limb cues from Cheshire Ice safety to both languages and to the spoken instruction."
         }
       ]
     }

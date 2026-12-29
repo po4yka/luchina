@@ -69,14 +69,16 @@ class GuideSceneTests(unittest.TestCase):
         # The home fire guide moved the crawl into the door step. The replacement
         # clothing fire storyboard has no model. Keep the old crawl hidden.
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (188, 185))
+        self.assertEqual((total, linked), (194, 192))
+        self.assertEqual(boards["pair"]["fell-through-ice/2"]["scene"], "iceVoice")
+        self.assertNotIn("iceVoice", hidden)
         self.assertIsNone(boards["body"]["home-fire/8"]["scene"])
         self.assertEqual(boards["hand"]["home-fire/3"]["scene"], "doorBackCheck")
         self.assertIn("smokeCrawl", hidden)
-        for group, count in (("pair", 58), ("body", 84), ("hand", 43)):
+        for group, count in (("pair", 61), ("body", 88), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 224)
+        self.assertEqual(len(studies), 424)
+        self.assertEqual(len(boards["objects"]), 230)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
@@ -87,8 +89,11 @@ class GuideSceneTests(unittest.TestCase):
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
                   "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
-                  "tsunami", "lost-outdoors", "distress-signals"}
-        self.assert_visual_coverage(guides, 92)
+                  "tsunami", "lost-outdoors", "distress-signals", "ice-self-rescue", "after-drowning",
+                  "self-rescue-water", "spot-drowning", "submerged-person", "swept-downstream",
+                  "man-overboard", "capsized-boat", "life-jacket", "sinking-car", "ice-safety",
+                  "drifting-ice", "pet-in-water", "cut-off-by-tide"}
+        self.assert_visual_coverage(guides, 104)
 
     def test_care_and_search_studies_cover_each_visual_step_once(self):
         guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",

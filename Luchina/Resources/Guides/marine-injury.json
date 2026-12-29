@@ -1,0 +1,133 @@
+{
+  "format": 2,
+  "id": "marine-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "anzcor": {
+      "title": "Guideline 9.4.5 – First Aid Management of Marine Envenomation",
+      "publisher": "Australian and New Zealand Committee on Resuscitation",
+      "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-9-4-5-first-aid-management-of-marine-envenomation-290.pdf#page=7",
+      "region": "AU",
+      "published": "2026-09-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "Jellyfish and other sea creature stings",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/",
+      "region": "GB",
+      "published": "2024-06-19",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "jelly": {
+      "title": "Jellyfish stings",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/jellyfish-stings",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stings": {
+      "title": "Sea creature bites and stings",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/sea-creature-stings",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Jellyfish and other sea stings",
+    "ru": "Ожог медузы или укол морского животного"
+  },
+  "scope": {
+    "en": "After a jellyfish sting or an injury from a fish spine, stingray or sea urchin.",
+    "ru": "Если ужалила медуза или вы укололись шипом рыбы, ската или морского ежа."
+  },
+  "terms": {
+    "en": "jellyfish sting marine animal box jellyfish tentacles bluebottle sea urchin spine stonefish stingray vinegar",
+    "ru": "медуза ужалила ожог щупальца кубомедуза морской ёж игла шип скат рыба камень уксус укол в море"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get out of the water safely and alert a lifeguard. Call an ambulance now for trouble breathing, chest pain, seizures, severe swelling or bleeding, vomiting, dizziness or collapse. In tropical Australia, call immediately for any jellyfish sting.",
+        "ru": "Безопасно выйдите из воды и позовите спасателя. При затруднённом дыхании, боли в груди, судорогах, сильном отёке или кровотечении, рвоте, головокружении или потере сознания сразу вызывайте скорую. В тропиках Австралии вызывайте её при любом ожоге медузы."
+      },
+      "speech": {
+        "en": "After a sea sting, get out of the water safely. Alert a lifeguard. Call an ambulance for trouble breathing, chest pain, seizures, severe swelling or bleeding, vomiting, dizziness or collapse. In tropical Australia call immediately for any jellyfish sting.",
+        "ru": "После ожога медузы или укола морского животного выйдите из воды. Позовите спасателя. При затруднённом дыхании, боли в груди, судорогах, сильном отёке или кровотечении, рвоте, головокружении или потере сознания сразу вызывайте скорую. В тропиках Австралии вызывайте её при любом ожоге медузы."
+      },
+      "support": [
+        {
+          "source": "anzcor",
+          "passage": "Remove the person from the water"
+        },
+        {
+          "source": "nhs",
+          "passage": "Get local help and emergency symptoms"
+        },
+        {
+          "source": "jelly",
+          "passage": "Tropical waters, call for an ambulance"
+        }
+      ],
+      "links": [
+        "allergic-reaction",
+        "cpr-adult",
+        "cpr-child"
+      ]
+    },
+    {
+      "text": {
+        "en": "Get local medical advice promptly. Do not touch tentacles or spines with bare hands. Treatment depends on the animal and the area. Use vinegar only if local emergency guidance recommends it for this sting.",
+        "ru": "Сразу обратитесь за местной медицинской помощью. Не трогайте щупальца и шипы голыми руками. Помощь зависит от вида животного и места происшествия. Уксус используйте только по рекомендации местных экстренных служб для этого вида ожога."
+      },
+      "support": [
+        {
+          "source": "nhs",
+          "passage": "Ask a lifeguard or a first aider, do not touch with bare hands"
+        },
+        {
+          "source": "jelly",
+          "passage": "Tropical and non-tropical treatment"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Species and regional differences"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a suspected stonefish sting, call an ambulance and leave the spine in place unless the dispatcher tells you otherwise. Get urgent medical help for a deep wound, persistent severe pain, a sting near the eyes, in the mouth or throat, or any sting in the tropics.",
+        "ru": "При подозрении на укол рыбы-камня вызовите скорую. Оставьте шип на месте, если диспетчер не скажет иначе. Срочно обратитесь за медицинской помощью при глубокой ране, сильной непрекращающейся боли, поражении у глаз, во рту или горле и при любом таком контакте в тропиках."
+      },
+      "support": [
+        {
+          "source": "stings",
+          "passage": "Stonefish and fish or stingray injuries"
+        },
+        {
+          "source": "nhs",
+          "passage": "Urgent advice for stings near the eyes, mouth or throat or in tropical countries"
+        }
+      ],
+      "links": [
+        "allergic-reaction",
+        "cpr-adult",
+        "cpr-child"
+      ]
+    }
+  ]
+}

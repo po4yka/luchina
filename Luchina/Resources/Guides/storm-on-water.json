@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "id": "storm-on-water",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cloud.bolt.rain.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "lightning": {
+      "title": "Weather Safety - Lightning",
+      "publisher": "US National Weather Service, Miami",
+      "url": "https://www.weather.gov/mfl/lightning",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "weather": {
+      "title": "Boating Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/media/rnk/outdoors/Weather_BoatSafety_Brochure.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "boating": {
+      "title": "Safe Boating and Thunderstorms",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/safeboating-thunderstorms",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "storm": {
+      "title": "When a Safe Building or Vehicle is Nearby",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-outdoors",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliboat": {
+      "title": "Boating skills",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/yacht-sailing-and-motorboating/enjoy-the-sea-trouble-free",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "A thunderstorm on the water",
+    "ru": "Гроза на воде"
+  },
+  "scope": {
+    "en": "If you hear thunder while swimming, on a beach or on a boat.",
+    "ru": "Если вы услышали гром во время купания, на пляже или в лодке."
+  },
+  "terms": {
+    "en": "thunder storm lightning strike boat kayak beach swimming rain squall lake wind waves shelter",
+    "ru": "гроза молния гром шторм шквал на воде лодка катер пляж купаюсь берег укрытие дождь ветер"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "At the first thunder, get out of the water and off the beach. If you are on a boat, return to shore if you can do so safely. Get inside a sturdy building or an enclosed metal vehicle with its windows up.",
+        "ru": "При первом громе выйдите из воды и уйдите с пляжа. Если вы на лодке, вернитесь на берег, если это безопасно. Укройтесь в капитальном здании или в машине с металлической крышей и закрытыми окнами."
+      },
+      "speech": {
+        "en": "At the first thunder, leave the water and the beach. If you are boating, return to shore if safe. Shelter inside a sturdy building or a closed metal vehicle with the windows up.",
+        "ru": "При первом громе выйдите из воды и уйдите с пляжа. На лодке вернитесь на берег, если это безопасно. Укройтесь в капитальном здании или машине с металлической крышей и закрытыми окнами."
+      },
+      "support": [
+        {
+          "source": "lightning",
+          "passage": "When you hear thunder, leave the water and beach"
+        },
+        {
+          "source": "weather",
+          "passage": "Imminent storms, head towards shore if safe"
+        }
+      ],
+      "links": [
+        "lightning"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot reach shore safely, keep your life jacket on. If there is an enclosed cabin, stay inside it. Avoid touching metal and electrical equipment. Use the radio only for emergencies.",
+        "ru": "Если безопасно пристать к берегу нельзя, оставайтесь в спасательном жилете. Если есть закрытая каюта, укройтесь в ней. Не касайтесь металла и электрооборудования. Пользуйтесь рацией только в экстренной ситуации."
+      },
+      "support": [
+        {
+          "source": "boating",
+          "passage": "Thunderstorm safety, stay inside the cabin"
+        },
+        {
+          "source": "storm",
+          "passage": "On the Water"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Wear your lifejacket"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In an open boat, stay low in the centre and away from metal fittings. If you need rescue, send a distress call. Give your location and the number of people on board.",
+        "ru": "В открытой лодке пригнитесь как можно ниже в её центре, подальше от металлических деталей. Если нужна помощь спасателей, передайте сигнал бедствия. Сообщите местоположение и число людей на борту."
+      },
+      "support": [
+        {
+          "source": "lightning",
+          "passage": "Caught in a boat, centre away from metal"
+        },
+        {
+          "source": "storm",
+          "passage": "On the Water"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Calling for help and Mayday"
+        }
+      ],
+      "links": [
+        "capsized-boat",
+        "lightning"
+      ]
+    }
+  ]
+}

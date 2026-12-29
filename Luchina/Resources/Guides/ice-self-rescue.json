@@ -1,0 +1,172 @@
+{
+  "format": 2,
+  "id": "ice-self-rescue",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "snowflake",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chesice": {
+      "title": "Ice safety",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dnrthin": {
+      "title": "Danger! Thin Ice",
+      "publisher": "Minnesota Department of Natural Resources",
+      "url": "https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf",
+      "region": "US",
+      "published": "2017-11-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwscold": {
+      "title": "Cold Water Hazards and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/coldwater",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I fell through the ice",
+    "ru": "Я провалился под лёд"
+  },
+  "scope": {
+    "en": "For you in a hole in the ice.",
+    "ru": "Если вы оказались в полынье."
+  },
+  "terms": {
+    "en": "I fell through ice lake frozen pond hole pull myself out ice picks broke under me",
+    "ru": "я провалился провалилась под лёд лед подо мной проломился полынья выбраться вылезти ледовые шилья"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep your nose and mouth above water. Control your breathing, then shout for help. Keep your winter clothes on. Air trapped in them can help you float.",
+        "ru": "Держите нос и рот над водой. Выровняйте дыхание и зовите на помощь. Не снимайте зимнюю одежду. Воздух в ней поможет держаться на воде."
+      },
+      "speech": {
+        "en": "Mouth and nose above water. Control your breathing. Shout for help. Keep winter clothes on.",
+        "ru": "Рот и нос над водой. Выровняйте дыхание. Зовите на помощь. Не снимайте зимнюю одежду."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "If you fall through the ice"
+        }
+      ],
+      "links": [
+        "fell-through-ice"
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn back the way you came. Put your forearms on unbroken ice. Use ice picks if you have them. Kick your legs to slide out flat. If the edge keeps breaking, push the pieces aside and move slowly towards shore.",
+        "ru": "Повернитесь туда, откуда пришли. Положите предплечья на целый лёд. Если есть ледовые шилья, зацепитесь ими за лёд. Работайте ногами и выползайте лёжа. Если край ломается, отодвигайте обломки и медленно продвигайтесь к берегу."
+      },
+      "speech": {
+        "en": "Turn back the way you came. Arms on solid ice. Dig in ice picks if available. Kick and slide out flat. If ice breaks, push pieces aside and move slowly towards shore.",
+        "ru": "Повернитесь туда, откуда пришли. Положите предплечья на целый лёд. Если есть шилья, зацепитесь ими. Работайте ногами и выползайте лёжа. Если лёд ломается, отодвигайте обломки и медленно двигайтесь к берегу."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "If you fall through the ice"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am back on the ice",
+            "ru": "Я выбрался на лёд"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "I cannot get out",
+            "ru": "Не могу выбраться"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once on the ice, stay flat. Roll away from the hole and move back towards shore without standing. On shore, call the emergency number, shelter from the wind and change into dry clothes. Get an immediate hospital check, even if you got out alone.",
+        "ru": "Выбрались на лёд — не вставайте. Откатитесь от пролома и двигайтесь обратно к берегу лёжа. На берегу звоните в экстренную службу, укройтесь от ветра и переоденьтесь в сухое. Немедленно пройдите осмотр в больнице, даже если выбрались сами."
+      },
+      "speech": {
+        "en": "On the ice stay flat. Roll away from the hole. Stay low all the way to shore. Call emergency services. Get shelter and dry clothes. Go to hospital immediately.",
+        "ru": "На льду не вставайте. Откатитесь от пролома. Двигайтесь к берегу лёжа. На берегу вызовите помощь. Укройтесь от ветра, переоденьтесь в сухое. Немедленно обратитесь в больницу."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "nwscold",
+          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        }
+      ],
+      "end": true,
+      "links": [
+        "hypothermia",
+        "drowning-symptoms"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out, lie back with your mouth and nose clear. Lift your belly, spread your arms and legs and move your hands and feet gently to stay afloat. Shout for help when you can.",
+        "ru": "Если выбраться не получается, откиньтесь на спину. Держите рот и нос над водой. Поднимите живот, раскиньте руки и ноги. Слегка шевелите кистями и стопами, чтобы не погружаться. Зовите на помощь, когда сможете."
+      },
+      "speech": {
+        "en": "If stuck, float on your back. Keep your face clear. Belly up, arms and legs apart. Gently move hands and feet. Shout when you can.",
+        "ru": "Не выбраться — держитесь на спине. Лицо над водой. Живот вверх, руки и ноги в стороны. Слегка двигайте кистями и стопами. Зовите на помощь, когда сможете."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

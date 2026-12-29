@@ -80,6 +80,18 @@ def coverage(resources, studies=None):
     return records
 
 
+# A split can move a reviewed study to a new card. Match both step numbers
+# and the same model. A hidden, replaced or previously present target cannot
+# compensate for a lost study, and public guide sequences cannot move.
+STUDY_TRANSFERS = {
+    ("fell-through-ice", 6, "iceCollar"): ("ice-self-rescue", 1),
+    ("fell-through-ice", 7, "iceLip"): ("ice-self-rescue", 2),
+    ("fell-through-ice", 8, "iceRoll"): ("ice-self-rescue", 3),
+    ("fell-through-ice", 9, "iceScull"): ("ice-self-rescue", 4),
+    ("person-in-water", 7, "bankLayers"): ("after-drowning", 5),
+}
+
+
 def compare(before, after):
     """A new study cannot compensate for the loss of a different one."""
     print("## 3D guide scenes\n")
@@ -104,10 +116,22 @@ def compare(before, after):
         print("\n</details>")
 
     withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}
-    lost = previous - current - withdrawn
+    transfers = {}
+    for (old, step, scene), (new, destination) in STUDY_TRANSFERS.items():
+        source = "Debug", old, scene
+        target = "Debug", new, scene
+        if (source not in after and target not in before and before.get(source) == (step, "available")
+                and after.get(target) == (destination, "available")):
+            transfers[source] = target
+    lost = previous - current - withdrawn - transfers.keys()
+    if transfers:
+        print(f"\n<details><summary>Transferred ({len(transfers)})</summary>\n")
+        for source, target in sorted(transfers.items()):
+            print(f"- Debug `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
+        print("\n</details>")
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)
-    details("New", after.keys() - before.keys())
+    details("New", after.keys() - before.keys() - set(transfers.values()))
     details("Restored", (current - previous) & before.keys())
     details("Moved", {k for k in current & previous if before[k][0] != after[k][0]})
     details("Hidden", hidden)

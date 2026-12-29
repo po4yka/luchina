@@ -1,0 +1,179 @@
+{
+  "format": 2,
+  "id": "drowning-symptoms",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "lungs.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "facts": {
+      "title": "Facts About Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/local/pennsylvania/southeastern-pennsylvania/about-us/news-and-events/news/facts-about-drowning.html",
+      "region": "US",
+      "published": "2026-08-13",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsbreath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "red": {
+      "title": "Debunking the Existence of Dry or Delayed/Secondary Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/articles/dry-or-delayed-secondary-drowning",
+      "region": "US",
+      "published": "2024-08-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjahelp": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
+  "title": {
+    "en": "Cough or breathlessness after swimming",
+    "ru": "Кашель или одышка после купания"
+  },
+  "scope": {
+    "en": "An adult or child is out of the water after inhaling water or choking on it.",
+    "ru": "Взрослый или ребёнок поперхнулся водой или вдохнул её и уже на суше."
+  },
+  "terms": {
+    "en": "inhaled water swallowed coughing short of breath aspiration dry drowning secondary drowning sleepy after pool child",
+    "ru": "наглотался воды поперхнулся захлебнулся вдохнул воду закашлялся тяжело дышать одышка вялость после бассейна сухое вторичное утопление ребёнок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services now for severe trouble breathing, gasping, trouble speaking, a tight or heavy chest, very pale, blue or grey lips or sudden confusion. In a child, call for any trouble breathing, limpness or unusual lack of response. No response and no normal breathing? Start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Сразу вызовите экстренную помощь, если человек задыхается, хватает воздух, не может говорить, ощущает сдавление или тяжесть в груди, губы резко побледнели, посинели или посерели либо внезапно спуталось сознание. У ребёнка повод для вызова — любое затруднение дыхания, обмякшее тело или слабая реакция. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "speech": {
+        "en": "Call emergency services now for severe breathlessness, gasping, trouble speaking, chest tightness, very pale, blue or grey lips or sudden confusion. In children, call for any breathing problems, limpness or poor response. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Сразу вызовите экстренную помощь при удушье, нехватке воздуха для речи, сдавлении в груди, резкой бледности, синеве или сером цвете губ, внезапной спутанности сознания. У ребёнка — при любом затруднении дыхания, если он обмяк или слабо реагирует. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "support": [
+        {
+          "source": "nhsbreath",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ],
+      "links": [
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical assessment for a strong, persistent or returning cough, fast or difficult breathing, chest pain, unusual tiredness, sleepiness or a change in behaviour. Tell the clinician what happened in the water. If breathing was affected in the water, seek medical advice even if it seems normal again.",
+        "ru": "Срочно обратитесь за медицинской помощью при сильном, затяжном или повторном кашле, частом или затруднённом дыхании, боли в груди, необычной усталости, сонливости или изменении поведения. Расскажите, что произошло в воде. Если в воде нарушалось дыхание, обратитесь за помощью, даже если оно восстановилось."
+      },
+      "speech": {
+        "en": "Seek urgent medical help for a bad, persistent or returning cough, fast or hard breathing, chest pain, unusual tiredness, drowsiness or changed behaviour. Report what happened. Get medical advice even if breathing has returned to normal.",
+        "ru": "Срочно нужна медицинская помощь при сильном, затяжном или повторном кашле, частом или трудном дыхании, боли в груди, необычной усталости, сонливости или изменении поведения. Расскажите, что случилось. Обратитесь за помощью, даже если нарушенное дыхание восстановилось."
+      },
+      "support": [
+        {
+          "source": "red",
+          "passage": "What to watch for after a person was submerged and then rescued"
+        },
+        {
+          "source": "facts",
+          "passage": "The Truth About \"Dry Drowning\""
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there was only a brief cough, breathing was never difficult and the person went straight back to normal, have an attentive adult stay and watch. Seek medical care if a cough, sleepiness or any other concerning signs appear. Call emergency services immediately for severe symptoms.",
+        "ru": "Если человек лишь коротко прокашлялся, дыхание всё время было свободным и самочувствие сразу стало обычным, пусть за ним внимательно наблюдает взрослый. Если появятся кашель, сонливость или другие тревожные признаки, обратитесь за медицинской помощью. При тяжёлых симптомах сразу вызовите экстренную помощь."
+      },
+      "speech": {
+        "en": "Only a brief cough, no trouble breathing and immediately back to normal? Have an adult stay and watch. Seek care if symptoms appear. Call emergency services for severe symptoms.",
+        "ru": "Только короткий кашель, дыхание свободное и сразу всё прошло — пусть взрослый остаётся рядом и наблюдает. При появлении симптомов нужна медицинская помощь. При тяжёлых симптомах сразу вызовите экстренную помощь."
+      },
+      "support": [
+        {
+          "source": "red",
+          "passage": "What to watch for after a person was submerged and then rescued"
+        },
+        {
+          "source": "facts",
+          "passage": "The Truth About \"Dry Drowning\""
+        },
+        {
+          "source": "nhsbreath",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        "after-drowning"
+      ]
+    }
+  ]
+}

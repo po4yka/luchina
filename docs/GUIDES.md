@@ -10,6 +10,12 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+### Water and ice safety
+
+Select **By topic → Water and ice safety** or open the shortcut in **Urgent**. The shortcut requires a visible guide. The five sections in `WaterSection` distinguish self-rescue, help for another person, care after a rescue, boats and vehicles, and prevention. The place **On the water** also includes other topics, such as floods. The language of the interface determines the section labels. The guide language determines the instructions, choices and voice.
+
+In a Debug build, start with `-showHiddenGuides` to review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. In a normal build the approval and withdrawal rules apply to each guide and destination.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -44,12 +50,25 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
+| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction except in immediate format 2 guides. Later steps show it below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+## Step navigation
+
+Format 1 uses a sequence. Format 2 also accepts the fields below. Steps in the files start at 1. Keep an immediate instruction complete if a related guide is unavailable.
+
+| Step field | Rule |
+| --- | --- |
+| `choices` | Supply at least two different labels in both guide languages. Give each choice one later `step` or another `guide`. At least one choice must lead to a step in this guide. Choices replace Next. |
+| `end` | Use `true` to end a path before the last step. Do not combine it with choices. |
+| `links` | List optional guide IDs. Hide a link if the target is unavailable or discreet. |
+| `continuations` | Supply a bilingual `label`, a target `guide`, its `step` and its exact `content` code. Review the target before approval. A change to the target hides the shortcut until the author checks the destination again. |
+
+The verifier rejects unreachable steps. Back follows the steps the reader visited. A continuation starts a new path at the specified step. A search answer cannot quote a later step in isolation if the guide has choices. The first step of an immediate format 2 guide presents and reads the action before the scope. Stop, a new step, leaving the screen and the background event cancel pending speech.
 
 ## Discreet guides
 

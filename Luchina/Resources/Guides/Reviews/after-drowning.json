@@ -1,0 +1,27 @@
+{
+  "content": "2acf1ebcb13f5074",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "640a86e1aeea1d3a",
+      "findings": [
+        {
+          "text": "Step 2, English and Russian: Adult drowning resuscitation omits the five initial rescue breaths specified in the cited Resuscitation Council UK drowning guidance. Step 6 does include five initial breaths for a child, so the adult and child branches differ.",
+          "resolution": "The adult step already used the sourced placeholder {breaths} with value 5. Updated the order to rule out repeating breaths before stating the number."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2acf1ebcb13f5074",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

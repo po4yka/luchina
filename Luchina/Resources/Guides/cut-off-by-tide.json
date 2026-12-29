@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "cut-off-by-tide",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "tidal": {
+      "title": "North Berwick RNLI assist casualties cut off by the tide whilst fishing",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/news-and-media/2025/july/29/north-berwick-rnli-assist-casualties-cut-off-by-the-tide-whilst-fishing",
+      "region": "GB",
+      "published": "2025-07-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scot": {
+      "title": "Helping someone in the water",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/water-safety/helping-someone-in-the-water/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Cut off by the tide",
+    "ru": "Прилив отрезал путь к берегу"
+  },
+  "scope": {
+    "en": "When rising seawater blocks your way back on foot.",
+    "ru": "Когда прибывающая морская вода отрезала пеший путь назад."
+  },
+  "terms": {
+    "en": "incoming tide tidal flood sandbar beach trapped island causeway coast cut off",
+    "ru": "прилив отрезал путь затопило косу остров берег скалы отмель поднимается вода не вернуться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move to higher ground if you can get there safely. Call the emergency number now and ask for coastal rescue. Say where you are, how many people are with you and that the tide has cut you off.",
+        "ru": "Если можно безопасно подняться повыше, сделайте это. Сразу позвоните в экстренную службу и попросите прислать спасателей на побережье. Скажите, где вы, сколько вас и что прилив отрезал путь."
+      },
+      "speech": {
+        "en": "The tide has cut you off. Get to higher ground if safe. Call the emergency number now for coastal rescue. Give your location and the number of people. Explain what happened.",
+        "ru": "Вас отрезало приливом. Если безопасно, поднимитесь повыше. Сразу вызовите спасателей через экстренную службу. Скажите, что произошло, где вы и сколько вас."
+      },
+      "support": [
+        {
+          "source": "tidal",
+          "passage": "Advice if you get caught out"
+        },
+        {
+          "source": "scot",
+          "passage": "Location and number of people"
+        }
+      ],
+      "links": [
+        "self-rescue-water",
+        "person-in-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not try to wade back. A tidal current can be dangerously strong. Stay on the higher ground and wait for rescue.",
+        "ru": "Не пытайтесь вернуться вброд. Приливное течение может быть очень сильным. Оставайтесь на возвышенности и ждите спасателей."
+      },
+      "support": [
+        {
+          "source": "tidal",
+          "passage": "Do not try to wade back, await rescue"
+        }
+      ],
+      "links": [
+        "self-rescue-water",
+        "person-in-water"
+      ]
+    }
+  ]
+}

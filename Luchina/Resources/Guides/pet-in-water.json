@@ -1,0 +1,131 @@
+{
+  "format": 2,
+  "id": "pet-in-water",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cheshire": {
+      "title": "Ice safety",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dog": {
+      "title": "Dog walking",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/coastal-walking/dog-walking",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "brigade": {
+      "title": "Brigade issues warning to dog walkers about the dangers of icy waters after rescues in Battersea Park",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/incidents/2025/january/brigade-issues-warning-to-dog-walkers-about-the-dangers-of-icy-waters-after-rescues-in-battersea-park/",
+      "region": "GB",
+      "published": "2025-01-11",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scot": {
+      "title": "Helping someone in the water",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/water-safety/helping-someone-in-the-water/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "A pet in the water or on ice",
+    "ru": "Питомец в воде или на льду"
+  },
+  "scope": {
+    "en": "If a pet has gone into the water or onto ice, and you are on land.",
+    "ru": "Если питомец оказался в воде или на льду, а вы на берегу."
+  },
+  "terms": {
+    "en": "dog pet animal fell through ice rescue river stuck swimming cliff pond thin ice",
+    "ru": "собака пёс животное питомец провалилась под лёд в воде тонет пруд в реке собаку унесло течением"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay on firm ground. Do not follow a pet into the water or onto ice. If it is your dog, call it from a place it can reach safely.",
+        "ru": "Оставайтесь на твёрдом берегу. Не идите за питомцем в воду или на лёд. Если это ваша собака, позовите её с места, куда она может безопасно выбраться."
+      },
+      "speech": {
+        "en": "Stay on firm ground. Do not follow a pet into the water or onto ice. If it is your dog, call it from a place it can reach safely.",
+        "ru": "Оставайтесь на твёрдом берегу. Не идите за питомцем в воду или на лёд. Если это ваша собака, позовите её с места, куда она может безопасно выбраться."
+      },
+      "support": [
+        {
+          "source": "cheshire",
+          "passage": "Ice safety advice, pets"
+        },
+        {
+          "source": "dog",
+          "passage": "Do not follow your dog and call from a safe place"
+        },
+        {
+          "source": "brigade",
+          "passage": "Call your dog back"
+        }
+      ],
+      "links": [
+        "fell-through-ice",
+        "person-in-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "If the animal is stuck, call the local rescue service. If anyone has gone in after it, report the person in danger immediately. Give the location and keep the person in sight from safety.",
+        "ru": "Если животное застряло, вызовите местную службу спасения. Если кто-то уже пошёл за ним, сразу сообщите, что в опасности человек. Назовите место и следите за человеком с безопасного берега."
+      },
+      "support": [
+        {
+          "source": "brigade",
+          "passage": "If a dog is stuck, call for rescue"
+        },
+        {
+          "source": "dog",
+          "passage": "Call the coastguard"
+        },
+        {
+          "source": "scot",
+          "passage": "Stay out of the water and report people in danger"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When walking a dog, avoid frozen ponds. Use a lead near ice, fast rivers and cliff edges.",
+        "ru": "На прогулке с собакой обходите замёрзшие пруды. У льда, быстрых рек и обрывов держите собаку на поводке."
+      },
+      "support": [
+        {
+          "source": "dog",
+          "passage": "Lead near cliffs and fast water"
+        },
+        {
+          "source": "brigade",
+          "passage": "Keep dogs away from frozen water"
+        }
+      ],
+      "links": [
+        "fell-through-ice",
+        "person-in-water"
+      ]
+    }
+  ]
+}

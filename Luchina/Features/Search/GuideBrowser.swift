@@ -9,6 +9,7 @@ struct GuideBrowser: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(Session.self) private var session: Session?
     @State private var grouping = GuideGrouping.topic
     let page: Page
 
@@ -25,7 +26,11 @@ struct GuideBrowser: View {
         }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .toolbar {
+            if session?.urgent == false {
+                ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
+            }
+        }
     }
 
     @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
@@ -92,6 +97,16 @@ struct GuideBrowser: View {
         }
         if cards.isEmpty {
             empty
+        } else if group == .waterSafety {
+            let visible = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+            ForEach(WaterSection.allCases, id: \.self) { section in
+                let matches = section.ids.compactMap { visible[$0] }
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
         } else {
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
                 let matches = cards.filter { $0.urgency == urgency }

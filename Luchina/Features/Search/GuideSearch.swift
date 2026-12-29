@@ -68,7 +68,10 @@ struct GuideSearch: Sendable {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
         // The first of two equal results wins.
-        index = SearchIndex(entries: subjects + calls + guides.map { guide in
+        // A general seizure must precede the more specific seizure in water on a tie.
+        let specialized = Set(WaterSection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
+        let ranked = guides.filter { !specialized.contains($0.id) } + guides.filter { specialized.contains($0.id) }
+        index = SearchIndex(entries: subjects + calls + ranked.map { guide in
             let isCall = guide.id == SearchTerms.call
             let names = SearchTerms.join(guide.id, languages, \.names)
             return SearchEntry(id: guide.id, title: guide.title,
@@ -94,6 +97,10 @@ struct GuideSearch: Sendable {
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
+        if let id = WaterSearch.match(text) {
+            if let guide = waterTarget(id) { return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)] }
+            if hidden.contains(id) { return [] }
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
@@ -107,10 +114,18 @@ struct GuideSearch: Sendable {
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
-    func isNearDanger(_ text: String) -> Bool { phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false }
+    func isNearDanger(_ text: String) -> Bool {
+        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return true }
+        return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
+    }
+
+    private func waterTarget(_ id: String) -> Guide? {
+        guides[hidden.contains(id) ? SearchTerms.call : id]
+    }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
+        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return waterTarget(id) }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate ? $0 : nil } }
@@ -121,6 +136,10 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        if let id = WaterSearch.match(text) {
+            if let target = waterTarget(id) { return [target] }
+            if hidden.contains(id) { return [] }
+        }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

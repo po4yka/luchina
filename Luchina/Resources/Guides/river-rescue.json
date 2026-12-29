@@ -1,0 +1,205 @@
+{
+  "format": 2,
+  "id": "river-rescue",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "lifepreserver",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cambs": {
+      "title": "Someone in trouble in water",
+      "publisher": "Cambridgeshire Fire and Rescue Service",
+      "url": "https://cambsfire.gov.uk/home-safety/what-to-do-in-the-event-of/someone-in-trouble-in-water/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lfb": {
+      "title": "Water safety",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/media/4897/f5341-lfb-water-safety-booklet-june-2019.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwsf": {
+      "title": "Flooding safety advice",
+      "publisher": "National Water Safety Forum",
+      "url": "https://www.shropshirefire.gov.uk/wp-content/uploads/2026/01/nwsf-flooding-safety-advice-document-v2-1.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ozark": {
+      "title": "River Safety",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/ozar/river-safety.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
+  "title": {
+    "en": "Someone is being swept downstream",
+    "ru": "Человека уносит рекой"
+  },
+  "scope": {
+    "en": "You see someone being swept away. Help from the bank.",
+    "ru": "Вы видите, как человека сносит течением. Помогайте с берега."
+  },
+  "terms": {
+    "en": "river rescue current swept downstream swimmer flood witness throw float from shore",
+    "ru": "человека ребёнка унесло уносит течением реки смыло потоком помощь с берега спасение в паводок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay on a safe part of the bank. Do not enter the current. Keep watching the person. Call emergency services now. Give your location, a landmark and where the person is drifting. Shout for help. Send someone to meet the rescue team.",
+        "ru": "Оставайтесь на безопасном участке берега. Не входите в поток. Не теряйте человека из виду. Сразу звоните в экстренную службу. Назовите место, ориентир и куда сносит человека. Зовите людей на помощь. Пошлите кого-нибудь встретить спасателей."
+      },
+      "speech": {
+        "en": "Stay on the bank. Do not enter the current. Watch the person. Call emergency services now. Give your location, a landmark and the direction of drift. Shout and send someone to meet rescuers.",
+        "ru": "Оставайтесь на берегу. Не входите в поток. Следите за человеком. Сразу вызовите экстренную помощь. Назовите место, ориентир и куда сносит человека. Зовите людей, пошлите кого-нибудь встретить спасателей."
+      },
+      "support": [
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "cambs",
+          "passage": "What to do if you see someone in trouble"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "swept-downstream"
+      ]
+    },
+    {
+      "text": {
+        "en": "Shout to the person to float on their back with their feet up, pointing downstream. Tell them not to stand in the current. If they respond, throw a lifebuoy or another floating object from a secure position on the bank.",
+        "ru": "Крикните человеку, чтобы он лёг на спину, держал ноги у поверхности стопами вниз по течению и не вставал в потоке. Если он реагирует, с устойчивого места на берегу бросьте спасательный круг или другой плавучий предмет."
+      },
+      "speech": {
+        "en": "Shout, float on your back, feet up and downstream. Do not stand. If they respond, throw a float from a secure spot on the bank.",
+        "ru": "Крикните человеку, чтобы он лёг на спину ногами вниз по течению, поднял стопы и не вставал. Если реагирует, с устойчивого места на берегу бросьте круг или другой плавучий предмет."
+      },
+      "support": [
+        {
+          "source": "nwsf",
+          "passage": "Float on your back with your feet up, pointing downstream"
+        },
+        {
+          "source": "ozark",
+          "passage": "If your vessel capsizes"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ],
+      "links": [
+        "person-in-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "If they go under, keep the last spot in sight. Show rescuers where you last saw them. Once out of the water, check response and breathing immediately. If the person does not respond and is not breathing normally, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Если человек ушёл под воду, не упускайте из виду место, где видели его в последний раз. Покажите спасателям это место. Вне воды сразу проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "speech": {
+        "en": "If they go under, watch the spot and point it out to rescuers. Once out, check response and breathing. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
+        "ru": "Если человек скрылся под водой, следите за этим местом и покажите его спасателям. Вне воды проверьте реакцию и дыхание. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+      },
+      "support": [
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "cambs",
+          "passage": "What to do if you see someone in trouble"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    }
+  ]
+}

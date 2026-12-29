@@ -176,6 +176,9 @@ import UIKit
                             .riverStop, .riverPace, .riverBuckles, .riverRehearsal, .riverPole,
                             .riverShuffle, .riverDrift, .riverDryLayers,
                             .ripSurface, .ripFooting, .ripSignal, .ripWitness, .ripBreakers,
+                            .floatFirst, .lowHead, .lastSight, .streamFloat,
+                            .overboardPoint, .invertedHull, .jacketFit, .sideWindow,
+                            .unevenIce, .floeSignal, .petFromShore, .tideGap,
                             .coastWarning, .coastShaking, .coastAscent, .coastDamage, .coastTimber,
                             .coastVessel, .coastDebris,
                             .trailDistance, .trailContact, .trailBearing, .trailDrop, .trailWarmth,
@@ -226,9 +229,9 @@ import UIKit
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
-        #expect(outdoor.count == 88)
+        #expect(outdoor.count == 100)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
-        #expect(outdoor.filter { $0.comparison != nil }.count == 52)
+        #expect(outdoor.filter { $0.comparison != nil }.count == 51)
         let protection = all.filter(\.protectionStudy)
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
@@ -251,6 +254,22 @@ import UIKit
         }
         #expect(studies == current)
         let restored: [(String, [(VisualScene, Int)])] = [
+            ("person-in-water", [(.bankVoice, 2), (.bankWait, 5)]),
+            ("fell-through-ice", [(.iceVoice, 2), (.iceWait, 5), (.iceAftercare, 6)]),
+            ("ice-self-rescue", [(.iceCollar, 1), (.iceLip, 2), (.iceRoll, 3), (.iceScull, 4)]),
+            ("after-drowning", [(.bankLayers, 5)]),
+            ("self-rescue-water", [(.floatFirst, 1)]),
+            ("spot-drowning", [(.lowHead, 1)]),
+            ("submerged-person", [(.lastSight, 2)]),
+            ("swept-downstream", [(.streamFloat, 1)]),
+            ("man-overboard", [(.overboardPoint, 1)]),
+            ("capsized-boat", [(.invertedHull, 2)]),
+            ("life-jacket", [(.jacketFit, 2)]),
+            ("sinking-car", [(.sideWindow, 1)]),
+            ("ice-safety", [(.unevenIce, 1)]),
+            ("drifting-ice", [(.floeSignal, 3)]),
+            ("pet-in-water", [(.petFromShore, 2)]),
+            ("cut-off-by-tide", [(.tideGap, 2)]),
             ("cpr-adult", [(.adultResponse, 1), (.adultHeel, 4), (.adultRecoil, 5)]),
             ("cpr-child", [(.childResponse, 1), (.childAirway, 3), (.breathingSeal, 5), (.visibleAtLip, 6),
                            (.childPalm, 7), (.ribReturn, 8), (.childPads, 12)]),
@@ -272,14 +291,14 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 267)
+        #expect(additional.count == 279)
         // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
         let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
         if !hiddenStudies.isEmpty {
             Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
         }
-        // All steps of the 45th guide, after-sexual-assault, keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 44)
+        // Every step in after-sexual-assault keeps the text first.
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 58)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
