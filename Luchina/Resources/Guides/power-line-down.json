@@ -164,8 +164,8 @@
     },
     {
       "text": {
-        "en": "Stay in unless there is immediate danger such as fire. Drive clear only if uninjured and the route is safe. Stop at least {line} metres from the hazard and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.",
-        "ru": "Оставайтесь внутри, кроме прямой угрозы, например пожара. Отъезжайте только без травм и при свободном безопасном пути. Остановитесь минимум в {line} м от источника опасности. Вызовите экстренную службу и сетевую компанию. Если мотор заглох, не выключайте зажигание. Не подпускайте людей."
+        "en": "If fire forces you out, choose “The vehicle is on fire” now. Otherwise stay inside. Drive clear only if uninjured and the route is safe. Stop at least {line} metres away and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.",
+        "ru": "Если из-за огня нужно срочно покинуть машину, сразу выберите «Машина горит». Иначе оставайтесь внутри. Отъезжайте только без травм и при свободном безопасном пути. Остановитесь минимум в {line} м от опасности. Вызовите экстренную службу и сетевую компанию. Если мотор заглох, не выключайте зажигание. Не подпускайте людей."
       },
       "support": [
         {
@@ -180,12 +180,13 @@
       "choice": {
         "en": "I am in the vehicle",
         "ru": "Я в машине"
-      }
+      },
+      "anchor": "in-vehicle"
     },
     {
       "text": {
-        "en": "If you cannot drive away, stay inside unless there is immediate danger such as fire. Call emergency services and the utility. Wait for rescuers. Warn everyone not to touch the car or the line.",
-        "ru": "Если отъехать нельзя, оставайтесь внутри, кроме прямой угрозы, например пожара. Вызовите экстренную службу и сетевую компанию. Дождитесь спасателей. Предупредите окружающих, чтобы не касались машины и провода."
+        "en": "If fire forces you out, choose “The vehicle is on fire” now. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or the line.",
+        "ru": "Если из-за огня нужно срочно покинуть машину, сразу выберите «Машина горит». Иначе, если отъехать нельзя, оставайтесь внутри. Вызовите экстренную службу и сетевую компанию. Дождитесь спасателей. Предупредите окружающих, чтобы не касались машины и провода."
       },
       "support": [
         {
@@ -210,9 +211,10 @@
         }
       ],
       "choice": {
-        "en": "The car is on fire",
+        "en": "The vehicle is on fire",
         "ru": "Машина горит"
-      }
+      },
+      "anchor": "forced-exit"
     },
     {
       "text": {

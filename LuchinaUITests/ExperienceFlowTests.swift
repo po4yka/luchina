@@ -175,6 +175,8 @@ final class ExperienceFlowTests: XCTestCase {
         tap(any("guide.choice.5"))
         XCTAssertTrue(any("guide.instruction").label.contains("Drive clear"))
         capture("Inside the vehicle")
+        tap(any("guide.choice.7"))
+        XCTAssertTrue(any("guide.instruction").label.contains("Get out only if"))
         back()
         tap(any("now.guide.power-cut"))
         tap(any("guide.link.medical-devices-without-power"))

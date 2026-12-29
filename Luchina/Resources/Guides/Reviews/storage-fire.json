@@ -1,5 +1,5 @@
 {
-  "content": "36ab6ca470546784",
+  "content": "4af98b51dc0146a8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,47 +10,47 @@
       "findings": [
         {
           "text": "High · Scope — Bess addresses residential storage installations. Its applicability to large portable power stations is unestablished in the supplied excerpts.",
-          "resolution": null
+          "resolution": "The scope and emergency report identify a home battery storage system. Portable stations have a separate guide."
         },
         {
           "text": "High · Step 1 — Bess requires explicitly telling dispatchers a battery storage system is involved. Reporting battery location alone may omit system type.",
-          "resolution": null
+          "resolution": "The scope and emergency report identify a home battery storage system. Portable stations have a separate guide."
         },
         {
           "text": "High · Step 1 — Bess requires medical assistance after smoke or chemical exposure. The guide gives no exposure-related medical instructions.",
-          "resolution": null
+          "resolution": "The second step covers exposure, cooling a thermal burn in safety and the emergency call. The burns link uses the current catalog."
         },
         {
           "text": "High · Step 1 — Bess requires cooling burns with water for 20 minutes and calling emergency services. Both burn-specific actions are missing.",
-          "resolution": null
+          "resolution": "The second step covers exposure, cooling a thermal burn in safety and the emergency call. The burns link uses the current catalog."
         },
         {
           "text": "High · Step 3 — “Even without smoke” can include hissing, fumes or extreme heat. Distinguish emergency evacuation from routine installer contact.",
-          "resolution": null
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
         },
         {
           "text": "High · Step 3 — Bess requires following the shutdown procedure if safe. The guide omits this conditional action for damaged systems.",
-          "resolution": null
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
         },
         {
           "text": "High · Step 3 — Pv warns solar equipment can remain live after mains disconnection or flooding. This persistent electric-shock hazard is unexplained.",
-          "resolution": null
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
         },
         {
           "text": "Medium · Step 3 — Bess specifies manufacturer or technician inspection and disposal. The excerpts do not establish mandatory electricity-company contact for every incident.",
-          "resolution": null
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
         },
         {
           "text": "Medium · Steps 1–2 — The cited BESS excerpt does not specify hissing or extreme heat as evacuation triggers or explicitly prohibit cable disconnection.",
-          "resolution": null
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
         },
         {
           "text": "Medium · Step 2 — Bess identifies explosion and chemical hazards but does not specifically establish that emitted gases can explode.",
-          "resolution": null
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
         },
         {
           "text": "Medium · Step 4 — The supplied bess excerpt supports restricted re-entry but does not explicitly establish battery reignition.",
-          "resolution": null
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
         }
       ]
     }

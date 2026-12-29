@@ -361,15 +361,15 @@
   },
   "power-line-down": {
     "version": 2,
-    "content": "531708981dda1feb",
+    "content": "82a4f9831aa25dc7",
     "steps": [
       ["terrain", "The bars show the difference between two points. No ring marks a safe distance.", "Compare the two column heights at equal and unequal radii. The contours have no distance scale."],
       ["body", "Inside the boundary, a close view tracks short shuffling steps with feet together and grounded until the specified distance.", "Lower the camera to ground level and track both soles throughout the shuffle."],
       ["decision", "Assume the line is live even without sparks. Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Stay at least 10 metres away. Call emergency services and the utility. Tell occupants to stay in. If forced out by fire, they must jump clear without touching the car and ground together, land with feet together and shuffle away. Do not fight the fire.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "If someone may have had a shock, do not touch or go near them until the electricity company says it is safe: the current can go into you. Call the emergency number.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Stay in unless there is immediate danger such as fire. Drive clear only if uninjured and the route is safe. Stop at least 10 metres from the hazard and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If you cannot drive away, stay inside unless there is immediate danger such as fire. Call emergency services and the utility. Wait for rescuers. Warn everyone not to touch the car or the line.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If fire forces you out, choose “The vehicle is on fire” now. Otherwise stay inside. Drive clear only if uninjured and the route is safe. Stop at least 10 metres away and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If fire forces you out, choose “The vehicle is on fire” now. Otherwise, if you cannot drive clear, stay inside. Call emergency services and the utility. Wait for rescuers. Warn others not to touch the car or the line.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Get out only if you must, for example in a fire. No part of your body or clothes may touch the car and the ground at once. Take off loose clothes.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["body", "Only unavoidable escape reveals loose clothing removal and door opening. Arms stay close during the jump. Car contact ends before feet land together.", "Pause between leaving the car and touching the ground. Check both hands and both feet from the side."],
       ["body", "After landing, the camera follows the feet shuffling together on the ground to the specified distance.", "Replay the landing from below the door and track foot spacing to the distance boundary."]
@@ -824,12 +824,12 @@
   },
   "storage-fire": {
     "version": 1,
-    "content": "36ab6ca470546784",
+    "content": "4af98b51dc0146a8",
     "steps": [
-      ["decision", "For smoke, fire, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Tell them where the battery is.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Keep clear of the building. Do not open the case, disconnect cables, move the unit or fight the fire. Gases can be toxic or explode.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Even without smoke, stay away from damaged or flooded systems. Do not enter water or restart equipment. Contact the installer and electricity company from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "A battery can catch fire again. Do not go back until emergency responders allow it. Arrange specialist inspection before any reuse.", "Text first. Keep the safety condition audible and the instruction available without playback."]
+      ["decision", "For smoke, flames, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Report a home battery storage system and its location.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Stay clear. Do not open, disconnect or move the system or fight the fire. There is an explosion risk. Get medical help after smoke or chemical exposure. In a safe place, cool a thermal burn with water for 20 minutes and call emergency services.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Only if there are no signs of an emergency, keep clear of damaged or flooded equipment and contact the manufacturer or technician. Panels can remain live. Stay out of water. Follow the shutdown procedure only if safe. Never restart a damaged system.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "After an emergency, stay out until responders allow you back. Ask the manufacturer or a qualified technician to inspect the system and arrange safe disposal if needed.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   }
 }

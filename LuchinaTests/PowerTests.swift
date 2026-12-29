@@ -85,6 +85,10 @@ import Testing
         #expect(wire.steps.compactMap(\.choice).count == 4)
         let start = OpenGuide(guide: wire)
         #expect(start.selecting && start.next == nil && start.choices == [1, 3, 5, 7])
+        for index in wire.steps.indices {
+            let expected = index == 0 ? start.choices : ([5, 6].contains(index) ? [7] : [])
+            #expect(OpenGuide(guide: wire, step: index).availableChoices == expected)
+        }
         for index in start.choices {
             let branch = OpenGuide(guide: wire, step: index)
             #expect(branch.previous == 0)

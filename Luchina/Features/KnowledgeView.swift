@@ -286,6 +286,13 @@ struct OpenGuide: Identifiable, Equatable {
     /// A choice replaces the linear sequence with the selected branch. Never continue into a different notice.
     var choices: [Int] { guide.steps.indices.filter { guide.steps[$0].choice != nil } }
     var selecting: Bool { step == 0 && !choices.isEmpty }
+    /// Occupants can face a fire after they have already selected the stay-in-car instructions.
+    var availableChoices: [Int] {
+        if selecting { return choices }
+        guard id == "power-line-down", guide.steps[path.lowerBound].anchor == "in-vehicle" else { return [] }
+        return choices.filter { guide.steps[$0].anchor == "forced-exit" }
+    }
+
     var previous: Int? { step == 0 ? nil : jumps[step] ?? (guide.steps[step].choice == nil ? step - 1 : 0) }
     var next: Int? {
         guard step + 1 < guide.steps.count, guide.steps[step + 1].choice == nil else { return nil }
@@ -469,14 +476,12 @@ struct GuideView: View {
                 }
                 .padding(.vertical, 8)
                 shortcuts
-                if place.selecting {
-                    ForEach(place.choices, id: \.self) { index in
-                        Button { place.step = index } label: {
-                            Text(guide.steps[index].choice ?? "").fixedSize(horizontal: false, vertical: true)
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        }
-                        .accessibilityIdentifier("guide.choice.\(index)")
+                ForEach(place.availableChoices, id: \.self) { index in
+                    Button { place.step = index } label: {
+                        Text(guide.steps[index].choice ?? "").fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
+                    .accessibilityIdentifier("guide.choice.\(index)")
                 }
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {

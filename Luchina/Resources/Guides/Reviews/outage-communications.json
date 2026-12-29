@@ -1,5 +1,5 @@
 {
-  "content": "642063739761f356",
+  "content": "30f321db7a4b56b3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,31 +10,31 @@
       "findings": [
         {
           "text": "Шаг 1, высокая. Пропущена проверка длительности резервного питания телефона и доступности экстренных вызовов через провайдера, предусмотренная Ready.gov и powercut.",
-          "resolution": null
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
         },
         {
           "text": "Шаг 1, высокая. Powercut рекомендует отдельно проверить работоспособность подключённых медицинских устройств и персональных тревожных кнопок с поставщиком.",
-          "resolution": null
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
         },
         {
           "text": "Шаг 2, средняя. Не указано, что мобильная сеть тоже может отключиться при обесточивании вышки. Powercut прямо предупреждает об этом.",
-          "resolution": null
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
         },
         {
           "text": "Шаг 3, высокая. Совет перейти на сообщения не ограничен бытовой связью. FEMA говорит о близких, грузинский 112 предусматривает специальные текстовые сервисы.",
-          "resolution": null
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
         },
         {
           "text": "Шаг 3, средняя. Требование ответа для подтверждения доставки непосредственно не обосновано выдержками FEMA и powercut. Более надёжная передача не гарантирует получение.",
-          "resolution": null
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
         },
         {
           "text": "Шаг 4, высокая. Не объяснено, что отсутствие сети своего оператора не исключает экстренный вызов через другую сеть. Powercut рекомендует всё равно звонить.",
-          "resolution": null
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
         },
         {
           "text": "Шаг 4, высокая. Не указаны доступные региональные номера. Gridge подтверждает 112 для Грузии, powercut — 999 или 112 для Великобритании.",
-          "resolution": null
+          "resolution": "The app uses the selected region for emergency contacts. A fixed number in this worldwide text could direct a reader to the wrong service."
         },
         {
           "text": "Шаг 4, средняя. Поиск помощи поблизости при отсутствии связи прямо не описан в приведённых выдержках powercut и gridge.",

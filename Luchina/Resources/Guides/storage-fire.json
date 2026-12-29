@@ -45,14 +45,21 @@
       "license": "Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "bess",
+      "quote": "cool with water for 20 minutes"
+    }
+  },
   "title": {
     "en": "Home battery fire or damage",
     "ru": "Пожар или повреждение домашнего накопителя"
   },
   "scope": {
-    "en": "For a home battery or large power station, including after flooding.",
-    "ru": "Для домашней батареи или крупной станции, в том числе после затопления."
+    "en": "For a home battery storage system, including after flooding.",
+    "ru": "Для стационарного домашнего накопителя энергии, в том числе после затопления."
   },
   "terms": {
     "en": "battery energy storage BESS solar smoke flood garage vapour",
@@ -61,8 +68,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, fire, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Tell them where the battery is.",
-        "ru": "При дыме, огне, выделении газа, шипении или сильном нагреве сразу выведите всех. Избегайте испарений. Снаружи вызовите экстренную службу. Скажите, где батарея."
+        "en": "For smoke, flames, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Report a home battery storage system and its location.",
+        "ru": "При дыме, огне, испарениях, шипении или сильном нагреве сразу выведите всех. Избегайте дыма и испарений. Снаружи вызовите экстренную службу. Скажите, что в доме аккумуляторный накопитель, и укажите, где он стоит."
       },
       "support": [
         {
@@ -72,34 +79,41 @@
         {
           "source": "escape",
           "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "lithium",
+          "passage": "Signs of a damaged battery and what to do in a fire"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep clear of the building. Do not open the case, disconnect cables, move the unit or fight the fire. Gases can be toxic or explode.",
-        "ru": "Отойдите от здания. Не открывайте корпус, не отсоединяйте кабели, не переносите батарею и не тушите пожар сами. Газы могут быть ядовитыми или взорваться."
+        "en": "Stay clear. Do not open, disconnect or move the system or fight the fire. There is an explosion risk. Get medical help after smoke or chemical exposure. In a safe place, cool a thermal burn with water for {cooling} minutes and call emergency services.",
+        "ru": "Не приближайтесь. Не вскрывайте, не отключайте и не перемещайте систему. Не тушите пожар сами. Возможен взрыв. После воздействия дыма или химикатов обратитесь за медицинской помощью. В безопасном месте охлаждайте термический ожог водой {cooling} минут и вызовите экстренную службу."
       },
       "support": [
         {
           "source": "bess",
-          "passage": "Signs of damage and emergency response"
+          "passage": "In Case of Emergency, including smoke, chemical exposure and burns"
         },
         {
           "source": "lithium",
           "passage": "Warning signs, storage and charging"
         }
+      ],
+      "links": [
+        "burns"
       ]
     },
     {
       "text": {
-        "en": "Even without smoke, stay away from damaged or flooded systems. Do not enter water or restart equipment. Contact the installer and electricity company from safety.",
-        "ru": "Даже без дыма держитесь вдали от повреждённой или затопленной системы. Не входите в воду и не запускайте оборудование. Из безопасного места свяжитесь с установщиком и сетевой компанией."
+        "en": "Only if there are no signs of an emergency, keep clear of damaged or flooded equipment and contact the manufacturer or technician. Panels can remain live. Stay out of water. Follow the shutdown procedure only if safe. Never restart a damaged system.",
+        "ru": "Если признаков аварии нет, держитесь вдали от повреждённой или затопленной системы и свяжитесь с производителем или специалистом. Панели могут оставаться под напряжением. Не входите в воду. Выполняйте штатное отключение только если это безопасно. Не запускайте повреждённую систему."
       },
       "support": [
         {
           "source": "bess",
-          "passage": "Signs of damage and emergency response"
+          "passage": "If your battery is damaged"
         },
         {
           "source": "pv",
@@ -112,8 +126,8 @@
     },
     {
       "text": {
-        "en": "A battery can catch fire again. Do not go back until emergency responders allow it. Arrange specialist inspection before any reuse.",
-        "ru": "Батарея может загореться снова. Не возвращайтесь без разрешения спасателей. До повторного использования нужна проверка специалистом."
+        "en": "After an emergency, stay out until responders allow you back. Ask the manufacturer or a qualified technician to inspect the system and arrange safe disposal if needed.",
+        "ru": "После аварии не возвращайтесь без разрешения спасателей. Обратитесь к производителю или квалифицированному специалисту для осмотра и при необходимости безопасной утилизации."
       },
       "support": [
         {
