@@ -177,7 +177,7 @@ import XCTest
     }
 
     func testFireSequenceKeepsTheFullStep() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.homeStudies")
