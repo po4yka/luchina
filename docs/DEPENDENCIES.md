@@ -32,7 +32,7 @@ After a change of the libraries, run `./scripts/collect-licenses.py`. It writes 
 
 ## Body models
 
-- **Source** — [adult.usdz](../Luchina/Resources/Bodies/adult.usdz) and [child.usdz](../Luchina/Resources/Bodies/child.usdz) come from the MakeHuman base mesh, body shapes, default rig and skin weights in [Anny](https://github.com/naver/anny) v0.6.2, folder `src/anny/data/mpfb2`, revision `8f35dc2df1c4062fd2fae86734f9705de50c0c2b`. These files have the CC0 1.0 license. The [license text](../Luchina/Resources/MakeHuman-LICENSE.txt) is an exact copy.
+- **Source** — [adult.usdz](../Luchina/Resources/Bodies/adult.usdz) and [child.usdz](../Luchina/Resources/Bodies/child.usdz) come from the MakeHuman base mesh, body shapes, default rig and skin weights in [Anny](https://github.com/naver/anny) v0.6.2, folder `src/anny/data/mpfb2`, revision `8f35dc2df1c4062fd2fae86734f9705de50c0c2b`. These files have the CC0 1.0 license. The [license text](../Luchina/Resources/MakeHuman-LICENSE.txt) is an exact copy. The closed eyes come from the Face Units asset pack by Mika Suominen, folder `src/anny/data/faceunits01`, which has the same license.
 - **Not used** — The code of Anny has the Apache 2.0 license, and its SMPL-X files permit only non-commercial use. The generator does not read or copy them. It uses the age and height positions that Anny calculates for an average person as numbers.
 - **Generator** — [build-bodies.py](../scripts/build-bodies.py) makes the clothes, shoes, hair and correction shapes, gives the chest a plain surface, and writes the models and the JSON files with the joints. Do not edit the output by hand.
 

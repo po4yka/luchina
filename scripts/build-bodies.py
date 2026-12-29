@@ -4,7 +4,7 @@
     git clone --depth 1 --branch v0.6.2 https://github.com/naver/anny.git /some/folder/anny
     ./scripts/build-bodies.py /some/folder/anny
 
-Only the CC0 1.0 files in src/anny/data/mpfb2 are read. Clothes, hair, shoes and shapes are made here.
+Only the CC0 1.0 files in src/anny/data/mpfb2 and src/anny/data/faceunits01 are read. Clothes, hair, shoes and shapes are made here.
 Requires numpy and the USD tools of macOS (usdcat, usdzip, usdchecker).
 Units are meters, Y is up, the figure faces +Z and its left side is +X.
 """
@@ -112,6 +112,12 @@ class Source:
                 if len(p) == 4 and p[0][0] != "#":
                     vertices[int(p[0])] += weight * np.array(p[1:], float)
         vertices *= 0.1
+        blink = np.zeros_like(vertices)
+        for side in ("Left", "Right"):
+            for line in (data.parent / f"faceunits01/targets/faceunits/eyeBlink{side}.target").read_text().splitlines():
+                p = line.split()
+                if len(p) == 4 and p[0][0] != "#":
+                    blink[int(p[0])] += 0.1 * np.array(p[1:], float)
         rig = json.loads((data / "rigs/standard/rig.default.json").read_text())
         rig = rig.get("bones", rig)
         self.heads = {name: self.joint(bone["head"], vertices, groups) for name, bone in rig.items()}
@@ -150,7 +156,7 @@ class Source:
         faces = [f for key in ("body", "helper-l-eye", "helper-r-eye") for f in groups[key]]
         used = sorted({corner[0] for f in faces for corner in f})
         renumber = {v: i for i, v in enumerate(used)}
-        self.points = vertices[used]
+        self.points, self.blink = vertices[used], blink[used]
         self.faces = [[renumber[c[0]] for c in f] for f in faces]
         uvs = np.array(uvs)
         self.uvs = [[uvs[c[1]] for c in f] for f in faces]
@@ -327,6 +333,7 @@ class Body:
                       np.cross(elbow - shoulder, [0, 0, 1]), 80, around(shoulder, 0.13 * self.scale))
         self.add_chest()
         self.add_mouth()
+        self.deltas["EyesClosed"] = self.source.blink * ~self.source.is_eye[:, None]
 
     def add_chest(self):
         """The press of the compressions and the rise of a rescue breath. Both change only the front."""
@@ -743,7 +750,7 @@ def record(body, parts):
         joints.append({"name": s.names[i].replace(".", "_"), "parent": parent,
                        "translation": [round(float(c), 6) for c in move], "rotation": [0, 0, 0, 1]})
     shapes = {n: c | {"joint": c["joint"].replace(".", "_")} for n, c in body.controls.items()}
-    return {"chestPress": body.press, "source": f"https://github.com/naver/anny/tree/{REVISION}/src/anny/data/mpfb2", "license": "CC0-1.0",
+    return {"chestPress": body.press, "source": f"https://github.com/naver/anny/tree/{REVISION}/src/anny/data", "license": "CC0-1.0",
             "height": round(float(body.height), 4), "triangles": sum(len(p.triangles) for p in parts), "shapes": shapes, "joints": joints}
 
 
