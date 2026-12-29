@@ -141,7 +141,8 @@ struct VisualizationPlayer: View {
         }
         .font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .onChange(of: playback.step) {
+        // The comparison switch can change the caption without a change of the step.
+        .onChange(of: poses[playback.step].caption) {
             AccessibilityNotification.Announcement(language.text(poses[playback.step].caption, table: "Visualizations")).post()
         }
     }

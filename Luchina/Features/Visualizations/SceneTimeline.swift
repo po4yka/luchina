@@ -46,7 +46,7 @@ extension VisualScene {
             .init(1, travel: 1.4, "If you cannot use the main point, go to the backup."),
         ]
         case .checkInTime: [
-            .init(0, hold: 0.8, "The plan is still empty."),
+            .init(0, hold: 0.8, "The three entries are still empty."),
             .init(0.335, travel: 1.6, hold: 1, "The clock shows when to check in."),
             .init(0.67, travel: 1.6, hold: 1, "The globe marks the time zone."),
             .init(1, travel: 1.6, "The card identifies a contact in another region."),
