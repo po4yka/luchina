@@ -44,9 +44,9 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         for id in Guide.heatingGuides {
             let guide = try #require(catalog.first { $0.id == id })
             let scope = try #require(guide.scope)
-            #expect(guide.reading(at: 0) == guide.steps[0].text + " " + scope)
+            #expect(guide.instruction(at: 0) == guide.steps[0].text + " " + scope)
             for index in guide.steps.indices {
-                let speech = guide.reading(at: index)
+                let speech = guide.instruction(at: index)
                 #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
             }
             #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")

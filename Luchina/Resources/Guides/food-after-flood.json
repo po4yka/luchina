@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "water.waves",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
@@ -14,7 +14,7 @@
       "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
       "region": "US",
       "published": "2024-03-05",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "foodafter": {
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
       "region": "US",
       "published": "2025-11-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "foodstock": {
@@ -32,7 +32,34 @@
       "url": "https://www.ready.gov/food",
       "region": "US",
       "published": "2026-03-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "foods": {
+      "title": "Floods – Key Tips for Consumers About Food and Water Safety",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/food-safety-during-emergencies/floods-key-tips-consumers-about-food-and-water-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -77,6 +104,9 @@
           "source": "foodafter",
           "passage": "Steps to take after a flood"
         }
+      ],
+      "links": [
+        "food-after-power-cut"
       ]
     },
     {
@@ -101,8 +131,8 @@
     },
     {
       "text": {
-        "en": "To drink, cook, prepare food and wash, use only safe water: untouched bottled water without a smell, or boiled or disinfected water. Use the card “Make water safer”.",
-        "ru": "Для питья, готовки и мытья берите только безопасную воду: бутилированную без запаха, которой не коснулась паводковая или ливневая вода, кипячёную или обеззараженную. Действуйте по карточке «Как сделать воду безопаснее»."
+        "en": "Use safe water for drinking, cooking and washing. If fuel or toxic chemicals may be present, use uncontaminated bottled water or another safe supply. Boiling or disinfecting cannot remove these hazards. Follow local water notices. Do not use bottled water exposed to flooding. After water recedes, have flooded wells tested and disinfected before use.",
+        "ru": "Для питья, готовки и мытья нужна безопасная вода. Если возможно загрязнение топливом или ядовитыми химикатами, берите незагрязнённую бутилированную воду или другой безопасный источник. Кипячение и обеззараживание здесь не помогут. Следуйте местным предупреждениям о воде. Не используйте бутылки с водой, которых коснулся паводок. После спада воды перед использованием затопленного колодца или скважины организуйте проверку и обеззараживание."
       },
       "support": [
         {
@@ -112,7 +142,19 @@
         {
           "source": "foodpower",
           "passage": "Baby Formula Tip"
+        },
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals"
+        },
+        {
+          "source": "foods",
+          "passage": "Safe drinking water and flooded wells"
         }
+      ],
+      "links": [
+        "safer-water",
+        "tap-water-notice"
       ]
     },
     {
@@ -190,8 +232,8 @@
     },
     {
       "text": {
-        "en": "Wash touched metal and ceramic dishes, utensils and can openers with soap and water, rinse with safe water, boil and air-dry them. Wash and rinse surfaces that touch food, then wipe them with diluted unscented bleach and let them air-dry.",
-        "ru": "Металлическую и керамическую посуду, приборы и открывалки, которых коснулась паводковая или ливневая вода, вымойте с мылом, ополосните безопасной водой, прокипятите и высушите на воздухе. Поверхности, которых касается еда, вымойте, ополосните, протрите разбавленным отбеливателем без отдушек и дайте высохнуть на воздухе."
+        "en": "Wash metal and ceramic dishes, utensils and can openers with soap and water. Rinse, sanitise by boiling in clean water and air-dry. Wash and rinse food surfaces. Use them only after sanitising according to local public health instructions for that product and surface. Do not guess the dilution.",
+        "ru": "Вымойте металлическую и керамическую посуду, приборы и открывалки с мылом. Ополосните, прокипятите в чистой воде и высушите на воздухе. Вымойте и ополосните рабочие поверхности. До использования обеззаразьте их по местным санитарным указаниям для этого средства и поверхности. Не разводите средство на глаз."
       },
       "support": [
         {
@@ -201,6 +243,14 @@
         {
           "source": "foodafter",
           "passage": "Clean and sanitize food-contact surfaces that have been flooded"
+        },
+        {
+          "source": "foods",
+          "passage": "Utensils and countertops"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Cleaning and disinfection"
         }
       ]
     },
@@ -218,6 +268,9 @@
           "source": "foodpower",
           "passage": "Baby Formula Tip"
         }
+      ],
+      "links": [
+        "infant-feeding"
       ]
     },
     {
@@ -230,6 +283,10 @@
           "source": "foodpower",
           "passage": "Take Action"
         }
+      ],
+      "links": [
+        "dehydration",
+        "unsafe-cans"
       ]
     }
   ]

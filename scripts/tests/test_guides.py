@@ -97,6 +97,37 @@ class GuideTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hidden card Child"):
                 verifier["check_references"](guides, {"Start", "Adult"})
 
+    def test_navigation_and_regional_text(self):
+        choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}
+        for targets in ([choice, choice], [choice | {"step": True}], [choice | {"step": 1}], [choice | {"step": 999}]):
+            self.reject("choice target", lambda g: g["steps"][0].update(shortcuts=targets))
+        self.reject("invalid links", lambda g: g["steps"][0].update(links=["burns"]))
+        variant = {"text": self.guide["steps"][0]["text"], "support": []}
+        self.reject("wrong regional step", lambda g: g["steps"][0].update(regional={"GE": variant}))
+        variant["support"] = [{"source": "missing", "passage": "Section"}]
+        self.reject("wrong source passage", lambda g: g["steps"][0].update(regional={"GE": variant}))
+
+    def test_a_shortcut_cannot_enter_another_notice(self):
+        guide = verifier["load"](GUIDES / "tap-water-notice.json")
+        guide["steps"][1]["shortcuts"] = [{"step": 3, "label": guide["title"]}]
+        with self.assertRaisesRegex(ValueError, "choice target"):
+            verifier["check_guide"](guide, "tap-water-notice")
+
+    def test_links_and_the_second_title_need_approval(self):
+        guides = {key: {"title": {"en": key, "ru": key}, "scope": None, "steps": [{"text": {}}]}
+                  for key in ("start", "one", "two")}
+        step = guides["start"]["steps"][0]
+        for field in ({"links": ["two"]}, {"text": {"en": "Use cards “one” or “two”."}},
+                      {"text": {"ru": "См. карточки «one» и «two»."}}):
+            step.update(field)
+            with self.assertRaisesRegex(ValueError, "hidden card two"):
+                verifier["check_references"](guides, {"start", "one"})
+            step.clear()
+            step["text"] = {}
+        step["links"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "unknown card"):
+            verifier["check_references"](guides, set())
+
     def test_a_step_link_needs_a_visible_target_and_a_real_anchor(self):
         source = {"id": "start", "title": {"en": "Start", "ru": "Начало"}, "scope": None,
                   "steps": [{"text": {"en": "Read", "ru": "Читайте"}, "links": ["target#wash"]}]}
@@ -104,13 +135,13 @@ class GuideTests(unittest.TestCase):
                   "steps": [{"text": {"en": "Wash", "ru": "Вымойте"}, "anchor": "wash"}]}
         cards = {"start": source, "target": target}
         verifier["check_references"](cards, set(cards))
-        with self.assertRaisesRegex(ValueError, "hidden target"):
+        with self.assertRaisesRegex(ValueError, "hidden card target"):
             verifier["check_references"](cards, {"start"})
         target["steps"][0].pop("anchor")
         with self.assertRaisesRegex(ValueError, "missing step"):
             verifier["check_references"](cards, set())
         source["steps"][0]["links"] = ["start"]
-        with self.assertRaisesRegex(ValueError, "unknown or self link"):
+        with self.assertRaisesRegex(ValueError, "unknown card or itself"):
             verifier["check_references"](cards, set())
 
     def test_malformed_steps_cannot_skip_instructions(self):
@@ -233,12 +264,19 @@ class GuideTests(unittest.TestCase):
         }
         for path in sorted(GUIDES.glob("*.json")):
             guide = verifier["load"](path)
-            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech", "choice", "timerEnd")]:
-                for words in (text or {}).values():
+            texts = [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "choice", "timerEnd")]
+            texts += [item["text"] for step in guide["steps"] for item in step.get("regional", {}).values()]
+            texts += [item["label"] for step in guide["steps"] for item in step.get("shortcuts", [])]
+            speech = [step["speech"] for step in guide["steps"] if "speech" in step]
+            for text, spoken in [(t, False) for t in texts] + [(t, True) for t in speech]:
+                for language, words in (text or {}).items():
                     for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
                         unit = guide["values"][match[1]]["unit"]
                         if unit != "count":
-                            self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{units[unit]})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
+                            expected = units[unit]
+                            if spoken and unit == "celsius":
+                                expected = "degrees? Celsius" if language == "en" else "градус(?:ов|а)? Цельсия"
+                            self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{expected})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
 
     def test_a_russian_number_has_the_correct_form_of_its_word(self):
         """The app replaces a value with the number only, so the text must have the form for this number."""

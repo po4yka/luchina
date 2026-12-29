@@ -1,5 +1,5 @@
 {
-  "content": "95ec4d64d7ee8f3a",
+  "content": "3da267f3b7d9221f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1039,6 +1039,77 @@
           "resolution": "No change. The step sends a person with a puncture wound, a dirty wound or signs of infection to medical help at once. The other care is in the guides about wounds."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bc24881d00fcaa9",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU; cdccleansafe, cdcreenter): Act on a suspected gas leak even without an odor. Explicitly tell users to leave immediately, contact emergency authorities from outside and stay out until cleared.",
+          "resolution": "The suspected gas instruction now starts with suspicion and includes calling from outside and staying out."
+        },
+        {
+          "text": "Steps 4–5 and 7 (EN/RU; cdcreenter, cdccleansafe): Assume mold in a flooded home closed for several days, even if none is visible. Apply entry restrictions before anyone enters to ventilate and specify an N95 or higher respirator for mold cleanup.",
+          "resolution": "Moved the mould presumption and entry restriction before ventilation. Added respiratory protection in the cleanup step."
+        },
+        {
+          "text": "Steps 8 and 11 (EN/RU; cdcreenter): Put carbon monoxide precautions before powered cleanup. Require gasoline-powered pumps, generators and other engines to operate outside, away from partially enclosed spaces and at least 20 feet from every door, window and vent. 'Away' gives no safe minimum.",
+          "resolution": "Moved the outdoor distance and ventilation warning before powered drying."
+        },
+        {
+          "text": "Steps 7 and 12 (EN/RU; cdcfloodwater): Before cleanup, advise avoiding floodwater with open wounds and covering clean wounds with waterproof dressings. Wash exposed skin and wounds with soap and clean water immediately, rather than waiting until work ends.",
+          "resolution": "Added wound protection and avoidance before cleanup."
+        },
+        {
+          "text": "Step 12 (EN/RU; cdcfloodwater): Add embedded objects, animal bites, increasing pain and fever as reasons to seek prompt medical care. The current list can miss serious injuries or developing infection.",
+          "resolution": "Extended the wound warning using the full CDC floodwater page."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0b0c329b1e121fe7",
+      "findings": [
+        {
+          "text": "Steps 7 and 11 (cdcreenter): Explicitly prohibit fuel-powered equipment in partially enclosed spaces, including porches and carports. Repeat the 20-foot clearance from doors, windows and vents in step 11.",
+          "resolution": "The equipment instruction now excludes porches and carports. The later generator instruction repeats the clearance."
+        },
+        {
+          "text": "Steps 7 and 12 (cdcfloodwater): In both languages, instruct users to wash exposed skin and wounds with soap and clean water immediately after floodwater contact, rather than waiting until cleanup ends.",
+          "resolution": "Added immediate washing of exposed skin and wounds before cleanup ends."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76bfc9bd0cb8924a",
+      "findings": [
+        {
+          "text": "Steps 1–7 (EN/RU, cdcreenter, cdccleansafe): Move the mould respirator, goggles and gloves instructions before the first entry to open windows. The card already tells readers to assume mould is present.",
+          "resolution": "Moved protective equipment before the first entry."
+        },
+        {
+          "text": "Step 6 (RU, afterwater): Require confirmation that utilities are safe before switching them back on. «Вызовите ... для проверки» only requires calling a specialist, not waiting for clearance.",
+          "resolution": "Both languages now require safety confirmation before reconnection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3da267f3b7d9221f",
+      "findings": []
     }
   ],
   "decision": null

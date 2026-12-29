@@ -1,5 +1,5 @@
 {
-  "content": "8c7959cde7a74f85",
+  "content": "1eba87d9663174a7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -581,6 +581,31 @@
           "resolution": "No change. The title and the scope are about water in the home, so the word covers each cause."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "57d8005bf6d778bc",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, floodnow, lfbflood): Do not imply that evacuation requires an order. As water starts rising, move immediately to higher ground if a safe, dry route remains. Otherwise move upstairs.",
+          "resolution": "The opening now gives rising water and an evacuation order as separate triggers."
+        },
+        {
+          "text": "Steps 5–6 (EN/RU, floodnow): Before advising utility shutoff, explicitly prohibit entering basements or rooms where water covers outlets or cords are submerged. Standing on a dry spot does not address this hazard.",
+          "resolution": "Added the NWS exclusion for rooms with submerged outlets or cords before utility controls."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1eba87d9663174a7",
+      "findings": []
     }
   ],
   "decision": null
