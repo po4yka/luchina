@@ -25,7 +25,7 @@ HELPLINES = {
     "DK": {"1888": ["domesticViolence"]},
     "EE": {"116 006": ["violence"]},
     "FI": {"116 016": ["domesticViolence", "women"]},
-    "FR": {"3919": ["women"]},
+    "FR": {"3919": ["women"], "3018": ["onlineAbuseYouth"]},
     "DE": {"116 016": ["women"]},
     "GR": {"15900": ["women"]},
     "HU": {"06 80 20 55 20": ["domesticViolence"]},
@@ -41,7 +41,7 @@ HELPLINES = {
     "RO": {"0800 500 333": ["domesticViolence", "trafficking"]},
     "SK": {"0800 212 212": ["women"]},
     "SI": {"080 11 55": ["women"]},
-    "ES": {"016": ["women"]},
+    "ES": {"016": ["women"], "017": ["cybersecurity"]},
     "SE": {"116 016": ["women"]},
     "GE": {"116 006": ["domesticViolence", "women"]},
     "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
@@ -53,8 +53,12 @@ HELPLINES = {
     "UA": {"1547": ["domesticViolence", "trafficking"]},
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
-HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
-                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance"}
+HELPLINE_GUIDES = {"account-access", "email-access", "messenger-access", "sim-takeover", "suspicious-link", "bank-fraud",
+                   "impersonation", "phone-preparation", "missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
+                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance",
+                   "location-sharing", "known-passcode", "hidden-camera", "car-tracking",
+                   "smart-home-access", "leaving-safely-online", "digital-evidence", "intimate-images-shared",
+                   "doxxing", "forced-unlock", "child-blackmail"}
 
 
 def require(condition, message):

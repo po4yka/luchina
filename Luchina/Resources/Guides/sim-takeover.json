@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "sim-takeover",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "accounts",
+  "symbol": "simcard",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "swap": {
+      "title": "SIM Swap Scams: How to Protect Yourself",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself",
+      "region": "US",
+      "published": "2019-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "phish": {
+      "title": "How To Recognize and Avoid Phishing Scams",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+      "region": "US",
+      "published": "2022-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible SIM swap",
+    "ru": "Связь пропала, возможен перевыпуск SIM"
+  },
+  "scope": {
+    "en": "Your line stopped working and there is an unexpected SIM or account notice. A network outage alone does not prove a takeover.",
+    "ru": "Связь пропала и пришло неожиданное сообщение о замене SIM или входе. Один сбой сети не доказывает захват номера."
+  },
+  "terms": {
+    "en": "sim swap hijacked number no service esim port out lost signal verification codes",
+    "ru": "сим карта симка перевыпуск сим сменили номер перехват коды пропала сеть sim esim"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use another phone to contact the carrier immediately. Use a known number or visit an official store. Ask if your number moved to another SIM or carrier and request control back. Ignore links in unexpected alerts. Never give callers codes or passwords.",
+        "ru": "С другого телефона немедленно свяжитесь с оператором по известному номеру или зайдите в его салон. Уточните, переносили ли номер на другую SIM или к другому оператору, и попросите вернуть доступ. Не открывайте ссылки из неожиданных уведомлений. Не сообщайте звонящим коды или пароли."
+      },
+      "support": [
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        },
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you see unfamiliar payments or bank alerts, contact your bank immediately using a verified number. Do not wait to recover the line. Treat SMS codes as exposed until you control the number.",
+        "ru": "При чужих платежах или уведомлениях банка сразу звоните в банк по проверенному номеру. Не ждите восстановления связи. До возврата номера считайте коды из СМС доступными посторонним."
+      },
+      "support": [
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe device, check your email and financial accounts. Review recovery numbers. Use an authenticator app or security key where supported. Do not rely on the affected line to confirm access.",
+        "ru": "С безопасного устройства проверьте почту и финансовые аккаунты. Проверьте номера восстановления. Если возможно, используйте приложение для кодов или ключ безопасности. Не полагайтесь на пострадавший номер для подтверждения входа."
+      },
+      "support": [
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact each affected service about suspicious changes. Once the number is back, change passwords for affected accounts, sign out all sessions and check email forwarding. Set a carrier account PIN if possible. Watch for new payments.",
+        "ru": "При подозрительных изменениях обратитесь в каждую затронутую службу. Вернув номер, смените пароли затронутых аккаунтов, завершите все сеансы и проверьте пересылку почты. По возможности установите ПИН-код аккаунта у оператора. Следите за новыми платежами."
+      },
+      "support": [
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check recovery email addresses, numbers and devices. Keep your own independent way in. Remove unauthorized recovery methods, devices and mail forwarding rules.",
+        "ru": "Проверьте адреса восстановления, номера и устройства. Сохраните собственный независимый способ входа. Удалите посторонние способы восстановления, устройства и правила пересылки почты."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    }
+  ]
+}

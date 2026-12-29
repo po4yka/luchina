@@ -1,0 +1,70 @@
+{
+  "content": "9e727149870a77f7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "307cab171d333f4b",
+      "findings": [
+        {
+          "text": "Steps 3–7. Reports could expose the user. Capture alerts, the original device and service limits were missing.",
+          "resolution": "Use eSafety and NCMEC for safe reporting of messages and posts without copying sensitive media. Explain capture-device requirements, case credentials and the limits on matching earlier posts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61d56e9b82f02405",
+      "findings": [
+        {
+          "text": "Steps 3–4 — High. The instructions address threats and payments without warning against paying an extortionist. If money is demanded, do not pay. If already paid, contact the bank or payment provider immediately.",
+          "resolution": "Police and FTC guidance supports refusing payment and contacting the provider immediately after a payment. Added both actions."
+        },
+        {
+          "text": "Step 5, display and speech — High. CyberTipline reporting is presented only as a fallback for a missing device or file. For blackmail involving images taken before age 18, report to CyberTipline even after using Take It Down.",
+          "resolution": "NCMEC accepts reports even after submission. Added the reporting route with or without the file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f10b47c03e49c6b",
+      "findings": [
+        {
+          "text": "Step 4 — High — Saving threats can notify the abuser and trigger retaliation. Warn that saving messages can send alerts before advising users to preserve them.",
+          "resolution": "The eSafety warning about saving messages now comes before preserving threats."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1636ee0d39d702f8",
+      "findings": [
+        {
+          "text": "Steps 4–5 — Medium. Evidence collection focuses on threats and omits documenting the published post itself. Reporting can remove the post and destroy evidence even when no threats were made. When safe, record the post URL, account, publication time and context before reporting, without copying sexual images of minors.",
+          "resolution": "eSafety notes that reports can remove evidence. Record post details before reporting, including when the post contains no threat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9e727149870a77f7",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

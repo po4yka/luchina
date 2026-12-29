@@ -1,0 +1,61 @@
+{
+  "content": "0881c50128f5f215",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cad24e0c5967000",
+      "findings": [
+        {
+          "text": "Steps 1–4. A caller could provide the bank number. Payment channels and a non-bank verification code need different responses.",
+          "resolution": "Use the FTC payment-specific routes. Start with a trusted number or app and an offline option. Explain reversals, gift cards, recovery, session closure and follow-up fraud."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "22dce610efdb47fc",
+      "findings": [
+        {
+          "text": "Step 2 — High: The instructions cover payments you made but omit unauthorized charges. Report unauthorized transactions immediately and request a reversal or refund.",
+          "resolution": "FTC fraud guidance covers unauthorized transactions. Report and dispute them immediately."
+        },
+        {
+          "text": "Step 2 — Medium: Keeping receipts alone may leave insufficient evidence for a gift card claim. Keep both the gift card and its receipt.",
+          "resolution": "FTC advises retaining the gift card and receipt. Added both."
+        },
+        {
+          "text": "Step 3 — High: Checking recovery contacts and forwarding alone leaves attackers able to regain access. Remove unauthorized forwarding rules and correct unfamiliar recovery contacts.",
+          "resolution": "FTC recovery guidance supports correcting contacts and removing unauthorized forwarding. Added those actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "698752cb823406ac",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages omit an explicit instruction to contact the bank immediately if only a banking verification code was disclosed. A user may wait for an unauthorized payment. Include banking codes among the reasons to contact the bank immediately.",
+          "resolution": "FTC advice covers payment credentials as well as transfers. A bank code alone now triggers immediate contact with the bank."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0881c50128f5f215",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

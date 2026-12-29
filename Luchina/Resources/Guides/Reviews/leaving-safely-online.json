@@ -1,0 +1,52 @@
+{
+  "content": "a9dafcbdd347a163",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9071d59c25f40fb8",
+      "findings": [
+        {
+          "text": "Steps 2–8. A previously accessible phone, shared location, an old backup or a linked account could reveal the destination.",
+          "resolution": "Safety Net recommends a device without prior access, a separate account and a plan before changes. Include transport, family sharing, old backups, active sessions and email forwarding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1410125feba2e2d4",
+      "findings": [
+        {
+          "text": "Step 6 — High: The restriction on linking old accounts and numbers is limited to those the abuser controls. Undetected access could expose the new device or destination. Keep new accounts separate from all old accounts and numbers.",
+          "resolution": "Safety Net advises using separate accounts. Keep all old numbers and accounts separate from the new setup."
+        },
+        {
+          "text": "Step 6 — High: Avoiding backup restoration alone overlooks direct transfers that can reinstall stalkerware. If surveillance is suspected, do not transfer apps or files from the compromised device.",
+          "resolution": "Safety Net and Apple caution against restoring compromised data. Exclude direct app and file transfers too."
+        },
+        {
+          "text": "Steps 7–8 — High: Recovery contacts are checked after account changes that may notify the abuser. Review linked email addresses and phone numbers and plan for notifications before changing credentials or signing out sessions.",
+          "resolution": "Safety Net recommends planning ahead for alerts. Check linked contacts before changing access."
+        },
+        {
+          "text": "Steps 7–9 — Medium: Revoking access and deleting forwarding rules can destroy evidence. If safe, document suspicious devices, access records and forwarding rules before changing or removing them.",
+          "resolution": "Safety Net recommends safe records before removal. Include devices, activity and mail rules."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9dafcbdd347a163",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

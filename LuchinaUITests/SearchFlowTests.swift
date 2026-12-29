@@ -60,6 +60,24 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testDigitalBrowserWithLargeText() {
+        for locale in ["en-GE", "ru-GE", "ru-ES", "de-DE", "es-ES", "fr-FR", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.group.digital"))
+            XCTAssertTrue(any("search.quickClose").becomesHittable(timeout: 6), locale)
+            capture("Digital guides \(locale)")
+            tap(any("guide.hidden-tracker"))
+            XCTAssertTrue(any("guide.quickClose").becomesHittable(timeout: 6), locale)
+            XCTAssertTrue(any("guide.callNote").isHittable, locale)
+            capture("Digital warning \(locale)")
+            tap(any("guide.quickClose"))
+            XCTAssertTrue(any("now.mode").appears(), locale)
+            app.terminate()
+        }
+    }
+
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)

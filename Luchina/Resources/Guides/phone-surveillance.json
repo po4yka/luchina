@@ -1,39 +1,31 @@
 {
   "format": 1,
   "id": "phone-surveillance",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
+  "digitalSection": "tracking",
   "symbol": "lock.iphone",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "appletracker": {
-      "title": "Detect unwanted trackers",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
-      "region": "001",
-      "published": "2026-12-15",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "nistalking": {
       "title": "Stalking",
       "publisher": "nidirect, Northern Ireland government",
       "url": "https://www.nidirect.gov.uk/articles/stalking",
       "region": "GB",
       "published": "2026-12-17",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "nnedvplan": {
-      "title": "Technology Safety Plan",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
-      "region": "US",
-      "published": "2018-07-05",
-      "checked": "2026-12-27",
+    "appletracker": {
+      "title": "Detect unwanted trackers",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nnedvphone": {
@@ -42,25 +34,70 @@
       "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
       "region": "US",
       "published": "2022-05-04",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "applecare": {
-      "title": "Safety considerations",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/safety-considerations-ips84b821dd3/web",
-      "region": "001",
-      "published": "2026-03-01",
-      "checked": "2026-12-27",
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "appledocument": {
-      "title": "Document suspicious or harmful activity",
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloud": {
+      "title": "Cloud Storage and Safety",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/survivorscloud",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "record": {
+      "title": "Documentation Tips for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/documentationtips",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "car": {
+      "title": "Connected Cars: Privacy and Security for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/connected-cars-privacy",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gps": {
+      "title": "Location Tracking",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/location-tracking",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "check": {
+      "title": "Safety Check for an iPhone with iOS 16 or later",
       "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/document-suspicious-or-harmful-activity-ips7d42f0c8f/web",
+      "url": "https://support.apple.com/en-euro/guide/personal-safety/-ips2aad835e1/web",
       "region": "001",
-      "published": "2025-10-01",
-      "checked": "2026-12-27",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "applecheck": {
@@ -69,281 +106,391 @@
       "url": "https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web",
       "region": "001",
       "published": "2026-12-15",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "passcode": {
+      "title": "Expire an old passcode sooner when you change passcodes on your iPhone or iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/127950",
+      "region": "001",
+      "published": "2026-07-31",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "reset": {
+      "title": "Restore device to factory settings",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/ips4603248a8/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "esim": {
+      "title": "How to erase an eSIM on your iPhone or iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102421",
+      "region": "001",
+      "published": "2026-09-17",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "ios": {
+      "amount": 16,
+      "unit": "version",
+      "source": "check",
+      "quote": "iOS 16 or later"
+    },
+    "hours": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "passcode",
+      "quote": "72 hours"
+    }
+  },
   "title": {
-    "en": "Someone watches you through your phone",
-    "ru": "За вами следят через телефон"
+    "en": "Possible phone surveillance",
+    "ru": "Подозрение на слежку через телефон"
   },
   "scope": {
-    "en": "If someone can get into your phone or accounts, or knows about your messages, calls or location. The steps about Safety Check are only for an iPhone with a current iOS version.",
-    "ru": "Если кто-то имеет или может получить доступ к вашему телефону или учётным записям либо знает о ваших сообщениях, звонках или местоположении. Шаги про «Проверку безопасности» — только для iPhone с актуальной версией iOS."
+    "en": "Someone knows about your calls, messages or location. This alone does not prove that the phone is monitored.",
+    "ru": "Кто-то знает о ваших звонках, сообщениях или местоположении. Это само по себе не доказывает слежку через телефон."
   },
   "terms": {
-    "en": "spyware stalkerware spy app phone hacked monitored access to my phone account password location sharing safety check stalking",
-    "ru": "шпионская программа за мной следят слежка через телефон взломали телефон читает мои сообщения доступ к телефону учётная запись пароль геопозиция проверка безопасности сталкер"
+    "en": "spyware stalkerware access phone hacked reads messages phone surveillance monitored location safety check",
+    "ru": "шпионская программа сталкервар слежка через телефон контроль взломали телефон читает сообщения доступ к телефону пароль проверка безопасности следят через айфон"
   },
   "steps": [
     {
       "text": {
-        "en": "If you are in danger now, call the emergency number or the police. If you can, go to a safe public place.",
-        "ru": "Если опасность грозит сейчас, звоните в экстренную службу или полицию. Если можете, идите в безопасное людное место."
+        "en": "If you are in danger now, call emergency services from any phone. Get to a safe public place if you can. Do not wait to collect evidence.",
+        "ru": "Если опасность грозит сейчас, звоните в экстренную службу с любого телефона. Если можете, выйдите в безопасное людное место. Не ждите, пока соберёте доказательства."
       },
       "support": [
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
+        },
         {
           "source": "appletracker",
-          "passage": "If you get an unwanted tracking notification"
+          "passage": "Unwanted tracking notifications and safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
         },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe, record dates, times and events somewhere private. Shared photos or cloud accounts can expose notes. Some apps announce screenshots. If unsure, write down details on paper you can keep safe.",
+        "ru": "Только если безопасно, запишите даты, время и события в недоступном для обидчика месте. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимке экрана. Если сомневаетесь, записывайте на бумаге и храните её в безопасном месте."
+      },
+      "support": [
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        },
+        {
+          "source": "cloud",
+          "passage": "Access to cloud accounts and safer storage"
+        },
+        {
+          "source": "record",
+          "passage": "Incident logs and original evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Information can come from people, posts, a shared account or a device. If the person knows only where you drive, consider a tracker or connected car services. Check only when safe.",
+        "ru": "Сведения могут поступать от людей, из публикаций, общего аккаунта или с устройства. Если известны только поездки, возможны трекер или доступ к сервисам автомобиля. Проверяйте это только в безопасности."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "car",
+          "passage": "Connected accounts, apps and physical trackers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, check location sharing in apps and accounts. Ask the carrier about family location services. A device in your bag could also reveal your route.",
+        "ru": "Когда это безопасно, проверьте передачу геопозиции в приложениях и аккаунтах. Спросите оператора о семейных сервисах геолокации. Маршрут может выдавать и устройство в сумке."
+      },
+      "support": [
+        {
+          "source": "gps",
+          "passage": "Phone, apps, family services and vehicles"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Safety Check needs iOS {ios} or later and an Apple Account signed in with two-factor authentication. Screen Time, management profiles or deleted Apple apps can limit checks. Review other accounts and apps separately on a safer device.",
+        "ru": "Для «Проверки безопасности» нужна iOS {ios} или новее и вход в Аккаунт Apple с двухфакторной защитой. Экранное время, профили управления или удалённые приложения Apple могут ограничить проверку. Проверьте другие аккаунты и приложения отдельно с безопасного устройства."
+      },
+      "support": [
+        {
+          "source": "check",
+          "passage": "Requirements and restrictions"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is safe to use this iPhone, open Settings → Privacy & Security → Safety Check. A person monitoring the phone may see this. Use Manage Sharing & Access to review each person and app. Changes take effect as you go.",
+        "ru": "Если пользоваться этим iPhone безопасно, откройте «Настройки» → «Конфиденциальность и безопасность» → «Проверка безопасности». Наблюдатель может это видеть. В «Управлении доступом» проверьте людей и приложения по отдельности. Изменения сохраняются сразу."
+      },
+      "support": [
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Emergency Reset stops all sharing that Safety Check controls. Others may notice. You may lose useful sharing too. Stolen Device Protection may affect the process. Check the result afterwards.",
+        "ru": "«Экстренный сброс» прекращает весь обмен, которым управляет «Проверка безопасности». Изменение могут заметить. Вы можете лишиться и нужных связей. «Защита украденного устройства» может повлиять на процесс. После изменений проверьте результат."
+      },
+      "support": [
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, review devices, trusted numbers and emergency contacts. Where available, check synced computers and iPhone Mirroring. Keep your own way to sign in before removing access. Check other devices and social networks separately.",
+        "ru": "Когда безопасно, проверьте устройства, доверенные номера и экстренные контакты. Если доступно, проверьте синхронизированные компьютеры и видеоповтор iPhone. Перед отзывом доступа сохраните свой способ входа. Отдельно проверьте другие устройства и соцсети."
+      },
+      "support": [
+        {
+          "source": "check",
+          "passage": "Requirements and restrictions"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, set a private iPhone passcode. For up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. Review biometrics too.",
+        "ru": "Когда это безопасно, смените код‑пароль iPhone. Ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Проверьте биометрию."
+      },
+      "support": [
+        {
+          "source": "passcode",
+          "passage": "Expire Previous Passcode Now"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
+        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, remove unknown forwarding rules and filters. Check sent and deleted messages and unexpected password resets. Secure affected accounts too.",
+        "ru": "Когда безопасно, удалите чужие правила пересылки и фильтры. Проверьте отправленные и удалённые письма, неожиданные сбросы паролей. Защитите и затронутые аккаунты."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Spyware can be hard to detect. Erasing the phone to restore factory settings is different from Emergency Reset. It destroys local data and may destroy evidence. Ask police about an examination first. If unsafe, use another device for private tasks.",
+        "ru": "Шпионскую программу бывает трудно обнаружить. Возврат к заводским настройкам со стиранием телефона отличается от «Экстренного сброса». Он удалит местные данные и может уничтожить доказательства. Сначала спросите в полиции об осмотре. При риске используйте для личных дел другое устройство."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "reset",
+          "passage": "Requirements, loss of data and backups"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before erasing, arrange a way to call, access to essential contacts and documents, internet, time, the passcode and Apple Account password. You can lose the plan in this app. Check how to recover your number and accounts first.",
+        "ru": "Перед стиранием обеспечьте возможность звонить, доступ к важным контактам и документам, интернет и запас времени. Нужны код‑пароль и пароль Аккаунта Apple. План в этом приложении можно потерять. Заранее выясните, как восстановить номер и аккаунты."
+      },
+      "support": [
+        {
+          "source": "reset",
+          "passage": "Requirements, loss of data and backups"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You can keep your eSIM when erasing the iPhone. Do not erase it to fix a problem unless the carrier directs you to. If erased, you need a replacement from your carrier. If the erased eSIM used iPhone Handoff, ask the carrier to turn off that service to stop charges.",
+        "ru": "При стирании iPhone можно сохранить eSIM. Для устранения неполадок не удаляйте её без указания оператора. После удаления придётся получить у оператора новую eSIM. Если для удалённой eSIM использовался iPhone Handoff, попросите оператора отключить услугу, чтобы остановить списания."
+      },
+      "support": [
+        {
+          "source": "esim",
+          "passage": "Keep or erase an eSIM when resetting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you suspect malicious software and it is safe to replace or erase the phone, set it up as new. Do not restore the backup. Consider a separate account with no link to numbers or accounts the person controls. A reset cannot stop access through another account. Avoid transferring old files or linking old accounts that might expose you.",
+        "ru": "Если подозреваете вредоносное ПО и менять или стирать телефон безопасно, настройте его заново без восстановления копии. Рассмотрите отдельный аккаунт без связи с доступными обидчику номерами и аккаунтами. Сброс не прекращает слежку через другой аккаунт. Не переносите файлы и не подключайте прежние аккаунты, если они могут выдать вас."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "reset",
+          "passage": "Requirements, loss of data and backups"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, report incidents to police. Ask trusted people not to share your details. Avoid confrontation and contact with the stalker. If cutting off contact could put you at risk, get support first.",
+        "ru": "Когда безопасно, сообщите о случившемся полиции. Попросите близких не раскрывать ваши данные. Избегайте конфликтов и общения с преследователем. Если прекращение контакта может быть опасно, сначала обратитесь за поддержкой."
+      },
+      "support": [
         {
           "source": "nistalking",
-          "passage": "if you are in immediate danger call 999"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you think that someone can see what you do on this phone, use another device to ask for help. Choose one that this person cannot get into now and never could, in person or remotely, for example the phone of a friend or a public computer. A monitored phone may also listen and show where you are: do not talk about your plans near it and do not take it to a place that must stay secret. If you are in danger now, call from any phone, even from this one.",
-        "ru": "Если думаете, что кто-то может видеть, что вы делаете на этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека нет и никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера. Телефон, за которым следят, может подслушивать и показывать, где вы: не обсуждайте рядом с ним свои планы и не берите его туда, где вас не должны найти. Если опасность грозит сейчас, звоните с любого телефона, даже с этого."
-      },
-      "support": [
-        {
-          "source": "nnedvplan",
-          "passage": "Prioritize Safety"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "What is Stalkerware?"
-        },
-        {
-          "source": "nistalking",
-          "passage": "if you are in immediate danger call 999"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not hurry to look for spyware or to remove, delete, block or switch off anything: the person can notice the change and become more dangerous. First plan your safety with a helpline for victims of violence or stalking, if your country has one, or with the police.",
-        "ru": "Не спешите искать шпионскую программу и что-либо убирать, удалять, блокировать или отключать: человек может заметить перемены и стать опаснее. Сначала продумайте свою безопасность вместе со специалистами линии помощи пострадавшим от насилия или преследования, если она есть в вашей стране, или вместе с полицией."
-      },
-      "support": [
-        {
-          "source": "applecare",
-          "passage": "Safety considerations"
+          "passage": "Staying safe and reporting stalking"
         },
         {
           "source": "nnedvplan",
-          "passage": "Strategically plan around your tech"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Save evidence. If you think that this phone is monitored, do not make notes or screenshots on it, because the person can see them: write on paper or on a safe device. Write down what happened and when. Keep messages, letters and parcels. If you do not think that the phone is monitored, take screenshots. Keep all records where this person cannot get to them.",
-        "ru": "Сохраняйте доказательства. Если думаете, что за этим телефоном следят, не делайте на нём заметок и снимков экрана, потому что человек может их увидеть: пишите на бумаге или на безопасном устройстве. Записывайте, что и когда произошло. Храните сообщения, письма и посылки. Если не думаете, что за телефоном следят, делайте снимки экрана. Все записи храните там, куда у этого человека нет доступа."
-      },
-      "support": [
-        {
-          "source": "nistalking",
-          "passage": "What to do if you are being stalked"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Document the incidents"
-        },
-        {
-          "source": "appledocument",
-          "passage": "Take a screenshot or screen recording on your iPhone or iPad"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not contact or confront the person who tracks you. Do not answer them either, but if sudden silence can be dangerous, first ask the police or a helpline for advice.",
-        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не связывайтесь с тем, кто за вами следит, и не выясняйте с ним отношения. На его сообщения и звонки тоже не отвечайте, но если внезапное молчание может быть опасно, сначала попросите совета в полиции или на линии помощи."
-      },
-      "support": [
-        {
-          "source": "nistalking",
-          "passage": "What to do if you are being stalked"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "When It’s Not Stalkerware"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Steps to Increase Privacy"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Strategically plan around your tech"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Think about when the person knows where you are. If they know it only when you are in the car, a tracker may be in it: the police or a car mechanic may be able to check, and the card “Hidden tracker” helps. If they always know it, the cause may be your phone, an item in your bag, or location sharing in an app or an account. Check this sharing in your apps and accounts, and ask your mobile provider if it is on, for example in a family plan. Before you switch anything off, read the next steps.",
-        "ru": "Подумайте, когда именно человек знает, где вы. Если ему это известно, только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе; о трекерах рассказывает карточка «За вами следят с помощью трекера». Если известно всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись. Проверьте этот доступ в приложениях и учётных записях и спросите у мобильного оператора, не включён ли он, например в семейном тарифе. Прежде чем что-то отключать, прочитайте следующие шаги."
-      },
-      "support": [
-        {
-          "source": "nnedvplan",
-          "passage": "Look for patterns"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Protect your location"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Others can notice any change, and you can lose access to information that you need. If this phone is monitored, the person can also see that you use Safety Check. When it is safe, open Settings, Privacy & Security, Safety Check on the iPhone. Before you change anything, save a record of who has access: if this phone may be monitored, take a photo of the screen with a safe device, and if not, take screenshots. Manage Sharing & Access lets you check each person and app, stop the sharing that you choose, and saves changes at once. Emergency Reset immediately stops the sharing that Safety Check controls, for all people and apps. Safety Check does not cover everything: read the next steps.",
-        "ru": "Любое изменение могут заметить, а вы сами можете потерять доступ к нужным сведениям. Если за телефоном следят, человек может увидеть и то, что вы открывали «Проверку безопасности». Когда это безопасно, откройте на iPhone «Настройки», «Конфиденциальность и безопасность», «Проверка безопасности». Прежде чем что-то менять, сохраните сведения о том, у кого есть доступ: если за телефоном могут следить, сфотографируйте экран другим, безопасным устройством, а если нет, сделайте снимки экрана. «Управление доступом» позволяет проверить каждого человека и каждое приложение, закрыть доступ выборочно и сразу сохраняет изменения. «Экстренный сброс» сразу закрывает всем людям и приложениям доступ, которым управляет «Проверка безопасности». Она охватывает не всё: прочитайте следующие шаги."
-      },
-      "support": [
-        {
-          "source": "applecheck",
-          "passage": "Open Safety Check"
-        },
-        {
-          "source": "applecheck",
-          "passage": "Choose an option"
-        },
-        {
-          "source": "applecare",
-          "passage": "Safety considerations"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Protect your location"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        },
-        {
-          "source": "applecheck",
-          "passage": "Safety Check can’t review or change some types of shared information"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When it is safe, use Safety Check to remove devices and computers that you do not know or that this person uses. Check the phone numbers that confirm your identity and the emergency contacts, and correct them if necessary. Set an iPhone passcode that this person does not know, and make sure that only you can unlock the phone with Face ID or Touch ID. If you think that this phone is monitored, do not change the passwords of your accounts on it: first read the next steps. If you do not think that this phone is monitored, change the password of your Apple Account. After all changes, open Safety Check again and make sure that the changes are saved.",
-        "ru": "Когда это безопасно, удалите в «Проверке безопасности» устройства и компьютеры, которые вам незнакомы или которыми пользуется этот человек. Проверьте номера телефонов, по которым подтверждается ваша личность, и контакты на случай ЧП, при необходимости исправьте их. Задайте код-пароль iPhone, которого этот человек не знает, и убедитесь, что по Face ID или Touch ID телефон можете открыть только вы. Если думаете, что за этим телефоном следят, не меняйте на нём пароли своих учётных записей: сначала прочитайте следующие шаги. Если не думаете, что за телефоном следят, смените пароль Аккаунта Apple. После всех изменений снова откройте «Проверку безопасности» и убедитесь, что изменения сохранились."
-      },
-      "support": [
-        {
-          "source": "applecheck",
-          "passage": "Emergency Reset (option one)"
-        },
-        {
-          "source": "applecheck",
-          "passage": "Manage Sharing & Access (option two)"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Steps to Increase Security"
-        },
-        {
-          "source": "applecheck",
-          "passage": "Verify your changes"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Preventing Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Safety Check does not change your accounts in services of other companies, the sharing in social networks, your devices with another Apple Account or the sharing settings of other apps on an iPad or Mac. Check them separately. Some services tell other people about a change: check this first. If you think that this phone is monitored, change passwords only from a safe device, also the password of your Apple Account, and then do not use these accounts on this phone or on other devices that may be monitored. When it is safe, change the passwords that this person may know: use a different one for each account, and turn on two-factor authentication.",
-        "ru": "«Проверка безопасности» не меняет ваши учётные записи в сервисах других компаний, доступ, открытый в соцсетях, доступ на ваших устройствах с другим Аккаунтом Apple и настройки доступа других приложений на iPad или Mac. Проверьте всё это отдельно. Некоторые сервисы сообщают об изменениях другим людям: сначала проверьте это. Если думаете, что за этим телефоном следят, меняйте пароли, в том числе пароль Аккаунта Apple, только с безопасного устройства и потом не пользуйтесь этими учётными записями ни на этом телефоне, ни на других устройствах, за которыми могут следить. Когда это безопасно, смените пароли, которые этот человек может знать: у каждой учётной записи должен быть свой пароль. Тогда же включите двухфакторную аутентификацию."
-      },
-      "support": [
-        {
-          "source": "applecheck",
-          "passage": "Safety Check can’t review or change some types of shared information"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Steps to Increase Security"
-        },
-        {
-          "source": "applecare",
-          "passage": "Safety considerations"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Preventing Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Spyware is hard to notice, and a specialist may be needed to find it. If you think that it is on the phone, save evidence first. Before you erase the phone, ask the police if they want to examine it: evidence can disappear with the data.",
-        "ru": "Шпионскую программу трудно заметить. Чтобы её найти, может понадобиться специалист. Если подозреваете, что она есть в телефоне, сначала сохраните доказательства. Прежде чем стирать данные, спросите в полиции, нужно ли полицейским осмотреть телефон: вместе с данными могут исчезнуть и доказательства."
-      },
-      "support": [
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you change to another phone, you can keep the old one and not erase it: the person can then think that you still use it and not try to get into the new one. First think how the person can react, if possible with a helpline. The person may see everything that you do on the old phone and where this phone is: except in an emergency, do not use it to ask for help, and do not take it to a place that must stay secret. Before you use the new phone, read the next step, and do not turn on location sharing on it.",
-        "ru": "Если переходите на другой телефон, старый можно оставить и не стирать с него данные: тогда человек может думать, что вы им ещё пользуетесь, и не пытаться добраться до нового. Сначала продумайте, как он может себя повести, по возможности со специалистами линии помощи. Этот человек может видеть всё, что вы делаете на старом телефоне, и знать, где находится этот телефон: не обращайтесь с него за помощью, если это не экстренный случай, и не берите его в место, о котором этот человек не должен знать. Прежде чем пользоваться новым, прочитайте следующий шаг и не включайте на нём передачу геопозиции."
-      },
-      "support": [
-        {
-          "source": "nnedvplan",
-          "passage": "Get a new device"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Strategically plan around your tech"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you think that there is spyware on the phone, use another phone or erase the monitored one completely, with a reset to factory settings. Do either only when it is safe and you have saved the evidence. In both cases, use a new account that this person cannot get into, and do not connect it to the old accounts or phone numbers. Set a passcode that this person does not know. Do not let this person use or update the phone, and do not use a phone or tablet that they give to you or your children. A full erase of the phone removes spyware in most cases, but not always. Do not restore apps or files from a backup: the spyware can come back.",
-        "ru": "Если подозреваете, что в телефоне есть шпионская программа, перейдите на другой телефон или полностью сотрите данные на том, за которым следят, со сбросом до заводских настроек. Любой из этих вариантов выбирайте, только когда это безопасно и доказательства сохранены. В обоих случаях используйте новую учётную запись, к которой у этого человека нет доступа, и не связывайте её со старыми учётными записями и телефонными номерами. Задайте код-пароль, которого этот человек не знает. Не давайте этому человеку пользоваться телефоном или обновлять его и не пользуйтесь телефоном или планшетом, который он дал вам или вашим детям. Полное стирание данных удаляет шпионскую программу в большинстве случаев, но не всегда. Не восстанавливайте приложения и файлы из резервной копии: шпионская программа может вернуться."
-      },
-      "support": [
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Get a new device"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Preventing Stalkerware"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         }
       ]
     }

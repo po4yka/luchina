@@ -1,5 +1,5 @@
 {
-  "content": "2b0ca55ecea7da1c",
+  "content": "52eef65f963bf903",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1867,13 +1867,58 @@
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "12d669eba29ff50c",
+      "findings": [
+        {
+          "text": "Steps 5–17. The source of tracking, system requirements and effect of a reset were unclear. An old code, active sessions and restored data can keep access open.",
+          "resolution": "Apple Safety Check and Passcode Reset describe different operations. Name the system and account requirements, previous-code expiry, connected devices and session review. Distinguish erasure from Emergency Reset. The Apple eSIM guide and Safety Net support keeping service available and setting up as new."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "cf0e9873ebc83877",
+      "findings": [
+        {
+          "text": "Step 12 — High — Changing passwords and signing out does not remove unauthorized email forwarding. When safe, check recovery information and remove unauthorized forwarding rules before relying on email for account recovery.",
+          "resolution": "FTC mail recovery supports removing unknown forwarding rules before relying on email. Added the mail check."
+        },
+        {
+          "text": "Step 15 — Medium — The eSIM advice omits the risk of continued charges for iPhone Handoff. If erasing an eSIM used with that service, contact the carrier to disable it.",
+          "resolution": "Apple's eSIM guide says carrier billing can continue. Added the iPhone Handoff exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "76f2674fc7a1d72e",
+      "findings": [
+        {
+          "text": "Step 12 — High — Keeping one private recovery method leaves unauthorized recovery addresses or numbers in place. Check all recovery methods and remove those you do not control when safe.",
+          "resolution": "Apple and FTC guidance includes all recovery contacts. Added explicit corrections and removal of unauthorized forwarding before password changes."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "52eef65f963bf903",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "2b0ca55ecea7da1c"
-  }
+  "decision": null
 }

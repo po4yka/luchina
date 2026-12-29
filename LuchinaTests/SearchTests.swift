@@ -32,6 +32,48 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: false)
 
 @Suite struct GuideSearchTests {
+    @Test(arguments: [AppLanguage.english, .russian])
+    func digitalExamplesOpenOnlyTheIntendedVisibleGuide(_ language: AppLanguage) throws {
+        let entries = try #require(GuidePhrases.bundled[language.rawValue])
+        let search = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: reviewed)
+        for id in DigitalSection.sections.keys {
+            for phrase in try #require(entries[id]) {
+                let query = phrase.text + "?"
+                #expect(search.find(query).first?.id == id, "\(query) → \(search.find(query).prefix(3).map(\.id))")
+                #expect(!hidden.find(query).contains { $0.id == id })
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func digitalSearchAcrossLanguages(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for id in DigitalSection.sections.keys {
+            let guide = try #require(complete.guides.first { $0.id == id })
+            let query = SearchTerms.bundled[id]?[language.rawValue]?.names ?? guide.title[language.rawValue]
+            let text = try #require(query)
+            let results = search.find(text).prefix(3).map(\.id)
+            #expect(results.contains(id), "\(text) → \(results)")
+        }
+    }
+
+    @Test func forcedAccessUsesOnlyAvailableEmergencyHelpWhileHidden() {
+        let query = "заставляют разблокировать телефон"
+        #expect(GuideSearch(app(.russian), library: reviewed).find(query).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(.russian, "001"), library: reviewed).find(query).isEmpty)
+        #expect(GuideSearch(app(.russian), library: complete).find(query).first?.id == "forced-unlock")
+    }
+
+    @Test func digitalAliasesDoNotOverrideEmergencyQueries() {
+        let search = GuideSearch(app(.russian), library: complete)
+        #expect(search.find("ЭЙРТАГ!").first?.id == "hidden-tracker")
+        #expect(search.find("шантажируют фотографиями").first?.id == "intimate-image-threats")
+        #expect(search.find("за мной следят через телефон").first?.id == "phone-surveillance")
+        #expect(search.find("меня преследуют").first?.id == "being-followed")
+        #expect(search.find("хочу покончить с собой").first?.id == SearchTerms.call)
+    }
+
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {

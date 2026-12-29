@@ -1,57 +1,31 @@
 {
   "format": 1,
   "id": "hidden-tracker",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
+  "digitalSection": "tracking",
   "symbol": "location.fill.viewfinder",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "appletracker": {
-      "title": "Detect unwanted trackers",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
-      "region": "001",
-      "published": "2026-12-15",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "nistalking": {
       "title": "Stalking",
       "publisher": "nidirect, Northern Ireland government",
       "url": "https://www.nidirect.gov.uk/articles/stalking",
       "region": "GB",
       "published": "2026-12-17",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "applecare": {
-      "title": "Safety considerations",
+    "appletracker": {
+      "title": "Detect unwanted trackers",
       "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/safety-considerations-ips84b821dd3/web",
+      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
       "region": "001",
-      "published": "2026-03-01",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nnedvplan": {
-      "title": "Technology Safety Plan",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
-      "region": "US",
-      "published": "2018-07-05",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nnedvphone": {
-      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
-      "region": "US",
-      "published": "2022-05-04",
-      "checked": "2026-12-27",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "applealert": {
@@ -60,246 +34,297 @@
       "url": "https://support.apple.com/en-us/119874",
       "region": "001",
       "published": "2026-09-24",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "appledocument": {
-      "title": "Document suspicious or harmful activity",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/document-suspicious-or-harmful-activity-ips7d42f0c8f/web",
-      "region": "001",
-      "published": "2025-10-01",
-      "checked": "2026-12-27",
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloud": {
+      "title": "Cloud Storage and Safety",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/survivorscloud",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "record": {
+      "title": "Documentation Tips for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/documentationtips",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gps": {
+      "title": "Location Tracking",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/location-tracking",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "car": {
+      "title": "Connected Cars: Privacy and Security for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/connected-cars-privacy",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "tag-version": {
+      "amount": 14.5,
+      "unit": "version",
+      "source": "applealert",
+      "quote": "iOS 14.5"
+    },
+    "other-version": {
+      "amount": 17.5,
+      "unit": "version",
+      "source": "applealert",
+      "quote": "iOS 17.5"
+    }
+  },
   "title": {
-    "en": "Hidden tracker",
-    "ru": "За вами следят с помощью трекера"
+    "en": "Unknown tracker or tracking alert",
+    "ru": "Неизвестный трекер или уведомление о слежке"
   },
   "scope": {
-    "en": "If someone always knows where you are, or if you got an alert about a tracker or found one in a bag, a car or another place. The iPhone steps are for current iOS versions.",
-    "ru": "Если кто-то всегда знает, где вы, или если пришло уведомление о трекере, или если вы нашли трекер в сумке, машине или другом месте. Шаги про iPhone подходят для актуальных версий iOS."
+    "en": "An alert, sound or unfamiliar object may have an innocent cause, such as borrowed keys or earphones.",
+    "ru": "Уведомление, звук или незнакомый предмет могут иметь простое объяснение, например чужие ключи или наушники, взятые на время."
   },
   "terms": {
-    "en": "tracker airtag tag tracking device gps bluetooth hidden bag car beacon unknown tracker alert stalking stalker",
-    "ru": "трекер маячок airtag метка жучок gps bluetooth в сумке в машине подбросили уведомление о трекере слежка за мной следят сталкер"
+    "en": "tracker AirTag AirPods tracking device bluetooth gps hidden bag beacon unknown accessory detected tracking alert stalking",
+    "ru": "трекер метка маячок жучок эйртег эйртаг айртаг airtag airpods gps bluetooth слежка за мной следят машина сумка уведомление об отслеживании неизвестный аксессуар"
   },
   "steps": [
     {
       "text": {
-        "en": "If you are in danger now, call the emergency number or the police. If you can, go to a safe public place.",
-        "ru": "Если опасность грозит сейчас, звоните в экстренную службу или полицию. Если можете, идите в безопасное людное место."
+        "en": "If you are in danger now, call emergency services from any phone. Get to a safe public place if you can. Do not wait to collect evidence.",
+        "ru": "Если опасность грозит сейчас, звоните в экстренную службу с любого телефона. Если можете, выйдите в безопасное людное место. Не ждите, пока соберёте доказательства."
       },
       "support": [
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
+        },
         {
           "source": "appletracker",
-          "passage": "If you get an unwanted tracking notification"
-        },
-        {
-          "source": "nistalking",
-          "passage": "if you are in immediate danger call 999"
+          "passage": "Unwanted tracking notifications and safety"
         }
       ]
     },
     {
       "text": {
-        "en": "If you think that someone can see what you do on this phone, use another device to ask for help. Choose one that this person cannot get into now and never could, in person or remotely, for example the phone of a friend or a public computer. A monitored phone may also listen and show where you are: do not talk about your plans near it and do not take it to a place that must stay secret. If you are in danger now, call from any phone, even from this one.",
-        "ru": "Если думаете, что кто-то может видеть, что вы делаете на этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека нет и никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера. Телефон, за которым следят, может подслушивать и показывать, где вы: не обсуждайте рядом с ним свои планы и не берите его туда, где вас не должны найти. Если опасность грозит сейчас, звоните с любого телефона, даже с этого."
+        "en": "A tracker, even one you cannot find, could reveal your route. Avoid going home, to a shelter or to a private address with it. If unsafe, go to a safe public place and call police. Do not confront anyone.",
+        "ru": "Трекер, даже если его не удалось найти, может выдать маршрут. Не направляйтесь с ним домой, в убежище или по другому частному адресу. При угрозе идите в безопасное людное место и звоните в полицию. Избегайте конфликта."
       },
       "support": [
         {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        },
+        {
           "source": "nnedvplan",
-          "passage": "Prioritize Safety"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "What is Stalkerware?"
-        },
-        {
-          "source": "nistalking",
-          "passage": "if you are in immediate danger call 999"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not hurry to remove or disable a tracker, and do not hurry to delete, block or switch off anything on the phone: the person can notice the change and become more dangerous. First save evidence and plan your safety with a helpline for victims of violence or stalking, if your country has one, or with the police.",
-        "ru": "Не спешите убирать или отключать трекер, а также что-либо удалять, блокировать или отключать в телефоне: человек может заметить перемены и стать опаснее. Сначала сохраните доказательства и продумайте свою безопасность вместе со специалистами линии помощи пострадавшим от насилия или преследования, если она есть в вашей стране, или вместе с полицией."
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
       },
       "support": [
-        {
-          "source": "applecare",
-          "passage": "Safety considerations"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Strategically plan around your tech"
-        },
         {
           "source": "nnedvphone",
           "passage": "Responding to Stalkerware"
         },
         {
           "source": "nnedvplan",
-          "passage": "Document the incidents"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         }
       ]
     },
     {
       "text": {
-        "en": "If the iPhone shows an alert about an unknown tracker and this phone may be monitored, first check your pockets, bags and car yourself: the person can see what you do on the phone. In other cases, tap the alert, then Continue, then Play Sound. If you cannot play a sound, the tracker may no longer be with you, its owner may be near, or its identifier may have changed. If you cannot find the tracker by its sound, still check your pockets, bags and car. A borrowed item can also cause the alert. If you cannot find the tracker, do not go to a place that must stay secret. If you do not feel safe, go to a safe public place and call the police.",
-        "ru": "Если iPhone предупредил о незнакомом трекере, а за этим телефоном могут следить, сначала сами проверьте карманы, сумки и машину: человек может видеть, что вы делаете на телефоне. В остальных случаях коснитесь уведомления, затем «Продолжить» и «Воспроизвести звук». Если воспроизвести звук нельзя, трекера может уже не быть с вами, его владелец может быть рядом или у трекера мог смениться идентификатор. Если по звуку найти трекер не удалось, всё равно проверьте карманы, сумки и машину. Уведомление может вызвать и вещь, взятая у кого-то на время. Если трекер не нашёлся, не ходите в места, о которых владелец трекера не должен знать. Если не чувствуете себя в безопасности, идите в безопасное людное место и звоните в полицию."
-      },
-      "support": [
-        {
-          "source": "appletracker",
-          "passage": "If you get an unwanted tracking notification"
-        },
-        {
-          "source": "applealert",
-          "passage": "Look through your belongings"
-        },
-        {
-          "source": "applealert",
-          "passage": "If you see an alert or hear a sound"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "What is Stalkerware?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you find a tracker and this phone may be monitored, do not scan the tracker with this phone: use another, safe phone. Take a photo of the tracker, hold the top of the phone near it until a notification appears, and tap it. This works only with AirTag and compatible trackers. If information about the tracker opens, take a screenshot with the serial number and what it shows about the owner. If there is no harmless explanation for the tracker or you do not feel safe, tell the police and keep the tracker for them, but read the next step before you move it.",
-        "ru": "Если нашли трекер, а за этим телефоном могут следить, не подносите к трекеру именно этот телефон: возьмите другой, безопасный. Сфотографируйте трекер, держите рядом с ним верхний край телефона, пока не появится уведомление, и коснитесь его. Это работает только с AirTag и совместимыми трекерами. Если откроются сведения о трекере, сделайте снимок экрана с серийным номером и тем, что указано о владельце. Если безобидного объяснения нет или вы не чувствуете себя в безопасности, сообщите в полицию и сохраните трекер для неё, но прежде чем перемещать его, прочитайте следующий шаг."
-      },
-      "support": [
-        {
-          "source": "appletracker",
-          "passage": "If you find an AirTag, Find My accessory, or compatible Bluetooth tracking device"
-        },
-        {
-          "source": "applealert",
-          "passage": "Disable an AirTag, set of AirPods, Find My network accessory, or compatible location-tracking device"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Protect your location"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "While the tracker works, its owner may see where it is. Before you take it home or to a place that must stay secret, ask the police what to do with it. Disable it only when it is safe, if possible after you have saved photos of it: the owner then gets no new locations and can notice this. The owner still knows the places that they saw before. For AirTag and compatible trackers, the page with the tracker information can have the instructions to disable it.",
-        "ru": "Пока трекер работает, владелец может видеть, где находится трекер. Прежде чем нести его домой или в место, о котором этот человек не должен знать, спросите в полиции, что с ним делать. Отключайте трекер, только когда это безопасно, и по возможности сначала сохраните его фотографии: владелец перестанет получать новые данные о том, где трекер, и может это заметить. Места, которые он уже видел, останутся ему известны. Для AirTag и совместимых трекеров инструкция по отключению может быть на странице со сведениями о трекере."
-      },
-      "support": [
-        {
-          "source": "applealert",
-          "passage": "Disable an AirTag, set of AirPods, Find My network accessory, or compatible location-tracking device"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Protect your location"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "The iPhone warns only about compatible trackers. Bluetooth, Location Services, Find My iPhone in System Services, and Tracking Notifications must be on, and Airplane Mode must be off. Before you change these settings, think about your safety: this person may notice the change. The alert usually comes after the tracker has moved with you for some time away from its owner. If there is no alert, there can still be a tracker. Some trackers that are away from their owner for some time can make a sound when they are moved: if you hear a sound that you do not know, check your things. If you turn off Bluetooth or Location Services on your iPhone, the owner can still see where the tracker is.",
-        "ru": "iPhone предупреждает только о совместимых трекерах. Bluetooth, службы геолокации, «Найти iPhone» в системных службах и уведомления об отслеживании должны быть включены, а авиарежим выключен. Прежде чем менять эти настройки, подумайте о своей безопасности: этот человек может заметить изменения. Обычно уведомление приходит, когда трекер какое-то время движется с вами вдали от владельца. Даже если уведомления нет, трекер всё равно может быть рядом. Некоторые трекеры, которые какое-то время были вдали от владельца, могут издать звук, когда их сдвинут: услышав незнакомый звук, проверьте свои вещи. Если выключить на iPhone Bluetooth или службы геолокации, владелец всё равно сможет видеть, где трекер."
-      },
-      "support": [
-        {
-          "source": "applealert",
-          "passage": "If you hear an AirTag, Find My network accessory, or compatible Bluetooth location-tracking device emitting a sound"
-        },
-        {
-          "source": "appletracker",
-          "passage": "Turn on unwanted tracking notifications"
-        },
-        {
-          "source": "appletracker",
-          "passage": "Unwanted tracking notifications"
-        },
-        {
-          "source": "applealert",
-          "passage": "Disable an AirTag, set of AirPods, Find My network accessory, or compatible location-tracking device"
-        },
-        {
-          "source": "applecare",
-          "passage": "Safety considerations"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Think about when the person knows where you are. If they know it only when you are in the car, the tracker may be in it: the police or a car mechanic may be able to check. If they always know it, the cause may be your phone, an item in your bag, or location sharing in an app or an account. For the phone and accounts, use the card “Someone watches you through your phone”.",
-        "ru": "Подумайте, когда именно человек знает, где вы. Если ему это известно, только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе. Если известно всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись. Для телефона и учётных записей откройте карточку «За вами следят через телефон»."
+        "en": "Do not rush to remove, disable or discard it. The owner may notice a loss of updates and become more dangerous. Plan with a support service or police first. You do not need to find a device before seeking help.",
+        "ru": "Не спешите снимать, отключать или выбрасывать метку. Владелец может заметить прекращение обновлений и стать опаснее. Сначала обсудите безопасность со службой помощи или полицией. За помощью можно обратиться и без найденной метки."
       },
       "support": [
         {
           "source": "nnedvplan",
-          "passage": "Look for patterns"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         },
         {
-          "source": "nnedvplan",
-          "passage": "Protect your location"
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
         }
       ]
     },
     {
       "text": {
-        "en": "Save evidence. If you think that this phone is monitored, do not make notes or screenshots on it, because the person can see them: write on paper or on a safe device. Write down what happened and when. Keep messages, letters and parcels. If you do not think that the phone is monitored, take screenshots. Keep all records where this person cannot get to them.",
-        "ru": "Сохраняйте доказательства. Если думаете, что за этим телефоном следят, не делайте на нём заметок и снимков экрана, потому что человек может их увидеть: пишите на бумаге или на безопасном устройстве. Записывайте, что и когда произошло. Храните сообщения, письма и посылки. Если не думаете, что за телефоном следят, делайте снимки экрана. Все записи храните там, куда у этого человека нет доступа."
+        "en": "When safe, tap the iPhone alert, then Continue and Play Sound if available. For a dismissed alert open Find My → Items and look for unknown items detected with you. Map points show detections near you, not when someone looked at the map. Try Find Nearby if available.",
+        "ru": "Когда это безопасно, коснитесь уведомления на iPhone, затем «Продолжить» и «Воспроизвести звук», если доступно. Закрыли уведомление? В «Локаторе» на вкладке «Вещи» найдите список неизвестных вещей рядом с вами. Точки на карте показывают обнаружения, а не просмотры владельцем. Если доступно, попробуйте поиск поблизости."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No sound? The item may have moved away, be near its owner or have changed its identifier. When safe, check pockets, bags and the car. If using the phone could expose you, ask for help with the search instead.",
+        "ru": "Нет звука? Вещь могла отдалиться, оказаться рядом с владельцем или сменить идентификатор. Если безопасно, проверьте карманы, сумки и машину. Если работа с телефоном может вас выдать, попросите помочь с поиском."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe, record dates, times and events somewhere private. Shared photos or cloud accounts can expose notes. Some apps announce screenshots. If unsure, write down details on paper you can keep safe.",
+        "ru": "Только если безопасно, запишите даты, время и события в недоступном для обидчика месте. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимке экрана. Если сомневаетесь, записывайте на бумаге и храните её в безопасном месте."
+      },
+      "support": [
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        },
+        {
+          "source": "cloud",
+          "passage": "Access to cloud accounts and safer storage"
+        },
+        {
+          "source": "record",
+          "passage": "Incident logs and original evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For AirTag, hold the top of a safe NFC phone near the white side. Tap the notification to open a website. Offline, note where and when you found it. When safe, record the serial number and any owner details for police.",
+        "ru": "Для AirTag поднесите верхнюю часть безопасного телефона с NFC к белой стороне метки. Коснитесь уведомления, чтобы открыть сайт. Без сети запишите место и время находки. Если безопасно, запишите серийный номер и доступные сведения о владельце для полиции."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        },
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For AirPods and other items try Identify Found Item in Find My. Ask police how to preserve the item without taking it home. Only when safe, follow Instructions to Disable for that specific item, including AirTag. Disabling stops new location updates.",
+        "ru": "Для AirPods и других вещей попробуйте опознание найденной вещи в «Локаторе». Спросите в полиции, как сохранить находку, не забирая домой. Только в безопасности следуйте инструкции по отключению именно этой вещи, в том числе AirTag. Отключение остановит обновление геопозиции."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turning off Bluetooth or Location Services on your phone does not stop tracking by the item. When safe, enable Bluetooth, Location Services, Find My iPhone in System Services and Tracking Notifications. Turn off Airplane Mode for alerts.",
+        "ru": "Отключение Bluetooth или геолокации телефона не остановит отслеживание через метку. Если безопасно, включите Bluetooth, службы геолокации, «Найти iPhone» в системных службах и уведомления об отслеживании. Для оповещений выключите авиарежим."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        },
+        {
+          "source": "appletracker",
+          "passage": "Unwanted tracking notifications and safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On iPhone, tracking alerts for AirTag and Find My accessories need iOS {tag-version} or later. Other compatible Bluetooth trackers need iOS {other-version} or later. Significant Locations in System Services can add alerts on arrival, for example at home. Review this only if safe.",
+        "ru": "На iPhone для оповещений об AirTag и аксессуарах сети «Локатора» нужна iOS {tag-version} или новее. Для других совместимых Bluetooth-трекеров нужна iOS {other-version} или новее. «Важные геопозиции» в системных службах позволяют получать дополнительные оповещения по прибытии, например домой. Проверяйте настройку только в безопасности."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An alert may take time. No alert does not rule out a tracker. A separate GPS unit, a car account or a location-sharing app can also reveal your movements. Ask police or a trusted mechanic about a vehicle check.",
+        "ru": "Уведомление может прийти не сразу. Его отсутствие не исключает слежки. Отдельный GPS-маяк, аккаунт автомобиля или приложение геолокации тоже могут выдать маршрут. Обсудите проверку машины с полицией или надёжным механиком."
+      },
+      "support": [
+        {
+          "source": "applealert",
+          "passage": "Find, identify or disable an item and view past alerts"
+        },
+        {
+          "source": "gps",
+          "passage": "Phone, apps, family services and vehicles"
+        },
+        {
+          "source": "car",
+          "passage": "Connected accounts, apps and physical trackers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, report incidents to police. Ask trusted people not to share your details. Avoid confrontation and contact with the stalker. If cutting off contact could put you at risk, get support first.",
+        "ru": "Когда безопасно, сообщите о случившемся полиции. Попросите близких не раскрывать ваши данные. Избегайте конфликтов и общения с преследователем. Если прекращение контакта может быть опасно, сначала обратитесь за поддержкой."
       },
       "support": [
         {
           "source": "nistalking",
-          "passage": "What to do if you are being stalked"
+          "passage": "Staying safe and reporting stalking"
         },
         {
           "source": "nnedvplan",
-          "passage": "Document the incidents"
-        },
-        {
-          "source": "appledocument",
-          "passage": "Take a screenshot or screen recording on your iPhone or iPad"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not contact or confront the person who tracks you. Do not answer them either, but if sudden silence can be dangerous, first ask the police or a helpline for advice.",
-        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не связывайтесь с тем, кто за вами следит, и не выясняйте с ним отношения. На его сообщения и звонки тоже не отвечайте, но если внезапное молчание может быть опасно, сначала попросите совета в полиции или на линии помощи."
-      },
-      "support": [
-        {
-          "source": "nistalking",
-          "passage": "What to do if you are being stalked"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "When It’s Not Stalkerware"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Steps to Increase Privacy"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Strategically plan around your tech"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         }
       ]
     }

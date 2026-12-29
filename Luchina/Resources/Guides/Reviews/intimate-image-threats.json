@@ -1,5 +1,5 @@
 {
-  "content": "76a562025b68fb60",
+  "content": "add7592e570a5ef7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -449,13 +449,58 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f73bae35e79a796e",
+      "findings": [
+        {
+          "text": "Steps 1–8 and speech. The order for retaliation, payments and preserving messages was unclear. The minor service needs the capture device. Adult case credentials cannot be recovered.",
+          "resolution": "Use police and eSafety guidance before blocking or making copies. Explicitly include video, a trusted adult and the payment provider. Use the NCMEC capture-device rule and the StopNCII case and PIN warning in text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "06fe8c5b9704a96c",
+      "findings": [
+        {
+          "text": "Step 6, text and speech — High — CyberTipline reporting is presented only as a fallback for missing files or devices. NCMEC recommends reporting blackmail even after using Take It Down. Direct users to cybertipline.org in both cases.",
+          "resolution": "NCMEC accepts reports even after the fingerprint is submitted. Added cybertipline.org with and without the original device."
+        },
+        {
+          "text": "Step 6, text and speech — Medium — The warning against sending copies omits the risk of account suspension for subsequent social media posts. Explicitly warn against posting submitted images or videos again.",
+          "resolution": "NCMEC warns against reposting the image after submission. Added that restriction to display and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e9fffa1c88f6f4c2",
+      "findings": [
+        {
+          "text": "Step 6 (text and speech) — High — The instruction to use the original device can expose the report if that device is monitored. Use Take It Down only if the original device is safe. Otherwise report through CyberTipline from a safer device without transferring the file.",
+          "resolution": "Combine the NCMEC original-device condition with Safety Net precautions. If unsafe, use the separate reporting route without transferring the file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "add7592e570a5ef7",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "76a562025b68fb60"
-  }
+  "decision": null
 }

@@ -63,7 +63,7 @@ struct EmergencyContact: Decodable, Identifiable {
 /// A support line for the listed guides. It is never an emergency contact.
 struct Helpline: Decodable, Identifiable {
     enum Audience: String, Decodable {
-        case missingChild, domesticViolence, shelter, women, violence, trafficking, family, children
+        case missingChild, domesticViolence, shelter, women, violence, trafficking, family, children, cybersecurity, onlineAbuseYouth
 
         func title(_ app: AppLocale) -> String {
             switch self {
@@ -74,6 +74,8 @@ struct Helpline: Decodable, Identifiable {
             case .violence: app.text("People who face violence", table: "Helplines")
             case .trafficking: app.text("People affected by human trafficking", table: "Helplines")
             case .family: app.text("Family matters, and the rights of women and children", table: "Helplines")
+            case .cybersecurity: app.text("Help with online fraud, account theft and digital safety", table: "Helplines")
+            case .onlineAbuseYouth: app.text("Online abuse affecting people up to age 25. Families and helpers can also call.", table: "Helplines")
             case .children: app.text("Children and parents who need support", table: "Helplines")
             }
         }

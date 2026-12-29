@@ -20,6 +20,13 @@ The search reads only the guides that the user can open. The title and the text 
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
 
+For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
+A hidden immediate example gives only the available emergency call. A hidden title cannot become a link.
+For a longer or different multiword query, a digital phrase needs a similarity of at least 0.75 to move to the front.
+This rule does not change a first emergency result or an exact first title. It does not apply to phrases marked as dangerous or text with a danger signal.
+The threshold is a ranking choice. It does not estimate the probability that an incident occurred.
+The tests for the content examples measure coverage of those examples. They do not measure independent search accuracy.
+
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
 The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.

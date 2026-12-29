@@ -94,6 +94,12 @@ struct AnswersView: View {
                 passages(result)
             }
         }
+        .safeAreaInset(edge: .bottom) {
+            if !question.trimmed.isEmpty { DiscreetCloseButton { clearQuestion() } }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            clearQuestion()
+        }
         .navigationTitle(app.text("Answers", table: "Answers"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -112,6 +118,13 @@ struct AnswersView: View {
         // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { askAgain() }
         .onChange(of: store.installed) { askAgain() }
+    }
+
+    private func clearQuestion() {
+        speech.cancel()
+        stopWriting()
+        clear()
+        question = ""
     }
 
     private func clear() {
@@ -322,7 +335,12 @@ private struct PassageRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             // A step of a guide must not lose its condition.
-            Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
+            if case let .step(guide, _) = passage.target, guide.digitalSection != nil {
+                // A later action can be dangerous without the safety plan in the first steps.
+                Text(guide.title)
+            } else {
+                Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
+            }
             Label(passage.origin(app), systemImage: passage.isGuide ? "list.number" : "book.closed").font(.footnote).foregroundStyle(.secondary)
             if passage.isOld() {
                 Label(app.text("This source is more than two years old. Its facts can be out of date.", table: "Answers"), systemImage: "clock.badge.exclamationmark").font(.footnote)

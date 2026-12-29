@@ -14,7 +14,7 @@ LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
-UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
+UNITS = {"version", "second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
          "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
@@ -54,9 +54,14 @@ def digest(data, around):
 
 
 def content(data, resources=RESOURCES):
-    """Only a discreet guide shows the text of the second catalog, so a change there does not affect the other guides."""
-    discreet = interface(resources, "DiscreetGuides") if json.loads(data).get("discreet") else b""
-    return digest(data, interface(resources) + discreet)
+    """Only include warning catalogs that the guide uses."""
+    guide = json.loads(data)
+    around = interface(resources)
+    if guide.get("discreet"):
+        around += interface(resources, "DiscreetGuides")
+    if guide.get("digitalSection"):
+        around += interface(resources, "DigitalSafety")
+    return digest(data, around)
 
 
 def check_text(guide, text, used):
@@ -98,6 +103,15 @@ def check_review(review, guide, code):
         require(set(check) == {"vendor", "model", "version", "date", "content", "findings"}, f"{name} has an incomplete check")
         require(check["vendor"] in VENDORS, f"{name} has an unknown vendor {check['vendor']}")
         date.fromisoformat(check["date"])
+        if guide.get("digitalSection") and check["content"] == code:
+            require(check["version"] == guide["version"] and check["model"].strip(),
+                    f"{name} needs a model and the current guide version")
+            for finding in check["findings"]:
+                resolution = (finding.get("resolution") or "").strip()
+                require(resolution not in {"Corrected in the text from the cited passage.",
+                                           "Recorded, not changed. The text is frozen at the request of the owner.",
+                                           "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."},
+                        f"{name} needs a specific resolution or null")
         for finding in check["findings"]:
             require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
     decision = review["decision"]
@@ -130,7 +144,10 @@ def check_references(guides, approved):
 
 def check_guide(guide, stem, resources=RESOURCES):
     name = guide.get("id")
-    fields = set(guide) - {"discreet"}
+    fields = set(guide) - {"discreet", "digitalSection"}
+    if "digitalSection" in guide:
+        require(guide.get("discreet") is True and guide["digitalSection"] in {"tracking", "accounts", "threats", "fraud", "protection"},
+                f"{stem} needs a discreet digital guide with a known section")
     require(fields == FIELDS, f"{stem} has missing or unknown fields: {fields ^ FIELDS}")
     require(isinstance(guide.get("discreet", False), bool), f"{stem} needs true or false in discreet")
     require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")

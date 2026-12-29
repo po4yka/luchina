@@ -10,6 +10,14 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+### Digital safety
+
+The communication topic has five groups for digital safety and one group for the other communication guides.
+An optional `digitalSection` value selects `tracking`, `accounts`, `threats`, `fraud` or `protection`.
+These guides require `discreet: true`. See [review notes](DIGITAL_SAFETY.md).
+The review code also covers the [digital warnings](../Luchina/Resources/DigitalSafety.xcstrings).
+Use the `version` unit for an iOS release such as 17.5. Keep the dot in all languages. It is a version identifier.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -58,7 +66,7 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step. An ordinary guide that waits below a discreet guide also closes.
 - Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
 - The app asks before it reads a step aloud.
-- Each step tells that a call stays in the call history. The call needs no additional tap.
+- Each step warns about call history. The call needs no additional tap.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
 

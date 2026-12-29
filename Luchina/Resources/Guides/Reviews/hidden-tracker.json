@@ -1,5 +1,5 @@
 {
-  "content": "36f523f20d2f5d51",
+  "content": "e508a2dfe8c4baaf",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1448,13 +1448,49 @@
           "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3ea9c37219de6d7f",
+      "findings": [
+        {
+          "text": "Steps 2–12. The advice to preserve evidence came after disabling an item. Alerts, NFC, compatible devices and travel to private addresses needed limits.",
+          "resolution": "Apple tracking alerts and Safety Net put safety first. Avoid private destinations, document before disabling, identify the item and use its own instructions. Include sound, nearby search, NFC and separate location sources."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "545447fa6d4568bd",
+      "findings": [
+        {
+          "text": "Step 10 — High — The alert requirements omit minimum iOS versions. Specify iOS 14.5 or later for AirTags and Find My accessories, and iOS 17.5 or later for other compatible Bluetooth trackers. Tell users to enable all listed notification settings when safe.",
+          "resolution": "Apple gives separate minimum iOS versions for Find My items and other Bluetooth items. Added both limits with source values and made each setting explicit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "426aebd590ff46b2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e508a2dfe8c4baaf",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "36f523f20d2f5d51"
-  }
+  "decision": null
 }

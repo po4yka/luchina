@@ -113,6 +113,7 @@ struct GuideTopics {
     /// One topic per guide. Add tags only for situations that the guide covers.
     static let membership: [String: Set<GuideGroup>] = [
         "abuse-warning-signs": [.safety, .home, .myself],
+        "account-access": [.digital, .hours, .myself],
         "after-assault": [.safety, .hours, .recovery, .myself],
         "after-earthquake": [.disasters, .hours, .day, .recovery, .home, .street],
         "after-flood": [.disasters, .recovery, .home, .noWater],
@@ -125,6 +126,7 @@ struct GuideTopics {
         "assisted-evacuation": [.evacuation, .older, .disability, .shelter, .noTransport],
         "asthma-attack": [.health, .adult, .child],
         "avalanche": [.disasters, .wilderness],
+        "bank-fraud": [.digital, .hours, .myself, .noDocuments],
         "battery-fire": [.utilities, .home, .work],
         "being-followed": [.safety, .street, .car, .myself],
         "break-free": [.safety, .myself],
@@ -136,9 +138,11 @@ struct GuideTopics {
         "camping-carbon-monoxide": [.outdoors, .hours, .wilderness],
         "car-in-flood": [.travel, .car, .water, .myself],
         "car-in-snow": [.travel, .hours, .car, .myself, .noHeat],
+        "car-tracking": [.digital, .hours, .car],
         "carbon-monoxide": [.utilities, .home],
         "carbon-monoxide-prevention": [.utilities, .home, .noPower],
         "chemical-release": [.civil, .home, .street, .work, .shelter],
+        "child-blackmail": [.digital, .hours, .child, .school],
         "child-dehydration": [.family, .hours, .child, .infant],
         "child-fever": [.family, .hours, .child, .infant],
         "choking": [.health, .adult, .child, .pregnancy],
@@ -152,10 +156,13 @@ struct GuideTopics {
         "cpr-child": [.health, .child, .infant],
         "danger-at-home": [.safety, .home, .myself],
         "dehydration": [.health, .hours, .day, .adult, .child],
+        "digital-evidence": [.digital, .hours, .myself],
         "distress-signals": [.outdoors, .hours, .wilderness, .noSignal],
+        "doxxing": [.digital, .hours, .home, .work, .school],
         "earthquake": [.disasters, .home, .street, .car, .work, .school],
         "earthquake-prepare": [.disasters, .home],
         "electric-shock": [.health, .home, .work],
+        "email-access": [.digital, .hours, .myself],
         "emergency-shelter": [.outdoors, .hours, .wilderness, .noHeat],
         "evacuation": [.evacuation, .hours, .home, .street],
         "evacuation-plan": [.evacuation, .home, .noTransport],
@@ -170,6 +177,7 @@ struct GuideTopics {
         "food-supply": [.supplies, .extended, .home],
         "forced-labour": [.safety, .hours, .work, .abroad, .myself, .noDocuments],
         "forced-marriage": [.safety, .hours, .abroad, .home, .myself],
+        "forced-unlock": [.digital, .hours, .myself, .street, .home],
         "fridge-without-power": [.supplies, .hours, .day, .home, .noPower],
         "frostbite": [.health, .hours, .street, .wilderness, .noCare],
         "gas-cylinder": [.utilities, .home],
@@ -180,24 +188,32 @@ struct GuideTopics {
         "heart-attack": [.health, .adult],
         "heatstroke": [.health, .street, .wilderness, .child, .adult],
         "help-someone-abused": [.psychology, .recovery],
+        "hidden-camera": [.digital, .hours, .home, .work, .abroad],
         "hidden-tracker": [.digital, .hours, .car, .myself],
         "home-fire": [.utilities, .home],
         "hot-weather": [.disasters, .hours, .extended, .home, .street, .child, .older, .pregnancy],
         "hygiene-without-water": [.supplies, .day, .extended, .home, .shelter, .noWater],
         "hypothermia": [.health, .wilderness, .street, .noHeat, .noCare],
+        "impersonation": [.digital, .hours, .myself],
         "infant-feeding": [.family, .day, .extended, .infant, .noWater, .shelter],
         "intimate-image-threats": [.digital, .hours, .myself],
+        "intimate-images-shared": [.digital, .hours, .myself],
         "intruder-at-home": [.safety, .home, .myself],
         "kidnap-prevention": [.safety, .street, .school, .abroad, .child, .myself],
         "kidnapped": [.safety, .abroad, .myself],
+        "known-passcode": [.digital, .hours, .myself],
         "landslide": [.disasters, .home, .street, .wilderness],
+        "leaving-safely-online": [.digital, .home, .shelter, .child],
         "light-and-heat-without-power": [.utilities, .hours, .extended, .home, .noPower, .noHeat],
         "lightning": [.disasters, .street, .wilderness, .water, .car],
+        "location-sharing": [.digital, .hours, .myself, .abroad],
         "lost-outdoors": [.outdoors, .hours, .wilderness, .myself, .noSignal],
+        "lost-phone": [.digital, .hours, .street, .abroad, .noSignal],
         "low-blood-sugar": [.health, .adult, .child],
         "medical-devices-without-power": [.health, .hours, .extended, .home, .disability, .noPower],
         "meeting-point": [.evacuation, .noSignal],
         "mercury-spill": [.utilities, .hours, .home, .pregnancy, .child],
+        "messenger-access": [.digital, .hours, .myself],
         "missing-child": [.family, .child, .school, .street],
         "missing-relative": [.family, .hours, .day, .noSignal],
         "no-running-water": [.supplies, .hours, .day, .home, .noWater],
@@ -206,6 +222,7 @@ struct GuideTopics {
         "overloaded-networks": [.digital, .hours, .noSignal],
         "person-in-water": [.outdoors, .water],
         "pets": [.family, .pet, .home, .shelter],
+        "phone-preparation": [.digital, .noSignal, .noPower],
         "phone-surveillance": [.digital, .hours, .myself],
         "poisoning": [.health, .home, .child, .adult],
         "power-cut": [.utilities, .hours, .home, .noPower],
@@ -224,12 +241,15 @@ struct GuideTopics {
         "severe-bleeding": [.health, .adult, .child, .noSignal],
         "sewage-spill": [.utilities, .hours, .recovery, .home],
         "share-status": [.digital, .hours],
+        "sim-takeover": [.digital, .hours, .noSignal],
+        "smart-home-access": [.digital, .hours, .home],
         "snake-bite": [.health, .wilderness],
         "spiked-drink": [.safety, .hours, .myself],
         "stroke": [.health, .adult],
         "strong-wind": [.disasters, .hours, .home, .street],
         "stuck-in-lift": [.utilities, .hours, .home, .work, .myself],
         "sudden-confusion": [.health, .adult, .older],
+        "suspicious-link": [.digital, .hours, .myself],
         "tap-water-notice": [.supplies, .hours, .day, .home, .noWater],
         "tick-bite": [.health, .hours, .wilderness],
         "toilet-without-water": [.supplies, .day, .extended, .home, .noWater],
@@ -246,4 +266,45 @@ struct GuideTopics {
         "wildfire-smoke": [.disasters, .hours, .day, .home, .street, .pregnancy, .child, .older],
         "wood-stove": [.utilities, .extended, .home, .noHeat],
     ]
+}
+
+/// Communication guides share the topic but do not have a digital safety section.
+enum DigitalSection: String, CaseIterable, Decodable {
+    case tracking, accounts, threats, fraud, protection, communication
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .tracking: app.text("Tracking and surveillance", table: "GuideBrowser")
+        case .accounts: app.text("Devices and accounts", table: "GuideBrowser")
+        case .threats: app.text("Threats and blackmail", table: "GuideBrowser")
+        case .fraud: app.text("Fraud and payments", table: "GuideBrowser")
+        case .protection: app.text("Planning and evidence", table: "GuideBrowser")
+        case .communication: app.text("Communication", table: "GuideBrowser")
+        }
+    }
+
+    static let sections: [String: DigitalSection] = GuideLibrary.bundledFiles.compactMapValues { data in
+        (try? JSONDecoder().decode(GuideDocument.self, from: data))?.digitalSection
+    }
+
+    static func related(to id: String, in catalog: [Guide]) -> [Guide] {
+        guard let group = sections[id] else { return [] }
+        let links: [String: [String]] = [
+            "hidden-tracker": ["being-followed", "digital-evidence"],
+            "phone-surveillance": ["known-passcode", "leaving-safely-online", "digital-evidence"],
+            "leaving-safely-online": ["danger-at-home", "phone-surveillance", "location-sharing"],
+            "digital-evidence": ["phone-surveillance", "intimate-image-threats"],
+            "forced-unlock": ["known-passcode", "bank-fraud"],
+            "lost-phone": ["bank-fraud", "forced-unlock"],
+            "sim-takeover": ["bank-fraud"],
+            "suspicious-link": ["email-access", "account-access"],
+            "intimate-image-threats": ["digital-evidence", "bank-fraud"],
+            "child-blackmail": ["digital-evidence"],
+            "intimate-images-shared": ["digital-evidence"],
+            "doxxing": ["digital-evidence", "being-followed"],
+        ]
+        return catalog.filter {
+            $0.id != id && ($0.digitalSection == group || links[id]?.contains($0.id) == true)
+        }
+    }
 }

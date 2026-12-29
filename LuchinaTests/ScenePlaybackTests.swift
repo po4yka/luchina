@@ -251,6 +251,7 @@ import UIKit
         }
         #expect(studies == current)
         let restored: [(String, [(VisualScene, Int)])] = [
+            ("intimate-image-threats", [(.otherDevice, 2), (.imageFingerprint, 7)]),
             ("cpr-adult", [(.adultResponse, 1), (.adultHeel, 4), (.adultRecoil, 5)]),
             ("cpr-child", [(.childResponse, 1), (.childAirway, 3), (.breathingSeal, 5), (.visibleAtLip, 6),
                            (.childPalm, 7), (.ribReturn, 8), (.childPads, 12)]),

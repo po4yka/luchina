@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "id": "email-access",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "accounts",
+  "symbol": "envelope.badge",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "phish": {
+      "title": "How To Recognize and Avoid Phishing Scams",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+      "region": "US",
+      "published": "2022-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible access to my email",
+    "ru": "Возможный взлом электронной почты"
+  },
+  "scope": {
+    "en": "You cannot open the mailbox or someone reads, redirects or sends mail without you.",
+    "ru": "Вы не можете войти в почту или кто-то читает, перенаправляет или отправляет письма без вас."
+  },
+  "terms": {
+    "en": "hacked email inbox ex reads my email forwarding password reset",
+    "ru": "взломали почту читает письма доступ к почте пересылка переадресация писем электронная почта"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use another safe device. If someone could retaliate, make a safety plan first. Open the mail service yourself. If locked out, use its recovery process. Avoid links in unexpected messages, even from friends.",
+        "ru": "Используйте другое безопасное устройство. Если возможна месть, сначала составьте план безопасности. Сами откройте почтовую службу. Если войти не удаётся, начните восстановление. Не переходите по неожиданным ссылкам даже от друзей."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe and without delaying urgent help, privately note suspicious sessions, devices and mail rules before ending access. Check who can see your notes first. Use paper kept somewhere safe if saving messages or taking screenshots might alert someone.",
+        "ru": "Только если это безопасно и не задержит срочную помощь, до отзыва доступа запишите подозрительные сеансы, устройства и правила почты. Сначала проверьте, кто увидит заметки. Если сохранение сообщений или снимок экрана могут заметить, используйте бумагу и спрячьте её."
+      },
+      "support": [
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
+        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, remove unknown forwarding rules and filters. Check sent and deleted messages and unexpected password resets. Secure affected accounts too.",
+        "ru": "Когда безопасно, удалите чужие правила пересылки и фильтры. Проверьте отправленные и удалённые письма, неожиданные сбросы паролей. Защитите и затронутые аккаунты."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, warn contacts by another trusted route. Ask them to ignore requests for money or codes and not to open links sent in your name. Check sent messages and recent activity.",
+        "ru": "Когда безопасно, предупредите знакомых другим надёжным способом. Попросите не переводить деньги, не сообщать коды и не открывать ссылки из сообщений от вашего имени. Проверьте отправленные сообщения и недавние действия."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get online, use a safer phone or ask a trusted person for help in person. Use official recovery options when connected. Never give anyone your password or a sign-in code.",
+        "ru": "Если нет интернета, воспользуйтесь безопасным телефоном или обратитесь к тому, кому доверяете, лично. Когда появится связь, используйте официальное восстановление доступа. Никому не сообщайте пароль или код входа."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    }
+  ]
+}

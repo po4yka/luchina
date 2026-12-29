@@ -1,0 +1,53 @@
+{
+  "content": "9f23d6ad0c1f4455",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe53f0a0112701ca",
+      "findings": [
+        {
+          "text": "Steps 2–7. Earlier checks could expose the user or miss physical tags, account access and video coordinates.",
+          "resolution": "Safety Net and Apple support private records before changes, checking both account and physical access, the iOS availability limit and checking location details for photos and videos."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c511f64dc1a51be2",
+      "findings": [
+        {
+          "text": "Step 6 — High. Removing unfamiliar devices without changing a compromised account password can allow renewed access to location data. When safe, change compromised passwords from a safer device and avoid signing back in on monitored devices.",
+          "resolution": "FTC and Safety Net recommend safe credential changes. Added password and session steps before removing access."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d043f03fb304f28f",
+      "findings": [
+        {
+          "text": "Step 7 — High — Checking SMS forwarding alone misses unauthorized email forwarding rules that can expose password-reset links and allow account takeover. When safe, check email forwarding rules and remove unauthorized ones.",
+          "resolution": "FTC guidance covers unauthorized mail rules as well as SMS. Added removal of both."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f23d6ad0c1f4455",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

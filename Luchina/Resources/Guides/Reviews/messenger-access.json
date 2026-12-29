@@ -1,0 +1,69 @@
+{
+  "content": "7b8bf3420a354be3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "017d19d76a26f1ea",
+      "findings": [
+        {
+          "text": "Steps 1–5. Warning contacts could expose the user. Linked devices, a stolen registration and a lost number need different responses.",
+          "resolution": "Use the service guides for WhatsApp and Signal. Plan first, disconnect other devices when safe, recover the number through the carrier, re-register in the official app and review two-step verification."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be3782ed6675fd84",
+      "findings": [
+        {
+          "text": "Step 1 — High. Reporting your compromised WhatsApp account before recovery can result in a ban and loss of account access or data. Try recovery before reporting the account.",
+          "resolution": "WhatsApp describes registration as the recovery path. Give it priority over reporting the account."
+        },
+        {
+          "text": "Step 3 — Medium. Disconnecting linked devices can erase evidence of unauthorized access. If safe, record the device details privately before disconnecting them.",
+          "resolution": "eSafety recommends preserving evidence safely. Record linked-device details privately before removal."
+        },
+        {
+          "text": "Step 4 — High. An unknown WhatsApp verification PIN is described only as a possible delay. Specify the seven-day wait before retrying and clarify that entering the six-digit registration code already signs out the attacker.",
+          "resolution": "WhatsApp specifies the SMS code length and PIN delay. Both are now quoted values. Entering the code ends other sessions."
+        },
+        {
+          "text": "Step 5 — High. Waiting for messenger recovery after a SIM swap can delay financial protection. Once the number is recovered, immediately change affected account passwords, check financial accounts and report unauthorized activity.",
+          "resolution": "FTC SIM swap guidance calls for immediate financial checks. Added these before messenger recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fb26403eb6bfd1b3",
+      "findings": [
+        {
+          "text": "Step 5 — High — Re-registration does not specify that the phone must be safe. Monitoring software can expose the verification code and restored account. Use a safe phone for recovery.",
+          "resolution": "Combine Safety Net safe-device advice with registration on a safe phone."
+        },
+        {
+          "text": "Steps 4–5 — High — The instructions omit the distinction between replacing a SIM with the same number and switching numbers. Recover with the original number. If still signed in under an old number after switching numbers, use WhatsApp’s Change Number feature to prevent permanent loss of access.",
+          "resolution": "WhatsApp distinguishes access with the original number from Change Number. Added the separate path while signed in."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7b8bf3420a354be3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

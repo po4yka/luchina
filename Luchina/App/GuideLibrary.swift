@@ -53,6 +53,7 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    let digitalSection: DigitalSection?
     let symbol: String
     let license: String
     let updated: String
@@ -73,7 +74,7 @@ struct GuideDocument: Decodable {
     }
 
     private var valid: Bool {
-        guard format == 1, version > 0, !steps.isEmpty, !license.isEmpty,
+        guard format == 1, version > 0, digitalSection == nil || (discreet == true && digitalSection != .communication), !steps.isEmpty, !license.isEmpty,
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
@@ -104,7 +105,9 @@ struct GuideDocument: Decodable {
     func render(_ text: [String: String], _ language: AppLanguage) -> String {
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
         return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
-            values[String($0.output.1)]?.amount.formatted(style) ?? ""
+            guard let value = values[String($0.output.1)] else { return "" }
+            // A system version uses a dot even when decimal quantities use a comma.
+            return value.amount.formatted(value.unit == "version" ? style.locale(Locale(identifier: "en_US_POSIX")) : style)
         }
     }
 
@@ -156,14 +159,21 @@ struct GuideReview: Decodable {
 
     /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
-        struct Mark: Decodable { let discreet: Bool? }
-        let isDiscreet = (try? JSONDecoder().decode(Mark.self, from: guide))?.discreet == true
-        return SHA256.hash(data: guide + interface + (isDiscreet ? discreet : Data())).prefix(8).map { String(format: "%02x", $0) }.joined()
+        struct Mark: Decodable {
+            let discreet: Bool?
+            let digitalSection: String?
+        }
+        let mark = try? JSONDecoder().decode(Mark.self, from: guide)
+        var data = guide + interface
+        if mark?.discreet == true { data += discreet }
+        if mark?.digitalSection != nil { data += digitalInterface }
+        return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
     static let interface = catalog("Guides")
     static let discreetInterface = catalog("DiscreetGuides")
+    static let digitalInterface = catalog("DigitalSafety")
 
     private static func catalog(_ table: String) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
@@ -190,7 +200,7 @@ struct GuideLibrary {
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "missing-child", "kidnapped", "ransom-demand", "forced-unlock",
     ]
 
     let guides: [GuideDocument]

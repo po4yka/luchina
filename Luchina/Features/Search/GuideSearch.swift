@@ -30,6 +30,20 @@ struct GuidePhrases: Decodable {
     static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
 
+    /// Match complete examples even with punctuation or a different spelling of ё.
+    static func key(_ text: String) -> String {
+        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    static let digital: [String: [String: String]] = bundled.mapValues { entries in
+        var result: [String: String] = [:]
+        for (id, examples) in entries where DigitalSection.sections[id] != nil {
+            for example in examples { result[key(example.text)] = id }
+        }
+        return result
+    }
+
     /// Also has the guides that wait for a review, so that a similar guide does not take their place.
     fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
@@ -43,6 +57,7 @@ struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let phrases: PhraseIndex?
+    private let hasDigitalGuides: Bool
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
@@ -53,6 +68,7 @@ struct GuideSearch: Sendable {
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
+        hasDigitalGuides = guides.contains { $0.digitalSection != nil }
         phrases = GuidePhrases.indexes[language]
         hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
         self.guides = Dictionary(guides.map { ($0.id, $0) }) { first, _ in first }
@@ -125,7 +141,21 @@ struct GuideSearch: Sendable {
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()
-        return found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
+        let ordinary = found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
+        let key = GuidePhrases.key(text)
+        // Only a complete example has a known intent. Extra words can describe a different threat.
+        if let id = GuidePhrases.digital[language]?[key] {
+            if hidden.contains(id) { return guides[SearchTerms.call].map { [$0] } ?? [] }
+            if let guide = guides[id] { return [guide] + ordinary.filter { $0.id != id } }
+            return ordinary
+        }
+        // A partial match cannot replace an emergency, a hidden guide or a more specific title.
+        guard hasDigitalGuides, key.contains(" "), ordinary.first?.urgency != .immediate,
+              !tellsDanger(text: text, language: language),
+              let best = phrases?.find(text: text, ordinary: []).first, best.score >= 0.75,
+              !best.danger, let guide = guides[best.id], guide.digitalSection != nil,
+              ordinary.first.map({ GuidePhrases.key($0.title) }) != key else { return ordinary }
+        return [guide] + ordinary.filter { $0.id != best.id }
     }
 }
 

@@ -29,6 +29,7 @@ struct Guide: Identifiable {
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
+    var digitalSection: DigitalSection?
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -76,6 +77,7 @@ extension Guide {
         urgency = guide.urgency
         medical = guide.medical
         discreet = guide.discreet ?? false
+        digitalSection = guide.digitalSection
         license = guide.license
         updated = guide.updated
         version = guide.version
@@ -113,6 +115,11 @@ struct KnowledgeView: View {
             // The best result of a changed query is at the start, and the list keeps its position without this.
             list.onChange(of: words) { proxy.scrollTo(Self.start, anchor: .top) }
         }
+    }
+
+    private func clearSearch() {
+        speech.cancel()
+        query = ""
     }
 
     private static let start = "knowledge.start"
@@ -167,6 +174,12 @@ struct KnowledgeView: View {
                 Text(app.text("Offline guides"))
             }
             if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !words.isEmpty { DiscreetCloseButton { clearSearch() } }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            clearSearch()
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
         .speechInput(speech, language: app.language.rawValue)
@@ -260,6 +273,31 @@ extension Notification.Name {
     static let quickClose = Notification.Name("luchina.quickClose")
 }
 
+@MainActor func dismissDiscreetScreens() {
+    var transaction = Transaction()
+    transaction.disablesAnimations = true
+    withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+}
+
+struct DiscreetCloseButton: View {
+    @Environment(\.appLocale) private var app
+    var clear: () -> Void = {}
+
+    var body: some View {
+        Button {
+            clear()
+            dismissDiscreetScreens()
+        } label: {
+            Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark")
+                .frame(maxWidth: .infinity, minHeight: 32)
+        }
+        .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
+        .padding(.horizontal).padding(.vertical, 8)
+        .background(.bar)
+        .accessibilityIdentifier("search.quickClose")
+    }
+}
+
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -338,7 +376,15 @@ struct GuideView: View {
         }
     }
 
-    private var callNote: Text { Text(app.text("The call stays in the call history of the phone.", table: "DiscreetGuides")) }
+    private var callNote: Text {
+        Text(digital ? app.text("Calls can appear in the call history.", table: "DigitalSafety")
+            : app.text("The call stays in the call history of the phone.", table: "DiscreetGuides"))
+    }
+
+    private var readWarning: String {
+        digital ? app.text("Read aloud? People nearby or a microphone may pick up the sound.", table: "DigitalSafety")
+            : app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides")
+    }
 
     private var quickClose: some View {
         Button(action: closeQuickly) {
@@ -352,10 +398,7 @@ struct GuideView: View {
     private func closeQuickly() {
         stopReading()
         rhythm.stop()
-        // An animation would show the guide for a moment longer.
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+        dismissDiscreetScreens()
     }
 
     private func readAloud() {
@@ -376,6 +419,8 @@ struct GuideView: View {
         speechStart?.cancel()
         speaker.stopSpeaking(at: .immediate)
     }
+
+    private var digital: Bool { guide.digitalSection != nil }
 
     private var instructions: some View {
         List {
@@ -409,7 +454,7 @@ struct GuideView: View {
                 }
                 .accessibilityIdentifier("guide.read")
                 // A dialog at the row is too small for large text.
-                .alert(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead) {
+                .alert(readWarning, isPresented: $asksToRead) {
                     Button(app.text("Read aloud"), action: readAloud)
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
@@ -428,24 +473,70 @@ struct GuideView: View {
                         Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.supportDisclaimer")
                     }
-                    ForEach(guide.sources) { source in
-                        if source.publisher.isEmpty {
-                            Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
-                            Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
-                        } else {
-                            Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
-                            Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
-                        }
+                    if digital {
+                        Text(app.text("Quick close does not stop monitoring or clear call or browser history.", table: "DigitalSafety"))
                     }
-                    if let updated = guide.updated {
-                        Text(app.text("Luchina guide · \(guide.license) · \(updated)", table: "Guides"))
-                    }
+                    if !digital { sourceLinks }
                 }
             }
             // The note at the top has a size limit. This one has the full text size and covers each call below.
             if guide.discreet { callNote }
             EmergencyCall()
             HelplineSection(guide: guide.id)
+            if digital {
+                digitalLinks
+                Section {
+                    VStack(alignment: .leading, spacing: 4) { sourceLinks }.font(.footnote)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var digitalLinks: some View {
+        let related = DigitalSection.related(to: guide.id, in: Guide.catalog(app))
+        if !related.isEmpty {
+            Section(app.text("Related guides", table: "GuideBrowser")) {
+                ForEach(related) { card in
+                    NavigationLink {
+                        GuideView(guide: card)
+                    } label: {
+                        Label(card.title, systemImage: card.icon).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("related.\(card.id)")
+                }
+            }
+        }
+        // Let the reader return to a warning without skipping unread steps.
+        if step > 1 {
+            DisclosureGroup(app.text("Steps — \(guide.steps.count)")) {
+                ForEach(0 ..< step, id: \.self) { index in
+                    Button {
+                        place.step = index
+                    } label: {
+                        VStack(alignment: .leading) {
+                            Text(app.text("Step \(index + 1) of \(guide.steps.count)")).font(.headline)
+                            Text(guide.steps[index].text).lineLimit(2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .accessibilityIdentifier("guide.return.\(index)")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var sourceLinks: some View {
+        ForEach(guide.sources) { source in
+            if source.publisher.isEmpty {
+                Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
+                Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
+            } else {
+                Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
+                Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
+            }
+        }
+        if let updated = guide.updated {
+            Text(app.text("Luchina guide · \(guide.license) · \(updated)", table: "Guides"))
         }
     }
 

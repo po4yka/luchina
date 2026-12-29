@@ -23,6 +23,14 @@ struct GuideBrowser: View {
                 guides(index[group], in: group)
             }
         }
+        .safeAreaInset(edge: .bottom) {
+            if page == .collection(.digital), index[.digital].contains(where: \.discreet) {
+                DiscreetCloseButton()
+                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                        dismissDiscreetScreens()
+                    }
+            }
+        }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -92,6 +100,21 @@ struct GuideBrowser: View {
         }
         if cards.isEmpty {
             empty
+        } else if group == .digital {
+            let urgent = cards.filter { $0.urgency == .immediate }
+            if !urgent.isEmpty {
+                Section(heading(.immediate)) {
+                    ForEach(urgent) { GuideLink(guide: $0) }
+                }
+            }
+            ForEach(DigitalSection.allCases, id: \.self) { section in
+                let matches = cards.filter { $0.urgency != .immediate && ($0.digitalSection ?? .communication) == section }
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
         } else {
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
                 let matches = cards.filter { $0.urgency == urgency }

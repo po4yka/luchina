@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "messenger-access",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "accounts",
+  "symbol": "message",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "wa": {
+      "title": "How to recover a compromised account",
+      "publisher": "WhatsApp",
+      "url": "https://faq.whatsapp.com/1131652977717250/",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "walink": {
+      "title": "Check and remove linked devices",
+      "publisher": "WhatsApp",
+      "url": "https://faq.whatsapp.com/1428782138011916/",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "signal": {
+      "title": "Linked Devices",
+      "publisher": "Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/360007320551-Linked-Devices",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "swap": {
+      "title": "SIM Swap Scams: How to Protect Yourself",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself",
+      "region": "US",
+      "published": "2019-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "digits": {
+      "amount": 6,
+      "unit": "count",
+      "source": "wa",
+      "quote": "6-digit SMS code"
+    },
+    "wait": {
+      "amount": 7,
+      "unit": "day",
+      "source": "wa",
+      "quote": "wait 7 days"
+    }
+  },
+  "title": {
+    "en": "Someone is using my messenger",
+    "ru": "Взломали мессенджер"
+  },
+  "scope": {
+    "en": "Someone sends messages or reads private chats from a linked device.",
+    "ru": "Кто-то пишет от вашего имени или читает переписку с подключённого устройства."
+  },
+  "terms": {
+    "en": "messenger hacked linked devices whatsapp telegram signal web chat reads chats sessions",
+    "ru": "взломали мессенджер телеграм ватсап вотсап сигнал читает переписку активные сеансы связанные устройства"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never share a registration code. If someone might retaliate, plan from a safer device before warning others, reporting or disconnecting devices. When safe, warn contacts by another route not to pay or follow links sent in your name.",
+        "ru": "Никому не сообщайте код регистрации. При риске мести продумайте безопасность с другого устройства до предупреждения знакомых, жалоб и отключений. Когда безопасно, другим способом попросите близких не платить и не открывать ссылки от вашего имени."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Still signed in? If safe, privately note unfamiliar devices before disconnecting them. On the main phone, open Linked Devices in WhatsApp or Settings → Linked devices in Signal. This alone cannot recover a stolen registration.",
+        "ru": "Вход сохранился? Если безопасно, запишите в недоступном другим месте сведения о чужих устройствах перед их отключением. На основном телефоне откройте «Связанные устройства» в WhatsApp или «Настройки» → «Связанные устройства» в Signal. При перехвате регистрации этого недостаточно."
+      },
+      "support": [
+        {
+          "source": "walink",
+          "passage": "Log out of WhatsApp Web"
+        },
+        {
+          "source": "signal",
+          "passage": "Signal Settings and linked devices"
+        },
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you lost the number, contact your carrier now. Check bank activity and report unknown payments immediately. Once you regain the number, change passwords on affected accounts. For WhatsApp try recovery before reporting your own account.",
+        "ru": "Если вы потеряли контроль над номером, сразу обратитесь к оператору. Немедленно проверьте платежи и сообщите банку о чужих операциях. Вернув номер, смените пароли затронутых аккаунтов. В WhatsApp попробуйте восстановление до жалобы на свой аккаунт."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        },
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To recover WhatsApp, use a safe phone and register the original number again in the official app. Enter the {digits}-digit SMS code only there. This signs other devices out even if you are asked for an unknown two-step PIN. Without that PIN wait {wait} days before retrying.",
+        "ru": "Для восстановления WhatsApp на безопасном телефоне заново зарегистрируйте исходный номер в официальном приложении. Только там введите код из {digits} цифр, полученный по СМС. Это завершит чужие сеансы даже при запросе неизвестного ПИН-кода двухшаговой проверки. Без ПИН-кода повторите попытку через {wait} дней."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Switched to a different number but still signed in under the old one? Use Change Number in WhatsApp before losing access.",
+        "ru": "У вас другой номер, но вход в WhatsApp остался по прежнему? Пока есть доступ, используйте функцию смены номера в WhatsApp."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After recovery, check linked devices again and turn on two-step verification. If the number was stolen, check bank activity and secure email too.",
+        "ru": "После восстановления снова проверьте связанные устройства и включите двухшаговую проверку. При захвате номера проверьте операции в банке и защитите почту."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        },
+        {
+          "source": "swap",
+          "passage": "Regain control of the number and protect accounts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get online, use a safer phone or ask a trusted person for help in person. Use official recovery options when connected. Never give anyone your password or a sign-in code.",
+        "ru": "Если нет интернета, воспользуйтесь безопасным телефоном или обратитесь к тому, кому доверяете, лично. Когда появится связь, используйте официальное восстановление доступа. Никому не сообщайте пароль или код входа."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    }
+  ]
+}

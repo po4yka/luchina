@@ -1,0 +1,66 @@
+{
+  "content": "a9a7e1428e3d9392",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6daf04acf089d937",
+      "findings": [
+        {
+          "text": "Steps 2–4. Payment providers, lost account access, forwarding, possible malware and exposed personal information required separate paths.",
+          "resolution": "FTC phishing and fraud guidance distinguishes the information given. Direct payments to the provider, credentials to official recovery and suspected compromise to safe-device support. Scope the scan to computers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "901cd7d5de79fa71",
+      "findings": [
+        {
+          "text": "Step 3 — High: Checking recovery details and forwarding alone leaves attackers able to receive password resets. Remove unauthorized forwarding rules and replace unfamiliar recovery contacts with ones you control.",
+          "resolution": "FTC recovery guidance requires removal of unknown forwarding rules and correction of recovery contacts. Both are explicit now."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "12c6512fb3648829",
+      "findings": [
+        {
+          "text": "Step 3 — High. The recovery instructions exclude users who already approved a fraudulent sign-in without sharing a password or code. Include unauthorized sign-in approval as a trigger for immediate account recovery and session revocation.",
+          "resolution": "FTC recovery guidance applies to unauthorized sign-ins as well. Include approval of a fraudulent sign-in in the trigger for recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "464bf13ee736362b",
+      "findings": [
+        {
+          "text": "Steps 1–4 — High: Users who installed remote-access software may open a trusted app on the compromised device before receiving the warning against signing in there. Direct them to use another safe device for verification and banking contact from the outset.",
+          "resolution": "FTC warns about access to the device after installation. Direct the reader to another safe device before verification and banking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9a7e1428e3d9392",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

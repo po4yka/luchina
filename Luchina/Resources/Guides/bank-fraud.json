@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "id": "bank-fraud",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "fraud",
+  "symbol": "creditcard",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "phish": {
+      "title": "How To Recognize and Avoid Phishing Scams",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+      "region": "US",
+      "published": "2022-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I gave a scammer a code or bank details",
+    "ru": "Я сообщил мошеннику код или банковские данные"
+  },
+  "scope": {
+    "en": "A stranger obtained a code or payment details, or you sent money.",
+    "ru": "Посторонний получил код или платёжные данные либо вы перевели деньги."
+  },
+  "terms": {
+    "en": "bank scam lost money card fraud verification code transfer unauthorized charges",
+    "ru": "мошенники банковская карта деньги перевод сообщил код смс списание счёт"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "End contact. Send no more money or codes. For a payment, bank details or even a bank code alone, contact the bank or provider immediately using the number on your card or the official app. Without internet, borrow a phone or visit a branch. For another service’s code, use its official recovery now.",
+        "ru": "Прервите общение. Не отправляйте больше денег и кодов. При платеже или утечке банковских данных, даже одного банковского кода, сразу обратитесь в банк или платёжную службу по номеру с карты или через официальное приложение. Без сети одолжите телефон или зайдите в отделение. Для кода другого сервиса сразу начните официальное восстановление."
+      },
+      "support": [
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        },
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report unfamiliar charges immediately. Ask to stop or reverse fraudulent payments. For a wire, payment app or gift card contact that provider or issuer too. Keep receipts and gift cards. A refund is uncertain. Ask about blocking exposed payment methods.",
+        "ru": "Сразу сообщите о чужих списаниях. Попросите остановить или вернуть мошеннические платежи. При переводе, оплате через приложение или подарочной картой обратитесь и к соответствующей службе или эмитенту. Сохраните чеки и подарочные карты. Возврат не гарантирован. Обсудите блокировку средств оплаты."
+      },
+      "support": [
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For an exposed account use a safe device. If locked out, start official recovery. Change the password wherever used, end all sessions, correct recovery contacts and remove unauthorized email forwarding. Enable two-factor authentication. Check statements.",
+        "ru": "Для затронутого аккаунта используйте безопасное устройство. Если войти не получается, начните официальное восстановление. Смените пароль везде, где он использован, завершите все сеансы, исправьте контакты восстановления и отмените чужую пересылку почты. Включите двухфакторную защиту. Проверьте выписки."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep dates, amounts, recipient details and messages private for the bank and police. Ignore offers of a refund for an advance fee.",
+        "ru": "Храните даты, суммы, реквизиты получателя и сообщения для банка и полиции в недоступном посторонним месте. Не соглашайтесь на возврат за предоплату."
+      },
+      "support": [
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    }
+  ]
+}
