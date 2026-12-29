@@ -163,7 +163,7 @@ extension SceneDrawing {
             // After the leg movement both hands settle on the thighs.
             let settle = phase(t, 0.74, 1)
             let rest = knee + V3(0, 0.155, -0.18)
-            let wrist = (elbow + dir * 0.37) * (1 - settle) + rest * settle
+            let wrist = (elbow + dir * AdultFigure.forearm) * (1 - settle) + rest * settle
             let palm = -acrossRest * side * (1 - settle) - upRest * settle
             restArm(pose, side, wrist, dir, palm, pole: [side * 0.3, -1, -0.38])
         }
@@ -215,9 +215,8 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let knee = restLeg(pose, side)
             let wrist = knee + V3(0, 0.155, -0.18)
-            let shoulder = pose.hip + frame.act([side * 0.293, 0.64, 0])
-            let elbow = recoveryElbow(shoulder, wrist, [side, -1, -0.41])
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            let shoulder = pose.hip + frame.act([side * AdultFigure.shoulder, 0.64, 0])
+            recoveryArm(shoulder, wrist, pole: [side, -1, -0.41], .teal)
             recoveryHands(wrist, frontRest, -upRest, side)
         }
     }
@@ -272,9 +271,8 @@ private extension SceneDrawing {
     }
 
     mutating func restArm(_ pose: RestPose, _ side: Float, _ wrist: V3, _ forward: V3, _ palm: V3, pole: V3) {
-        let shoulder = pose.hip + V3(side * 0.293, 0.64, 0)
-        let elbow = recoveryElbow(shoulder, wrist, pole)
-        recoveryArmLinks(shoulder, elbow, wrist, .teal)
+        let shoulder = pose.hip + V3(side * AdultFigure.shoulder, 0.64, 0)
+        recoveryArm(shoulder, wrist, pole: pole, .teal)
         recoveryHands(wrist, simd_normalize(forward), palm, side)
     }
 
@@ -303,9 +301,9 @@ private extension SceneDrawing {
         rod([-0.67, 0.21, 0], [-0.928, 0.204, 0], radius: 0.082, .skin)
         face(at: [-0.941, 0.204, 0], look: frame, tiedHair: false)
         for side: Float in [-1, 1] {
-            let shoulder = V3(-0.634, 0.22, 0.293 * side)
-            let elbow = recoverySegment(shoulder, 0.415, 0.082, 0.413 * side)
-            let wrist = recoverySegment(elbow, 0.37, 0.055, 0.466 * side)
+            let shoulder = V3(-0.634, 0.22, AdultFigure.shoulder * side)
+            let elbow = recoverySegment(shoulder, AdultFigure.upperArm, 0.082, 0.365 * side)
+            let wrist = recoverySegment(elbow, AdultFigure.forearm, 0.055, 0.418 * side)
             recoveryArmLinks(shoulder, elbow, wrist, .teal)
             recoveryHands(wrist, acrossRest, -upRest, -side)
             let join = hip + frontRest * (0.146 * side)

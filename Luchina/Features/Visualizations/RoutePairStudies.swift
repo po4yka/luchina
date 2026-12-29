@@ -292,7 +292,7 @@ private extension SceneDrawing {
         let look = frame * simd_quatf(angle: -side * 0.469 * lean, axis: routeUp)
         face(at: head, look: look, tiedHair: false)
         rod(point([0, 0.586, 0]), head, radius: 0.089, .skin)
-        turned(point([0, 0.353, 0]), [0.628, 0.767, 0.42], .jacket, shirt, rotation: frame)
+        turned(point([0, 0.353, 0]), [AdultFigure.jacket, 0.767, 0.42], .jacket, shirt, rotation: frame)
         ball(hip, [0.51, 0.27, 0.377], .graphite)
         contact([hip.x - side * 0.067 * lean, 0.565, hip.z], width: 0.763, depth: 0.612)
         for sign: Float in [-1, 1] {
@@ -307,18 +307,12 @@ private extension SceneDrawing {
             turned(sole, [0.181, 0.398, 0.058], .outsole, .rubber, rotation: foot)
             turned(sole + [0, 0.064, 0], [0.185, 0.391, 0.129], .shoe, .fabric, rotation: foot)
             contact([sole.x, 0.005, sole.z], width: 0.31, depth: 0.51)
-            let shoulder = point([0.286 * sign, 0.629, 0])
             let wrist = root + [0, 0.143, 0.316]
-            let delta = wrist - shoulder
-            let dist = simd_length(delta)
-            let axis = delta / dist
-            let pole = V3(0.27 * sign, -1, -0.6)
-            let bend = simd_normalize(pole - axis * simd_dot(pole, axis))
-            let a = (dist * dist + 0.415 * 0.415 - 0.37 * 0.37) / (2 * dist)
-            let elbow = shoulder + axis * a + bend * sqrt(max(0, 0.415 * 0.415 - a * a))
-            ball(shoulder, V3(repeating: 0.195), shirt)
-            limb(shoulder, elbow, width: 0.202, overlap: 0.124, profile: .sleeve, tint: shirt)
-            limb(elbow, wrist, width: 0.145, overlap: 0.047, profile: .forearm, tint: .skin)
+            let shoulder = reachingShoulder(point([AdultFigure.shoulder * sign, 0.629, 0]), wrist)
+            let elbow = recoveryElbow(shoulder, wrist, [0.27 * sign, -1, -0.6])
+            ball(shoulder, V3(repeating: 0.182), shirt)
+            limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.124, profile: .sleeve, tint: shirt)
+            limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.047, profile: .forearm, tint: .skin)
             fingers(wrist: wrist, forward: [0, 0, 1], palm: [0, -1, 0], side: sign, flex: 0)
         }
 

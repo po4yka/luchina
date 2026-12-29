@@ -68,10 +68,10 @@ import Testing
     func armsKeepTheirLengthsAndWristsDoNotFoldBack(_ scene: VisualScene) throws {
         for frame in 0 ... 100 {
             let parts = scene.drawing(at: Float(frame) / 100).parts
-            let upper = parts.filter { ($0.tint == .blue || $0.tint == .teal) && $0.size.x == 0.202 }
-            let lower = parts.filter { $0.tint == .skin && $0.size.x == 0.145 }
-            #expect(upper.count == 2 && upper.allSatisfy { abs($0.size.y - 0.551) < 0.0001 })
-            #expect(lower.count == 2 && lower.allSatisfy { abs($0.size.y - 0.411) < 0.0001 })
+            let upper = parts.filter { ($0.tint == .blue || $0.tint == .teal) && $0.size.x == AdultFigure.sleeve }
+            let lower = parts.filter { $0.tint == .skin && $0.size.x == AdultFigure.forearmWidth }
+            #expect(upper.count == 2 && upper.allSatisfy { abs($0.size.y - AdultFigure.upperArm - 0.136) < 0.0001 })
+            #expect(lower.count == 2 && lower.allSatisfy { abs($0.size.y - AdultFigure.forearm - 0.041) < 0.0001 })
             let palms = parts.filter { $0.tint == .skin && $0.size == [0.133, 0.131, 0.068] }
             try #require(palms.count == 2)
             for (forearm, palm) in zip(lower, palms) {

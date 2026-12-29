@@ -79,7 +79,7 @@ import Testing
                     #expect(frame.contains { $0.size == V3(repeating: 0.208) && $0.center.x == pad.center.x
                         && $0.center.z == pad.center.z && abs($0.center.y - 0.104 - pad.size.y) < 0.0001 })
                 }
-                for (diameter, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411)] {
+                for (diameter, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041)] {
                     let links = frame.filter { $0.size.x == diameter && $0.size.z == diameter }
                     #expect(links.count == 4 && links.allSatisfy { abs($0.size.y - length) < 0.0001 })
                 }
