@@ -26,7 +26,7 @@ Weather steps give the action before the scope. Each related link opens the firs
 
 Select **By topic → Water and ice safety** or open the shortcut in **Urgent**. The shortcut requires a visible guide. The five sections in `WaterSafetySection` distinguish self-rescue, help for another person, care after a rescue, boats and vehicles, and prevention. The place **On the water** also includes other topics, such as floods. The language of the interface determines the section labels. The guide language determines the instructions, choices and voice.
 
-In a Debug build, start with `-showHiddenGuides` to review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. In a normal build the approval and withdrawal rules apply to each guide and destination.
+Review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. In a normal build the approval and withdrawal rules apply to each guide and destination.
 
 ### Maintain the collections
 
