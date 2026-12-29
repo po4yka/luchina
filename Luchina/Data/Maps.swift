@@ -5,6 +5,9 @@ import Foundation
 
 enum PlaceKind: String, CaseIterable, Codable, Sendable {
     case hospital, clinic, pharmacy, water, police, fire, fuel, shop, transport
+
+    /// The map shows the lowest number if there is no space for all places.
+    var rank: Int { Self.allCases.firstIndex(of: self) ?? 0 }
 }
 
 /// A place from OpenStreetMap. The data cannot show if it is open, or if water is safe.
@@ -79,17 +82,37 @@ struct PlaceIndex: Sendable {
     }
 
     static let sizeLimit = 64 << 20
-    /// The map and the search read all places at the same time.
-    static let countLimit = 100_000
+    /// The search reads all places, and 180,000 places need 160 MB of memory. `scripts/build-map.py` has the same limit.
+    static let countLimit = 250_000
+    /// From this zoom level, a tile has all its places.
+    static let fullZoom = 14
+    /// The size of a cell is one tile of this zoom level.
+    private static let cellZoom = 10
     static let empty = PlaceIndex(date: nil, places: [], texts: [])
 
     /// The date of the OpenStreetMap data.
     let date: String?
     let places: [Place]
     private let texts: [[UInt8]]
+    /// The places in each tile of `cellZoom`.
+    private let cells: [Tile: [Int]]
+
+    private struct Tile: Hashable {
+        let x, y: Int
+
+        init(x: Int, y: Int) { (self.x, self.y) = (x, y) }
+
+        /// The tile of the Web Mercator grid with this number of tiles on each side.
+        init(_ place: Place, side: Int) {
+            let x = (place.lon + 180) / 360
+            let y = (1 - asinh(tan(max(-85, min(85, place.lat)) * .pi / 180)) / .pi) / 2
+            self.init(x: min(side - 1, Int(x * Double(side))), y: min(side - 1, Int(y * Double(side))))
+        }
+    }
 
     private init(date: String?, places: [Place], texts: [[UInt8]]) {
         (self.date, self.places, self.texts) = (date, places, texts)
+        cells = Dictionary(grouping: places.indices) { Tile(places[$0], side: 1 << Self.cellZoom) }
     }
 
     init(_ data: Data) throws {
@@ -110,7 +133,27 @@ struct PlaceIndex: Sendable {
         self.init(date: file.date, places: places, texts: places.map { Array($0.searchText.utf8) })
     }
 
-    // shortcut: a scan of all places, replace it with a spatial index before you increase `countLimit`.
+    /// The places for one tile of the map. Below `fullZoom`, places that would cover each other give only the most important one.
+    func places(tileX x: Int, y: Int, zoom: Int) -> [Place] {
+        let tile = Tile(x: x, y: y)
+        guard zoom < Self.fullZoom else { return candidates(tile, zoom).filter { Tile($0, side: 1 << zoom) == tile } }
+        // A tile has 512 points, so this square has 8 points. The icons are larger.
+        var shown: [Tile: Place] = [:]
+        for place in candidates(tile, zoom) {
+            let square = Tile(place, side: 64 << zoom)
+            guard square.x >> 6 == x, square.y >> 6 == y else { continue }
+            if let other = shown[square], other.kind.rank <= place.kind.rank { continue }
+            shown[square] = place
+        }
+        return Array(shown.values)
+    }
+
+    private func candidates(_ tile: Tile, _ zoom: Int) -> [Place] {
+        let shift = Self.cellZoom - zoom
+        if shift <= 0 { return (cells[Tile(x: tile.x >> -shift, y: tile.y >> -shift)] ?? []).map { places[$0] } }
+        return cells.filter { $0.key.x >> shift == tile.x && $0.key.y >> shift == tile.y }.flatMap { $0.value.map { places[$0] } }
+    }
+
     /// The nearest places first. All words of the search must be in the text of the place or in the title of its kind.
     func find(_ kind: PlaceKind? = nil, _ search: String = "", titles: [PlaceKind: String] = [:], from origin: CLLocationCoordinate2D, limit: Int = 100) -> [Hit] {
         let words = search.foldedForSearch.split(whereSeparator: \.isWhitespace).map { Array($0.utf8) }

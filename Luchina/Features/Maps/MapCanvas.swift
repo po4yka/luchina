@@ -48,6 +48,25 @@ struct MapPin: Equatable {
     }
 }
 
+/// Gives the library the places of one tile at a time. All places of a large country at once need 1 GB of memory.
+nonisolated final class PlaceTiles: NSObject, MLNComputedShapeSourceDataSource, Sendable {
+    private let places: PlaceIndex
+    private let language: AppLanguage
+
+    init(places: PlaceIndex, language: AppLanguage) { (self.places, self.language) = (places, language) }
+
+    func featuresInTileAt(x: UInt, y: UInt, zoomLevel: UInt) -> [any MLNShape & MLNFeature] {
+        places.places(tileX: Int(x), y: Int(y), zoom: Int(zoomLevel)).map { Self.feature($0, language) }
+    }
+
+    static func feature(_ place: Place, _ language: AppLanguage) -> MLNPointFeature {
+        let point = MLNPointFeature()
+        point.coordinate = place.coordinate
+        point.attributes = ["id": place.id, "kind": place.kind.rawValue, "name": place.name(language) ?? "", "rank": place.kind.rank]
+        return point
+    }
+}
+
 struct MapCanvas: UIViewRepresentable {
     @Environment(\.appLocale) private var app
     @Environment(\.colorScheme) private var scheme
@@ -100,6 +119,8 @@ struct MapCanvas: UIViewRepresentable {
         private var view: MapCanvas
         private var look: Look
         private var command: MapModel.Command?
+        /// The source of the library has only a weak reference.
+        private var placeTiles: PlaceTiles?
         private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, line: [CLLocationCoordinate2D])?
 
         init(_ view: MapCanvas) {
@@ -153,7 +174,12 @@ struct MapCanvas: UIViewRepresentable {
             for kind in PlaceKind.allCases { style.setImage(Self.icon(kind.symbol, kind.color), forName: kind.rawValue) }
             style.setImage(Self.icon("flag.fill", .systemBlue), forName: "meeting-point")
             style.setImage(Self.icon("flag.checkered", .black), forName: "route-end")
-            (style.source(withIdentifier: "places") as? MLNShapeSource)?.shape = MLNShapeCollectionFeature(shapes: view.area.places.places.map(feature))
+            // This function can run twice for one style, and the library stops the app if a source is there already.
+            if style.source(withIdentifier: "places") == nil {
+                let tiles = PlaceTiles(places: view.area.places, language: view.app.language)
+                placeTiles = tiles
+                style.addSource(MLNComputedShapeSource(identifier: "places", dataSource: tiles, options: [.maximumZoomLevel: PlaceIndex.fullZoom]))
+            }
             shown = nil
             drawPlan(style)
         }
@@ -172,7 +198,7 @@ struct MapCanvas: UIViewRepresentable {
                 })
             }
             if shown == nil || shown?.origin != model.origin { set("origin", Self.shapes(model.origin)) }
-            if shown == nil || shown?.selected != model.selected { set("selected", model.selected.map { [feature($0)] } ?? []) }
+            if shown == nil || shown?.selected != model.selected { set("selected", model.selected.map { [PlaceTiles.feature($0, view.app.language)] } ?? []) }
             if shown == nil || shown?.destination != view.destination || !same(view.line) {
                 var line = view.line
                 let end = view.destination.map { destination in
@@ -187,14 +213,6 @@ struct MapCanvas: UIViewRepresentable {
 
         private func same(_ line: [CLLocationCoordinate2D]) -> Bool {
             shown?.line.elementsEqual(line) { $0.latitude == $1.latitude && $0.longitude == $1.longitude } ?? false
-        }
-
-        private func feature(_ place: Place) -> MLNPointFeature {
-            let point = MLNPointFeature()
-            point.coordinate = place.coordinate
-            point.attributes = ["id": place.id, "kind": place.kind.rawValue, "name": place.name(view.app.language) ?? "",
-                                "rank": PlaceKind.allCases.firstIndex(of: place.kind) ?? 0]
-            return point
         }
 
         private static func shapes(_ origin: MapModel.Origin) -> [MLNShape] {

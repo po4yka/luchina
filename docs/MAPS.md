@@ -50,7 +50,7 @@ The script leaves out places with the access `private` or `no` and places that a
 | Cyprus, zoom 0–15, outline | 56 MB | 0.4 MB | 3,980 |
 | France, zoom 0–15, outline | 5.4 GB | 18 MB | 178,822 |
 
-The app accepts 100,000 places at most (`PlaceIndex.countLimit`), because the map and the search read all of them. The map of France opens, but its list of places shows an error. Do not publish the map of a country with more places before the app has a spatial index. Without zoom 15, the tiles of France need 2.5 GB.
+The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 178,822 places of France need about 160 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
 ### Road tiles
 
@@ -178,8 +178,9 @@ The route engine added at most 20 MB of memory during 700 requests in Andorra, m
 ## Limits
 
 - The search looks at the name, the street and the type of the listed places. It does not find each street or address.
-- The search reads all places. The app refuses a list with more than 100,000 places and tells the user that the list cannot be opened.
+- The search reads all places. The app refuses a list with more than 250,000 places and tells the user that the list cannot be opened.
+- The map gets its places by tile. Below zoom 14, a square of 8 points shows only its most important place, such as a hospital before a shop.
 - A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
-- A search of 100,000 places took less than 0.1 seconds and the first load took 1.5 to 2.5 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
+- A search of the 178,822 places of France took less than 0.1 seconds and the read of the list took 0.8 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

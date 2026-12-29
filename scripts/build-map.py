@@ -29,6 +29,8 @@ KINDS = [
 ]
 WATER = {"water_well": "well", "spring": "spring"}
 DUPLICATE_METERS = 200
+# The app refuses a longer list: PlaceIndex.countLimit.
+MAX_PLACES = 250_000
 MAX_BLOB = 32 << 20
 # The app refuses an archive with a larger packed tile, and it unpacks a tile without a limit.
 MAX_TILE = 2 << 20
@@ -368,6 +370,8 @@ def main():
     lons, lats = zip(*(point for ring in rings for point in ring)) if rings else ((), ())
     box = options.box or (min(lons), min(lats), max(lons), max(lats))
     places = build_places(options.osm, box)
+    if len(places["places"]) > MAX_PLACES:
+        raise SystemExit(f"The app accepts {MAX_PLACES} places at most, and this area has {len(places['places'])}")
     # A failed run leaves no output folder.
     work = options.output.with_name(options.output.name + ".part")
     shutil.rmtree(work, ignore_errors=True)

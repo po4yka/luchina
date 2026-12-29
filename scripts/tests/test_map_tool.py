@@ -180,6 +180,17 @@ class MapToolTests(unittest.TestCase):
             self.assertEqual([len(polygon[0]) for polygon in regions[0]["coordinates"]], [4, 4])
             self.assertEqual({path.name for path in (folder / "files").iterdir()}, {"map.pmtiles", "places.json"})
 
+    def test_the_app_can_open_the_list(self):
+        source = (SCRIPT.parents[1] / "Luchina/Data/Maps.swift").read_text(encoding="utf-8")
+        self.assertIn(f"countLimit = {tool.MAX_PLACES:_}\n", source)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool, "MAX_PLACES", 1), \
+                mock.patch.object(tool, "build_places", return_value={"date": "2026-12-25", "places": [{}, {}]}), \
+                mock.patch.object(tool.shutil, "which", return_value="pmtiles"), \
+                mock.patch("sys.argv", ["", "--osm=a.pbf", "--tiles=b", "--box=1,42,2,43", f"{folder}/files"]):
+            with self.assertRaisesRegex(SystemExit, "1 places at most"):
+                tool.main()
+            self.assertFalse(Path(folder, "files").exists())
+
     def test_the_app_knows_each_kind(self):
         source = (SCRIPT.parents[1] / "Luchina/Data/Maps.swift").read_text(encoding="utf-8")
         kinds = source.split("enum PlaceKind", 1)[1].split("case ", 1)[1].split("\n", 1)[0].split(", ")
