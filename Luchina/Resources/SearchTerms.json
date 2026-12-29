@@ -195,7 +195,10 @@
   },
   "fr": {
    "names": "viol",
-   "terms": "violée agression sexuelle contraception pilule du lendemain VIH"
+   "terms": "violée agression sexuelle contraception pilule du lendemain VIH",
+   "exact": [
+    "viol"
+   ]
   },
   "it": {
    "names": "stupro violenza sessuale",
@@ -1278,40 +1281,67 @@
  },
  "cannot-call-safely": {
   "de": {
-   "names": "stiller Notruf kann nicht sprechen",
-   "terms": "unbemerkt Polizei mithören SMS Chat"
+   "names": "stillerNotruf",
+   "terms": "unbemerkt Polizei mithören SMS Chat stiller Notruf kann sprechen",
+   "exact": [
+    "stiller Notruf kann nicht sprechen"
+   ]
   },
   "en": {
-   "names": "silent emergency call cannot speak",
-   "terms": "overhear quiet text dispatcher police"
+   "names": "silentcall silentemergencycall",
+   "terms": "overhear quiet text dispatcher police",
+   "exact": [
+    "silent emergency call cannot speak"
+   ]
   },
   "es": {
-   "names": "llamada silenciosa no puedo hablar",
-   "terms": "sin voz policía pueden oírme chat"
+   "names": "llamadasilenciosa",
+   "terms": "sin voz policía pueden oírme chat llamada silenciosa puedo hablar",
+   "exact": [
+    "llamada silenciosa no puedo hablar"
+   ]
   },
   "fr": {
-   "names": "appel silencieux impossible de parler",
-   "terms": "discrètement police sans parler entendu SMS"
+   "names": "appelsilencieux",
+   "terms": "discrètement police sans parler entendu SMS appel silencieux impossible",
+   "exact": [
+    "appel silencieux impossible de parler"
+   ]
   },
   "it": {
-   "names": "chiamata silenziosa non posso parlare",
-   "terms": "senza voce polizia sente messaggio chat"
+   "names": "chiamatasilenziosa",
+   "terms": "senza voce polizia sente messaggio chat chiamata silenziosa posso parlare",
+   "exact": [
+    "chiamata silenziosa non posso parlare"
+   ]
   },
   "ka": {
-   "names": "ჩუმი ზარი ვერ ვლაპარაკობ",
-   "terms": "უხმოდ პოლიცია გაიგონებს შეტყობინება ჩატი"
+   "names": "ჩუმიზარი",
+   "terms": "უხმოდ პოლიცია გაიგონებს შეტყობინება ჩატი ჩუმი ზარი ვერ ვლაპარაკობ",
+   "exact": [
+    "ჩუმი ზარი ვერ ვლაპარაკობ"
+   ]
   },
   "pl": {
-   "names": "ciche wezwanie nie mogę mówić",
-   "terms": "policja po cichu usłyszy wiadomość"
+   "names": "cichewezwanie",
+   "terms": "policja po cichu usłyszy wiadomość ciche wezwanie mówić",
+   "exact": [
+    "ciche wezwanie nie mogę mówić"
+   ]
   },
   "ru": {
-   "names": "молчаливый вызов нельзя говорить",
-   "terms": "тихо бесшумно вызвать полицию услышит смс"
+   "names": "молчаливыйвызов",
+   "terms": "тихо бесшумно вызвать полицию услышит смс",
+   "exact": [
+    "молчаливый вызов нельзя говорить"
+   ]
   },
   "uk": {
-   "names": "тихий виклик не можу говорити",
-   "terms": "мовчки викликати поліцію почує смс"
+   "names": "тихийвиклик",
+   "terms": "мовчки викликати поліцію почує смс тихий виклик можу говорити",
+   "exact": [
+    "тихий виклик не можу говорити"
+   ]
   }
  },
  "cannot-evacuate": {
@@ -3961,7 +3991,7 @@
    "terms": "Herzinfarkt Herzanfall Brustschmerzen Brust Druck Angina Kiefer Aspirin Thorax"
   },
   "en": {
-   "names": "heart attack chest pain"
+   "names": "heart attack chest pain chestpain"
   },
   "es": {
    "names": "infarto corazón dolor pecho",
@@ -4257,6 +4287,11 @@
   "uk": {
    "names": "трекер AirTag маячок",
    "terms": "трекер AirTag маячок GPS прихований сумка машина стеження сталкінг"
+  },
+  "ru": {
+   "exact": [
+    "трекер"
+   ]
   }
  },
  "home-fire": {
@@ -5352,7 +5387,7 @@
    "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "names": "fall fell fallen down stairs ladder",
+   "names": "fall fell fallen down stairs ladder floor felldown",
    "terms": "grandma grandpa granny fell down"
   },
   "es": {
@@ -5421,40 +5456,67 @@
  },
  "partner-stalking": {
   "de": {
-   "names": "Stalking Nachstellung Expartner",
-   "terms": "verfolgt lauert wartet ständig Nachrichten"
+   "names": "Stalking Nachstellung",
+   "terms": "verfolgt lauert wartet ständig Nachrichten Expartner",
+   "exact": [
+    "Stalking Nachstellung Expartner"
+   ]
   },
   "en": {
-   "names": "stalking ex partner following",
-   "terms": "repeated unwanted contact waiting outside"
+   "names": "stalking",
+   "terms": "repeated unwanted contact waiting outside",
+   "exact": [
+    "stalking ex partner following"
+   ]
   },
   "es": {
-   "names": "acoso de expareja",
-   "terms": "sigue vigila espera insiste mensajes"
+   "names": "acosodeexpareja",
+   "terms": "sigue vigila espera insiste mensajes acoso expareja",
+   "exact": [
+    "acoso de expareja"
+   ]
   },
   "fr": {
-   "names": "harcèlement par ex partenaire",
-   "terms": "suit surveille attend messages incessants"
+   "names": "partenaireharcèle",
+   "terms": "suit surveille attend messages incessants",
+   "exact": [
+    "harcèlement par ex partenaire"
+   ]
   },
   "it": {
-   "names": "stalking ex partner",
-   "terms": "perseguita pedina aspetta messaggi continui"
+   "names": "stalking",
+   "terms": "perseguita pedina aspetta messaggi continui partner",
+   "exact": [
+    "stalking ex partner"
+   ]
   },
   "ka": {
-   "names": "ყოფილი პარტნიორის დევნა",
-   "terms": "მითვალთვალებს დამყვება მელოდება მწერს"
+   "names": "ყოფილიპარტნიორისდევნა",
+   "terms": "მითვალთვალებს დამყვება მელოდება მწერს ყოფილი პარტნიორის დევნა",
+   "exact": [
+    "ყოფილი პარტნიორის დევნა"
+   ]
   },
   "pl": {
-   "names": "nękanie przez byłego partnera stalking",
-   "terms": "śledzi czeka nachodzi wydzwania"
+   "names": "stalking",
+   "terms": "śledzi czeka nachodzi wydzwania nękanie byłego partnera",
+   "exact": [
+    "nękanie przez byłego partnera stalking"
+   ]
   },
   "ru": {
-   "names": "преследование бывшим сталкинг",
-   "terms": "ходит по пятам караулит поджидает названивает"
+   "names": "сталкинг сталкер",
+   "terms": "ходит по пятам караулит поджидает названивает",
+   "exact": [
+    "преследование бывшим сталкинг"
+   ]
   },
   "uk": {
-   "names": "переслідування колишнім сталкінг",
-   "terms": "ходить слідом чатує підстерігає надзвонює"
+   "names": "переслідуванняколишнімсталкінг",
+   "terms": "ходить слідом чатує підстерігає надзвонює переслідування колишнім сталкінг",
+   "exact": [
+    "переслідування колишнім сталкінг"
+   ]
   }
  },
  "person-in-water": {
@@ -5546,7 +5608,10 @@
    "terms": "ჯაშუშური პროგრამა ტელეფონს აკონტროლებს ტელეფონზე წვდომა შეტყობინებები მდებარეობა"
   },
   "pl": {
-   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja"
+   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja",
+   "exact": [
+    "ktoś czyta moje wiadomości"
+   ]
   },
   "uk": {
    "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
@@ -7019,7 +7084,7 @@
    "terms": "Schlaganfall Gesicht hängt Arm Sprache Lähmung taub Schwäche Hirnschlag Mund schief spricht lallt hängend"
   },
   "en": {
-   "names": "stroke",
+   "names": "stroke facedrooping",
    "terms": "mouth crooked slurred"
   },
   "es": {
@@ -7586,40 +7651,67 @@
  },
  "unsafe-at-home-child": {
   "de": {
-   "names": "Angst zu Hause Eltern schlagen",
-   "terms": "Papa Mama streiten Kind Jugendliche"
+   "names": "Elternschlagensich",
+   "terms": "Papa Mama streiten Kind Jugendliche Angst Hause Eltern schlagen",
+   "exact": [
+    "Angst zu Hause Eltern schlagen"
+   ]
   },
   "en": {
-   "names": "scared at home parents fighting",
-   "terms": "dad hits mom mum afraid kids"
+   "names": "parentsfighting scaredathome",
+   "terms": "hits afraid",
+   "exact": [
+    "scared at home parents fighting"
+   ]
   },
   "es": {
-   "names": "miedo en casa padres pelean",
-   "terms": "papá mamá pega niño adolescente"
+   "names": "padrespelean",
+   "terms": "papá mamá pega niño adolescente miedo casa padres pelean",
+   "exact": [
+    "miedo en casa padres pelean"
+   ]
   },
   "fr": {
-   "names": "peur à la maison parents se battent",
-   "terms": "papa frappe maman enfant ado"
+   "names": "parentssebattent",
+   "terms": "papa frappe maman enfant ado peur maison parents battent",
+   "exact": [
+    "peur à la maison parents se battent"
+   ]
   },
   "it": {
-   "names": "paura a casa genitori litigano",
-   "terms": "papà picchia mamma bambino adolescente"
+   "names": "genitorilitigano",
+   "terms": "papà picchia mamma bambino adolescente paura casa genitori litigano",
+   "exact": [
+    "paura a casa genitori litigano"
+   ]
   },
   "ka": {
-   "names": "სახლში მეშინია მშობლები ჩხუბობენ",
-   "terms": "მამა დედას სცემს ბავშვი მოზარდი"
+   "names": "მშობლებიჩხუბობენ",
+   "terms": "მამა დედას სცემს ბავშვი მოზარდი სახლში მეშინია მშობლები ჩხუბობენ",
+   "exact": [
+    "სახლში მეშინია მშობლები ჩხუბობენ"
+   ]
   },
   "pl": {
-   "names": "boję się w domu rodzice się biją",
-   "terms": "tata bije mamę dziecko nastolatek"
+   "names": "rodzicesiębiją",
+   "terms": "tata bije mamę dziecko nastolatek boję domu rodzice biją",
+   "exact": [
+    "boję się w domu rodzice się biją"
+   ]
   },
   "ru": {
-   "names": "мне страшно дома родители дерутся",
-   "terms": "папа бьёт маму боюсь идти домой"
+   "names": "родителидерутся страшнодома",
+   "terms": "папа бьёт маму боюсь идти домой",
+   "exact": [
+    "мне страшно дома родители дерутся"
+   ]
   },
   "uk": {
-   "names": "мені страшно вдома батьки б'ються",
-   "terms": "тато б'є маму боюся йти додому"
+   "names": "батькибються",
+   "terms": "тато б'є маму боюся йти додому мені страшно вдома батьки б'ються",
+   "exact": [
+    "мені страшно вдома батьки б'ються"
+   ]
   }
  },
  "unsafe-cans": {
@@ -7678,7 +7770,7 @@
    "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют домашнее насилие муж бьет избивает"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
    "terms": "побиття погрожує"
   }
  },
