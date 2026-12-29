@@ -113,6 +113,11 @@ import UIKit
         var place = try #require(Guide.destination("tap-water-notice", in: catalog))
         #expect(place.selecting && place.next == nil && place.previous == nil)
         #expect(place.choices == [1, 2, 6, 8])
+        place.step = 1
+        place.jump(to: 2)
+        #expect(place.step == 1)
+        place.goBack()
+        #expect(place.selecting)
         for branch in [1 ..< 2, 2 ..< 6, 6 ..< 8, 8 ..< 9] {
             let choice = try #require(place.guide.steps[branch.lowerBound].choice)
             for index in branch {
@@ -173,13 +178,13 @@ import UIKit
         let other = try guide("silent-help", "001")
         #expect(uk.steps[1].text.contains("55"))
         #expect(georgia.steps[1].text.contains("GPS"))
-        #expect(other.steps.count + 1 == uk.steps.count)
+        #expect(other.steps.count == uk.steps.count && !other.steps[1].isRegional)
         #expect(!other.steps.contains { $0.text.contains("55") || $0.text.contains("GPS") })
         #expect(!georgia.steps.contains { $0.text.contains("55") })
         let law = try guide("self-defence-law", "001")
         for country in ["GE", "RU", "BY", "UA", "AM", "AZ", "KZ", "UZ", "TJ", "TM", "KG", "DE", "FR", "GB"] {
             let local = try guide("self-defence-law", country)
-            #expect(local.steps.count == law.steps.count + 1)
+            #expect(local.steps.count == law.steps.count && local.steps[1].isRegional && !law.steps[1].isRegional)
             #expect(local.steps.first?.text == law.steps.first?.text)
         }
     }
@@ -188,11 +193,11 @@ import UIKit
         let all = Guide.catalog(AppLocale(language: .russian, region: "GE"), library: library)
         let guide = try #require(all.first { $0.id == "intruder-at-home" })
         #expect(guide.discreet)
-        #expect(guide.steps[2].part != nil)
-        #expect(guide.spokenStep(2).hasPrefix(guide.steps[2].text))
+        #expect(guide.steps[0].shortcuts.contains { $0.step == 2 })
+        #expect(guide.instruction(at: 2).hasPrefix(guide.steps[2].text))
         let scope = try #require(guide.scope)
-        #expect(guide.spokenStep(2).contains(scope))
-        #expect(OpenGuide(guide: guide, step: 2).spoken == guide.spokenStep(2))
+        #expect(guide.instruction(at: 2).contains(scope))
+        #expect(OpenGuide(guide: guide, step: 2).spoken == guide.instruction(at: 2))
         #expect(Guide.destination("silent-help", in: all) == nil)
         let passages = AnswerFinder.steps([guide], AppLocale(language: .russian, region: "GE"))
         #expect(String(passages[2].spoken.characters).contains(scope))
@@ -212,5 +217,71 @@ import UIKit
             #expect(GuideSearch(app, library: hidden).find(query).first?.id == SearchTerms.call)
             #expect(GuideSearch(AppLocale(language: language, region: "001"), library: hidden).find(query).isEmpty)
         }
+    }
+}
+
+@Suite struct NaturalDisasterTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test(arguments: AppLanguage.allCases)
+    func disasterGuidesHaveAnActionAndAStage(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let topics = GuideTopics(Guide.catalog(app, library: library))
+        let added: Set<String> = [
+            "flash-flood", "sinking-car", "avalanche-caught", "debris-flow", "rockfall", "dam-failure", "tornado",
+            "wildfire-outdoors", "lightning-strike", "storm-surge", "dust-storm", "blizzard", "hail",
+            "volcanic-eruption", "volcanic-ash", "drought",
+        ]
+        let guides = topics[.disasters].filter { added.contains($0.id) }
+        #expect(Set(guides.map(\.id)) == added)
+        for guide in guides {
+            let scope = try #require(guide.scope)
+            #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            #expect(guide.instruction(at: 1) == (guide.steps[1].speech ?? guide.steps[1].text))
+            #expect(GuideLibrary.urgentOrder.contains(guide.id) == (guide.urgency == .immediate))
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func regionalInstructionsUseTheCurrentCountry(_ language: AppLanguage) throws {
+        var app = AppLocale(language: .german, region: "KG")
+        app.homeRegion = "GE"
+        app.guideLanguage = language
+        func quake(_ app: AppLocale) throws -> Guide {
+            try #require(Guide.catalog(app, library: library).first { $0.id == "earthquake" })
+        }
+        let local = try quake(app)
+        #expect(local.steps[0].text.contains(language == .english ? "Kyrgyzstan" : "Кыргызстан"))
+        #expect(local.steps[0].isRegional && local.steps[2].isRegional)
+        #expect(local.instruction(at: 0).hasSuffix(local.steps[0].text))
+        app.region = "GE"
+        let georgia = try quake(app)
+        #expect(georgia.steps[0].isRegional && georgia.steps[0].text != local.steps[0].text)
+        app.region = AppLocale.worldwide
+        let other = try quake(app)
+        #expect(!other.steps[0].isRegional && other.steps[0].text != local.steps[0].text)
+    }
+
+    @Test func theReaderCanReturnToTheStepWithTheShortcut() throws {
+        let app = AppLocale(language: .russian, region: "KG")
+        let guide = try #require(Guide.catalog(app, library: library).first { $0.id == "earthquake" })
+        let driver = try #require(guide.steps[0].shortcuts.first { $0.label == "За рулём" })
+        var place = OpenGuide(guide: guide)
+        place.jump(to: driver.step)
+        #expect(place.step == 8)
+        place.step += 1
+        place.goBack()
+        #expect(place.step == 8)
+        place.goBack()
+        #expect(place.step == 0)
+    }
+
+    @Test func relatedGuidesUseOnlyTheCurrentVisibleLibrary() throws {
+        let app = AppLocale(language: .english, region: "GE")
+        let guide = try #require(Guide.catalog(app, library: library).first { $0.id == "car-in-flood" })
+        let link = try #require(guide.steps[0].links.first)
+        #expect(Guide.destination(link, in: Guide.catalog(app, library: library))?.guide.id == "sinking-car")
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        #expect(Guide.destination(link, in: Guide.catalog(app, library: hidden)) == nil)
     }
 }

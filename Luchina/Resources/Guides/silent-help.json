@@ -99,32 +99,6 @@
     },
     {
       "text": {
-        "en": "In Georgia, if you already have the official emergency app, use chat to give your location. Silent SOS needs GPS and sends your location to the emergency centre for police dispatch. Use it only if safe.",
-        "ru": "В Грузии, если у вас уже есть официальное приложение экстренной службы, сообщите место в чате. Тихий сигнал SOS требует GPS и отправляет местоположение в экстренную службу для вызова полиции. Используйте его, только если безопасно."
-      },
-      "support": [
-        {
-          "source": "silent",
-          "passage": "Chat and Silent Alarm – SOS"
-        }
-      ],
-      "region": "GE"
-    },
-    {
-      "text": {
-        "en": "In the UK, call the emergency services from a mobile if safe. Listen. Only if prompted, press {prompt} to reach police. This does not identify your location.",
-        "ru": "В Великобритании, если безопасно, позвоните в экстренную службу с мобильного. Слушайте. Только по подсказке нажмите {prompt} для соединения с полицией. Это не определит ваше местоположение."
-      },
-      "support": [
-        {
-          "source": "ukcall",
-          "passage": "What to do on a mobile phone"
-        }
-      ],
-      "region": "GB"
-    },
-    {
-      "text": {
         "en": "If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
         "ru": "Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
       },
@@ -137,7 +111,49 @@
           "source": "leaving",
           "passage": "Plan for your safety before and after leaving"
         }
-      ]
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia, if you already have the official emergency app, use chat to give your location. Silent SOS needs GPS and sends your location to the emergency centre for police dispatch. Use it only if safe. If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
+            "ru": "В Грузии, если у вас уже есть официальное приложение экстренной службы, сообщите место в чате. Тихий сигнал SOS требует GPS и отправляет местоположение в экстренную службу для вызова полиции. Используйте его, только если безопасно. Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
+          },
+          "support": [
+            {
+              "source": "silent",
+              "passage": "Chat and Silent Alarm – SOS"
+            },
+            {
+              "source": "met",
+              "passage": "Respond to a violent situation and keep your distance"
+            },
+            {
+              "source": "leaving",
+              "passage": "Plan for your safety before and after leaving"
+            }
+          ]
+        },
+        "GB": {
+          "text": {
+            "en": "In the UK, call the emergency services from a mobile if safe. Listen. Only if prompted, press {prompt} to reach police. This does not identify your location. If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
+            "ru": "В Великобритании, если безопасно, позвоните в экстренную службу с мобильного. Слушайте. Только по подсказке нажмите {prompt} для соединения с полицией. Это не определит ваше местоположение. Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
+          },
+          "support": [
+            {
+              "source": "ukcall",
+              "passage": "What to do on a mobile phone"
+            },
+            {
+              "source": "met",
+              "passage": "Respond to a violent situation and keep your distance"
+            },
+            {
+              "source": "leaving",
+              "passage": "Plan for your safety before and after leaving"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
