@@ -80,6 +80,8 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
+    let callWarning: [String: String]?
     let symbol: String
     let license: String
     let updated: String
@@ -87,7 +89,6 @@ struct GuideDocument: Decodable {
     let values: [String: Value]
     let title: [String: String]
     let scope: [String: String]?
-    let callWarning: [String: String]?
     let terms: [String: String]
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
@@ -106,11 +107,16 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+        if let callWarning, format == 1 {
+            guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
+                callWarning[language.rawValue]?.trimmed.isEmpty == false
+            }) else { return false }
+        }
         let anchors = steps.compactMap(\.anchor)
         let choices = steps.indices.filter { steps[$0].choice != nil }
         guard Set(anchors).count == anchors.count,
               choices.isEmpty || (format == 1 && choices.first == 1 && choices.count > 1) else { return false }
-        if let callWarning, format != 2 || !readable(callWarning) { return false }
+        if let callWarning, format == 2, discreet == true || !medical || !readable(callWarning) { return false }
         var reachable: Set = [0]
         for (index, step) in steps.enumerated() {
             guard reachable.contains(index), valid(step, at: index) else { return false }
@@ -273,15 +279,16 @@ struct GuideLibrary {
         "flash-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
         "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "crash-occupant",
-        "hot-car", "building-explosion", "chemical-release", "chemical-decontamination", "hazardous-spill",
+        "hot-car", "building-explosion", "chemical-decontamination", "hazardous-spill",
         "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
         "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
+        "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]

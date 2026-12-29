@@ -1,30 +1,84 @@
 {
-  "format": 2,
+  "format": 1,
   "id": "chemical-release",
-  "version": 2,
+  "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "aqi.high",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "cdcact": {
+    "response": {
       "title": "What to Do in a Chemical Emergency",
-      "publisher": "CDC",
+      "publisher": "US CDC",
       "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
       "region": "US",
       "published": "2026-07-22",
       "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
+      "license": "US public domain"
     },
-    "cdcwash": {
-      "title": "About Getting Chemicals Off Your Body",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+    "ammonia": {
+      "title": "Ammonia",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ammonia.html",
       "region": "US",
-      "published": "2026-07-22",
+      "published": "2026-06-11",
       "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
+      "license": "US public domain"
+    },
+    "chlorine": {
+      "title": "Chlorine",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html",
+      "region": "US",
+      "published": "2026-06-11",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "shelter": {
+      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "region": "US",
+      "published": "2026-06-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "city": {
+      "title": "Chemical, Biological, Radiological and Nuclear Attacks",
+      "publisher": "City of Raleigh Fire Department",
+      "url": "https://raleighnc.gov/fire/services/ready-raleigh-guide-emergency-preparedness/chemical-biological-radiological-and",
+      "region": "US",
+      "published": "2026-11-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "georgia": {
+      "title": "Useful Tips",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=3216",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloth": {
+      "title": "Respirators and Mask Types and Performance",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/niosh/ppe/php/community-respirators-masks/types-of-respirators-and-masks.html",
+      "region": "US",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "eye": {
       "title": "Eye injuries",
@@ -35,41 +89,14 @@
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "plant": {
-      "title": "Chemical Emergency",
-      "publisher": "Charleston County LEPC",
-      "url": "https://lepc.charlestoncounty.gov/chemical_emergency.php",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "cdcradstay": {
-      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+    "clean": {
+      "title": "About Getting Chemicals Off Your Body",
       "publisher": "US CDC",
-      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
       "region": "US",
-      "published": "2026-06-17",
+      "published": "2026-07-22",
       "checked": "2026-12-29",
       "license": "US public domain"
-    },
-    "masshaz": {
-      "title": "Hazardous Materials Incident Safety Tips",
-      "publisher": "Massachusetts Emergency Management Agency",
-      "url": "https://www.mass.gov/info-details/hazardous-materials-incident-safety-tips",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "damper": {
-      "title": "Fireplace, Wood Stove, and Chimney Safety",
-      "publisher": "Massachusetts Department of Fire Services",
-      "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
-      "region": "US",
-      "published": "2026-12-26",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
     },
     "acid": {
       "title": "Acid and chemical burns",
@@ -80,333 +107,368 @@
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "chlorine": {
-      "title": "Chlorine",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html",
+    "evacuate": {
+      "title": "What to Do to Evacuate in a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/evacuation.html",
       "region": "US",
-      "published": "2026-06-11",
+      "published": "2026-06-10",
       "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "poison": {
-      "title": "Poisoning",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/poisoning/",
-      "region": "GB",
-      "published": "2025-06-12",
-      "checked": "2026-12-29",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "eye": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "eye",
+      "quote": "run lots of water over your eyeball for at least 20 minutes"
+    },
+    "rinse": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
+    "mist": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "Flush your eyes for 10 to 15 minutes"
+    },
+    "mist-end": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "Flush your eyes for 10 to 15 minutes"
+    },
+    "wash": {
+      "amount": 2,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "with lukewarm water and mild soap for at least 2 to 3 minutes"
+    },
+    "wash-end": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "with lukewarm water and mild soap for at least 2 to 3 minutes"
+    }
+  },
   "title": {
     "en": "Chemical danger outside",
-    "ru": "Химическая авария"
+    "ru": "Химическая авария снаружи"
   },
   "scope": {
-    "en": "A chemical release outdoors, indoors or during travel. Follow official alerts for this substance.",
-    "ru": "Выброс на улице, внутри здания или в пути. Следуйте официальным указаниям для этого вещества."
+    "en": "For a chemical leak outdoors, even if you are inside.",
+    "ru": "Если выброс произошёл на улице, даже когда вы в здании."
   },
   "terms": {
-    "en": "chemical gas leak toxic cloud shelter in place accident plant ammonia chlorine",
-    "ru": "химическая авария ядовитый газ облако хлор аммиак выброс завод герметизация"
+    "en": "chemical gas leak outdoors toxic cloud shelter in place accident plant ammonia chlorine train tanker",
+    "ru": "химическая авария на улице ядовитый газ облако хлор аммиак выброс завод цистерна герметизация"
   },
   "steps": [
     {
       "text": {
-        "en": "Exposed? Get to clean air without crossing the cloud. Rinse splashed eyes now and remove contamination. For breathing trouble call emergency services immediately. If the source is outside and you are safe inside, stay in and check alerts. Follow shelter or evacuation orders.",
-        "ru": "Подверглись воздействию? Уйдите к чистому воздуху, не пересекая облако. Сразу промывайте пострадавшие глаза и удалите загрязнение. При одышке срочно вызовите помощь. Если источник снаружи и в здании безопасно, оставайтесь внутри, проверьте оповещения. Следуйте командам об укрытии или эвакуации."
+        "en": "Follow local alerts to shelter or evacuate. Stay out of the cloud. For confirmed outdoor chlorine or ammonia, shelter indoors now. Shut windows and stop ventilation. If you cannot enter or are outside during another release, walk quickly away into clean air. If possible, keep the wind blowing from you towards the source. Avoid spills. Do not run. Cloth masks cannot stop gases.",
+        "ru": "Следуйте указаниям служб об укрытии или эвакуации. Не выходите в облако. Если точно известно, что снаружи выброс хлора или аммиака, сразу укройтесь в здании. Закройте окна и выключите вентиляцию. Если войти нельзя или вы на улице при другом выбросе, быстро уходите на чистый воздух. По возможности держитесь там, где ветер дует от вас к источнику. Обходите разливы. Не бегите. Тканевая маска не защитит от газов."
       },
       "support": [
         {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
+          "source": "response",
+          "passage": "When to evacuate or shelter in place"
         },
         {
-          "source": "cdcwash",
-          "passage": "Remove clothing, wash and get help"
+          "source": "ammonia",
+          "passage": "What to do if you are exposed — Get away"
         },
-        {
-          "source": "eye",
-          "passage": "Chemicals in the eye"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        }
-      ],
-      "links": [
-        "chemical-decontamination",
-        "industrial-incident"
-      ],
-      "choices": [
-        {
-          "label": {
-            "en": "On skin, eyes or clothes",
-            "ru": "На коже, в глазах или на одежде"
-          },
-          "step": 10
-        },
-        {
-          "label": {
-            "en": "Outdoors",
-            "ru": "Я на улице"
-          },
-          "step": 2
-        },
-        {
-          "label": {
-            "en": "Release inside my building",
-            "ru": "Источник внутри здания"
-          },
-          "step": 3
-        },
-        {
-          "label": {
-            "en": "In a car",
-            "ru": "Я в машине"
-          },
-          "step": 4
-        },
-        {
-          "label": {
-            "en": "Sheltering from an outside release",
-            "ru": "Укрываюсь от выброса снаружи"
-          },
-          "step": 5
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Outside, move upwind if possible, away from the source. If you cannot leave the area safely, shelter in a nearby safe building, close doors and windows and stop outside air intake. Follow alerts. Get medical help for exposure.",
-        "ru": "На улице удаляйтесь по возможности против ветра. Если безопасно покинуть район нельзя, укройтесь в ближайшем безопасном здании, закройте окна и двери, отключите приток наружного воздуха. Следите за оповещениями. При контакте обратитесь за медицинской помощью."
-      },
-      "support": [
-        {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        }
-      ],
-      "links": [
-        "chemical-decontamination"
-      ],
-      "end": true
-    },
-    {
-      "text": {
-        "en": "Source indoors and you were exposed? Get outside to fresh air by a safe route. If the exit is unsafe, move as far from the release as possible, close the door and call for help. If unexposed, stay clear and follow official instructions.",
-        "ru": "Источник внутри и вы подверглись воздействию? Выйдите на свежий воздух безопасным путём. Если выход опасен, удалитесь от источника как можно дальше, закройте дверь и вызовите помощь. Если не подверглись воздействию, держитесь в стороне и следуйте указаниям служб."
-      },
-      "support": [
-        {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
-        },
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        }
-      ],
-      "links": [
-        "chemical-decontamination"
-      ]
-    },
-    {
-      "text": {
-        "en": "In a car, close windows and stop ventilation and air conditioning. A vehicle is a poor shelter. If told to shelter, get inside a safe building as soon as you can without crossing the release. If told to evacuate, use the designated route.",
-        "ru": "В машине закройте окна, выключите вентиляцию и кондиционер. Машина плохо защищает. Если велено укрыться, как можно скорее зайдите в безопасное здание, не пересекая зону выброса. При эвакуации следуйте указанным маршрутом."
-      },
-      "support": [
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        },
-        {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
-        },
-        {
-          "source": "masshaz",
-          "passage": "If you are in a vehicle and sheltering in place"
-        }
-      ],
-      "links": [
-        "chemical-decontamination"
-      ],
-      "end": true
-    },
-    {
-      "text": {
-        "en": "If sheltering from an outside release, bring in household members and pets nearby if safe. Close and lock doors and windows. Do not leave to collect children from school.",
-        "ru": "Если укрываетесь от выброса снаружи, по возможности безопасно заведите внутрь близких и животных, которые рядом. Закройте и заприте двери и окна. Не выходите за детьми в школу."
-      },
-      "support": [
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stop fans, extractors, air conditioning and outside air intake. Close vents. Close a fireplace damper only after the fire is out and all embers are cold. Otherwise keep it open to prevent poisoning.",
-        "ru": "Выключите вентиляторы, вытяжки, кондиционер и приток наружного воздуха. Закройте вентиляционные решётки. Заслонку камина закрывайте только после угасания огня и полного остывания углей. До этого оставьте её открытой во избежание отравления."
-      },
-      "support": [
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        },
-        {
-          "source": "damper",
-          "passage": "Keep the damper open until embers are cold"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Take your phone, water and medicines to an interior room with few or no windows. Use the level advised by officials. Shut the door.",
-        "ru": "Возьмите телефон, воду и лекарства. Перейдите во внутреннюю комнату без окон или с минимумом окон на этаже, который рекомендуют службы. Закройте дверь."
-      },
-      "support": [
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If officials advise it, seal the gaps at the door, windows and vents with tape and plastic sheeting, or with wet towels.",
-        "ru": "Если так советуют власти, заделайте щели у двери, окон и вентиляции скотчем и плёнкой или мокрыми полотенцами."
-      },
-      "support": [
-        {
-          "source": "cdcradstay",
-          "passage": "Prepare your space"
-        },
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Monitor official alerts. If air inside becomes unsafe, seek emergency help. Do not eat or drink anything that may be contaminated. Stay sheltered until officials give the all-clear or direct evacuation.",
-        "ru": "Следите за оповещениями. Если воздух внутри стал опасным, вызовите помощь. Не ешьте и не пейте ничего, что могло загрязниться. Оставайтесь в укрытии до отбоя угрозы или команды на эвакуацию."
-      },
-      "support": [
-        {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
-        },
-        {
-          "source": "cdcradstay",
-          "passage": "When and how to shelter in place"
-        },
-        {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
-        }
-      ],
-      "end": true
-    },
-    {
-      "text": {
-        "en": "Rinse affected eyes immediately. Protect your hands. Brush off dry chemicals before rinsing skin. Remove contaminated clothing, cutting it off rather than pulling it over the head. Wash the whole body and hair gently with mild soap and lukewarm water. Get medical help.",
-        "ru": "Сразу промывайте пострадавшие глаза. Защитите руки. Перед промыванием кожи смахните сухой химикат. Снимите загрязнённую одежду. То, что снимается через голову, разрежьте. Осторожно вымойте всё тело и волосы мягким мылом и чуть тёплой водой. Обратитесь за медицинской помощью."
-      },
-      "support": [
-        {
-          "source": "cdcwash",
-          "passage": "Remove clothing, wash and get help"
-        },
-        {
-          "source": "acid",
-          "passage": "First aid for chemical burns"
-        },
-        {
-          "source": "eye",
-          "passage": "Chemicals in the eye"
-        }
-      ],
-      "links": [
-        "chemical-decontamination",
-        "eye-injury",
-        "burns"
-      ]
-    },
-    {
-      "text": {
-        "en": "Remove contact lenses without delaying rinsing. Do not reuse them. Wash glasses before wearing them again. Seal contaminated items in two bags, one inside the other, away from people and pets. Tell responders where they are.",
-        "ru": "Снимите линзы, не откладывая промывание. Не используйте их снова. Вымойте очки перед повторным использованием. Загрязнённые вещи закройте в двух пакетах один внутри другого. Уберите подальше от людей и животных. Укажите спасателям, где пакеты."
-      },
-      "support": [
-        {
-          "source": "cdcwash",
-          "passage": "Remove clothing, wash and get help"
-        },
-        {
-          "source": "eye",
-          "passage": "Chemicals in the eye"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Watch for breathing problems, nausea or burning in the eyes, nose or throat, for example after chlorine exposure. Symptoms can be delayed. Get medical help after exposure even if you feel well. For severe symptoms call emergency services now.",
-        "ru": "После воздействия, например хлора, возможны одышка, тошнота, жжение в глазах, носу или горле. Симптомы могут запаздывать. После контакта обратитесь за медицинской помощью даже при хорошем самочувствии. При тяжёлых симптомах срочно вызовите экстренные службы."
-      },
-      "support": [
         {
           "source": "chlorine",
-          "passage": "Signs and symptoms of exposure"
+          "passage": "What to do if you are exposed — Get away"
         },
         {
-          "source": "cdcact",
-          "passage": "Get away, get the chemical off your body, get help"
+          "source": "shelter",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "response",
+          "passage": "Get away — Outside"
+        },
+        {
+          "source": "city",
+          "passage": "During a chemical emergency"
+        },
+        {
+          "source": "georgia",
+          "passage": "Chemical Hazards — When moving in a contaminated environment"
+        },
+        {
+          "source": "cloth",
+          "passage": "Cloth masks"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you may have been exposed, have trouble breathing or cannot see normally, call the emergency number from safety now. Burning eyes, nose or throat, nausea or loss of coordination can be warning signs. Do not wait for symptoms.",
+        "ru": "При возможном контакте с веществом, одышке или нарушении зрения сразу звоните в экстренную службу из безопасного места. Возможны жжение в глазах, носу или горле, тошнота и нарушение координации. Не ждите симптомов."
+      },
+      "support": [
+        {
+          "source": "city",
+          "passage": "Chemical agents"
         },
         {
           "source": "poison",
-          "passage": "If you think someone has been poisoned"
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "response",
+          "passage": "Get help"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
         }
-      ],
-      "links": [
-        "poisoning"
       ]
     },
     {
       "text": {
-        "en": "If you shelter indoors, do not go outside, not even to help, until officials say that it is safe. If you left the area, do not go back before that.",
-        "ru": "Если вы укрылись в помещении, не выходите на улицу, даже чтобы помочь, пока власти не скажут, что это безопасно. Если вы ушли из опасной зоны, до этого не возвращайтесь."
+        "en": "If a chemical got in the eye, hold it open. Rinse now with a gentle flow of clean water for at least {eye} minutes. For a strong chemical, keep rinsing until help arrives. Start the skin steps below immediately too, during eye rinsing if possible. Wash hands and remove glasses and contact lenses. For burning or vision changes from fumes alone, follow the clothing and skin precautions below first, then rinse eyes for {mist} to {mist-end} minutes. If you cannot undress, rinse eyes now. Do not reuse lenses or use eye drops.",
+        "ru": "Если в глаз попало вещество, держите глаз открытым. Сразу промывайте слабой струёй чистой воды не меньше {eye} минут. При сильнодействующем веществе продолжайте до прибытия помощи. Сразу начните очищать и кожу, как описано дальше. По возможности делайте это, пока промываете глаза. Вымойте руки и снимите очки и контактные линзы. При жжении или нарушении зрения только от паров сначала выполните следующие указания по снятию одежды и мытью кожи, затем промывайте глаза от {mist} до {mist-end} минут. Если раздеться нельзя, сразу промывайте глаза. Не надевайте линзы снова и не используйте капли."
       },
       "support": [
         {
-          "source": "cdcradstay",
-          "passage": "Next steps"
+          "source": "eye",
+          "passage": "How to wash your eye"
         },
         {
-          "source": "plant",
-          "passage": "Shelter, school and evacuation"
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "city",
+          "passage": "After a chemical emergency"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Take your clothes off"
+        },
+        {
+          "source": "response",
+          "passage": "Get the chemical off your body"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use gloves if possible. Blot liquid on skin and hair with a damp cloth. Do not rub. Thaw clothing frozen to skin by chlorine with plenty of lukewarm water before removal. Remove jewellery, accessories and as much clothing as possible, even if it looks clean. Cut off anything that goes over the head. Brush dry chemicals off skin. For chlorine with responders present, leave dirty items, report their location and move away. Otherwise protect hands and seal items in a plastic bag inside another sealed bag. Keep them out of household waste. Do not delay rinsing to bag items. Rinse burns with cool or lukewarm running water alone for about {rinse} hour. Wash other skin and hair at the same time if possible. Burns need hospital care.",
+        "ru": "По возможности наденьте перчатки. Промокните жидкость на коже и волосах влажной тканью. Не трите. Примёрзшую из-за хлора ткань сначала отогрейте большим количеством чуть тёплой воды. Снимите украшения, аксессуары и как можно больше одежды, даже если она кажется чистой. Разрежьте то, что снимается через голову. Смахните сухие химикаты с кожи. При выбросе хлора, если рядом спасатели, оставьте вещи на месте, сообщите о них и отойдите. Иначе защитите руки и запечатайте вещи в пакете, затем в другом. Не выбрасывайте с бытовым мусором. Не откладывайте промывание ради упаковки. Промывайте ожоги только прохладной или чуть тёплой проточной водой около {rinse} часа. По возможности одновременно мойте остальную кожу и волосы. При ожоге нужно лечение в больнице."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        },
+        {
+          "source": "acid",
+          "passage": "Treatment for acid and chemical burns"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Take your clothes off"
+        },
+        {
+          "source": "response",
+          "passage": "Get the chemical off your body"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get clean"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Clear the dirty items"
+        },
+        {
+          "source": "clean",
+          "passage": "Throw the clothes away"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash other skin and hair now with lukewarm water and mild soap for at least {wash} to {wash-end} minutes. Do not scrub. Keep runoff out of eyes, nose and mouth and off burns. After washing, dry off and put on clean clothes. Keep rinsing if you open the card “Chemical on a person”.",
+        "ru": "Сразу вымойте остальную кожу и волосы чуть тёплой водой с мягким мылом. Мойтесь от {wash} до {wash-end} минут или дольше. Не трите. Берегите глаза, нос, рот и ожоги от мыльной воды. После мытья вытритесь и наденьте чистую одежду. Если откроете карточку «Химическое вещество попало на человека», продолжайте промывание."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Clear the dirty items"
+        },
+        {
+          "source": "clean",
+          "passage": "Throw the clothes away"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Upwind, the wind blows from you towards the source. Keep away from the release. In a contaminated area, move quickly without running or raising dust. Do not touch surfaces or step in spills or powder. Cloth masks do not protect you from gases or vapours.",
+        "ru": "С наветренной стороны ветер дует от вас к месту выброса. Не приближайтесь к нему. В загрязнённой зоне идите быстро, но не бегите и не поднимайте пыль. Не касайтесь поверхностей, не наступайте на разливы или порошок. Тканевая маска не защитит от газов или паров."
+      },
+      "support": [
+        {
+          "source": "response",
+          "passage": "Get away — Outside"
+        },
+        {
+          "source": "georgia",
+          "passage": "Chemical Hazards — When moving in a contaminated environment"
+        },
+        {
+          "source": "cloth",
+          "passage": "Cloth masks"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check radio or phone alerts. If told to leave, take the designated route. If ready, take medicines, your emergency kit and pets with you. Wear long sleeves, trousers and closed shoes if possible. If told to shelter while outdoors, use the nearest recommended shelter. Gas can get into a vehicle.",
+        "ru": "Следите за оповещениями по радио или телефону. При эвакуации идите указанным маршрутом. Если всё под рукой, возьмите лекарства, тревожный чемоданчик и питомцев. По возможности наденьте одежду с длинными рукавами, брюки и закрытую обувь. Если на улице велят укрыться, идите в ближайшее рекомендованное укрытие. В машину может проникнуть газ."
+      },
+      "support": [
+        {
+          "source": "response",
+          "passage": "When to evacuate or shelter in place"
+        },
+        {
+          "source": "evacuate",
+          "passage": "Evacuate — If you are home"
+        },
+        {
+          "source": "shelter",
+          "passage": "Find a place to shelter if you are not home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When sheltering at home, keep family and pets inside. Close and lock doors and windows. Turn off fans, ventilation, air conditioning and forced-air heating. Close the fireplace damper.",
+        "ru": "Если укрываетесь дома, оставайтесь внутри с близкими и питомцами. Закройте и заприте двери и окна. Выключите вентиляторы, вентиляцию, кондиционер и воздушное отопление. Закройте заслонку камина."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "ammonia",
+          "passage": "What to do if you are exposed — Get away"
+        },
+        {
+          "source": "chlorine",
+          "passage": "What to do if you are exposed — Get away"
+        },
+        {
+          "source": "evacuate",
+          "passage": "If you are separated from loved ones"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take your phone, charger, medicines and emergency kit to an inner room with few or no windows. Close the door. Follow local instructions on the floor to use. If trapped, for confirmed chlorine go as high as safely possible, for confirmed ammonia as low as safely possible. Do not guess the gas. Without specific instructions or a known gas, CDC recommends the highest safe room.",
+        "ru": "Возьмите телефон, зарядку, лекарства и тревожный чемоданчик во внутреннюю комнату без окон или с минимумом окон. Закройте дверь. Выбирайте этаж по указаниям служб. Если уйти нельзя и вещество точно известно, при хлоре укройтесь как можно выше, при аммиаке как можно ниже, если путь безопасен. Не пытайтесь угадать, какой это газ. Если газ неизвестен и нет особых указаний, по рекомендации служб здравоохранения США выберите самую высокую безопасную комнату."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "response",
+          "passage": "When to evacuate or shelter in place"
+        },
+        {
+          "source": "ammonia",
+          "passage": "What to do if you are exposed — Get away"
+        },
+        {
+          "source": "chlorine",
+          "passage": "What to do if you are exposed — Get away"
+        },
+        {
+          "source": "city",
+          "passage": "During a chemical emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seal the door, vents, exhaust openings and any window air conditioner with tape and plastic sheeting. Cover windows with plastic sheeting and tape. If supplies are missing, use towels or clothes in vents and under the door.",
+        "ru": "Заклейте щели у двери, вентиляционные и вытяжные отверстия и оконный кондиционер плёнкой и скотчем. Закрепите плёнку на окнах скотчем. Если материалов нет, закройте вентиляцию и щель под дверью полотенцами или одеждой."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Prepare your space"
+        },
+        {
+          "source": "shelter",
+          "passage": "Step 5: Practice sealing your space"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in shelter until the authorities say to leave. Do not go to a school or back for family or pets until the emergency services say it is safe. Use your family contact plan.",
+        "ru": "Оставайтесь в укрытии до указания властей выйти. Не идите в школу за детьми и не возвращайтесь за близкими или питомцами, пока службы не скажут, что это безопасно. Используйте семейный план связи."
+      },
+      "support": [
+        {
+          "source": "evacuate",
+          "passage": "If you are separated from loved ones"
+        },
+        {
+          "source": "evacuate",
+          "passage": "Going back home"
+        },
+        {
+          "source": "shelter",
+          "passage": "Next steps"
         }
       ]
     }

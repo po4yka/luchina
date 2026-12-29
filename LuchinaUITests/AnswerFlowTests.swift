@@ -44,7 +44,7 @@ final class AnswerFlowTests: XCTestCase {
         server.publish(TestPackage(id: "book.valley", type: "book", files: ["book.zim": book], changes: ["name": ["en": "Valley handbook"], "languages": ["en"]]))
         server.publish(TestPackage(id: "model.test", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Stand-in model"], "memory": 1]))
         server.publish(TestPackage(id: "model.large", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Large model"], "memory": 64]))
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1]}]}"#.utf8)
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[2]}]}"#.utf8)
         server.publish(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list]))
         server.hold("/guides/1/withdrawals.json", 1)
         launch("en-001", ["-packageTest", "answers-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])

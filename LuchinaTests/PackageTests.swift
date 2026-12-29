@@ -390,15 +390,15 @@ private let part = "tiles/a.bin"
 
     @Test func `a signed withdrawal stays in effect offline`() async throws {
         let test = try Fixture()
-        #expect(guides(test)["meeting-point"] == 1)
+        #expect(guides(test)["meeting-point"] == 2)
         let revision = test.store.guideRevision
-        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [1])]))
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [2])]))
         #expect(test.store.guideRevision > revision)
         test.server.stop()
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)
-        #expect(guides(test)["share-status"] == 1)
-        #expect(library(test).withdrawals.contains("meeting-point", 1) && !library(test).withdrawals.contains("meeting-point", 2))
+        #expect(guides(test)["share-status"] == 2)
+        #expect(library(test).withdrawals.contains("meeting-point", 2) && !library(test).withdrawals.contains("meeting-point", 3))
         await test.store.remove("guides").value
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)
@@ -409,8 +409,8 @@ private let part = "tiles/a.bin"
 
     @Test func `an older or empty list removes no withdrawal`() async throws {
         let test = try Fixture()
-        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [1])]))
-        try await test.install(TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": list("share-status", [1])]))
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [2])]))
+        try await test.install(TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": list("share-status", [2])]))
         #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == nil)
         // A later list without these entries, after the removal of the package.
         await test.store.remove("guides").value
@@ -430,7 +430,7 @@ private let part = "tiles/a.bin"
         func update(_ id: String) throws -> Data {
             let file = try #require(GuideLibrary.bundledFiles[id])
             var guide = try #require(JSONSerialization.jsonObject(with: file) as? [String: Any])
-            guide["version"] = 2
+            guide["version"] = 3
             return try JSONSerialization.data(withJSONObject: guide)
         }
         let corrected = try update("meeting-point")
@@ -440,12 +440,12 @@ private let part = "tiles/a.bin"
             "decision": ["result": "approved", "by": "owner", "content": code],
         ] as [String: Any])
         try await test.install(TestPackage(id: "guides", type: "guides", files: [
-            "withdrawals.json": list("meeting-point", [1]), "Guides/meeting-point.json": corrected, "Reviews/meeting-point.json": review,
+            "withdrawals.json": list("meeting-point", [2]), "Guides/meeting-point.json": corrected, "Reviews/meeting-point.json": review,
             "Guides/burns.json": update("burns"), "Reviews/burns.json": review,
         ]))
-        #expect(guides(test)["meeting-point"] == 2)
+        #expect(guides(test)["meeting-point"] == 3)
         // The bundled record does not cover the new text, and the record in the package is for another text.
-        #expect(guides(test)["burns"] != 2)
+        #expect(guides(test)["burns"] != 3)
         // The app checks the hash of a guide file each time.
         try Data("{}".utf8).write(to: #require(test.store.installed["guides"]?.url("Guides/meeting-point.json")))
         #expect(guides(test)["meeting-point"] == nil)
@@ -517,7 +517,7 @@ private let part = "tiles/a.bin"
         try JSONDecoder().decode(SignedPackage.self, from: JSONEncoder().encode(package.signed()))
     }
 
-    private func withdrawals(_ id: String) -> Data { Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8) }
+    private func withdrawals(_ id: String) -> Data { Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[2]}]}"#.utf8) }
 
     private func library(_ test: Fixture?) -> GuideLibrary {
         GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
@@ -586,10 +586,10 @@ private let part = "tiles/a.bin"
         let test = try Fixture()
         let bundled = try #require(GuideLibrary.bundledFiles["meeting-point"])
         var guide = try #require(JSONSerialization.jsonObject(with: bundled) as? [String: Any])
-        guide["version"] = 2
+        guide["version"] = 3
         let file = try JSONSerialization.data(withJSONObject: guide)
         try await test.install(TestPackage(id: "guides", type: "guides", files: ["Guides/meeting-point.json": file]))
-        #expect(library(test).guides.first { $0.id == "meeting-point" }?.version == 1)
+        #expect(library(test).guides.first { $0.id == "meeting-point" }?.version == 2)
     }
 
     @Test func `a download continues after an interrupted cancel removed the folders`() async throws {
