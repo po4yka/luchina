@@ -1,5 +1,5 @@
 {
-  "content": "fa2176b6b824caa1",
+  "content": "0cb91bd5eb723ea7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -405,6 +405,23 @@
         {
           "text": "Scope, both, low: The card omits considering earthquake insurance, which appears in both the Kyrgyz and US preparation guidance.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c9f705e49c4b5b64",
+      "findings": [
+        {
+          "text": "Steps 2–3 (EN/RU, cdceq, cdceqduring): Use an interior wall only when no shelter is nearby. Practise holding onto the shelter, or protecting the head and neck without shelter, until shaking stops. Russian 'держаться за опору' can suggest grabbing an unrelated support.",
+          "resolution": "An inside wall is now a fallback. The rehearsal includes protection with and without furniture."
+        },
+        {
+          "text": "Steps 1 and 3 (EN/RU, cdceqduring): Include an alternative drill for people unable to get down: sit or remain seated and protect the head and neck. The current drill only describes getting onto hands and knees.",
+          "resolution": "Added a seated option as in CDC guidance and a separate local rehearsal in Kyrgyzstan."
         }
       ]
     }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "nwstsnow": {
       "title": "During a Tsunami",
@@ -14,7 +14,7 @@
       "url": "https://www.weather.gov/safety/tsunami-during",
       "region": "US",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "eqready": {
@@ -23,7 +23,7 @@
       "url": "https://www.ready.gov/earthquakes",
       "region": "US",
       "published": "2026-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "tsunamiready": {
@@ -41,7 +41,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdceqafter": {
@@ -50,7 +50,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "explosions": {
@@ -59,7 +59,7 @@
       "url": "https://www.ready.gov/explosions",
       "region": "US",
       "published": "2025-07-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "outageko": {
@@ -68,8 +68,26 @@
       "url": "https://www.ready.gov/ko/power-outages",
       "region": "US",
       "published": "2025-10-28",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "gedis": {
+      "title": "Natural Disasters",
+      "publisher": "Emergency Response Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "kgquake": {
+      "title": "Как вести себя при землетрясении",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/kak-vesti-sebya-pri-zemletryasenii",
+      "region": "KG",
+      "published": "2024-01-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -84,6 +102,18 @@
       "unit": "foot",
       "source": "cdceqafter",
       "quote": "at least 20 feet from any window, door, or vent"
+    },
+    "first": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "gedis",
+      "quote": "2-3 hours after the earthquake"
+    },
+    "last": {
+      "amount": 3,
+      "unit": "hour",
+      "source": "gedis",
+      "quote": "2-3 hours after the earthquake"
     }
   },
   "title": {
@@ -101,8 +131,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you are near the sea, on a low coast or in a tsunami zone, go to high ground or as far from the water as possible as soon as you can move safely. Do not wait for a tsunami warning. If you can, walk quickly: a car can get stuck in traffic.",
-        "ru": "Если вы у моря, на низком берегу или в зоне цунами, уходите на возвышенность или как можно дальше от воды, как только сможете безопасно двигаться. Не ждите предупреждения о цунами. Если можете, идите быстрым шагом: машина может застрять в пробке."
+        "en": "If shaking resumes, drop, cover your head and neck and hold on. When safe, leave damaged buildings. Leave beaches and waterfronts after any shaking. On low coasts and in tsunami zones go uphill or inland immediately after strong or long shaking, sea roar or sudden sea-level change.",
+        "ru": "При новых толчках пригнитесь, прикройте голову и шею и держитесь. Когда безопасно, покиньте повреждённое здание. С пляжа и от воды уходите после любых толчков. На низком берегу и в зоне цунами при сильных или долгих толчках, рёве моря или резкой смене уровня воды сразу уходите выше или вглубь суши."
       },
       "support": [
         {
@@ -120,6 +150,105 @@
         {
           "source": "cdceqduring",
           "passage": "If you are near the shore, drop, cover, and hold on until the shaking stops."
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Aftershocks and damaged buildings"
+        },
+        {
+          "source": "nwstsnow",
+          "passage": "Respond to a tsunami warning"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop, Cover, Hold On"
+        }
+      ],
+      "links": [
+        "gas-smell",
+        "trapped-under-rubble",
+        "tsunami"
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "When shaking stops in Georgia, leave for open space. Check the stairs before using them. Avoid buildings and wires. If shaking resumes, protect your head and neck. At the water’s edge move to high ground or inland when safe.",
+            "ru": "В Грузии после толчков выходите на открытое место. Сначала проверьте, цела ли лестница. Отойдите от зданий и проводов. При новых толчках защитите голову и шею. У кромки моря уходите выше или вглубь суши, как только это безопасно."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "After the earthquake"
+            },
+            {
+              "source": "nwstsnow",
+              "passage": "Respond to a tsunami warning"
+            },
+            {
+              "source": "cdceqduring",
+              "passage": "Drop, Cover, Hold On"
+            }
+          ]
+        },
+        "KG": {
+          "text": {
+            "en": "If shaking resumes, follow local advice. Leave a private house or the ground floor. On upper floors stay inside, away from stairs, lifts and glass. Do not shelter under tables or beds. After shaking, avoid damaged buildings and wires.",
+            "ru": "При повторных толчках следуйте местным указаниям. Из частного дома или с первого этажа выйдите на улицу. Выше оставайтесь внутри, подальше от лестниц, лифтов и стекла. Не прячьтесь под столами или кроватями. После толчков избегайте повреждённых зданий и проводов."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            },
+            {
+              "source": "cdceqafter",
+              "passage": "Stay away from damaged buildings"
+            }
+          ]
+        }
+      },
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Damaged building or blocked exit",
+            "ru": "Здание повреждено или выход отрезан"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Shaking again",
+            "ru": "Снова трясёт"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Injuries",
+            "ru": "Есть пострадавшие"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Gas or electricity",
+            "ru": "Газ или электричество"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "People under rubble",
+            "ru": "Люди под завалом"
+          }
+        },
+        {
+          "step": 2,
+          "label": {
+            "en": "When to return to the coast",
+            "ru": "Когда возвращаться к берегу"
+          }
         }
       ]
     },
@@ -137,8 +266,8 @@
     },
     {
       "text": {
-        "en": "If the building is damaged or makes unusual noises, go out and move away from it. Do not go back until officials allow it.",
-        "ru": "Если здание повреждено или в нём слышен необычный шум, выйдите и отойдите подальше. Не возвращайтесь, пока власти не разрешат."
+        "en": "Leave damaged buildings by a safe exit. Avoid damaged stairs. If trapped, call or text your location, tap on a pipe or use a whistle. Do not return without official clearance.",
+        "ru": "Покиньте повреждённое здание безопасным путём. Не пользуйтесь повреждённой лестницей. Если выход отрезан, сообщите своё место звонком или сообщением, стучите по трубе или свистите в свисток. Не возвращайтесь без разрешения властей."
       },
       "support": [
         {
@@ -148,13 +277,58 @@
         {
           "source": "cdceqafter",
           "passage": "Outside the home"
+        },
+        {
+          "source": "gedis",
+          "passage": "After the earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Trapped under rubble"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "If trapped, send a text or bang on a pipe"
         }
-      ]
+      ],
+      "links": [
+        "trapped-under-rubble"
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "Leave damaged buildings via safe exits. Avoid damaged stairs. If trapped, call, text or tap on a pipe. In Georgia avoid re-entry for {first}–{last} hours unless absolutely necessary. Never enter a damaged building without clearance.",
+            "ru": "Выйдите из повреждённого здания безопасным путём. Избегайте повреждённых лестниц. Если выход отрезан, звоните, пишите или стучите по трубе. В Грузии без крайней необходимости не возвращайтесь внутрь {first}–{last} часа. В повреждённое здание не входите без разрешения."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "After an earthquake"
+            },
+            {
+              "source": "eqready",
+              "passage": "After an Earthquake"
+            },
+            {
+              "source": "cdceqafter",
+              "passage": "Outside the home"
+            },
+            {
+              "source": "gedis",
+              "passage": "After the earthquake"
+            },
+            {
+              "source": "cdceqafter",
+              "passage": "Trapped under rubble"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
-        "en": "Expect new shaking. Each time drop to your hands and knees, get under a strong table if one is near, and cover your head and neck until the shaking stops. If you cannot get down, sit and cover your head and neck.",
-        "ru": "Будьте готовы к повторным толчкам. Каждый раз опускайтесь на четвереньки, забирайтесь под прочный стол, если он рядом, и закрывайте голову и шею, пока толчки не закончатся. Если не можете опуститься, сядьте и закройте голову и шею."
+        "en": "During aftershocks follow the local earthquake instructions again. Indoors, if able, get low, protect your head and neck and hold on. In bed use a pillow. In a wheelchair lock the wheels. Outside stay outside. Driving, stop safely and stay in the car.",
+        "ru": "При повторных толчках снова действуйте по местным правилам. В помещении по возможности опуститесь ниже, закройте голову и шею и держитесь за опору. В постели прикройтесь подушкой. В коляске заблокируйте колёса. На улице оставайтесь снаружи. За рулём безопасно остановитесь и оставайтесь в машине."
       },
       "support": [
         {
@@ -172,8 +346,33 @@
         {
           "source": "eqready",
           "passage": "Using a Cane?"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop, Cover, Hold On"
         }
-      ]
+      ],
+      "links": [
+        "earthquake"
+      ],
+      "regional": {
+        "KG": {
+          "text": {
+            "en": "If shaking resumes, follow local advice. Leave a private house or the ground floor. On upper floors stay inside, away from stairs, lifts and glass. Do not shelter under tables or beds. After shaking, avoid damaged buildings and wires.",
+            "ru": "При повторных толчках следуйте местным указаниям. Из частного дома или с первого этажа выйдите на улицу. Выше оставайтесь внутри, подальше от лестниц, лифтов и стекла. Не прячьтесь под столами или кроватями. После толчков избегайте повреждённых зданий и проводов."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            },
+            {
+              "source": "cdceqafter",
+              "passage": "Stay away from damaged buildings"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -209,6 +408,9 @@
           "source": "outageko",
           "passage": "정전 시 가전제품 사용"
         }
+      ],
+      "links": [
+        "gas-smell"
       ]
     },
     {
@@ -241,6 +443,9 @@
           "source": "eqready",
           "passage": "After an Earthquake"
         }
+      ],
+      "links": [
+        "trapped-under-rubble"
       ]
     },
     {
@@ -269,7 +474,24 @@
           "source": "cdceqafter",
           "passage": "Inside the home"
         }
-      ]
+      ],
+      "links": [
+        "tap-water-notice"
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia do not drink tap or well water until sanitary authorities have checked it. Follow local water notices.",
+            "ru": "В Грузии не пейте воду из-под крана или из колодца, пока её не проверит санитарная служба. Следите за местными сообщениями о воде."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "After an earthquake, water inspection"
+            }
+          ]
+        }
+      }
     }
   ]
 }

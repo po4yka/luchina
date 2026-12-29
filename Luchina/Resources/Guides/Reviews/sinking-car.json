@@ -1,0 +1,27 @@
+{
+  "content": "13a794afdf2b2015",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "919ea313863ffcaa",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, glass, driver): Add the immediate fallback for a jammed seat belt: cut it with the escape tool's belt cutter. Include other passengers who need help releasing their restraints.",
+          "resolution": "Added help for other passengers and the belt cutter per Houston Police."
+        },
+        {
+          "text": "Step 2 (EN/RU, driver): Give the no-tool fallback if the window will not open: strike or kick the window at the edge nearest the front of the car. Retain the laminated-glass warning.",
+          "resolution": "Added the window edge fallback from Manitoba, retaining the glass limitation."
+        },
+        {
+          "text": "Step 1 (EN/RU, glass): Direct rescuers to help children up toward the surface as they send them through the window, especially children unable to swim independently.",
+          "resolution": "The instruction now helps children toward the surface."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

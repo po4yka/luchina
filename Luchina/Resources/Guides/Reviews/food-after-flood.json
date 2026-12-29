@@ -1,5 +1,5 @@
 {
-  "content": "e09a77697b11a445",
+  "content": "8cec70a93468999b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 3, both, low: The card uses the stricter rule for any rust or dent, which Ready.gov supports. FDA specifies extensive deep rust or damage severe enough to prevent normal stacking or opening, so the sources differ on this threshold. FDA: deep rust or a dent that stops stacking or opening. Ready.gov: do not eat from dented or corroded cans. The card keeps the stricter Ready.gov rule. The owner decides.",
-          "resolution": null
+          "resolution": "Keep the conservative Ready.gov rejection rule. Only intact packages qualify for the FDA cleaning procedure."
         },
         {
           "text": "Step 4, both, 2 medium: Retort pouches and the commercial production condition were missing.",
@@ -139,7 +139,7 @@
         },
         {
           "text": "Step 3, both, low: The blanket rejection of rusty or dented cans follows Ready.gov, but FDA specifies extensive deep rust or dents severe enough to prevent normal stacking or opening. The card adopts the stricter of two differing source criteria without qualification. Same decision as before: the stricter Ready.gov rule for dented and rusty cans.",
-          "resolution": null
+          "resolution": "Keep the conservative Ready.gov rule for both languages. Do not ask readers to assess the depth of rust or dents."
         },
         {
           "text": "Step 4, 5, both, 2 high, 1 medium, 1 low: Pouches were not washed by name, retort pouch had no example, and immersion was not stated.",
@@ -330,7 +330,7 @@
         },
         {
           "text": "Step 9, both, high: FDA and CDC give different amounts of bleach The step gives no amount; the owner can select one.",
-          "resolution": null
+          "resolution": "Removed the unspecified bleach mixture. The FDA boiling option is for utensils. Food surfaces require product-specific local directions."
         },
         {
           "text": "Step 1, 2, 3, 4, 6, 7, 9, 10, 11, both, 8 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -379,6 +379,14 @@
           "resolution": "No change, the card already covers this. The card for feeding an infant starts with the advice to go on with breast milk."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ac5f9673c586c7a4",
+      "findings": []
     }
   ],
   "decision": null

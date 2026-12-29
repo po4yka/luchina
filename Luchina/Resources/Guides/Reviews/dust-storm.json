@@ -1,0 +1,23 @@
+{
+  "content": "39d228e74bc2b332",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7268c9bdafc8cb10",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, dust): Explicitly tell drivers to avoid entering the storm and pull off when dense dust approaches, before visibility is lost.",
+          "resolution": "Drivers now avoid entering dense dust and pull off before visibility drops."
+        },
+        {
+          "text": "Step 2 (EN/RU, dust, nwswindduring): Replace 'keep the lights on' with 'turn the lights on if off and leave them on while driving.' The current wording assumes they are already on.",
+          "resolution": "The moving instruction now turns lights on explicitly. The stopped instruction remains separate."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

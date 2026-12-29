@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "car.rear.waves.up.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "cdcfloodwater": {
       "title": "Safety Guidelines: Floodwater",
@@ -14,7 +14,7 @@
       "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "beflood": {
@@ -23,7 +23,7 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "lfbflood": {
@@ -32,7 +32,7 @@
       "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
       "region": "GB",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "floodready": {
@@ -43,6 +43,42 @@
       "published": "2026-12-14",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "driver": {
+      "title": "Driver’s Handbook – Vehicle in water",
+      "publisher": "Manitoba Public Insurance",
+      "url": "https://www.mpi.mb.ca/Documents/CompleteHandbook.pdf#page=108",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "glass": {
+      "title": "Turn Around Don’t Drown",
+      "publisher": "Houston Police Department",
+      "url": "https://www.houstontx.gov/police/pdfs/brochures/english/turn_around_dont_drown.pdf#page=2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "floodnow": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "nwsroof": {
+      "title": "Floods",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/pbz/floods",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {},
@@ -61,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "If water covers the road ahead, turn around and find another route. Never drive into it or around a barrier: even shallow fast water can carry a car away.",
-        "ru": "Если дорога впереди под водой, развернитесь и найдите другой путь. Никогда не въезжайте в воду и не объезжайте ограждения: даже неглубокий быстрый поток может унести машину."
+        "en": "Sinking in deep water? Undo your belt, free children and open a side window now. Escape through it, children first. If jammed, use an escape tool on tempered side glass. On the road turn back before floodwater. Never drive around barriers.",
+        "ru": "Тонете на глубине? Отстегните свой ремень, освободите детей и сразу откройте боковое окно. Выбирайтесь через него, дети первыми. Если заклинило, используйте аварийный стеклобой на закалённом боковом стекле. На дороге развернитесь перед водой. Не объезжайте ограждения."
       },
       "support": [
         {
@@ -80,6 +116,44 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "driver",
+          "passage": "Vehicle in water"
+        },
+        {
+          "source": "glass",
+          "passage": "Open a window"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Do not drive around a barricade"
+        }
+      ],
+      "links": [
+        "sinking-car"
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Stopped in water",
+            "ru": "Остановились в воде"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Fast current or water rising inside",
+            "ru": "Быстрое течение или вода поднимается в салоне"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Trapped",
+            "ru": "Не можете выбраться"
+          }
         }
       ]
     },
@@ -97,8 +171,8 @@
     },
     {
       "text": {
-        "en": "If that water does not flow fast and you can reach dry ground safely, get everybody out at once. Never swim. Never walk through fast water.",
-        "ru": "Если эта вода не течёт быстро и до сухого места можно безопасно добраться, сразу выведите всех. Никогда не плывите. Никогда не идите через быстрый поток."
+        "en": "If the car is not sinking and you can step out safely onto dry ground, help everyone out. Do not walk or swim across floodwater.",
+        "ru": "Если машина не тонет и можно безопасно выйти на сухое место, помогите всем выбраться. Не переходите и не переплывайте затопленный участок."
       },
       "support": [
         {
@@ -108,13 +182,17 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Do not walk through flood waters"
         }
       ]
     },
     {
       "text": {
-        "en": "If fast water surrounds the car, or you cannot get to dry ground safely, stay in the car. If water rises inside it, get onto the roof.",
-        "ru": "Если вокруг быстрый поток или до сухого места безопасно не добраться, оставайтесь в машине. Если вода внутри поднимается, выбирайтесь на крышу."
+        "en": "Trapped in fast water in a stopped car? Undo belts and stay inside. If water rises inside, get onto the roof and call for help. If sinking in deep water, escape through a side window now.",
+        "ru": "Стоящую машину окружило быстрое течение? Отстегните ремни и оставайтесь внутри. Если вода поднимается в салоне, выберитесь на крышу и вызовите помощь. Если машина тонет на глубине, сразу выбирайтесь через боковое окно."
       },
       "support": [
         {
@@ -124,18 +202,33 @@
         {
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "driver",
+          "passage": "Vehicle in water"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "If your vehicle is trapped in rapidly moving water"
         }
+      ],
+      "links": [
+        "sinking-car"
       ]
     },
     {
       "text": {
-        "en": "If you cannot leave the car, turn on all lights and hazard lights. Sound the horn and shout for help.",
-        "ru": "Если выйти из машины нельзя, включите все фары и аварийную сигнализацию. Подавайте сигналы гудком и зовите на помощь."
+        "en": "If trapped in a stopped car, undo the belts and call emergency services now. Give your location. Turn on hazard lights and headlights. Shout and sound the horn.",
+        "ru": "Если из остановившейся машины не выбраться, отстегните ремни, сразу вызовите экстренную службу и назовите место. Включите аварийную сигнализацию и фары. Кричите и подавайте звуковой сигнал."
       },
       "support": [
         {
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Trapped by moving water"
         }
       ]
     },

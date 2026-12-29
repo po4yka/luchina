@@ -1,0 +1,31 @@
+{
+  "content": "3151c63336f52a88",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "79342756dcc37299",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU, hit): Reporting bleeding or a suspected fracture before moving the person does not satisfy the CDC instruction. Explicitly say not to move victims who are bleeding or appear to have broken bones.",
+          "resolution": "The move step now explicitly prohibits moving a bleeding person or someone with a suspected fracture."
+        },
+        {
+          "text": "Steps 1 and 3 (EN/RU, rcuk, hit): Check for life-threatening bleeding during the initial assessment. Do not defer bleeding assessment until considering movement.",
+          "resolution": "Added bleeding to the initial assessment and linked the severe bleeding guide."
+        },
+        {
+          "text": "Step 4 (EN/RU, rcuk): Give the recovery-position instruction directly for an unresponsive person breathing normally, with an explicit exception for trauma. The unrestricted link could prompt unsafe movement after a fall.",
+          "resolution": "The instruction now gives the position directly with the trauma exclusion. Removed the unconditional link."
+        },
+        {
+          "text": "Step 4 (EN/RU, hit): Check for other injuries whenever breathing is normal, including in responsive victims. Monitoring breathing alone misses this assessment.",
+          "resolution": "Normal breathing now prompts an injury check regardless of responsiveness."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

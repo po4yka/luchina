@@ -1,0 +1,35 @@
+{
+  "content": "1507395d91773d4e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "021de9aded1b4803",
+      "findings": [
+        {
+          "text": "Step 1 (volcano, ashhealth): Add instructions to monitor changing hazard zones, obey closures and remain indoors until local health officials say it is safe to go outside.",
+          "resolution": "Added monitoring and an official all-clear to the opening."
+        },
+        {
+          "text": "Step 2 (ash): Move rainwater disconnection to a before-ashfall section. The card starts during ashfall, and the excerpt cuts off before specifying what to do with the collection system.",
+          "resolution": "The step now warns against going outside during ashfall for this task."
+        },
+        {
+          "text": "Step 2 (ash): Restore the preparedness quantities of 72 hours of water at one US gallon per person per day and at least 72 hours of non-perishable food. Covering food and water and stocking medicines are unverified in this excerpt.",
+          "resolution": "The USGS supply quantities are for preparation. This guide starts during ashfall and must not encourage a trip for supplies."
+        },
+        {
+          "text": "Step 3 (ashhealth): Specify a NIOSH-approved N95 in both languages. Russian 'респиратор от пыли' is too broad. Explain that a nuisance dust mask is a less protective last resort requiring brief outdoor exposure.",
+          "resolution": "Added the CDC respirator designation, the last-resort limit and the gas warning."
+        },
+        {
+          "text": "Step 4 (ashcar): Specify low-beam headlights and ample windscreen washer fluid. The supplied excerpt does not establish that roads become slippery.",
+          "resolution": "Added low beams, generous washer fluid and the dry wiper warning. Removed the slippery road assertion."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "storm-surge",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nwshur2": {
+      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-action",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "floodnow": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "readywind": {
+      "title": "Hurricanes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/hurricanes",
+      "region": "US",
+      "published": "2026-10-16",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "stormend": {
+      "title": "After a Hurricane",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-after",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Storm surge",
+    "ru": "Штормовой нагон воды"
+  },
+  "scope": {
+    "en": "A storm pushes seawater onto the coast.",
+    "ru": "Шторм гонит морскую воду на берег."
+  },
+  "terms": {
+    "en": "storm surge coastal flooding hurricane sea inundation",
+    "ru": "штормовой нагон воды шторм море затопило побережье высокий прилив"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "In low-lying coastal areas, move to high ground before water cuts you off. Evacuate immediately when ordered along official routes. Do not wait for the strongest wind.",
+        "ru": "На низком побережье уходите на возвышенность до того, как вода отрежет путь. По приказу об эвакуации сразу уходите указанными маршрутами. Не ждите усиления ветра."
+      },
+      "support": [
+        {
+          "source": "nwshur2",
+          "passage": "Evacuation and storm surge"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        }
+      ],
+      "links": [
+        "evacuation"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay off beaches and flooded roads. Do not walk or drive through water. Do not use a basement that could flood.",
+        "ru": "Не выходите на пляж или затопленную дорогу. Не идите и не езжайте через воду. Не укрывайтесь в подвале, который может затопить."
+      },
+      "support": [
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        },
+        {
+          "source": "readywind",
+          "passage": "Dealing with the weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped, go to the highest safe floor. Avoid a closed attic. Call emergency services.",
+        "ru": "Если путь отрезан, поднимитесь на самый верхний безопасный этаж. Избегайте чердака без выхода. Вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "Trapped in a building"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        }
+      ],
+      "links": [
+        "flood-at-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "Return only with official clearance. Avoid fallen wires and flooded roads. Do not enter a damaged building, one with a suspected gas leak or one with electrical hazards.",
+        "ru": "Возвращайтесь только с разрешения властей. Избегайте упавших проводов и затопленных дорог. Не входите в повреждённое здание, при подозрении на утечку газа или опасности поражения током."
+      },
+      "support": [
+        {
+          "source": "stormend",
+          "passage": "Return home safely"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Gas leak and electrical hazards"
+        }
+      ],
+      "links": [
+        "after-flood"
+      ]
+    }
+  ]
+}

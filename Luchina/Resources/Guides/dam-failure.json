@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "dam-failure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dam": {
+      "title": "Dam and Levee Failure",
+      "publisher": "Tennessee Emergency Management Agency",
+      "url": "https://www.tn.gov/tema/new-tema/prepare/know-your-risks/dam-and-levee-failure.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "floodnow": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dam or levee failure",
+    "ru": "Прорыв плотины или дамбы"
+  },
+  "scope": {
+    "en": "You are downstream of a dam or near a levee that may fail or overflow.",
+    "ru": "Вы ниже плотины или рядом с дамбой. Возможен прорыв или перелив воды через край."
+  },
+  "terms": {
+    "en": "dam breach levee failure reservoir downstream",
+    "ru": "прорвало дамбу плотину прорыв водохранилище затопление ниже по течению"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If flooding threatens, go to high ground immediately. Follow evacuation orders. Water can arrive with little warning.",
+        "ru": "При угрозе затопления немедленно уходите на возвышенность. Выполняйте распоряжения об эвакуации. Вода может прийти внезапно."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "During a dam or levee emergency"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Move to higher ground"
+        }
+      ],
+      "links": [
+        "evacuation"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from rivers, streams, dams, levees and other flood-control structures. Do not go to inspect the breach.",
+        "ru": "Держитесь подальше от рек, ручьёв, плотин, дамб и других защитных сооружений. Не ходите смотреть на прорыв."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "During a dam or levee emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not walk or drive through floodwater or go around barriers. If cut off, get as high as you safely can and call for help.",
+        "ru": "Не переходите и не переезжайте затопленные участки. Не обходите ограждения. Если путь отрезан, поднимитесь как можно выше, не рискуя собой, и вызовите помощь."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "During a dam or levee emergency"
+        },
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        }
+      ],
+      "links": [
+        "flood-at-home",
+        "car-in-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow official updates. Return only when cleared. Avoid floodwater, damaged roads, unstable banks, levees and structures.",
+        "ru": "Следите за оповещениями. Возвращайтесь только с разрешения властей. Держитесь подальше от воды, повреждённых дорог, неустойчивых берегов, дамб и строений."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "After a dam or levee failure"
+        }
+      ]
+    }
+  ]
+}

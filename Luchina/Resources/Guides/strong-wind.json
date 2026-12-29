@@ -2,11 +2,11 @@
   "format": 1,
   "id": "strong-wind",
   "version": 1,
-  "urgency": "soon",
+  "urgency": "immediate",
   "medical": true,
   "symbol": "wind.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nwswindduring": {
       "title": "During a High Wind Event",
@@ -14,7 +14,7 @@
       "url": "https://www.weather.gov/safety/wind-during",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "readywind": {
@@ -32,7 +32,7 @@
       "url": "https://www.weather.gov/safety/wind-after",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "nwshur2": {
@@ -41,14 +41,32 @@
       "url": "https://www.weather.gov/safety/hurricane-action",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "tornado": {
+      "title": "What to do During a Tornado",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tornado-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "nwsroof": {
+      "title": "Floods",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/pbz/floods",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Severe storm",
-    "ru": "Ураганный ветер"
+    "en": "High winds and hurricanes",
+    "ru": "Сильный ветер и ураган"
   },
   "scope": {
     "en": "For a storm, a hurricane or very strong gusts. If officials tell you to leave, leave at once.",
@@ -61,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Go into a strong building at once, also when there is only a warning. Go to an inner room, away from windows and glass doors. You can use a basement, but only if the building cannot flood.",
-        "ru": "Сразу зайдите в прочное здание, даже если пока есть только предупреждение. Уйдите во внутреннюю комнату, подальше от окон и стеклянных дверей. Можно и в подвал, но только если здание не может затопить."
+        "en": "If told to evacuate, leave now. Otherwise use a sturdy building. Choose a small interior room on the lowest safe floor, away from glass. Avoid basements if flooding is possible. For a tornado, use the tornado guide.",
+        "ru": "При распоряжении об эвакуации сразу уходите. Иначе укройтесь в прочном здании в небольшой внутренней комнате на самом низком безопасном этаже, подальше от стекла. Если возможно затопление, избегайте подвала. При смерче откройте карточку о смерче."
       },
       "support": [
         {
@@ -80,6 +98,52 @@
         {
           "source": "nwshur2",
           "passage": "Stay away from windows, skylights, and glass doors"
+        },
+        {
+          "source": "tornado",
+          "passage": "During a tornado"
+        }
+      ],
+      "links": [
+        "tornado",
+        "storm-surge",
+        "dust-storm"
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Mobile home",
+            "ru": "Передвижной дом"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Outside",
+            "ru": "На улице"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Driving",
+            "ru": "В машине"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Flooding",
+            "ru": "Затопление"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Before the storm",
+            "ru": "До шторма"
+          }
         }
       ]
     },
@@ -97,20 +161,27 @@
     },
     {
       "text": {
-        "en": "Outdoors without a strong building near you, get into a car. If there is no car, stay away from trees, power lines and the side of the road. Find a place that protects you from flying and falling objects.",
-        "ru": "Если вы на улице и рядом нет прочного здания, сядьте в машину. Если машины нет, держитесь подальше от деревьев, линий электропередачи и обочины. Найдите место, которое защитит от летящих и падающих предметов."
+        "en": "In high winds without a tornado, if there is no sturdy building nearby, take shelter in a car. If there is no car, avoid trees, power lines and roadsides. Find cover from flying debris.",
+        "ru": "При сильном ветре без смерча, если рядом нет прочного здания, укройтесь в машине. Если машины нет, отойдите от деревьев, проводов и обочин. Найдите защиту от летящих обломков."
       },
       "support": [
         {
           "source": "nwswindduring",
           "passage": "If Caught Outside or Driving"
+        },
+        {
+          "source": "tornado",
+          "passage": "During a tornado"
         }
+      ],
+      "links": [
+        "tornado"
       ]
     },
     {
       "text": {
-        "en": "In a car, hold the wheel with both hands and slow down. Keep away from trucks, buses and trailers: the wind can turn them over. If you can, drive to a strong building nearby. If not, move the car to a place where trees and power lines are less likely to fall on it. In a dust storm, pull off the road as far as you can, stop, turn off all lights, set the parking brake and take your foot off the brake pedal. If you cannot leave the road, drive slowly with the lights on.",
-        "ru": "В машине держите руль обеими руками и сбавьте скорость. Держитесь подальше от грузовиков, автобусов и прицепов: ветер может их опрокинуть. Если можно, доезжайте до прочного здания рядом, иначе встаньте там, где меньше риск падения деревьев и проводов. В пыльную бурю съезжайте с дороги как можно дальше, остановитесь, выключите огни, поставьте ручной тормоз и уберите ногу с тормоза. Если съехать нельзя, медленно поезжайте с включёнными фарами."
+        "en": "Slow down and hold the wheel with both hands. Keep clear of lorries, buses and trailers. Seek a sturdy building if safe. Otherwise pull safely off the roadway before stopping, away from trees and wires.",
+        "ru": "Снизьте скорость и держите руль обеими руками. Держитесь подальше от грузовиков, автобусов и прицепов. Если безопасно, укройтесь в прочном здании. Иначе перед остановкой безопасно съедьте с проезжей части, подальше от деревьев и проводов."
       },
       "support": [
         {
@@ -129,6 +200,9 @@
           "source": "nwswindduring",
           "passage": "If you can't pull off the roadway, proceed at a speed suitable for visibility, turn on lights"
         }
+      ],
+      "links": [
+        "dust-storm"
       ]
     },
     {
@@ -149,6 +223,9 @@
           "source": "nwswindafter",
           "passage": "Do not go near downed power lines"
         }
+      ],
+      "links": [
+        "power-line-down"
       ]
     },
     {
@@ -168,6 +245,10 @@
         {
           "source": "readywind",
           "passage": "Do not walk, swim or drive through flood waters"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "Trapped in a building"
         }
       ]
     },
@@ -213,6 +294,9 @@
           "source": "readywind",
           "passage": "Do not touch electrical equipment if it is wet or if you are standing in water"
         }
+      ],
+      "links": [
+        "generator-safety"
       ]
     }
   ]

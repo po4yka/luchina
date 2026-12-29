@@ -90,6 +90,31 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_navigation_and_regional_text(self):
+        choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}
+        for targets in ([choice, choice], [choice | {"step": True}], [choice | {"step": 1}], [choice | {"step": 999}]):
+            self.reject("choice target", lambda g: g["steps"][0].update(shortcuts=targets))
+        self.reject("invalid links", lambda g: g["steps"][0].update(links=["burns"]))
+        variant = {"text": self.guide["steps"][0]["text"], "support": []}
+        self.reject("wrong regional step", lambda g: g["steps"][0].update(regional={"GE": variant}))
+        variant["support"] = [{"source": "missing", "passage": "Section"}]
+        self.reject("wrong source passage", lambda g: g["steps"][0].update(regional={"GE": variant}))
+
+    def test_links_and_the_second_title_need_approval(self):
+        guides = {key: {"title": {"en": key, "ru": key}, "scope": None, "steps": [{"text": {}}]}
+                  for key in ("start", "one", "two")}
+        step = guides["start"]["steps"][0]
+        for field in ({"links": ["two"]}, {"text": {"en": "Use cards “one” or “two”."}},
+                      {"text": {"ru": "См. карточки «one» и «two»."}}):
+            step.update(field)
+            with self.assertRaisesRegex(ValueError, "hidden card two"):
+                verifier["check_references"](guides, {"start", "one"})
+            step.clear()
+            step["text"] = {}
+        step["links"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "unknown card"):
+            verifier["check_references"](guides, set())
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
@@ -106,18 +131,25 @@ class GuideTests(unittest.TestCase):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
-            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F|degrees Fahrenheit|градусов Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }
         for path in sorted(GUIDES.glob("*.json")):
             guide = verifier["load"](path)
-            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech")]:
-                for words in (text or {}).values():
+            texts = [guide["title"], guide.get("scope")] + [step["text"] for step in guide["steps"]]
+            texts += [item["text"] for step in guide["steps"] for item in step.get("regional", {}).values()]
+            texts += [item["label"] for step in guide["steps"] for item in step.get("shortcuts", [])]
+            speech = [step["speech"] for step in guide["steps"] if "speech" in step]
+            for text, spoken in [(t, False) for t in texts] + [(t, True) for t in speech]:
+                for language, words in (text or {}).items():
                     for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
                         unit = guide["values"][match[1]]["unit"]
                         if unit != "count":
-                            self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{units[unit]})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
+                            expected = units[unit]
+                            if spoken and unit == "celsius":
+                                expected = "degrees Celsius" if language == "en" else "градусов Цельсия"
+                            self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{expected})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
 
     def test_a_russian_number_has_the_correct_form_of_its_word(self):
         """The app replaces a value with the number only, so the text must have the form for this number."""

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "mountain.2.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "readyav": {
       "title": "Avalanche",
@@ -14,7 +14,7 @@
       "url": "https://www.ready.gov/avalanche",
       "region": "US",
       "published": "2026-11-10",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "comprescue": {
@@ -23,7 +23,7 @@
       "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/",
       "region": "US",
       "published": "2022-12-15",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shovel": {
@@ -32,7 +32,7 @@
       "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/strategic-shoveling/",
       "region": "US",
       "published": "2022-12-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "lavo": {
@@ -41,7 +41,7 @@
       "url": "https://www.nps.gov/lavo/planyourvisit/avalanche_safety.htm",
       "region": "US",
       "published": "2024-11-25",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "avsig": {
@@ -50,7 +50,7 @@
       "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/signal-search/",
       "region": "US",
       "published": "2022-12-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "avpat": {
@@ -59,7 +59,25 @@
       "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/patient-care/",
       "region": "US",
       "published": "2022-12-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bls": {
+      "title": "Adult basic life support Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -78,8 +96,8 @@
     }
   },
   "title": {
-    "en": "Avalanche",
-    "ru": "Лавина"
+    "en": "Avalanche rescue and preparation",
+    "ru": "Лавина — поиск человека и подготовка"
   },
   "scope": {
     "en": "For people who saw an avalanche bury somebody, and for a trip to the mountains in snow.",
@@ -92,20 +110,69 @@
   "steps": [
     {
       "text": {
-        "en": "Before you go to the person, check if another avalanche can come down. If it is safe, act at once: most buried people suffocate in less than {time} minutes.",
-        "ru": "Прежде чем идти к человеку, оцените, может ли сойти ещё одна лавина. Если безопасно, действуйте сразу: большинство засыпанных задыхаются меньше чем за {time} минут."
+        "en": "Mark where you last saw the person. Check for another slide. If safe, search immediately. Have someone call for rescue. Alone, call without delaying the search. The first {time} minutes can be critical for breathing.",
+        "ru": "Запомните место исчезновения. Оцените угрозу повторной лавины. Если безопасно, сразу ищите. Поручите кому-нибудь вызвать спасателей. В одиночку звоните без задержки поиска. Первые {time} минут могут быть решающими для дыхания."
       },
       "support": [
         {
           "source": "comprescue",
           "passage": "Companion Rescue"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Last seen point and scene safety"
+        },
+        {
+          "source": "readyav",
+          "passage": "Stay Safe During an Avalanche"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Depending on your group size"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Group size and rescue circumstances"
+        }
+      ],
+      "links": [
+        "avalanche-caught"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Locate the person",
+            "ru": "Найти человека"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Dig out",
+            "ru": "Откопать"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "First aid",
+            "ru": "Первая помощь"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Before a trip",
+            "ru": "До выхода в горы"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number or send an SOS signal, then start to search. If there are more people, one calls and the others search. If there is no signal, do not lose time: search.",
-        "ru": "Позвоните в экстренную службу или подайте сигнал SOS, затем начинайте искать. Если вас несколько, один звонит, остальные ищут. Если связи нет, не теряйте времени: ищите."
+        "en": "If there are several rescuers, one calls emergency services or sends SOS while the others search. If alone, call or send SOS without delaying the search. Do not leave to find a signal while you can search safely.",
+        "ru": "Если спасателей несколько, один вызывает экстренную службу или подаёт сигнал SOS, остальные ищут. Если вы одни, вызывайте помощь без задержки поиска. Пока можно безопасно искать, не уходите ради поиска связи."
       },
       "support": [
         {
@@ -115,13 +182,17 @@
         {
           "source": "comprescue",
           "passage": "Depending on your group size"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Group size and rescue circumstances"
         }
       ]
     },
     {
       "text": {
-        "en": "Remember the place where you last saw the person. Search down the slope from it: first look for a hand, a helmet or a ski on the snow. Everyone in your group must switch their avalanche transceiver from send to search. Use the transceiver to search for the person. Then use a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
-        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже по склону: сначала осмотрите снег, не видно ли руки, шлема, лыжи. Пусть все в группе переключат лавинные датчики с передачи на поиск. Ищите человека по датчику. Затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
+        "en": "Search below the last sighting. Look for visible clues. Switch all transceivers to search. Alone, zigzag across the debris. In a group, search in parallel strips. Use a probe to locate the person and measure depth. Without a transceiver, search with the probe.",
+        "ru": "Ищите ниже места исчезновения. Осмотрите поверхность снега. Переключите все датчики на поиск. В одиночку идите зигзагом поперёк выноса, группой обследуйте параллельные полосы. Щупом определите место и глубину. Без датчика ищите щупом."
       },
       "support": [
         {
@@ -139,13 +210,17 @@
         {
           "source": "comprescue",
           "passage": "conducting a transceiver search below the last seen point to locate the victim, probing to pinpoint"
+        },
+        {
+          "source": "avsig",
+          "passage": "Single searcher and multiple searchers"
         }
       ]
     },
     {
       "text": {
-        "en": "Stand a little below the person on the slope and dig towards the person, not from above. Throw the snow to the sides first, then down the slope. If there are more people, take turns.",
-        "ru": "Встаньте чуть ниже человека по склону и копайте в его сторону, а не сверху. Снег отбрасывайте сначала в стороны, потом вниз по склону. Если вас несколько, сменяйте друг друга."
+        "en": "Dig from downhill towards the person. Start farther downhill for deeper burials. Throw snow to the sides, then downhill. Take turns if possible.",
+        "ru": "Копайте к человеку снизу по склону. Чем глубже он под снегом, тем ниже начинайте. Отбрасывайте снег в стороны, затем вниз. По возможности сменяйте друг друга."
       },
       "support": [
         {
@@ -156,8 +231,8 @@
     },
     {
       "text": {
-        "en": "As soon as you reach the person, clear the snow from the mouth and nose and check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”. If there is severe bleeding, use the card “Severe bleeding”.",
-        "ru": "Как только доберётесь до человека, уберите снег изо рта и носа и проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении откройте карточку «Сильное кровотечение»."
+        "en": "Clear the mouth and nose. Check response, breathing and severe bleeding immediately. Have a helper control severe bleeding. If unresponsive, ensure help is on the way. If breathing is abnormal or absent, start CPR now. Gasps are not normal breathing. Follow the dispatcher.",
+        "ru": "Очистите рот и нос. Сразу проверьте реакцию, дыхание и сильное кровотечение. Поручите помощнику остановить сильное кровотечение. Если человек не реагирует, убедитесь, что помощь вызвана. При отсутствии нормального дыхания сразу начинайте СЛР. Судорожные вздохи не считаются нормальным дыханием. Следуйте указаниям диспетчера."
       },
       "support": [
         {
@@ -171,7 +246,20 @@
         {
           "source": "avpat",
           "passage": "controlling severe bleeding"
+        },
+        {
+          "source": "bls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Unresponsive person"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "severe-bleeding"
       ]
     },
     {
@@ -184,6 +272,9 @@
           "source": "readyav",
           "passage": "Returning After an Avalanche"
         }
+      ],
+      "links": [
+        "hypothermia"
       ]
     },
     {

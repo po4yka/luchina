@@ -1,5 +1,5 @@
 {
-  "content": "95ec4d64d7ee8f3a",
+  "content": "0b0c329b1e121fe7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1037,6 +1037,35 @@
         {
           "text": "Step 12, both, medium: Step 12 omits washing floodwater-exposed cuts or sores with soap and clean water and applying antibiotic ointment, and omits several urgent medical-help triggers—an embedded foreign object, an animal bite, increased pain/soreness, fever, or general illness/injury—as well as tetanus-booster evaluation for puncture or feces/soil/saliva-contaminated wounds.",
           "resolution": "No change. The step sends a person with a puncture wound, a dirty wound or signs of infection to medical help at once. The other care is in the guides about wounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bc24881d00fcaa9",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU; cdccleansafe, cdcreenter): Act on a suspected gas leak even without an odor. Explicitly tell users to leave immediately, contact emergency authorities from outside and stay out until cleared.",
+          "resolution": "The suspected gas instruction now starts with suspicion and includes calling from outside and staying out."
+        },
+        {
+          "text": "Steps 4–5 and 7 (EN/RU; cdcreenter, cdccleansafe): Assume mold in a flooded home closed for several days, even if none is visible. Apply entry restrictions before anyone enters to ventilate and specify an N95 or higher respirator for mold cleanup.",
+          "resolution": "Moved the mould presumption and entry restriction before ventilation. Added respiratory protection in the cleanup step."
+        },
+        {
+          "text": "Steps 8 and 11 (EN/RU; cdcreenter): Put carbon monoxide precautions before powered cleanup. Require gasoline-powered pumps, generators and other engines to operate outside, away from partially enclosed spaces and at least 20 feet from every door, window and vent. 'Away' gives no safe minimum.",
+          "resolution": "Moved the outdoor distance and ventilation warning before powered drying."
+        },
+        {
+          "text": "Steps 7 and 12 (EN/RU; cdcfloodwater): Before cleanup, advise avoiding floodwater with open wounds and covering clean wounds with waterproof dressings. Wash exposed skin and wounds with soap and clean water immediately, rather than waiting until work ends.",
+          "resolution": "Added wound protection and avoidance before cleanup."
+        },
+        {
+          "text": "Step 12 (EN/RU; cdcfloodwater): Add embedded objects, animal bites, increasing pain and fever as reasons to seek prompt medical care. The current list can miss serious injuries or developing infection.",
+          "resolution": "Extended the wound warning using the full CDC floodwater page."
         }
       ]
     }

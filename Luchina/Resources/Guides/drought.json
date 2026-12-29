@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "id": "drought",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "drop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dry": {
+      "title": "Information for Private Well Owners During a Drought",
+      "publisher": "Massachusetts Department of Environmental Protection",
+      "url": "https://www.mass.gov/info-details/information-for-private-well-owners-during-a-drought",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "drought": {
+      "title": "Drought",
+      "publisher": "Maine Emergency Management Agency",
+      "url": "https://www.maine.gov/mema/hazards/natural-hazards/drought",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Drought and water restrictions",
+    "ru": "Засуха и ограничения воды"
+  },
+  "scope": {
+    "en": "Water supplies are limited for a long time.",
+    "ru": "Длительная нехватка воды или ограничения её расхода."
+  },
+  "terms": {
+    "en": "drought water restrictions dry well conservation",
+    "ru": "засуха ограничения воды пересох колодец скважина экономия"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check the local water restrictions and notices about water quality. Conserve water early, even if you use a private well.",
+        "ru": "Узнайте местные ограничения расхода и предупреждения о качестве воды. Начните экономить воду заранее, даже если у вас свой колодец или скважина."
+      },
+      "support": [
+        {
+          "source": "dry",
+          "passage": "Water conservation during drought"
+        },
+        {
+          "source": "drought",
+          "passage": "Public supply and private wells"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "For drinking, cooking, infant formula, ice, washing dishes and hygiene use only safe water. If contamination is suspected, use a safe alternative and contact health officials. Boiling and disinfection cannot make water with fuel, toxic chemicals or radioactive material safe. Do not use water from a heating system.",
+        "ru": "Для питья, готовки, детской смеси, льда, мытья посуды и гигиены используйте только безопасную воду. При подозрении на загрязнение смените источник и обратитесь в санитарную службу. Кипячение и обеззараживание не делают воду безопасной при попадании топлива, токсичных или радиоактивных веществ. Не берите воду из системы отопления."
+      },
+      "support": [
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals"
+        }
+      ],
+      "links": [
+        "water-supply",
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use the bin for small waste instead of flushing it. Chill drinking water in the fridge instead of running the tap to cool it.",
+        "ru": "Мелкий мусор выбрасывайте в ведро, не смывайте в унитаз. Охлаждайте питьевую воду в холодильнике, чтобы не сливать воду из крана."
+      },
+      "support": [
+        {
+          "source": "drought",
+          "passage": "Indoor water conservation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid overpumping a low well. It can damage the pump. If the well runs dry, report it to local officials and ask where to obtain water.",
+        "ru": "Если в колодце или скважине мало воды, сократите откачку, чтобы не повредить насос. Если вода закончилась, сообщите местным властям и узнайте, где получить воду."
+      },
+      "support": [
+        {
+          "source": "drought",
+          "passage": "Private wells and pump damage"
+        },
+        {
+          "source": "dry",
+          "passage": "What to do if a well runs dry"
+        }
+      ],
+      "links": [
+        "no-running-water",
+        "hygiene-without-water"
+      ]
+    }
+  ]
+}

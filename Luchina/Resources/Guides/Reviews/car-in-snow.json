@@ -1,5 +1,5 @@
 {
-  "content": "eebdc2f0c0242882",
+  "content": "f9954764bc4c8a1d",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -297,6 +297,47 @@
         {
           "text": "Step 11, both, low: The warning against pushing or shoveling comes after the instructions that may require going outside. Wisconsin DOT gives this warning before discussing engine use, which makes the distinction between clearing the exhaust and trying to free the vehicle easier to see.",
           "resolution": "No change. The order puts the most urgent action first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3eedec0270641640",
+      "findings": [
+        {
+          "text": "Step 1 choices (EN/RU, wisdot): All three shortcuts bypass the emergency call in step 2. Keep the call instruction accessible on each route.",
+          "resolution": "The first step now includes the emergency call and location before the shortcuts."
+        },
+        {
+          "text": "Step 1 choice and step 5 (EN/RU, co): The symptom shortcut omits dizziness, although step 5 includes it. Align the shortcut with the full symptom list.",
+          "resolution": "Added dizziness to both labels."
+        },
+        {
+          "text": "Step 4 (EN/RU, cdcstranded, nwssurvival): The 10-minute hourly schedule is supported. The explicit electric-car exclusion is not addressed by either excerpt.",
+          "resolution": "The CDC schedule uses engine exhaust precautions. The wording limits the schedule to the engine type that produces exhaust. It sets no electric vehicle schedule."
+        },
+        {
+          "text": "Step 5 (EN/RU, co, nwssurvival): The NHS excerpt omits the actual symptom list and immediate-response instructions. Verify the symptoms, engine shutdown and fresh-air response. Include the supported need for hospital assessment for carbon monoxide poisoning.",
+          "resolution": "Checked NHS symptoms and hospital assessment. Added emergency medical help and assessment. Keep the exhaust precautions in the preceding steps."
+        },
+        {
+          "text": "Step 6 (EN/RU, nwssurvival): The excerpt supports the nighttime interior light but contains no bright-cloth instruction.",
+          "resolution": "NWS During a Winter Storm explicitly advises a bright cloth on the antenna or door."
+        },
+        {
+          "text": "Step 8 (EN/RU, cdcstranded): Qualify 'all' warm clothing with removing excess layers if too warm to prevent sweating. Sitting close together is not established by the excerpt.",
+          "resolution": "The full CDC stranded vehicle section advises huddling for warmth. Added the CDC and NWS precaution against sweating."
+        },
+        {
+          "text": "Step 9 (EN/RU, cdcstranded, nwssurvival): Staying awake is not supported by the supplied excerpts. The movement advice also omits fingers and toes.",
+          "resolution": "CDC explicitly advises staying awake. Added fingers and toes from the NWS exercise paragraph."
+        },
+        {
+          "text": "Step 11 (EN/RU, nwssurvival, cdcstranded): The excerpts support avoiding overexertion and sweating, but do not specifically prohibit pushing the car or digging heavy snow. Verify those examples or state the general precaution.",
+          "resolution": "NWS names pushing a car and shovelling heavy snow as examples of overexertion."
         }
       ]
     }

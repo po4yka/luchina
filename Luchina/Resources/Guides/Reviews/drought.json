@@ -1,0 +1,39 @@
+{
+  "content": "40b74fd31bc617b2",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5b1a36136621aad5",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU, water): Apply the unsafe-water precautions to suspected contamination as well as confirmed contamination. Explicitly include dishwashing, ice and infant formula.",
+          "resolution": "The water step now applies to suspected contamination and lists ice, formula and dishes."
+        },
+        {
+          "text": "Step 2 (EN/RU, water): State that neither boiling nor disinfection makes water containing fuel, toxic chemicals or radioactive material safe. Direct users who suspect fuel or chemicals to contact the health department.",
+          "resolution": "Added disinfection, radioactive contamination and contact with health officials per CDC."
+        },
+        {
+          "text": "Step 2 (EN/RU, water): Add the warning against using water from home heating radiators or boilers for drinking, cooking or hygiene when seeking alternative supplies.",
+          "resolution": "Added the heating system exclusion from CDC."
+        },
+        {
+          "text": "Step 3 (EN/RU, drought): Restore refrigerator storage instead of a generic container or cool place. English should specify putting small waste in the trash to avoid unnecessary toilet flushing, as Russian already does.",
+          "resolution": "Both languages now name the bin and refrigerator per Maine guidance."
+        },
+        {
+          "text": "Step 4 (EN/RU, drought, dry): The pump-damage excerpt begins mid-sentence and does not establish the specific pumping instruction. Verify the missing passage. The supplied local reporting advice is explicitly for farmers or small businesses.",
+          "resolution": "Maine warns that over-withdrawal can damage the pump. Massachusetts has a separate private citizen section for reporting a dry well."
+        },
+        {
+          "text": "Step 4 (RU, dry): Include 'скважина' alongside 'колодец' to preserve the private-well scope established in step 1.",
+          "resolution": "Both private well terms now appear in Russian."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -118,14 +118,28 @@ def check_review(review, guide, code):
 
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
-    for guide in guides.values():
-        for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
-            titles = {other["title"][language]: name for name, other in guides.items()}
-            for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
-                for title in re.findall(pattern, text.get(language, "")):
-                    require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
-                    require(guide["id"] not in approved or titles[title] in approved,
-                            f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
+    patterns = {"en": r"cards? (“[^”]+”(?: (?:or|and) “[^”]+”)*)",
+                "ru": r"карточ\w+ («[^»]+»(?: (?:или|и) «[^»]+»)*)"}
+    for language, pattern in patterns.items():
+        titles = {other["title"][language]: name for name, other in guides.items()}
+        for name, guide in guides.items():
+            for index, step in enumerate(guide["steps"]):
+                targets = set(step.get("links", []))
+                texts = [step["text"], step.get("speech", {})]
+                texts.extend(item["text"] for item in step.get("regional", {}).values())
+                if index == 0:
+                    texts.append(guide["scope"] or {})
+                for text in texts:
+                    references = re.findall(pattern, text.get(language, ""), re.IGNORECASE)
+                    for title in re.findall(r"[“«]([^”»]+)[”»]", " ".join(references)):
+                        require(title in titles, f"{name}/{language} names an unknown card {title}")
+                        if "links" in step:
+                            require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
+                        targets.add(titles[title])
+                for target in targets:
+                    require(target in guides and target != name, f"{name} links to an unknown card or itself: {target}")
+                    require(name not in approved or target in approved,
+                            f"{name} is approved, but it sends the reader to the hidden card {target}")
 
 
 def check_guide(guide, stem, resources=RESOURCES):
@@ -153,13 +167,36 @@ def check_guide(guide, stem, resources=RESOURCES):
     for text in texts:
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
-    for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+    for index, step in enumerate(guide["steps"], 1):
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm",
+                                            "shortcuts", "regional", "links"}, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
         support = step.get("support", [])
         require(support or not guide["medical"], f"{name} has a step without a source passage")
+        if "links" in step:
+            links = step["links"]
+            require(isinstance(links, list) and links and all(isinstance(link, str) for link in links)
+                    and len(links) == len(set(links)) and name not in links, f"{name} has invalid links")
+        if "shortcuts" in step:
+            shortcuts = step["shortcuts"]
+            require(isinstance(shortcuts, list) and shortcuts, f"{name} needs shortcuts")
+            seen = {index}
+            for choice in shortcuts:
+                require(isinstance(choice, dict) and set(choice) == {"step", "label"} and type(choice["step"]) is int
+                        and index < choice["step"] <= len(guide["steps"]) and choice["step"] not in seen,
+                        f"{name} has a wrong choice target")
+                check_text(guide, choice["label"], used)
+                seen.add(choice["step"])
+        if "regional" in step:
+            regional = step["regional"]
+            require(isinstance(regional, dict) and regional, f"{name} needs regional instructions")
+            for code, variant in regional.items():
+                require(re.fullmatch(r"[A-Z]{2}", code) and isinstance(variant, dict) and set(variant) == {"text", "support"}
+                        and isinstance(variant["support"], list) and variant["support"], f"{name} has a wrong regional step")
+                check_text(guide, variant["text"], used)
+                support = support + variant["support"]
         for item in support:
             require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],
                     f"{name} has a wrong source passage")

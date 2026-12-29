@@ -1,5 +1,5 @@
 {
-  "content": "9a3433596011827b",
+  "content": "0eaaa4654adbb640",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -153,6 +153,35 @@
         {
           "text": "Step 8, both, 1 low: The check before setting out that every transceiver is on and transmitting is not stated as a group check, and the avalanche airbag is not mentioned.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "027e3311137daa2c",
+      "findings": [
+        {
+          "text": "Steps 1–2 and the step 3 shortcut (EN/RU; readyav, comprescue): Put emergency activation alongside the initial scene check and immediate search instruction. The current sequence and shortcut can bypass the call entirely. Assign a caller immediately when several rescuers are present.",
+          "resolution": "The first instruction now includes calling without delaying the search."
+        },
+        {
+          "text": "Step 3 (EN/RU; avsig): Specify systematic signal-search coverage below the last-seen point. A lone rescuer should zigzag across the debris, while multiple rescuers use parallel strips about 40 metres apart and 20 metres from the edges. Simply searching downhill can miss the signal.",
+          "resolution": "Added the single and multiple rescuer patterns from Avalanche.org."
+        },
+        {
+          "text": "Step 4 (EN/RU; shovel): Replace 'a little below' with depth-dependent digging positions, one step downhill for burials under 1 metre and two for deeper burials. Describe digging a 1–2 metre wide ramp toward the victim to protect the airway and speed excavation.",
+          "resolution": "Specified starting farther downhill for a deeper burial. The linked diagram and detailed training cover variations in step length."
+        },
+        {
+          "text": "Step 5 and its shortcut (EN/RU; bls, rcuk): If the person is unresponsive, ensure emergency services have been called immediately. Identify gasping, panting and slow laboured breathing as abnormal and instruct rescuers to start CPR if in doubt.",
+          "resolution": "The first aid step now verifies activation and identifies gasps as abnormal."
+        },
+        {
+          "text": "Step 5 (EN/RU; rcuk, avpat): Check for and address life-threatening bleeding immediately during the initial assessment. Placing bleeding control after the CPR instruction risks delaying it.",
+          "resolution": "The initial check includes severe bleeding and assigns control to a helper while CPR starts."
         }
       ]
     }

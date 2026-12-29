@@ -68,3 +68,68 @@ import UIKit
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
     }
 }
+
+@Suite struct NaturalDisasterTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test(arguments: AppLanguage.allCases)
+    func disasterGuidesHaveAnActionAndAStage(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let topics = GuideTopics(Guide.catalog(app, library: library))
+        let added: Set<String> = [
+            "flash-flood", "sinking-car", "avalanche-caught", "debris-flow", "rockfall", "dam-failure", "tornado",
+            "wildfire-outdoors", "lightning-strike", "storm-surge", "dust-storm", "blizzard", "hail",
+            "volcanic-eruption", "volcanic-ash", "drought",
+        ]
+        let guides = topics[.disasters].filter { added.contains($0.id) }
+        #expect(Set(guides.map(\.id)) == added)
+        for guide in guides {
+            let scope = try #require(guide.scope)
+            #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            #expect(guide.instruction(at: 1) == (guide.steps[1].speech ?? guide.steps[1].text))
+            #expect(GuideLibrary.urgentOrder.contains(guide.id) == (guide.urgency == .immediate))
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func regionalInstructionsUseTheCurrentCountry(_ language: AppLanguage) throws {
+        var app = AppLocale(language: .german, region: "KG")
+        app.homeRegion = "GE"
+        app.guideLanguage = language
+        func quake(_ app: AppLocale) throws -> Guide {
+            try #require(Guide.catalog(app, library: library).first { $0.id == "earthquake" })
+        }
+        let local = try quake(app)
+        #expect(local.steps[0].text.contains(language == .english ? "Kyrgyzstan" : "Кыргызстан"))
+        #expect(local.steps[0].isRegional && local.steps[2].isRegional)
+        #expect(local.instruction(at: 0).hasSuffix(local.steps[0].text))
+        app.region = "GE"
+        let georgia = try quake(app)
+        #expect(georgia.steps[0].isRegional && georgia.steps[0].text != local.steps[0].text)
+        app.region = AppLocale.worldwide
+        let other = try quake(app)
+        #expect(!other.steps[0].isRegional && other.steps[0].text != local.steps[0].text)
+    }
+
+    @Test func theReaderCanReturnToTheStepWithTheShortcut() throws {
+        let app = AppLocale(language: .russian, region: "KG")
+        let guide = try #require(Guide.catalog(app, library: library).first { $0.id == "earthquake" })
+        let driver = try #require(guide.steps[0].shortcuts.first { $0.label == "За рулём" })
+        var place = OpenGuide(guide: guide)
+        place.jump(to: driver.step)
+        #expect(place.step == 8)
+        place.step += 1
+        place.previous()
+        #expect(place.step == 8)
+        place.previous()
+        #expect(place.step == 0)
+    }
+
+    @Test func relatedGuidesUseOnlyTheCurrentVisibleLibrary() throws {
+        let app = AppLocale(language: .english, region: "GE")
+        let guide = try #require(Guide.catalog(app, library: library).first { $0.id == "car-in-flood" })
+        #expect(guide.linkedGuides(at: 0, in: app, library: library).map(\.id) == ["sinking-car"])
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        #expect(guide.linkedGuides(at: 0, in: app, library: hidden).isEmpty)
+    }
+}

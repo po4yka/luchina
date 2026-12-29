@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "wind.snow",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "cdcstranded": {
       "title": "Safety Guidelines: During & After a Winter Storm",
@@ -14,7 +14,7 @@
       "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
       "region": "US",
       "published": "2026-08-25",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "winterready": {
@@ -23,7 +23,7 @@
       "url": "https://www.ready.gov/winter-weather",
       "region": "US",
       "published": "2026-11-03",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -50,20 +50,26 @@
   "steps": [
     {
       "text": {
-        "en": "Stay indoors if you can. Keep each trip outside short.",
-        "ru": "По возможности не выходите. На улице бывайте недолго."
+        "en": "Under a winter storm warning, seek shelter immediately. Otherwise stay indoors if possible and keep trips short.",
+        "ru": "При предупреждении о снежной буре немедленно укройтесь. В сильный холод по возможности оставайтесь внутри, выходите ненадолго."
       },
       "support": [
         {
           "source": "cdcstranded",
           "passage": "Outdoors"
         }
+      ],
+      "links": [
+        "blizzard",
+        "hypothermia",
+        "frostbite",
+        "car-in-snow"
       ]
     },
     {
       "text": {
-        "en": "If somebody shivers, speaks unclearly or is confused, or a baby has bright red, cold skin or very low energy, use the card “Hypothermia”. If the skin is white or numb, use the card “Frostbite”.",
-        "ru": "Если появились дрожь, невнятная речь или спутанность сознания либо у младенца ярко-красная холодная кожа или сильная вялость, действуйте по карточке «Переохлаждение». Если кожа побелела или онемела, действуйте по карточке «Обморожение»."
+        "en": "Shivering, exhaustion, clumsy hands, drowsiness, slurred speech or confusion, or a cold, bright red or very sluggish baby? See the card “Hypothermia”. For numb, white, grey-yellow, firm or waxy skin see the card “Frostbite”.",
+        "ru": "Дрожь, истощение, непослушные пальцы, сонливость, невнятная речь, спутанность сознания, у младенца ярко-красная холодная кожа или сильная вялость? См. карточку «Переохлаждение». Если кожа онемела, побелела, стала серо-жёлтой, твёрдой или восковой, см. карточку «Обморожение»."
       },
       "support": [
         {
@@ -74,12 +80,16 @@
           "source": "cdcstranded",
           "passage": "Frostbite and hypothermia"
         }
+      ],
+      "links": [
+        "hypothermia",
+        "frostbite"
       ]
     },
     {
       "text": {
-        "en": "A baby under {infant} year must not sleep in a cold room. Dress the baby in warm sleep clothes. Do not put pillows or soft blankets in the bed. If you cannot keep the home warm, take the baby to a warm place.",
-        "ru": "Младенец до {infant} года не должен спать в холодной комнате. Наденьте на него тёплую одежду для сна. Не кладите в кровать подушки и мягкие одеяла. Если дом не прогреть, отвезите ребёнка туда, где тепло."
+        "en": "A baby under {infant} year must not sleep in a cold room. Use warm sleep clothes. Remove pillows and all soft bedding. If you cannot keep your home warm, take the baby to a warm place.",
+        "ru": "Младенец до {infant} года не должен спать в холодной комнате. Наденьте на него тёплую одежду для сна. Уберите из кроватки подушки и все мягкие постельные принадлежности. Если дом не прогреть, отнесите ребёнка в тёплое место."
       },
       "support": [
         {
@@ -130,6 +140,9 @@
           "source": "cdcstranded",
           "passage": "Use generators and other appliances safely."
         }
+      ],
+      "links": [
+        "light-and-heat-without-power"
       ]
     },
     {
@@ -174,8 +187,8 @@
     },
     {
       "text": {
-        "en": "Do not drink alcohol to get warm: the body loses heat faster. Eat and drink something warm.",
-        "ru": "Не грейтесь алкоголем: с ним организм быстрее теряет тепло. Ешьте и пейте тёплое."
+        "en": "Eat regular meals and drink warm drinks without caffeine. Avoid alcohol and caffeine.",
+        "ru": "Регулярно ешьте, пейте тёплые напитки без кофеина. Избегайте алкоголя и кофеина."
       },
       "support": [
         {

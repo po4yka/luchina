@@ -1,0 +1,47 @@
+{
+  "content": "c9730cca7bd29f1a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2c90175a640bee48",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU, slides, cdcls): Restore the condition that evacuation must be safe. Direct people toward the nearest high ground away from the flow path, without assuming the nearest bank is safe or prescribing a sideways route.",
+          "resolution": "The new opening requires a safe path to high ground away from the flow. It does not designate a particular bank."
+        },
+        {
+          "text": "Step 1 (EN/RU, cdcls): Add the missing response when rocks and debris are approaching. Seek the nearest shelter and take cover under sturdy furniture if possible.",
+          "resolution": "Added immediate sturdy cover if rocks approach. USGS gives a separate instruction inside a building already hit."
+        },
+        {
+          "text": "Step 1 (EN/RU, slides): Include the countertop fallback if the highest floor cannot be reached, and specify staying sheltered until the slide passes.",
+          "resolution": "Added the counter as an alternative and the end of the flow as the time limit."
+        },
+        {
+          "text": "Step 2 (EN/RU, slides, cdcls): A sudden colour change is not supported by either excerpt. Retain sudden rises or falls in stream level and the supported sound warnings.",
+          "resolution": "Removed the colour trigger. Retained the sudden change of level from USGS."
+        },
+        {
+          "text": "Step 3 (EN/RU, usgsD, floodnow): The USGS Appendix D excerpt is empty. The bridge prohibition and general blocked-road advice cannot be verified from floodnow, which addresses flooded roads and barricades.",
+          "resolution": "Removed the unverified bridge detail. The card now covers the flow, floodwater and road closures."
+        },
+        {
+          "text": "Step 3 (RU, usgsD): 'Не выходите на мост' can imply pedestrians only. If the bridge instruction is verified, explicitly cover both walking and driving.",
+          "resolution": "Both languages now prohibit crossing the flow on foot and by vehicle."
+        },
+        {
+          "text": "Step 4 (EN/RU, slides, cdcls): Explicitly report the landslide immediately once safe, even if nobody is known to be trapped. Include injured people and prohibit entering the flow path to check for victims.",
+          "resolution": "The last step now reports the flow and casualties without entering the path."
+        },
+        {
+          "text": "Step 4 (RU, cdcls): 'Не подходите к руслу' narrows the warning to the channel. Stay away from the entire affected site.",
+          "resolution": "The Russian text covers the whole area and subsequent surges."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

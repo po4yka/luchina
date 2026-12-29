@@ -1,5 +1,5 @@
 {
-  "content": "ac7728111cb78e53",
+  "content": "540de41f14593d64",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -844,6 +844,31 @@
         {
           "text": "Step 11, both, medium: The card omits the last-resort water guidance for when no other water is available. The CDC permits melting snow and explains that a rolling boil for one minute kills most germs but does not remove chemicals.",
           "resolution": "No change. The guide \"Make water safer\" gives the treatment of melted ice and the boiling time."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d2afde1ee9f3c78",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, winterready): Under a winter storm warning, seek shelter immediately. Advice merely to keep outdoor trips short understates the required response.",
+          "resolution": "The warning now triggers immediate shelter."
+        },
+        {
+          "text": "Step 2 (EN/RU, cdcstranded, winterready): Include drowsiness, severe exhaustion and fumbling hands as hypothermia warning signs, and grayish-yellow, firm or waxy skin as frostbite signs. The current referral criteria can miss affected people.",
+          "resolution": "Added the cold injury signs to the second step in both languages."
+        },
+        {
+          "text": "Step 3 (EN/RU, cdcstranded): Remove all soft bedding from the infant’s sleeping area, not just pillows and soft blankets.",
+          "resolution": "The infant step now excludes all soft bedding per CDC."
+        },
+        {
+          "text": "Step 10 (EN/RU, cdcstranded): Specify warm non-caffeinated drinks and explicitly advise avoiding caffeine as well as alcohol. The current recommendation permits drinks the source warns accelerate heat loss.",
+          "resolution": "Warm drinks now explicitly exclude caffeine and alcohol."
         }
       ]
     }

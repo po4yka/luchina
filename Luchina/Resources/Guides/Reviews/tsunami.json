@@ -1,5 +1,5 @@
 {
-  "content": "f6f0e040a51fddb5",
+  "content": "5adf03aee93bebaa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 1, both, 1 low: No numbers for a safe height or distance (100 feet, one mile).",
-          "resolution": null
+          "resolution": "Use signed routes and the local evacuation zone. NWS gives priority to local maps. A fixed height or distance cannot identify the boundary in every location."
         },
         {
           "text": "Step 2, both, 2 medium: 'Go when the shaking stops' has no condition for natural signs and no 'as soon as you can move safely'.",
@@ -221,6 +221,31 @@
         {
           "text": "Step 8, both, 1 low: Staying out of damaged or flooded buildings until a professional or official says it is safe, and staying away from damaged roads and bridges, are only partly given.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1162caeee35b0f74",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU, nwstsu, nwstsnow): Put drop, cover and hold on before evacuation in the first instruction. Apply the any-strength earthquake trigger to the entire beach and areas near water, not just the water’s edge. Qualify step 2's unconditional instruction to leave after shaking so people already outside the danger zone stay put unless directed otherwise.",
+          "resolution": "The opening now protects against shaking first and applies to beaches and waterfronts. The next step addresses people already outside the zone."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU, nwstsu, nwstsnow): Explicitly address an official tsunami warning or advisory without an evacuation order. Immediately get out of the water and away from beaches and waterways. The current opening addresses natural signs and evacuation orders only.",
+          "resolution": "The first step names official warnings. The advisory step directs readers out of the water and away from waterways."
+        },
+        {
+          "text": "Step 4 (EN/RU, nwstsu): Where earthquake damage has occurred, stay away from buildings, bridges and piers even if they appear intact. Restricting the warning to visibly damaged structures overlooks falling objects during aftershocks.",
+          "resolution": "The restriction now covers all structures in a damaged area per NWS."
+        },
+        {
+          "text": "Step 6 (EN/RU, boats): Give offshore boaters the source's US minimum safe depth of 30 fathoms (180 feet), clearly labeled as US-specific, and state that regional requirements vary. 'Deep water' alone gives no actionable depth if maritime instructions are unavailable.",
+          "resolution": "Added the NWS minimum in feet to the US variant only. Maritime authorities set local requirements."
         }
       ]
     }

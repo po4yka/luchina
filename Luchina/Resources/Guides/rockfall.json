@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "rockfall",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "mountain.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rock": {
+      "title": "Rockfall – Yosemite",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/yose/learn/nature/rockfall.htm",
+      "region": "US",
+      "published": "2026-01-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "cdcls": {
+      "title": "Landslides and Mudslides and Your Safety",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/landslides-and-mudslides/about/index.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "slides": {
+      "title": "Signs of landslide development and actions during a landslide",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Rockfall",
+    "ru": "Камнепад и обвал скалы"
+  },
+  "scope": {
+    "en": "Rocks are falling from a cliff above the road or trail.",
+    "ru": "Со скалы над дорогой или тропой падают камни."
+  },
+  "terms": {
+    "en": "rockfall boulders cliff rocks falling scree",
+    "ru": "камнепад обвал скала валуны осыпь камни падают серпантин"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If rocks fall above you near the foot of a cliff or on a slope of loose rocks, take cover behind the largest nearby boulder immediately. Wait for the falling rocks to stop before moving away.",
+        "ru": "Если у подножия скалы или на каменистой осыпи сверху падают камни, сразу укройтесь за самым крупным валуном рядом. Подождите, пока камни перестанут падать, и только тогда уходите."
+      },
+      "support": [
+        {
+          "source": "rock",
+          "passage": "What Should I do in the Event of a Rockfall?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the rocks stop falling, move quickly away from the cliff and the pile of loose rocks. More rocks may fall. Do not return to look.",
+        "ru": "Когда камни перестанут падать, быстро отойдите от скалы и осыпи. Камни могут упасть снова. Не возвращайтесь посмотреть."
+      },
+      "support": [
+        {
+          "source": "rock",
+          "passage": "What Should I do in the Event of a Rockfall?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From safety, report the rockfall immediately to local authorities. Call emergency services for anyone in danger. Watch for fallen rocks and damaged roads. Respect road and trail closures.",
+        "ru": "Из безопасного места сразу сообщите местным властям о камнепаде. При угрозе людям вызовите помощь. На дороге следите за камнями и повреждениями. Избегайте закрытых дорог и троп."
+      },
+      "support": [
+        {
+          "source": "rock",
+          "passage": "What Should I do in the Event of a Rockfall?"
+        },
+        {
+          "source": "cdcls",
+          "passage": "Driving and blocked roads"
+        },
+        {
+          "source": "slides",
+          "passage": "Report a landslide"
+        },
+        {
+          "source": "rock",
+          "passage": "Report rockfalls"
+        }
+      ]
+    }
+  ]
+}
