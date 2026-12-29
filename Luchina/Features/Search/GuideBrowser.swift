@@ -5,6 +5,7 @@ struct GuideBrowser: View {
     enum Page: Hashable {
         case index
         case collection(GuideGroup)
+        case incidents
     }
 
     @Environment(\.appLocale) private var app
@@ -14,11 +15,22 @@ struct GuideBrowser: View {
 
     var body: some View {
         let _ = PackageStore.shared.guideRevision
-        let index = GuideTopics(Guide.catalog(app))
+        let catalog = Guide.catalog(app)
+        let index = GuideTopics(catalog)
         List {
             switch page {
             case .index:
-                collections(index)
+                collections(index, hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
+            case .incidents:
+                if index.incidents.isEmpty { empty }
+                if app.guides.language != app.language {
+                    LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+                }
+                ForEach(index.incidents) { section in
+                    Section(app.text(String.LocalizationValue(stringLiteral: section.id), table: "GuideBrowser")) {
+                        ForEach(section.guides) { GuideLink(guide: $0) }
+                    }
+                }
             case let .collection(group):
                 guides(index[group], in: group)
             }
@@ -28,7 +40,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, hasWeather: Bool) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -59,7 +71,17 @@ struct GuideBrowser: View {
                 }
                 .accessibilityIdentifier("browse.grouping")
             }
+            if selected == .topic, !index.incidents.isEmpty {
+                Section {
+                    NavigationLink(value: Page.incidents) {
+                        rowTitle(app.text("Industrial and transport emergencies", table: "GuideBrowser"), symbol: "car.side")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("browse.incidents")
+                }
+            }
             Section {
+                if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
                     let count = index[group].count
@@ -92,6 +114,24 @@ struct GuideBrowser: View {
         }
         if cards.isEmpty {
             empty
+        } else if group == .wash {
+            ForEach(WaterSection.allCases) { section in
+                let matches = section.guides(in: cards)
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { guide in
+                            if section == .situations {
+                                NavigationLink(value: SearchTarget.guide(guide)) {
+                                    rowTitle(guide.title, symbol: guide.icon)
+                                }
+                                .accessibilityIdentifier("water.quick.\(guide.id)")
+                            } else {
+                                GuideLink(guide: guide)
+                            }
+                        }
+                    }
+                }
+            }
         } else {
             if group == .supplies {
                 ForEach(FoodGuideSection.allCases, id: \.self) { section in
@@ -143,7 +183,7 @@ struct GuideLink: View {
 
     var body: some View {
         NavigationLink(value: SearchTarget.guide(guide)) {
-            DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
+            DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon,
                         color: guide.urgency == .immediate ? .red : .blue)
         }
         .accessibilityIdentifier("guide.\(guide.id)")

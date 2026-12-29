@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "diaper-change",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.child",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "diaper": {
+      "title": "Safe and Healthy Diaper Changing Steps in Emergency Settings",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/media/pdfs/2024/08/328543-C_FS_SafeDiapering_EMERGENCY-508_1.pdf",
+      "region": "US",
+      "published": "2022-02-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcsanit": {
+      "title": "Hand Sanitizer Guidelines and Recommendations",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "clean": {
+      "title": "When and How to Clean and Disinfect Your Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "cdcsanit",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    },
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "clean",
+      "quote": "Immediately wash your hands with soap and water for 20 seconds"
+    }
+  },
+  "title": {
+    "en": "Change a nappy without a sink",
+    "ru": "Как сменить подгузник без раковины"
+  },
+  "scope": {
+    "en": "Keep a hand on the child throughout the change. Never leave the child alone on the changing surface.",
+    "ru": "Во время смены подгузника постоянно придерживайте ребёнка рукой. Не оставляйте его одного на пеленальном столике."
+  },
+  "terms": {
+    "en": "baby infant diaper change nappy wipes changing mat surface hand sanitizer clean dirty bag",
+    "ru": "младенец ребёнок подгузник памперс сменить пеленальный столик салфетки антисептик грязная одежда"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before you put the child down, prepare a clean nappy, wipes, spare clothes and a waterproof bag. Cover the changing surface with a disposable liner if available.",
+        "ru": "Прежде чем положить ребёнка, приготовьте чистый подгузник, салфетки, сменную одежду и непромокаемый пакет. Если есть одноразовая пелёнка, застелите ею место для смены."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Prepare"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep a hand on the child. Open the nappy and wipe the child from front to back with disposable wipes or a clean damp cloth.",
+        "ru": "Придерживайте ребёнка рукой. Расстегните подгузник. Протрите кожу спереди назад одноразовыми салфетками или чистой влажной тканью."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Clean child and safety reminder"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep soiled items away from surfaces that are difficult to clean. Seal soiled clothing in the waterproof bag. Put used disposable wipes in the dirty nappy. Put both in the bin.",
+        "ru": "Не кладите грязные вещи на поверхности, которые трудно отмыть. Плотно закройте пакет с испачканной одеждой. Вложите использованные одноразовые салфетки в грязный подгузник и выбросьте его в мусор."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Clean child and remove trash"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep supporting the child. Put on the clean nappy, fasten it and dress the child.",
+        "ru": "Продолжайте придерживать ребёнка. Наденьте чистый подгузник, застегните его и оденьте ребёнка."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Replace diaper and safety reminder"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash the child’s hands with soap and safe water. Only if washing is impossible and there is no visible dirt or grease, rub hand sanitizer with at least {alcohol} percent alcohol over all hand surfaces until dry. Keep hands away from eyes and mouth.",
+        "ru": "Вымойте руки ребёнка безопасной водой с мылом. Только если вымыть негде и нет видимой грязи или жира, разотрите по всей поверхности рук антисептик с содержанием спирта не менее {alcohol} процентов до высыхания. Не давайте трогать глаза и рот."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Wash child’s hands"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Dos"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Don'ts"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "How it works"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After sanitizer, wash the child’s hands with soap and safe water as soon as possible. Before you clean up, leave the child in a safe place, for example with another carer.",
+        "ru": "После антисептика при первой возможности вымойте руки ребёнка безопасной водой с мылом. До уборки позаботьтесь о безопасности ребёнка, например передайте его другому взрослому."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Wash child’s hands"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard the liner. Wipe off dirt with damp paper towels. Follow all disinfectant label directions. Ventilate the room and wear the specified protection. Never mix products. Keep the whole surface wet with disinfectant for the time on the label.",
+        "ru": "Выбросьте пелёнку. Уберите грязь влажным бумажным полотенцем. Следуйте всем указаниям на этикетке дезсредства. Проветривайте помещение, наденьте указанную защиту. Не смешивайте средства. Смочите всю поверхность средством. Не давайте ей высохнуть раньше указанного срока."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Clean up"
+        },
+        {
+          "source": "clean",
+          "passage": "Before use, During use and After use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Immediately wash your hands with soap and safe water for at least {wash} seconds. Hand sanitizer may leave chemicals on your hands. Do not rely on it after disinfection or on visibly dirty or greasy hands.",
+        "ru": "Сразу вымойте руки безопасной водой с мылом. Трите не менее {wash} секунд. Антисептик может оставить на коже химические вещества. Не полагайтесь на него после дезинфекции, при видимой грязи или жире на руках."
+      },
+      "support": [
+        {
+          "source": "diaper",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "clean",
+          "passage": "After use"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Keep in mind"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Don'ts"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        }
+      ],
+      "links": [
+        "hygiene-without-water#wash"
+      ],
+      "timer": "wash"
+    }
+  ]
+}

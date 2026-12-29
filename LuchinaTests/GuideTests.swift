@@ -69,11 +69,9 @@ private func approved(_ id: String) throws -> Bool {
         #expect(outage.steps[6].text.contains(ru ? "фруктовый сок" : "fruit juice"))
         #expect(freezer.steps[1].text.contains(ru ? "мороженое" : "ice cream"))
         #expect(freezer.steps[4].text.contains(ru ? "6 часов" : "6 hours"))
-        let cleaning = try #require(food.steps.firstIndex { $0.links.contains("kitchen-cleaning") })
         let boil = try #require(food.steps.firstIndex { $0.timer == 120 })
-        #expect(cleaning < boil)
         #expect(food.steps[boil + 1].text.contains(ru ? "1 часа" : "1 hour"))
-        #expect(food.steps[3].text.contains(ru ? "топливо" : "fuel"))
+        #expect(food.steps[2].text.contains(ru ? "топливо" : "fuel"))
         #expect(kitchen.steps[3].text.contains(ru ? "не смешивайте" : "Never mix"))
         #expect(kitchen.steps[5].text.contains(ru ? "3,8" : "3.8"))
         #expect(try card("unsafe-cans").steps.allSatisfy { $0.timer == nil })
@@ -229,10 +227,10 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
         let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":\#(versions)}]}"#.utf8)
         return Set(GuideLibrary(files: files, withdrawals: list, showHidden: showHidden).guides.map(\.id))
     }
-    #expect(!ids("[1]").contains("meeting-point"))
-    #expect(!ids("[1]", showHidden: true).contains("meeting-point"))
-    #expect(ids("[1]").contains("share-status"))
-    #expect(ids("[2]").contains("meeting-point"))
+    #expect(!ids("[2]").contains("meeting-point"))
+    #expect(!ids("[2]", showHidden: true).contains("meeting-point"))
+    #expect(ids("[2]").contains("share-status"))
+    #expect(ids("[3]").contains("meeting-point"))
     // An unreadable list must not show a guide that it can withdraw. The emergency call stays available.
     let library = GuideLibrary(files: files, withdrawals: Data("{".utf8), showHidden: true)
     #expect(library.guides.isEmpty)
@@ -243,7 +241,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     let source = try #require(GuideLibrary.bundledFiles["burns"])
     let text = try #require(String(data: source, encoding: .utf8))
     let changes = [
-        ("\"format\": 1", "\"format\": 2"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
+        ("\"format\": 1", "\"format\": 3"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
         ("{cooling} minutes", "30 minutes"), ("{cooling} minutes", "{missing} minutes"), ("\"timer\": \"cooling\"", "\"timer\": \"child\""),
         ("\"source\": \"nhs\"", "\"source\": \"none\""), ("\"soon\"", "\"later\""), ("\"scope\"", "\"range\""),
     ]
@@ -281,8 +279,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
-    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
-                     "drops": 2, "stand": 30, "stand-again": 15]),
+    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
+                     "drops": 2, "stand": 30, "stand-again": 15, "epa-low": 6, "epa-high": 8.25]),
     ("recovery-position", ["infant": 1, "turn": 30]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
@@ -300,7 +298,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
                       "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
     ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
-                         "altitude": 1000, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
+                         "altitude": 1981, "altitude-feet": 6500, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40, "warm": 2]),
     ("older-fall", ["move": 30]),
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2]),
@@ -323,39 +321,67 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("botulism", ["weeks": 4]),
     ("unsafe-cans", ["oil": 4, "honey": 1, "wash": 2]),
     ("food-poisoning", ["days": 3, "older": 65, "young": 5, "fever": 38.9, "infant": 3, "baby-fever": 38]),
-    ("water-supply", ["litres": 3, "days": 3, "months": 6]),
+    ("heater-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "risk-age": 50]),
+    ("water-temperature", ["cool-c-low": 10, "cool-c-high": 21, "cool-low": 50, "cool-high": 70]),
+    ("water-supply", ["litres": 3, "days": 3, "months": 6, "weeks": 2]),
     ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
     ("hygiene-without-water", ["wash": 20, "alcohol": 60]),
-    ("sewage-spill", ["dry": 24]),
+    ("sewage-spill", ["wash": 20, "wall": 24, "dry": 24, "air": 30, "dry-low": 24, "dry-high": 48]),
+    ("toilet-without-water", ["wash": 20, "alcohol": 60]),
+    ("field-toilet", ["wash": 20, "distance": 200]),
+    ("waste-storage", ["wash": 20]),
+    ("emergency-laundry", ["wash": 20]),
+    ("diaper-change", ["alcohol": 60, "wash": 20]),
+    ("dishwashing", ["rinse": 66, "boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500]),
+    ("flood-mould", ["mask": 95, "air": 30, "side": 3, "dry-low": 24, "dry-high": 48]),
+    ("flooded-well", ["sample-low": 7, "sample-high": 10, "follow-low": 2, "follow-high": 4, "repeat-low": 3, "repeat-high": 4]),
+    ("handwashing-station", ["wash": 20]),
+    ("household-diarrhoea", ["wash": 20, "wait": 48]),
+    ("menstrual-hygiene", ["change-low": 4, "change-high": 8, "alcohol": 60]),
+    ("shelter-hygiene", ["wash": 20, "alcohol": 60]),
     ("earthquake-prepare", ["days": 3]),
-    ("after-flood", ["air": 30, "low": 24, "high": 48]),
-    ("heatstroke", ["rest": 30, "fan": 35]),
-    ("hot-weather", ["fan": 35, "low": 2, "high": 3]),
-    ("car-in-snow", ["run": 10]),
-    ("extreme-cold", ["infant": 1]),
+    ("after-flood", ["air": 30, "low": 24, "high": 48, "distance": 20, "mask": 95]),
+    ("after-earthquake", ["away": 6, "away-feet": 20, "first": 2, "last": 3]),
+    ("tsunami", ["offshore": 180]),
+    ("volcanic-ash", ["mask": 95]),
+    ("heat-exhaustion", ["rest": 30, "prolonged": 1, "cool": 15]),
+    ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3, "rest": 30, "prolonged": 1, "cool": 15]),
+    ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
+    ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
+    ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
-    ("missing-relative", ["wait": 24]),
+    ("evacuation-plan", ["reserve": 0.5]),
+    ("chemical-release", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("chemical-indoors", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("chemical-exposure", ["eye": 20, "mist": 10, "mist-end": 15, "cleanup": 10, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("evacuation-with-infant", ["fresh": 24, "alcohol": 60, "age": 2, "thawed": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
     ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
     ("medical-devices-without-power", ["away": 6, "pump": 48, "hot": 37, "hot-f": 98.6, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),
     ("power-cut", ["away-feet": 20, "away": 6]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
-    ("avalanche", ["time": 15, "slope": 30]),
+    ("avalanche", ["time": 15, "slope": 30, "strip": 40, "edge": 20]),
     ("camp-site", ["food": 100]),
     ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
-    ("lightning", ["wait": 30]),
+    ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
+    ("lightning-strike", ["first-breaths": 5, "weight": 25, "check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
+                          "child-depth": 5, "infant-depth": 4, "compressions": 30, "breaths": 2, "trained-compressions": 15]),
+    ("strong-wind", ["line": 10, "away-feet": 20]), ("weather-prepare", ["days": 3]),
     ("mercury-spill", ["air": 24]),
     ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
-    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("radiation-emergency", ["stay": 24]),
+    ("road-crash", ["alone": 1, "cooling": 20]),
+    ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
+    ("vehicle-fire", ["distance": 100, "metres": 30]),
     ("fell-through-ice", ["breaths": 5]),
     ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
-    ("unexploded-device", ["phone": 100, "clear": 300]),
-    ("wildfire-near-home", ["mask": 95, "zone": 10]),
+    ("unexploded-device", ["phone": 100]),
+    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
     ("spiked-drink", ["watch": 24, "trace": 12]),
@@ -366,16 +392,47 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
 }
 
 @Test func `rendered text has values in the format of the guide language`() throws {
-    // This card has no value with a decimal part, so the test makes one.
-    let file = try #require(GuideLibrary.bundledFiles["safer-water"])
-    let text = String(decoding: file, as: UTF8.self)
-    let water = try GuideDocument.load(Data(text.replacingOccurrences(of: "\"amount\": 9,", with: "\"amount\": 8.25,").utf8), id: "safer-water")
+    let water = try GuideDocument.load(#require(GuideLibrary.bundledFiles["safer-water"]), id: "safer-water")
     let russian = Guide(water, .russian).steps.map(\.text).joined()
     let english = Guide(water, .english).steps.map(\.text).joined()
-    #expect(russian.contains("8,25%") && russian.contains("1000 м"))
-    #expect(english.contains("8.25%") && english.contains("1000 m"))
+    #expect(russian.contains("8,25%") && russian.contains("1981 метра (6500 футов)"))
+    #expect(english.contains("8.25%") && english.contains("1981 metres (6500 feet)"))
     #expect(!(russian + english).contains("{"))
-    #expect(Guide(water, .russian).steps.compactMap(\.timer) == [1800])
+}
+
+@Test func `water and hygiene timers use the displayed duration in both languages`() throws {
+    let expected: [String: [TimeInterval]] = [
+        "safer-water": [60, 180, 1800, 900],
+        "water-containers": [30],
+        "sewage-spill": [20],
+        "emergency-laundry": [20],
+        "diaper-change": [20],
+        "field-toilet": [20],
+        "toilet-without-water": [20],
+        "waste-storage": [20],
+        "handwashing-station": [20],
+        "household-diarrhoea": [20],
+        "hygiene-without-water": [20],
+        "shelter-hygiene": [20],
+        "infant-feeding": [300],
+    ]
+    let wash = GuideTopics.membership.filter { $0.value.contains(.wash) }
+    let sectionIDs = WaterSection.allCases.filter { $0 != .situations }.flatMap(\.ids)
+    #expect(sectionIDs.count == 30)
+    #expect(Set(wash.keys) == Set(sectionIDs))
+    for id in Array(wash.keys) + ["infant-feeding"] {
+        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        for language in AppLanguage.guideLanguages {
+            let timers = Guide(guide, language).steps.compactMap(\.timer)
+            #expect(timers == (expected[id] ?? []), "\(id), \(language)")
+            for step in guide.steps {
+                if let key = step.timer {
+                    let text = try #require(step.text[language.rawValue])
+                    #expect(text.contains("{\(key)}"), "\(id), \(language)")
+                }
+            }
+        }
+    }
 }
 
 /// Returns the start of each click in frames.
@@ -595,4 +652,140 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Test(arguments: [AppLanguage.english, .russian])
+func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
+    let id = "power-line-down"
+    let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    let guide = Guide(document, language)
+    #expect(guide.steps[0].spoken.hasPrefix(guide.steps[0].text))
+    var reader = OpenGuide(guide: guide)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 6) // The second step of the vehicle path cannot bypass the choice.
+    #expect(reader.step == 0)
+    reader.advance(to: 5)
+    #expect(reader.canAdvance)
+    reader.advance(to: 6)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 7)
+    #expect(reader.step == 6)
+    reader.goBack()
+    #expect(reader.step == 5)
+    reader.goBack()
+    #expect(reader.step == 0)
+    reader.advance(to: 7)
+    #expect(reader.step == 7 && reader.canAdvance)
+    reader.goBack()
+    #expect(reader.step == 0)
+}
+
+@Test func rejectMalformedGuidePaths() throws {
+    let id = "power-line-down"
+    var file = try object(id)
+    var steps = try #require(file["steps"] as? [[String: Any]])
+    var choices = try #require(steps[0]["choices"] as? [[String: Any]])
+    for invalid in [0, 1, 6, steps.count + 1] {
+        // A duplicate of step six leaves the original fire escape path unreachable.
+        choices[0]["step"] = invalid
+        steps[0]["choices"] = choices
+        file["steps"] = steps
+        let data = try JSONSerialization.data(withJSONObject: file)
+        #expect(throws: (any Error).self) { try GuideDocument.load(data, id: id) }
+    }
+}
+
+@Test(arguments: [AppLanguage.english, .russian])
+func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
+    for id in ["sinking-car", "unexploded-device", "suspicious-item", "trapped-under-rubble", "gas-smell", "gas-cylinder", "hazardous-spill"] {
+        let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        let guide = Guide(document, language)
+        #expect(guide.callWarning == nil)
+        let warning = try #require(guide.actionWarning)
+        #expect(guide.steps.allSatisfy { $0.spoken.hasPrefix(warning) && $0.spoken.contains($0.text) })
+    }
+}
+
+@Suite struct WeatherGuideTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test func groupsAndLinksUseOnlyVisibleGuides() throws {
+        let ids = WeatherGuides.groups.flatMap(\.ids)
+        #expect(ids.count == 27 && Set(ids).count == 27)
+        #expect(Set(ids) == Set(WeatherGuides.related.keys))
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let visible = Set(catalog.map(\.id))
+            #expect(Set(ids + WeatherGuides.related.values.flatMap { $0 }).isSubset(of: visible))
+            let sections = WeatherGuides.sections(catalog, situation: nil)
+            #expect(sections.map(\.group.id) == ["storm", "heat", "cold", "water", "visibility", "planning"])
+            #expect(sections.flatMap(\.guides).map(\.id) == ids)
+            for filter in WeatherGuides.Situation.allCases {
+                let filtered = WeatherGuides.sections(catalog, situation: filter)
+                #expect(Set(filtered.flatMap(\.guides).map(\.id)) == filter.ids)
+                #expect(!filtered.contains { $0.guides.isEmpty })
+            }
+            let lightning = try #require(catalog.first { $0.id == "lightning" })
+            let strike = try #require(catalog.first { $0.id == "lightning-strike" })
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: catalog).first?.id == strike.id)
+            #expect(WeatherGuides.links(from: strike, step: 2, in: catalog).prefix(2).map(\.id) == ["cpr-adult", "cpr-child"])
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: [lightning]).isEmpty)
+            #expect(WeatherGuides.sections([lightning], situation: .injured).isEmpty)
+            #expect(WeatherGuides.sections([], situation: nil).isEmpty)
+            let car = try #require(catalog.first { $0.id == "car-in-snow" })
+            #expect(car.steps[0].shortcuts.map(\.step) == [4])
+            #expect(car.steps[1].shortcuts.map(\.step) == [2, 7])
+            let surge = try #require(catalog.first { $0.id == "storm-surge" })
+            #expect(surge.steps[3].links == ["after-flood"])
+            #expect(surge.steps[4].links == ["tsunami"])
+            let flash = try #require(catalog.first { $0.id == "flash-flood" })
+            #expect(flash.steps[2].links.isEmpty)
+            #expect(flash.steps[3].links == ["flood-at-home"])
+            #expect(lightning.steps[1].links.contains(strike.id))
+            #expect(!lightning.related(at: 1, in: app, library: library).contains { $0.id == strike.id })
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let available = GuideSearch(app, library: library)
+        let limited = GuideSearch(app, library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals))
+        let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
+        var tested = 0
+        for id in WeatherGuides.ids {
+            let guide = try #require(library.guides.first { $0.id == id })
+            for alias in SearchTerms.bundled[id]?[language.rawValue]?.exact ?? [] {
+                let query = "  \(alias.uppercased())? "
+                #expect(available.find(query).first?.id == id, "\(query)")
+                #expect(available.near(query).first?.guide.id == id)
+                #expect(available.subjects(query).first?.subject.isCertain == true)
+                #expect(limited.find(query).map(\.id) == (guide.urgency == .immediate ? ["emergency-call"] : []))
+                #expect(noCall.find(query).isEmpty)
+                tested += 1
+            }
+        }
+        #expect(tested >= 16)
+    }
+
+    @Test func safetyPassagesStartWithPrerequisites() throws {
+        let app = AppLocale(language: .russian, region: "GE")
+        let catalog = Guide.catalog(app, library: library)
+        for id in ["frostbite", "car-in-snow", "car-in-flood", "heat-exhaustion", "heatstroke"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let passages = AnswerFinder.steps([guide], app)
+            #expect(passages.count == guide.steps.count)
+            for (index, source) in passages.enumerated() {
+                var passage = source
+                passage.isEnough = true
+                let entry = passage.safeEntry
+                #expect(entry.isEnough == (index == 0))
+                #expect(entry.text == guide.steps.first?.text && !entry.isForModel)
+                #expect(entry.target.id == SearchTarget.step(guide, 0).id)
+            }
+            let timers = guide.steps.compactMap(\.timer)
+            #expect(timers == (id == "heat-exhaustion" ? [1800] : []))
+        }
+    }
 }

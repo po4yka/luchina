@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "missing-child",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "figure.child.circle",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "ncmec": {
       "title": "Is Your Child Missing?",
@@ -14,34 +14,7 @@
       "url": "https://www.missingkids.org/gethelpnow/isyourchildmissing",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ojjdp": {
-      "title": "When Your Child Is Missing: A Family Survival Guide, 5th Edition",
-      "publisher": "US Department of Justice, OJJDP",
-      "url": "https://ojjdp.ojp.gov/publications/family-survival-guide-fifth-edition.pdf",
-      "region": "US",
-      "published": "2025-09-23",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ukmissing": {
-      "title": "Report or find a missing person",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/report-missing-person",
-      "region": "GB",
-      "published": "2015-09-08",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "hours": {
-      "title": "Missing for hours",
-      "publisher": "Missing People (UK charity)",
-      "url": "https://www.missingpeople.org.uk/get-help/someone-i-know-is-missing/missing-for-hours",
-      "region": "GB",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cpsc": {
@@ -50,16 +23,7 @@
       "url": "https://www.cpsc.gov/safety-education/neighborhood-safety-network/toolkits/drowning-prevention",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nhtsa": {
-      "title": "Child Safety",
-      "publisher": "US National Highway Traffic Safety Administration",
-      "url": "https://www.nhtsa.gov/road-safety/child-safety",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "water": {
@@ -68,7 +32,25 @@
       "url": "https://www.missingkids.org/blog/2024/urgent-alert-record-drownings-of-kids-with-autism",
       "region": "US",
       "published": "2024-08-29",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhtsa": {
+      "title": "Child Safety",
+      "publisher": "US National Highway Traffic Safety Administration",
+      "url": "https://www.nhtsa.gov/road-safety/child-safety",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hours": {
+      "title": "Missing for hours",
+      "publisher": "Missing People (UK charity)",
+      "url": "https://www.missingpeople.org.uk/get-help/someone-i-know-is-missing/missing-for-hours",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "mpdc": {
@@ -77,8 +59,26 @@
       "url": "https://missing.dc.gov/page/what-do-if-your-child-missing",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ojjdp": {
+      "title": "When Your Child Is Missing: A Family Survival Guide, 5th Edition",
+      "publisher": "US Department of Justice, OJJDP",
+      "url": "https://ojjdp.ojp.gov/publications/family-survival-guide-fifth-edition.pdf",
+      "region": "US",
+      "published": "2025-09-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukmissing": {
+      "title": "Report or find a missing person",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/report-missing-person",
+      "region": "GB",
+      "published": "2015-09-08",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -97,10 +97,14 @@
   "steps": [
     {
       "text": {
-        "en": "First, quickly check the water nearby, such as a pool or a pond. Check the cars and their trunks, refrigerators and other large appliances. Every second counts there. Then quickly look in other places nearby and call the child’s phone. In a shop, tell the manager or security and then call the police immediately.",
-        "ru": "Сначала быстро проверьте воду рядом, например бассейн или пруд. Проверьте машины и их багажники, холодильники и другую крупную технику. Там важна каждая секунда. Затем быстро осмотрите другие места рядом и позвоните ребёнку на телефон. В магазине скажите администратору или охране и сразу звоните в полицию."
+        "en": "In a shop, alert security or the manager at once. Call police immediately. While calling, check pools and hot tubs first or ask another adult to check. For a child with autism, check all nearby water first. For a small child, also check bathtubs, buckets and toilets right away.",
+        "ru": "В магазине сразу предупредите охрану или администратора. Немедленно звоните в полицию. Пока звоните, сами или с помощью другого взрослого сначала проверьте бассейн и джакузи. Если у ребёнка аутизм, в первую очередь проверьте все места с водой поблизости. Если пропал малыш, сразу проверьте и ванну, вёдра и унитаз."
       },
       "support": [
+        {
+          "source": "ncmec",
+          "passage": "What to do if your child is missing"
+        },
         {
           "source": "cpsc",
           "passage": "Look in the Pool First"
@@ -110,27 +114,23 @@
           "passage": "Search all nearby water first"
         },
         {
-          "source": "nhtsa",
-          "passage": "Trunk Entrapment"
+          "source": "hours",
+          "passage": "Ask for help"
         },
         {
           "source": "mpdc",
           "passage": "Child is Missing"
         },
         {
-          "source": "ncmec",
-          "passage": "What to do if your child is missing"
-        },
-        {
-          "source": "hours",
-          "passage": "Start the search"
+          "source": "cpsc",
+          "passage": "Prevent Child In-Home Drowning Deaths"
         }
       ]
     },
     {
       "text": {
-        "en": "If you do not find the child immediately, call the emergency number or the police. You do not have to wait before you report. Do not delay the call to do a long search yourself.",
-        "ru": "Если ребёнок сразу не нашёлся, позвоните по экстренному номеру или в полицию. Ждать перед обращением не нужно. Не откладывайте звонок ради долгих самостоятельных поисков."
+        "en": "Check cars and trunks immediately. In a shop, make sure security knows and the police have been called. Check nearby hiding places, including refrigerators and other large appliances. Try the child’s phone.",
+        "ru": "Сразу проверьте машины и багажники. В магазине убедитесь, что охрана знает о пропаже и полицию уже вызвали. Проверьте, где рядом мог спрятаться ребёнок, в том числе в холодильниках и другой крупной технике. Позвоните ребёнку."
       },
       "support": [
         {
@@ -138,12 +138,16 @@
           "passage": "What to do if your child is missing"
         },
         {
-          "source": "ojjdp",
-          "passage": "Checklist: Before law enforcement arrives (page 7)"
+          "source": "mpdc",
+          "passage": "Child is Missing"
         },
         {
-          "source": "ukmissing",
-          "passage": "Report or find a missing person"
+          "source": "hours",
+          "passage": "Start the search"
+        },
+        {
+          "source": "nhtsa",
+          "passage": "Trunk Entrapment"
         }
       ]
     },
@@ -165,8 +169,8 @@
     },
     {
       "text": {
-        "en": "Say immediately if the child needs medicines, has an illness, a disability or autism, or is drawn to water or woods. Also say immediately if you think that someone took the child or is taking the child out of the country.",
-        "ru": "Сразу скажите, если ребёнку нужны лекарства, если у него есть болезнь, инвалидность или аутизм, если его тянет к воде или в лес. Также сразу скажите, если думаете, что ребёнка кто-то увёл или вывозит из страны."
+        "en": "Tell the police immediately if the child needs medicine and whether they have it with them. Mention illness, disability, autism or a tendency to go near water or into woods. Say at once if you suspect abduction or that someone is taking the child abroad.",
+        "ru": "Сразу скажите полиции, нужны ли ребёнку лекарства и есть ли они при нём. Сообщите о болезни, инвалидности, аутизме или о том, что ребёнка тянет к воде или в лес. Если подозреваете, что ребёнка увели или вывозят из страны, сразу скажите об этом."
       },
       "support": [
         {
@@ -177,8 +181,8 @@
     },
     {
       "text": {
-        "en": "After the call, if the child disappeared from home, search each place where a child can hide: closets, piles of laundry, in and under beds, inside large appliances, and in vehicles, including the trunk. In the child’s room, only look for the child. Touch as little as possible, and do not move or take things, because they can help the police.",
-        "ru": "Если ребёнок пропал из дома, после звонка ищите везде, где он может спрятаться: в шкафах, в кучах белья, в кроватях и под ними, внутри крупной бытовой техники, в машинах и багажниках. В комнате ребёнка ищите только его самого. Трогайте как можно меньше, не передвигайте и не уносите вещи: они могут помочь полиции."
+        "en": "At home, check all hiding places after the call, including closets, piles of laundry, beds and the space under them. Check for a trapped child even in the child’s room. Once you have checked for the child, do not touch, move or remove anything there.",
+        "ru": "Дома после звонка проверьте все укрытия, включая шкафы, кучи белья, кровати и пространство под ними. В комнате ребёнка тоже проверьте, не застрял ли он где-нибудь. После этого ничего там не трогайте, не передвигайте и не уносите."
       },
       "support": [
         {
@@ -209,8 +213,8 @@
     },
     {
       "text": {
-        "en": "After you call the police, ask the child’s friends, relatives and other people who may know where the child is. Ask someone to help you. If you search in the dark or in an unfamiliar place, take someone with you or tell someone where you are going. Write down where you looked and whom you asked.",
-        "ru": "После звонка в полицию спросите друзей ребёнка, родственников и всех, кто может знать, где он. Попросите кого-нибудь помочь. Если ищете в темноте или в незнакомом месте, возьмите кого-то с собой или скажите кому-нибудь, куда идёте. Записывайте, где искали и кого спросили."
+        "en": "Stay available to police and pass on new information. If the child went missing at home, stay close enough to return quickly. Ask relatives and friends for news. Have helpers search outside your home and yard. In the dark or unfamiliar places, go with someone or say where you are going. Record where you looked and whom you asked.",
+        "ru": "Будьте на связи с полицией и передавайте новые сведения. Если ребёнок пропал дома, оставайтесь поблизости, чтобы быстро вернуться. Расспросите родных и друзей. Пусть помощники ищут за пределами дома и двора. В темноте или незнакомом месте возьмите кого-то с собой или скажите, куда идёте. Запишите, где искали и кого спросили."
       },
       "support": [
         {
@@ -220,6 +224,14 @@
         {
           "source": "ukmissing",
           "passage": "Report or find a missing person"
+        },
+        {
+          "source": "ojjdp",
+          "passage": "Understanding the search (page 17)"
+        },
+        {
+          "source": "ojjdp",
+          "passage": "Limit access to your home and property (page 8)"
         }
       ]
     },

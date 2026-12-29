@@ -1,5 +1,5 @@
 {
-  "content": "25d0592564d98309",
+  "content": "a3ae90ceba9c0e22",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -190,6 +190,103 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d92c0d89e1bd304d",
+      "findings": [
+        {
+          "text": "Step 3 (evacready, nj): Both languages condition following current official directions on road closures or changes in danger. Official evacuation instructions take precedence over the planned route in all cases.",
+          "resolution": "Official instructions now always take precedence over the plan."
+        },
+        {
+          "text": "Step 4 (sac, evacready): 'Keep fuel in the tank' loses the recommended minimum of half a tank at all times and a full tank when evacuation is likely.",
+          "resolution": "Specified filling the tank when evacuation is likely. Kept the routine reserve qualitative because local routes, vehicle range and fuel access differ."
+        },
+        {
+          "text": "Step 4 (ev): The EV advice omits checking vehicle range and avoiding reliance on charging stations. It also omits the warning never to drive or charge a flooded vehicle. The source concerns Florida hurricane and flood preparedness.",
+          "resolution": "Added vehicle range, charger outages and the prohibition on driving or charging a flooded electric car."
+        },
+        {
+          "text": "Step 7 (redcross, sac): Both languages omit the two distinct meeting places needed for separation scenarios, one immediately outside the home and another outside the neighborhood.",
+          "resolution": "Specified separate meeting places near home and outside the neighbourhood."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5b98d65b222b039f",
+      "findings": [
+        {
+          "text": "Step 4 (sac, evacready): Both languages leave the fuel reserve unspecified and could suggest storing spare fuel separately. The sources recommend keeping at least half a tank in the vehicle.",
+          "resolution": "Specified fuel in the vehicle tank, with a full tank before a likely evacuation. The guide uses actual range for the planned route rather than a universal US reserve threshold."
+        },
+        {
+          "text": "Step 7 (redcross): Both languages omit when to use each meeting place. The spot outside the home is for sudden emergencies such as fire. The location outside the neighbourhood is for evacuation or when returning home is unsafe.",
+          "resolution": "Specified the use of the nearby meeting point for a fire and the out-of-area meeting point for evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7868c7b89a5349ac",
+      "findings": [
+        {
+          "text": "Step 4 (sac, evacready): Both languages replace the recommended minimum of half a tank with an unspecified fuel reserve. Restore the half-tank recommendation for unexpected evacuations.",
+          "resolution": "Kept the reserve in the vehicle and required a range check. The US half-tank planning target is not a universal range guarantee. The trip, vehicle and charging options vary."
+        },
+        {
+          "text": "Step 4 (ev): Limit early charging advice to an EV you intend to use for evacuation. The source gives different charging instructions for an EV left behind in a flood-risk area.",
+          "resolution": "Limited early charging to the vehicle selected for evacuation. The flooded vehicle prohibition remains."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7868c7b89a5349ac",
+      "findings": [
+        {
+          "text": "Step 1 (nj, evacready): RU 'места укрытия' conflates protective cover/shelter-in-place with evacuation shelters (compare 'пункты временного размещения' elsewhere).",
+          "resolution": "Russian now specifies temporary accommodation."
+        },
+        {
+          "text": "Step 4 (ev, sac, evacready): Omits ev's warning never to drive an EV through floodwater (including delayed saltwater battery fire risk) and precautions if leaving an EV behind in a flood zone (not in a garage or plugged in, parked away from structures, 30% charge). Also, RU 'После затопления не ездите на электромобиле' shifts the condition from a flooded vehicle (EN 'a flooded electric car') to after flooding in general. Finally, EN omits the half-tank baseline and 'full' tank when evacuation is likely (RU includes 'до полного бака').",
+          "resolution": "Both languages now specify the vehicle used for evacuation, filling its tank or charging early, and the flooded vehicle restriction. The US reserve target and Florida storage instructions for cars left behind are not universal. The driving guide prohibits entering floodwater."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e41535e3e8133bde",
+      "findings": [
+        {
+          "text": "Step 4 (sac, evacready): Both languages omit the half-tank minimum for unexpected evacuations. Keeping an unspecified amount of fuel could leave families stranded when pumps are unavailable.",
+          "resolution": "The US recommendation in Ready.gov is now explicit as a planning target. The card still requires a range check for the actual route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3ae90ceba9c0e22",
+      "findings": []
     }
   ],
   "decision": null

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.lodge.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "cdceqduring": {
       "title": "Safety Guidelines: During an Earthquake",
@@ -14,7 +14,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "eqready": {
@@ -23,7 +23,7 @@
       "url": "https://www.ready.gov/earthquakes",
       "region": "US",
       "published": "2026-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "nwstsnow": {
@@ -32,8 +32,26 @@
       "url": "https://www.weather.gov/safety/tsunami-during",
       "region": "US",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "gedis": {
+      "title": "Natural Disasters",
+      "publisher": "Emergency Response Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "kgquake": {
+      "title": "Как вести себя при землетрясении",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/kak-vesti-sebya-pri-zemletryasenii",
+      "region": "KG",
+      "published": "2024-01-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -42,8 +60,8 @@
     "ru": "Землетрясение"
   },
   "scope": {
-    "en": "For the time while the ground shakes. If officials in your country or city teach other actions for your building, follow them.",
-    "ru": "Пока земля дрожит. Если власти вашей страны или города учат действовать в вашем здании иначе, следуйте их указаниям."
+    "en": "During shaking, follow local instructions for your building.",
+    "ru": "Во время толчков следуйте местным указаниям для вашего здания."
   },
   "terms": {
     "en": "earthquake shaking tremor drop cover hold on",
@@ -52,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Drop to your hands and knees now. If you are in bed, stay there. Do not run to another room or outside.",
-        "ru": "Сразу опуститесь на четвереньки. Если вы в постели, оставайтесь там. Не бегите в другую комнату или на улицу."
+        "en": "Indoors, stay inside. If able, drop to hands and knees. Cover your head and neck under a nearby sturdy table if available and hold on. In bed, stay there, turn face down and use a pillow for cover.",
+        "ru": "В здании оставайтесь внутри. Если можете, опуститесь на четвереньки. Прикройте голову и шею, если рядом есть прочный стол, укройтесь под ним и держитесь. В постели оставайтесь на месте, повернитесь лицом вниз и прикройтесь подушкой."
       },
       "support": [
         {
@@ -63,13 +81,98 @@
         {
           "source": "cdceqduring",
           "passage": "If you are inside, stay inside."
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop, Cover, Hold On"
+        },
+        {
+          "source": "eqready",
+          "passage": "If you are inside, stay inside. In bed, turn face down."
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "Indoors, stay inside. Avoid stairs, lifts and glass. If able, get low under a sturdy table nearby, cover your head and neck and hold on. In bed, cover your head with a pillow.",
+            "ru": "В здании оставайтесь внутри. Избегайте лестниц, лифтов и стекла. Если можете, укройтесь под прочным столом рядом, закройте голову и шею и держитесь за ножку. В постели прикройте голову подушкой."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "Earthquake, before the shaking stops"
+            },
+            {
+              "source": "cdceqduring",
+              "passage": "Drop, Cover, Hold On"
+            }
+          ]
+        },
+        "KG": {
+          "text": {
+            "en": "Indoors in Kyrgyzstan, follow the ministry’s advice for your floor. Leave a private house or the ground floor. On higher floors stay inside, away from stairs, lifts and windows. Do not shelter under tables or beds.",
+            "ru": "В здании в Кыргызстане следуйте указаниям МЧС для своего этажа. Из частного дома или с первого этажа выйдите на улицу. Выше оставайтесь внутри, подальше от лестниц, лифтов и окон. Не прячьтесь под столами или кроватями."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            }
+          ]
+        }
+      },
+      "links": [
+        "after-earthquake"
+      ],
+      "shortcuts": [
+        {
+          "step": 8,
+          "label": {
+            "en": "Outside",
+            "ru": "На улице"
+          }
+        },
+        {
+          "step": 9,
+          "label": {
+            "en": "Driving",
+            "ru": "За рулём"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "In bed or helping someone in bed",
+            "ru": "В постели или рядом лежачий человек"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Wheelchair or walker",
+            "ru": "Коляска или ходунки"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Cannot get down",
+            "ru": "Не могу опуститься"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "At the coast",
+            "ru": "У моря"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Cover your head and neck with one arm. If a strong table is near, crawl under it. If there is none, crawl to an inside wall away from windows.",
-        "ru": "Закройте голову и шею рукой. Если рядом есть прочный стол, заползите под него. Если его нет, ползите к внутренней стене, подальше от окон."
+        "en": "If able to crawl, protect your head and neck with one arm and get under a nearby sturdy table. Only if there is no shelter nearby, get beside an interior wall away from glass. Do not cross the room.",
+        "ru": "Если можете ползти, одной рукой прикройте голову и шею и укройтесь под прочным столом рядом. Только если укрытия рядом нет, расположитесь у внутренней стены подальше от стекла. Не пересекайте комнату."
       },
       "support": [
         {
@@ -80,7 +183,25 @@
           "source": "cdceqduring",
           "passage": "Drop. Cover. Hold On."
         }
-      ]
+      ],
+      "regional": {
+        "KG": {
+          "text": {
+            "en": "If you must stay inside, protect your head and neck. Keep away from windows and objects that can fall.",
+            "ru": "Если остаётесь в здании, закройте голову и шею. Держитесь вдали от окон и предметов, которые могут упасть."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            },
+            {
+              "source": "cdceqduring",
+              "passage": "Drop, Cover, Hold On"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -96,12 +217,30 @@
           "source": "cdceqduring",
           "passage": "Drop. Cover. Hold On."
         }
-      ]
+      ],
+      "regional": {
+        "KG": {
+          "text": {
+            "en": "Stay away from stair landings and lifts. Do not jump from an upper floor.",
+            "ru": "Не выходите на лестничную площадку и не пользуйтесь лифтом. Не прыгайте с верхнего этажа."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            },
+            {
+              "source": "cdceqduring",
+              "passage": "Drop, Cover, Hold On"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
-        "en": "In bed, turn face down and cover your head and neck with a pillow until the shaking stops.",
-        "ru": "В постели повернитесь лицом вниз и закройте голову и шею подушкой, пока толчки не закончатся."
+        "en": "In bed, stay there. If able, turn face down. Protect your head and neck with a pillow until shaking stops. If safe, help a person who cannot leave bed cover their head and neck.",
+        "ru": "В постели оставайтесь на месте. Если можете, повернитесь лицом вниз. До конца толчков прикройте голову и шею подушкой. Если безопасно, помогите лежачему человеку прикрыть голову и шею."
       },
       "support": [
         {
@@ -111,13 +250,39 @@
         {
           "source": "cdceqduring",
           "passage": "If you are inside, stay inside."
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop, Cover, Hold On"
+        },
+        {
+          "source": "eqready",
+          "passage": "In bed"
         }
-      ]
+      ],
+      "regional": {
+        "KG": {
+          "text": {
+            "en": "In a private house or on the ground floor in Kyrgyzstan, leave if able. If unable to leave bed, cover your head and neck with a pillow. On higher floors stay inside away from windows, stairs and lifts.",
+            "ru": "В Кыргызстане в частном доме или на первом этаже выйдите, если можете. Если не можете покинуть постель, прикройте голову и шею подушкой. Выше первого этажа оставайтесь внутри вдали от окон, лестниц и лифтов."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            },
+            {
+              "source": "cdceqduring",
+              "passage": "In bed"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
-        "en": "In a wheelchair or with a wheeled walker: lock the wheels. With a walker, carefully get as low as you can. Bend forward and cover your head and neck with your arms, a book or a pillow until the shaking stops.",
-        "ru": "Если вы в инвалидной коляске или с ходунками на колёсах, заблокируйте колёса. С ходунками осторожно опуститесь как можно ниже. Наклонитесь вперёд и закройте голову и шею руками, книгой или подушкой, пока толчки не закончатся."
+        "en": "Using a wheelchair or walker? Lock the wheels if present. Bend forward, cover your head and neck with your arms, a book or a pillow and hold on until shaking stops.",
+        "ru": "В коляске или с ходунками? Заблокируйте колёса, если они есть. Наклонитесь вперёд, прикройте голову и шею руками, книгой или подушкой и держитесь до конца толчков."
       },
       "support": [
         {
@@ -204,8 +369,8 @@
     },
     {
       "text": {
-        "en": "If you are near the sea or in a tsunami zone, go to high ground or as far inland as possible as soon as the shaking stops and you can move safely. Do not wait for a warning. When the shaking stops, everyone needs the card “After an earthquake”.",
-        "ru": "Если вы у моря или в зоне цунами, уходите на возвышенность или как можно дальше от воды вглубь суши, как только толчки закончатся и вы сможете безопасно двигаться. Не ждите предупреждения. Карточка «После землетрясения» нужна всем, когда толчки закончатся."
+        "en": "Protect yourself until shaking stops. At the waterfront after any shaking, go uphill or inland immediately. On low coasts and in tsunami zones do so after strong or long shaking, a sea roar, a sudden change in sea level or an official tsunami warning. Stay out until cleared.",
+        "ru": "Защищайтесь до конца толчков. У воды после любых толчков сразу уходите выше или вглубь суши. На низком берегу и в зоне цунами делайте это при сильных или долгих толчках, гуле моря, резкой смене уровня воды или официальном предупреждении о цунами. Не возвращайтесь до разрешения."
       },
       "support": [
         {
@@ -215,7 +380,15 @@
         {
           "source": "nwstsnow",
           "passage": "+ Respond to a Tsunami Warning"
+        },
+        {
+          "source": "nwstsnow",
+          "passage": "Respond to a tsunami warning"
         }
+      ],
+      "links": [
+        "tsunami",
+        "after-earthquake"
       ]
     }
   ]

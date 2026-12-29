@@ -103,20 +103,33 @@ import Testing
     @Test(arguments: [VisualScene.soleShuffle, .landingShuffle])
     func neitherSoleLiftsAndOnlyOneMovesAtATime(_ scene: VisualScene) throws {
         var old = centers(scene.drawing(at: 0).parts, sole)
+        var stride: Float = 0
         for i in 1 ... 120 {
             let feet = centers(scene.drawing(at: Float(i) / 120).parts, sole)
             try #require(feet.count == 2 && old.count == 2)
             #expect(feet.allSatisfy { abs($0.y - 0.029) < tolerance })
-            #expect(abs(feet[0].z - feet[1].z) <= 0.192)
+            stride = max(stride, abs(feet[0].z - feet[1].z))
             #expect(zip(old, feet).contains { simd_distance($0, $1) < 0.002 })
             #expect(zip(old, feet).allSatisfy { $0.z <= $1.z })
             old = feet
         }
+        // The heel comes level with the toe of the other foot, and no further.
+        #expect(abs(stride - sole.y) < 0.005)
+        #expect(abs(old[0].z - old[1].z) < tolerance)
     }
 
     @Test func bothFeetClearTheSillBeforeEitherLands() throws {
         for i in 0 ... 100 {
-            let feet = centers(VisualScene.sillJump.drawing(at: Float(i) / 100).parts, sole)
+            let pose = VisualScene.sillJump.drawing(at: Float(i) / 100).parts
+            let pelvis = try #require(pose.first { $0.size == hip })
+            let hands = centers(pose, palm)
+            try #require(hands.count == 2)
+            for hand in hands {
+                let local = pelvis.rotation.inverse.act(hand - pelvis.center)
+                #expect(abs(local.x) < 0.18 && local.y > 0.46 && local.y < 0.64)
+                #expect(local.z > 0.21 && local.z < 0.30)
+            }
+            let feet = centers(pose, sole)
             try #require(feet.count == 2)
             #expect(feet[0].y == feet[1].y && feet[0].z == feet[1].z)
             if i == 50 { #expect(feet[0].y > 0.441) }

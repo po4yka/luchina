@@ -1,0 +1,155 @@
+{
+  "content": "69a2f545e97d6b61",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "880924b67ac770db",
+      "findings": [
+        {
+          "text": "Step 4 (gas, burbank): English tells users to check for gas leaks without limiting this to observing warning signs. The gas source explicitly prohibits trying to locate an outdoor leak. Russian more clearly refers to signs of a leak.",
+          "resolution": "Replaced the leak check with warning signs and an explicit instruction never to search for the source."
+        },
+        {
+          "text": "Step 5 (gas): Both languages omit keeping others away and warning them to leave if the odor is strong. They also omit the prohibition on operating vehicles or powered equipment near an outdoor leak, which is relevant to the preceding outdoor inspection.",
+          "resolution": "Added keeping people away and avoiding nearby vehicles and powered equipment."
+        },
+        {
+          "text": "Step 6 (home, burbank): Both languages can be read as prohibiting contact with wet equipment only while standing in water. Wet equipment and standing in water are independent hazards. The instructions also omit avoiding electrical systems when the person is wet.",
+          "resolution": "Separated wet equipment, wet users and standing water."
+        },
+        {
+          "text": "Step 6 (nws): Both languages omit the explicit prohibition on entering rooms with submerged outlets or cords and the instruction to leave immediately if there are sparks or electrical buzzing or crackling.",
+          "resolution": "Added submerged outlets or cords, sparks and unusual electrical noise."
+        },
+        {
+          "text": "Steps 4 and 7 (home, burbank): Russian permits a reading that entry can resume once an inspection has occurred, regardless of its result. Require confirmation that the building is safe before entry.",
+          "resolution": "Both Russian steps now require confirmation of safety before entry."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cc7823a67c9edb6",
+      "findings": [
+        {
+          "text": "Step 7 (burbank): Both languages make an electrician's inspection conditional on damage. The source calls for an electrician before restoring electrical service, even when damage is not apparent.",
+          "resolution": "Removed the visible damage condition from the electrician call."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cc7823a67c9edb6",
+      "findings": [
+        {
+          "text": "Step 2 / missing step (evacready): Step 2 warns power may still be off, but the card omits evacready's ('After an Evacuation') safety rule to run generators only outside and away from the home—never inside a home or garage or connected to the home's electrical system.",
+          "resolution": "No change. This guide covers the journey and re-entry. It does not recommend a generator or explain how to use one."
+        },
+        {
+          "text": "Step 3 (nws): EN says 'Avoid floodwater', whereas RU uses 'Обходите затопленные участки' ('walk around flooded areas'), omitting driving even though Step 2 RU says 'езжайте' (go by vehicle); nws ('Avoid Flood Waters') warns neither to walk through nor drive into flooded roadways or around barricades.",
+          "resolution": "Explicitly prohibited walking or driving through floodwater and bypassing barriers."
+        },
+        {
+          "text": "Step 5 (gas): Omits gas's ('If you smell gas inside:') warning never to turn the gas back on yourself once shut off for safety (call the gas company), which is relevant when returning after an evacuation.",
+          "resolution": "Added the prohibition on restoring gas yourself."
+        },
+        {
+          "text": "Step 5 (gas): 'Avoid flames, switches, phones, vehicles and power tools nearby' does not clearly warn against flipping switches either on or off (e.g., turning lights off while exiting) or avoiding other spark sources noted in gas (doorbells, thermostats, appliance controls, elevators).",
+          "resolution": "Included both switch directions, lifts and other possible ignition sources."
+        },
+        {
+          "text": "Step 7 (home, burbank): EN 'Never touch wet electrical equipment.' is narrowed in RU to 'Не трогайте мокрые электроприборы.' ('wet electrical appliances'), which may not cover panels, breakers, outlets, or wiring.",
+          "resolution": "Russian now covers all electrical equipment."
+        },
+        {
+          "text": "Step 8 (burbank): EN 'looks unstable' matches burbank ('When entering your home'), while RU 'могут обрушиться' ('may collapse') raises the apparent threshold compared to visually unstable damage.",
+          "resolution": "Russian now uses the appearance of instability as the trigger for leaving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c136b5e7bc0718a0",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "880924b67ac770db",
+      "findings": [
+        {
+          "text": "Step 1 (evacready): Omits checking with local officials both where you are staying and back home before traveling, and the warning that returning before storm debris is cleared is dangerous; RU also drops 'before leaving' from 'Check the route before leaving'.",
+          "resolution": "Added checks before leaving with officials at both locations."
+        },
+        {
+          "text": "Step 3 (nws, evacready): Only says 'Avoid floodwater' (RU: 'Обходите затопленные участки', which implies walking around), omitting nws's rule not to drive into flooded roadways or around barricades, its water limits (6 inches moving water can knock you down, 12 inches can float a car/small SUV, 18 inches can carry away large vehicles), and evacready's warning that downed power or utility lines may carry deadly voltage.",
+          "resolution": "Added walking, driving and barriers. The rule avoids floodwater at all depths and requires staying away from fallen wires."
+        },
+        {
+          "text": "Step 4 (gas, burbank): EN 'Check from outside for gas leaks' (RU: 'признаков утечки газа') risks encouraging someone to search for a leak; gas ('Outside gas odors') warns not to try to locate the source yourself, to keep others away, and not to position or operate vehicles or powered equipment near leaking gas.",
+          "resolution": "Limited the check to warning signs and prohibited looking for the leak. Added vehicles and tools."
+        },
+        {
+          "text": "Step 5 (gas, burbank): Omits key safety steps from gas ('If you smell gas inside:'): tell others to leave / keep others away, put out open flames, avoid other spark sources (electrical equipment, doorbells, thermostats/appliance controls, elevators), and never turn gas back on yourself after a safety shut-off. Note also that cited sources conflict: burbank advises opening a window and shutting off the outside main valve, whereas gas prioritizes leaving without touching controls.",
+          "resolution": "Prioritised immediate escape and the gas utility precautions over opening windows or operating controls. Added warning others and never restoring gas yourself."
+        },
+        {
+          "text": "Step 6 (home, burbank, nws): Both EN ('Never touch wet electrical equipment or operate switches while standing in water') and RU ('Не трогайте мокрые электроприборы и не пользуйтесь выключателями, стоя в воде') can be misread as forbidding wet-equipment contact only when standing in water; omits the risk when you are wet (burbank/home) and omits nws's warning not to enter a basement or room with submerged outlets or cords and to get out if you see sparks or hear buzzing, crackling, snapping, or popping.",
+          "resolution": "Split wet equipment, wet users and standing water. Added submerged outlets and electrical noise."
+        },
+        {
+          "text": "Step 2 and Step 6 (evacready): Mentions power may still be off but omits evacready's post-evacuation warning ('After an Evacuation') to run generators only outside and away from the home, never inside a home or garage or connected to the home's electrical system.",
+          "resolution": "No generator operation is recommended. Generator precautions are outside this re-entry guide."
+        },
+        {
+          "text": "Step 7 (burbank): EN/RU mismatch; EN says 'looks unstable', while RU says 'могут обрушиться' ('might collapse'), which raises the perceived threshold for leaving immediately.",
+          "resolution": "Russian now uses visible instability as the trigger for leaving."
+        },
+        {
+          "text": "Steps 1-7 (evacready, home, nws, burbank, gas): Jurisdiction scope; all five sources are US agencies (including municipal/state utilities burbank and Connecticut PURA gas), generalized without noting that emergency utility contacts and free 24-hour gas response vary by country.",
+          "resolution": "No regional numbers, response times or free services are promised."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c136b5e7bc0718a0",
+      "findings": [
+        {
+          "text": "Step 2 (home): Omits the safety reason for returning in daylight—so you do not have to turn on lights or use open flames before ruling out a gas leak.",
+          "resolution": "Daylight is already advised. The separate gas step explicitly prohibits flames and switching electrical equipment."
+        },
+        {
+          "text": "Step 5 (gas): EN 'leave and warn others away' omits 'immediately' (RU has 'сразу уходите'), and EN 'Wait for clearance.' does not specify waiting for the gas company to confirm it is safe to return (RU has 'Ждите разрешения вернуться').",
+          "resolution": "Added immediate departure and clearance from the gas company."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "69a2f545e97d6b61",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

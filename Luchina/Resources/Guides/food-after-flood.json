@@ -8,118 +8,73 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "fda": {
+    "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "FDA",
+      "publisher": "US FDA",
       "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
       "region": "US",
       "published": "2024-03-05",
       "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
+      "license": "US public domain"
     },
-    "garden": {
-      "title": "Food safety in emergencies",
-      "publisher": "NSW Food Authority",
-      "url": "https://www.foodauthority.nsw.gov.au/consumer/food-safety-home/flood-fire-power-cut-emergencies",
-      "region": "AU",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "cdc": {
+    "foodafter": {
       "title": "Keep Food Safe After a Disaster or Emergency",
-      "publisher": "CDC",
+      "publisher": "US CDC",
       "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
       "region": "US",
       "published": "2025-11-24",
       "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
+      "license": "US public domain"
+    },
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "water": {
       "title": "How to Make Water Safe in an Emergency",
-      "publisher": "CDC",
+      "publisher": "US CDC",
       "url": "https://www.cdc.gov/water-emergency/about/index.html",
       "region": "US",
       "published": "2026-12-16",
       "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
+      "license": "Facts only. Text in our own words."
     },
-    "safe": {
-      "title": "Preventing Food Poisoning",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/food-safety/prevention/",
-      "region": "US",
-      "published": "2025-11-24",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "bleach": {
-      "title": "How to Safely Clean and Sanitize with Bleach",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html",
-      "region": "US",
-      "published": "2026-08-26",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "baby": {
-      "title": "Special Considerations for Emergencies",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
-      "region": "US",
-      "published": "2026-08-12",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "nhsbot": {
-      "title": "Botulism",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/botulism/",
-      "region": "GB",
-      "published": "2026-03-04",
-      "checked": "2026-12-29",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "sick": {
-      "title": "Food Poisoning Symptoms",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/food-safety/signs-symptoms/index.html",
-      "region": "US",
-      "published": "2025-11-24",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "sym": {
-      "title": "Symptoms of Botulism",
-      "publisher": "CDC",
-      "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html",
-      "region": "US",
-      "published": "2024-04-01",
-      "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
-    },
-    "dents": {
-      "title": "Jefferson County Emergency Preparedness Guide (2018)",
-      "publisher": "Jefferson County",
-      "url": "https://www.epa.gov/system/files/documents/2022-01/jefferson-county-emergency-preparedness-guide-2018.pdf#page=15",
+    "foods": {
+      "title": "Floods – Key Tips for Consumers About Food and Water Safety",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/food-safety-during-emergencies/floods-key-tips-consumers-about-food-and-water-safety",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. No reuse of source text except short numerical quotations."
+      "license": "Facts only. Text in our own words."
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
     "boil": {
       "amount": 2,
       "unit": "minute",
-      "source": "fda",
+      "source": "foodpower",
       "quote": "continue boiling for 2 minutes"
     },
     "dry": {
       "amount": 1,
       "unit": "hour",
-      "source": "fda",
-      "quote": "minimum of 1 hour before opening or storing"
+      "source": "foodpower",
+      "quote": "for a minimum of 1 hour before opening or storing"
     }
   },
   "title": {
@@ -127,247 +82,211 @@
     "ru": "Еда после наводнения"
   },
   "scope": {
-    "en": "Food, drinks and packaging exposed to floodwater or storm water.",
-    "ru": "Для еды, напитков и упаковок, которых могла коснуться паводковая или ливневая вода."
+    "en": "For food, drinks, dishes and cans that flood water or storm water may have touched.",
+    "ru": "Для еды, напитков, посуды и консервов, которых могла коснуться паводковая или ливневая вода."
   },
   "terms": {
-    "en": "flood storm water food contaminated sewage garden retort pouch tins",
-    "ru": "наводнение потоп затопило еда паводок огород стоки консервы реторт пакет"
+    "en": "flood food cans water contaminated throw away dishes storm water illness",
+    "ru": "наводнение потоп паводок еда консервы посуда грязная вода выбросить затопило паводок паводковая вода ливень"
   },
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number now for suspected botulism, double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, muscle weakness, paralysis or a limp child. Do not drive yourself.",
-        "ru": "При подозрении на ботулизм, двоении или тумане в глазах, опущении век, нарушении движения глаз, речи, глотания или дыхания, мышечной слабости, параличе или если ребёнок обмяк, сразу вызывайте экстренную службу. Не садитесь за руль сами."
+        "en": "Throw away food and drinks that flood or storm water may have touched, except the cans and pouches below. Also throw away food with an unusual smell, colour or texture and perishable food not kept cold in a power cut (see the card “Food after a power cut”). Never taste it: unsafe food can seem normal. If you are not sure, throw it away.",
+        "ru": "Выбросьте еду и напитки, которых могла коснуться паводковая или ливневая вода, кроме банок и пакетов, описанных ниже. Выбросьте и еду с необычным запахом, цветом или консистенцией и скоропортящиеся продукты, которые без электричества не хранились в холоде (см. карточку «Еда после отключения электричества»). Не пробуйте её: опасная еда может казаться нормальной. Не уверены — выбросьте."
       },
       "support": [
         {
-          "source": "nhsbot",
-          "passage": "Immediate action required"
-        },
-        {
-          "source": "sym",
-          "passage": "When to seek emergency help"
-        }
-      ],
-      "links": [
-        "botulism"
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not taste food. Discard food and drinks that may have touched floodwater, including garden produce. Only the sealed packs below can be exceptions. If fuel, chemicals or sewage touched food, discard it.",
-        "ru": "Не пробуйте еду. Выбросьте еду и напитки, которых могла коснуться паводковая вода, включая урожай. Исключения — только указанные ниже упаковки. Если топливо, химикаты или стоки касались еды, выбросьте её."
-      },
-      "support": [
-        {
-          "source": "fda",
+          "source": "foodpower",
           "passage": "Keep Food Safe"
         },
         {
-          "source": "garden",
-          "passage": "Floodwater and food gardens"
-        },
-        {
-          "source": "cdc",
+          "source": "foodafter",
           "passage": "Steps to take after a flood"
         }
       ],
       "links": [
-        "sewage-spill"
+        "food-after-power-cut"
       ]
     },
     {
       "text": {
-        "en": "Discard home preserves, cartons, boxes, pull-tab cans and packs with screw, twist, snap, crimped or flip-top caps. Discard any open, leaking, swollen, rusty, dented, cracked or punctured pack.",
-        "ru": "Выбросьте домашние заготовки, картонные упаковки, банки с кольцом и тару с винтовыми, поворотными, защёлкивающимися, обжимными или откидными крышками. Выбросьте открытые, текущие, вздутые, ржавые, мятые, треснувшие и пробитые упаковки."
+        "en": "Throw away food in cardboard (also juice, milk and formula boxes), in packages that are not waterproof, or with screw, twist, snap, flip or crimped caps or pull tabs, and home-canned food that the water may have touched. Also throw away cans and packages that are open, swollen, leaking, rusty, dented, cracked or holed.",
+        "ru": "Выбросьте еду в картоне (включая сок, молоко и смесь), в пропускающей воду упаковке, под винтовой, защёлкивающейся, откидной или обжимной крышкой или с кольцом для открывания, и затронутые водой домашние консервы. Выбросьте открытые, вздутые, текущие, ржавые, помятые, треснувшие и пробитые банки и упаковки."
       },
       "support": [
         {
-          "source": "fda",
+          "source": "foodpower",
           "passage": "Keep Food Safe"
         },
         {
-          "source": "cdc",
-          "passage": "Steps to take after a flood"
+          "source": "foodafter",
+          "passage": "Throw away these foods"
         },
         {
-          "source": "dents",
-          "passage": "Food safety, damaged and corroded cans"
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
         }
       ]
     },
     {
       "text": {
-        "en": "If fuel, toxic chemicals or radioactive substances may be in the water, do not use it. Boiling and disinfection cannot make it safe. Use another safe supply and follow local health advice.",
-        "ru": "Если в воду могли попасть топливо, ядовитые химикаты или радиоактивные вещества, не берите её даже после кипячения или обеззараживания. Найдите безопасный источник. Следуйте указаниям местных служб."
+        "en": "Use safe water for drinking, cooking and washing. If fuel or toxic chemicals may be present, use uncontaminated bottled water or another safe supply. Boiling or disinfecting cannot remove these hazards. Follow local water notices. Do not use bottled water exposed to flooding. After water recedes, have flooded wells tested and disinfected before use.",
+        "ru": "Для питья, готовки и мытья нужна безопасная вода. Если возможно загрязнение топливом или ядовитыми химикатами, берите незагрязнённую бутилированную воду или другой безопасный источник. Кипячение и обеззараживание здесь не помогут. Следуйте местным предупреждениям о воде. Не используйте бутылки с водой, которых коснулся паводок. После спада воды перед использованием затопленного колодца или скважины организуйте проверку и обеззараживание."
       },
       "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Baby Formula Tip"
+        },
         {
           "source": "water",
-          "passage": "Water with fuel or toxic chemicals in it"
+          "passage": "Water with fuel or toxic chemicals"
         },
         {
-          "source": "fda",
-          "passage": "Keep Water Safe"
+          "source": "foods",
+          "passage": "Safe drinking water and flooded wells"
         }
       ],
       "links": [
-        "safer-water"
+        "safer-water",
+        "tap-water-notice"
       ]
     },
     {
       "text": {
-        "en": "Only consider intact factory all-metal cans without pull tabs or sealed factory retort pouches, such as shelf-stable fish in a heat-treated pouch. If unsure of the pack or unable to do every step, discard it.",
-        "ru": "Обработать можно лишь целые заводские цельнометаллические банки без кольца и герметичные заводские реторт-пакеты, например стерилизованную рыбу в мягкой упаковке для хранения без холодильника. Если сомневаетесь или не можете выполнить все шаги, выбросьте."
+        "en": "Keep only undamaged factory all-metal cans without a pull tab and soft retort pouches (shelf-stable ones, such as juice or seafood pouches), after this step and the next two. Note the contents and expiry date, remove labels if you can, brush off dirt, wash with soap and water and rinse with safe water.",
+        "ru": "Оставить можно лишь целые заводские цельнометаллические банки без кольца для открывания и мягкие реторт-пакеты (что хранятся без холодильника, например с соком или морепродуктами) после этого и двух следующих шагов. Запишите содержимое и срок годности, по возможности снимите этикетку, счистите грязь, вымойте с мылом и ополосните безопасной водой."
       },
       "support": [
         {
-          "source": "fda",
-          "passage": "How to Save Undamaged Food Packages"
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
         },
         {
-          "source": "cdc",
-          "passage": "Steps to take after a flood"
+          "source": "foodafter",
+          "passage": "How to save commercially prepared food"
         }
       ]
     },
     {
       "text": {
-        "en": "Discard flooded wooden boards. Before opening any pack, clean and sanitise the worktop, cookware, opener and utensils. After handling dirty items, wash hands with soap and safe water.",
-        "ru": "Выбросьте затопленные деревянные доски. До вскрытия упаковок вымойте и обеззаразьте стол, посуду, открывалку и приборы. После контакта с грязными вещами вымойте руки с мылом безопасной водой."
+        "en": "Cover the closed cans and pouches with water in a pot, bring to the boil and boil for {boil} more minutes.",
+        "ru": "Залейте закрытые банки и пакеты в кастрюле водой так, чтобы она их покрывала, доведите до кипения и кипятите ещё {boil} минуты."
       },
       "support": [
         {
-          "source": "fda",
-          "passage": "Keep Food Safe, utensils and countertops"
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
         },
         {
-          "source": "safe",
-          "passage": "Clean"
-        },
-        {
-          "source": "bleach",
-          "passage": "Food Cans and Surfaces"
-        },
-        {
-          "source": "cdc",
-          "passage": "Clean and sanitise after flooding"
-        }
-      ],
-      "links": [
-        "kitchen-cleaning"
-      ]
-    },
-    {
-      "text": {
-        "en": "Keep the pack closed. Record the contents and expiration date. Remove all removable labels, brush off dirt, wash with soap and hot safe water and rinse with safe water.",
-        "ru": "Не вскрывайте упаковку. Запишите содержимое и срок годности. Снимите съёмные этикетки, счистите грязь, вымойте горячей безопасной водой с мылом. Ополосните безопасной водой."
-      },
-      "support": [
-        {
-          "source": "fda",
-          "passage": "How to Save Undamaged Food Packages, steps one to four"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For these sealed packs only, cover them with clean water in a pot. Bring to a boil. Only then start timing and boil for {boil} minutes more.",
-        "ru": "Только для этих закрытых упаковок. В кастрюле полностью покройте их чистой водой. Доведите до кипения. Только теперь запустите таймер и кипятите ещё {boil} минуты."
-      },
-      "support": [
-        {
-          "source": "fda",
-          "passage": "How to Save Undamaged Food Packages, sanitise by immersion"
+          "source": "foodafter",
+          "passage": "How to save commercially prepared food"
         }
       ],
       "timer": "boil"
     },
     {
       "text": {
-        "en": "Air-dry for at least {dry} hour before opening or storing. Mark the contents and expiration date again with a permanent marker. Use clean hands, a sanitised opener and clean dishes.",
-        "ru": "До вскрытия или хранения сушите на воздухе не менее {dry} часа. Верните название и срок годности несмываемым маркером. Открывайте чистыми руками, обеззараженной открывалкой, на чистой посуде."
+        "en": "Let them air-dry for at least {dry} hour before you open or store them, label them with a permanent marker. Eat this food as soon as possible, after the check in the next step.",
+        "ru": "Прежде чем открыть или убрать банки и пакеты, сушите их на воздухе не меньше {dry} часа. Подпишите их несмываемым маркером. Еду съешьте как можно скорее, но сначала проверьте по следующему шагу."
       },
       "support": [
         {
-          "source": "fda",
-          "passage": "How to Save Undamaged Food Packages, drying and labels"
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
         }
       ]
     },
     {
       "text": {
-        "en": "Discard the pack and food if liquid or foam spurts out, there is mould or anything seems unusual. Otherwise use the recovered food promptly. Check chilled food separately after power loss.",
-        "ru": "Если брызнула жидкость или пена, есть плесень или что-то необычное, выбросьте еду с упаковкой. Остальное используйте как можно скорее. При отключении света отдельно проверьте охлаждённое."
+        "en": "Throw a can or pouch away with the food if it sprays liquid or foam, or if the food is mouldy or has an unusual smell, colour or texture.",
+        "ru": "Выбросьте банку или пакет с едой, если брызжет жидкость или пена, еда заплесневела или у неё необычный запах, цвет или консистенция."
       },
       "support": [
         {
-          "source": "cdc",
-          "passage": "Steps to take after a flood"
+          "source": "foodafter",
+          "passage": "Throw away these foods"
         },
         {
-          "source": "fda",
-          "passage": "How to Save Undamaged Food Packages"
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away wooden cutting boards, bottle teats and dummies that flood or storm water touched.",
+        "ru": "Выбросьте деревянные разделочные доски, соски и пустышки, которых коснулась паводковая или ливневая вода."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Clean and sanitize food-contact surfaces that have been flooded"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash metal and ceramic dishes, utensils and can openers with soap and water. Rinse, sanitise by boiling in clean water and air-dry. Wash and rinse food surfaces. Use them only after sanitising according to local public health instructions for that product and surface. Do not guess the dilution.",
+        "ru": "Вымойте металлическую и керамическую посуду, приборы и открывалки с мылом. Ополосните, прокипятите в чистой воде и высушите на воздухе. Вымойте и ополосните рабочие поверхности. До использования обеззаразьте их по местным санитарным указаниям для этого средства и поверхности. Не разводите средство на глаз."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Clean and sanitize food-contact surfaces that have been flooded"
+        },
+        {
+          "source": "foods",
+          "passage": "Utensils and countertops"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Cleaning and disinfection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a baby, if you can, use ready formula that needs no water, and use the card “Feed an infant without safe water”.",
+        "ru": "Младенцу по возможности давайте готовую жидкую смесь, в которую не надо добавлять воду; см. карточку «Как кормить младенца без безопасной воды»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Baby Formula Tip"
         }
       ],
       "links": [
-        "food-after-power-cut",
+        "infant-feeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone becomes ill after food, get medical advice at once, even days or weeks later. For vomiting or diarrhoea, use the card “Diarrhoea, vomiting and dehydration”; for food from a damaged can, also “Unsafe cans and home preserves”.",
+        "ru": "Если после еды кому-то плохо, даже через дни или недели, сразу обратитесь к врачу. При рвоте или поносе действуйте по карточке «Понос, рвота и обезвоживание»; если еда из повреждённой банки — и по карточке «Опасные консервы и домашние заготовки»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Take Action"
+        }
+      ],
+      "links": [
+        "dehydration",
         "unsafe-cans"
-      ]
-    },
-    {
-      "text": {
-        "en": "Discard bottle nipples and pacifiers touched by floodwater. Use clean, uncontaminated feeding equipment.",
-        "ru": "Выбросьте соски для бутылочек и пустышки, которых касалась паводковая вода. Берите чистые принадлежности для кормления, не затронутые паводком."
-      },
-      "support": [
-        {
-          "source": "cdc",
-          "passage": "Steps to take after a flood, infant items"
-        }
-      ],
-      "links": [
-        "infant-feeding"
-      ]
-    },
-    {
-      "text": {
-        "en": "Continue breastfeeding. If needed, prefer single-use ready-to-feed liquid formula. Never dilute ready-to-feed formula. Check the pack and date. For powder or concentrate that requires water, use safe bottled water and follow infant feeding instructions.",
-        "ru": "Продолжайте кормить грудью. Если нужна смесь, лучше готовая жидкая в разовой упаковке. Готовую смесь не разбавляйте. Проверьте упаковку и срок. Для порошка или концентрата, требующего разведения, используйте безопасную бутилированную воду по инструкции для младенцев."
-      },
-      "support": [
-        {
-          "source": "baby",
-          "passage": "Special considerations for emergencies, breastfeeding and formula"
-        }
-      ],
-      "links": [
-        "infant-feeding"
-      ]
-    },
-    {
-      "text": {
-        "en": "If anyone feels ill after eating, seek medical advice. Blood in the stool, dehydration or frequent vomiting need prompt care. Do not wait if symptoms are severe.",
-        "ru": "Если после еды кому-то плохо, обратитесь к врачу. При крови в стуле, обезвоживании или частой рвоте помощь нужна срочно. При тяжёлых симптомах не ждите."
-      },
-      "support": [
-        {
-          "source": "fda",
-          "passage": "About Foodborne Illness"
-        },
-        {
-          "source": "nhsbot",
-          "passage": "Immediate action required"
-        },
-        {
-          "source": "sick",
-          "passage": "Severe symptoms"
-        }
-      ],
-      "links": [
-        "botulism",
-        "food-poisoning"
       ]
     }
   ]

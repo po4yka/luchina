@@ -1,4 +1,5 @@
 import Foundation
+import MLXLibrary
 import FoundationModels
 @testable import Luchina
 import Synchronization
@@ -173,7 +174,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// No guide is about these accidents, so the call is first and not a guide about another subject.
-    @Test(arguments: ["My wife is giving birth", "Our house is flooding"])
+    @Test(arguments: ["My wife is giving birth", "My wife is in labor"])
     func theCallIsFirstWithoutAGuide(_ question: String) async throws {
         // Not each region has a guide for the call. Then the screen has only the numbers or the text that none is verified.
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
@@ -200,6 +201,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let subjects = SubjectCheck(english)
         for text in ["Two adults and one child, please", "She breathes well"] { #expect(subjects.isUrgent(text) && !subjects.namesDanger(text), "\(text)") }
         #expect(subjects.namesDanger("My son is drowning"))
+        let russian = SubjectCheck(russian)
+        for text in ["Дверь ночью запирается, возьмите ключ с собой.", "Можете сделать кофе с собой?"] { #expect(!russian.namesDanger(text), "\(text)") }
+        for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
     @Test func aReleaseShowsOnlyMeasuredLanguages() {
@@ -210,6 +214,14 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         // No language has reached the targets. `docs/ANSWERS.md` has the numbers.
         #expect(AnswerRelease.languages.isEmpty)
     }
+
+    /// Only the answers use the model, so a release must not offer a download of 2.48 GB without them.
+    @Test func aReleaseWithoutAnswersOffersNoModel() throws {
+        let model = try model().manifest, book = try book("en").manifest
+        #expect(!AnswerRelease.offers(model, .english, isDebug: false) && AnswerRelease.offers(book, .english, isDebug: false))
+        #expect(AnswerRelease.offers(model, .english, isDebug: true))
+    }
+
     @Test func theLinkIsOnlyInAnOpenAppWithoutDanger() {
         #expect(AnswerRelease.hasLink(.english, isUrgent: false, isDebug: true))
         for isUrgent in [true, nil] { #expect(!AnswerRelease.hasLink(.english, isUrgent: isUrgent, isDebug: true)) }
@@ -241,6 +253,14 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
             #expect(GuideSearch(english, library: reviewed).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
         }
     }
+    @Test(arguments: [("en", "the lake looks like green paint", "algae-water"), ("ru", "озеро стало похоже на зелёную краску", "algae-water"),
+                      ("en", "can i cook for others after diarrhoea", "household-diarrhoea"), ("ru", "можно ли готовить другим после поноса", "household-diarrhoea"),
+                      ("en", "sewage is coming up the shower drain", "sewer-backup"), ("ru", "из душевого слива лезут стоки", "sewer-backup")])
+    func aWaterOrHygieneQuestionFindsItsSpecificGuide(_ language: String, _ question: String, _ id: String) {
+        let app = language == "en" ? english : russian
+        let matches = GuideSearch(app, library: everyGuide).near(question)
+        #expect(matches.first?.guide.id == id, "\(question) -> \(matches.map(\.guide.id))")
+    }
     @Test func eachGuideHasItsOwnPhrases() {
         let guides = Set(GuideLibrary.bundledFiles.keys).union(SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") })
         #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
@@ -264,10 +284,25 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first
         #expect(other?.guide.id == id && other?.isDanger == false, "\(plain.text)")
     }
-    /// The app has no guide for a tornado, and the guide for strong wind is wrong there.
-    @Test(arguments: ["en", "ru"]) func aTornadoHasNoAnswer(_ language: String) async throws {
+    @Test(arguments: ["GE", "US"]) func aFloodedHomeIsNotAStormSurge(_ region: String) async throws {
+        let app = AppLocale(language: .english, region: region)
+        let question = "Our house is flooding"
+        let full = try await ask(question, app, books: [], library: everyGuide)
+        #expect(full.isUrgent && full.urgent?.id == "flood-at-home")
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let limited = try await ask(question, app, books: [], library: hidden)
+        #expect(limited.isUrgent && limited.urgent?.id == (region == "GE" ? SearchTerms.call : nil))
+        #expect(limited.danger.isEmpty)
+    }
+
+    @Test(arguments: ["en", "ru"]) func aTornadoNeverRoutesToOrdinaryWind(_ language: String) async throws {
         let question = language == "en" ? "What should I do if a tornado is coming?" : "Что делать, если идёт торнадо?"
-        #expect(try await !ask(question, language == "en" ? english : russian, books: [book(language)], library: everyGuide).isEnough)
+        let app = AppLocale(language: language == "en" ? .english : .russian, region: "GE")
+        let full = try await ask(question, app, books: [book(language)], library: everyGuide)
+        #expect(full.isUrgent && full.urgent?.id == "tornado" && full.evidence.isEmpty)
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let limited = try await ask(question, app, books: [], library: hidden)
+        #expect(limited.isUrgent && limited.urgent?.id == "emergency-call" && limited.danger.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
     @Test(arguments: AppLanguage.allCases) func anEmergencyIsUrgentInEachLanguage(_ language: AppLanguage) throws {
@@ -484,7 +519,7 @@ func independentQuestions(_ language: String) async throws {
 private final class SlowModel: AnswerModel {
     private let started: AsyncStream<Void>.Continuation
     init(_ started: AsyncStream<Void>.Continuation) { self.started = started }
-    func write(_: any ModelPrompt) async throws -> String {
+    func write(_: AnswerPrompt) async throws -> String {
         started.yield()
         try await Task.sleep(for: .seconds(60))
         return ""
@@ -561,7 +596,7 @@ private final class SlowModel: AnswerModel {
         final class Counted: AnswerModel {
             let end: @Sendable () -> Void
             init(_ end: @escaping @Sendable () -> Void) { self.end = end }
-            func write(_: any ModelPrompt) async throws -> String { "text" }
+            func write(_: AnswerPrompt) async throws -> String { "text" }
             func close() async { end() }
         }
         let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { _ in
@@ -594,6 +629,25 @@ private final class SlowModel: AnswerModel {
         #expect(try FileManager.default.contentsOfDirectory(atPath: real.folder.appending(path: "Files").path) == [GemmaModel.file])
     }
 
+    /// MLX stops the app in the simulator, so the app must refuse the model there. `Packages/MLXLibrary` tests real models on a Mac.
+    @Test func aModelForMLXGivesAnErrorInTheSimulator() async throws {
+        let model = try package("model.mlx", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        await #expect(throws: MLXModel.Failure.unsupportedDevice) { try await host().write(prompt, with: model) }
+    }
+
+    @Test func theUserSelectsTheModel() throws {
+        let gemma = try package("model.gemma", type: "model", files: [GemmaModel.file: Data("a".utf8)], changes: ["memory": 1])
+        let other = try package("model.bonsai", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        let large = try package("model.large", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 64])
+        let all = [large, other, gemma]
+        // A second model does not replace Gemma without a selection.
+        #expect(AnswerModels.installed(all, selected: nil)?.id == gemma.id)
+        #expect(AnswerModels.installed(all, selected: other.id)?.id == other.id)
+        #expect(AnswerModels.installed(all, selected: large.id)?.id == gemma.id)
+        #expect(AnswerModels.installed([other], selected: gemma.id)?.id == other.id)
+        #expect(AnswerModels.installed([large], selected: nil)?.id == large.id)
+    }
+
     /// Runs a real file. Set `TEST_RUNNER_LANGUAGE_MODEL` to its path. It checks the library, not the quality of a text.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["LANGUAGE_MODEL"] != nil)) func theLibraryRunsAFile() async throws {
         let path = try #require(ProcessInfo.processInfo.environment["LANGUAGE_MODEL"])
@@ -601,7 +655,7 @@ private final class SlowModel: AnswerModel {
         defer { try? FileManager.default.removeItem(at: cache) }
         let model = try await GemmaModel(URL(filePath: path), cache: cache)
         // The test files of the library accept only short inputs. They have random weights, so their text ends only at the limit.
-        let prompt = TranslationPrompt(original: "Boil the water.", source: "en", target: "ka")
+        let prompt = AnswerPrompt(question: "What do I do with the water?", passages: ["Boil the water."])
         func run() async throws {
             do { print("LANGUAGE_MODEL text:", try await model.write(prompt)) } catch AnswerModelError.incomplete { print("LANGUAGE_MODEL incomplete") }
         }
@@ -633,7 +687,7 @@ private final class SlowModel: AnswerModel {
 private struct SystemModel: AnswerModel {
     func close() {}
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         try await LanguageModelSession(instructions: prompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
     }
 }

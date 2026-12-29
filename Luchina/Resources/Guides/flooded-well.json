@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "flooded-well",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "wells": {
+      "title": "How to Disinfect Wells After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-disinfect-wells-after-an-emergency.html",
+      "region": "US",
+      "published": "2025-05-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "sample-low": {
+      "amount": 7,
+      "unit": "day",
+      "source": "wells",
+      "quote": "Wait at least 7 to 10 days to test the water after disinfection"
+    },
+    "sample-high": {
+      "amount": 10,
+      "unit": "day",
+      "source": "wells",
+      "quote": "Wait at least 7 to 10 days to test the water after disinfection"
+    },
+    "follow-low": {
+      "amount": 2,
+      "unit": "week",
+      "source": "wells",
+      "quote": "one in the next 2 to 4 weeks"
+    },
+    "follow-high": {
+      "amount": 4,
+      "unit": "week",
+      "source": "wells",
+      "quote": "one in the next 2 to 4 weeks"
+    },
+    "repeat-low": {
+      "amount": 3,
+      "unit": "month",
+      "source": "wells",
+      "quote": "another in 3 to 4 months"
+    },
+    "repeat-high": {
+      "amount": 4,
+      "unit": "month",
+      "source": "wells",
+      "quote": "another in 3 to 4 months"
+    }
+  },
+  "title": {
+    "en": "Flooded well or borehole",
+    "ru": "Затопило колодец или скважину"
+  },
+  "scope": {
+    "en": "If floodwater reached a well or you suspect contamination.",
+    "ru": "Если паводковая вода попала в колодец или скважину либо вы подозреваете загрязнение."
+  },
+  "terms": {
+    "en": "private well borehole flood pump groundwater sample laboratory contamination",
+    "ru": "затопило колодец скважина паводок вода насос анализ пробы лаборатория загрязнение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop using this water. Warn everyone who uses the well. Use bottled water until a laboratory confirms that the well water is safe.",
+        "ru": "Не пользуйтесь этой водой. Предупредите всех, кто её берёт. Используйте бутилированную воду, пока лаборатория не подтвердит безопасность воды из колодца или скважины."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Overview"
+        },
+        {
+          "source": "wells",
+          "passage": "Safety precautions before starting"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Use safe water"
+        }
+      ],
+      "links": [
+        "water-uses"
+      ]
+    },
+    {
+      "text": {
+        "en": "If fuel or toxic chemicals may have entered the well, tell the local health service. Boiling and disinfection cannot make this water safe.",
+        "ru": "Если в воду могли попасть топливо или токсичные вещества, сообщите местной санитарной службе. Ни кипячение, ни обеззараживание не сделают эту воду безопасной."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Overview, Warning"
+        }
+      ],
+      "links": [
+        "chemical-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay clear of fallen wires, broken glass and open holes. Never enter a well pit. Dangerous gases can collect there.",
+        "ru": "Держитесь подальше от упавших проводов, битого стекла и открытых ям. Не спускайтесь в колодец или приямок скважины. Там могут скопиться опасные газы."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Safety precautions before starting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the pump off. Before anyone clears debris, have an electrician disconnect all power to the well area. Do not touch wet equipment. Have wiring inspected before power is restored.",
+        "ru": "Не включайте насос. До уборки мусора поручите электрику полностью обесточить участок у колодца или скважины. Не касайтесь мокрого оборудования. Перед включением поручите электрику проверить проводку."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Safety precautions before starting"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the local health service about testing and disinfection. Have a well contractor inspect, repair and disinfect the system.",
+        "ru": "Уточните в местной санитарной службе, как проверить и обеззаразить воду. Поручите специалисту осмотр, ремонт и обеззараживание системы."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Overview"
+        },
+        {
+          "source": "wells",
+          "passage": "Disinfection steps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the laboratory when to take a sample. After disinfection, wait at least {sample-low} to {sample-high} days before testing. Have all residual chlorine flushed out first. Clear water can still be unsafe.",
+        "ru": "Уточните в лаборатории время отбора пробы. После обеззараживания выждите не менее {sample-low}–{sample-high} дней. Перед анализом поручите специалисту вымыть из системы остатки хлора. Даже прозрачная вода может быть опасна."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Sampling after disinfection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask a certified laboratory to test the water for total coliform bacteria and either E. coli or faecal coliform bacteria. Check with the health service whether you need other tests.",
+        "ru": "Поручите аккредитованной лаборатории проверить воду на общие колиформные бактерии и на кишечную палочку или фекальные колиформные бактерии. Уточните в санитарной службе, нужны ли другие анализы."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Sampling after disinfection"
+        },
+        {
+          "source": "wells",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the laboratory finds any coliform bacteria, keep using bottled water. Have the well disinfected and tested again. If bacteria are still present, contact the local health service.",
+        "ru": "Если обнаружены любые колиформные бактерии, по-прежнему используйте бутилированную воду. Поручите специалистам повторить обеззараживание и анализ воды. Если бактерии остались, обратитесь в местную санитарную службу."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Sampling after disinfection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After a test finds no coliform bacteria, test again in {follow-low} to {follow-high} weeks and again in {repeat-low} to {repeat-high} months.",
+        "ru": "Если колиформных бактерий нет, повторите анализ через {follow-low}–{follow-high} недели и ещё раз через {repeat-low}–{repeat-high} месяца."
+      },
+      "support": [
+        {
+          "source": "wells",
+          "passage": "Sampling after disinfection"
+        }
+      ]
+    }
+  ]
+}

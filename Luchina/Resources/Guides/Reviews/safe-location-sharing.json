@@ -1,0 +1,124 @@
+{
+  "content": "7d65eaeee98fa5ef",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94a999eca95445ef",
+      "findings": [
+        {
+          "text": "Steps 2–5 (nnedvplan): Both versions postpone the warning about account-based tracking until after messaging instructions. A safer device can still expose information through an account the monitoring person can access. Address this before sending.",
+          "resolution": "The safety check now covers both the device and the account before any message is sent."
+        },
+        {
+          "text": "Step 5 (nnedvplan): Both versions omit documenting evidence before changing access to location information, which may destroy evidence of tracking.",
+          "resolution": "Added documentation of tracking evidence, when safe, before changing access."
+        },
+        {
+          "text": "Step 1, call interface (discreet, ge, nnedvplan): Both languages assert that the call will remain in the phone's call history. The supplied sources establish that Georgia's 112 records incoming calls, but do not establish universal retention in device call histories. Describe this as a possible exposure.",
+          "resolution": "The guide now states the risk of exposure through call history and cites NNEDV on phone surveillance. The shared call interface still uses the stronger warning. This change does not alter that interface."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da9b64788e81b03d",
+      "findings": [
+        {
+          "text": "Step 1 and discreet interface (nnedvphone): Both languages warn only about call history, but stalkerware can also let someone listen to or record the call, exposing the location spoken to the dispatcher. Warn about live monitoring and suggest a safer phone if immediately available without delaying emergency help. The interface also incorrectly guarantees that the call will remain in the phone’s history.",
+          "resolution": "Added the risk of live monitoring and recording from the NNEDV phone surveillance guidance. A safer phone is an option only if it does not delay the call. The guide describes call history exposure as a possibility. The separate shared interface warning remains unchanged."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94a999eca95445ef",
+      "findings": [
+        {
+          "text": "Step 1 (ut, ge): Omits 'ut's' ('What to do during the call') priority to give your location first (street address, city, landmarks, and exact place inside the building) in case the call drops. EN says 'seek emergency help now' (allowing non-voice help), while RU says 'срочно обратитесь в экстренную службу' (narrower, closer to contacting emergency services directly). 'ge' is a Georgia-specific 112 source.",
+          "resolution": "Both languages direct the person to emergency services and prioritize location and landmarks when safe. No regional number is prescribed."
+        },
+        {
+          "text": "Step 2 (nnedvplan): Omits 'nnedvplan's' ('Prioritize Safety') distinction between physical and remote access (and its examples of safer devices such as a library computer or friend's phone).",
+          "resolution": "Specified both physical and remote access. The access test matters more than the examples."
+        },
+        {
+          "text": "Step 3 (ut): 'ut' ('Out-of-area emergency contact') advises texting the contact 'to share their location', which conflicts with this card's advice not to give an address, route, or coordinates (an appropriate abuse-safety override supported by 'nnedvplan', so citing 'ut' here is inconsistent).",
+          "resolution": "Removed the Utah contact citation from the message step. The NNEDV privacy guidance governs location disclosure."
+        },
+        {
+          "text": "Step 4 (nnedvplan): Advising against 'notes' ('записок') that show where you went is not supported by the cited 'nnedvplan' passages, and 'Protect your address' covers telling friends/family not to share your address and caution with local businesses rather than public online posts.",
+          "resolution": "Replaced channel-specific examples with the address and location precaution in the source."
+        },
+        {
+          "text": "Step 5 (nnedvplan): Omits other tracking vectors from 'nnedvplan' ('Protect your location'), including vehicles (roadside assistance/safe driver services or hidden trackers), trackers in belongings, and mobile provider/family-plan location sharing services, and omits considering evidence documentation before removing a device or changing access.",
+          "resolution": "Added saving evidence before changing access. Kept this guide on safe communication, without an inventory of tracking devices."
+        },
+        {
+          "text": "Interface text (discreet, nnedvplan): On this 'discreet: true' card about others reading messages or tracking you, the discreet warning mentions only 'The call stays in the call history of the phone.' ('Звонок останется в истории вызовов телефона.'). It does not warn that messages, app usage, or browsing/location history may remain visible on a monitored device or synced account, nor that 'Quick close' does not erase history.",
+          "resolution": "The guide warns about live monitoring, messages, accounts, location and call history. It does not imply that closing a screen erases activity. Shared interface text is unchanged."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da9b64788e81b03d",
+      "findings": [
+        {
+          "text": "Step 1, Step 3 and discreet UI (nnedvphone): Step 1 and the discreet call-history notice warn only that a call stays in call history, and Step 3 advises \"Check who can see the message.\" Per 'nnedvphone', stealth stalkerware can run undetected while sending live call alerts, letting the monitor secretly listen in, intercept or record calls, read messages, capture screenshots, or activate the microphone/camera. Warn that a monitored phone may expose live calls and activity, not just call history, so checking recipients or deleting history does not ensure privacy.",
+          "resolution": "Added live call monitoring and the risk to messages and location even with a trusted recipient."
+        },
+        {
+          "text": "Step 2 (nnedvplan): \"Use an account they cannot access\" omits 'nnedvplan's key safeguards not to sign into the new/safer account from a monitored device and not to link it to old accounts, phone numbers, or cloud accounts (such as iCloud or Google) that the person may access; otherwise the new account can be exposed immediately.",
+          "resolution": "Added avoiding links to shared accounts and signing in on a monitored device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28156c4e59a57121",
+      "findings": [
+        {
+          "text": "Step 2 (nnedvplan): Russian restricts the sign-in warning to monitored phones. Signing in from a monitored computer or tablet could also expose the separate account and location.",
+          "resolution": "The warning now covers any monitored device in both languages, as in the NNEDV technology safety plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc1ac5dbeb6ed16a",
+      "findings": [
+        {
+          "text": "Step 1, discreet call warning (nnedvphone): Both languages state that the call will remain in the phone’s history. The source supports possible access to call history, not guaranteed retention. This categorical warning could deter an emergency call.",
+          "resolution": "The first step cites NNEDV on surveillance. A warning in each interface language now describes the possibility of a call record on every step of this guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7d65eaeee98fa5ef",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

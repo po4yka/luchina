@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "handwashing-station",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "spigot.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "station": {
+      "title": "Building a Handwashing Station",
+      "publisher": "Alaska Department of Environmental Conservation",
+      "url": "https://dec.alaska.gov/eh/fss/resources/handwashing-station/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "ინფორმაცია მომხმარებელს",
+      "publisher": "United Water Supply Company of Georgia",
+      "url": "https://water.gov.ge/customer-info",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "handfaq": {
+      "title": "Hand Hygiene Frequently Asked Questions",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/faq/index.html",
+      "region": "US",
+      "published": "2024-03-14",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstorage": {
+      "title": "Safe Water Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+      "region": "US",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
+    }
+  },
+  "title": {
+    "en": "Set up a handwashing station",
+    "ru": "Как устроить рукомойник без водопровода"
+  },
+  "scope": {
+    "en": "For a place without a working sink. Keep clean and used water separate.",
+    "ru": "Если раковина не работает. Держите чистую и использованную воду отдельно."
+  },
+  "terms": {
+    "en": "portable washstand jug spigot bucket catch basin soap temporary sink hand washing water tap",
+    "ru": "умывальник рукомойник канистра кран таз ведро мыло нет водопровода вымыть руки"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use a drinking water container with a tap that stays open. Wash and rinse the container, lid and tap. Before filling it, follow the card “Clean a water container” to sanitize, drain and air-dry it.",
+        "ru": "Возьмите ёмкость для питьевой воды с краном, который не нужно держать открытым рукой. Вымойте и ополосните ёмкость, крышку и кран. До наполнения обеззаразьте ёмкость, слейте раствор и высушите на воздухе по карточке «Как подготовить ёмкость для воды»."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Setting Up the Handwashing Station"
+        },
+        {
+          "source": "station",
+          "passage": "Materials Checklist"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
+        }
+      ],
+      "links": [
+        "water-containers"
+      ]
+    },
+    {
+      "text": {
+        "en": "Fill the container with safe drinking water and close the lid tightly. Set it on a stable table with the tap over the edge. Place a separate bucket under the tap for used water.",
+        "ru": "Налейте безопасную питьевую воду и плотно закройте крышку. Поставьте ёмкость на устойчивый стол так, чтобы кран выступал за край. Подставьте под него отдельное ведро для использованной воды."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Setting Up the Handwashing Station"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put soap and paper towels within reach. Keep clean towels out of the splash area. Put a bin nearby.",
+        "ru": "Положите рядом мыло и бумажные полотенца. Берегите чистые полотенца от брызг. Поставьте рядом мусорное ведро."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Setting Up the Handwashing Station"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wet your hands under the stream. Close the tap and lather with soap. Scrub for at least {wash} seconds. Include the backs, between the fingers and under the nails.",
+        "ru": "Смочите руки под струёй. Закройте кран и намыльте руки. Трите не меньше {wash} секунд. Потрите и тыльную сторону кистей, между пальцами и под ногтями."
+      },
+      "support": [
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        },
+        {
+          "source": "ge",
+          "passage": "როგორ უნდა დავიბანო ხელები სწორად?"
+        }
+      ],
+      "timer": "wash",
+      "links": [
+        "hygiene-without-water#wash"
+      ]
+    },
+    {
+      "text": {
+        "en": "Rinse under the clean stream. Never dip hands in the catch bucket. Dry your hands with a clean paper towel. Use the towel to close the tap, then put it in the bin.",
+        "ru": "Смойте мыло под чистой струёй. Не опускайте руки в ведро для стоков. Вытрите руки чистым бумажным полотенцем. Закройте кран через полотенце, затем выбросьте его."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Setting Up the Handwashing Station"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        },
+        {
+          "source": "handfaq",
+          "passage": "Should I use a paper towel to turn off the faucet after washing my hands?"
+        }
+      ]
+    }
+  ]
+}

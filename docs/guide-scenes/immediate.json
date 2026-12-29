@@ -79,21 +79,19 @@
   },
   "chemical-release": {
     "version": 1,
-    "content": "d982473606370767",
+    "content": "1b06eef1972e5fe4",
     "steps": [
-      ["terrain", "Wind arrows point from the figure toward the source. The fastest route to clean air leads away. A blocked escape reveals the nearest building.", "Rotate the map and compare the wind direction with the escape path. Block that path to locate shelter."],
-      ["decision", "The same house shows exits opening or occupants sheltering in place as the official radio instruction changes.", "Switch official orders and check whether the same doorway leads out or closes behind the group."],
-      ["home", "An exit route avoids the indoor hazard. If no such route exists, the view moves to the farthest accessible closed room.", "Block the last clear exit and compare room positions with the hazard on the floor plan."],
-      ["equipment", "Car windows and vents close, cooling and heating stop, then the occupants enter the nearest building.", "Open the dashboard cutaway and inspect vent and fan positions before the occupants leave the car."],
-      ["home", "On the shelter branch, people and pets move inside before all doors and windows close and lock.", "Track the last pet through the doorway and check the lock sequence."],
-      ["home", "The cutaway shows fans, air conditioning, the cooker hood and warm air heating stopping. Vents and the chimney damper then close.", "Trace the warm air duct and hood separately. Pause at shutdown and inspect the damper and vents."],
-      ["home", "The group takes the phone, medicines and water to an interior room as high as possible with few or no windows. The door closes.", "Remove the outer walls to compare floor height and window count. Check the door after the group enters."],
-      ["home", "Only an official instruction reveals tape and sheeting or wet towels along door, window and vent gaps.", "Toggle the official sealing instruction and inspect which openings receive covers."],
-      ["decision", "With possible gas entry, the view shows shallow breaths through a cloth. Possibly exposed food and drink stay blocked.", "Select possible gas entry and compare the cloth position at the face with the blocked food path."],
-      ["supplies", "After chemical contact, clothes, watch, jewellery and other items in contact with the body go into a plastic bag. Overhead garments split clear of the face. The bag closes tightly.", "Orbit the mannequin to track wrist items and split fabric into the bag. Pause before sealing to check the face stayed clear."],
-      ["body", "Glasses and lenses come off. Soapy handwashing precedes eye rinsing and gentle washing and rinsing of face and hair. Glasses stay off until clean. Helpers wash hands and bare skin immediately.", "Rewind to the handwash before the eyes. Compare the helper view for exposed skin and check that unclean glasses remain off."],
-      ["body", "The listed symptoms or direct chemical contact open a path to medical help as soon as it is safe. Neither path requires an odour.", "Remove the odour and symptoms but keep direct contact. Check that the care route opens as soon as access is safe."],
-      ["home", "Indoor shelter stays closed even for a helper until an official clearance appears.", "Select the helper and check that a request from outside cannot open the route before clearance."]
+      ["terrain", "Local orders distinguish shelter from evacuation. A person indoors stays out of the cloud. For confirmed outdoor chlorine or ammonia, windows close and ventilation stops in shelter. When the guide calls for moving away, a quick path avoids spills with wind toward the source where possible.", "Switch the gas and shelter access. Windows close and ventilation stops before first aid. No one walks out into the cloud. Check the local alert and wind arrows."],
+      ["body", "The eyes, nose and throat show possible irritation sites. The guide calls for immediate emergency contact from safety for exposure or shortness of breath, even without visible signs.", "Hide all irritation marks. The call still applies after exposure. The sequence of marks does not predict symptom order or give a diagnosis."],
+      ["body", "The handwashing detail keeps removed glasses aside. The guide gives a longer rinse minimum when a chemical entered the eye and requires continued rinsing for strong chemicals.", "Check that the hand wash is a detail only. Where possible, start cleanup without interrupting eye rinsing. The animation sets no treatment duration."],
+      ["supplies", "Gloves and a cut garment illustrate safe removal. Fabric frozen to skin by chlorine thaws with lukewarm water before removal. The fallback for overhead removal protects the eyes, nose and mouth. Dry chemicals are brushed off skin before rinsing burns with water alone.", "Check the order for frozen fabric and dry chemicals. No soap reaches the burn and the text retains hospital care."],
+      ["supplies", "Prompt washing of unburned skin and hair keeps soapy water off burns and away from eyes, nose and mouth. For chlorine with responders available, leave contaminated items in place, report their location and move away. Otherwise protect the hands and seal the items in nested plastic bags.", "Compare both branches. No one handles the items barehanded or postpones washing to bag them."],
+      ["terrain", "Arrows blow from the upwind position toward the source. The path leads away at a quick walk and avoids contaminated surfaces, liquid and powder.", "Rotate the view to check the wind and path separately. No running, raised dust or cloth mask appears as a protective measure."],
+      ["decision", "Radio or phone alerts distinguish the designated evacuation route from the nearest recommended shelter. The exit view includes protective clothing and available medicines, kit and pets.", "Switch orders while the person is outside. A vehicle is never shown as a sealed shelter. No one goes back for items."],
+      ["home", "In the home shelter example, family and pets stay indoors. Doors and windows lock. Fans, ventilation, cooling and forced-air heating stop. The fireplace damper closes.", "Trace the airflow before and after shutdown. Check every opening and the damper separately."],
+      ["home", "The shelter kit, phone, charger and medicines go to an inner room with few or no windows. The door closes. Local directions determine the floor. If trapped, confirmed chlorine and ammonia have opposite height choices.", "Compare a safe higher location for chlorine with a safe lower one for ammonia. Hide the gas identity. No floor is inferred and no route crosses contamination."],
+      ["home", "The cutaway shows tape and plastic sheeting at the door, windows, vents, exhaust openings and window air conditioner. Without supplies, towels or clothes fill vents and the gap under the door.", "Inspect each seal from inside. Remove the supplies and check where the substitute materials go."],
+      ["communication", "The family contact plan stays accessible in shelter. Leaving requires an official instruction. Trips to school and return trips for family or pets require safety clearance.", "Switch between a family message, an order to leave and an all-clear. A message by itself never opens a route outside."]
     ]
   },
   "choking": {
@@ -451,15 +449,15 @@
     ]
   },
   "trapped-under-rubble": {
-    "version": 1,
-    "content": "7949d66bc6b83795",
+    "version": 2,
+    "content": "d5c7e8ca28ef6712",
     "steps": [
       ["body", "Cloth or clothing covers the mouth and nose in the dusty space. The view also draws attention to shielding the eyes without specifying equipment.", "Rotate around the face to inspect the nose and mouth from the side and identify the eye area that also needs protection."],
-      ["equipment", "Matches, a lighter and other flames stay blocked in the confined space beneath the rubble.", "Select each ignition source and inspect the dark space from the side. Verify that none produces a flame."],
-      ["body", "The trapped person checks for injury. The heavy bleeding branch opens the severe bleeding guide.", "Compare the injury check with and without heavy bleeding. Locate where the linked guide enters the sequence."],
-      ["communication", "An available phone shows an emergency call and a separate family text draft with the location. A failed call leaves the draft available.", "Compare the call and text recipients. Interrupt the call and check that the location stays in the draft without any delivery confirmation."],
+      ["equipment", "A possible leak rules out flames, switches, the telephone and the flashlight. Tapping or a whistle remains available.", "Select each ignition source and inspect the dark space from the side. Verify that none produces a flame."],
+      ["body", "Check for injuries without turning the body. Show the bleeding exceptions in text.", "Compare the injury check with and without heavy bleeding. Locate where the linked guide enters the sequence."],
+      ["communication", "Only when safe and without suspected gas, show a call or a message with the location and any trapped limbs.", "Compare the call and text recipients. Interrupt the call and check that the location stays in the draft without any delivery confirmation."],
       ["hand", "A hand taps a pipe, a wall or another hard part of the building. Sound spreads from the contact point without a rescue confirmation.", "Compare the pipe and wall in section view. Pause where the hand touches each surface and locate the origin of the signal."],
-      ["equipment", "An available whistle or flashlight produces a sound or light signal from the person’s position under the debris.", "Switch between available tools. Trace the origin of each signal and check that removing a tool also removes its signal."],
+      ["equipment", "Use a whistle to signal. No electrical device operates near a suspected leak.", "Check the whistle without a flashlight or telephone."],
       ["decision", "Only the absence of other ways to signal reveals the shout option beside the dust warning.", "Restore an alternative signal. Check that shouting is no longer shown as an option while dust remains visible."],
       ["body", "The trapped figure waits without abrupt movements. Renewed shaking brings the head and neck under cover until it stops.", "Replay the waiting interval with a second tremor. Rotate through the gap to check the change in head and neck cover and its duration."]
     ]
@@ -600,24 +598,24 @@
       ["decision", "A second strike remains possible beside the emergency call and move to safety. Contact with the person needs no discharge delay. Absent breathing leads to the appropriate CPR card.", "Text first. Change age and breathing separately. Verify both CPR references and that the scene gives no waiting period before contact."],
       ["terrain", "With no building or car in reach, the route leaves open or high ground and passes lower trees in the forest. It continues toward shelter away from isolated tall objects.", "Inspect the skyline from the route. Neither a tree, a low point nor lying down gives a safe endpoint outdoors."],
       ["terrain", "Shoreline, wet surfaces, poles and metal fences define separate exposures. Group positions spread apart while they move away from those features.", "Use the overhead view to check separation between people as well as clearance from the fence and water. No exact radius is implied."],
-      ["equipment", "A boat returns to land where possible. If it cannot, a section distinguishes the enclosed cabin clear of metal from an open boat with a low occupant. The anchor goes down in both.", "Switch the boat type while return is unavailable. Check that the anchor drops in both cases and that only the occupant of the open boat gets low."],
+      ["equipment", "A boat returns to land where possible. If it cannot, a section distinguishes the enclosed cabin clear of metal from an open boat with a low occupant. Only the small open boat drops anchor.", "Switch the boat type while return is unavailable. Check that only the open boat drops anchor and its occupant gets low."],
       ["home", "A room section shows distance from openings, balcony, concrete walls and floor. The mobile phone is separate from cords, wired phone, plugged-in devices and plumbing.", "Trace each contact surface. No plug moves during the storm, no tap opens, and the person neither lies on concrete nor leans on it."],
       ["decision", "Each thunder event resets the start of the wait shown in the card. The sheltered position remains fixed for the full interval after the latest event.", "Text first. Add thunder just before the first interval ends. Verify that the previous end point no longer permits departure."]
     ]
   },
   "missing-child": {
-    "version": 1,
-    "content": "2e17db3b90c34583",
+    "version": 2,
+    "content": "26423462ea095ce6",
     "steps": [
-      ["terrain", "A fast survey starts at nearby water, then vehicles, trunks and appliances before other nearby places and the child’s phone. The shop branch shows staff or security and immediate police contact.", "Switch to the shop. A search animation must never delay the call. No child is depicted inside a hazard."],
-      ["communication", "If the child is not located immediately, the reporting option remains in view while the local search ends.", "Pause at the first frame. There is no waiting period, search quota or prerequisite to reporting."],
-      ["communication", "An empty police report groups identity, date of birth, measurements, hair, eyes, clothing and distinguishing marks. Two timeline pins distinguish last seen from first noticed missing.", "Move one pin. The other time and last known place remain distinct. No fields accept real information."],
-      ["decision", "Urgent flags separate medicine and medical needs, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
-      ["home", "After the police call, a cutaway reveals the space under the bed and inside a cupboard. A wider review includes laundry, appliances, vehicles and trunks. Belongings stay in place.", "Rotate past the bed frame. Confirm the sight line under it and the unchanged position of possessions. No empty cutaway resolves the search."],
-      ["home", "During police review a threshold limits visitors. Waste, clothes, bedding, toothbrush and electronics remain in their original positions.", "Toggle the inspection layer. No cleanup or device search starts, and the screen never exposes data from the child’s devices."],
-      ["communication", "After police contact, a fictional search board distinguishes people asked from places checked. A dark or unfamiliar area reveals a companion or an itinerary notice.", "Hide the companion. Check the alternative notice and keep the inquiry log distinct from a record of the child’s location."],
-      ["supplies", "A police folder groups a recent photo placeholder, friends, frequent places and belongings. Vehicle identifiers appear only for a missing vehicle.", "Remove the vehicle. Make, colour and registration disappear. The current photo slot stays empty of real images."],
-      ["communication", "A private checklist separates known facts, work already done, family risks, previous absences and missing items. An explicit none state differs from an unchecked field.", "Text first. Show no family incident or saved report. A negative answer about missing items must not mean that other concerns are absent."]
+      ["communication", "In a shop, alert security or the manager at once. Call the police immediately in every setting. A second adult searches during the call. Check pools and hot tubs first. For a child with autism, check all nearby water first.", "Pause before the search starts and remove the helper. Neither action can delay the police call. The model cannot dial."],
+      ["terrain", "A marker passes a pool, a vehicle with a trunk and a large appliance. The car and trunk need an immediate check. In a shop, verify that security knows and someone has called the police. The child’s phone is a separate contact.", "Switch to the shop. The call and staff alert start together. Neither a search nor a staff response is required to call the police. No child appears in a hazard."],
+      ["communication", "An empty police report groups full name, birth date, height, weight, hair colour and length, eye colour, clothing and distinctive features. Two pins mark the last sighting and discovery of the absence.", "Move the discovery pin. The other time and the last known place stay fixed. No fields accept real information."],
+      ["decision", "Urgent flags identify medicine needs, whether the child has the medicine with them, illness, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
+      ["home", "After the police call, a cutaway of the home shows a bed, the space under it, a cupboard and laundry. The search for a trapped child includes the child’s room. After checking for the child, leave everything there untouched.", "Rotate past the bed frame. Verify that preserving the room does not prevent checking for a trapped child. No empty cutaway resolves the search."],
+      ["home", "During the police search, visitors stop at the boundary of the home and yard. Clothing, bedding, toothbrush, hairbrush, waste and devices stay in place for the police.", "Toggle the inspection layer. No cleanup or device search starts. The screens reveal no data from the child’s devices."],
+      ["communication", "A fictional log separates people asked from places checked. Helpers join the search while the caller stays available to police and close to home. A dark or unfamiliar area shows a companion or a route notice.", "Hide the companion. Check the alternative notice and distinguish search records from the child’s actual location."],
+      ["supplies", "An empty police folder has space for a clear current photo, friends, frequent places and likely belongings. Vehicle details appear only for a missing vehicle.", "Remove the vehicle. Make, model, colour and registration disappear. The photo slot contains no real images."],
+      ["communication", "The report to police separates facts, search actions, problems at home or school or with friends, custody disputes, previous absences and missing items. A clear negative answer differs from an unchecked field.", "Text first. Show no private incident or saved report. The absence of missing belongings does not exclude other concerns."]
     ]
   },
   "person-in-water": {
@@ -634,18 +632,18 @@
     ]
   },
   "radiation-emergency": {
-    "version": 1,
-    "content": "7f14717e0f85db4c",
+    "version": 2,
+    "content": "94626f2e0c3ae22a",
     "steps": [
-      ["home", "Occupants and pets enter the nearest building immediately. A cutaway compares the basement and centre with window positions and shows the intervening walls, including brick and concrete.", "Count the layers to the exterior at each position. The wall count cannot give a radiation dose."],
+      ["home", "When the wave has passed or there is no blast, enter with nearby pets. Move behind the inner walls or below ground.", "Count the layers to the exterior at each position. The wall count cannot give a radiation dose."],
       ["body", "An explosion while the person is outside, or a warning with no building in reach, reveals available cover. An outdoor figure lies face down before the blast wave passes. The route to the nearest building follows the wave.", "Compare the skin exposure in profile and check the order of cover, wave and entry."],
-      ["terrain", "After a detonation, a schematic compares a nearby basement, multistorey building, underground car park and metro station. Immediate travel needs safe access within a few minutes.", "Text first. Keep the guide estimate for falling dust separate from access time. No countdown, personal route or waiting period follows from the estimate."],
+      ["terrain", "A nearby substantial building provides shelter. The vehicle cannot replace it. Do not show a countdown to fallout.", "Text first. Check that no time estimate delays shelter."],
       ["home", "A building section shows a window and exterior door closing, a damper turning across the flue and an outside-air fan coming to rest. The text also covers outside-air cooling and heating.", "Check both hinges, the damper across the passage and the stopped fan. The caption must keep the damper open while there is a fire or warm embers. No seal or protection level is certified."],
       ["body", "An outdoor exposure example separates the outer layer gently from the body and into a bag. The bag stays clear of people and pets. Hands remain away from the face.", "Follow the outer surface into the bag. Inspect the gap to eyes, nose and mouth."],
-      ["decision", "Soap and water cover hair and skin. Without washing facilities, a clean damp cloth reaches exposed areas. A separate pet view shows gentle brushing before washing.", "Compare the two human paths and the outdoor pet path. Neither household wipes nor sanitizer substitutes for the stated materials."],
+      ["decision", "Use soap and water or a clean damp cloth. In the pet view keep protective equipment available and show gentle handling.", "Compare the two human paths and the outdoor pet path. Neither household wipes nor sanitizer substitutes for the stated materials."],
       ["decision", "A shelter timeline shows the initial stay, an official release and separate direct dangers including fire, gas, collapse and serious injury. The interval alone never opens the exit.", "Advance beyond the stated hours without clearance. Compare an early official message with an immediate danger inside."],
-      ["supplies", "Indoor supplies and sealed goods form separate groups. A damp cloth wipes outside containers before use and enters a sealed plastic bag. Garden food waits for official clearance.", "Trace a sealed outdoor container and its cloth. Check that the same action cannot release garden food."],
-      ["communication", "Official notices control departure time and method and a separate return permission. Immediate danger inside and urgent medical need remain distinct exceptions.", "Replay a departure notice alone. Confirm it cannot authorise return and the urgent call example remains available."]
+      ["supplies", "Wipe exposed sealed containers before use and bag the cloth. Washing and drinking water have different conditions.", "Trace a sealed outdoor container and its cloth. Check that the same action cannot release garden food."],
+      ["communication", "Official notices control evacuation and return separately. The text limits potassium iodide to its specific use and directs caregivers to official instructions.", "Replay a departure notice alone. Confirm it cannot authorise return and the urgent call example remains available."]
     ]
   },
   "ransom-demand": {
@@ -677,16 +675,16 @@
     ]
   },
   "road-crash": {
-    "version": 1,
-    "content": "89c4af28b4bf1b5b",
+    "version": 2,
+    "content": "46786fedf2b3f943",
     "steps": [
-      ["terrain", "A road section shows approaching traffic and fire exposure before the helper moves. Hazard lights come on. The text adds a person on fire, the engines and the ban on smoking. A warning appears only if possible. Oil and glass remain visible near the vehicles.", "Compare the view from approaching traffic with the helper’s approach. Identify what can prevent a safe warning or approach."],
+      ["terrain", "The view marks moving traffic, spilled oil and fire. The helper stays away from unsafe vehicles. Hazard lights warn other drivers when safe.", "Compare the view from approaching traffic with the helper’s approach. Identify what can prevent a safe warning or approach."],
       ["communication", "A witness or a delegate prepares the urgent report. A junction view supplies exact location, traffic direction and vehicle count. Separate fields record entrapment, bleeding, breathing difficulty or no response.", "Reverse the traffic arrow and add a vehicle. Verify both changes reach the sample report without placing a call."],
       ["decision", "An occupant stays in the vehicle unless danger inside, or no response without normal breathing, changes the decision. The neck stays still. The rider’s helmet has its own essential-removal condition. No extraction technique is shown.", "Toggle fire in the vehicle. Check that the rider’s helmet condition remains independent and no routine removal follows."],
-      ["pair", "A helper checks response at the shoulders and speaks. Only without a response does a chin lift precede inspection of chest movement, sound and breath on the cheek. The next card depends on normal breathing and age.", "Compare response, normal breathing and abnormal breathing. Check the observation points and the adult or paediatric handoff."],
+      ["pair", "The helper checks response, opens the airway and checks breathing. Normal breathing after trauma does not prompt an automatic roll.", "Compare response, normal breathing and abnormal breathing. Check the observation points and the adult or paediatric handoff."],
       ["hand", "A protected hand first checks for an embedded object. Side padding leaves the object undisturbed. Only the example without an object shows firm pressure through the cleanest available material. An open chest wound stays uncovered. Both examples lead to the severe bleeding card.", "Inspect the contact in section. Switch object presence and compare the central gap with cloth contact across the wound."],
       ["pair", "A companion remains with the injured person, keeps a dry covering in place and offers reassurance. The person stays out of traffic. Food and drink stay separate.", "Check the companion remains after the covering settles. Follow the road boundary and inspect the empty hands."],
-      ["decision", "A burn finding opens the burns and scalds card while keeping its full conditions available.", "Text first. This step only refers to another card. Verify the correct destination without adding treatment or delaying access."]
+      ["decision", "Cool a heat burn under running water. Leave material that sticks to the skin in place.", "Text first. Check the cooling time against the value table and keep the action available without a link."]
     ]
   },
   "snake-bite": {
@@ -730,15 +728,15 @@
     ]
   },
   "unexploded-device": {
-    "version": 1,
-    "content": "437a85a87e4df723",
+    "version": 2,
+    "content": "3894e60ae172ccf9",
     "steps": [
       ["terrain", "The approach ends as soon as an unidentified object is noticed. The object stays fixed beyond the marker with no contact or inspection controls.", "Rotate the view without moving the observer. Check the gap remains and no object manipulation is available."],
-      ["body", "When the ground is uncertain, both feet stay planted. A voice cue warns nearby people and calls for help while others keep away. The text covers a person in a vehicle.", "Inspect both feet before and after the warning. Verify that no helper approaches."],
+      ["body", "Keep both feet still and warn others by voice. The vehicle branch stops without reversing or turning the steering wheel. Use the horn to signal.", "Inspect both feet before and after the warning. Verify that no helper approaches."],
       ["terrain", "A fixed observation point frames possible hazards, signs and the last known safe road. Unknown ground interrupts any connection to it. The observer waits for trained help.", "Pan from the same point. Verify there is no probe, route based on footprints or claim that a visual scan establishes safety."],
-      ["terrain", "Only a confirmed safe road or path permits a marker to recede along it. For a possible homemade bomb the text gives the minimum distance. A warning keeps other people away. Uncertain footing keeps the marker still.", "Remove confirmation and replay. Check both road edges and verify that no shortcut crosses unknown ground."],
-      ["communication", "An example separates the restriction on transmitting near the object from reporting the observation and its location when farther away on a safe path.", "Text first. Keep the guide distance and the safe-path condition together. No scale drawing can establish a safe position or enable a live call."],
-      ["decision", "An injury beyond uncertain ground reveals the call for help. The observer stays in place and the approach remains closed because other hazards may be present. The text gives the distance for a place that surely has no mines.", "Compare a visible injury with an empty view. Neither opens a route to the site or overrides the nearby transmission restriction."],
+      ["terrain", "The marker moves only along a confirmed safe route. It stays still if the ground is uncertain.", "Remove confirmation and replay. Check both road edges and verify that no shortcut crosses unknown ground."],
+      ["communication", "When trapped, signal with the voice or horn. Someone already in a safe place can report the location.", "Text first. No transmission control or fixed distance can certify that a place is safe."],
+      ["decision", "The observer stays clear and warns the injured person to stay still. The request for rescue does not require an approach or a nearby transmission.", "Compare a visible injury with an empty view. Neither opens a route to the site or overrides the nearby transmission restriction."],
       ["terrain", "A fictional former conflict area distinguishes paved roads and well-used paths from high grass, bushes and road shoulders. Local information and warning signs limit travel.", "Trace the walking and driving boundaries. Add a warning to a familiar path and check that familiarity does not override it."],
       ["terrain", "A wide view keeps abandoned buildings, military vehicles, discarded objects, holes and disturbed soil outside the travel area. No item can be collected.", "Inspect the ground from the same viewpoint. Check that neither a step onto a hole nor a stride across it is offered."]
     ]

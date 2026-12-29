@@ -1,5 +1,5 @@
 {
-  "content": "ec04042e2ef6b986",
+  "content": "886d3b52037e11c9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -262,6 +262,86 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ffeb9ffbfef7a531",
+      "findings": [
+        {
+          "text": "Step 1 (cdceq): The three-day minimum is taken from earthquake preparedness guidance and presented as a general requirement for every emergency without identifying that scope.",
+          "resolution": "Scoped the cited minimum to earthquake preparedness and separated home supplies from the bag."
+        },
+        {
+          "text": "Step 3 (disabready): The medicine list omits prescribed doses and frequency. Both versions also omit preparing a cooler with ice packs for refrigerated medicines, although Russian mentions a cooler.",
+          "resolution": "Added prescribed dose and frequency records and a cooler with ice packs for refrigerated medicines."
+        },
+        {
+          "text": "Step 5 (kitready): English 'torch' can mean an open-flame torch in US usage. The source specifies a flashlight, as does the Russian version.",
+          "resolution": "Changed torch to flashlight."
+        },
+        {
+          "text": "Step 8 (infant): Both languages omit the single-serving requirement for ready-to-feed formula and the warning against using feeding equipment that cannot be cleaned with safe water and soap. Russian 'готовую жидкую' does not explicitly exclude liquid concentrate requiring dilution.",
+          "resolution": "Specified ready-to-feed single servings and the cleaning requirement for feeding items."
+        },
+        {
+          "text": "Steps 8 and 11 (infant): General regular expiry checks omit the monthly check that formula supplies still meet the growing baby's needs for several days.",
+          "resolution": "Added a monthly formula supply check as the baby grows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "64be23a1982e7c14",
+      "findings": [
+        {
+          "text": "Step 8 (infant): Russian «посуда» narrows the cleaning warning to dishes. It should also cover reusable feeding equipment, including breast pump parts, that cannot be cleaned with safe water and soap.",
+          "resolution": "The cleaning warning now explicitly covers reusable feeding supplies and pump parts in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "46e9679d9464c539",
+      "findings": [
+        {
+          "text": "Step 8 (infant): The Russian cleaning restriction omits 'reusable' and can be read as prohibiting disposable feeding supplies that cannot be washed. Distinguish reusable equipment from safe single-use supplies.",
+          "resolution": "Russian now specifies reusable feeding supplies, so the washing restriction does not exclude single-use supplies."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "46e9679d9464c539",
+      "findings": [
+        {
+          "text": "Step 2 (kitready): EN 'a can opener' omits 'manual', which matters when there is no electricity.",
+          "resolution": "Specified a manual can opener."
+        },
+        {
+          "text": "Step 8 (infant): RU omits 'reusable' ('многоразовые'), warning against any feeding items or pump parts that cannot be washed with safe water and soap, which conflicts with using sterile disposable/single-use items during emergencies. Also omits that extra care against contamination is needed when powdered formula is the only option.",
+          "resolution": "Specified reusable supplies in Russian. This packing guide favours ready-to-feed formula and gives no powdered formula preparation instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "886d3b52037e11c9",
+      "findings": []
     }
   ],
   "decision": null

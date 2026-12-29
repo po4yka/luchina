@@ -60,7 +60,7 @@ extension SceneDrawing {
 
     mutating func messageDraft(_ t: Float) {
         // The message stays in the desktop tray. There is no send or success transition.
-        let paper = progress(t, from: 0.28, to: 0.61)
+        let paper = progress(t, from: 0.3, to: 0.61)
         let recipient = progress(t, from: 0.62, to: 0.97)
         let x: Float = -0.29
         contact([x, 0, 0], width: 3.34, depth: 1.36, strength: 0.49)
@@ -140,7 +140,7 @@ extension SceneDrawing {
         let p = V3(spacing - 2 * spacing * back, 0.551 - 0.156 * arc, 0.244 + 0.25 * arc)
         let scale = 0.2 + 0.8 * progress(t, from: 0.48, to: 0.6)
         let composition = progress(t, from: 0.5, to: 0.64)
-        let reveal = progress(t, from: 0.44, to: 0.73)
+        let reveal = progress(t, from: 0.48, to: 0.73)
         group(visible: withReply && t > 0.48) { drawing in
             drawing.message(at: p, incoming: true, scale: scale, composition: composition)
         }
