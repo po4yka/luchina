@@ -82,7 +82,7 @@ Use a three-quarter view with an orthographic camera. Keep the full movement in 
 
 Start with a still view. Let the user play, pause, replay, slow down or move to a specific position. Drag horizontally to rotate and pinch to zoom. Tap the view or use **Highlight moving parts** beside the viewpoint menu. Show the same parts throughout the motion, including when the user pauses. Offer viewpoint and zoom buttons, and a way to reset the view. Preserve progress when the view changes.
 
-With Reduce Motion, offer three still positions at the start, middle and end. Keep descriptions and controls in SwiftUI for VoiceOver and Dynamic Type. Stop playback when the example goes out of view or the app becomes inactive.
+Give each public example its own key poses in [SceneTimeline.swift](Luchina/Features/Visualizations/SceneTimeline.swift). A pose sets a caption, the time to reach it and the pause. Bring all parts to rest in each pose. The caption changes when the motion to its pose starts, so give the reader about a second for each 20 characters. Reserve the height of the longest caption. With Reduce Motion, offer the poses as buttons. The internal examples keep three positions: the start, middle and end. Keep descriptions and controls in SwiftUI for VoiceOver and Dynamic Type. Stop playback when the example goes out of view or the app becomes inactive.
 
 ### Model library
 
