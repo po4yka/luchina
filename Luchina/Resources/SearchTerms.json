@@ -347,7 +347,7 @@
    "terms": "Allergie allergischer Schock Anaphylaxie Bienenstich Wespe Nüsse Schwellung Hals Zunge Adrenalin Ausschlag Quaddeln"
   },
   "en": {
-   "names": "allergic allergy anaphylaxis anaphylactic sting"
+   "names": "allergic allergy anaphylaxis anaphylactic sting reaction beesting"
   },
   "es": {
    "names": "alergia alérgico anafilaxia picadura",
@@ -480,11 +480,11 @@
  },
  "armed-attack": {
   "de": {
-   "names": "Amoklauf Schießerei Terroranschlag Messerangriff Messer",
+   "names": "Amoklauf Schießerei Terroranschlag Messerangriff Messer Stichwunde",
    "terms": "Amoklauf Schießerei Schüsse Schütze Waffe Messer Terror fliehen verstecken Messerstich Stichwunde niedergestochen"
   },
   "en": {
-   "names": "shooting shooter gunman stabbing terrorist knife",
+   "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
    "terms": "stab stabbed"
   },
   "es": {
@@ -504,7 +504,7 @@
    "terms": "სროლა ისვრიან იარაღი დანა ტერორისტი ტერაქტი გაქცევა დამალვა დაჭრილი"
   },
   "pl": {
-   "names": "strzelanina zamach terrorysta nożownik nóż nożem",
+   "names": "strzelanina zamach terrorysta nożownik nóż nożem ranakłuta",
    "terms": "strzelanina strzały broń nóż terrorysta zamach uciekać ukryć się kłuta dźgnięty"
   },
   "ru": {
@@ -2482,7 +2482,11 @@
    "names": "objet dans la plaie"
   },
   "it": {
-   "names": "oggetto nella ferita"
+   "names": "oggettonellaferita",
+   "exact": [
+    "oggetto nella ferita"
+   ],
+   "terms": "oggetto nella ferita"
   },
   "ka": {
    "names": "უცხო სხეული ჭრილობაში"
@@ -4480,28 +4484,54 @@
    "names": "Insektenstich"
   },
   "en": {
-   "names": "insect sting"
+   "names": "insectsting",
+   "exact": [
+    "insect sting"
+   ]
   },
   "es": {
-   "names": "picadura de insecto"
+   "names": "picaduradeinsecto",
+   "exact": [
+    "picadura de insecto"
+   ],
+   "terms": "picadura insecto"
   },
   "fr": {
-   "names": "piqûre d’insecte"
+   "names": "piqûredinsecte",
+   "exact": [
+    "piqûre d’insecte"
+   ],
+   "terms": "piqûre d’insecte"
   },
   "it": {
-   "names": "puntura di insetto"
+   "names": "punturadiinsetto",
+   "exact": [
+    "puntura di insetto"
+   ],
+   "terms": "puntura insetto"
   },
   "ka": {
-   "names": "მწერის ნაკბენი"
+   "names": "მწერისნაკბენი",
+   "exact": [
+    "მწერის ნაკბენი"
+   ],
+   "terms": "მწერის ნაკბენი"
   },
   "pl": {
    "names": "użądlenie"
   },
   "ru": {
-   "names": "укус насекомого"
+   "names": "укуснасекомого",
+   "exact": [
+    "укус насекомого"
+   ]
   },
   "uk": {
-   "names": "укус комахи"
+   "names": "укускомахи",
+   "exact": [
+    "укус комахи"
+   ],
+   "terms": "укус комахи"
   }
  },
  "internal-bleeding": {
@@ -5141,31 +5171,65 @@
  },
  "minor-wound": {
   "de": {
-   "names": "Schnittwunde Schürfwunde"
+   "names": "SchnittwundeSchürfwunde",
+   "exact": [
+    "Schnittwunde Schürfwunde"
+   ],
+   "terms": "Schnittwunde Schürfwunde"
   },
   "en": {
-   "names": "small cut scrape"
+   "names": "smallcutscrape",
+   "exact": [
+    "small cut scrape"
+   ]
   },
   "es": {
-   "names": "corte raspadura"
+   "names": "corteraspadura",
+   "exact": [
+    "corte raspadura"
+   ],
+   "terms": "corte raspadura"
   },
   "fr": {
-   "names": "coupure éraflure"
+   "names": "coupureéraflure",
+   "exact": [
+    "coupure éraflure"
+   ],
+   "terms": "coupure éraflure"
   },
   "it": {
-   "names": "taglio abrasione"
+   "names": "taglioabrasione",
+   "exact": [
+    "taglio abrasione"
+   ],
+   "terms": "taglio abrasione"
   },
   "ka": {
-   "names": "გაჭრა ნაკაწრი"
+   "names": "გაჭრანაკაწრი",
+   "exact": [
+    "გაჭრა ნაკაწრი"
+   ],
+   "terms": "გაჭრა ნაკაწრი"
   },
   "pl": {
-   "names": "skaleczenie otarcie"
+   "names": "skaleczenieotarcie",
+   "exact": [
+    "skaleczenie otarcie"
+   ],
+   "terms": "skaleczenie otarcie"
   },
   "ru": {
-   "names": "порез ссадина"
+   "names": "порезссадина",
+   "exact": [
+    "порез ссадина"
+   ]
   },
   "uk": {
-   "names": "поріз садно"
+   "names": "порізсадно",
+   "exact": [
+    "поріз садно"
+   ],
+   "terms": "поріз садно"
   }
  },
  "missed-check-in": {
@@ -5438,31 +5502,65 @@
  },
  "open-chest": {
   "de": {
-   "names": "offene Brustwunde"
+   "names": "offeneBrustwunde",
+   "exact": [
+    "offene Brustwunde"
+   ],
+   "terms": "offene Brustwunde"
   },
   "en": {
-   "names": "open chest wound"
+   "names": "openchestwound",
+   "exact": [
+    "open chest wound"
+   ]
   },
   "es": {
-   "names": "herida abierta del tórax"
+   "names": "heridadeltórax",
+   "exact": [
+    "herida abierta del tórax"
+   ],
+   "terms": "herida abierta tórax"
   },
   "fr": {
-   "names": "plaie thoracique ouverte"
+   "names": "plaiethoraciqueouverte",
+   "exact": [
+    "plaie thoracique ouverte"
+   ],
+   "terms": "plaie thoracique ouverte"
   },
   "it": {
-   "names": "ferita aperta al torace"
+   "names": "feritaaltorace",
+   "exact": [
+    "ferita aperta al torace"
+   ],
+   "terms": "ferita aperta torace"
   },
   "ka": {
-   "names": "გულმკერდის ღია ჭრილობა"
+   "names": "გულმკერდისღიაჭრილობა",
+   "exact": [
+    "გულმკერდის ღია ჭრილობა"
+   ],
+   "terms": "გულმკერდის ღია ჭრილობა"
   },
   "pl": {
-   "names": "otwarta rana klatki piersiowej"
+   "names": "ranaklatkipiersiowej",
+   "exact": [
+    "otwarta rana klatki piersiowej"
+   ],
+   "terms": "otwarta rana klatki piersiowej"
   },
   "ru": {
-   "names": "открытая рана груди"
+   "names": "открытаяранагруди",
+   "exact": [
+    "открытая рана груди"
+   ]
   },
   "uk": {
-   "names": "відкрита рана грудей"
+   "names": "відкритаранагрудей",
+   "exact": [
+    "відкрита рана грудей"
+   ],
+   "terms": "відкрита рана грудей"
   }
  },
  "overloaded-networks": {
@@ -6613,7 +6711,7 @@
    "terms": "Blutung starke Blutung blutet Blut Wunde Tourniquet Verband Druckverband verblutet Verletzung Messerstich"
   },
   "en": {
-   "names": "bleeding bleed blood tourniquet stab stabbed wound",
+   "names": "bleeding bleed blood tourniquet stab stabbed wound stabwound",
    "terms": "knife"
   },
   "es": {
@@ -6633,15 +6731,15 @@
    "terms": "სისხლდენა სისხლი ჭრილობა ლახტი ტურნიკეტი ნახვევი ბინტი დაწოლა დანით დანა დაარტყეს"
   },
   "pl": {
-   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana",
+   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana ranakłuta",
    "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
   },
   "ru": {
-   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули",
+   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
    "terms": "удар ударили ножом"
   },
   "uk": {
-   "names": "кровотеча кров джгут ножове ножова рана поранення",
+   "names": "кровотеча кров джгут ножове ножова рана поранення течекров йдекров",
    "terms": "кровотеча кров рана джгут турнікет пов'язка бинт тиснення стікає удар вдарили ножем"
   }
  },
@@ -7574,10 +7672,16 @@
    "names": "tourniquet"
   },
   "es": {
-   "names": "torniquete"
+   "names": "torniquete",
+   "exact": [
+    "torniquete"
+   ]
   },
   "fr": {
-   "names": "garrot"
+   "names": "garrot",
+   "exact": [
+    "garrot"
+   ]
   },
   "it": {
    "names": "laccio emostatico"
