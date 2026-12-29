@@ -1,5 +1,5 @@
 {
-  "content": "2002e793fcb63c24",
+  "content": "6c0f6129df5eba4f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -170,6 +170,39 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "505ec9d222ab36ed",
+      "findings": [
+        {
+          "text": "Step 3, medium: Mentioning medical devices without directing dependent users to plan for an outage with their care team omits a specific safety precaution. UK Be Ready, Actions to take to prepare for water outages.",
+          "resolution": "Step 3 now asks people who use water-dependent equipment to plan with their care team (Be Ready, preparation)."
+        },
+        {
+          "text": "Step 6, high: Labeling every container 'drinking water' conflicts with the separate flushing-water supply in Step 2. CDC Storing the water applies this label to drinking-water containers.",
+          "resolution": "Step 6 limits the drinking-water label to containers that hold drinking water (CDC, Storing the water)."
+        },
+        {
+          "text": "Step 6, medium: The six-month replacement rule is restricted to tap water, excluding other self-filled supplies. CDC Other considerations and Ready.gov Water Storage cover all non-commercially bottled water.",
+          "resolution": "Step 6 now covers every self-filled supply under the CDC six-month replacement rule."
+        },
+        {
+          "text": "Step 9, high: The rejection criteria omit bottled water with an unusual odor, even if the bottle is intact and untouched by floodwater. FDA Prepare Yourself Before Power Emergencies requires discarding or replacing it.",
+          "resolution": "Step 9 rejects unusual odour independently of container damage or flooding (FDA, Prepare Yourself Before Power Emergencies)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6c0f6129df5eba4f",
+      "findings": []
     }
   ],
   "decision": null

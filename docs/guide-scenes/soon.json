@@ -251,32 +251,37 @@
   },
   "hygiene-without-water": {
     "version": 1,
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "steps": [
       ["hand", "Drinking water stays separate. A daily sequence shows washing before cooking and eating, after toilet use and nappy changes, and before and after wound or sick care.", "Trace the care sequence in both directions and identify the two wash points. Compare them with the point before cooking."],
       ["hand", "Soapy hands turn to show the backs, finger spaces and nails. Rinsing follows the guide timer.", "Rotate the hands during rubbing to inspect the backs, finger gaps and nail edges before the rinse starts."],
-      ["supplies", "A clean water jug and a clean bowl with water and soap rotate into alternate washing stations.", "Move between the jug and bowl views and locate the clean water and soap at each working position."],
+      ["decision", "Without running water, use a clean jug with a tap and drinking water. Catch used water in a separate bucket. Do not rinse hands in that bucket.", "Text first. Identify the hygiene measure and its limits before continuing."],
       ["hand", "Without water, the bottle turns to the alcohol content. Sanitizer spreads across both hands as rubbing continues until dry.", "Compare the bottle label with the guide minimum, then turn the hands to check coverage before the dry endpoint."],
       ["hand", "Dirt, grease or chemical exposure shifts focus from sanitizer to soap and water.", "Switch on grease, dirt or chemical exposure separately and trace the change from the bottle to soap and water."],
       ["pair", "An adult watches a small child use sanitizer. The route to the mouth stays blocked.", "Rotate to the adult's viewpoint and check that the child and the sanitizer remain visible with no route to the mouth."],
       ["supplies", "A toothbrush moves beside a container marked for safe water. Other sources stay separate.", "Trace the water reaching the brush back to its source and identify which containers remain disconnected."],
       ["decision", "An official suitability check precedes the bath or shower. Water paths avoid eyes and mouth.", "Pause before official confirmation. Check that bathing has not begun, then rotate to follow water clear of the eyes and mouth."],
       ["terrain", "The camera traces floodwater and possible sewage or chemical routes to a river and lake. Bathing stays blocked.", "Toggle a possible upstream spill and trace its path into the lake or river. Check the bathing barrier even if the surface looks clear."],
-      ["hand", "A waterproof plaster follows washing with soap and clean water. Sea and floodwater stay clear while wound warnings reveal urgent care.", "Inspect the plaster edges after washing and trace the separate warning path without bringing the wound into sea or floodwater."]
+      ["hand", "A waterproof plaster follows washing with soap and clean water. Sea and floodwater stay clear while wound warnings reveal urgent care.", "Inspect the plaster edges after washing and trace the separate warning path without bringing the wound into sea or floodwater."],
+      ["decision", "Get medical help at once if the wound becomes red, swells or leaks fluid. Keep open wounds out of floodwater, salt water and brackish water, including at river mouths.", "Text first. Identify the hygiene measure and its limits before continuing."]
     ]
   },
   "infant-feeding": {
     "version": 1,
-    "content": "c93ce44ee5f1e5d0",
+    "content": "d55a1726e321025e",
     "steps": [
       ["pair", "A caregiver and infant stay together as the existing breastfeeding routine repeats.", "Move along the feeding timeline and check that the infant stays with the caregiver between feeds."],
-      ["supplies", "Ready-to-feed liquid formula turns to show its expiry date. The water jug stays separate.", "Rotate the liquid formula pack to find its date. Trace the path to feeding and check that water never enters the pack."],
-      ["decision", "Infant risk markers reveal the next step before mixing. Water options follow the guide in order. Suspected chemicals block that water source even after boiling.", "Compare the infant risk and ordinary preparation paths before powder enters. Verify that boiling cannot reopen a suspect water source."],
-      ["equipment", "In the infant exception, the guide pause follows boiling. Mixing starts while the water is still very hot. The formula cools before feeding.", "Pause where powder enters and compare the water state with the later feeding state. Locate the cooling interval between them."],
-      ["supplies", "Water reaches the package measure before powder enters. The water level cannot be adjusted to stretch the supply.", "Scrub back from the mixed bottle to see the initial water measure. Compare it with the package before any powder enters."],
+      ["decision", "Do not use water with possible chemicals, toxins or radioactive material, even for washing. Boiling, disinfecting and filtering cannot make it safe. Also reject dark water, unusual smells or floating debris. Use bottled water or ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Clean and sanitize the work surface. Before preparation and feeding, wash hands with soap and safe water. Only if these are unavailable, use hand sanitizer with at least 60% alcohol. It does not kill Cryptosporidium.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Before each use wash bottles, teats and pump parts with soap and safe water, then sanitize. If you cannot, let the baby lap from a clean disposable cup. Discard it after use. Discard teats, dummies, hard-to-clean items and food if flood or storm water may have touched them.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "If you use formula, ready-to-feed liquid is safest. Never add water. Follow the storage label after opening. Keep opened powder tightly closed in a cool, dry place outside the refrigerator. Mark the opening date and check how soon to use it. Never use expired formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Check local warnings first. Under a “do not drink” or “do not use” notice, never use tap water for formula, even boiled. For germs only, let cloudy water settle and pour off the clear layer. Keep a rolling boil for 1 minute, or 3 minutes above 1981 metres (6500 feet). Read both steps below. Only higher-risk babies need hot water. For others, cool to room temperature before mixing. After treatment measure water, then powder, exactly as labelled.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Under 2 months, born before 37 full weeks of pregnancy or weak immune system? Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about 5 minutes. Mix while the water is about 70 °C. Cool the formula before feeding. Cannot boil? Use ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "For other infants use bottled or officially safe tap water, or cool boiled water to room temperature. If you cannot boil water to kill germs for these infants, see “Make water safer”.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
       ["hand", "Drops land on the wrist before feeding. The hot branch blocks the bottle.", "Change the temperature branch at the wrist check and verify that a hot result prevents the feeding motion."],
-      ["supplies", "Handwashing markers precede preparation and feeding. Bottle and teat washing gives way to a clean disposable cup if cleaning is impossible.", "Trace both handwashing points. Remove the cleaning option and find the clean disposable cup in place of the bottle and teat."],
-      ["equipment", "Preparation and the first feed start separate clocks. Leftovers leave the bottle or cup for disposal.", "Move the start of feeding relative to preparation. Identify the two independent deadlines and the destination of leftovers."]
+      ["decision", "Use prepared formula within 2 hours, and within 1 hour after the feed begins, and throw away the rest as soon as the feed ends. Only a bottle that the child has not drunk from, put at once into a working refrigerator keeps for 24 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for 4 hours or more, or the refrigerator is warmer than 4 °C (40 °F). Discard opened formula even at that exact temperature after more than 2 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
+      ["decision", "Check frozen breast milk for ice crystals. If any remain, you may refreeze it. If fully thawed but still cold, keep it cold and use within 24 hours from complete thawing. Do not refreeze it. If in doubt, discard it.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."]
     ]
   },
   "light-and-heat-without-power": {
@@ -324,20 +329,20 @@
   },
   "no-running-water": {
     "version": 1,
-    "content": "988ded64c026a5f7",
+    "content": "bb036701bf16d4be",
     "steps": [
-      ["communication", "The expected return time and water collection points remain questions for the water company or local officials.", "Text first. An invented collection point or timeline could look like an actual local service update."],
-      ["supplies", "Bottled and other safe water move only toward drinking, cooking and handwashing.", "Trace the three paths from a safe source and verify that none drains into unrelated household tasks."],
-      ["decision", "The view separates today's needs from tomorrow's supply search. Rationing remains locked without an official notice.", "Move from today to tomorrow and distinguish the search for more water from a restriction that requires an official notice."],
-      ["home", "The camera finds clean ice, liquid in canned produce and the household tap water heater tank.", "Look inside the freezer, cans and tap water heater to find the possible sources and distinguish the heater from the heating circuit."],
-      ["equipment", "The power or gas supply shuts off before the tank drains into a clean container. The hose branch reveals the boiling guide.", "Pause at the first outflow to check the power or gas state. Switch to the hose path and locate the extra boiling stage."],
-      ["home", "A cutaway follows the heating circuit to radiators and the boiler. Collection and washing stay blocked.", "Trace the pipe from the radiator back to the heating boiler and compare it with the separate tap water tank."],
-      ["equipment", "The toilet tank separates from the blocked bowl. Only clear tank water with no cleaner history enters the selection.", "Lift the lid in the cutaway and distinguish the tank from the bowl. Toggle past cleaner use even when the liquid looks clear."],
-      ["terrain", "Natural sources lead through the water guide. Dark water, odour or solid particles block collection. Suspected fuel or chemicals block drinking and washing even after treatment.", "Switch the same source from visible debris to suspected fuel with a clear surface. Check both the washing and drinking barriers after treatment."],
-      ["supplies", "Pool water branches to cleaning and washing while the drinking glass stays out of reach.", "Follow the pool water to the cleaning and washing stations and verify that no branch reaches a drinking glass."],
-      ["home", "Focus moves between the toilet and infant feeding areas to reveal the corresponding guides.", "Move from the toilet to the infant feeding station and identify the distinct guide linked to each task."],
+      ["decision", "Check local water warnings first. Ask the supplier when water will return, where to collect safe water and whether to close your main inlet valve.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "Reserve bottled or known safe water for drinking, meals, hands, teeth and dishes. Do not use it for flushing. Continue breastfeeding. For babies who take formula, prefer ready-to-feed liquid formula. Never add water to it.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "Do not limit how much you drink unless officials tell you to. Drink as much as you need today and look for more for tomorrow.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "If your supply runs low, use ice made from safe water before the incident, or liquid from intact cans of fruit or vegetables. Avoid anything touched by floodwater.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "Suspect a gas leak? Avoid switches and sparks. Leave and call for help from safety. Never touch switches while standing in water. Never drain a heating system. For a tank that supplies hot taps, follow “Emergency water from a water heater”. Do not drain until electricity and gas are off and the water is cold.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "If you suspect fuel, chemicals, radioactive contamination or an algal bloom, do not use the water. Boiling cannot make it safe. Get water from another source.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "For germs only, treat water from a river, lake or spring before drinking, cooking or washing. See the card “Make water safer”. Never drink from a rain barrel.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "Reserve uncontaminated pool water for household cleaning. Never use it for drinking, food, dishes, teeth, wounds or baby care.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "If the sewer may be blocked or sewage backs up, stop using all drains, including toilets, sinks, showers and laundry. Call the sewer service. Wait for clearance before using them again.", "Text first. Identify the limit on the proposed water source or use before continuing."],
+      ["decision", "For an infant on formula, prefer ready-to-feed liquid formula. See the card “Feed an infant without safe water”.", "Text first. Identify the limit on the proposed water source or use before continuing."],
       ["pair", "A resident asks a neighbour about their water supply before offering to bring a container.", "Replay the exchange from each doorway. Identify who asks about available water before the offer appears."],
-      ["equipment", "The cold tap runs after discoloured water returns. Persistent colour reveals the supplier contact. Drinking still waits for a safety check.", "Scrub the cold tap flow through the colour change. Compare the persistent colour branch with the separate safety check before drinking."]
+      ["decision", "When water returns, check any restrictions before you use it. Follow the instructions from the water supplier. Clear water alone does not prove it is safe.", "Text first. Identify the limit on the proposed water source or use before continuing."]
     ]
   },
   "older-fall": {
@@ -384,19 +389,23 @@
   },
   "sewage-spill": {
     "version": 1,
-    "content": "c2cac1d10bad2afd",
+    "content": "922364b979a529ab",
     "steps": [
-      ["home", "A cleanup boundary separates children and pets from the spill. Direct contact stays blocked.", "Advance the cleanup timeline and locate children and pets relative to the boundary before the work is complete."],
-      ["home", "Water near outlets brings the main switch into view from dry ground. A flooded approach reveals the electrician contact instead.", "Move the water across the approach to the switch. Find where the electrician path replaces direct access."],
-      ["communication", "The request for local health service advice remains separate from the cleaning sequence.", "Text first. The appearance of a spill cannot establish the official response or permission to start cleanup."],
-      ["equipment", "Rubber boots, gloves and goggles come into place as windows and doors open before cleaning.", "Pause before cleanup starts and inspect the boots, gloves and goggles as well as both door and window openings."],
-      ["supplies", "Soft and paper items that cannot be cleaned and dried promptly move to disposal.", "Compare an item that can dry promptly with a saturated soft item. Locate the branch that takes the latter to disposal."],
-      ["supplies", "A possible sewage contact zone overlaps food packages and shifts them to disposal.", "Move the possible contact boundary across a sealed-looking package and follow its path away from the food supply."],
-      ["home", "A wash path with hot water and detergent moves across the floor, furniture and sink.", "Trace the wash path across the floor, furniture and sink and locate where hot water and detergent enter."],
-      ["supplies", "The disinfectant label turns into view after washing. Bleach stays apart from ammonia and other cleaners.", "Rewind from label inspection to the wash step and verify that the bleach container never shares a mixing path with other cleaners."],
-      ["home", "The room dries before the waiting clock starts. Access stays blocked throughout the full dry interval.", "Pause as the last surface dries. Check that the waiting clock starts there and access stays blocked until its interval ends."],
+      ["decision", "Leave the danger area immediately. Stay away from water, wet wiring and appliances. Keep others and pets out. If you suspect a gas leak, avoid switches and sparks. Call emergency services from outside. Do not return until cleared.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Once safe, spit out any sewage. Rinse your mouth with bottled water and spit again. Gently rinse splashed eyes with safe water. Immediately wash exposed skin and wounds with soap and safe water. Remove wet or contaminated clothing. Cover wounds with waterproof dressings.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Do not induce vomiting unless a doctor or poison centre directs you to. Get immediate care for illness or injury. Ask about tetanus for punctures or dirty wounds. After exposure, babies, young children, pregnant or older people and those with weak immunity need early assessment even if well.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "If there is standing water or wiring or appliances got wet or are near water, disconnect main power only if safe from dry ground. Never cross water. Otherwise call an electrician. Have a specialist shut off fuel to flooded heating equipment and water heaters. Stay out.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Do not use drains or flush toilets. Call a plumber to stop the flow. Ask the health service for advice. For major flooding or building damage, including floors, call professionals. Do not enter a damaged building until an inspector confirms it is safe.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "After several days of closure following flooding, assume mould is present. If you see or suspect mould, stay out. Have professionals with respiratory, eye and skin protection open doors and windows once entry is safe. Allow at least 30 minutes of ventilation before anyone stays inside.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Only clean a small spill without mould once the flow stops and entry is safe. Cover cuts. Wear rubber boots and gloves, waterproof clothing, goggles and a face shield before entry. Open windows and doors. Avoid touching your face or wounds. Aim to clean and dry the home within 24 to 48 hours of flooding.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Discard food that sewage may have touched. Leave heavy or bulky items to professional movers. Discard porous items you cannot clean and dry quickly, including mattresses, carpets and upholstered furniture.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Have professionals remove and discard contaminated plasterboard and insulation. Do not disturb material that might contain asbestos.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "For a small spill, wash all affected hard surfaces and reusable tools with hot, safe water and detergent. Include floors, sinks and worktops. Rinse off the detergent.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Disinfect clean surfaces and tools. Follow label safety and dilution instructions. Use room-temperature water unless directed otherwise. Never mix products, especially bleach with ammonia. Keep surfaces wet for the full contact time. Then start drying immediately. Do not wait for laundry.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["home", "A divider marks the boundary between used boots and fresh clothing.", "Check that the boots stay on the dirty side throughout."],
       ["hand", "Soap covers the hands as work clothes move into a separate hot wash.", "Follow work clothes through the hot wash and verify they remain apart from other laundry during handwashing."],
-      ["communication", "The cleanup sequence stops when illness or injury appears. The urgent care view replaces the remaining tasks.", "Introduce the injury at different stages and check that the urgent care branch never waits for cleanup to finish."]
+      ["decision", "Do not use rooms until they have been completely dry for at least 24 hours. After flooding or possible contamination, leave heating, ventilation and air conditioning off until a specialist has checked and cleaned them.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
+      ["decision", "Only restore power after an electrician confirms it is safe. Use appliances only when fully dry and safe. Have a specialist remove, dry and inspect motors in flooded appliances before reuse.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."]
     ]
   },
   "stuck-in-lift": {
@@ -413,28 +422,27 @@
   },
   "tap-water-notice": {
     "version": 1,
-    "content": "cf7051a09d122002",
+    "content": "5b8b7ae7143ed65f",
     "steps": [
-      ["decision", "The complete official notice unfolds before the view separates boiling, drinking and all-use restrictions.", "Compare the three official notice types on the same home model and locate which uses close under each."],
-      ["decision", "An unknown warning blocks drinking even after boiling. Bottled or other safe water appears beside official contacts.", "Hide the type of notice and follow boiled tap water toward the glass. Find the barrier and the alternate safe source."],
-      ["equipment", "The camera follows a supply pipe to the fridge. Each notice blocks both water and ice dispensers.", "Trace the hidden pipe behind the fridge and verify that both dispensers stay blocked for every notice type."],
-      ["decision", "Under a boil notice, bottled and boiled water reach the listed uses. The filter alone stops at the boiling guide.", "Compare the path through a filter alone with the bottled and boiled routes to food, ice and tooth brushing."],
+      ["decision", "Check the full local warning. Follow only the matching instructions until officials lift it. Do not use water or ice from connected appliances, including the fridge.", "Text first. Identify which restriction applies before choosing an action before continuing."],
+      ["decision", "Unknown warning. Do not use or touch tap water, even after boiling. Use bottled water for everything. Ask your water supplier which warning applies.", "Text first. Identify which restriction applies before choosing an action before continuing."],
+      ["decision", "Boil notice only. Use commercial bottled or boiled water for drinks, food, produce, teeth, ice and pets. Boil even filtered tap water. In “Make water safer”, use only the boiling instructions. Chemicals cannot replace boiling here.", "Text first. Identify which restriction applies before choosing an action before continuing."],
+      ["decision", "Boil notice only. Let boiled water cool before use, including for pets. Sterilize baby bottles. Prefer ready-to-feed formula. For infant feeding follow “Feed an infant without safe water”.", "Text first. Identify which restriction applies before choosing an action before continuing."],
       ["body", "In the boil branch, shower water stays clear of the mouth. A wet sponge appears for infants and young children.", "Switch from the adult shower to the child view and check how each path keeps water away from the mouth."],
-      ["decision", "Under a drinking ban, only bottled water reaches the listed uses. The boiled tap water route stays closed.", "Move boiled tap water toward the same stations used by bottled water and identify which source stops at the drinking ban."],
-      ["home", "An all-use ban blocks tap contact throughout the home. Bottled water moves to every station.", "Rotate through the rooms and check that the ban also blocks skin contact at washing stations, not only the glass."],
       ["hand", "Before handwashing, the boiling and drinking branches reveal an official check. The all-use branch keeps the tap closed.", "Compare the handwashing station under all notice types. Locate the official check in the first two and the closed tap in the last."],
-      ["supplies", "Formula brings the infant feeding guide forward. The pet bowl and human glass share a safe source.", "Trace the shared safe water source to the glass and bowl. Identify the separate guide reached by the formula branch."],
-      ["communication", "The warning stays in view as time passes and lifts only on an official end notice.", "Advance time without an official update, then reveal the end notice. Identify which event restores access."]
+      ["decision", "Do not drink notice. Boiling will not make the water safe. Use commercial bottled water for drinks, meals, baby formula, produce, teeth, ice and pets.", "Text first. Identify which restriction applies before choosing an action before continuing."],
+      ["decision", "Do not drink notice. Check with officials before washing hands or dishes, bathing, cleaning or flushing. For formula see the card “Feed an infant without safe water”.", "Text first. Identify which restriction applies before choosing an action before continuing."],
+      ["decision", "Do not use notice. Do not use tap water for anything, even after boiling. Avoid all contact, including spray on skin or in the eyes and breathing in mist. Use bottled water for everything.", "Text first. Identify which restriction applies before choosing an action before continuing."]
     ]
   },
   "toilet-without-water": {
     "version": 1,
-    "content": "aa2f4057ea12063a",
+    "content": "b5f925ef0ba3f0bc",
     "steps": [
-      ["terrain", "Routes branch to working toilets at a neighbour's home, a friend's home or a public building.", "Trace the available routes away from the home and compare which destination still has a working toilet."],
-      ["equipment", "With the water supply off and a working sewer, rainwater flows into the flush path.", "Switch the sewer from working to unavailable while the water stays off. Check when the rainwater flush path disappears."],
-      ["equipment", "A failed sewer or missing flush supply closes the valve. Optional tank collection precedes the last flush. A separate check shows water clarity and past cleaner use before any drinking option.", "Pause before the final flush to inspect the valve and optional tank collection. Check that cloudy water or past cleaner use blocks drinking."],
-      ["equipment", "Strong bags nest under the toilet seat. An alternate view lowers the seat onto a lined bucket.", "Lift the seat in section view and count the nested liners. Compare how they sit inside the bowl and bucket."],
+      ["decision", "If a drain is blocked, sewage backs up, the toilet overflows or you are unsure, stop using drains. Do not flush. Avoid sewage. Keep children and pets away. Never use electrical equipment in standing water. Call a plumber.", "Text first. Identify whether the sewer can accept waste before continuing."],
+      ["decision", "Only if the water supply alone is off and drains work, use collected rainwater to flush if local rules allow. Never drink it. It can carry germs.", "Text first. Identify whether the sewer can accept waste before continuing."],
+      ["decision", "If you cannot flush safely, use a working toilet elsewhere. If none is available, make a separate temporary toilet.", "Text first. Identify whether the sewer can accept waste before continuing."],
+      ["equipment", "The outer bag enters the bucket before the inner bag.", "Look inside the two rims before the seat descends."],
       ["supplies", "The selected absorbent falls into the inner bag while the outer liner stays fixed.", "Follow the absorbent through the opening and check that it lands inside the inner bag rather than between the layers."],
       ["home", "The lid closes away from food. An adult stays beside the small child during use.", "Orbit the setup to locate the closed lid away from food and identify the adult present during the child view."],
       ["hand", "A full bag or the day boundary prompts tying and replacing the inner bag. Filled bags move beyond child and animal reach.", "Compare a full bag with a partly filled one at day end. Follow the tied bag beyond the reach of children and animals."],
@@ -661,6 +669,284 @@
       ["decision", "An observation strip separates early and later rash windows in the guide after a bite. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the walk in a forest or grass is still reported to the doctor and that the rash can look like a bruise on darker skin."],
       ["body", "An inspection sequence separates clothing from skin, then reveals separate child and pet outlines.", "Inspect every layer without a pain marker. No scan declares a person or animal free of ticks."],
       ["supplies", "A trouser hem enters the sock opening. A light swatch makes a dark speck easier to see. A separate panel distinguishes clothing and skin from the cleared path. The label of the repellent decides where it is used.", "Inspect the overlap from the side and compare fabric contrast. No repellent amount, product recommendation or guarantee of protection appears."]
+    ]
+  },
+  "algae-water": {
+    "version": 1,
+    "content": "973803385f09f0a5",
+    "steps": [
+      ["decision", "Stay out of the water and keep children and animals away. Avoid water with an unusual colour, surface scum, a bad smell or dead fish nearby.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
+      ["decision", "If you touched the water, rinse immediately with clean, safe water. If you feel ill, seek medical help promptly and mention the possible bloom.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
+      ["decision", "Keep animals from eating algae or dead fish on shore. If they went in, prevent licking and rinse them immediately with safe water. If an animal seems ill after being in or near the water, call a vet at once.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
+      ["decision", "Do not drink or boil water that may contain algal toxins. Boiling can concentrate them. For tap water, follow the local warning and use another safe source.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
+      ["decision", "Check local swimming, fishing and shellfish warnings. Avoid swimming, fishing and boating in a bloom. You cannot detect toxins in fish or shellfish by sight, smell or taste. Cooking does not remove them.", "Text first. Identify the exposure route and the action for people or animals before continuing."]
+    ]
+  },
+  "assisted-hygiene": {
+    "version": 1,
+    "content": "914346e56f1be403",
+    "steps": [
+      ["decision", "Ask how the person wants you to help. Get their agreement and explain each action. Let them wash themselves as far as they safely can.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "If you cannot move the person safely, ask for help before lifting or turning them. Keep the room warm and ensure privacy.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "Prepare clean cloths, a towel, clean clothes, soap and a basin of safe warm water. Keep clean items away from soiled laundry. Wash your hands and put on gloves.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "Before washing, check that the water is comfortably warm. Uncover only the part you are washing. Wash gently from face to feet. Ask if the person is comfortable.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "Rinse off the soap and pat the skin dry, including the folds. Check for redness or sores, especially in folds and over bony areas. Cover the skin. Wash the back only if you can turn the person safely.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "For intimate care, use fresh safe warm water and a clean cloth. Wash from front to back, from the genitals towards the buttocks. Rinse and pat dry.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "Remove gloves and wash your hands with soap and safe water before helping the person put on clean clothes. Help the person wash their hands after using the toilet.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
+      ["decision", "If you see red areas or sores on the skin, contact the person’s healthcare provider.", "Text first. Identify the consent, comfort or safety check for this action before continuing."]
+    ]
+  },
+  "chemical-water": {
+    "version": 1,
+    "content": "a3073d9253082436",
+    "steps": [
+      ["decision", "Stop using the water. Keep people and pets away from it. If someone may have swallowed, touched or breathed in a harmful chemical, call emergency services now.", "Text first. Identify the stop condition and the route to official advice before continuing."],
+      ["decision", "Check breathing. If unresponsive and not breathing normally, start CPR. If unconscious but breathing normally, place them on their side and keep checking breathing. Do not induce vomiting or give food or drink. Follow the emergency operator and “Poisoning”.", "Text first. Identify the stop condition and the route to official advice before continuing."],
+      ["decision", "No household method here can make water with fuel or toxic chemicals safe. Do not boil it, add disinfectant or rely on an ordinary filter.", "Text first. Identify the stop condition and the route to official advice before continuing."],
+      ["decision", "Avoid skin contact and spray until officials clarify the risk. Never use water or ice from connected appliances during a warning. Use sealed bottled water for everything, including pets, teeth, food and baby formula.", "Text first. Identify the stop condition and the route to official advice before continuing."],
+      ["decision", "Report the source and the suspected contaminant to your water supplier or local health service. Follow their restrictions until they confirm permitted uses. Do not judge by appearance.", "Text first. Identify the stop condition and the route to official advice before continuing."]
+    ]
+  },
+  "diaper-change": {
+    "version": 1,
+    "content": "29a2f92323bd5994",
+    "steps": [
+      ["decision", "Before you put the child down, prepare a clean nappy, wipes, spare clothes and a waterproof bag. Cover the changing surface with a disposable liner if available.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Keep a hand on the child. Open the nappy and wipe the child from front to back with disposable wipes or a clean damp cloth.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Keep soiled items away from surfaces that are difficult to clean. Seal soiled clothing in the waterproof bag. Put used disposable wipes in the dirty nappy. Put both in the bin.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Keep supporting the child. Put on the clean nappy, fasten it and dress the child.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Wash the child’s hands with soap and safe water. Only if washing is impossible and there is no visible dirt or grease, rub hand sanitizer with at least 60 percent alcohol over all hand surfaces until dry. Keep hands away from eyes and mouth.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "After sanitizer, wash the child’s hands with soap and safe water as soon as possible. Before you clean up, leave the child in a safe place, for example with another carer.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Discard the liner. Wipe off dirt with damp paper towels. Follow all disinfectant label directions. Ventilate the room and wear the specified protection. Never mix products. Keep the whole surface wet with disinfectant for the time on the label.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
+      ["decision", "Immediately wash your hands with soap and safe water for at least 20 seconds. Hand sanitizer may leave chemicals on your hands. Do not rely on it after disinfection or on visibly dirty or greasy hands.", "Text first. Identify the separation of clean items from the dirty surface before continuing."]
+    ]
+  },
+  "dishwashing": {
+    "version": 1,
+    "content": "314dc29aca575213",
+    "steps": [
+      ["decision", "Check the local water notice. If water use is banned or the warning is unclear, do not touch tap water or run the dishwasher. Use disposable dishes or bottled water.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
+      ["decision", "For a “do not drink” notice, follow the specific rules for dishes. Unless the authorities permit tap water for washing dishes, use bottled water. Boiling cannot remove harmful chemicals.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
+      ["decision", "With a boil notice, prefer disposable dishes or bottled water. Even filtered tap water needs a rolling boil for 1 minute, or 3 minutes above 1981 metres (6500 feet). Let it cool to a safe temperature. Do not add freezer ice.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
+      ["decision", "To wash by hand, use safe hot water and dish detergent. Rinse with safe water. Follow any extra sanitizing instructions in the notice. Always sanitize baby bottles.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
+      ["decision", "Only for a boil notice, and only if officials allow it, use a dishwasher with a sanitizing cycle or a final rinse of at least 66 °C. Check the manual. If unsure, wash by hand with safe water.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
+      ["decision", "Let the dishes air dry completely. Store them covered or upside down in a clean, dry place away from splashes and dust.", "Text first. Identify the type of water warning and permitted washing method before continuing."]
+    ]
+  },
+  "emergency-laundry": {
+    "version": 1,
+    "content": "03f7a542392541a6",
+    "steps": [
+      ["decision", "Never operate electrical equipment while standing in water. Have flood-affected appliances inspected before reuse. If sewage backs up, stop using the washer and drains. Do not use tap water under a do-not-use or unknown notice.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "Check the local notice before washing. A boil water notice usually allows normal laundry. If told not to drink the water, check with the water supplier whether you can wash clothes.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "During a mains outage, reserve alternative water supplies for drinking, handwashing and food preparation. When water is available, save it on ordinary laundry with a full load or adjust the water level. Do not overload the washer.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "Wash ordinary clothes with detergent at the temperature on the care label. After loading, wash hands with soap and safe water. Wash again before touching clean items. Dry clothes completely, on a line or rack if needed.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "Wear gloves for items that may have vomit or faeces on them. Do not shake them. Carry them in a tied plastic bag. Wash separately at once with detergent and hot water. For suspected norovirus, use the longest hot cycle.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "After loading, discard the bag, remove gloves and wash hands at once with soap and safe water. Put on fresh waterproof gloves. Immediately clean the washer door, nearby surfaces and basket. Under a boil notice, use bottled or boiled water for cleaning.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "If vomit or faeces may be present, disinfect the affected area immediately. Use a registered product effective against norovirus. In the US, check for EPA registration. Follow the label. Never mix products. Remove gloves and immediately scrub hands with soap and safe water for at least 20 seconds. Rinse and dry.", "Text first. Identify the permitted water use and type of soiling before continuing."],
+      ["decision", "Wash hands with soap and safe water again before handling clean items. If you suspect norovirus, machine dry on the highest heat setting. Dry all items completely. Carry clean clothes in a clean bag.", "Text first. Identify the permitted water use and type of soiling before continuing."]
+    ]
+  },
+  "flood-mould": {
+    "version": 1,
+    "content": "aeb3fc359184e2e2",
+    "steps": [
+      ["decision", "Suspect a gas leak? Leave immediately. Avoid switches and sparks. Call emergency services from outside. Stay out until cleared. Do not enter a damaged home until an inspector confirms entry is safe. Stay out of standing water.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "Standing water, or wiring or appliances that got wet or are near water? Switch off the main power only if safe from a dry place. Never cross water to do this. Otherwise call an electrician. Restore power only after an electrician confirms it is safe.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "With asthma, other lung disease or a weakened immune system, do not stay in a mouldy home or enter during cleanup. People with allergies should also avoid cleaning mould.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "For sewage, other contaminated water or major damage, get experienced professional help. Only consider cleaning a small patch yourself, less than roughly 3 feet by 3 feet. If unsure, call a specialist.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "After flooding, keep heating, ventilation and air conditioning off. Have a specialist experienced in mould cleanup inspect and clean these systems before use. They can spread mould.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "Keep others, children and pets out until cleanup ends. Before entry, cover your body, hair and shoes with disposable or hot-washable clothing. Wear waterproof gloves, sealed goggles and at least a well-fitting NIOSH-approved N95 respirator. A dust mask is inadequate. Without protection, stay out.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "If the home was closed for several days, assume mould is present. Once entry is safe, go in briefly with protection to open doors and windows. Go back outside. Wait at least 30 minutes before staying inside.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "Stop the leak. Open windows if safe. If possible, clean and dry the whole home within 24 to 48 hours after flooding. Never mix cleaners. A mould respirator does not protect against chemical vapours.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "For a small patch from clean water, scrub hard surfaces with detergent and water. Dry them completely. Do not paint over mould.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "Discard items you cannot clean or dry quickly. Prolonged removal of mouldy items requires a half-face or full-face respirator. Leave this work and the removal of contaminated plasterboard and insulation to professionals.", "Text first. Identify when to stay out and who can enter before continuing."],
+      ["decision", "Wash exposed skin with soap and safe water. Wash cleanup clothes separately in hot water with detergent.", "Text first. Identify when to stay out and who can enter before continuing."]
+    ]
+  },
+  "flooded-well": {
+    "version": 1,
+    "content": "7e5d1e7d8dbc2b2d",
+    "steps": [
+      ["decision", "Stop using this water. Warn everyone who uses the well. Use bottled water until a laboratory confirms that the well water is safe.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "If fuel or toxic chemicals may have entered the well, tell the local health service. Boiling and disinfection cannot make this water safe.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "Stay clear of fallen wires, broken glass and open holes. Never enter a well pit. Dangerous gases can collect there.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "Keep the pump off. Before anyone clears debris, have an electrician disconnect all power to the well area. Do not touch wet equipment. Have wiring inspected before power is restored.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "Ask the local health service about testing and disinfection. Have a well contractor inspect, repair and disinfect the system.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "Ask the laboratory when to take a sample. After disinfection, wait at least 7 to 10 days before testing. Have all residual chlorine flushed out first. Clear water can still be unsafe.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "Ask a certified laboratory to test the water for total coliform bacteria and either E. coli or faecal coliform bacteria. Check with the health service whether you need other tests.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "If the laboratory finds any coliform bacteria, keep using bottled water. Have the well disinfected and tested again. If bacteria are still present, contact the local health service.", "Text first. Identify the clearance required before using the well before continuing."],
+      ["decision", "After a test finds no coliform bacteria, test again in 2 to 4 weeks and again in 3 to 4 months.", "Text first. Identify the clearance required before using the well before continuing."]
+    ]
+  },
+  "handwashing-station": {
+    "version": 1,
+    "content": "4af9d2abf25f55b3",
+    "steps": [
+      ["decision", "Use a drinking water container with a tap that stays open. Wash and rinse the container, lid and tap. Before filling it, follow the card “Clean a water container” to sanitize, drain and air-dry it.", "Text first. Identify the clean water path and the waste water path before continuing."],
+      ["equipment", "The tap opens above a second container.", "Watch the stream enter the waste bucket. Check the air gap below the spout."],
+      ["decision", "Put soap and paper towels within reach. Keep clean towels out of the splash area. Put a bin nearby.", "Text first. Identify the clean water path and the waste water path before continuing."],
+      ["decision", "Wet your hands under the stream. Close the tap and lather with soap. Scrub for at least 20 seconds. Include the backs, between the fingers and under the nails.", "Text first. Identify the clean water path and the waste water path before continuing."],
+      ["decision", "Rinse under the clean stream. Never dip hands in the catch bucket. Dry your hands with a clean paper towel. Use the towel to close the tap, then put it in the bin.", "Text first. Identify the clean water path and the waste water path before continuing."]
+    ]
+  },
+  "heater-water": {
+    "version": 1,
+    "content": "c9cb0a246538bbf3",
+    "steps": [
+      ["decision", "Suspect a gas leak or smell gas? Do not touch switches or make sparks. Leave immediately, call for help from safety and wait for clearance to return. Prefer stored drinking water. If there is a warning or the tank may be contaminated, leave it closed.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["decision", "Draining can spread Legionella in droplets. Do not take part if you are 50 years or older, smoke, have a weakened immune system, chronic lung disease or another underlying illness. Ask a plumber.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["decision", "Stay away from wet controls. Never switch power on or off while standing in water. If you cannot reach the switch from a dry place, call an electrician. Keep children and pets away.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["equipment", "Each pipe ends at a different fixture.", "Trace each line to the tap or radiator without moving a valve."],
+      ["decision", "With power and gas off, wait for the tank water to cool completely to avoid burns. Shut the cold inlet as the manual directs. Do not open a hot tank.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["decision", "Only for a cool, isolated tank. Leave a hot tap on the top floor open during drainage. Collect the water as the manual directs. Use a clean food-grade container that never held pesticides, oil, solvents or other chemicals. Close the drain and check for leaks.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["decision", "Reject dark water, unusual smells or debris. For germs only, boil clear water, especially after using a hose. Keep a rolling boil for 1 minute, or 3 minutes above 1981 metres (6500 feet). See “Make water safer”.", "Text first. Identify the heater type and safe stopping condition before continuing."],
+      ["decision", "Keep the heater off. After flooding, wait for an electrician to check the system and all equipment to dry completely. When water is safe, reopen the cold inlet. Close the hot tap when clear water flows at normal pressure. Restart by the manual only with a full tank and no leaks.", "Text first. Identify the heater type and safe stopping condition before continuing."]
+    ]
+  },
+  "household-diarrhoea": {
+    "version": 1,
+    "content": "62457beaa38653f3",
+    "steps": [
+      ["decision", "Before cleaning, check the other danger signs in the linked guide for the person’s age. Seek urgent help for dehydration, blood in stools, inability to keep fluids down, concerns about a baby, stopped feeds or fewer wet nappies.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "With diarrhoea or vomiting, avoid preparing food for others if possible. If you may have norovirus, do not handle food for others or care for them while sick and for at least 48 hours after symptoms stop.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "Wash hands before and after care, after toilet use or nappy changes and before food or medicine. Wet hands with safe water. Lather with soap. Scrub for at least 20 seconds. Rinse and dry. Gel alone is not enough against norovirus.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "Use separate towels, washcloths and cutlery. Clean the toilet seat, flush handle, taps and door handles daily. Throw away food that vomit or faeces may have contaminated.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "Put on rubber or disposable gloves first. Immediately wipe up vomit or faeces with paper towels. Wipe the whole affected area. Put used towels in a plastic waste bag.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "Wash hard surfaces with soap and water. Ventilate the area. Never mix products. Use a registered disinfectant labelled for norovirus. In the US, check for EPA registration. Follow the label and keep the surface wet for the full contact time.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "After disinfection, wash the area again with hot water and soap. Remove the waste. Take off gloves and wash hands with soap and safe water.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
+      ["decision", "Wear gloves. Do not shake soiled laundry. Wash it separately at once with detergent on the longest hot cycle. After loading, remove gloves and wash hands with soap and safe water. Wash again before handling clean items. Machine dry on the highest heat.", "Text first. Identify the exposure risk and hygiene precaution before continuing."]
+    ]
+  },
+  "menstrual-hygiene": {
+    "version": 1,
+    "content": "0ac8e76db6e588c1",
+    "steps": [
+      ["decision", "Pack period products, soap, hand sanitizer and clean underwear. For supplies or a clean, safe and private place to change, ask shelter staff or someone you trust.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Before and after product changes or toilet use, wash hands with soap and clean running water. If unavailable and hands have no visible dirt or grease, rub hand sanitizer with at least 60 percent alcohol over all hand surfaces until dry.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Change period products every few hours or sooner if dirty, even with light flow. Change tampons every 4 to 8 hours. Never leave a tampon in for more than 8 hours.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "If you have no pads, fold clean cloth or paper towels to fit inside your underwear as a temporary pad. Change it every few hours or sooner if dirty.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Wash the external genital area and buttocks daily with safe water. After leaving floodwater, change your period product as soon as possible. Put on clean underwear if available.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Wrap used disposable products in paper or a bag and put them in the rubbish. Do not reuse them or flush them.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Do not reuse dirty products. Wash reusable items with soap and drinking water. Dry them completely before storage. Keep supplies clean and dry.", "Text first. Identify the type of product and conditions for use before continuing."],
+      ["decision", "Seek medical care for a change in vaginal odour, severe or unusual pain or worse symptoms than usual, such as heavier or longer periods.", "Text first. Identify the type of product and conditions for use before continuing."]
+    ]
+  },
+  "safer-water": {
+    "version": 1,
+    "content": "21c50373ce94091a",
+    "steps": [
+      ["decision", "Stop if you suspect fuel, toxic chemicals, radioactive material or an algal bloom. Do not use that water. Boiling, disinfection and ordinary filters cannot make it safe. Ask health officials for another source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Follow local warnings. Prefer bottled or known safe water. Never use heating system water. In a flood area, have private well water tested before use. If the well flooded, have it disinfected first. Wait for results that confirm safety.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Never use a heating system tank. For a tank that supplies hot taps, follow “Emergency water from a water heater”. Do not drain until you check the tank, shut off power and gas safely and let the water cool completely. If only germs are a risk, treat water from the tank, supply pipes or natural sources. Avoid stagnant, dark, smelly or debris-filled water, campsites and grazing areas. Use clean hands and a clean food-grade container that never held toxic chemicals.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Let cloudy water settle. Pour the clear layer through a clean cloth or coffee filter. Follow any water filter instructions. Filters can miss viruses. Then boil the water or, if you cannot boil it, disinfect it.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "For germs only, at or below 1981 metres (6500 feet). Start the timer when clear water reaches a rolling boil. Keep it boiling for at least 1 minute. At higher elevations use the longer timer instead.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "For germs only, above 1981 metres (6500 feet). Start the timer at a rolling boil. Keep clear water boiling for 3 minutes in total.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "After boiling, let the water cool naturally. Store it in a clean, sanitized container with a tight lid. Do not add disinfectant to boiled water.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Only if you cannot boil water to kill germs. Chlorine may miss parasites. Use regular liquid bleach for disinfection, without scent, colour protection or cleaners. It must be fresh or stored at room temperature for less than 1 year.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "For drinking water, follow the bleach label if it gives instructions for this use. Use its quantity instead of the drop count below. Still mix, wait and store safely. Never use the container cleaning solution.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "No drinking water directions? For plain bleach as described above with 5% to 9% sodium hypochlorite, add 2 drops per 1 litre of clear water with a clean dropper. Double the quantity for coloured, cloudy or very cold water. If unsure, use another safe source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "After adding bleach to drinking water, stir well. Wait at least 30 minutes. The timer covers only this minimum. If the label requires more time, wait the full time. Keep treated water in a clean, sanitized, tightly closed container.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Only for the drop method with 6% or 8.25% sodium hypochlorite and no drinking water directions. No faint chlorine smell after 30 minutes? Repeat the same quantity once, stir and wait another 15 minutes. Still no smell? Discard the water and find another source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "If you cannot boil, use tablets or drops for drinking water as an alternative to bleach. Never combine chemical treatments. Never use pool tablets. Check iodine restrictions first. Ask a doctor if possible.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Avoid iodine in pregnancy, with thyroid disease or iodine sensitivity, and for more than a few weeks at a time. Iodine, including drops and tablets, and chlorine tablets do not kill Cryptosporidium. Chlorine dioxide tablets do if used as directed. Follow the label for quantity and wait time. Seal treated water in a sanitized container.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
+      ["decision", "Get medical advice if you think that the water made you ill, or if you drank water that can be contaminated.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."]
+    ]
+  },
+  "septic-failure": {
+    "version": 1,
+    "content": "17e4c633feb16e23",
+    "steps": [
+      ["decision", "If sewage comes back up or the system fails, stop using drains. Do not flush toilets or run the shower, washing machine or dishwasher. Use a temporary toilet or a working toilet on a separate system.", "Text first. Identify the restriction on using or servicing the system before continuing."],
+      ["decision", "Avoid contact with sewage indoors and outside. Keep people and pets away from sewage and standing water. Do not touch electrical parts of the system until they are dry and clean.", "Text first. Identify the restriction on using or servicing the system before continuing."],
+      ["decision", "Call a septic service for inspection and repair. Report flooding or power loss. Do not pump a flooded tank yourself. Even a contractor must leave the tank at least half full after flooding. Otherwise it could float out of the ground.", "Text first. Identify the restriction on using or servicing the system before continuing."],
+      ["decision", "After flooding or any suspected contamination, stop using well or borehole water. Use bottled water until testing confirms that the well water is safe.", "Text first. Identify the restriction on using or servicing the system before continuing."],
+      ["decision", "After a flood, ask the contractor when you can use the system. Even once it works, limit washing and flushing while the soil is soaked.", "Text first. Identify the restriction on using or servicing the system before continuing."]
+    ]
+  },
+  "sewer-backup": {
+    "version": 1,
+    "content": "4df6caf287a1e72d",
+    "steps": [
+      ["decision", "Leave the danger area. Keep others and pets away from water and wet appliances. If you suspect a gas leak, avoid switches and sparks. Call the gas service from outside. Stay out until cleared. Stop using drains. Do not flush, run taps, shower, run a washer or dishwasher, or plug the drain.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "Once safe, spit out any sewage. Rinse your mouth with bottled water and spit again. Gently rinse splashed eyes with safe water. Immediately wash exposed skin and wounds with soap and safe water. Remove wet or contaminated clothing. Cover wounds with waterproof dressings.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "Do not induce vomiting unless a doctor or poison centre directs you to. Get immediate care for illness or injury. Ask about tetanus for punctures or dirty wounds. After exposure, babies, young children, pregnant or older people and those with weak immunity need early assessment even if well.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "If there is standing water or wiring or appliances got wet or are near water, disconnect main power only if safe from dry ground. Never cross water. Otherwise call an electrician. Get electrical clearance before restart. Have a specialist shut off fuel to flooded furnaces, heaters and water heaters. Stay out.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "Call a plumber. Notify the sewer or septic service. Before clearing a buried sewer, have the risk of hitting a gas line checked under local procedures. In Seattle, call the gas utility first.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "Use a working toilet elsewhere or a separate temporary toilet. Do not try a test flush while the blockage may still be there.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
+      ["decision", "Stay out until the flow stops and entry is safe. For a damaged building, wait until an inspector confirms it is safe to enter. Arrange prompt cleanup. Get professional help for sewage damage to the building.", "Text first. Identify the restriction on drain use and safe escalation before continuing."]
+    ]
+  },
+  "shelter-hygiene": {
+    "version": 1,
+    "content": "43254c7aacbef3f1",
+    "steps": [
+      ["decision", "If you feel ill or have been near someone who is ill, tell shelter staff. Ask where to wash and use the toilet. Tell staff if you need help.", "Text first. Identify the action to take in a shared space before continuing."],
+      ["decision", "Only drink water supplied by the shelter or marked safe to drink. Eat food from safe sources. If possible, do not share food, drinks, bedding, towels or other personal items. Wear a well-fitting mask for extra protection.", "Text first. Identify the action to take in a shared space before continuing."],
+      ["decision", "Wash hands often with soap and clean running water. Wash before eating and after the toilet, a nappy change, coughing, sneezing or blowing your nose. Scrub for at least 20 seconds. Rinse and dry with a clean towel.", "Text first. Identify the action to take in a shared space before continuing."],
+      ["decision", "Supervise children so they do not swallow sanitizer. If soap or water is unavailable and hands have no visible dirt or grease, use hand sanitizer with at least 60 percent alcohol. Rub all surfaces until dry. Sanitizer alone works poorly against norovirus.", "Text first. Identify the action to take in a shared space before continuing."],
+      ["decision", "Clean dirty surfaces first. If you have disinfecting wipes, follow the label. Ventilate the room and use the specified protection. Keep surfaces wet for the time on the label. Immediately wash hands with soap and water for 20 seconds.", "Text first. Identify the action to take in a shared space before continuing."],
+      ["decision", "Ask staff where to change nappies and clean bottles. Follow the shelter’s instructions. Ask for period products and a safe, private space to change if needed.", "Text first. Identify the action to take in a shared space before continuing."]
+    ]
+  },
+  "washing-without-shower": {
+    "version": 1,
+    "content": "dda2c0b52c7c5e19",
+    "steps": [
+      ["decision", "Check what water local officials allow for washing. Never wash in floodwater or water that may contain sewage, animal waste or toxic chemicals.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
+      ["decision", "Find a warm, private place. Prepare a basin with comfortably warm safe water, soap, clean washcloths, a towel and clean clothes.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
+      ["decision", "Wash a small area at a time, from face to feet. Keep the rest covered. Keep water out of your mouth and eyes.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
+      ["decision", "Wash gently with a little soap. Rinse off the soap. Pat dry, including the skin folds.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
+      ["decision", "Use fresh safe water and a clean cloth for intimate areas. Wash from front to back, from genitals to buttocks. Rinse and pat dry. Put on clean underwear.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."]
+    ]
+  },
+  "waste-storage": {
+    "version": 1,
+    "content": "b37dfa0767feffd2",
+    "steps": [
+      ["decision", "Ask the local waste service about collection points. Keep streets and emergency access routes clear. Do not let loose rubbish build up around your home.", "Text first. Identify the waste category and where it can go before continuing."],
+      ["decision", "Separate food scraps and used hygiene products from dry rubbish. Seal used nappies in bags. Do not bury them.", "Text first. Identify the waste category and where it can go before continuing."],
+      ["decision", "Keep rubbish in intact metal or thick plastic bins with tight lids to keep out rodents and flies. Clean the bins often with soap and water.", "Text first. Identify the waste category and where it can go before continuing."],
+      ["decision", "Store sealed toilet waste separately, out of reach of children and animals. Only add it to household rubbish if local officials specifically announce permission during the emergency.", "Text first. Identify the waste category and where it can go before continuing."],
+      ["decision", "Keep children and pets away from chemical spills. Leave damaged or unlabelled containers alone. Clearly mark intact, identified containers and set them aside for hazardous waste collection. Never mix, burn or pour chemicals down a drain.", "Text first. Identify the waste category and where it can go before continuing."],
+      ["decision", "After touching rubbish, scrub hands with soap for at least 20 seconds. Rinse with clean running water. Keep food and drinking water in separate, tightly closed containers.", "Text first. Identify the waste category and where it can go before continuing."]
+    ]
+  },
+  "water-restored": {
+    "version": 1,
+    "content": "32556ea1d807619e",
+    "steps": [
+      ["decision", "Water flowing again does not end a warning. Confirm with the supplier that restrictions have ended at your address. Until then follow the local warning.", "Text first. Identify the supplier clearance required for this action before continuing."],
+      ["decision", "For possible chemical contamination, follow only the recovery instructions for that incident. Do not start flushing or use appliances until officials tell you it is safe.", "Text first. Identify the supplier clearance required for this action before continuing."],
+      ["decision", "After a normal outage or boil notice, ask the supplier whether and how long to flush taps and hot water tanks. Follow local instructions. Do not drain a hot tank yourself.", "Text first. Identify the supplier clearance required for this action before continuing."],
+      ["decision", "If the supplier permits it, run the cold tap nearest the main shutoff to clear discolouration. If colour persists or the water smells unusual, stop using it and call the supplier.", "Text first. Identify the supplier clearance required for this action before continuing."],
+      ["decision", "When a boil notice ends, discard all ice made during it. Empty the ice bin and wash it. Discard drinks made with unsafe water. Clean and flush the ice maker and dispenser as instructed by the manufacturer.", "Text first. Identify the supplier clearance required for this action before continuing."],
+      ["decision", "Before using filters again after a boil notice, follow local and manufacturer instructions on cleaning, flushing or replacing each one. Include filters in appliances.", "Text first. Identify the supplier clearance required for this action before continuing."]
+    ]
+  },
+  "water-transport": {
+    "version": 1,
+    "content": "6b41259902e23428",
+    "steps": [
+      ["decision", "Ask your supplier where to collect water. Confirm it is drinking water and check whether it needs treatment. Never assume water is safe because it looks clear.", "Text first. Identify the protection of the clean water supply before continuing."],
+      ["decision", "Use a sturdy food-grade container with a handle, narrow opening and tight lid. Never use one that held chemicals, fuel or bleach.", "Text first. Identify the protection of the clean water supply before continuing."],
+      ["decision", "Wash and sanitize the container before filling. See the card “Clean a water container”. Wash hands with soap and safe water before collecting.", "Text first. Identify the protection of the clean water supply before continuing."],
+      ["decision", "Keep hands out. Close the lid for transport. Keep untreated water separate. If it needs treatment, complete it before drinking or labelling the water as safe. Mark the container “drinking water” and add the treatment or filling date.", "Text first. Identify the protection of the clean water supply before continuing."],
+      ["decision", "At home, store the container away from sun, fuel and pesticides. Pour water out without touching the inside. Keep the lid closed between uses.", "Text first. Identify the protection of the clean water supply before continuing."]
+    ]
+  },
+  "water-uses": {
+    "version": 1,
+    "content": "9866d62f4cfb600d",
+    "steps": [
+      ["decision", "Check the local warning. During any warning, avoid water and ice from appliances connected to the supply. If the notice says “do not use” or is unclear, avoid all tap water contact. Use commercial bottled water for everything.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "If fuel, toxic chemicals, radioactivity or an algal bloom is possible, avoid that source. Do not try to make it safe by boiling or disinfection. Ask local health officials.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "For drinks, ice, meals, baby formula, teeth, dishes and pets, use only safe drinking water. During a “do not drink” notice, use commercial bottled water for these needs. During an outage without restrictions, a safe stored supply is also suitable.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "Ask officials before washing hands or showering with tap water. Keep water out of your mouth and eyes. Never bathe in floodwater or water that may contain sewage, animal waste or toxic chemicals.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "If the sewer works, rain barrel water can be used to flush. Reserve uncontaminated pool water for cleaning floors. Never use either for meals, dishes or drinking.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "Do not rely on toilet water for drinking. Never drink from the bowl. Clear tank water can still contain cleaning chemicals. Never take water from heating systems.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "If only germs are a risk, treat water from natural sources even if it looks clear. Filtration alone is insufficient. Follow it with boiling or appropriate disinfection. See “Make water safer”.", "Text first. Identify which use of water is permitted before continuing."],
+      ["decision", "Keep open wounds away from floodwater, salt water and brackish water. Wash them with soap and clean, safe water. Cover clean wounds with a waterproof dressing. Seek immediate medical care for redness, swelling or discharge.", "Text first. Identify which use of water is permitted before continuing."]
     ]
   }
 }

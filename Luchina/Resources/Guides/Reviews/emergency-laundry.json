@@ -1,0 +1,107 @@
+{
+  "content": "03f7a542392541a6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7eaed98a03a1abf0",
+      "findings": [
+        {
+          "text": "Step 1, high: Omits the warning against operating electrical equipment while standing in water and the requirement to inspect affected appliances before reuse (Livonia, Appliances and Clean-Up Tips).",
+          "resolution": "Corrected. Step 1 now prohibits operating electrical equipment while standing in water and requires inspection of flood-affected appliances before reuse, as in Livonia Appliances and Clean-Up Tips."
+        },
+        {
+          "text": "Step 3, medium: Essential needs are undefined. During a mains outage, alternative water supplies are reserved solely for drinking, handwashing and food preparation (Be Ready, Actions to take during a water outage).",
+          "resolution": "Corrected. Step 3 reserves emergency supplies for the three uses listed by Be Ready during a mains outage."
+        },
+        {
+          "text": "Step 5, medium: Omits hot washing for vomit- or faeces-soiled items unless norovirus is suspected in Step 6 (NHS illness, Diarrhoea and vomiting can spread easily).",
+          "resolution": "Corrected. Step 5 now requires an immediate separate hot wash for all items soiled with vomit or faeces, per NHS Diarrhoea and vomiting."
+        },
+        {
+          "text": "Step 7, medium: Handwashing comes after the drying instructions. Remove gloves and wash hands immediately after loading dirty laundry and before handling clean items (NHS Scotland, After putting the laundry into the washing machine and Top tips).",
+          "resolution": "Corrected. Steps 4, 6 and 7 now place washing after loading and before touching clean items, following NHS Scotland Top tips. Glove removal precedes the wash in step 6."
+        },
+        {
+          "text": "Step 7, medium: Omits disposal of the contaminated transport bag and cleaning the washer door and nearby work surfaces after loading (NHS Scotland, After putting the laundry into the washing machine).",
+          "resolution": "Corrected. Step 6 now includes disposal of the bag and cleaning the washer door and nearby work surfaces, as in NHS Scotland After putting the laundry into the washing machine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2f7dc633afdef82c",
+      "findings": [
+        {
+          "text": "Step 5, medium: Detergent is specified only for suspected norovirus, so users may wash other vomit- or faeces-soiled items with hot water alone (CDC clean, Laundry items; NHS Scotland, Step 3).",
+          "resolution": "Corrected. Step 5 now specifies detergent for all items soiled with vomit or faeces, as in CDC Laundry items and NHS Scotland Step 3."
+        },
+        {
+          "text": "Step 6, medium: During a boil water advisory, users may extend permission for normal laundry to cleaning the washer door and worktops with untreated tap water. CDC notice, Boil water advisory, Cleaning specifies bottled, boiled or disinfected water for surfaces.",
+          "resolution": "Corrected. Step 6 now distinguishes surface cleaning from normal laundry. During a boil water advisory it uses bottled or boiled water, two of the CDC Cleaning options."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3a17fa8fb25d8853",
+      "findings": [
+        {
+          "text": "Step 5, medium: Restricting special handling to soiled items, especially the Russian wording requiring visible traces, may lead users to shake or routinely wash apparently clean but exposed bedding. CDC noro, ‘Wash laundry well’, includes items that may have vomit or faeces on them.",
+          "resolution": "Step 5 now covers possible contamination even without visible marks, in line with CDC Wash laundry well."
+        },
+        {
+          "text": "Step 5, medium: Russian limits precautions to items with visible traces of vomit or faeces, allowing potentially contaminated items to enter ordinary laundry. CDC norovirus, “Wash laundry well,” includes items that may be contaminated.",
+          "resolution": "Step 5 now covers possible exposure, as specified in CDC Wash laundry well."
+        },
+        {
+          "text": "Step 6, medium: Cleaning alone can leave norovirus on washer doors or work surfaces contaminated during loading. CDC norovirus, “Clean and disinfect surfaces,” requires immediate cleaning and disinfection of the entire affected area.",
+          "resolution": "Step 6 now requires immediate cleaning and disinfection of affected surfaces per CDC Clean and disinfect surfaces."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "526afdc733d0ec37",
+      "findings": [
+        {
+          "text": "Step 7, medium: For soiled laundry without suspected norovirus, the guide proceeds to packing without requiring complete drying. Step 4 covers ordinary clothes only. CDC, When and How to Clean and Disinfect Your Home, 'Laundry items', requires drying items completely.",
+          "resolution": "Step 7 now requires complete drying before transport for all items, per CDC Laundry items."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8c98a1d2c5da8ab9",
+      "findings": [
+        {
+          "text": "Step 6, high: Gloves are removed before cleaning potentially contaminated surfaces, with no instruction to put on fresh gloves. CDC noro, Clean and disinfect surfaces, requires rubber or disposable gloves.",
+          "resolution": "Step 6 now requires fresh waterproof gloves before touching contaminated surfaces, per CDC Clean and disinfect surfaces."
+        },
+        {
+          "text": "Step 6, high: For suspected norovirus, following a generic disinfectant label can lead to using an ineffective product. CDC noro, Clean and disinfect surfaces, specifies an effective bleach solution or an EPA-registered disinfectant against norovirus.",
+          "resolution": "Step 7 requires a registered disinfectant for norovirus, including US EPA registration where applicable."
+        },
+        {
+          "text": "Step 6, medium: Handwashing after disinfection is deferred until handling clean laundry, allowing chemical residue to remain on hands. CDC clean, How to disinfect safely, requires immediate handwashing after use for 20 seconds.",
+          "resolution": "Step 7 includes immediate handwashing after glove removal and a scrub timer, per CDC How to disinfect safely."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

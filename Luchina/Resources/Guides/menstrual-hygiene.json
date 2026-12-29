@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "menstrual-hygiene",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bag.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "period": {
+      "title": "Managing Your Period During a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/managing-your-period-during-a-natural-disaster.html",
+      "region": "US",
+      "published": "2026-11-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcsanit": {
+      "title": "Hand Sanitizer Guidelines and Recommendations",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "change-low": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "period",
+      "quote": "Change tampons every 4 to 8 hours"
+    },
+    "change-high": {
+      "amount": 8,
+      "unit": "hour",
+      "source": "period",
+      "quote": "Change tampons every 4 to 8 hours"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "cdcsanit",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    }
+  },
+  "title": {
+    "en": "Manage your period in an emergency",
+    "ru": "Менструальная гигиена в чрезвычайной ситуации"
+  },
+  "scope": {
+    "en": "When water, period products or privacy are hard to find.",
+    "ru": "Когда мало воды, нет привычных средств гигиены или трудно уединиться."
+  },
+  "terms": {
+    "en": "menstruation period hygiene pads tampons period underwear menstrual cup shelter supplies disposal",
+    "ru": "месячные менструация гигиена прокладки тампоны чаша бельё укрытие заменить выбросить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Pack period products, soap, hand sanitizer and clean underwear. For supplies or a clean, safe and private place to change, ask shelter staff or someone you trust.",
+        "ru": "Возьмите средства для менструации, мыло, антисептик для рук и чистое бельё. Если нужны средства или чистое и безопасное место, где можно уединиться, попросите помощи у сотрудников убежища или близких."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Supply Checklist"
+        },
+        {
+          "source": "period",
+          "passage": "Stay safe in a shelter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before and after product changes or toilet use, wash hands with soap and clean running water. If unavailable and hands have no visible dirt or grease, rub hand sanitizer with at least {alcohol} percent alcohol over all hand surfaces until dry.",
+        "ru": "До и после смены средства или посещения туалета мойте руки под чистой струёй с мылом. Если вымыть негде и нет видимой грязи или жира, разотрите антисептик с содержанием спирта не менее {alcohol} процентов по всей поверхности рук до высыхания."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Stay healthy during your period"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Dos"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "How it works"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Don'ts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Change period products every few hours or sooner if dirty, even with light flow. Change tampons every {change-low} to {change-high} hours. Never leave a tampon in for more than {change-high} hours.",
+        "ru": "Меняйте средства менструальной гигиены каждые несколько часов или раньше при загрязнении, даже при скудных выделениях. Тампоны меняйте с интервалом от {change-low} до {change-high} часов. Не оставляйте тампон дольше {change-high} часов."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Stay healthy during your period"
+        }
+      ],
+      "speech": {
+        "en": "Change period products every few hours or sooner if dirty, even with light flow. Change tampons every {change-low} to {change-high} hours. Never leave a tampon in for more than {change-high} hours.",
+        "ru": "Меняйте средства менструальной гигиены каждые несколько часов или раньше при загрязнении, даже при скудных выделениях. Тампоны меняйте с интервалом от {change-low} до {change-high} часов. Не оставляйте тампон дольше {change-high} часов."
+      }
+    },
+    {
+      "text": {
+        "en": "If you have no pads, fold clean cloth or paper towels to fit inside your underwear as a temporary pad. Change it every few hours or sooner if dirty.",
+        "ru": "Если нет прокладок, сложите чистую ткань или бумажные полотенца и положите в бельё вместо прокладки. Меняйте каждые несколько часов или раньше при загрязнении."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Follow these tips if you don’t have period products"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash the external genital area and buttocks daily with safe water. After leaving floodwater, change your period product as soon as possible. Put on clean underwear if available.",
+        "ru": "Ежедневно обмывайте наружные половые органы и ягодицы безопасной водой. Выйдя из паводковой воды, как можно скорее смените средство гигиены. Если есть чистое бельё, переоденьтесь."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Stay healthy during your period"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wrap used disposable products in paper or a bag and put them in the rubbish. Do not reuse them or flush them.",
+        "ru": "Заверните использованные одноразовые средства в бумагу или пакет и выбросьте в мусор. Не используйте повторно и не смывайте в унитаз."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Stay healthy during your period"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not reuse dirty products. Wash reusable items with soap and drinking water. Dry them completely before storage. Keep supplies clean and dry.",
+        "ru": "Не используйте грязные средства повторно. Многоразовые вымойте питьевой водой с мылом. Полностью высушите перед хранением. Храните запас в чистом сухом месте."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Stay healthy during your period"
+        }
+      ],
+      "links": [
+        "emergency-laundry"
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek medical care for a change in vaginal odour, severe or unusual pain or worse symptoms than usual, such as heavier or longer periods.",
+        "ru": "Обратитесь за медицинской помощью, если изменился запах выделений, появилась сильная или необычная боль или усилились привычные симптомы, например месячные стали обильнее или дольше."
+      },
+      "support": [
+        {
+          "source": "period",
+          "passage": "Keep in mind"
+        }
+      ]
+    }
+  ]
+}

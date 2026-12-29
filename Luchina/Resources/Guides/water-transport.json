@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "id": "water-transport",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "waterbottle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nps": {
+      "title": "Two Ways to Purify Water",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/2wayspurifywater.htm",
+      "region": "US",
+      "published": "2022-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstorage": {
+      "title": "Safe Water Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+      "region": "US",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Collect and carry drinking water",
+    "ru": "Как набрать и перевезти питьевую воду"
+  },
+  "scope": {
+    "en": "For drinking water from an official distribution point.",
+    "ru": "Для питьевой воды из официального пункта раздачи."
+  },
+  "terms": {
+    "en": "supply point distribution tanker fill bottle carry transport safe water canister jug",
+    "ru": "пункт раздача подвоз автоцистерна канистра тара набор питьевая вода привезти переноска"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask your supplier where to collect water. Confirm it is drinking water and check whether it needs treatment. Never assume water is safe because it looks clear.",
+        "ru": "Узнайте в водоканале, где набрать воду. Уточните, питьевая ли она и нужна ли обработка. Прозрачность не гарантирует безопасности."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "nps",
+          "passage": "Introduction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a sturdy food-grade container with a handle, narrow opening and tight lid. Never use one that held chemicals, fuel or bleach.",
+        "ru": "Берите прочную пищевую ёмкость с ручкой, узким горлышком и плотной крышкой. Не используйте тару из-под химикатов, топлива или отбеливателя."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Choosing a container"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash and sanitize the container before filling. See the card “Clean a water container”. Wash hands with soap and safe water before collecting.",
+        "ru": "До наполнения вымойте и обеззаразьте ёмкость по карточке «Как подготовить ёмкость для воды». Перед набором вымойте руки с мылом безопасной водой."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
+        },
+        {
+          "source": "nps",
+          "passage": "Step 1: Collect water from your source"
+        }
+      ],
+      "links": [
+        "water-containers"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep hands out. Close the lid for transport. Keep untreated water separate. If it needs treatment, complete it before drinking or labelling the water as safe. Mark the container “drinking water” and add the treatment or filling date.",
+        "ru": "Не опускайте руки в воду. Для перевозки плотно закройте крышку. Держите необработанную воду отдельно. Если нужна обработка, завершите её до питья и маркировки воды как безопасной. Напишите «питьевая вода» и дату обработки или розлива."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At home, store the container away from sun, fuel and pesticides. Pour water out without touching the inside. Keep the lid closed between uses.",
+        "ru": "Дома держите запас вдали от солнца, топлива и ядохимикатов. Наливайте воду, не касаясь внутренней поверхности. После каждого использования закрывайте крышку."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Storing water containers safely"
+        }
+      ],
+      "links": [
+        "water-temperature"
+      ]
+    }
+  ]
+}
