@@ -2,43 +2,14 @@ import RealityKit
 import SwiftUI
 import UIKit
 
-struct ScenePlayback {
-    private(set) var progress: Float = 0
-    private(set) var playing = false
-    var slow = false
-
-    mutating func toggle() {
-        if progress == 1 { progress = 0 }
-        playing.toggle()
-    }
-
-    mutating func seek(_ value: Float) {
-        playing = false
-        progress = value.isFinite ? min(1, max(0, value)) : 0
-    }
-
-    mutating func advance(by elapsed: Duration) {
-        guard playing, elapsed > .zero else { return }
-        let delta = elapsed.components
-        let seconds = Float(delta.seconds) + Float(delta.attoseconds) / 1e18
-        progress = min(1, progress + seconds / (slow ? 8 : 4))
-        if progress == 1 { playing = false }
-    }
-
-    mutating func stop(reducedMotion: Bool = false) {
-        playing = false
-        if reducedMotion { progress = (progress * 2).rounded() / 2 }
-    }
-}
-
 struct VisualizationPlayer: View {
     let scene: VisualScene
-    var guideLanguage = false
-    var gallery = false
+    let guideLanguage: Bool
+    let gallery: Bool
     @Environment(\.appLocale) private var app
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
     @Environment(\.scenePhase) private var phase
-    @State private var playback = ScenePlayback()
+    @State private var playback: ScenePlayback
     @State private var viewpoint: SceneViewpoint?
     @State private var highlight = false
     @State private var visible = false
@@ -46,11 +17,18 @@ struct VisualizationPlayer: View {
     @State private var alternate = false
     @State private var showsJoints = false
     private var camera: SceneViewpoint { viewpoint ?? .overview(scene) }
+    private var language: AppLocale { guideLanguage ? app.guides : app }
     private var canvasHeight: CGFloat { gallery ? 334 : 268 }
+
+    init(scene: VisualScene, guideLanguage: Bool = false, gallery: Bool = false) {
+        self.scene = scene
+        self.guideLanguage = guideLanguage
+        self.gallery = gallery
+        _playback = State(initialValue: ScenePlayback(scene.keyPoses()))
+    }
 
     var body: some View {
         VStack(spacing: 12) {
-            let language = guideLanguage ? app.guides : app
             ZStack(alignment: .topLeading) {
                 // Reserve both captions so the model stays in place when the view changes.
                 if scene.hasJointView {
@@ -65,12 +43,12 @@ struct VisualizationPlayer: View {
             if unavailable {
                 ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
             } else if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.progress, alternate: alternate, showsJoints: showsJoints,
+                SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
                              viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
                              unavailable: $unavailable)
                     .frame(height: canvasHeight)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(scene.title(guideLanguage ? app.guides : app))
+                    .accessibilityLabel(scene.title(language))
                     .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
                     .accessibilityAction(named: Text(app.text("Highlight moving parts", table: "Visualizations"))) { highlight.toggle() }
                     .accessibilityAddTraits(highlight ? .isSelected : [])
@@ -79,6 +57,7 @@ struct VisualizationPlayer: View {
                 Color.clear.frame(height: canvasHeight)
             }
             if !unavailable {
+                if !reducedMotion, let poses = scene.keyPoses(alternate: alternate) { stepCaption(poses) }
                 if scene.hasJointView {
                     Toggle(app.text("Show joint motion", table: "Visualizations"), isOn: $showsJoints)
                         .onChange(of: showsJoints) { playback.stop() }
@@ -148,24 +127,43 @@ struct VisualizationPlayer: View {
         }
     }
 
-    private var stillPositions: some View {
-        VStack(alignment: .leading) {
-            positionButton(0, app.text("Start position", table: "Visualizations"))
-            positionButton(0.5, app.text("Middle position", table: "Visualizations"))
-            positionButton(1, app.text("End position", table: "Visualizations"))
+    private func stepCaption(_ poses: [SceneKeyPose]) -> some View {
+        ZStack(alignment: .topLeading) {
+            // Reserve the longest caption so the controls stay in place during playback.
+            ForEach(poses.indices, id: \.self) { step in
+                let caption = Text(language.text(poses[step].caption, table: "Visualizations"))
+                if step == playback.step {
+                    caption.accessibilityIdentifier("scene.step")
+                } else {
+                    caption.hidden().accessibilityHidden(true)
+                }
+            }
+        }
+        .font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // The comparison switch can change the caption without a change of the step.
+        .onChange(of: poses[playback.step].caption) {
+            AccessibilityNotification.Announcement(language.text(poses[playback.step].caption, table: "Visualizations")).post()
         }
     }
 
-    private func positionButton(_ value: Float, _ title: String) -> some View {
-        Button {
-            playback.seek(value)
-        } label: {
-            Label(title, systemImage: playback.progress == value ? "checkmark.circle.fill" : "circle")
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(.rect)
+    private var stillPositions: some View {
+        let poses = scene.keyPoses(alternate: alternate) ?? SceneKeyPose.uniform
+        return VStack(alignment: .leading) {
+            ForEach(poses.indices, id: \.self) { step in
+                Button {
+                    playback.seek(step: step)
+                } label: {
+                    Label(language.text(poses[step].caption, table: "Visualizations"),
+                          systemImage: playback.step == step ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(.rect)
+                }
+                .accessibilityAddTraits(playback.step == step ? .isSelected : [])
+                .accessibilityIdentifier("scene.position.\(step)")
+            }
         }
-        .accessibilityAddTraits(playback.progress == value ? .isSelected : [])
-        .accessibilityIdentifier("scene.position.\(Int(value * 2))")
     }
 
     private var cameraButtons: some View {
