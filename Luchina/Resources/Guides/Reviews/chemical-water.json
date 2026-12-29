@@ -1,0 +1,31 @@
+{
+  "content": "a3073d9253082436",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7a837d27c1dd498b",
+      "findings": [
+        {
+          "text": "Step 2, high: Omits immediate breathing checks, CPR for an unresponsive person who is not breathing, and the recovery position for an unconscious person who is breathing. These actions are left to a separate card (NHS poison, While you're waiting for medical help).",
+          "resolution": "Step 2 now checks breathing and gives the immediate CPR and recovery-position actions while waiting for help (NHS, While you are waiting for medical help)."
+        },
+        {
+          "text": "Step 4, medium: Omits the explicit prohibition on using water or ice from appliances connected to the affected supply during any advisory (CDC cdcadvisory, Do not use water or ice from your fridge).",
+          "resolution": "Step 4 excludes water and ice from connected appliances during an advisory (CDC, Do not use water or ice from your fridge)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3073d9253082436",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

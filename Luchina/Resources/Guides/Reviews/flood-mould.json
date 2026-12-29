@@ -1,0 +1,105 @@
+{
+  "content": "aeb3fc359184e2e2",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3deb0bb278388d44",
+      "findings": [
+        {
+          "text": "Step 1, high: Omits immediate evacuation, avoidance of sparks and emergency notification if a gas leak is suspected (CDC, Reentering Your Flooded Home, When you first reenter your home).",
+          "resolution": "Step 1 now puts evacuation, spark prevention and notification from safety first. It also prohibits return until cleared."
+        },
+        {
+          "text": "Step 1, high: For a flooded home closed for several days, the guide omits airing it out for at least 30 minutes before prolonged occupancy. Ventilation appears only at Step 6 (CDC, Reentering Your Flooded Home, When you first reenter your home).",
+          "resolution": "Step 1 now specifies at least 30 minutes of ventilation after several days of closure once entry is safe, as CDC advises."
+        },
+        {
+          "text": "Step 2, high: English does not explicitly prohibit staying in a mouldy home for people with asthma, COPD or immune suppression. Russian includes this restriction (CDC, Mold Clean Up Guidelines, Staying in your home while you clean).",
+          "resolution": "Step 2 now explicitly excludes people with asthma, lung disease or immune suppression from staying in a mouldy home or attending cleanup in both languages."
+        },
+        {
+          "text": "Step 3, medium: The undefined terms 'small patch' and 'widespread mould' omit EPA's approximate 10-square-foot (0.93 m²) threshold for deciding whether ordinary self-cleanup is appropriate (EPA, Mold Cleanup).",
+          "resolution": "Step 3 uses the approximate patch dimensions from EPA Mold Cleanup and directs uncertain cases to professionals. EPA describes a size guideline, not a guarantee of safe entry."
+        },
+        {
+          "text": "Step 4, high: Professional inspection and cleaning are conditional on suspected mould. CDC recommends checking and cleaning the HVAC system before restarting it after flooding (CDC, Reentering Your Flooded Home, Dry out your home to prevent mold).",
+          "resolution": "Step 4 now requires professional inspection and cleaning before restarting heating, ventilation or air conditioning after a flood."
+        },
+        {
+          "text": "Step 5, medium: Omits keeping other people out of the work area and children and pets away until cleanup is complete (San Joaquin County, Cleaning Up Mold, and CDC, Cleaning Safely After a Disaster, Be mindful of potential hazards).",
+          "resolution": "Step 5 now excludes other people and pets until cleanup is complete, as CDC and San Joaquin County advise."
+        },
+        {
+          "text": "Step 5, medium: The respirator instruction omits explicit NIOSH approval and the warning that an ordinary dust mask is inadequate (CDC, Mold Clean Up Guidelines, What to wear, and San Joaquin County, Cleaning Up Mold).",
+          "resolution": "Step 5 now specifies NIOSH approval and warns that an ordinary dust mask does not protect against mould."
+        },
+        {
+          "text": "Step 6, high: Omits the goal of cleaning and drying the entire affected home within 24–48 hours if possible. Drying only scrubbed surfaces leaves other wet materials untreated (CDC, Cleaning Safely After a Disaster, Prevent mold growth).",
+          "resolution": "Step 6 now gives the CDC target to clean and dry the entire affected home within 24 to 48 hours if possible."
+        },
+        {
+          "text": "Step 8, medium: Saying porous items may need disposal omits the instruction to discard items that cannot be cleaned or dried quickly (CDC, Cleaning Safely After a Disaster, Prevent mold growth).",
+          "resolution": "Step 8 now requires disposal of items that cannot be cleaned or dried quickly."
+        },
+        {
+          "text": "Step 8, medium: No final instructions to wash exposed skin with soap and water and launder cleanup clothing separately in hot water with detergent (CDC, Cleaning Safely After a Disaster, Wash up with soap and water).",
+          "resolution": "Step 9 now covers washing exposed skin and washing cleanup clothes separately in hot water with detergent."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6e98d379f54cc48c",
+      "findings": [
+        {
+          "text": "Step 1, high: Users may remain inside during the initial 30-minute airing period. CDC, Take these steps when you first reenter your flooded home, specifies entering briefly to open doors and windows before staying inside.",
+          "resolution": "Step 6 now limits initial entry to opening doors and windows, then directs the reader to wait outside for at least 30 minutes, as CDC specifies."
+        },
+        {
+          "text": "Step 1, high: Initial entry into a presumed mouldy home precedes the protective equipment instructions in Step 5. CDC, What to wear, specifies protection before entering a mould-damaged building.",
+          "resolution": "Step 1 now covers immediate hazards only. Steps 2 to 5 cover exclusion, professional help, equipment and protection before the first entry in Step 6."
+        },
+        {
+          "text": "Step 5, medium: An N95 is presented as sufficient even for prolonged removal of mouldy belongings in Step 8. CDC, What to wear, specifies a half-face or full-face respirator for prolonged removal.",
+          "resolution": "Step 5 specifies minimum protection for brief entry. Step 9 now calls for a half-face or full-face respirator for prolonged removal and directs readers to specialists for this work."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "407db85e8c3cb307",
+      "findings": [
+        {
+          "text": "Step 1, high: The Russian text requires an inspection but omits confirmation that the damaged building is safe. Users could enter after a failed inspection. CDC, Be mindful of potential hazards, requires safety certification.",
+          "resolution": "The scope and Step 1 now require explicit confirmation of safe entry after inspection in both languages, as CDC advises."
+        },
+        {
+          "text": "Step 1, high: The electrical warning covers standing water only. Users could begin cleanup around wet, energized circuits after water recedes. CDC, Be aware of any electrical hazards, requires disconnecting power when circuits or equipment have gotten wet.",
+          "resolution": "New Step 2 requires disconnection of the main supply for wet wiring or equipment and equipment near water, even after water recedes. It requires safe, dry access or an electrician before cleanup."
+        },
+        {
+          "text": "Step 5, medium: The protective equipment list omits body-covering clothing, leaving skin and hair exposed during mould removal. San Joaquin County, Cleaning Up Mold, recommends covering the body, hair and shoes with washable or disposable protection.",
+          "resolution": "Step 6 now specifies disposable or hot-washable protection for the body, hair and shoes before entry, as San Joaquin County advises."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aeb3fc359184e2e2",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

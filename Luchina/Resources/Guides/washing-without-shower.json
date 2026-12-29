@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "washing-without-shower",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "drop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "notice": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "bed": {
+      "title": "Bathing a patient in bed",
+      "publisher": "MedlinePlus, A.D.A.M. Medical Encyclopedia",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000427.htm",
+      "region": "US",
+      "published": "2025-10-19",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "care": {
+      "title": "How to help someone you care for keep clean",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-help-someone-you-care-for-keep-clean/",
+      "region": "GB",
+      "published": "2024-04-11",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Wash without a shower",
+    "ru": "Как помыться без душа"
+  },
+  "scope": {
+    "en": "For adults who can wash themselves with a basin and a small supply of safe water.",
+    "ru": "Для взрослых, которые могут помыться сами, если есть таз и немного безопасной воды."
+  },
+  "terms": {
+    "en": "sponge bath wash body no shower hot water outage basin flannel washcloth armpits",
+    "ru": "помывка душ ванна горячая вода отключили обтирание тело таз подмышки обмыться умыться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check what water local officials allow for washing. Never wash in floodwater or water that may contain sewage, animal waste or toxic chemicals.",
+        "ru": "Узнайте у местных властей, какой водой разрешено мыться. Не мойтесь в паводковой воде и в воде, куда могли попасть стоки, испражнения животных или токсичные вещества."
+      },
+      "support": [
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        },
+        {
+          "source": "notice",
+          "passage": "Do not use water advisory"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "Find a warm, private place. Prepare a basin with comfortably warm safe water, soap, clean washcloths, a towel and clean clothes.",
+        "ru": "Найдите тёплое место, где можно уединиться. Приготовьте таз с безопасной водой комфортной температуры, мыло, чистые тканевые салфетки, полотенце и чистую одежду."
+      },
+      "support": [
+        {
+          "source": "bed",
+          "passage": "Supplies for a Bed Bath"
+        },
+        {
+          "source": "bed",
+          "passage": "How to Give a Bed Bath"
+        },
+        {
+          "source": "care",
+          "passage": "Maintaining their dignity"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash a small area at a time, from face to feet. Keep the rest covered. Keep water out of your mouth and eyes.",
+        "ru": "Мойтесь по частям, от лица к стопам. Остальное тело держите укрытым. Следите, чтобы вода не попала в рот и глаза."
+      },
+      "support": [
+        {
+          "source": "bed",
+          "passage": "How to Give a Bed Bath"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash gently with a little soap. Rinse off the soap. Pat dry, including the skin folds.",
+        "ru": "Бережно вымойте кожу с небольшим количеством мыла. Смойте мыло. Промокните кожу насухо, включая складки."
+      },
+      "support": [
+        {
+          "source": "bed",
+          "passage": "How to Give a Bed Bath"
+        },
+        {
+          "source": "care",
+          "passage": "Staying clean, the basics"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use fresh safe water and a clean cloth for intimate areas. Wash from front to back, from genitals to buttocks. Rinse and pat dry. Put on clean underwear.",
+        "ru": "Для подмывания возьмите свежую безопасную воду и чистую салфетку. Мойте спереди назад, от половых органов к ягодицам. Ополосните и промокните насухо. Наденьте чистое бельё."
+      },
+      "support": [
+        {
+          "source": "bed",
+          "passage": "How to Give a Bed Bath"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        },
+        {
+          "source": "care",
+          "passage": "Maintaining their dignity"
+        }
+      ]
+    }
+  ]
+}
