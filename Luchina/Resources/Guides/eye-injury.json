@@ -52,6 +52,12 @@
       "source": "eye",
       "quote": "over your eyeball for at least 20 minutes"
     },
+    "chemical": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
     "better": {
       "amount": 24,
       "unit": "hour",
@@ -74,8 +80,8 @@
   "steps": [
     {
       "text": {
-        "en": "Piercing injury? Do not press, touch or remove the object. Get emergency help. For a chemical splash, rinse immediately and call emergency services. Use gentle clean cool or lukewarm water for at least {rinse} minutes and until help arrives. Hold lids open unless glued shut. Tilt the affected eye down and to the side. The timer is a minimum.",
-        "ru": "Глаз пробит? Не давите, не трогайте и не вынимайте предмет. Срочно вызовите помощь. При попадании химиката немедленно промывайте глаз и вызовите скорую. Используйте слабую струю чистой прохладной или чуть тёплой воды не менее {rinse} минут и до прибытия помощи. Держите веки открытыми, если они не склеены. Наклоните голову повреждённым глазом вниз и вбок. Таймер показывает минимум."
+        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number (for shampoo, see the step about dust). Do not get the chemical on yourself: wear gloves if you have them. Hold the eye open and use plenty of clean, cool or lukewarm water, without a strong flow, for about {chemical} hour, and continue until medical help takes over.",
+        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу (про шампунь есть в шаге о пыли). Следите, чтобы вещество не попало на вас: наденьте перчатки, если они есть. Держите глаз открытым и промывайте большим количеством чистой прохладной или чуть тёплой воды без сильной струи примерно {chemical} час, и продолжайте, пока вас не сменят медики."
       },
       "support": [
         {
@@ -130,7 +136,11 @@
             "ru": "Пыль или шампунь"
           }
         }
-      ]
+      ],
+      "timerEnd": {
+        "en": "{rinse} minutes have passed. Do not stop: rinse a chemical out for about {chemical} hour, until medical help takes over.",
+        "ru": "Прошло {rinse} минут. Не останавливайтесь: химическое вещество вымывайте примерно {chemical} час, пока вас не сменят медики."
+      }
     },
     {
       "text": {
@@ -218,8 +228,8 @@
     },
     {
       "text": {
-        "en": "For high-speed debris, severe pain or vision changes get emergency help now. Do not rinse a pierced eye. For loose dust or shampoo only, hold the eye open and rinse gently with plenty of clean water that is not hot for at least {rinse} minutes. Do not rub.",
-        "ru": "Если частица влетела на большой скорости, при сильной боли или изменении зрения сразу вызовите экстренную помощь. Не промывайте глаз при проникающем ранении. Только при обычной пыли или шампуне держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз."
+        "en": "If there is no sign from the steps above, and only dust, shampoo or something that has not pierced the eye, hold the eye open and rinse it with plenty of clean water that is not hot, without a strong flow, for at least {rinse} minutes. Do not rub the eye.",
+        "ru": "Если нет признаков из шагов выше и в глазу только пыль, шампунь или то, что не проткнуло глаз, держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз."
       },
       "support": [
         {

@@ -5,7 +5,7 @@ import XCTest
 final class SearchFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String, _ arguments: [String]) {
+    private func launch(_ locale: String, _ arguments: [String] = []) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
         app.launch()
@@ -60,7 +60,7 @@ final class SearchFlowTests: XCTestCase {
             "ka": "ტრავმები, ჭრილობები და ნაკბენები",
         ]
         for (locale, title) in languages {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             let health = any("browse.group.health")
@@ -76,7 +76,7 @@ final class SearchFlowTests: XCTestCase {
 
     func testInjuryStepsAndRelatedGuides() {
         for locale in ["ru-GE", "en-001"] {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             tap(any("browse.group.injuries"))
@@ -117,7 +117,7 @@ final class SearchFlowTests: XCTestCase {
 
     func testEvacuationLinksWithLockedPlan() {
         for locale in ["ru-GE", "en-001"] {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             tap(any("browse.grouping"))
@@ -136,7 +136,7 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {
-        launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
         tap(any("guides.browse"))
 
@@ -185,7 +185,7 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testBrowseGroupsAndReturnToGlobalSearch() {
-        launch("en-001", ["-showHiddenGuides"])
+        launch("en-001")
         app.openTab(4)
         tap(any("guides.browse"))
         for (choice, group) in [("place", "home"), ("stage", "prepare"), ("resources", "noPower")] {
@@ -205,7 +205,7 @@ final class SearchFlowTests: XCTestCase {
 
     /// The list keeps its position, so the best guide of a changed query was above the visible part.
     func testAChangedQueryShowsTheStartOfTheList() {
-        launch("en-001", ["-showHiddenGuides"])
+        launch("en-001")
         app.openTab(4)
         let field = app.searchFields.firstMatch, best = any("guide.home-fire")
         tap(field)
@@ -226,7 +226,7 @@ final class SearchFlowTests: XCTestCase {
         continueAfterFailure = false
         for (locale, query, id) in [("ru-GE", "экстренный", "emergency-call"), ("en-GE", "kidnap", "kidnap-prevention")] {
             // The isolated store turns off the animations, and then the keyboard always closes.
-            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides"]
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)"]
             app.launch()
             app.openTab(4)
             let field = app.searchFields.firstMatch, card = any("guide.\(id)")
@@ -245,7 +245,7 @@ final class SearchFlowTests: XCTestCase {
     /// The title and the scope filled the first screen.
     func testTheLargestTextShowsTheFirstStepWithoutAScroll() {
         for (locale, query) in [("ru-GE", "пожар"), ("en-GE", "fire")] {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             search(query)
             tap(any("guide.home-fire"))
@@ -273,7 +273,7 @@ final class SearchFlowTests: XCTestCase {
             if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
         }
         app.openTab(4)
-        // A spelling error. No specific guide has an approval, so the emergency call is first.
+        // A spelling error. The emergency call is first.
         search("пожрр")
         XCTAssertTrue(any("guide.emergency-call").appears())
         XCTAssertTrue(app.reach(any("search.locked")))

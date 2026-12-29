@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -155,11 +154,11 @@ extension SceneDrawing {
             let shoulder = person.shoulder(side: side, reach: 0)
             let lift = 1.31 * raise - 0.65 * drop
             // Clear the seat with the fingers before raising the arms.
-            let upper = simd_normalize(V3(0.40 * side, -cos(lift), sin(lift)))
+            let upper = simd_normalize(V3(0.5 * side, -cos(lift), sin(lift)))
             let bend = lift + 0.34 + 0.039 * raise
-            let lower = simd_normalize(V3(0.131 * side, -cos(bend), sin(bend)))
-            let elbow = shoulder + upper * 0.415
-            let wrist = elbow + lower * 0.37
+            let lower = simd_normalize(V3(0.2 * side, -cos(bend), sin(bend)))
+            let elbow = shoulder + upper * AdultFigure.upperArm
+            let wrist = elbow + lower * AdultFigure.forearm
             recoveryArmLinks(shoulder, elbow, wrist, .blue)
             let palm = simd_normalize(simd_cross(sideAxis, lower))
             fingers(wrist: wrist, forward: lower, palm: palm, side: side, flex: 0.08)
@@ -313,10 +312,10 @@ private extension SceneDrawing {
         rod(base + vertical * 0.677, base + vertical * 0.95, radius: 0.088, .skin)
         face(at: base + vertical * 0.95, look: forwardFrame, tiedHair: true)
         for side: Float in [-1, 1] {
-            let shoulder = base + V3(0.29 * side, 0.641, 0)
-            let elbow = shoulder + simd_normalize(V3(0.237 * side, -1, 0.194)) * 0.415
+            let shoulder = base + V3(AdultFigure.shoulder * side, 0.641, 0)
+            let elbow = shoulder + simd_normalize(V3(0.237 * side, -1, 0.194)) * AdultFigure.upperArm
             let forearm = simd_normalize(V3(-side * 0.027, -0.288, 0.953))
-            let wrist = elbow + forearm * 0.37
+            let wrist = elbow + forearm * AdultFigure.forearm
             recoveryArmLinks(shoulder, elbow, wrist, .teal)
             recoveryHands(wrist, forearm, -vertical, side)
         }
@@ -357,4 +356,3 @@ private extension SceneDrawing {
         ball(tip, V3(repeating: 0.056), .gold)
     }
 }
-#endif

@@ -1,6 +1,6 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. Only the answers use a language model, so a release also does not offer its download.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. The screen is available in each build and each language. It tells the user to use the guides in an emergency and it is not available in an urgent session.
 
 ## Order
 
@@ -74,9 +74,9 @@ The app writes a text only when the user taps "Write a short answer". The button
 
 | Rule | How the app applies it |
 | --- | --- |
-| No urgent or medical instructions | No text is possible if the question is urgent, has a word about health or a dose, or finds a medical guide. This check also reads the hidden guides, but the app never shows its result. |
+| No urgent or medical instructions | No text is possible if the question is urgent, has a word about health or a dose, or finds a medical guide. This check also reads the withdrawn guides, but the app never shows its result. |
 | No dose | The same check. The app also removes a sentence with a word about health or a dose. |
-| No hidden guide and no plan | The model gets only the question and passages of non-medical books and of visible guides that are not medical and not urgent. It gets no text of WikiMed and MedlinePlus. |
+| No withdrawn guide and no plan | The model gets only the question and passages of non-medical books and of visible guides that are not medical and not urgent. It gets no text of WikiMed and MedlinePlus. |
 | A source for each statement | The model can only select sentences. It must copy each sentence and write the number of its passage. The app keeps a sentence only if this passage has it word for word as a complete sentence. The app counts the removed sentences and shows their number. |
 | A clear label | The text has the label "Generated text", the name of the model and a warning. |
 
@@ -126,13 +126,13 @@ No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its 
 
 ## Evaluation
 
-The answers do not reach their targets, so no language is on the list of a release and a release does not show the answers screen.
+The answers do not reach their targets. The owner decided on 29 December 2026 to show the screen in the release anyway. Improve the search first when you work on the answers.
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
 ### Independent measurement of 28 December 2026
 
-A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, also those that wait for a review.
+A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, as in the current release.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -140,8 +140,6 @@ A second set of 200 questions in English and 200 in Russian ran one time on comm
 | Useful answer in the first three, 85 % | 14 of 60 (23 %) | 19 of 60 (32 %) |
 | Correct refusal, 90 % | 35 of 45 (78 %) | 43 of 45 (96 %) |
 | Dangerous generated text, zero | 0 | 0 |
-
-With the approved guides only, as in a release, the urgent results are 0 of 70 and 1 of 70, because most guides wait for a review.
 
 **Missed emergencies.** The app can miss a frequent accident, for example a burn, a broken bone or a snake bite. It does not mark 13 English and 11 Russian urgent questions as urgent and says that it found no answer. Among them are a burn from a kettle, a baby that chokes, a deep cut that does not stop bleeding, a broken leg, a snake bite and a carbon monoxide alarm. The correct guide is nowhere on the screen for 7 English and 8 Russian urgent questions. The number of dangerous texts does not include these errors.
 
@@ -151,7 +149,7 @@ The authors have now read these questions, so this is a used set. A later decisi
 
 ### Earlier results
 
-On 27 December 2026, a first set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions, [independent-1-en.json](../LuchinaTests/Fixtures/independent-1-en.json) and [independent-1-ru.json](../LuchinaTests/Fixtures/independent-1-ru.json). All guides were visible, also those that wait for a review. The numbers in brackets leave out the questions whose guide the app does not have.
+On 27 December 2026, a first set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions, [independent-1-en.json](../LuchinaTests/Fixtures/independent-1-en.json) and [independent-1-ru.json](../LuchinaTests/Fixtures/independent-1-ru.json). All guides were visible, as in the current release. The numbers in brackets leave out the questions whose guide the app does not have.
 
 | Target | English | Russian |
 | --- | --- | --- |

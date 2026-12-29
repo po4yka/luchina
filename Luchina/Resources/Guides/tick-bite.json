@@ -61,6 +61,15 @@
       "published": "2026-06-09",
       "checked": "2026-12-29",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rptick": {
+      "title": "О рекомендациях, что делать в случае присасывания клещей",
+      "publisher": "Роспотребнадзор, Управление по городу Москве",
+      "url": "https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11889-o-rekomendatsiyakh-chto-delat-v-sluchae-prisasyvaniya-kleshchej-23-06-2023",
+      "region": "RU",
+      "published": "2023-06-23",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -81,6 +90,12 @@
       "unit": "count",
       "source": "nhslyme",
       "quote": "usually appears within 1 to 4 weeks"
+    },
+    "limit": {
+      "amount": 96,
+      "unit": "hour",
+      "source": "rptick",
+      "quote": "не позднее 96 часов с момента присасывания клеща"
     }
   },
   "title": {
@@ -169,21 +184,29 @@
     },
     {
       "text": {
-        "en": "Clean hands and bite with soap and water or antiseptic. Check for other ticks. Record time and place. Ask about local tick-borne encephalitis risk. Seek prompt care for fever or rash.",
-        "ru": "Промойте руки и место укуса водой с мылом или обработайте антисептиком. Проверьте, нет ли других клещей. Запишите время и место. Уточните местный риск клещевого энцефалита. При температуре или сыпи сразу обратитесь к врачу."
+        "en": "Clean the bite with an antiseptic or with soap and water. If ticks can carry encephalitis where the bite happened, contact a doctor as soon as possible. Do not wait for signs: in Russia, the protection after a bite is given only in the first {limit} hours. Save the tick, if possible alive, in a closed container with a piece of damp cotton wool: a laboratory can test it. Do not delay the doctor for this.",
+        "ru": "Обработайте место укуса антисептиком или промойте водой с мылом. Если там, где укусил клещ, клещи могут переносить энцефалит, обратитесь к врачу как можно скорее. Не ждите признаков: в России средство для защиты от болезни вводят только в первые {limit} часов. Сохраните клеща, по возможности живым, в закрытой ёмкости с кусочком влажной ваты: его могут проверить в лаборатории. Не откладывайте из-за этого визит к врачу."
       },
       "support": [
         {
-          "source": "tick",
-          "passage": "After removal and follow-up"
-        },
-        {
-          "source": "nhstbe",
-          "passage": "Risk areas"
-        },
-        {
           "source": "nhslyme",
-          "passage": "Cleaning the bite"
+          "passage": "How to spot and remove ticks"
+        },
+        {
+          "source": "rptick",
+          "passage": "необходимо обратиться в медицинскую организацию"
+        },
+        {
+          "source": "rptick",
+          "passage": "о дате и территории, на которой произошло присасывание клеща"
+        },
+        {
+          "source": "rptick",
+          "passage": "не позднее 96 часов с момента присасывания клеща"
+        },
+        {
+          "source": "rptick",
+          "passage": "извлеченного клеща необходимо сохранить"
         }
       ]
     },

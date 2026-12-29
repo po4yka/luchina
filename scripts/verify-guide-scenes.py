@@ -17,7 +17,7 @@ DESIGNS = RESOURCES.parents[1] / "docs" / "guide-scenes"
 FAMILIES = {"body", "hand", "pair", "equipment", "home", "terrain", "supplies", "communication", "decision"}
 GROUPS = ("immediate", "soon", "plan")
 PEOPLE = ("body", "hand", "pair")
-# The six models allowed by VisualScene.sequences. Tools and internal previews have no guide steps.
+# The six models allowed by VisualScene.sequences. Tools and examples have no guide steps.
 PUBLIC = {"meeting", "checkInTime", "planCopies", "localStatus", "messageDraft", "awaitReply"}
 
 
@@ -59,7 +59,7 @@ def coverage(resources, studies=None):
             version, code, count, medical = guides[name]
             if (name, version) in withdrawn:
                 status = "withdrawn"
-            elif not allowed or medical != (kind == "Debug"):
+            elif not allowed or medical != (kind == "Study"):
                 status = "invalid sequence"
             elif not 1 <= number <= count:
                 status = "missing step"
@@ -76,7 +76,7 @@ def coverage(resources, studies=None):
         for number, scene in enumerate(steps, 1):
             add("Public", scene, name, number, source, allowed)
     for scene, source in studies.items():
-        add("Debug", scene, source["guide"], source["step"], source, source["guide"] not in GUIDES["APP_GUIDES"])
+        add("Study", scene, source["guide"], source["step"], source, source["guide"] not in GUIDES["APP_GUIDES"])
     return records
 
 
@@ -88,7 +88,7 @@ def compare(before, after):
     current = {key for key, (_, state) in after.items() if state == "available"}
     previous = {key for key, (_, state) in before.items() if state == "available"}
     hidden = after.keys() - current
-    for kind in ("Public", "Debug"):
+    for kind in ("Public", "Study"):
         counts = [sum(k[0] == kind for k in keys) for keys in (previous, current, hidden)]
         print(f"| {kind} | {counts[0]} | {counts[1]} | {counts[2]} |")
 
@@ -112,7 +112,7 @@ def compare(before, after):
     details("Moved", {k for k in current & previous if before[k][0] != after[k][0]})
     details("Hidden", hidden)
     details("Available public guide scenes", {k for k in current if k[0] == "Public"})
-    details("Available Debug studies", {k for k in current if k[0] == "Debug"})
+    details("Available gallery studies", {k for k in current if k[0] == "Study"})
     if lost:
         noun = "scene" if len(lost) == 1 else "scenes"
         raise SystemExit(f"Lost {len(lost)} guide {noun}. Compare each model with its current guide.")
@@ -139,7 +139,7 @@ def check_people(groups, boards, studies, revisions=None):
     used = set()
     designs = {}
     hidden = sorted(scene for (kind, _, scene), (_, state) in coverage(RESOURCES, studies).items()
-                    if kind == "Debug" and state != "available")
+                    if kind == "Study" and state != "available")
 
     if revisions is None:
         revisions = load(DESIGNS / "revisions.json")
@@ -159,7 +159,7 @@ def check_people(groups, boards, studies, revisions=None):
     def bind(key, scene):
         _, guide, name, step = steps[key]
         require(name not in GUIDES["APP_GUIDES"] and not guide["steps"][step - 1][2].startswith("Text first."),
-                f"{key}: active and text steps cannot have a Debug study")
+                f"{key}: active and text steps cannot have a gallery study")
         require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
         source = studies[scene]
         revision = revisions.get(scene, {})
@@ -288,12 +288,12 @@ def main():
                 if args.guide in active:
                     state = active[args.guide]["steps"][number - 1]
                 elif scenes:
-                    state = "Debug"
+                    state = "Study"
                 else:
                     state = "text first" if test.startswith("Text first.") else "design only"
                 print(f"{number}. {family} · {state}\n   {text}\n   {action}\n   {test}")
             for scene in scenes:
-                print(f"   Debug study: {scene}")
+                print(f"   gallery study: {scene}")
                 if scene in revisions:
                     print(f"   Check: {revisions[scene]['check']}")
             if not current_design:
@@ -302,8 +302,8 @@ def main():
                 row = boards[family][f"{args.guide}/{number}"]
                 for field in ("view", "start", "motion", "check"):
                     print(f"   {field.title()}: {row[field]}")
-    print(f"Checked {total} movement storyboards ({previews} linked) and {len(studies)} Debug studies.")
-    print(f"Available in Debug review: {len(studies) - len(hidden)}. Hidden: {len(hidden)}.")
+    print(f"Checked {total} movement storyboards ({previews} linked) and {len(studies)} gallery studies.")
+    print(f"Available in the gallery: {len(studies) - len(hidden)}. Hidden: {len(hidden)}.")
     for group in GROUPS:
         print(group, *(f"{counts[group, field]} {field}" for field in ("guides", "active", "planned", "text")))
     print(f"Checked {sum(counts[g, 'guides'] for g in GROUPS)} guides and {sum(families.values())} steps.")

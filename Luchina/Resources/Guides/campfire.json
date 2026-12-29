@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "smokeybuild": {
       "title": "How to Build a Campfire: Step-by-Step Guide",
@@ -89,10 +89,10 @@
       "quote": "at least 3 times the height of the flames"
     },
     "trees": {
-      "amount": 3,
-      "unit": "metre",
-      "source": "bccampf",
-      "quote": "at least three metres from trees, shrubs, structures and debris"
+      "amount": 15,
+      "unit": "foot",
+      "source": "smokeybuild",
+      "quote": "at least 15 feet from tents, plants, and low branches"
     },
     "clear": {
       "amount": 1,
@@ -154,8 +154,8 @@
     },
     {
       "text": {
-        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Do not make a fire on peat moss. Keep the fire at least {trees} metres from trees, bushes, tents and buildings. The empty space above the fire must be at least {flames} times as high as the flames.",
-        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле и на торфяном мху. От деревьев, кустов, палаток и построек до огня должно быть не меньше {trees} метров. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
+        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Do not make a fire on peat or peat moss. Keep the fire at least {trees} feet (almost five metres) from trees, low branches, bushes and other plants, tents and buildings. The empty space above the fire must be at least {flames} times as high as the flames.",
+        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле и на торфе и торфяном мху. От деревьев, низких веток, кустов и других растений, палаток и построек до огня должно быть не меньше {trees} футов (это почти пять метров). Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
       },
       "support": [
         {
@@ -174,8 +174,8 @@
     },
     {
       "text": {
-        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig down to bare soil and put a metal ring or stones around the pit. In both cases, remove everything that can burn within {clear} metre of the pit.",
-        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму до голой земли и обложите её камнями или поставьте металлическое кольцо. В обоих случаях уберите всё, что может гореть, в пределах {clear} метра от кострища."
+        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig down to mineral soil (sand, gravel or clay without roots or rotting leaves) and put a metal ring or stones around the pit. If you cannot do this, do not light a fire. In both cases, remove everything that can burn within {clear} metre of the pit.",
+        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму до минерального грунта (песка, гравия или глины без корней и гниющих листьев) и обложите её камнями или поставьте металлическое кольцо. Если это невозможно, не разводите костёр. В обоих случаях уберите всё, что может гореть, в пределах {clear} метра от кострища."
       },
       "support": [
         {
@@ -246,8 +246,8 @@
     },
     {
       "text": {
-        "en": "If the fire spreads or gets out of control, or embers fly out of it, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can, for example to a park ranger or the campground host.",
-        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете, например смотрителю парка или работнику кемпинга."
+        "en": "If the fire spreads or gets out of control, or embers fly out of it, get everyone away from it and call the emergency number at once. Do not stay to fight it. If there is no signal, go away from the fire and report it as soon as you can, for example to a park ranger or the campground host.",
+        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не оставайтесь, чтобы тушить его. Если связи нет, уходите от огня и сообщите о нём, как только сможете, например смотрителю парка или работнику кемпинга."
       },
       "support": [
         {

@@ -1,4 +1,3 @@
-#if DEBUG
 @testable import Luchina
 import simd
 import Testing
@@ -49,7 +48,7 @@ import Testing
             let sleeve = try #require(model.first { $0.shape == .turned(.sleeve) })
             let forearm = try #require(model.first { $0.shape == .turned(.forearm) })
             #expect(sleeve.tint == .teal && forearm.tint == .skin)
-            #expect(abs(sleeve.size.y - 0.538) < 0.0001 && abs(forearm.size.y - 0.411) < 0.0001)
+            #expect(abs(sleeve.size.y - AdultFigure.upperArm - 0.123) < 0.0001 && abs(forearm.size.y - AdultFigure.forearm - 0.041) < 0.0001)
             let wrist = forearm.center + forearm.rotation.act([0, 0.185, 0])
             let palm = try #require(model.first { $0.shape == .turned(.palm) })
             #expect(simd_distance(wrist, palm.center) < 0.08)
@@ -208,4 +207,3 @@ import Testing
         }
     }
 }
-#endif

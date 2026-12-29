@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -178,4 +177,3 @@ import Testing
         #expect(atSea.center.x < -2)
     }
 }
-#endif

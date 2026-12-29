@@ -1,6 +1,6 @@
 # Phrasebook
 
-The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. Models from two vendors checked all languages, and the owner approved them on 2026-12-28, so the urgent phrases are visible.
+The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. Models from two vendors checked all languages, and the owner approved them on 2026-12-28, and the app shows all phrases.
 
 ## Languages
 
@@ -31,13 +31,13 @@ The meaning on the screen is the same phrase in the interface language. Xcode co
 
 ## Checks and approval
 
-The project has no external specialists or native speakers. The app shows the urgent phrases of a language only if the review record meets all these conditions, the same as for a [guide](GUIDES.md#approval-gate):
+The project has no external specialists or native speakers. The app shows all phrases of each valid language file. The quality check is before the merge: `python3 scripts/verify-phrases.py` runs in CI and requires these conditions for each language:
 
 - Models from two or more vendors checked this exact content.
 - Each finding in the record has a resolution, also a finding on an earlier text.
 - The owner's decision is `approved` for this exact content.
 
-The content code covers the index and the language file. A change of one of them hides the urgent phrases again. After the approval, a warning still says that no person has checked the translation, because this is a true and important limit. Only the English phrases in the English interface have no warning, because English is the source.
+The content code covers the index and the language file. After a change of one of them, the script fails until the record is current. A warning in the app says that no person has checked the translation, because this is a true and important limit. Only the English phrases in the English interface have no warning, because English is the source.
 
 1. Give a model the phrases of one language without the source text, in a mixed order. Ask for a back translation and each doubt. Then compare the back translation with the English phrase.
 2. Do the same with a model of another vendor. Do not show it the first answer.
@@ -50,8 +50,6 @@ The content code covers the index and the language file. A change of one of them
 ```
 
 In the first check of each language, the vendor was Anthropic for the translations and for the back translation. Some wordings changed after it. Thus the record gives `earlier text` as its content, and it does not count for the current text.
-
-A development build shows the hidden phrases with the launch argument `-showHiddenPhrases`. A release build ignores it.
 
 ## Text and speech
 
