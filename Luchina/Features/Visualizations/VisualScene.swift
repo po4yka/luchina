@@ -1681,7 +1681,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shelteredHead: app.text("As the slab shakes, the forearms cover the head and neck. The hips stay in place.", table: "Visualizations")
         case .soleShuffle: app.text("Near a fallen line, both soles stay on the ground as the feet slide away.", table: "Visualizations")
         case .sillJump: app.text("Only for an unavoidable exit. Both feet leave the car before they touch the ground.", table: "Visualizations")
-        case .landingShuffle: app.text("The feet slide together away from the car without leaving the ground.", table: "Visualizations")
+        case .landingShuffle: app.text("Both soles stay on the ground. One foot slides until its heel is level with the toe of the other.", table: "Visualizations")
         case .restAfterFall: app.text("The focus moves along the body. The person stays on the floor.", table: "Visualizations")
         case .rollToSupport: app.text("Only if uninjured and able to rise. The person rolls onto one side and moves on hands and knees to a fixed support.", table: "Visualizations")
         case .riseToSeat: app.text("Only if uninjured and able to rise. One foot takes the load, then the seat supports the pelvis.", table: "Visualizations")
