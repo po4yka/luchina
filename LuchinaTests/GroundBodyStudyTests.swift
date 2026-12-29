@@ -116,7 +116,16 @@ import Testing
 
     @Test func bothFeetClearTheSillBeforeEitherLands() throws {
         for i in 0 ... 100 {
-            let feet = centers(VisualScene.sillJump.drawing(at: Float(i) / 100).parts, sole)
+            let pose = VisualScene.sillJump.drawing(at: Float(i) / 100).parts
+            let pelvis = try #require(pose.first { $0.size == hip })
+            let hands = centers(pose, palm)
+            try #require(hands.count == 2)
+            for hand in hands {
+                let local = pelvis.rotation.inverse.act(hand - pelvis.center)
+                #expect(abs(local.x) < 0.18 && local.y > 0.46 && local.y < 0.64)
+                #expect(local.z > 0.21 && local.z < 0.30)
+            }
+            let feet = centers(pose, sole)
             try #require(feet.count == 2)
             #expect(feet[0].y == feet[1].y && feet[0].z == feet[1].z)
             if i == 50 { #expect(feet[0].y > 0.441) }
