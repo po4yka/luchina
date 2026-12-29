@@ -387,8 +387,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(guide.id == id)
         if guide.urgency == .immediate {
             #expect(search.urgent(words, certain: []).map(\.id) == id)
-            #expect(GuideSearch(app(.russian), library: reviewed).find(words).map(\.id) == [SearchTerms.call])
-            #expect(GuideSearch(app(.russian, "001"), library: reviewed).find(words).isEmpty)
+            #expect(GuideSearch(app(.russian), library: withdrawn).find(words).map(\.id) == [SearchTerms.call])
+            #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(words).isEmpty)
         }
     }
 
@@ -399,7 +399,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let bundled = Guide.catalog(app(language), library: complete)
         let shown = bundled.filter { ids.contains($0.id) }
         #expect(shown.count == ids.count)
-        #expect(!CoercionGuides.hasGuides(in: Guide.catalog(app(language), library: reviewed)))
+        #expect(!CoercionGuides.hasGuides(in: Guide.catalog(app(language), library: withdrawn)))
         let helpers = shown.filter { CoercionGuides.helperStep(for: $0) != nil }
         #expect(Set(helpers.map(\.id)) == ["forced-marriage", "forced-labour", "forced-crime", "sexual-exploitation"])
         for guide in helpers {
@@ -430,7 +430,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func dangerInAWorkplaceAndHiddenSearchText() {
         let query = "не выпускают с работы"
-        let search = GuideSearch(app(.russian), library: reviewed)
+        let search = GuideSearch(app(.russian), library: withdrawn)
         #expect(search.find(query).map(\.id) == [SearchTerms.call])
         #expect(search.isNearDanger(query))
         #expect(search.shouldClearOnBackground(query))
@@ -445,7 +445,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func anUnavailableChildGuideNeverOpensTheGuideForAnAdult() {
         let list = Data(#"{"format":1,"withdrawn":[{"id":"child-abducted","versions":[1]}]}"#.utf8)
-        let partial = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list, showHidden: true)
+        let partial = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
         for region in ["GE", "001"] {
             let search = GuideSearch(app(.english, region), library: partial)
             let expected = region == "GE" ? [SearchTerms.call] : []
