@@ -62,7 +62,7 @@ final class SearchFlowTests: XCTestCase {
 
     func testDigitalBrowserWithLargeText() {
         for locale in ["en-GE", "ru-GE", "ru-ES", "de-DE", "es-ES", "fr-FR", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             tap(any("browse.group.digital"))

@@ -36,7 +36,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     func digitalExamplesOpenOnlyTheIntendedVisibleGuide(_ language: AppLanguage) throws {
         let entries = try #require(GuidePhrases.bundled[language.rawValue])
         let search = GuideSearch(app(language), library: complete)
-        let hidden = GuideSearch(app(language), library: reviewed)
+        let hidden = GuideSearch(app(language), library: withdrawn)
         for id in DigitalSection.sections.keys {
             for phrase in try #require(entries[id]) {
                 let query = phrase.text + "?"
@@ -60,8 +60,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func forcedAccessUsesOnlyAvailableEmergencyHelpWhileHidden() {
         let query = "заставляют разблокировать телефон"
-        #expect(GuideSearch(app(.russian), library: reviewed).find(query).map(\.id) == [SearchTerms.call])
-        #expect(GuideSearch(app(.russian, "001"), library: reviewed).find(query).isEmpty)
+        #expect(GuideSearch(app(.russian), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(query).isEmpty)
         #expect(GuideSearch(app(.russian), library: complete).find(query).first?.id == "forced-unlock")
     }
 

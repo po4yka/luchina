@@ -80,8 +80,6 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "specific resolution"):
             verifier["check_review"](self.review, guide, "code")
         finding["resolution"] = None
-        self.assertFalse(verifier["check_review"](self.review, guide, "code"))
-        self.approve()
         with self.assertRaisesRegex(ValueError, "open finding"):
             verifier["check_review"](self.review, guide, "code")
 

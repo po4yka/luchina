@@ -14,7 +14,7 @@ import UIKit
     }
 
     @Test func digitalSectionsUseOnlyTheSuppliedCatalog() throws {
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let catalog = Guide.catalog(AppLocale(language: .english, region: "GE"), library: library)
         let ids = Set(DigitalSection.sections.keys)
         #expect(ids.count == 23)
