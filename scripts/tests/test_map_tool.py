@@ -1,12 +1,16 @@
 """Check the OpenStreetMap reader of the map tool with a small synthetic file."""
 
+import contextlib
 import gzip
 import importlib.util
+import io
+import json
 import struct
 import tempfile
 import unittest
 import zlib
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parents[1] / "build-map.py"
 spec = importlib.util.spec_from_file_location("build_map", SCRIPT)
@@ -156,6 +160,25 @@ class MapToolTests(unittest.TestCase):
         for text in ("1,2,3", "2,42,1,43", "1,42,2,95", "a,b,c,d"):
             with self.assertRaises(Exception):
                 tool.read_box(text)
+
+    def test_the_map_of_an_outline(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "area.poly").write_text("none\n1\n 1 42\n 2 42\n 2 43\n 1 42\nEND\n!2\n 1.8 42.3\n 1.9 42.3\n 1.9 42.4\n 1.8 42.3\nEND\n3\n 5 44\n 6 44\n 6 45\n 5 44\nEND\nEND\n")
+            regions = []
+
+            def extract(command, check):
+                regions.append(json.loads(Path(command[4].removeprefix("--region=")).read_text()))
+                Path(command[3]).write_bytes(self.archive(gzip.compress(b"tile"), b"{}"))
+
+            with mock.patch.object(tool, "build_places", return_value={"date": "2026-12-25", "places": []}) as places, \
+                    mock.patch.object(tool.shutil, "which", return_value="pmtiles"), mock.patch.object(tool.subprocess, "run", extract), \
+                    mock.patch("sys.argv", ["", "--osm=a.pbf", "--tiles=b", f"--outline={folder / 'area.poly'}", str(folder / "files")]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                tool.main()
+            self.assertEqual(places.call_args.args[1], (1, 42, 6, 45))
+            self.assertEqual([len(polygon[0]) for polygon in regions[0]["coordinates"]], [4, 4])
+            self.assertEqual({path.name for path in (folder / "files").iterdir()}, {"map.pmtiles", "places.json"})
 
     def test_the_app_knows_each_kind(self):
         source = (SCRIPT.parents[1] / "Luchina/Data/Maps.swift").read_text(encoding="utf-8")

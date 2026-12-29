@@ -4,6 +4,7 @@
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import struct
@@ -282,7 +283,8 @@ def without_duplicates(places):
 
 def build_places(path, box):
     with ProcessPoolExecutor() as pool:
-        return find_places(path, box, pool.map)
+        # A chunk has one copy of the wanted objects. One copy for each block of a large country never ends.
+        return find_places(path, box, lambda work, *lists: pool.map(work, *lists, chunksize=len(lists[0]) // (4 * os.cpu_count()) + 1))
 
 
 def find_places(path, box, run=map):
@@ -320,6 +322,25 @@ def find_places(path, box, run=map):
     return {"format": 1, "date": date, "places": without_duplicates(inside)}
 
 
+def read_outline(path):
+    """The rings of a .poly file of Geofabrik. A hole (!) stays filled, because its tiles do no harm."""
+    rings, ring = [], None
+    for line in path.read_text().splitlines()[1:]:
+        words = line.split()
+        if len(words) == 2:
+            if ring is not None:
+                ring.append(tuple(map(float, words)))
+        elif words == ["END"]:
+            if ring:
+                rings.append(ring)
+            ring = None
+        elif words:
+            ring = None if words[0].startswith("!") else []
+    if not rings or any(len(ring) < 4 for ring in rings):
+        raise SystemExit(f"{path} has no correct outline")
+    return rings
+
+
 def read_box(text):
     if not re.fullmatch(r"-?[\d.]+(,-?[\d.]+){3}", text):
         raise argparse.ArgumentTypeError("Use west,south,east,north")
@@ -333,7 +354,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--osm", required=True, type=Path, help="OpenStreetMap file (.osm.pbf)")
     parser.add_argument("--tiles", required=True, help="Protomaps archive: a file or an HTTPS address")
-    parser.add_argument("--box", required=True, type=read_box, help="west,south,east,north in degrees. Write --box=-1,2,3,4 for a negative number.")
+    area = parser.add_mutually_exclusive_group(required=True)
+    area.add_argument("--outline", type=Path, help="Outline of a country (.poly). The map has only the tiles that touch it.")
+    area.add_argument("--box", type=read_box, help="west,south,east,north in degrees. Write --box=-1,2,3,4 for a negative number.")
     parser.add_argument("--maxzoom", type=int, default=15)
     parser.add_argument("output", type=Path, help="a new folder")
     options = parser.parse_args()
@@ -341,14 +364,20 @@ def main():
         parser.error("Install pmtiles")
     if options.output.exists():
         parser.error("The output folder exists")
-    places = build_places(options.osm, options.box)
+    rings = read_outline(options.outline) if options.outline else []
+    lons, lats = zip(*(point for ring in rings for point in ring)) if rings else ((), ())
+    box = options.box or (min(lons), min(lats), max(lons), max(lats))
+    places = build_places(options.osm, box)
     # A failed run leaves no output folder.
     work = options.output.with_name(options.output.name + ".part")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     (work / "places.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    subprocess.run(["pmtiles", "extract", options.tiles, work / "map.pmtiles", "--bbox=" + ",".join(map(str, options.box)),
-                    f"--maxzoom={options.maxzoom}"], check=True)
+    region = work / "region.json"
+    region.write_text(json.dumps({"type": "MultiPolygon", "coordinates": [[ring] for ring in rings]}))
+    subprocess.run(["pmtiles", "extract", options.tiles, work / "map.pmtiles",
+                    f"--region={region}" if rings else "--bbox=" + ",".join(map(str, box)), f"--maxzoom={options.maxzoom}"], check=True)
+    region.unlink()
     tiles_date = check_tiles(work / "map.pmtiles")
     work.rename(options.output)
     counts = {name: sum(place["kind"] == name for place in places["places"]) for name, _ in KINDS}
