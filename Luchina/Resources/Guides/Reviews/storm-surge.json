@@ -1,5 +1,5 @@
 {
-  "content": "1c9bdbad9741ee83",
+  "content": "ce7eae4a42f17f66",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -163,6 +163,19 @@
       "date": "2026-12-29",
       "content": "cb572c6ad4f69b13",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c9bdbad9741ee83",
+      "findings": [
+        {
+          "text": "Medium, step 5, EN/RU: The tsunami warning step links to after-flood, whose title describes returning home after a flood. This is the wrong emergency phase for someone responding to a tsunami warning. Move the link to step 4, which covers returning home, and use a tsunami-specific destination at step 5 if available.",
+          "resolution": "The return step now links to after-flood. The tsunami warning links to tsunami."
+        }
+      ]
     }
   ],
   "decision": null

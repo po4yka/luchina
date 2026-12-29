@@ -1,5 +1,5 @@
 {
-  "content": "686b1ad5b401e337",
+  "content": "d137bbfd95e679d5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -76,6 +76,19 @@
       "date": "2026-12-29",
       "content": "e875662c8b577024",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "686b1ad5b401e337",
+      "findings": [
+        {
+          "text": "Low, step 3, EN/RU: The new flood-at-home link opens instructions for people inside a flooded building from a step specifically about escaping a canyon or campsite. The destination does not address that situation. Remove or relocate the link.",
+          "resolution": "The flooded building link now follows the blocked escape step, outside the instructions for a campsite or canyon."
+        }
+      ]
     }
   ],
   "decision": null

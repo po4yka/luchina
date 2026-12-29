@@ -72,7 +72,7 @@ enum WeatherGuides {
         "car-in-snow": ["carbon-monoxide", "hypothermia"],
         "snow-squall": ["car-in-snow", "black-ice"],
         "flood-warning": ["flash-flood", "flood-at-home", "evacuation", "landslide"],
-        "flash-flood": ["swept-away", "car-in-flood", "flood-at-home", "landslide"],
+        "flash-flood": ["swept-away", "car-in-flood", "landslide"],
         "flood-at-home": ["power-line-down", "after-flood", "food-after-flood"],
         "car-in-flood": ["swept-away", "cold-water"],
         "swept-away": ["person-in-water", "cold-water", "hypothermia"],

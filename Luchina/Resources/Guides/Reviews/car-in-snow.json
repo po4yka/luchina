@@ -1,5 +1,5 @@
 {
-  "content": "70f3404d9f9d1da6",
+  "content": "e23fc68f5f73b10c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -503,6 +503,19 @@
       "date": "2026-12-29",
       "content": "da87bfdd5e5ad273",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "70f3404d9f9d1da6",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: The shortcuts to steps 3 and 8 bypass step 2, which tells stranded occupants to call emergency services, report their location and follow instructions. Step 1 places the emergency call in the context of suspected carbon monoxide poisoning. Occupants without symptoms can therefore miss the general rescue call recommended by Wisconsin DOT. Move that instruction before the shortcuts.",
+          "resolution": "The engine and insulation shortcuts now follow the general call and location step. The first step keeps only the immediate CO warning shortcut."
+        }
+      ]
     }
   ],
   "decision": null

@@ -164,10 +164,10 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
         let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":\#(versions)}]}"#.utf8)
         return Set(GuideLibrary(files: files, withdrawals: list, showHidden: showHidden).guides.map(\.id))
     }
-    #expect(!ids("[1]").contains("meeting-point"))
-    #expect(!ids("[1]", showHidden: true).contains("meeting-point"))
-    #expect(ids("[1]").contains("share-status"))
-    #expect(ids("[2]").contains("meeting-point"))
+    #expect(!ids("[2]").contains("meeting-point"))
+    #expect(!ids("[2]", showHidden: true).contains("meeting-point"))
+    #expect(ids("[2]").contains("share-status"))
+    #expect(ids("[3]").contains("meeting-point"))
     // An unreadable list must not show a guide that it can withdraw. The emergency call stays available.
     let library = GuideLibrary(files: files, withdrawals: Data("{".utf8), showHidden: true)
     #expect(library.guides.isEmpty)
@@ -277,7 +277,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
     ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
-    ("missing-relative", ["wait": 24]),
+    ("evacuation-plan", ["reserve": 0.5]),
+    ("chemical-release", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("chemical-indoors", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("chemical-exposure", ["eye": 20, "mist": 10, "mist-end": 15, "cleanup": 10, "rinse": 1, "wash": 2, "wash-end": 3]),
+    ("evacuation-with-infant", ["fresh": 24, "alcohol": 60, "age": 2, "thawed": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
     ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
     ("medical-devices-without-power", ["away": 6, "pump": 48, "hot": 37, "hot-f": 98.6, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),

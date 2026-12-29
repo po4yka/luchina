@@ -8,6 +8,8 @@ We checked `tap-water-notice` again at `1a8649e`. Step 2 changed for an unknown 
 
 The last column describes the part of the step that the [scene code](../../Luchina/Features/Visualizations/VisualScene.swift) represents. This review covers source and code only. It does not establish device behavior, medical accuracy or approval for use in a guide. The full guide retains its conditions and decisions. The models cannot make calls or send messages.
 
+The later revisions of `chemical-release` and `missing-child` changed the instructions and step numbers. The four rows for those guides below describe their current steps. The earlier finding about unchanged text does not apply to these revisions.
+
 ## First aid and exposure
 
 | Guide and step | Scene | What to check |
@@ -16,8 +18,8 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `cpr-adult/5` | `adultRecoil` | The adult chest returns to the fixed rails after one movement. The hands stay in contact. **Scope change in both languages.** The guide now defines CPR and mentions training for rescue breaths. This scene shows recoil only. Playback does not set a rate or depth. |
 | `heatstroke/1` | `heatSkin` | Compare the two marked areas of skin. Droplets appear on one side only. The model cannot detect illness. |
 | `heatstroke/8` | `coolingWatch` | The helper stays beside the person and moves the fan with its handle in the hand. The scene shows no elapsed treatment time or recovery. |
-| `chemical-release/11` | `eyewearAside` | The glasses stay on the tray while both hands turn under the tap. The view covers the hand wash only. |
-| `chemical-release/12` | `irritationSites` | Separate marks appear at the eyes, nose and throat. They identify locations only. |
+| `chemical-release/2` | `irritationSites` | Separate marks at the eyes, nose and throat identify locations only. Exposure is enough to call from safety without waiting for symptoms. |
+| `chemical-release/3` | `eyewearAside` | The glasses stay on the tray while both hands turn under the tap. This detail must not imply a delay or interruption in eye rinsing. |
 | `frostbite/6` | `underArms` | The forearms cross inside the wrap. Each hand reaches the opposite armpit. |
 | `frostbite/8` | `dressedHand` | The towel lifts clear before the forearm rises. The dressing moves with the hand. |
 | `extreme-cold/4` | `infantWarmth` | The awake adult supports the infant against the body. The scene covers the emergency case only. |
@@ -69,8 +71,8 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `under-attack/1` | `refugeShop` | When escape is possible, the route ends at the open shop or at other people if the shop is closed. |
 | `under-attack/2` | `refugeShout` | Repeated sound marks point to witnesses. The handset represents a request for a police call. |
 | `under-attack/6` | `refugeWitnesses` | The call from a safe place remains visible in both cases. Only the case with witnesses adds a request to stay. |
-| `missing-child/1` | `searchPriority` | The marker passes the pool, vehicle and appliance. The shop example links the staff alert directly to a call. |
-| `missing-child/2` | `searchNoWait` | The phone is visible from the start, independent of the search marker. |
+| `missing-child/1` | `searchNoWait` | The police call starts immediately. The search marker moves independently. A helper may search during the call. |
+| `missing-child/2` | `searchPriority` | The marker passes the pool, vehicle and appliance. In the shop view the phone signal starts with the staff alert. |
 | `safer-meeting/1` | `privateDetails` | The trust setting changes the home and work drawers. The bank drawer stays locked. |
 | `safer-meeting/2` | `publicSquare` | The route stays among people in the square and avoids both homes. |
 | `safer-meeting/3` | `twoMeetingTimes` | The place and person appear with two distinct clocks for the call and the expected return. |
