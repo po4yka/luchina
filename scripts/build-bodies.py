@@ -29,7 +29,7 @@ AGES = ["newborn", "baby", "child", "young", "old"]
 MERGED = ("breast", "jaw", "levator", "oculi", "orbicularis", "oris", "risorius", "special", "temporalis", "tongue")
 SOLE = 0.018
 MATERIALS = {
-    "Skin": (0.72, 0.50, 0.40), "SkinCovered": (0.72, 0.50, 0.40), "Lips": (0.62, 0.34, 0.30), "Nails": (0.80, 0.60, 0.52), "Eyes": (0.93, 0.92, 0.90),
+    "Skin": (0.72, 0.50, 0.40), "SkinUnderShirt": (0.72, 0.50, 0.40), "Lips": (0.62, 0.34, 0.30), "Nails": (0.80, 0.60, 0.52), "Eyes": (0.93, 0.92, 0.90),
     "Iris": (0.24, 0.15, 0.09), "Pupil": (0.02, 0.02, 0.02), "Hair": (0.12, 0.08, 0.06), "Shirt": (0.16, 0.36, 0.60),
     "Trousers": (0.16, 0.19, 0.25), "Shoes": (0.10, 0.12, 0.16),
 }
@@ -444,6 +444,11 @@ class Wardrobe:
             x += normal * short.clip(0)[:, None]
         for _ in range(3):
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
+        if name == "Shirt":
+            # Hands rest on the breastbone, so the cloth is close to the skin there.
+            away = np.linalg.norm(base - b.press["center"], axis=1) / b.scale
+            tight = (1 - ramp(away, 0.10, 0.17))[:, None] * (normal[:, 2:] > 0)
+            x += tight * (base + normal * 0.0045 - x)
         # Close the space between the hem and the skin.
         ring = {v: len(used) + i for i, v in enumerate(np.nonzero(line)[0])}
         inner = np.array([base[v] - normal[v] * 0.002 for v in ring])
@@ -636,7 +641,7 @@ def assemble(body):
                     for p in body.points[below]]
     for i, f in enumerate(s.faces):
         if labels[i] == "Skin" and below[f].all():
-            labels[i] = "SkinCovered"
+            labels[i] = "SkinUnderShirt"
     keep = [i for i, f in enumerate(s.faces) if not hidden[f].all()]
     used = np.unique(np.concatenate([s.faces[i] for i in keep]))
     renumber = {v: i for i, v in enumerate(used)}
