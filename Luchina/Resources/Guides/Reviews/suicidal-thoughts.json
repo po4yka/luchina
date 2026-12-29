@@ -1,5 +1,5 @@
 {
-  "content": "28539f10f81cccdb",
+  "content": "dea1813b95c6c273",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -45,6 +45,27 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "28539f10f81cccdb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a40143bb414f44a3",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) omits feeling unable to keep yourself safe as an independent reason to seek emergency help immediately, as specified in NHS urgent, “Immediate action required”.",
+          "resolution": "Added inability to stay safe to the first emergency instruction, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dea1813b95c6c273",
       "findings": []
     }
   ],

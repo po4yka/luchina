@@ -62,19 +62,32 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testCrisisGuideQuickCloseWithLargeText() {
+        // A full swipe can move a tall row behind the search field on a small screen.
+        func open(_ id: String, above bottom: CGFloat) {
+            let row = any(id)
+            for _ in 0 ..< 20 {
+                if row.exists && row.isHittable && row.frame.midY < bottom {
+                    row.tap()
+                    return
+                }
+                app.dragUp()
+            }
+            XCTFail("Could not reach \(id)")
+        }
+
         for locale in ["ru-GE", "ru-001", "en-GE"] {
             launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
-            tap(any("browse.group.psychology"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
+            open("browse.group.psychology", above: app.tabBars.firstMatch.frame.minY)
             capture("Crisis guides \(locale)")
-            tap(any("guide.suicidal-thoughts"))
+            open("guide.suicidal-thoughts", above: app.tabBars.firstMatch.frame.minY)
             let close = app.buttons["guide.quickClose"]
             XCTAssertTrue(close.becomesHittable(timeout: 6))
             XCTAssertTrue(any("guide.instruction").appears())
             capture("Crisis first step \(locale)")
             if locale == "en-GE" {
-                tap(app.buttons["guide.read"])
+                open("guide.read", above: close.frame.minY)
                 XCTAssertTrue(app.alerts.buttons["Read aloud"].firstMatch.appears())
                 app.alerts.buttons["Quick close"].firstMatch.tap()
             } else {

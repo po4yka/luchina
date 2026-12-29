@@ -1,5 +1,5 @@
 {
-  "content": "ccc24d0a42077f99",
+  "content": "ee72dd7d12b1d978",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -68,6 +68,32 @@
       "date": "2026-12-29",
       "content": "ccc24d0a42077f99",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cce65d09c55b0151",
+      "findings": [
+        {
+          "text": "Steps 1–5 (EN/RU) defer inability to keep the person safe until after several conversation screens, although NHS urgent, “Immediate action required”, identifies it as an independent reason to seek emergency help immediately.",
+          "resolution": "Step 1 now includes inability to keep someone safe independently of immediate harm, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee72dd7d12b1d978",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU) advises only limiting access at home, whereas WHO’s “What you can do” requires ensuring that a person who lives with you has no access to means of self-harm at home.",
+          "resolution": "NIMH Help keep them safe advises reducing access. The stricter WHO advice applies to a person who lives with the reader. This guide also covers helpers outside the household. It retains the NIMH action for all helpers, including at home, and an immediate call if they cannot keep the person safe."
+        }
+      ]
     }
   ],
   "decision": null
