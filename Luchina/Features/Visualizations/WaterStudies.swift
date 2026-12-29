@@ -4,6 +4,7 @@ import simd
 extension SceneDrawing {
     /// Show the connected fixture, never a valve operation or a drain sequence.
     mutating func waterCircuits(_ t: Float) {
+        contact([0, -0.52, 0], width: 2.26, depth: 0.99)
         box([0, -0.49, 0], [2.1, 0.06, 0.83], .sand, radius: 0.02)
         for side: Float in [-1, 1] {
             let x = side * 0.73
@@ -34,6 +35,8 @@ extension SceneDrawing {
 
     /// Clean water falls into the waste bucket. The spout never touches the bucket.
     mutating func washStation(_ t: Float) {
+        contact([-0.35, -0.7, 0], width: 0.86, depth: 0.77)
+        contact([0.29, -0.7, 0], width: 0.57, depth: 0.57)
         box([-0.35, -0.04, 0], [0.83, 0.08, 0.75], .wood, radius: 0.02)
         for x: Float in [-0.67, -0.04] {
             for z: Float in [-0.27, 0.27] { box([x, -0.39, z], [0.07, 0.62, 0.07], .wood) }
@@ -59,6 +62,7 @@ extension SceneDrawing {
     mutating func separateWater(_ t: Float) {
         for side: Float in [-1, 1] {
             let x = side * 0.48
+            contact([x, -0.52, 0], width: 0.95, depth: 0.9)
             box([x, -0.49, 0], [0.87, 0.06, 0.76], .sand, radius: 0.02)
             let y: Float = side < 0 ? -0.085 : 0.26 - 0.345 * t
             let color: SceneTint = side < 0 ? .blue : .graphite
@@ -74,6 +78,7 @@ extension SceneDrawing {
 
     /// Cross section. Seat and both liners share the same support.
     mutating func linedBucket(_ t: Float) {
+        contact([0, -0.58, 0], width: 1.38, depth: 1.24)
         box([0, -0.55, 0], [1.22, 0.06, 1.08], .wood, radius: 0.025)
         basin([0, -0.52, 0], height: 0.81, radius: 0.45, .slate)
         for i in 0 ... 1 {
@@ -86,6 +91,7 @@ extension SceneDrawing {
     }
 
     mutating func cleanBoundary(_ t: Float) {
+        contact([0, -0.36, 0], width: 2.17, depth: 1.29)
         for side: Float in [-1, 1] {
             box([side * 0.51, -0.33, 0], [1, 0.06, 1.13], side < 0 ? .porcelain : .clay)
             cylinder([0, 0, side * 0.47], radius: 0.04, height: 0.6, .ink)
