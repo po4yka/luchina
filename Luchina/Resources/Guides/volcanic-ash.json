@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "volcanic-ash",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cloud.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "volcano": {
+      "title": "What do you do when a volcano erupts?",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/observatories/cvo/what-do-you-do-when-volcano-erupts-actions-take",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "ash": {
+      "title": "Volcanic Ash – Households",
+      "publisher": "USGS",
+      "url": "https://volcanoes.usgs.gov/volcanic_ash/households.html",
+      "region": "US",
+      "published": "2015-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "ashhealth": {
+      "title": "Safety Guidelines – After a Volcanic Eruption",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/volcanoes/safety/protect-yourself-during-a-volcanic-eruption-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "ashcar": {
+      "title": "Volcanic Ash – Vehicles",
+      "publisher": "USGS",
+      "url": "https://volcanoes.usgs.gov/volcanic_ash/vehicles.html",
+      "region": "US",
+      "published": "2022-12-07",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "ashhealth",
+      "quote": "Wear a NIOSH Approved N95 respirator"
+    }
+  },
+  "title": {
+    "en": "Volcanic ashfall",
+    "ru": "Вулканический пепел"
+  },
+  "scope": {
+    "en": "Ash is falling and you are outside the path of volcanic flows.",
+    "ru": "Выпадает пепел, вы вне пути вулканических потоков."
+  },
+  "terms": {
+    "en": "ashfall volcanic ash ash cloud breathing goggles",
+    "ru": "пеплопад вулканический пепел оседает пыль вулкан"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Evacuate if ordered. Otherwise go inside, close doors and windows and seal gaps with damp towels. Monitor local warnings and closures. Stay inside until officials say it is safe. Turn off heating, air conditioning and fans. Close dampers only on cold, unused fireplaces and stoves.",
+        "ru": "При распоряжении об эвакуации уходите. Иначе зайдите внутрь, закройте двери и окна, проложите щели влажными полотенцами. Следите за предупреждениями и запретами. Оставайтесь внутри до разрешения властей. Выключите отопление, кондиционеры и вентиляторы. Закройте заслонки только у остывших, неработающих каминов и печей."
+      },
+      "support": [
+        {
+          "source": "volcano",
+          "passage": "During volcanic unrest and eruption"
+        },
+        {
+          "source": "ash",
+          "passage": "Preparedness Actions to Take Before Ashfall"
+        },
+        {
+          "source": "ashhealth",
+          "passage": "Follow advice from local officials"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep drinking water and food covered. Keep water, medicines and a battery radio nearby. Do not go outside to disconnect rainwater collection during ashfall.",
+        "ru": "Накройте питьевую воду и еду. Держите рядом воду, лекарства и радиоприёмник на батарейках. Во время пеплопада не выходите наружу отсоединять сборник дождевой воды."
+      },
+      "support": [
+        {
+          "source": "ash",
+          "passage": "Household supplies and rainwater tanks"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must go outside or clean up ash, wear goggles and a snug NIOSH-approved N{mask} respirator. A simple dust mask is a last resort for short exposure. Neither protects against volcanic gases.",
+        "ru": "Если нужно выйти или убрать пепел, наденьте защитные очки и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Простая пылевая маска годится лишь ненадолго в крайнем случае. От вулканических газов они не защищают."
+      },
+      "support": [
+        {
+          "source": "ashhealth",
+          "passage": "Protect yourself from ash"
+        }
+      ],
+      "speech": {
+        "en": "If you must go outside or clean up ash, wear goggles and a snug NIOSH-approved N {mask} respirator. A simple dust mask is a last resort for short exposure. Neither protects against volcanic gases.",
+        "ru": "Если нужно выйти или убрать пепел, наденьте защитные очки и плотно прилегающий респиратор эн {mask} с одобрением NIOSH. Простая пылевая маска годится лишь ненадолго в крайнем случае. От вулканических газов они не защищают."
+      }
+    },
+    {
+      "text": {
+        "en": "Avoid driving. If a trip is essential, slow down, use low beams and plenty of washer fluid. Do not run the wipers over dry ash.",
+        "ru": "Избегайте поездок. Если ехать необходимо, снизьте скорость, включите ближний свет и обильно смачивайте стекло омывателем. Не включайте дворники по сухому пеплу."
+      },
+      "support": [
+        {
+          "source": "ashcar",
+          "passage": "Driving"
+        }
+      ]
+    }
+  ]
+}

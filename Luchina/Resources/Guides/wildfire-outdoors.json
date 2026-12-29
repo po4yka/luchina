@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "id": "wildfire-outdoors",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "park": {
+      "title": "Wildfire Safety Tips",
+      "publisher": "California State Parks",
+      "url": "https://www.parks.ca.gov/?page_id=30661",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "ucanr": {
+      "title": "What To Do When Trapped By Wildfire",
+      "publisher": "University of California Agriculture and Natural Resources",
+      "url": "https://ucanr.edu/program/uc-anr-fire-network/what-do-when-trapped-wildfire",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gedis": {
+      "title": "Natural Disasters",
+      "publisher": "Emergency Response Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "readyfire": {
+      "title": "Wildfires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/wildfires",
+      "region": "US",
+      "published": "2026-11-18",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "sl": {
+      "title": "Wildfires",
+      "publisher": "Salt Lake County Emergency Management",
+      "url": "https://saltlakecountyem.gov/be-prepared-community-outreach/wildfires/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "cleanup": {
+      "title": "Safety Guidelines: After a Wildfire",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-after-a-wildfire.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Wildfire on the trail",
+    "ru": "Лесной пожар застал на природе"
+  },
+  "scope": {
+    "en": "You are on foot or at a campsite near a wildfire.",
+    "ru": "Вы пешком на маршруте или в лагере рядом с природным пожаром."
+  },
+  "terms": {
+    "en": "wildfire hiking trail camp grass fire flames trapped outside",
+    "ru": "горит лес пожар поход тропа лагерь палатка огонь отрезал путь трава склон"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Leave early by a safe route. If trapped, call emergency services and give your location. Use a sturdy building if available. Without shelter on foot, find bare ground or a depression on level ground.",
+        "ru": "Уходите заранее безопасным путём. Если путь отрезан, вызовите экстренную службу и сообщите место. Если доступно прочное здание, укройтесь внутри. Если вы пешком без укрытия, ищите участок без растительности или углубление на ровном месте."
+      },
+      "support": [
+        {
+          "source": "park",
+          "passage": "If Trapped in a Wildfire While on Foot"
+        },
+        {
+          "source": "ucanr",
+          "passage": "Early evacuation"
+        },
+        {
+          "source": "gedis",
+          "passage": "Forest fire"
+        },
+        {
+          "source": "sl",
+          "passage": "If trapped"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped on foot with no shelter, lie face down there and cover your body.",
+        "ru": "Если вы пешком, путь отрезан и укрытия нет, лягте там лицом вниз и укройте тело."
+      },
+      "support": [
+        {
+          "source": "park",
+          "passage": "If Trapped in a Wildfire While on Foot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use the strongest accessible building. Close doors and windows. Seal edges with wet towels if possible. Stay inside, low and away from the fire side while the fire passes. Report your location to rescuers.",
+        "ru": "Укройтесь в самом прочном доступном здании. Закройте двери и окна. По возможности проложите щели мокрыми полотенцами. Пока огонь проходит, оставайтесь внутри, ближе к полу, на дальней от огня стороне. Сообщите спасателям своё местоположение."
+      },
+      "support": [
+        {
+          "source": "ucanr",
+          "passage": "Stay inside while the fire front passes"
+        },
+        {
+          "source": "readyfire",
+          "passage": "If trapped"
+        },
+        {
+          "source": "sl",
+          "passage": "If trapped"
+        }
+      ],
+      "links": [
+        "wildfire-near-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "After the fire passes, stay away from ash and fallen wires. Treat every wire as live. Respect closures.",
+        "ru": "После прохождения огня держитесь подальше от золы и упавших проводов. Считайте каждый провод под напряжением. Не заходите в закрытые зоны."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Returning home"
+        },
+        {
+          "source": "park",
+          "passage": "Hiking safety and closed areas"
+        },
+        {
+          "source": "cleanup",
+          "passage": "Protect yourself from ash"
+        },
+        {
+          "source": "ucanr",
+          "passage": "After the fire front passes"
+        }
+      ]
+    }
+  ]
+}

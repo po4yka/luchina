@@ -1,5 +1,5 @@
 {
-  "content": "76d6f9c5bf38daf9",
+  "content": "b5f925ef0ba3f0bc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -244,6 +244,52 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91e19b97f0ed8c60",
+      "findings": [
+        {
+          "text": "Step 1, high: Active sewage backup lacks immediate warnings to avoid sewage contact, keep children and pets away, and avoid electrical equipment in standing water (Seattle, Protect yourself, Protect your family and Avoid danger).",
+          "resolution": "Step 1 now warns against contact with sewage and electrical equipment in water. It keeps children and pets away, as Seattle advises."
+        },
+        {
+          "text": "Step 2, medium: Omits the warning that collected rainwater may contain pathogens and must not be drunk (Be Ready UK, Actions to take to prepare for water outages).",
+          "resolution": "Step 2 now warns that collected rainwater can carry germs and must not be drunk, as Be Ready UK advises."
+        },
+        {
+          "text": "Step 7, medium: Replacement bags need fresh absorbent material before reuse. The instructions only specify adding it during initial setup (Washington DOH, Option 2).",
+          "resolution": "Step 7 now specifies fresh litter or sawdust in the new bag, as Washington DOH specifies in Option 2."
+        },
+        {
+          "text": "Step 8, medium: Omits the minimum 20-second handwash and the requirement for sanitizer containing at least 60% alcohol. Sanitizer is less effective on visibly dirty hands (CDC, Personal Hygiene During an Emergency, Wash your hands).",
+          "resolution": "Step 8 now gives the minimum wash time and alcohol concentration from CDC and warns that sanitizer is less effective on dirty hands."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "360aa689843df08a",
+      "findings": [
+        {
+          "text": "Step 8, medium: Handwashing is tied only to toilet use, so someone replacing another person's waste bag may skip it. Washington DOH, Option 2, specifies washing after handling and storing used bags.",
+          "resolution": "Step 8 now requires handwashing after handling or storing waste bags as well as after toilet use, in line with Washington DOH Option 2."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b5f925ef0ba3f0bc",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,0 +1,40 @@
+{
+  "content": "4af9d2abf25f55b3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56cc4d9019c609dc",
+      "findings": [
+        {
+          "text": "Step 1, medium: Sanitization is required without specifying a method, dilution, contact time or drainage. The supplied guide does not establish whether the linked guide covers these requirements (station, Setting Up the Handwashing Station, Step 1).",
+          "resolution": "Clarified. Step 1 names the linked card and requires sanitizing, draining and air-drying before filling. I verified that water-containers steps 4–9 give the CDC Safe Water Storage method, including the dilution and contact time. The Alaska food-service recipe is a different method and is not combined with it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dd79d60073d8eecf",
+      "findings": [
+        {
+          "text": "Step 2, medium: The guide omits closing the filled container, allowing contamination of the clean water. CDC Safe Water Storage, “Cleaning and sanitizing a water storage container before use,” requires covering it with a tight lid.",
+          "resolution": "Corrected. Step 2 now requires a tight lid immediately after filling the container, as specified in CDC Safe Water Storage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4af9d2abf25f55b3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

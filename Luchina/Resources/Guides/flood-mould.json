@@ -1,0 +1,306 @@
+{
+  "format": 1,
+  "id": "flood-mould",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "humidity.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcmould": {
+      "title": "Mold Clean Up Guidelines and Recommendations",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/mold-health/about/clean-up.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "epaclean": {
+      "title": "Mold Cleanup in Your Home",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/mold/mold-cleanup-your-home",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "sanj": {
+      "title": "Flood Safety",
+      "publisher": "San Joaquin County Public Health Services",
+      "url": "https://sjcphs.org/health-disease-education/flood-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "cdcmould",
+      "quote": "wear at least a NIOSH Approved N95 respirator"
+    },
+    "air": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "cdcreenter",
+      "quote": "at least 30 minutes"
+    },
+    "side": {
+      "amount": 3,
+      "unit": "foot",
+      "source": "epaclean",
+      "quote": "less than roughly a 3 ft. by 3 ft. patch"
+    },
+    "dry-low": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    },
+    "dry-high": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    }
+  },
+  "title": {
+    "en": "Mould after a flood",
+    "ru": "Плесень после затопления"
+  },
+  "scope": {
+    "en": "Stay out of a damaged building until an inspector confirms it is safe to enter. Wait until electrical hazards are resolved. Assume mould after several days of closure following flooding.",
+    "ru": "Не входите в повреждённое здание, пока специалист не подтвердит безопасность входа. Дождитесь устранения электрической опасности. Если затопленный дом несколько дней стоял закрытым, считайте, что плесень есть."
+  },
+  "terms": {
+    "en": "mould mold flood water damage damp walls musty smell mildew cleanup ventilation",
+    "ru": "плесень грибок сырость пахнет затхлостью стены влажность после затопления проветрить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Suspect a gas leak? Leave immediately. Avoid switches and sparks. Call emergency services from outside. Stay out until cleared. Do not enter a damaged home until an inspector confirms entry is safe. Stay out of standing water.",
+        "ru": "При подозрении на утечку газа сразу выйдите. Избегайте искр, не трогайте выключатели. Снаружи вызовите экстренные службы. Дождитесь разрешения войти. Не входите в повреждённый дом, пока специалист не осмотрит его и не подтвердит безопасность входа. Не заходите в воду."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be mindful of potential hazards"
+        }
+      ],
+      "links": [
+        "after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Standing water, or wiring or appliances that got wet or are near water? Switch off the main power only if safe from a dry place. Never cross water to do this. Otherwise call an electrician. Restore power only after an electrician confirms it is safe.",
+        "ru": "Если на полу вода, проводка или приборы намокли либо рядом с ними вода, отключите питание на щитке, только если это безопасно с сухого места. Не идите через воду. Если подход опасен, вызовите электрика. Включайте питание только с разрешения электрика после проверки."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be aware of any electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With asthma, other lung disease or a weakened immune system, do not stay in a mouldy home or enter during cleanup. People with allergies should also avoid cleaning mould.",
+        "ru": "При астме, других заболеваниях лёгких или ослабленном иммунитете не оставайтесь в доме с плесенью и не входите во время уборки. При аллергии тоже не убирайте плесень."
+      },
+      "support": [
+        {
+          "source": "cdcmould",
+          "passage": "Who shouldn't clean mold"
+        },
+        {
+          "source": "cdcmould",
+          "passage": "Staying in your home while you clean"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For sewage, other contaminated water or major damage, get experienced professional help. Only consider cleaning a small patch yourself, less than roughly {side} feet by {side} feet. If unsure, call a specialist.",
+        "ru": "Если были стоки, другая загрязнённая вода или серьёзные повреждения, вызовите специалистов. Сами убирайте лишь маленькие пятна. Ориентир — меньше {side} футов на {side} фута. При сомнениях вызовите специалиста."
+      },
+      "support": [
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "sanj",
+          "passage": "Cleaning Up Mold"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After flooding, keep heating, ventilation and air conditioning off. Have a specialist experienced in mould cleanup inspect and clean these systems before use. They can spread mould.",
+        "ru": "После затопления не включайте отопление, вентиляцию и кондиционер. Поручите специалисту по удалению плесени проверить и очистить системы до запуска. Иначе плесень может распространиться по дому."
+      },
+      "support": [
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Dry out your home to prevent mold"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep others, children and pets out until cleanup ends. Before entry, cover your body, hair and shoes with disposable or hot-washable clothing. Wear waterproof gloves, sealed goggles and at least a well-fitting NIOSH-approved N{mask} respirator. A dust mask is inadequate. Without protection, stay out.",
+        "ru": "Не подпускайте посторонних, детей и животных до конца уборки. До входа закройте тело, волосы и обувь одноразовой защитой или одеждой для горячей стирки. Наденьте непромокаемые перчатки, закрытые очки и плотно прилегающий респиратор не ниже N{mask} с одобрением NIOSH. Пылевая маска не защитит. Без защиты не входите."
+      },
+      "support": [
+        {
+          "source": "cdcmould",
+          "passage": "What to wear"
+        },
+        {
+          "source": "sanj",
+          "passage": "Cleaning Up Mold"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be mindful of potential hazards"
+        }
+      ],
+      "speech": {
+        "en": "Keep others, children and pets out until cleanup ends. Before entry, cover your body, hair and shoes with disposable or hot-washable clothing. Wear waterproof gloves, sealed goggles and at least a well-fitting N I O S H approved N {mask} respirator. A dust mask is inadequate. Without protection, stay out.",
+        "ru": "Не подпускайте посторонних, детей и животных до конца уборки. До входа закройте тело, волосы и обувь одноразовой защитой или одеждой для горячей стирки. Наденьте непромокаемые перчатки, закрытые очки и плотно прилегающий респиратор не ниже эн {mask} с одобрением НИОШ. Пылевая маска не защитит. Без защиты не входите."
+      }
+    },
+    {
+      "text": {
+        "en": "If the home was closed for several days, assume mould is present. Once entry is safe, go in briefly with protection to open doors and windows. Go back outside. Wait at least {air} minutes before staying inside.",
+        "ru": "Если дом стоял закрытым несколько дней, считайте, что плесень есть. Когда вход безопасен, наденьте средства защиты и зайдите лишь для того, чтобы открыть окна и двери. Снова выйдите. Подождите снаружи не меньше {air} минут, прежде чем оставаться внутри."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdcmould",
+          "passage": "What to wear"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stop the leak. Open windows if safe. If possible, clean and dry the whole home within {dry-low} to {dry-high} hours after flooding. Never mix cleaners. A mould respirator does not protect against chemical vapours.",
+        "ru": "Устраните течь. Если безопасно, откройте окна. Постарайтесь очистить и высушить весь дом за {dry-low}–{dry-high} часов после затопления. Не смешивайте средства. Респиратор от плесени не защищает от химических паров."
+      },
+      "support": [
+        {
+          "source": "epaclean",
+          "passage": "Tips and Techniques"
+        },
+        {
+          "source": "cdcmould",
+          "passage": "Using bleach safely"
+        },
+        {
+          "source": "sanj",
+          "passage": "Cleaning Up Mold"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a small patch from clean water, scrub hard surfaces with detergent and water. Dry them completely. Do not paint over mould.",
+        "ru": "Если небольшое пятно появилось из-за чистой воды, ототрите плесень с твёрдых поверхностей водой с моющим средством. Полностью высушите поверхности. Не закрашивайте плесень."
+      },
+      "support": [
+        {
+          "source": "epaclean",
+          "passage": "Tips and Techniques"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard items you cannot clean or dry quickly. Prolonged removal of mouldy items requires a half-face or full-face respirator. Leave this work and the removal of contaminated plasterboard and insulation to professionals.",
+        "ru": "Выбросьте то, что нельзя быстро очистить или высушить. Для длительной работы с заплесневелыми вещами нужен респиратор с полумаской или полнолицевой маской. Поручите эту работу и удаление загрязнённого гипсокартона и утеплителя специалистам."
+      },
+      "support": [
+        {
+          "source": "epaclean",
+          "passage": "Tips and Techniques"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "cdcmould",
+          "passage": "What to wear"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash exposed skin with soap and safe water. Wash cleanup clothes separately in hot water with detergent.",
+        "ru": "Вымойте открытые участки кожи безопасной водой с мылом. Рабочую одежду постирайте отдельно в горячей воде со средством для стирки."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Wash up with soap and water"
+        }
+      ]
+    }
+  ]
+}

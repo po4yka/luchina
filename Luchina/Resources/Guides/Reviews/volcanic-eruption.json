@@ -1,0 +1,35 @@
+{
+  "content": "e3bef9bae5692a25",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "15be99b850188277",
+      "findings": [
+        {
+          "text": "Steps 1–2 (volcano): Explicitly tell people on the volcano to move away from hazard zones immediately. Evacuation orders and approaching mudflows are not the only triggers in the excerpt.",
+          "resolution": "The opening now addresses people on the volcano and directs them away from the zone."
+        },
+        {
+          "text": "Steps 1–3 (volcano): Restore the sequence for an approaching lahar: reach high ground quickly, then shelter in place. The card makes sheltering conditional on ashfall.",
+          "resolution": "Added shelter after the ascent as specified by USGS."
+        },
+        {
+          "text": "Step 3 (volcano): Being clear of mudflows alone does not establish safety from lava, falling rocks, gases or pyroclastic flows. Require clearance from other hazard zones before sheltering. The supplied excerpt lacks the specific indoor ashfall instruction.",
+          "resolution": "The ash step now requires being outside the danger zones and following local warnings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e3bef9bae5692a25",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

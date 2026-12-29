@@ -1,5 +1,5 @@
 {
-  "content": "10c28fd8474c2f62",
+  "content": "f474bbbd2418efc0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -483,6 +483,81 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17dece5453f6dda2",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, including GE; nwstsnow, cdceqafter): Extend immediate evacuation after any shaking to the entire beach and nearby waterfront. Include sudden sea withdrawal or rise, ocean roaring and official warnings. The GE version also omits evacuation from low coastal areas and tsunami zones after strong or prolonged shaking.",
+          "resolution": "The opening now includes beaches, waterfronts, sea noise and changes of level."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU; cdceqduring, eqready): Explicitly instruct people to drop, take cover under sturdy furniture if available and hold on until shaking stops. Outside, move clear of buildings and wires and get low. Wheelchair users must protect their head and neck after locking the wheels.",
+          "resolution": "Added immediate cover and a separate local response for Kyrgyzstan. A linked earthquake guide covers position and ability."
+        },
+        {
+          "text": "Step 3 (RU; gedis): Replace 'разрушенной лестнице' with 'повреждённой лестнице'. The current wording can imply that partially damaged stairs are usable.",
+          "resolution": "The Russian stair warning now includes partial damage."
+        },
+        {
+          "text": "Step 3 (EN/RU; cdceqafter, explosions): Give trapped people immediate alternatives to calling, such as texting, tapping on pipes or using a whistle, so they can signal rescuers if calls fail.",
+          "resolution": "Added text, tapping and a whistle to the trapped instruction."
+        },
+        {
+          "text": "Steps 1 and 3 (GE, EN/RU; gedis): Add the local restriction against reentering buildings for 2–3 hours unless absolutely necessary. The current return restriction addresses damaged buildings only.",
+          "resolution": "Added the Georgian restriction and its exception to the regional step. Damage still requires inspection."
+        },
+        {
+          "text": "Step 10 (GE, EN/RU; gedis): Explicitly prohibit drinking both tap and well water until sanitary authorities have inspected it. The current instruction covers only tap water.",
+          "resolution": "Georgia now has a separate water instruction for both sources."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "03fb672e7d65b652",
+      "findings": [
+        {
+          "text": "Step 1 (nwstsnow, cdceqafter): In both languages, direct anyone at the waterfront to high ground or inland after any shaking, and require immediate evacuation on an official tsunami warning. The Georgia variant also omits natural warning signs.",
+          "resolution": "The first step now specifies high ground or inland after any shaking at the waterfront. The Georgian text includes natural and official warnings."
+        },
+        {
+          "text": "Step 4 (cdceqduring): Both languages tell people outdoors only to stay outside. Direct them away from buildings, trees and wires into open space, then down low until shaking stops.",
+          "resolution": "Added the route to open ground and protection until shaking stops."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d512b3dba9290600",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 (RU, cdceqduring): Replace «пригнитесь» with «опуститесь на четвереньки» where able. Merely bending forward leaves the reader at risk of being knocked down.",
+          "resolution": "Added the hands and knees position where able."
+        },
+        {
+          "text": "Step 4 (EN/RU, cdceqduring): Explicitly instruct wheelchair users to protect their head and neck after locking the wheels. Locking alone leaves them exposed to falling objects.",
+          "resolution": "Wheelchair users now have explicit head and neck protection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f474bbbd2418efc0",
+      "findings": []
     }
   ],
   "decision": null
