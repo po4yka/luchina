@@ -6,6 +6,7 @@
 """Makes the file of an image package from Sentinel-2 mosaics. See docs/MAPS.md."""
 
 import argparse
+import importlib.util
 import json
 import math
 import resource
@@ -29,6 +30,11 @@ from rasterio.transform import Affine, from_bounds
 from rasterio.vrt import WarpedVRT
 from rasterio.warp import transform_bounds
 from rasterio.windows import Window
+
+spec = importlib.util.spec_from_file_location("build_map", Path(__file__).resolve().parent / "build-map.py")
+maps = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(maps)
+read_outline = maps.read_outline
 
 SIDE = 512
 # A tile of 512 pixels has 7 m for each pixel at a latitude of 42 degrees. The images have 10 m.
@@ -58,25 +64,6 @@ def tiles(box, zoom):
     west, south, east, north = box
     (left, top), (right, bottom) = place(west, north, zoom), place(east, south, zoom)
     return [(zoom, x, y) for x in range(math.floor(left), math.ceil(right)) for y in range(math.floor(top), math.ceil(bottom))]
-
-
-def read_outline(path):
-    """The rings of a .poly file of Geofabrik. A hole (!) stays filled, because its tiles do no harm."""
-    rings, ring = [], None
-    for line in path.read_text().splitlines()[1:]:
-        words = line.split()
-        if len(words) == 2:
-            if ring is not None:
-                ring.append(tuple(map(float, words)))
-        elif words == ["END"]:
-            if ring:
-                rings.append(ring)
-            ring = None
-        elif words:
-            ring = None if words[0].startswith("!") else []
-    if not rings or any(len(ring) < 4 for ring in rings):
-        raise SystemExit(f"{path} has no correct outline")
-    return rings
 
 
 def cover(box, rings=None):

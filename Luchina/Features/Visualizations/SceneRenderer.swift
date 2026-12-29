@@ -384,7 +384,7 @@ struct SceneViewpoint: Equatable {
         case .waterChoice: (0.27, 0.65)
         case .campWash: (0.14, 0.7)
         case .noseTransport: (-0.28, 0.62)
-        case .noseContact: (-0.32, 0.04)
+        case .noseContact: (0.62, -0.1)
         case .noseInterval: (-0.07, 1.06)
         case .noseReview: (-0.08, 1.04)
         case .snakeDistance: (-0.14, 0.47)
