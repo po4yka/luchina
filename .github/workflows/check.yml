@@ -96,6 +96,8 @@ jobs:
         run: |
           xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64 > "$RUNNER_TEMP/simulator.log" 2>&1 &
           download=$!
+          # The MLX package compiles Metal shaders. Xcode does not include their compiler.
+          xcodebuild -downloadComponent MetalToolchain
           ./scripts/check-app.sh build
           wait "$download" || { tail -20 "$RUNNER_TEMP/simulator.log"; exit 1; }
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
