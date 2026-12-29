@@ -1,5 +1,5 @@
 {
-  "content": "34071a10f63d0146",
+  "content": "ccaafe9724b57888",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -256,6 +256,209 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "06b9270d403e3abb",
+      "findings": [
+        {
+          "text": "High | Step 2 | EN/RU | Emergency screening omits seizures, very high temperature, rapid heartbeat and shortness of breath, all NHS emergency signs. High | Step 2 | EN/RU | Omits emergency escalation for persistent illness after 30 minutes of rest, cooling and fluids. High | Step 2 | EN/RU | Missing evidence: the referenced heat exhaustion card is unavailable, preventing verification of fluid advice and escalation criteria. High | Step 5 | EN/RU | Omits EPA advice to consider alternative shelter during smoke exposure if cooling fails, electricity fails or smoke penetrates indoors. Medium | Step 5 | EN/RU | Missing evidence: the referenced combined heat and wildfire smoke card is unavailable for verification. Medium | Step 6 | EN/RU | Missing evidence: Ready.gov is inaccessible. The supplied WHO excerpt does not specifically support reducing oven use. High | Step 7 | EN/RU | Omits fan heating hazards and conflicting limits. CDC permits indoor fans below 90°F, WHO below 40°C, NHS describes benefit below 35°C. Medium | Step 8 | EN/RU | Narrows WHO's general recommendation of 2–3 daytime hours somewhere cool to people unable to cool their homes. Medium | Step 10 | EN/RU | Waiting until the cloth dries permits dry stroller coverage, which WHO warns increases internal temperature. Keep the cloth damp. Medium | Step 10 | EN/RU | Omits WHO advice that children's clothing should cover their skin and that hats, sunglasses and sunscreen provide additional protection. Medium | Step 12 | EN/RU | Despite explicitly covering power outages, omits CDC contingency planning for refrigerated medicines and electronic medical devices. Medium | Step 13 | EN/RU | Missing evidence: Ready.gov is inaccessible. Available excerpts recommend checking pets but do not specifically prescribe water and shade.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d74c98ad401a51e0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5eef42697c2706c5",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Agitation and disorientation are omitted as independent heatstroke warning signs requiring immediate emergency help under RCUK guidance.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9634c07e5be7128e",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Without core temperature measurement, stop active cooling after 15 minutes or when neurological symptoms resolve, whichever comes first. High, step 2, RU: 'Прерывистое дыхание' means interrupted breathing, missing the rapid panting pattern that can indicate cardiac arrest. High, step 2, EN/RU: CPR instructions omit using an AED as soon as available before the Heatstroke link.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6b6296f97f2d21c5",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Suspected heatstroke instructions omit removing excess clothing before active cooling, as RCUK recommends.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f8ea4912c12373b5",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Hot, non-sweating skin warrants emergency action even without visible redness. The wording could delay recognition. High, step 2, EN/RU: Heat exhaustion advice depends on an optional card. Missing immediate rest, cooling and emergency escalation if still unwell after 30 minutes. High, step 5, EN/RU: If the smoke card is unavailable, users lack instructions to relocate when closed windows prevent adequate cooling. Medium, step 7, EN/RU: 'Very hot' leaves fan safety undefined. CDC restricts indoor use to below 90°F, while WHO specifies below 40°C. Medium, step 13, EN/RU: Evidence unavailable. The sole cited Ready.gov source failed retrieval, and supplied CDC guidance only says to check on pets.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "acd2f6cd919be728",
+      "findings": [
+        {
+          "text": "Critical, step 2, EN/RU: Collapse triggers immediate cooling without checking responsiveness and breathing or prioritising CPR for cardiac arrest. The linked card may be unavailable. High, step 2, EN/RU: Heat exhaustion guidance depends entirely on an optional card. Immediate cooling, rest and emergency escalation after 30 minutes are missing. Medium, step 7, EN/RU: 'Very hot' gives no actionable fan limit. CDC restricts indoor use to below 90°F, while WHO specifies below 40°C. Medium, step 12, EN/RU: Despite explicit power-outage scope, guidance omits CDC advice to plan for refrigerated medicines and electrically powered medical devices. Evidence missing, step 13, EN/RU: The sole cited Ready.gov source is inaccessible. Supplied material does not independently establish the pet water and shade instructions.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d2601e6245a966e2",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Emergency signs omit shortness of breath without rapid breathing, which the NHS identifies as requiring an immediate emergency call. High, step 14, EN/RU: Vomiting is missing from immediate escalation criteria. Alert people who can swallow may receive water and wait despite vomiting. Medium, step 13, EN/RU: Evidence missing. The sole cited Ready.gov source was inaccessible, so the pet water and shade advice cannot be verified.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6f31ac629becd5c2",
+      "findings": [
+        {
+          "text": "Medium, step 7, EN/RU: 'Very hot' leaves the fan safety limit undefined. CDC specifies below 90°F indoors, while WHO specifies below 40°C. Low, step 8, EN/RU: Evidence gap. Ready.gov was inaccessible. WHO supports 2–3 hours but does not identify libraries or shopping centres. Medium, step 14, EN/RU: Water advice omits the NWS exception for heat cramps accompanied by nausea. Medium, step 14, EN/RU: NWS requires immediate medical attention for vomiting, worsening or symptoms exceeding one hour, without universally requiring emergency services.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c33faeb463255a70",
+      "findings": [
+        {
+          "text": "Medium, step 7, EN/RU: «Very hot» leaves the fan safety limit undefined. CDC specifies below 90°F indoors, while WHO specifies below 40°C. High, step 14, EN/RU: The guide omits staying with the affected person until recovery, relying on a potentially unavailable heat exhaustion card. High, step 14, EN/RU: The guide omits urgent medical advice when heat exhaustion is difficult to treat, including inability to drink safely.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "091540bd8be189d5",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: The instruction to leave an excessively hot room follows the wildfire-smoke link. Put this immediate safety action before the link.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9a92a723ecb646db",
+      "findings": [
+        {
+          "text": "High, step 14, EN/RU: Persistent illness after 30 minutes warrants suspected heatstroke management. Explicitly stop oral fluids at that threshold.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6d5c694e97dff183",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU, Specify an immediate cooling method before the Heatstroke link, such as wetting the skin with cool water. High, step 5, EN/RU, Before the smoke link, advise following evacuation orders and closing windows and doors against smoke if staying is safe. Medium, step 5, EN/RU, EPA also identifies power failure and excessive smoke infiltration as reasons to seek alternative shelter, even before rooms overheat.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b73d4c5f467d48fb",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Suspected heatstroke requires moving the person out of the heat when safe and CPR is unnecessary, before the link. High, step 2, EN/RU: For an unresponsive person breathing normally, airway protection and continued breathing checks are missing before the Heatstroke link.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1a21b72ea4840aa4",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU, Unresponsiveness itself requires an immediate emergency call, even without witnessed collapse or other listed heatstroke signs. High, step 2, EN/RU, Unresponsive people breathing normally need recovery positioning unless trauma is suspected. Airway monitoring alone omits this protective action. High, step 2, EN/RU, The 30-minute emergency threshold appears only in step 14, after the Heatstroke link and eleven prevention steps.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41f3ffc56df9b0b0",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Explain that gasping or panting is abnormal breathing. Otherwise rescuers may use the recovery position instead of CPR. High, step 2, EN/RU: Wetting the skin once may be insufficient. Specify continued active cooling while awaiting emergency help.",
+          "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "b91d2b15000bb1cb",
       "findings": [
         {
@@ -287,6 +490,14 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "34071a10f63d0146",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ccaafe9724b57888",
       "findings": []
     }
   ],
