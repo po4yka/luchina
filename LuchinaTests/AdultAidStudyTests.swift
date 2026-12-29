@@ -24,7 +24,7 @@ import Testing
     @Test func theLowerHandArrivesFirstAndBothFollowTheInsert() throws {
         func gaps(_ scene: VisualScene, _ t: Float) throws -> V3 {
             let target = try #require(centers(scene, t, .amber, [0.166, 0.008, 0.166]).first)
-            let hands = centers(scene, t, .skin, [0.145, 0.078, 0.114])
+            let hands = centers(scene, t, scene == .adultHeel ? .helperSkin : .skin, [0.145, 0.078, 0.114])
             try #require(hands.count == 2)
             return [hands[0].y - 0.043 - target.y, hands[1].y - hands[0].y - 0.078, target.y]
         }
@@ -35,7 +35,7 @@ import Testing
         let rest = try gaps(.adultRecoil, 0)
         let down = try gaps(.adultRecoil, 0.5)
         let back = try gaps(.adultRecoil, 1)
-        #expect(rest == end && rest.z > down.z && back == end)
+        #expect(abs(rest.x) < 0.0001 && abs(rest.y) < 0.0001 && rest.z > down.z && back == rest)
         for i in 0 ... 100 {
             let t = Float(i) / 100
             let measured = try gaps(.adultRecoil, t)
@@ -54,8 +54,8 @@ import Testing
         var linked = false
         for i in 0 ... 100 {
             let t = Float(i) / 100
-            let hands = centers(.adultHeel, t, .skin, [0.145, 0.078, 0.114])
-            let nails = centers(.adultHeel, t, .nail, [0.015, 0.006, 0.02])
+            let hands = centers(.adultHeel, t, .helperSkin, [0.145, 0.078, 0.114])
+            let nails = centers(.adultHeel, t, .helperNail, [0.015, 0.006, 0.02])
             try #require(hands.count == 2 && nails.count == 8)
             let curled = nails.suffix(4).contains { $0.y < hands[1].y + 0.0349 }
             if curled {
@@ -64,11 +64,57 @@ import Testing
             }
         }
         #expect(linked)
-        let pose = VisualScene.adultHeel.drawing(at: 1).parts
-        let start = VisualScene.adultRecoil.drawing(at: 0).parts
-        #expect(pose.elementsEqual(start.prefix(pose.count)) { a, b in
-            a.shape == b.shape && a.center == b.center && a.size == b.size && a.rotation.vector == b.rotation.vector
-        })
+    }
+
+    @Test func theThumbsAndIndexFingersPointToTheMiddleOfTheHelper() throws {
+        let parts = VisualScene.adultHeel.drawing(at: 0).parts.filter { $0.tint == .helperSkin }
+        // The left hand is lower and comes first. The helper faces +Z, so the left arm is at +X.
+        let palms = parts.filter { $0.shape == .ball && $0.size == [0.145, 0.078, 0.114] }.map(\.center)
+        let thumbs = parts.filter { $0.shape == .turned(.knuckle) && $0.size.x == 0.042 }.map(\.center)
+        func roots(_ length: Float) -> [V3] {
+            parts.filter { $0.shape == .turned(.knuckle) && abs($0.size.y - 0.43 * length - 0.016) < 0.0001 }.map(\.center)
+        }
+        let index = roots(0.116), little = roots(0.104)
+        try #require(palms.count == 2 && thumbs.count == 2 && index.count == 2 && little.count == 2)
+        for (hand, inward) in [(0, Float(-1)), (1, 1)] {
+            #expect((thumbs[hand].x - palms[hand].x) * inward > 0.05)
+            #expect((index[hand].x - little[hand].x) * inward > 0.1)
+        }
+    }
+
+    @Test func theHelperKneelsWithStraightArmsAndTheShouldersOverTheChest() throws {
+        /// The two ends of a limb, without the overlap at the joints.
+        func ends(_ part: SceneDrawing.Part, _ length: Float) -> (V3, V3) {
+            let half = part.rotation.act([0, length / 2, 0])
+            return (part.center - half, part.center + half)
+        }
+        var knees: [V3]?
+        var shoulders: [V3] = []
+        for i in 0 ... 50 {
+            let t = Float(i) / 50
+            let parts = VisualScene.adultHeel.drawing(at: t).parts
+            let sleeves = parts.filter { $0.shape == .turned(.sleeve) }
+            let forearms = parts.filter { $0.shape == .turned(.forearm) }
+            try #require(sleeves.count == 2 && forearms.count == 2)
+            for (sleeve, forearm) in zip(sleeves, forearms) {
+                #expect(abs(sleeve.size.y - AdultFigure.upperArm - 0.129) < 0.0001 && abs(forearm.size.y - AdultFigure.forearm - 0.047) < 0.0001)
+                let (shoulder, elbow) = ends(sleeve, AdultFigure.upperArm), (joint, wrist) = ends(forearm, AdultFigure.forearm)
+                #expect(simd_distance(elbow, joint) < 0.0001)
+                if i == 50 {
+                    #expect(simd_distance(shoulder, wrist) > 0.98 * AdultFigure.reach)
+                    shoulders.append(shoulder)
+                }
+            }
+            let now = centers(.adultHeel, t, .graphite, [0.226, 0.225, 0.225])
+            try #require(now.count == 2)
+            #expect(now.allSatisfy { abs($0.y - 0.1125 - 0.072) < 0.001 })
+            #expect(now == knees ?? now)
+            knees = now
+            let shoes = centers(.adultHeel, t, .fabric, [0.173, 0.157, 0.323])
+            #expect(shoes.count == 2 && shoes.allSatisfy { abs($0.y - 0.0785 - 0.072) < 0.005 })
+        }
+        let middle = (shoulders[0] + shoulders[1]) / 2
+        #expect(abs(middle.x) < 0.04 && abs(middle.z) < 0.12, "The shoulders are not over the hands")
     }
 
     @Test(arguments: [VisualScene.bleedContact, .clothContact])

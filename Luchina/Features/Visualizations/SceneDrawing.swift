@@ -4,7 +4,7 @@ typealias V3 = SIMD3<Float>
 
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
-    case skin, nail, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
+    case skin, nail, helperSkin, helperNail, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
 /// Each point is [height from the bottom, fraction of the outer radius].
@@ -29,15 +29,15 @@ struct SceneDrawing {
     }
 
     enum Shape: Hashable {
-        case box(radius: Float), ball, cylinder, turned(SceneProfile)
+        case box(radius: Float), ball, cylinder, turned(SceneProfile), face
     }
 
     struct Part {
         let shape: Shape
-        let center: V3
+        var center: V3
         let size: V3
-        let rotation: simd_quatf
-        let tint: SceneTint
+        var rotation: simd_quatf
+        var tint: SceneTint
         var visible = true
     }
 
@@ -61,6 +61,31 @@ struct SceneDrawing {
         }
     }
 
+    /// Give the helper a deeper skin tone. The hands then stay distinct where they touch the other person.
+    mutating func asHelper(draw: (inout SceneDrawing) -> Void) {
+        let start = parts.count
+        draw(&self)
+        for index in start ..< parts.count {
+            switch parts[index].tint {
+            case .skin: parts[index].tint = .helperSkin
+            case .nail: parts[index].tint = .helperNail
+            case .clay: parts[index].tint = .leather
+            case .leather: parts[index].tint = .ink
+            default: break
+            }
+        }
+    }
+
+    /// Turn everything in the closure about the origin of the scene.
+    mutating func rotated(_ turn: simd_quatf, draw: (inout SceneDrawing) -> Void) {
+        let start = parts.count
+        draw(&self)
+        for index in start ..< parts.count {
+            parts[index].center = turn.act(parts[index].center)
+            parts[index].rotation = turn * parts[index].rotation
+        }
+    }
+
     /// Place a soft footprint on a support surface. It must not affect framing or selection.
     mutating func contact(_ center: V3, width: Float, depth: Float, strength: Float = 0.35, yaw: Float = 0) {
         contacts.append(Contact(center: center, width: width, depth: depth, strength: strength, yaw: yaw))
@@ -69,6 +94,12 @@ struct SceneDrawing {
     mutating func turned(_ center: V3, _ size: V3, _ profile: SceneProfile, _ tint: SceneTint,
                          rotation: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
         parts.append(Part(shape: .turned(profile), center: center, size: size, rotation: rotation, tint: tint))
+    }
+
+    /// The mesh joins the skull, cheeks, chin and nose. Ears, hair and eyes are separate parts.
+    /// shortcut: the nose goes 0.034 past the size of the part. Count it before a scene frames a face without a margin.
+    mutating func wholeFace(_ center: V3, rotation: simd_quatf) {
+        parts.append(Part(shape: .face, center: center, size: SceneProfile.faceSize, rotation: rotation, tint: .skin))
     }
 
     mutating func box(_ center: V3, _ size: V3, _ tint: SceneTint, radius: Float = 0,

@@ -14,6 +14,7 @@ extension SceneProfile {
         [0, 0.16], [0.04, 0.5], [0.16, 0.74], [0.3, 0.91], [0.46, 0.98],
         [0.65, 1], [0.76, 0.97], [0.87, 0.85], [0.95, 0.59], [1, 0.14],
     ])
+    static let faceSize: V3 = [0.289, 0.362, 0.345]
     static let hair = SceneProfile([
         [0, 0.59], [0.1, 0.88], [0.28, 0.99], [0.48, 1], [0.72, 0.89], [0.9, 0.62], [1, 0.14],
     ])
@@ -366,9 +367,13 @@ extension SceneDrawing {
     }
 
     mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false,
-                       grayHair: Bool = false, customExpression: Bool = false) {
+                       grayHair: Bool = false, customExpression: Bool = false, onePiece: Bool = false) {
         func point(_ offset: V3) -> V3 { head + look.act(offset) }
-        turned(head, [0.289, 0.362, 0.345], .face, .skin, rotation: look)
+        if onePiece {
+            wholeFace(head, rotation: look)
+        } else {
+            turned(head, SceneProfile.faceSize, .face, .skin, rotation: look)
+        }
         let hair: SceneTint = grayHair ? .grayHair : (tiedHair ? .leather : .ink)
         let tilt = look * simd_quatf(angle: -0.62, axis: [1, 0, 0])
         turned(point([0, 0.078, -0.04]), [0.307, 0.251, 0.363], .hair, hair, rotation: tilt)
@@ -396,14 +401,17 @@ extension SceneDrawing {
                     draw.ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
                 }
             }
-            ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look)
+            if !onePiece { ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look) }
         }
-        let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])
-        ball(point([0, -0.006, 0.165]), [0.032, 0.079, 0.041], .skin, rotation: bridge)
-        ball(point([0, -0.033, 0.174]), [0.048, 0.034, 0.046], .skin, rotation: look)
+        if !onePiece {
+            let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])
+            ball(point([0, -0.006, 0.165]), [0.032, 0.079, 0.041], .skin, rotation: bridge)
+            ball(point([0, -0.033, 0.174]), [0.048, 0.034, 0.046], .skin, rotation: look)
+        }
         if !customExpression {
-            ball(point([0, -0.077, 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
+            ball(point([0, -0.077, onePiece ? 0.155 : 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
         }
+        if onePiece { return }
         ball(point([0, -0.123, 0.101]), [0.124, 0.08, 0.08], .skin, rotation: look)
     }
 
