@@ -2313,35 +2313,38 @@
    "phrase": "Zwangsreise"
   },
   "en": {
-   "names": "airport",
+   "names": "forcedtravel takenabroad",
    "phrase": "forced travel"
   },
   "es": {
-   "names": "aeropuerto",
+   "names": "viajeforzado",
    "phrase": "viaje forzado"
   },
   "fr": {
-   "names": "aéroport",
+   "names": "voyageforcé",
    "phrase": "voyage forcé"
   },
   "it": {
-   "names": "aeroporto",
+   "names": "miportanovia",
    "phrase": "viaggio forzato"
   },
   "ka": {
-   "names": "აეროპორტი",
+   "names": "ძალითმიჰყავთ",
    "phrase": "იძულებითი მგზავრობა"
   },
   "pl": {
-   "names": "lotnisko",
+   "names": "wywożąmnie",
    "phrase": "przymusowy wyjazd"
   },
   "ru": {
-   "names": "аэропорт увозят",
-   "phrase": "увозят против воли"
+   "names": "увозятзаграницу",
+   "phrase": "увозят против воли",
+   "exact": [
+    "аэропорт увозят"
+   ]
   },
   "uk": {
-   "names": "аеропорт",
+   "names": "вивозятьзакордон",
    "phrase": "примусова поїздка"
   }
  },
@@ -4511,7 +4514,10 @@
   },
   "en": {
    "names": "bleeding bleed blood tourniquet stab stabbed wound",
-   "terms": "knife"
+   "terms": "knife",
+   "exact": [
+    "my husband hit me and i am bleeding"
+   ]
   },
   "es": {
    "names": "hemorragia sangrado sangra sangre torniquete pérdida apuñalado puñalada herida",
