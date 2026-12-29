@@ -1,0 +1,89 @@
+{
+  "content": "7f43ea88a8128ac1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28cbc76fbd2f4f2b",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (hours, L207–214): Both languages defer reporting a missing adult whose safety is in doubt until after reunification steps. Make clear that police can be contacted immediately, even without evidence of imminent danger.",
+          "resolution": "Moved prompt police reporting for a missing adult whose safety is in doubt to the first step."
+        },
+        {
+          "text": "Step 3 (ut, L164–166): Neither language explicitly tells each person to report whether they are safe. Listing companions and people needing help does not establish the sender’s safety.",
+          "resolution": "Each person now states whether they are safe."
+        },
+        {
+          "text": "Step 3 (ut, L164–166): Russian omits the requirement to use the prearranged contact. An acquaintance outside the area may not be the person designated to coordinate family updates.",
+          "resolution": "The Russian text now specifies the person who agreed in advance to relay family news."
+        },
+        {
+          "text": "Step 5 (ca, ut, L193–195): Both languages mention the backup meeting point only for a closed area. The sources also provide for using the outside-area point when returning home is unsafe or evacuation is required.",
+          "resolution": "The backup point applies during evacuation or whenever return is unsafe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17d90fbd573ca454",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17d90fbd573ca454",
+      "findings": [
+        {
+          "text": "Step 1 (ut, When to Call 911): Both languages direct users in immediate danger to call without stating that anyone who must evacuate should first reach safety. Make that priority explicit so the call does not delay escape.",
+          "resolution": "Added getting to safety first if evacuation is necessary so the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17d90fbd573ca454",
+      "findings": [
+        {
+          "text": "Step 1 (ut): Advises calling emergency services in immediate danger without saying to get to safety first if you need to evacuate (ut 'When to Call 911' says to get to safety first, then call; compare no-communication step 1).",
+          "resolution": "The revised first step now directs a person who must evacuate to reach safety first."
+        },
+        {
+          "text": "Steps 1, 6 (found): Directs calling/contacting police for a missing person, but omits informing police once a reported person is found so they can confirm safety and stop searching (found 'Tell the police').",
+          "resolution": "The final step now directs anyone who reported a disappearance to notify police as soon as the person is found. Added the Police.uk instructions on notifying police."
+        },
+        {
+          "text": "Step 2 (ut) & Step 5 (ca, ut): In Step 2, RU 'где мог остаться человек' narrows EN 'where the person may be', and cited ut 'What to do during the call' covers giving your own location rather than a missing person's possible location. In Step 5, RU drops 'agreed' for the backup meeting point ('запасную точку') and narrows 'travel' to 'идти' (walk/go); in Steps 3 and 6, RU 'передавать вести семье из другого района' is slightly ambiguous about who is outside the area.",
+          "resolution": "The guide asks for the likely location of a person left behind so rescuers can help. Both versions refer to the family meeting plan, the backup outside the area and the person who agreed to pass on news. Neither tells the user to pick a new point."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33c9e4a457622228",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f43ea88a8128ac1",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
