@@ -1,13 +1,39 @@
 # Models
 
-The app downloads two kinds of models as [packages](PACKAGES.md): five packages for [speech recognition](SPEECH.md#package) and one language model for [answers](ANSWERS.md#model-package). The owner selected Hugging Face as the server for them on 28 December 2026.
+The app downloads two kinds of models as [packages](PACKAGES.md): five packages for [speech recognition](SPEECH.md#package) and four language models for [answers](ANSWERS.md#model-package). The owner selected Hugging Face as the server for them on 28 December 2026.
 
 | Package | Content | Download |
 | --- | --- | --- |
 | `speech.en-ru-uk`, `speech.ka-hy`, `speech.fr-de`, `speech.en-es-it-pt`, `speech.pl-cs-sk` | TinyASR and Silero VAD | 39 to 43 MB each |
 | `model.gemma-4-e2b` | `gemma-4-E2B-it.litertlm` as `model.litertlm`, Apache-2.0 | 2.48 GB |
+| `model.bonsai-8b` | [Ternary Bonsai 8B](https://huggingface.co/prism-ml/Ternary-Bonsai-8B-mlx-2bit), 2 bits, Apache-2.0 | 2.32 GB |
+| `model.bonsai-27b` | [Bonsai 27B](https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit), 1 bit, Apache-2.0 | 5.15 GB |
+| `model.lfm3-omni-2b` | [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-8bit), 8 bits, LFM Open License v1.0 | 2.73 GB |
 
-The app runs the language model with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. A release hides the answers, so it does not offer the language model. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
+The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. A release hides the answers, so it does not offer a language model. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
+
+## Models in the MLX format
+
+[MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published. Do not publish them before a release shows the answers.
+
+The table shows a test of 29 December 2026 on an iPhone 17 Pro Max with 12 GB and iOS 27.2.1. A small test app with the same package ran the models, because Luchina needs iOS 27.3. The models did not run in Luchina on an iPhone. The speed includes the time to read the question.
+
+| Model | Start | Highest memory of the app | Text of about 200 words |
+| --- | --- | --- | --- |
+| Bonsai 8B | 1.7 s | 3.2 GB | 1,520 characters in 11 s |
+| Bonsai 27B | 2.1 s | 5.5 GB | 1,021 characters in 33 s |
+| LFM3-Omni-2B | 1.2 s | 2.7 GB | 934 characters in 5 s |
+
+- Without the permission `com.apple.developer.kernel.increased-memory-limit`, iOS gave the test app 3.4 GB on this iPhone. With it, the app got 6.1 GB. Bonsai 27B needs the permission, so [Luchina.entitlements](../Luchina/Luchina.entitlements) has it. The App ID in the developer account must have the same capability.
+- The value `memory` is 12 GB for Bonsai 27B. The value 8 GB for the other two models is an estimate, because no iPhone with 8 GB ran them.
+- LFM3-Omni can also use images and sound. The app uses only its text part. The package still has the weights of the other parts, about 0.9 GB, because the app gets the original file. The license does not permit commercial use by a company with a revenue of 10 million US dollars or more.
+- MLX does not run in the iOS simulator, so the app refuses these models there. A Mac can test a model folder:
+
+    ```sh
+    cd Packages/MLXLibrary && TEST_RUNNER_MLX_MODEL=<folder> xcodebuild test -scheme MLXLibrary -destination 'platform=macOS,arch=arm64'
+    ```
+
+MiniCPM5-15B-A2.5B is not in the app. Its [MLX version](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX) has 9.2 GB of weights, and MLX keeps all of them in the memory. An iPhone with 12 GB does not give an app so much. The library also does not know this architecture. The [authors](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md) use a different file of 6.8 GB on an iPhone, with their own app that reads parts of the model from the storage. This needs a third library.
 
 ## Server
 
@@ -51,6 +77,8 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     tail -n +5 scripts/licenses/silero-vad.txt > <output>/licenses/MIT-silero-vad.txt
     cp Core/vendor/tinyasr/LICENSE <output>/licenses/GPL-3.0.txt
     ```
+
+    The packages in the MLX format contain their own license files.
 
 6. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have.
 

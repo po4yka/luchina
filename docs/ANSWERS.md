@@ -55,7 +55,7 @@ A missed emergency is worse than a false one, and the passages are below the urg
 The app uses this order in these places:
 
 - The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
-- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. The sets of questions gave these limits: a higher one missed more emergencies.
+- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. A question about a price never gets the mark from a phrase: “How much does it cost to take a car on the ferry?” The sets of questions gave these limits: a higher one missed more emergencies.
 - The first guide for an urgent question, if no guide is certainly about the text.
 - The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
 - The links below "No answer found". A guide needs a value of at least 0.35. The project's own small set gave this limit. A language without phrases has no links.
@@ -95,6 +95,8 @@ A model is a package of type `model` with the format of [Packages](PACKAGES.md).
 [AnswerModelHost](../Luchina/Features/Answers/AnswerModel.swift) opens the model for an answer. It stops the work and frees the memory in low power mode, at a serious or critical temperature, in the background, after a memory warning, and when the user leaves the screen.
 
 [GemmaModel](../Luchina/Features/Answers/GemmaModel.swift) runs the file `model.litertlm` with LiteRT-LM on the processor. The graphics chip is faster, but needs more than twice the memory. The input and the output together have at most 4096 tokens. If a text reaches this limit, the app shows an error and not the incomplete text. The library writes its cache into the folder `Cache` of the installed version, so the removal of the package also removes the cache. With Gemma, the cache has 788 MB in addition to the 2.48 GB of the model. In the simulator on a Mac, the first start needed 5 to 7 seconds and a start with the cache 0.2 seconds. The app used about 400 MB with the model and returned to the earlier value after the model closed. The native log of the library is off, because it could contain a text of the user. The Swift files of the library log only error descriptions. The file of the library that can download models is not in the app.
+
+The app can also use models in the [MLX format](MODELS.md#models-in-the-mlx-format). If several models are installed, the answers use Gemma. The user can select a different model on the screen of its package. In a test, each model answered a question from a short and a long passage correctly. This is not an evaluation of the answers.
 
 The screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
 
@@ -171,13 +173,13 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 28 December 2026 with all guides visible. The later weather revision moves the tornado question to urgent questions and adds a question about a double rainbow to the refusal set. These historical measurements do not cover that revision.
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 29 December 2026 with all guides visible. The new guides made the English useful answers worse: 33 of 59 before them.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
-| Urgent, marked as urgent | 13 of 13 | 13 of 13 |
-| Useful answer in the first three | 33 of 59 | 37 of 58 |
-| Correct refusal | 18 of 20 | 19 of 20 |
+| Urgent, marked as urgent | 14 of 14 | 14 of 14 |
+| Useful answer in the first three | 27 of 59 | 37 of 58 |
+| Correct refusal | 18 of 20 | 18 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
 The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. In the three errors, the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of a hotel room.

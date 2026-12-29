@@ -38,6 +38,8 @@ pub(crate) const STOP: &[&str] = &[
     "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sich sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
     // Georgian
     "da ar ra rogor ras tu aris aks",
+    // "Me" and "can" in the other languages. The names of a guide can have a complete phrase with them.
+    "меня мене может могу можем можешь може можу mich mir dich uns kann können mnie nas może mogę peux peut puede puedo riesco riesce può posso",
     // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
     "high hohe hoher hohes haute alta alto высокая высокий висока wysoka very much more severe strong heavy heavily suddenly has had очень сильно сильный сильная сильное сейчас срочно много дуже сильна сильний сильне зараз терміново багато",
     "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
@@ -46,7 +48,7 @@ pub(crate) const STOP: &[&str] = &[
 /// Who needs help. Such a word only helps an entry that also has another word of the query: "nonna caduta" is a fall, but "nonna infarto" is not. And "mon mari" does not find "raz-de-marée".
 /// They are spellings and not keys: "Vater" and "water" have one key, and also "друг" and "drug". A child is not here, because a child needs other guides.
 const PEOPLE: &str = "husbands wifes mother mothers mom moms mum mums mommy father fathers dad dads daddy brother brothers sister sisters grandmother grandmothers grandma grandmas granny grandfather grandfathers grandpa grandpas friend friends boyfriend girlfriend partners neighbour neighbours neighbor neighbors colleague colleagues coworker man mans woman womans aunt uncle \
-мама мамы маме маму мать матери папа папы папе папу отец отца отцу брат брата брату сестра сестры сестре сестру бабушка бабушки бабушке бабушку бабуля дедушка дедушки дедушке дедушку дед деда деду друг друга другу подруга подруги подруге подругу сосед соседа соседу соседка соседки соседке соседку коллега коллеги коллеге коллегу мужчина мужчины мужчине мужчину женщина женщины женщине женщину дядя дяди дяде дядю тетя тети тете тетю мой моя моего моему моей мою \
+мама мамы маме маму мать матери папа папы папе папу отец отца отцу брат брата брату сестра сестры сестре сестру бабушка бабушки бабушке бабушку бабуля дедушка дедушки дедушке дедушку дед деда деду друг друга другу подруга подруги подруге подругу сосед соседа соседу соседка соседки соседке соседку коллега коллеги коллеге коллегу парень парня парню мужчина мужчины мужчине мужчину женщина женщины женщине женщину дядя дяди дяде дядю тетя тети тете тетю мой моя моего моему моей мою \
 мами мамі матір батько батька батьку батькові тато тата тату татові братові сестри сестрі бабуся бабусі бабусю дідусь дідуся дідусю дідусеві дід діда другові подрузі сусід сусіда сусіду сусідові сусідка сусідки сусідці сусідку колега колеги колезі колегу жінка жінки жінці жінку дядько дядька тітка тітки тітці тітку мій мого моєму моєї моїй \
 mannes mutter mama vater papa bruder schwester großmutter oma großvater opa freund freundes freundin nachbar nachbarn nachbarin kollege kollegen kollegin tante onkel meine meinem meinen meiner meines \
 mère maman père frère sœur soeur grand mamie papi ami amie copain copine compagnon compagne voisin voisine collègue homme oncle mes \
@@ -436,7 +438,7 @@ const EVERYDAY: [&str; 11] = [
     "keine kaltes after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
     "kitchen pan frying cooking oil кухня кухни кухне кухню сковорода сковороду масло кухні сковороди олія олію küche pfanne öl cuisine poêle huile cocina sartén aceite cucina padella olio kuchnia kuchni kuchnię patelnia patelnię olej სამზარეულო სამზარეულოში სამზარეულოსთვის ტაფა ზეთი",
     "house home building дом дома доме дому здание здания здании будинок будинку будинки будівля будівлі haus hause gebäude maison bâtiment casa edificio dom domu budynek budynku სახლი სახლში სახლის შენობა შენობის",
-    "car машина машины машине машину автомобиль автомобиля машини машині авто auto wagen voiture coche macchina samochód samochodu samochodem samochodzie მანქანა მანქანის მანქანით",
+    "car машина машины машине машину автомобиль автомобиля машини машині авто auto wagen voiture coche macchina samochód samochodu samochodem samochodzie მანქანა მანქანის მანქანით ferry ship паром парома пароме паромом судно корабль пором порома поромі поромом fähre schiff ferri navire barco traghetto nave prom promu promem statek ბორანი გემი",
     "water вода воды воде воду води воді wasser eau l'eau agua acqua l'acqua nell'acqua woda wody wodę wodzie წყალი წყლის წყალში",
     "power electricity electric line wire cable электричество электричества электричеством линия линии провод провода електрика електрику електрики лінія лінії дріт strom stromleitung leitung électricité l'électricité d'électricité électrique ligne câble electricidad eléctrica línea cable elettricità elettrica linea cavo prąd prądu linia linii kabel დენი დენის ხაზი ხაზის",
     "battery lithium phone charge charger телефон телефона зарядить зарядка зарядити заряджання handy telefon laden aufladen téléphone recharger charger móvil teléfono cargar telefono ricaricare caricare telefonu naładować ładowarka ტელეფონი დავტენო დატენვა батарея батареи батарею батарейка батарейку батарейки аккумулятор аккумулятора батарейки акумулятор акумулятора batterie batterien akku pile batería pila batteria bateria baterii baterię akumulator akumulatora ბატარეა ელემენტი აკუმულატორი",
@@ -997,7 +999,12 @@ impl Card {
                 let vowel = |w: &[char]| "aeiou".contains(w[4]);
                 word.len() == 5 && w.len() == 5 && word[..4] == w[..4] && vowel(word) != vowel(w)
             };
-            let text = self.text.iter().filter(|w| !other(w.as_slice()));
+            // More letters must agree than in a name: "recette" is not "recede".
+            let far = |w: &[char]| {
+                let common = word.iter().zip(w).take_while(|(a, b)| a == b).count();
+                !(typing && w.starts_with(word)) && common * 4 < word.len().max(w.len()) * 3
+            };
+            let text = self.text.iter().filter(|w| !other(w) && !far(w));
             text.map(|w| quality(word, w, typing, false))
                 .fold(0., f32::max)
                 * TEXT
@@ -1295,6 +1302,10 @@ impl SearchIndex {
         let mut in_title = vec![0; self.cards.len()];
         let mut has_topic = vec![false; self.cards.len()];
         let (mut total, mut known) = (0., 0);
+        // Also the words that no entry has: "concert tickets" is not about tickets for evacuation.
+        let asked = terms.len();
+        let mut matched = vec![0; self.cards.len()];
+        let mut is_named = vec![false; self.cards.len()];
         for (word, meaning, rank) in terms {
             let is_related = rank > subject_rank;
             if is_related && rank == Rank::Spouse {
@@ -1306,8 +1317,8 @@ impl SearchIndex {
                 .zip(&has_topic)
                 .map(|(card, &has_topic)| {
                     let found = find(card, word, meaning, rank);
-                    // Without a spelling error, and not in the text of a step.
-                    if is_related && !(has_topic && found.subject >= 1.) {
+                    // Without a spelling error, and not in the text of a step. The call has the words of all urgent guides, so a person tells nothing about it.
+                    if is_related && (card.general || !has_topic || found.subject < 1.) {
                         return Match::default();
                     }
                     found
@@ -1329,6 +1340,8 @@ impl SearchIndex {
                 found[index] += if m.score > 0. { weight } else { 0. };
                 in_title[index] += usize::from(m.is_title);
                 has_topic[index] |= !is_person && m.subject > 0.;
+                matched[index] += usize::from(m.score > 0.);
+                is_named[index] |= m.subject > 0.;
             }
         }
         // The complete query is the title.
@@ -1355,8 +1368,10 @@ impl SearchIndex {
                 } else {
                     2
                 };
-                // Another entry must have more than half of the known words.
-                (is_urgent || found[index] > total * 0.5).then_some((level, score[index], index))
+                // Another entry must have more than half of the known words. If only the text of its steps has them, it must have more than half of all words.
+                let is_near =
+                    found[index] > total * 0.5 && (is_named[index] || matched[index] * 2 > asked);
+                (is_urgent || is_near).then_some((level, score[index], index))
             })
             .collect();
         hits.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.total_cmp(&a.1)).then(a.2.cmp(&b.2)));
@@ -1997,6 +2012,35 @@ mod tests {
         let blood = entry("blood", "Сильное кровотечение", "кровотечение", true);
         let index = SearchIndex::new(vec![rip, blood]);
         assert_eq!(index.search("большое кровотечение")[0], "blood");
+    }
+
+    #[test]
+    fn a_pronoun_in_a_name_and_an_unknown_word_select_no_guide() {
+        let index = SearchIndex::new(vec![
+            entry("avalanche-caught", "mnie porwała lawina", "", true),
+            entry("violence", "bije pobił", "", true),
+            SearchEntry {
+                text: "Keep the tickets for the bus and wait until the water recedes".into(),
+                ..entry("evacuation", "evacuation", "", false)
+            },
+        ]);
+        assert_eq!(index.search("mąż mnie bije")[0], "violence");
+        // Only one of the two words is in the text.
+        assert!(index.search("concert tickets").is_empty());
+        assert_eq!(index.search("bus tickets"), ["evacuation"]);
+        assert!(index.search("recette ").is_empty());
+    }
+
+    #[test]
+    fn a_person_does_not_put_the_call_first() {
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                general: true,
+                ..entry("call", "call", "fell mum", true)
+            },
+            entry("older-fall", "fell", "", false),
+        ]);
+        assert_eq!(index.search("mum fell")[0], index.search("fell")[0]);
     }
 
     #[test]
