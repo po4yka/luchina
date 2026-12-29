@@ -1,5 +1,5 @@
 {
-  "content": "93db62defb4550af",
+  "content": "e8e5f6ee8bf92190",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,7 +14,7 @@
         },
         {
           "text": "Step 1, both, high: The card omits the warning against fighting the fire yourself. The Home Office says to leave this to professionals, while Fire Kills allows an exception only for a very small fire with a clear escape route. Home Office, What to do if there is a fire, says not to tackle fires. Fire Kills, If you discover a fire, permits it only for a very small fire with a clear way out. Step 2 keeps Fire Kills and sends a burning battery to its own card.",
-          "resolution": null
+          "resolution": "Corrected. The sources differ: the Home Office says not to tackle fires, Fire Kills allows it for a very small fire with a clear escape route. Step 2 starts with “Do not fight the fire”, keeps only that narrow exception and now adds that a reader who is not sure must get out."
         },
         {
           "text": "Step 1, both, low: The card does not warn that some children may sleep through a smoke alarm. A reader getting everyone out could assume that the alarm has already awakened them.",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 4, both, medium: The absolute ban on using a lift agrees with Fire Kills but omits the USFA exception when the fire department directs residents to use it. USFA, High-rise residents, permits a lift when the fire department directs it. Fire Kills says never use a lift. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "No change. Fire Kills says never to use a lift in a fire, and the Home Office says to avoid lifts. The US Fire Administration exception applies only when the fire department on site directs residents to a lift; a general card must not invite a person to judge this, and an order from firefighters does not need a card step."
         },
         {
           "text": "Step 4, both, medium: The high-rise escape instructions omit the warning to avoid balconies during a fire.",
@@ -143,11 +143,11 @@
         },
         {
           "text": "Step 2, both, high: The exception allowing people to tackle a very small fire with a clear escape route follows Fire Kills, but the Home Office instructs people to leave firefighting to professionals. The card gives untrained readers the more permissive advice without explaining this conflict. Same decision as before and of the owner (choice 4): Fire Kills permits it for a very small fire with a clear way out, Home Office does not. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "Corrected. The sources differ: the Home Office says not to tackle fires, Fire Kills allows it for a very small fire with a clear escape route. Step 2 starts with “Do not fight the fire”, keeps only that narrow exception and now adds that a reader who is not sure must get out."
         },
         {
           "text": "Step 5, both, medium: The absolute prohibition on using a lift follows Fire Kills but omits the US Fire Administration's exception when the fire department directs residents to use one. Readers could interpret the card as requiring them to disregard that direction. Same decision as before: USFA permits a lift when the fire department directs it, Fire Kills says never. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "No change. Fire Kills says never to use a lift in a fire, and the Home Office says to avoid lifts. The US Fire Administration exception applies only when the fire department on site directs residents to a lift; a general card must not invite a person to judge this, and an order from firefighters does not need a card step."
         },
         {
           "text": "Step 2, 6, 7, 8, 10, both, 5 high, 6 medium, 3 low: The call, the unknown location, the trapped case, burning clothes, burns and first aid details are in other steps or in the linked cards.",
@@ -212,7 +212,7 @@
         },
         {
           "text": "Step 4, both, low: The absolute prohibition on lifts agrees with Fire Kills but omits the US Fire Administration exception when the fire department directs residents to use one. The sources differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
-          "resolution": null
+          "resolution": "No change. Fire Kills says never to use a lift in a fire, and the Home Office says to avoid lifts. The US Fire Administration exception applies only when the fire department on site directs residents to a lift; a general card must not invite a person to judge this, and an order from firefighters does not need a card step."
         },
         {
           "text": "Step 4, ru, 2 low: Russian wording of the lift and the fire alarm.",
@@ -265,7 +265,7 @@
         },
         {
           "text": "Step 4, both, medium: The absolute ban on lifts omits the USFA exception when the fire department directs residents to use one. Fire Kills supports the absolute ban, so the passages differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
-          "resolution": null
+          "resolution": "No change. Fire Kills says never to use a lift in a fire, and the Home Office says to avoid lifts. The US Fire Administration exception applies only when the fire department on site directs residents to a lift; a general card must not invite a person to judge this, and an order from firefighters does not need a card step."
         },
         {
           "text": "Step 5, both, high: The instruction to block gaps does not mention ventilation openings. Ready.gov explicitly says to cover vents as well as cracks around doors to keep smoke out.",
@@ -324,6 +324,47 @@
         {
           "text": "Step 2, both, low: Uncertain: the step permits fighting a very small fire but does not say to leave if it grows or does not go out at once. A reader whose fire is not in a pan may keep trying while the escape time runs out.",
           "resolution": "No change, left out on purpose. The step permits only a very small fire, and in doubt the reader leaves."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e8e5f6ee8bf92190",
+      "findings": [
+        {
+          "text": "Step 1, low: The Russian text says children may not wake from the smoke detector instead of from its alarm sound.",
+          "resolution": "No change. The sentence that follows speaks of the signal, and the action, to wake sleepers, is clear."
+        },
+        {
+          "text": "Step 2, high: The small-fire exception reads as a general permission, and pan fire warnings are missing.",
+          "resolution": "No change. The exception is limited to a very small fire with a clear way out, with \"if not sure, get out\". The card \"Kitchen fire\", named in step 2, says not to move or lean over the pan and not to use an extinguisher on oil."
+        },
+        {
+          "text": "Step 2, medium: All batteries are sent to the lithium battery card.",
+          "resolution": "No change. That card says to get everyone out and not to fight the fire, which is safe for a fire of any battery."
+        },
+        {
+          "text": "Step 4, medium: \"Never the lift\" omits the exception when the fire service directs it.",
+          "resolution": "No change. The simple rule follows the UK guidance and is safer for a person who acts alone."
+        },
+        {
+          "text": "Step 5, high: Details for a blocked way out (phone, door gap, vents, window signal) are missing or left to another card.",
+          "resolution": "No change. Step 5 gives the urgent actions and names the card \"Trapped by a fire\", which has the rest."
+        },
+        {
+          "text": "Step 7, medium: A meeting point and a head count are missing.",
+          "resolution": "No change. Step 7 says to stay out and to tell the firefighters at once if someone is missing."
+        },
+        {
+          "text": "Step 8, high: Clothes on fire comes after leaving the building, so a reader can go on with burning clothes; the English text does not say hands; there is no option for a person who cannot roll.",
+          "resolution": "No change. Step 8 applies at any moment and starts with \"do not run: drop\". It names the card \"Clothes on fire\", which covers the hands and a person who cannot roll. Steps are not renumbered."
+        },
+        {
+          "text": "Step 9, high: For an unconscious breathing person only another card is named; calling, the injury exception and dispatcher instructions are missing.",
+          "resolution": "No change. The card \"Unconscious but breathing\" says in step 2 to call at once and follow the operator, and in step 3 how to act if an injury is possible."
         }
       ]
     }

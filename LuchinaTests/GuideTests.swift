@@ -12,21 +12,17 @@ private func object(_ id: String) throws -> [String: Any] {
     return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
 }
 
-private func check(_ vendor: String, content: String, resolution: Any = "Fixed") -> [String: Any] {
-    ["vendor": vendor, "content": content, "findings": [["text": "Test", "resolution": resolution]]]
-}
-
-private func approved(_ id: String) throws -> Bool {
-    let review = try JSONDecoder().decode(GuideReview.self, from: #require(GuideLibrary.bundledReviews[id]))
-    return try review.approves(GuideReview.content(#require(GuideLibrary.bundledFiles[id])))
+private func recordedContent(_ data: Data) throws -> String {
+    struct Record: Decodable { let content: String }
+    return try JSONDecoder().decode(Record.self, from: data).content
 }
 
 /// `scripts/verify-guides.py` calculates the recorded code from the source files. The app must calculate the same code.
 @Test func `the app and the verifier use the same content code`() throws {
-    #expect(Set(GuideLibrary.bundledReviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
-    for (id, data) in GuideLibrary.bundledReviews {
-        let review = try JSONDecoder().decode(GuideReview.self, from: data)
-        #expect(try review.content == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
+    let reviews = GuideLibrary.read("Guides/Reviews")
+    #expect(Set(reviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
+    for (id, data) in reviews {
+        #expect(try recordedContent(data) == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
     }
     let text = String(decoding: GuideReview.interface, as: UTF8.self)
     for language in AppLanguage.allCases {
@@ -46,22 +42,21 @@ private func approved(_ id: String) throws -> Bool {
     #expect(GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals).guides.isEmpty)
 }
 
-/// The expected state comes from the data. An approval by the owner needs no change here.
 @Test(arguments: AppLanguage.allCases)
-func `a guide without the decision of the owner stays hidden`(language: AppLanguage) throws {
+func `every guide is in the list and in the search unless its version is withdrawn`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
     // One index for all texts. A new index for each text took more than two minutes.
     let search = GuideSearch(app)
+    let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
-        // Each call reads all guides and reviews.
-        let isApproved = try approved(id) && !GuideLibrary.bundled.suspended.contains(id)
-        #expect(shown.contains(id) == isApproved, "\(id)")
-        let hidden = Guide(guide, app.guides.language)
-        for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(search.find(text).contains { $0.id == id } == isApproved, "\(id)")
+        let isCurrent = !withdrawn.contains(id, guide.version)
+        #expect(shown.contains(id) == isCurrent, "\(id)")
+        let item = Guide(guide, app.guides.language)
+        for text in [item.title, item.keywords] + item.steps.map(\.text) {
+            #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
@@ -78,48 +73,6 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     let first = try file("a")
     #expect(try GuideDocument.load(first, id: "burns").steps[0].illustration?.name == "cooling")
     #expect(try GuideReview.content(first) != GuideReview.content(file("b")))
-}
-
-@Test func `only a complete review and a decision for this content show a guide`() throws {
-    let file = try #require(GuideLibrary.bundledFiles["cpr-adult"])
-    let code = GuideReview.content(file)
-    func visible(_ checks: [[String: Any]], _ decision: Any, file: Data = file) throws -> Bool {
-        let review = try JSONSerialization.data(withJSONObject: ["content": code, "checks": checks, "decision": decision])
-        let library = GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": review], withdrawals: noWithdrawals)
-        let app = AppLocale(language: .english, region: "001")
-        let found = !Guide.matching("chest compressions", in: app, library: library).isEmpty
-        #expect(found == Guide.catalog(app, library: library).contains { $0.id == "cpr-adult" })
-        return found
-    }
-    func decision(_ result: String = "approved", by: String = "owner", content: String? = nil) -> [String: Any] {
-        ["result": result, "by": by, "content": content ?? code]
-    }
-    let both = [check("Anthropic", content: code), check("OpenAI", content: code)]
-    #expect(try visible(both, decision()))
-    #expect(try !visible(both, NSNull()))
-    #expect(try !visible([], decision()))
-    #expect(try !visible([both[0], both[0]], decision()))
-    // One vendor with two spellings.
-    #expect(try !visible([both[1], check("openai", content: code)], decision()))
-    #expect(try !visible([both[0], check("OpenAI", content: "an earlier text")], decision()))
-    #expect(try !visible([both[0], check("OpenAI", content: code, resolution: NSNull())], decision()))
-    #expect(try !visible(both + [check("Google", content: "an earlier text", resolution: " ")], decision()))
-    #expect(try !visible(both, decision(content: "an earlier text")))
-    #expect(try !visible(both, decision("rejected")))
-    #expect(try !visible(both, decision(by: "model")))
-    // The text changed after the approval.
-    var changed = String(decoding: file, as: UTF8.self)
-    changed.replace("not more than", with: "maybe more than")
-    #expect(Data(changed.utf8) != file)
-    #expect(try !visible(both, decision(), file: Data(changed.utf8)))
-    // Changed interface text gives another code. A missing or damaged record hides the guide.
-    #expect(GuideReview.content(file, interface: GuideReview.interface + Data("x".utf8)) != code)
-    #expect(GuideLibrary(files: ["cpr-adult": file], withdrawals: noWithdrawals).guides.isEmpty)
-    #expect(GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": Data("{".utf8)], withdrawals: noWithdrawals).guides.isEmpty)
-    // Other guides do not share the exemption of the app guides.
-    var guide = try object("cpr-adult")
-    guide["medical"] = false
-    #expect(try !visible(both, NSNull(), file: JSONSerialization.data(withJSONObject: guide)))
 }
 
 @Test func `a guide is discreet only if its file says so`() throws {
@@ -160,16 +113,15 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
 
 @Test func `a withdrawn version is hidden and a later version is not`() throws {
     let files = GuideLibrary.bundledFiles
-    func ids(_ versions: String, showHidden: Bool = false) -> Set<String> {
+    func ids(_ versions: String) -> Set<String> {
         let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":\#(versions)}]}"#.utf8)
-        return Set(GuideLibrary(files: files, withdrawals: list, showHidden: showHidden).guides.map(\.id))
+        return Set(GuideLibrary(files: files, withdrawals: list).guides.map(\.id))
     }
     #expect(!ids("[2]").contains("meeting-point"))
-    #expect(!ids("[2]", showHidden: true).contains("meeting-point"))
     #expect(ids("[2]").contains("share-status"))
     #expect(ids("[3]").contains("meeting-point"))
     // An unreadable list must not show a guide that it can withdraw. The emergency call stays available.
-    let library = GuideLibrary(files: files, withdrawals: Data("{".utf8), showHidden: true)
+    let library = GuideLibrary(files: files, withdrawals: Data("{".utf8))
     #expect(library.guides.isEmpty)
     #expect(Guide.catalog(AppLocale(language: .russian, region: "GE"), library: library).map(\.id) == ["emergency-call"])
 }
@@ -187,14 +139,14 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
         var files = GuideLibrary.bundledFiles
         files["burns"] = Data(text.replacingOccurrences(of: old, with: new).utf8)
         files["broken"] = Data("{".utf8)
-        let ids = Set(GuideLibrary(files: files, withdrawals: noWithdrawals, showHidden: true).guides.map(\.id))
+        let ids = Set(GuideLibrary(files: files, withdrawals: noWithdrawals).guides.map(\.id))
         #expect(ids == Set(GuideLibrary.bundledFiles.keys).subtracting(["burns"]), "\(old) -> \(new)")
     }
 }
 
 @Test(arguments: [AppLanguage.english, .russian])
 func `urgent guides have a fixed order in the list`(language: AppLanguage) {
-    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals, showHidden: true)
+    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals)
     let app = AppLocale(language: language, region: "GE")
     let list = Guide.catalog(app, library: library).filter { $0.id != "emergency-call" }
     let urgent = list.prefix { $0.urgency == .immediate }.map(\.id)
@@ -645,7 +597,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
 }
 
 @Suite struct WeatherGuideTests {
-    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 
     @Test func groupsAndLinksUseOnlyVisibleGuides() throws {
         let ids = WeatherGuides.groups.flatMap(\.ids)
@@ -729,7 +681,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
 }
 
 @Suite struct FirstAidTests {
-    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 
     @Test func jumpsRespectAgeVersionAndBackHistory() throws {
         let guide = try #require(library.guides.first { $0.id == "recovery-position" })
@@ -752,21 +704,9 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         #expect(reader.destinations(in: unavailable, language: .russian).isEmpty)
         reader.step = 2
         let stale = GuideLibrary(files: ["recovery-position": try JSONSerialization.data(withJSONObject:
-            object("recovery-position").merging(["version": 3]) { _, new in new })], withdrawals: noWithdrawals, showHidden: true)
+            object("recovery-position").merging(["version": 3]) { _, new in new })], withdrawals: noWithdrawals)
         #expect(reader.destinations(in: stale, language: .russian).isEmpty)
     }
-
-    #if DEBUG
-    @Test func studiesMatchOnlyTheReviewedGuideAndStep() throws {
-        let document = try #require(library.guides.first { $0.id == "cpr-adult" })
-        let guide = Guide(document, .english)
-        #expect(VisualScene.reviewScene(for: guide, step: 3, in: library) == .adultHeel)
-        #expect(VisualScene.reviewScene(for: guide, step: document.steps.count, in: library) == nil)
-        let missing = GuideLibrary(files: [:], withdrawals: noWithdrawals)
-        #expect(VisualScene.reviewScene(for: guide, step: 3, in: missing) == nil)
-        #expect(VisualScene.guideScene(for: guide, step: 3, in: library) == nil)
-    }
-    #endif
 
     @Test func rhythmStopsDuringAEDAnalysisAndBreathsAlone() throws {
         for (id, steps) in [("cpr-adult", [10]), ("cpr-child", [13, 15])] {
@@ -783,14 +723,5 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             #expect(links.first { $0.guide.id == "cpr-child" }?.index == 6)
             #expect(links.first { $0.guide.id == "cpr-adult" }?.index == 3)
         }
-    }
-
-    @Test func suspendedGuidesKeepTheirDecisions() throws {
-        let live = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews, withdrawals: GuideLibrary.bundledWithdrawals)
-        for id in live.suspended {
-            #expect(try approved(id))
-            #expect(!live.guides.contains { $0.id == id })
-        }
-        #expect(library.suspended.isEmpty)
     }
 }

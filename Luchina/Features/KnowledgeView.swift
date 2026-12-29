@@ -229,7 +229,7 @@ struct KnowledgeView: View {
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
             EmergencyCall().id(Self.start)
-            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
+            if session?.urgent == false {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")
@@ -410,7 +410,7 @@ struct OpenGuide: Identifiable, Equatable {
     }
 
     func destinations(in library: GuideLibrary, language: AppLanguage) -> [(label: String, guide: Guide, index: Int)] {
-        guard !guide.discreet, !library.suspended.contains(guide.id),
+        guard !guide.discreet,
               !library.withdrawals.contains(guide.id, guide.version) else { return [] }
         let current = guide.steps[step]
         var results: [(label: String, guide: Guide, index: Int)] = []
@@ -513,7 +513,7 @@ struct GuideView: View {
     private var activeTimers: [OpenGuide.Countdown] {
         let library = GuideLibrary.bundled
         return place.timers.values.filter {
-            !library.withdrawals.contains($0.guide, $0.version) && !library.suspended.contains($0.guide)
+            !library.withdrawals.contains($0.guide, $0.version)
         }.sorted { $0.end < $1.end }
     }
     private var activeCountdown: OpenGuide.Countdown? { activeTimers.first }
@@ -526,7 +526,7 @@ struct GuideView: View {
     private var isWithdrawn: Bool {
         _ = PackageStore.shared.guideRevision
         let library = GuideLibrary.bundled
-        return library.suspended.contains(guide.id) || library.withdrawals.contains(guide.id, guide.version)
+        return library.withdrawals.contains(guide.id, guide.version)
     }
 
     init(guide: Guide) { self.init(place: OpenGuide(guide: guide)) }
@@ -751,12 +751,6 @@ struct GuideView: View {
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
                 }
-                #if DEBUG
-                if let study = VisualScene.reviewScene(for: guide, step: step, in: .bundled) {
-                    PreviewNotice(firstAid: study.firstAidStudy)
-                    VisualizationDisclosure(scene: study, guideLanguage: true)
-                }
-                #endif
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     if guide.medical {

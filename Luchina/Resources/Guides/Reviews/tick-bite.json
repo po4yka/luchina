@@ -1,5 +1,5 @@
 {
-  "content": "c496e3f534ad64c3",
+  "content": "162469415585344e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: The Moscow page prefers a clinician, allows gauze-wrapped fingers and rotates the tick; NHS says remove it yourself with a tool and pull upwards.",
-          "resolution": null
+          "resolution": "No change. Steps 2 and 3 keep the NHS method (fine-tipped tweezers or a tick tool, pull slowly upwards), which works without a clinician and does not delay removal. The Moscow page also allows self-removal; its wrapped fingers and rotation are a regional variant that the card does not need."
         },
         {
           "text": "Step 2, en, 1 low: 'Tick tool' is less precise than 'tick-removal tool'.",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 4, both, 2 high, 2 medium: The card says nothing about keeping the tick for testing, on which the Moscow prophylaxis depends.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says to save the tick in a closed container with damp cotton wool for a laboratory test, and not to delay the doctor for this, as the Rospotrebnadzor page describes."
         },
         {
           "text": "Step 4, both, 2 medium, 2 low: Step 4 omits hand washing, the name of the drug and reassurance.",
@@ -42,7 +42,7 @@
         },
         {
           "text": "Step 4, both, 2 high: The card sends people to a doctor without signs and gives no hour limit.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now gives the 96-hour limit for the protection after a bite, from the Rospotrebnadzor page. The visit without signs is kept on purpose: in an encephalitis region the protection cannot wait for signs."
         },
         {
           "text": "Step 4, both, 1 medium: 'Your region' can be read as the home region.",
@@ -201,6 +201,75 @@
         {
           "text": "Step 8, both, 1 low: The vaccine against tick-borne encephalitis for people who go to areas where it is common is not mentioned.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "de9b217cd57dfc05",
+      "findings": [
+        {
+          "text": "Step 1, medium: Palms and soles for colour change on dark skin are missing.",
+          "resolution": "No change. Step 1 also uses swelling, breathing and behaviour signs, which do not depend on skin colour."
+        },
+        {
+          "text": "Step 2, medium: No clean tool and no option without special tweezers.",
+          "resolution": "No change. Earlier checks kept the NHS method; the difference with the sources that allow fingers is recorded for the owner."
+        },
+        {
+          "text": "Step 3, medium: No even pull and nothing about remaining mouth parts.",
+          "resolution": "No change. The step says to pull slowly upwards, not to squeeze and to try not to leave the mouth in the skin."
+        },
+        {
+          "text": "Step 3, medium: No warning against heat, petroleum jelly or varnish.",
+          "resolution": "No change. The step gives one method only; the listed source passages used for removal give no such warning."
+        },
+        {
+          "text": "Step 4, high: The 96-hour limit is shown as a rule for all countries.",
+          "resolution": "Corrected. Step 4 now gives the limit for Russia; to contact a doctor as soon as possible stays for every place."
+        },
+        {
+          "text": "Step 4, high: A doctor is advised without symptoms only for encephalitis risk; other infections are omitted.",
+          "resolution": "No change. Step 5 sends the reader to a doctor for signs, and NHS asks for a GP for Lyme disease when there are symptoms."
+        },
+        {
+          "text": "Step 4, medium: Keeping the tick has no regional limit.",
+          "resolution": "No change. Keeping it stands inside the sentence about places with encephalitis, and the doctor must not be delayed for it."
+        },
+        {
+          "text": "Step 4, medium: Delivery and storage details of the tick are missing.",
+          "resolution": "No change. These are laboratory details; the doctor or laboratory gives them."
+        },
+        {
+          "text": "Step 4, medium: No hand washing and no check for other ticks after removal.",
+          "resolution": "No change. Step 4 cleans the bite and step 7 says to look for ticks."
+        },
+        {
+          "text": "Step 5, high: Some encephalitis signs and the second phase are missing.",
+          "resolution": "No change. Step 5 calls for the severe neurological signs whenever they appear, and asks for a doctor for fever and aches."
+        },
+        {
+          "text": "Step 5, medium: No time window for a risk area without a noticed bite and no ban on driving.",
+          "resolution": "No change. The wider urgent advice is the safer one, and step 5 says to call the emergency number for severe signs."
+        },
+        {
+          "text": "Step 5, medium: No help for a worse local reaction or infection.",
+          "resolution": "No change. The card is about allergy and tick infections; step 6 covers the rash."
+        },
+        {
+          "text": "Step 6, medium: Lyme disease seems to cover all signs; Lyme can have no rash.",
+          "resolution": "No change. Step 5 gives the emergency call first; step 6 only asks to tell the doctor about the bite and does not say that a rash must be present."
+        },
+        {
+          "text": "Step 7, low: Hidden places, shower and clothes check are missing.",
+          "resolution": "No change. Step 7 says to check clothes and skin; the rest is prevention detail."
+        },
+        {
+          "text": "Step 8, medium: Age limit for one repellent and the order with sunscreen are missing.",
+          "resolution": "No change. Step 8 says to use the repellent as its label says."
         }
       ]
     },

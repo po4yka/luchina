@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -17,8 +16,8 @@ import Testing
             #expect(feet.allSatisfy { abs($0.y - sole.z / 2 - 0.09) < 0.0001 })
         }
         func arms(_ parts: [Part]) -> [Float] {
-            parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == 0.202 ||
-                $0.shape == .turned(.forearm) && $0.size.x == 0.145 }.map { $0.size.y }
+            parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == AdultFigure.sleeve ||
+                $0.shape == .turned(.forearm) && $0.size.x == AdultFigure.forearmWidth }.map { $0.size.y }
         }
         let lengths = arms(start)
         try #require(lengths.count >= 4)
@@ -35,7 +34,7 @@ import Testing
             let parts = VisualScene.uprightSeat.drawing(at: Float(i) / 40).parts
             let pelvis = try #require(parts.first { $0.size == [0.515, 0.302, 0.368] })
             let seat = try #require(parts.first { $0.tint == .wood && $0.size.y == 0.098 })
-            let shoulders = try #require(parts.first { $0.size == [0.631, 0.773, 0.419] })
+            let shoulders = try #require(parts.first { $0.size == [AdultFigure.jacket, 0.773, 0.419] })
             let supportRadius = simd_length(pelvis.rotation.inverse.act([0, 1, 0]) * pelvis.size / 2)
             #expect(abs(pelvis.center.y - supportRadius - seat.center.y - 0.049) < 0.0001)
             let y = shoulders.rotation.act([0, 1, 0]).y
@@ -121,10 +120,10 @@ import Testing
                 if !alternate {
                     let arm = try #require(visible.last { $0.shape == .turned(.forearm) })
                     let hand = try #require(visible.last { $0.shape == .turned(.palm) })
-                    let upper = try #require(visible.last { $0.size == [0.631, 0.773, 0.419] })
-                    let elbow = try #require(visible.last { $0.size == V3(repeating: 0.152) })
+                    let upper = try #require(visible.last { $0.size == [AdultFigure.jacket, 0.773, 0.419] })
+                    let elbow = try #require(visible.last { $0.size == V3(repeating: AdultFigure.elbow) })
                     let offset = upper.rotation.inverse.act(elbow.center - upper.center)
-                    #expect(offset.x < -0.39)
+                    #expect(offset.x < -AdultFigure.jacket / 2 - 0.0745)
                     #expect(simd_dot(hand.rotation.act([0, 1, 0]), arm.rotation.act([0, 1, 0])) > 0.5)
                 }
                 if alternate { #expect(phones[0].center.y == 0.648) }
@@ -153,4 +152,3 @@ import Testing
         }
     }
 }
-#endif
