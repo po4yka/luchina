@@ -112,16 +112,16 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | seizure/3 | The helper stays on the knee pads. Check the clearance from the moving arms and mouth. | Limited movement for a clearance check only. |
 | seizure/6 | The helper stays in position during speech. The cup and food remain on the tray. | Full alertness is unknown. |
 | head-injury/8 | The cloth on the underside of the pack stays against the forehead until withdrawal. | Minor injury. No interval is shown. |
-| older-fall/3 | Follow the fingertips to the fold, then check release after the fabric settles. The floor still supports the person. | No lifting or decision about standing. |
+| older-fall/7 | Follow the fingertips to the fold, then check release after the fabric settles. The floor still supports the person. | No lifting or decision about standing. |
 | asthma-attack/1 | The pelvis stays on the seat. The shoulders move above the hips. Both palms rest on the thighs. | The helper does not pull on the arms. |
 | heart-attack/3 | Watch the helper look from face to chest and back. Compare the moving chest with the fixed chair. | Switch to no response and no visible chest movement. No diagnosis. |
 | poisoning/2 | Compare the pauses in speech and the independent chest movement. The container stays aside. | Switch to no response with continued chest movement. |
-| sudden-confusion/5 | Watch the hand indicate the speaker and then the place. The other hand stays on the thigh. | Two short phrases. The house represents the location. |
+| sudden-confusion/6 | Watch the hand indicate the speaker and then the place. The other hand stays on the thigh. | Two short phrases. The house represents the location. |
 | heatstroke/8 | The fingers surround the handle as the fan turns. Keep the seated person in view. | Cooling and observation only. No time limit or outcome. |
 | eye-injury/2 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
 | hygiene-without-water/6 | Trace the adult's gaze to the child's sliding palms. Check both feet on the raised support. | Bottle away from the mouth. No quantity or duration. |
 | extreme-cold/4 | The forearms carry the infant towards the adult. The head and trunk move together. | Last resort in severe cold. The adult remains awake. |
-| infant-feeding/1 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
+| infant-feeding/4 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
 | hypothermia/6 | Inspect the two figures under the cover. A cutaway keeps an inner layer in place. | Delayed help. The separate diagram marks the areas of interest. |
 | hypothermia/9 | The helper turns to speak, pauses and stays near the covered person. | Both seats and all four feet stay fixed. No automatic reply. |
 | car-in-snow/8 | The wraps rise over the passengers. Both lean towards the centre with pelvis and feet fixed. | Compare the clearance of the shins at the seat edge. |
@@ -169,9 +169,9 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | power-line-down/2 | Sliding feet | Check each short slide against the ground. The model shows only part of the distance. |
 | power-line-down/8 | Clear of the car | Only when exit is necessary. The door is open. Check that the body clears the car before both feet land together. |
 | power-line-down/9 | After landing | Follow the slides after landing. Both soles stay down. Only part of the route is shown. |
-| older-fall/2 | A pause after a fall | Only the mark moves. The model does not test for injury or show a decision to stand. |
-| older-fall/4 | From the floor to a support | Only for a person without injury who can get up. Follow the roll, then the transfer to palms, knees and fixed furniture. |
-| older-fall/5 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
+| older-fall/3 | A pause after a fall | Only the mark moves. The model does not test for injury or show a decision to stand. |
+| older-fall/8 | From the floor to a support | Only for a person without injury who can get up. Follow the roll, then the transfer to palms, knees and fixed furniture. |
+| older-fall/9 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
 | broken-bone/2 | Hip and groin | Check the hip and groin separately. The person does not stand or put weight on the injured leg. |
 | heart-attack/5 | Rest with support (hidden) | Compare the back and foot supports on the floor and on the chair. No transfer is shown. |
 | car-in-snow/9 | Movement in the seat | Check knee clearance and the bend at the elbows. The feet rise in turn. The hips stay on the seat. |
@@ -201,9 +201,9 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | cpr-child/8 | Two chest profiles | Compare both sections under load in the middle frame. The backs stay on the base. The fronts return to their own reference lines. No scale or tempo. |
 | head-injury/6 | Infant scalp | For an infant under one year, compare the swelling with the scalp outline. No one touches the head. |
 | hypothermia/3 | Infant posture | Follow the forearms towards the support. The head and back stay in place. |
-| child-dehydration/2 | A child’s eye sockets | Compare both eye contours on the child model. No contact with the face. |
-| child-fever/2 | A child’s breathing | Compare the chest with the fixed back. The movement gives no breathing rate. |
-| child-fever/7 | Clothes stay on | Check the head support and the gap between the clothed child and the supplies on the shelf. |
+| child-dehydration/7 | A child’s eye sockets | Compare both eye contours on the child model. No contact with the face. |
+| child-fever/1 | A child’s breathing | Compare the chest with the fixed back. The movement gives no breathing rate. |
+| child-fever/11 | Clothes stay on | Check the head support and the gap between the clothed child and the supplies on the shelf. |
 | tap-water-notice/5 | Sponge on the hand | For a boil water notice only. Check head support and sponge contact on the infant’s hand, away from the mouth. |
 
 #### Water and skin
@@ -256,7 +256,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
 | cook-without-power/5 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
-| infant-feeding/9 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
+| infant-feeding/16 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 
 #### Skin and dressings
 
@@ -297,7 +297,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | --- | --- | --- | --- |
 | flood-at-home/9 | After contact with floodwater | — | Follow the soap from the exposed wrist to both hands. The floodwater stays behind a partition. |
 | after-flood/12 | After cleanup | Swelling near a wound | Check the gap between the used tools and the wash. The separate skin example stays marked. |
-| child-dehydration/8 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
+| child-dehydration/13 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
 | sewage-spill/13 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
 
 #### Source checks for the hand studies

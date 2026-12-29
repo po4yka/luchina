@@ -1,5 +1,5 @@
 {
-  "content": "b3d6e786aab29c97",
+  "content": "217ddf871b6d6593",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -255,6 +255,131 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c92c834fdc17ace7",
+      "findings": [
+        {
+          "text": "High | Step 1 | EN/RU | Omits persistent illness after 30 minutes of rest, cooling and fluids as an emergency trigger identified by NHS. High | Step 1 | EN/RU | Cooling precedes assessment of responsiveness and breathing, potentially delaying CPR in cardiac arrest. High | Step 2 | EN/RU | Missing evidence: the referenced unconscious-but-breathing card is unavailable, preventing verification of recovery positioning and trauma precautions. High | Step 5 | EN/RU | Unconditional fanning omits the NWS warning that fans can increase body temperature at high heat indices. Medium | Step 5 | EN/RU | Omits RCUK's preferred cooling method when available, neck-down immersion in cold water at 1–26°C. High | Step 6 | EN/RU | Without core temperature monitoring, RCUK limits cooling to 15 minutes or neurological recovery, whichever occurs first. The guide specifies neither. Medium | Step 6 | EN/RU | Omits RCUK's monitored cooling endpoint of core temperature below 39°C.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "38adc6958189e90e",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Hot skin without sweating is an emergency sign even without visible redness, which can be difficult to detect. High, step 2, EN/RU: An optional card replaces immediate recovery-position instructions for unconscious people breathing normally, including the trauma exception. High, step 2, EN/RU: Missing warning that gasping is abnormal breathing. Optional CPR cards may be unavailable, delaying recognition of cardiac arrest. Critical, step 3, EN/RU: Unconditional instructions to move the person could interrupt CPR. Specify that continuing CPR takes priority. High, step 8, EN/RU: Without dispatcher guidance or core temperature, RCUK specifies cooling for 15 minutes or until neurological symptoms resolve, whichever comes first. Medium, step 8, EN/RU: NWS warns against fanning at high heat indices. NHS permits fanning, but neither establishes an exception for hand-fanning wet skin.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d7cac77afb16c45",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Airway protection lacks recovery-position instructions for normally breathing, unresponsive adults and children, including the trauma exception. The linked card may be unavailable. High, step 2, EN/RU: After exertion, panting can indicate cardiac arrest. Mentioning only gasps risks misclassifying an unresponsive athlete's breathing as normal. High, step 2, EN/RU: CPR instructions omit using an available AED immediately. The linked CPR cards may be unavailable. High, step 3, EN/RU: Restricting relocation to normal breathing excludes responsive people with rapid or laboured breathing who still need removal from heat. High, step 8, EN/RU: No cooling endpoint is given when core temperature is measurable. RCUK specifies below 39°C for cold-water immersion.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a88ee013383b8537",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Panting need not be laboured to indicate cardiac arrest after exertion. Start CPR if normal breathing is doubtful. High, step 2, EN/RU: Airway protection lacks actionable positioning instructions. Place normally breathing, unresponsive adults and children on their side unless trauma is suspected. High, step 8, EN/RU: No cooling endpoint is given when core temperature is available. RCUK specifies below 39°C for cold-water immersion.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f14a20a2f75b87b4",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: Unconditional relocation when CPR is unnecessary conflicts with spinal precautions for suspected injuries after collapse. High, step 8, EN/RU: No cooling endpoint is given when core temperature is available. RCUK specifies below 39°C for immersion. Medium, step 8, EN/RU: Fanning advice omits the NWS warning that airflow can increase body temperature at high heat indices.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5feb9ff47d2ecf6",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: The initial assessment omits checking whether it is safe to approach the person. High, step 2, EN/RU: Recovery positioning is restricted to unresponsive people, excluding those with reduced responsiveness who breathe normally without suspected trauma. High, step 3, EN/RU: Suspected spinal injury instructions omit that opening the airway takes priority over restricting neck movement. High, step 7, EN/RU: If consciousness is lost during cooling, instructions omit notifying emergency services and reassessing recovery positioning when breathing remains normal.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f1b8ea10a7c22f7",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: AED use appears conditional on uncertainty about breathing. Use it promptly whenever CPR is needed. High, step 8, EN/RU: Hand-fanning wet skin lacks the NWS high-heat-index warning. Moving very hot air can increase body temperature.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1dd45aa658bf811f",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Omits persistent illness after 30 minutes of rest, cooling and fluids as an emergency trigger for suspected heatstroke.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d98a2f3fcfaac106",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU, The 30-minute fluids criterion follows an unconditional drinking prohibition. Clarify that it concerns prior heat exhaustion treatment.",
+          "resolution": "NHS, NWS and RCUK support immediate help, abnormal breathing recognition, CPR and AED priority, airway protection, avoiding unnecessary movement, active cooling and no drinks. The 15-minute or earlier neurological recovery limit is for unavailable core temperature. This guide does not prescribe monitored immersion. The 30-minute criterion concerns earlier care for heat exhaustion only. It is never a wait before calling for suspected heatstroke. Use hand fanning in a cool place only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "217ddf871b6d6593",
+      "findings": []
     }
   ],
   "decision": null

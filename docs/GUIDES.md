@@ -16,6 +16,12 @@ A step can link to a guide by its exact title in the language of the steps. Some
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
 
+### Extreme weather
+
+[WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
+
+Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -50,7 +56,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. In the family topic, an immediate or soon guide gives the action first on every step. |
+| `scope` | The people and conditions that the guide applies to. Weather guides and immediate or soon family guides show it below the instruction. Other guides show it above the first instruction and below later instructions. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -67,9 +73,10 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 
 The family topic includes the guides for a missing child and a missing relative. See the [roadmap](ROADMAP.md#children-older-adults-and-pets) for the complete count. Speech includes the scope of each family guide. Keep the first action short. Give the conditions for that action in the step itself.
 
-To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. It can only open a visible guide that is not discreet. Keep the immediate action in the original guide in case the link is unavailable.
+To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. A discreet guide has no outgoing links. A target must be in the current library. Keep the immediate action in the original guide in case the link is unavailable.
 
 For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. A regional emergency number for people does not identify a veterinary service. A bite to a person still needs the human first aid guide.
+
 ### Links and choices
 
 Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or discreet, or if the step is missing. Back returns to the source guide.

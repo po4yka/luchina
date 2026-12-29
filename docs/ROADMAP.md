@@ -193,18 +193,18 @@ Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Model
 
 ### Children, older adults and pets
 
-29 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has 38 guides in English and Russian. The six core guides and the two guides for missing people were already in this topic. We revised seven of these eight guides. The approved text and step order of `missing-child` stay the same.
+29 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **45 guides with 231 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guide for sudden confusion. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We kept the current evacuation guides for pets and missing people. The first version of `missing-child` stays withdrawn.
 
 | Group | Added | Total | New subjects |
 | --- | ---: | ---: | --- |
-| Children and infants | 11 | 15 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
-| Older adults and people who need help | 8 | 10 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
+| Children and infants | 11 | 17 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
+| Older adults and people who need help | 8 | 11 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
 | Pets and other animals | 11 | 12 | Poisoning, overheating, breathing and collapse, injuries, evacuation, a lost pet, shelter, supplies, small animals, livestock and return home |
-| Missing relatives | 0 | 1 | See also the separate guides for a missing child and a missing person with dementia. |
+| Family contact | 0 | 5 | Family drills, separation, tracing, a missed check-in and a missing relative come from the evacuation and communication guides. |
 
-The app has search names in nine languages. It separates veterinary care from first aid for a person. The first check of all 38 guides also covered the linked food and water guides. The 37 new or revised guides in this topic and the two linked guides still need a check of the current text by a second vendor and the owner’s decision. Keep them hidden. Check linked guides before approval.
+The app has search names in nine languages. It separates veterinary care from first aid for a person. The check of all 45 guides also covered the linked food and water guides. Only `missing-child` and `missing-relative` have model checks from two vendors for the current version. All 45 guides still need the owner’s decision. Keep them hidden. Check linked guides before approval.
 
-All 108 steps of the 30 new guides have a design or a reason to keep the text first. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 16 existing studies in Debug. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
+All 108 steps of the 30 new guides have a design or a reason to keep the text first. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies in Debug. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
 
 ## 0.9 — Maps and travel
 
@@ -294,7 +294,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **323 of the 417 studies**. All 94 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **336 of the 417 studies**. All 81 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -303,7 +303,7 @@ The public gallery has three tools and six steps in two app guides. Debug adds s
 | Restore five [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) | Two models are in the sets above. Three more show the door and handle, observation of a seated person and head cover on a chair. A missing control now fails the test. Check the guide and step below the model. |
 | Prevent coverage loss in [CI](TESTING.md) | Compare available models by gallery, guide and model ID. Report moves, restored models, withdrawals and blocked sources. A new model cannot replace a lost one in this check. |
 
-The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) restores 14 more studies after the water and hygiene update and moves two infant studies to their current steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
+The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) restores 12 more studies after the evacuation and weather updates and moves two infant studies to their current steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
@@ -317,16 +317,16 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The bundle contains **185 guides and 1,454 steps**. The design register contains 177 records with 1,309 rows. Of these, **115 complete records with 804 steps** match the current guides. Another 62 records with 554 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
+The bundle contains **232 guides and 1,712 steps**. The design register contains 177 records with 1,311 rows. Of these, **110 complete records with 763 steps** match the current guides. Another 67 records with 601 current steps need a new comparison. A further 55 guides with 348 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` for the list.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 65 | 483 | 0 | 406 | 77 |
-| [Soon](guide-scenes/soon.json) | 78 | 601 | 0 | 327 | 274 |
-| [Plan](guide-scenes/plan.json) | 34 | 225 | 6 | 162 | 57 |
-| Total | 177 | 1,309 | 6 | 895 | 408 |
+| [Immediate](guide-scenes/immediate.json) | 65 | 481 | 0 | 404 | 77 |
+| [Soon](guide-scenes/soon.json) | 78 | 604 | 0 | 327 | 277 |
+| [Plan](guide-scenes/plan.json) | 34 | 226 | 6 | 167 | 53 |
+| Total | 177 | 1,311 | 6 | 898 | 407 |
 
 #### The next 45 cards
 
@@ -347,7 +347,7 @@ The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new 
 
 The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) defines 83 models. Seven earlier designs use **Safety examples**. For the 52 pairs of conditions, compare the available models at the same time and camera position. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
 
-Next, compare the 94 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the text decisions separate from the models. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
+Next, compare the 81 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the text decisions separate from the models. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 

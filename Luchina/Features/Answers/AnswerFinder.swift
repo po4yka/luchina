@@ -21,6 +21,14 @@ struct AnswerPassage: Identifiable, Equatable {
 
     var input: Passage { Passage(context: title + " " + section, terms: terms, text: text) }
 
+    /// A match on a later instruction cannot establish that the first step answers the question.
+    /// The guide can still qualify through its subject. Always start with the safety conditions.
+    var safeEntry: Self {
+        guard case let .step(guide, index) = target, guide.medical, index > 0, let first = guide.steps.first else { return self }
+        return Self(target: .step(guide, 0), title: title, section: section, terms: terms, text: first.text,
+                    date: date, language: language, isForModel: false, isEnough: false)
+    }
+
     /// VoiceOver reads the text with a voice for its language.
     var spoken: AttributedString {
         var value = AttributedString(text)
@@ -146,6 +154,8 @@ final class AnswerFinder {
                 next.hasGuide = true
             }
         }
+        var seen = Set<String>()
+        next.passages = next.passages.map(\.safeEntry).filter { seen.insert($0.id).inserted }
         (result, isSearching) = (next, false)
     }
 

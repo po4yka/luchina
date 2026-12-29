@@ -1,5 +1,5 @@
 {
-  "content": "b35e6b605dd48004",
+  "content": "65be396f2d557580",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1163,6 +1163,80 @@
         {
           "text": "Steps 9 and 11: The final mixing screen permits any unmixed standard powder, potentially bypassing the earlier high-risk and low-birth-weight restrictions. Explicitly restrict it to infants eligible for the ordinary mixing route.",
           "resolution": "Step 15 now applies only outside the risk groups and only before mixing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "b35e6b605dd48004",
+      "findings": [
+        {
+          "text": "Step 1: The radiation instructions precede water restrictions. Check official washing advice before decontamination and use an alternative water source under a do-not-use notice.",
+          "resolution": "Step 1 gives washing restrictions before decontamination."
+        },
+        {
+          "text": "Step 1: Requiring official clearance alone can unnecessarily prolong a breastfeeding interruption. CDC also permits resumption after evacuation and self-decontamination.",
+          "resolution": "Step 1 includes resumption after evacuation and decontamination."
+        },
+        {
+          "text": "Step 6: Sanitization is required but no method is given. Include a usable CDC method, such as boiling compatible disassembled items for 5 minutes, removing them with clean tongs and air-drying.",
+          "resolution": "Step 6 gives the CDC method for items suitable for boiling."
+        },
+        {
+          "text": "Step 6: The cleaning instructions can include the formula scoop after every use. Exclude it unless soiled, and let it dry completely before returning it to the powder.",
+          "resolution": "Step 6 distinguishes the scoop from other equipment."
+        },
+        {
+          "text": "Steps 11–13: The boiling instruction precedes the risk assessment and timer by two screens. Determine the preparation method before boiling and start the timer immediately when boiling ends to avoid excessive cooling.",
+          "resolution": "The risk decision now precedes the boiling instructions. The timer starts when boiling ends."
+        },
+        {
+          "text": "Steps 12–14: Low birth weight alone triggers the hot-water method at every age. Health Canada's cited preparation rule limits this criterion to infants under 2 months. Retain the independent CDC risk criteria.",
+          "resolution": "All infants under two months already qualify under the CDC age rule. The older group follows the CDC criteria. The preference for sterile liquid remains."
+        },
+        {
+          "text": "Step 12: Product instructions alone replace professional guidance for heat-sensitive medical formulas. Consult a healthcare professional before using these products, as Health Canada advises.",
+          "resolution": "Step 11 includes professional advice for special products."
+        },
+        {
+          "text": "Steps 13 and 15: The powder instructions omit how to mix safely. Use a clean, closed food-grade container and shake or swirl rather than stirring with utensils that can introduce germs.",
+          "resolution": "Both mixing paths now specify a clean closed feeding bottle and swirling."
+        },
+        {
+          "text": "Step 17: The general 2-hour limit omits the emergency instruction for households without working refrigeration. Prepare fresh formula for each feeding and make only what the baby will consume.",
+          "resolution": "Step 17 limits preparation to the current feeding without refrigeration."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "283f24b62201de4e",
+      "findings": [
+        {
+          "text": "Step 1: The radiation instructions do not clearly separate sheltered mothers from potentially exposed mothers. Limit the alternative-feeding and milk-discard instructions to possible exposure, and follow local feeding advice.",
+          "resolution": "Step 1 limits the alternative feeding path to possible outdoor exposure and defers to local guidance."
+        },
+        {
+          "text": "Step 6: The cleaning instructions omit routine care of the basin and brush for older, healthy infants. Rinse and air-dry both after each use, wash them every few days, and include them when sanitizing equipment.",
+          "resolution": "Step 6 now covers routine basin and brush care as well as the stricter schedule."
+        },
+        {
+          "text": "Steps 10–13: The boiling instructions direct all high-risk infants to the powder timer, including those receiving liquid concentrate. Restrict that direction to standard powder. For concentrate, cool boiled water to room temperature before mixing.",
+          "resolution": "Step 12 restricts the timer to standard powder and states the cooling rule for concentrate."
+        },
+        {
+          "text": "Steps 13 and 15: Both mixing screens require a feeding bottle even when step 7 establishes that bottles cannot be cleaned safely. Allow a clean, suitable food-grade mixing container with a lid and transfer the prepared formula to a disposable feeding cup.",
+          "resolution": "Both mixing paths allow a suitable covered container and transfer to a disposable cup."
+        },
+        {
+          "text": "Step 17: The single-feed preparation and immediate refrigeration instructions appear only after mixing and the pre-feeding temperature check. Present them before preparation so caregivers know how much to make and when to refrigerate unused formula.",
+          "resolution": "Step 9 gives the single-feed and refrigeration rules before mixing."
         }
       ]
     }
