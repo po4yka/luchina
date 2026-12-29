@@ -11,23 +11,54 @@ import Testing
         try #require(parts.first { $0.visible && simd_distance($0.size, size) < tolerance })
     }
 
-    @Test func theBackTouchesBeforeOnlyTheClearDoorOpens() throws {
-        let touch = VisualScene.doorBackCheck.drawing(at: 0.34).parts
-        let panel = try item(touch, [2.08, 2.45, 0.106])
-        let palm = try item(touch, V3(0.545, 0.649, 0.23) * 0.6)
-        let back = palm.rotation.act([0, 0, 1])
-        #expect(back.z < -0.99)
-        let clearance = palm.center.z + back.z * palm.size.z / 2 - panel.center.z - panel.size.z / 2
-        #expect(abs(clearance) < 0.003)
+    @Test(arguments: [false, true])
+    func backOfHandChecksPanelThenHandleBeforeAnyGrip(_ alternate: Bool) throws {
+        for t: Float in [0.19, 0.48] {
+            let parts = VisualScene.doorBackCheck.drawing(at: t, alternate: alternate).parts
+            let palm = try item(parts, V3(0.545, 0.649, 0.23) * 0.6)
+            let back = palm.rotation.act([0, 0, 1])
+            #expect(back.z < -0.99)
+            let contact = palm.center + back * (palm.size.z / 2)
+            let cap = try item(parts, [0.19, 0.028, 0.19])
+            if t < 0.3 {
+                let panel = try item(parts, [2.08, 2.45, 0.106])
+                #expect(abs(contact.z - panel.center.z - panel.size.z / 2) < tolerance)
+                #expect(contact.y > cap.center.y + cap.size.x)
+            } else {
+                let outerFace = cap.center + cap.rotation.act([0, cap.size.y / 2, 0])
+                #expect(simd_distance(contact, outerFace) < tolerance)
+            }
+        }
+    }
+
+    @Test func smokeAtTheDoorPreventsOpeningAndSmokeBehindItReversesTheSwing() throws {
+        let scene = VisualScene.doorBackCheck
         let latch = V3(0.124, 0.316, 0.124)
-        let shut = try item(touch, latch)
-        for i in 0 ... 32 {
-            let t = Float(i) / 32
-            let warning = try item(VisualScene.doorBackCheck.drawing(at: t).parts, latch)
-            let clear = try item(VisualScene.doorBackCheck.drawing(at: t, alternate: true).parts, latch)
+        let shut = try item(scene.drawing(at: 0).parts, latch)
+        func smoke(_ parts: [Part]) -> Bool {
+            parts.contains { $0.visible && $0.shape == .ball && $0.tint == .graphite }
+        }
+        var previous = shut.center.z
+        var grip: V3?
+        for i in 0 ... 100 {
+            let t = Float(i) / 100
+            let first = scene.drawing(at: t).parts
+            let second = scene.drawing(at: t, alternate: true).parts
+            let warning = try item(first, latch)
+            let opening = try item(second, latch)
             #expect(warning.center == shut.center)
-            if t < 0.696 { #expect(clear.center == shut.center) }
-            if t > 0.8 { #expect(clear.center.z < shut.center.z) }
+            if i == 50 { #expect(smoke(first) && !smoke(second)) }
+            if i <= 74 || i == 100 { #expect(opening.center == shut.center) }
+            if i == 90 { #expect(smoke(second) && opening.center.z < shut.center.z - 0.8) }
+            if i <= 90 { #expect(opening.center.z <= previous) }
+            else { #expect(opening.center.z >= previous) }
+            previous = opening.center.z
+            if i >= 77 {
+                let palm = try item(second, V3(0.545, 0.649, 0.23) * 0.6)
+                let relative = opening.rotation.inverse.act(palm.center - opening.center)
+                if let grip { #expect(simd_distance(grip, relative) < tolerance) }
+                else { grip = relative }
+            }
         }
     }
 

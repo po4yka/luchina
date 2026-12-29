@@ -36,12 +36,13 @@ extension SceneDrawing {
             rod([0.357 * side, 0.572, -0.506], [0.357 * side, 1.191, -0.506], radius: 0.036, .graphite)
         }
 
-        let cover = phase(t, 0.03, 0.79)
-        let bow = phase(t, 0.13, 0.85)
+        let cover = phase(t, 0.03, 0.66)
+        let bow = phase(t, 0.13, 0.71)
         let lean = simd_quatf(angle: 0.037 + 0.576 * bow, axis: [1, 0, 0])
-        let torso = StudyTorso(hip: [0, 0.753, -0.21], frame: lean, shirt: .blue)
+        // Keep the pelvis on the seat as the upper body bends. Hold the cover until the end.
+        let torso = StudyTorso(hip: [0, seat.y + 0.057 + 0.151, -0.21], frame: lean, shirt: .blue)
         let gaze = lean * simd_quatf(angle: 0.09 + 0.29 * bow, axis: [1, 0, 0])
-        upperBody(torso, look: gaze)
+        upperBody(torso, look: gaze, pelvis: simd_quatf(real: 1, imag: .zero))
         for side: Float in [-1, 1] {
             let knee: V3 = [0.19 * side, 0.735, 0.36]
             let ankle = knee - studyUp * 0.553
@@ -179,11 +180,12 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    mutating func upperBody(_ body: StudyTorso, look: simd_quatf, breath: Float = 0, headOffset: V3 = .zero) {
+    mutating func upperBody(_ body: StudyTorso, look: simd_quatf, breath: Float = 0, headOffset: V3 = .zero,
+                            pelvis: simd_quatf? = nil) {
         let head = body.point(0, 0.941 + 0.016 * breath, 0) + headOffset
         face(at: head, look: look, tiedHair: false)
         rod(body.point(0, 0.667, 0), head, radius: 0.081, .skin)
-        ball(body.hip, [0.515, 0.302, 0.368], .graphite, rotation: body.frame)
+        ball(body.hip, [0.515, 0.302, 0.368], .graphite, rotation: pelvis ?? body.frame)
         turned(body.point(0, 0.037, 0), [0.524, 0.085, 0.365], .knuckle, .ink, rotation: body.frame)
         let depth = 0.419 + 0.079 * breath
         let center = body.point(0, 0.364 + 0.018 * breath, 0.022 * breath)

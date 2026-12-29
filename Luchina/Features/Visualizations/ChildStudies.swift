@@ -107,7 +107,7 @@ extension SceneDrawing {
         fingers(wrist: heel, forward: forward, palm: palm, side: 1, flex: 0)
     }
 
-    // Two views of one training shell in the lower-weight branch.
+    // Adult-size pads on two views of one training shell in the lower-weight branch.
     // Markers float in front of the surface. They do not show an attachment procedure.
     mutating func childPads(_ t: Float) {
         for front in [true, false] {
@@ -140,7 +140,9 @@ extension SceneDrawing {
             let remaining = 1 - phase(t, 0.08, 0.865)
             let side: Float = front ? 1 : -1
             let local = V3(front ? 0.094 : 0, front ? 0.536 : 0.555, side * (0.193 + 0.218 * remaining))
-            let pad = point(local) + V3(remaining * (front ? -0.29 : 0.286), 0.295 * remaining, 0)
+            // Keep the front marker on the child's left even in a paused intermediate frame.
+            // The rear marker follows the midline. Both start clear of the shoulders.
+            let pad = point(local) + V3(0, 0.456 * (1 - phase(t, 0.04, 0.66)), 0)
             box(pad, [0.153, 0.191, 0.022], .amber, radius: 0.011)
             box(pad + [0, 0, 0.013], [0.133, 0.17, 0.012], .gold, radius: 0.006)
             box(pad + [0, 0.096, 0], [0.064, 0.035, 0.018], .graphite, radius: 0.008)

@@ -16,7 +16,7 @@
     "scene": "infantBack"
   },
   "cpr-child/6": {
-    "content": "2b6a4f2a856e30fd",
+    "content": "442d438b56597008",
     "view": "Profile of the mouth and chin with an inset of the chest. Use the correct age model.",
     "start": "Start on the branch with no chest rise. Keep the object visible and accessible, hidden or out of reach.",
     "motion": "Show extraction only if the object is visible and easy to remove. Then follow the change of head or chin position.",
@@ -32,11 +32,11 @@
     "scene": "floodSkin"
   },
   "home-fire/3": {
-    "content": "9e275051f5f5c4dd",
+    "content": "93db62defb4550af",
     "view": "Edge view along the closed door with an inset on its far edge and hinges.",
-    "start": "Keep the latch still. Show the back of the approaching hand and the nails in profile.",
-    "motion": "Turn the forearm to place the back of the hand against the door. Compare a warm surface, smoke at the edges and neither condition.",
-    "check": "Warmth or smoke leaves the latch fixed and exposes the alternate path. Only the other example shows slow, reversible door travel.",
+    "start": "The door is closed. The back of the hand approaches the panel and then the handle.",
+    "motion": "Show both contacts before a grip. Compare smoke around the closed door with smoke that appears only after the door starts to open.",
+    "check": "In the first case the door stays closed. In the second, the hand closes it again as soon as smoke appears.",
     "scene": "doorBackCheck"
   },
   "poisoning/6": {
@@ -48,10 +48,10 @@
     "scene": "powderAway"
   },
   "severe-bleeding/1": {
-    "content": "30de055e5d298bcb",
+    "content": "b1c9058986c59319",
     "view": "Overhead wound marker with a second view level with the skin.",
-    "start": "Keep the injured region supported and the hand clear. Retain the scene check and emergency call ahead of contact.",
-    "motion": "Track the palm down to the marker and hold its position. Keep the contact visible in the side view when the hand hides the marker from above.",
+    "start": "The supported forearm has one marker. The palm starts above it after the scene safety check.",
+    "motion": "Lower the palm to the marker and keep it there. Keep the speaker call in the text and the open chest case separate.",
     "check": "Project the contact onto the marker. The animation must not specify a force or confirm that bleeding has stopped.",
     "scene": "bleedContact"
   },

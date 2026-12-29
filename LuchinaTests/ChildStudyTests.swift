@@ -102,5 +102,22 @@ import Testing
             }
         }
     }
+
+    @Test func frontAndBackMarkersStayOnTheirOwnSideThroughoutTheApproach() throws {
+        let trunks = parts(.childPads, 0, .sky, [0.47, 0.76, 0.316])
+        try #require(trunks.count == 2)
+        for i in 0 ... 60 {
+            let pads = parts(.childPads, Float(i) / 60, .amber, [0.153, 0.191, 0.022])
+            try #require(pads.count == 2)
+            let front = trunks[0].rotation.inverse.act(pads[0].center - trunks[0].center)
+            let back = trunks[1].rotation.inverse.act(pads[1].center - trunks[1].center)
+            #expect(front.x - pads[0].size.x / 2 >= 0.017 && abs(back.x) < 0.0001)
+            #expect(front.z > trunks[0].size.z / 2 && back.z < -trunks[1].size.z / 2)
+            if i == 0 {
+                #expect(front.y - pads[0].size.y / 2 > trunks[0].size.y / 2)
+                #expect(back.y - pads[1].size.y / 2 > trunks[1].size.y / 2)
+            }
+        }
+    }
 }
 #endif

@@ -90,19 +90,19 @@ import XCTest
     }
 
     #if DEBUG
-    /// The app hides a study when its guide changes, until a new review of the model. It also hides a group without studies.
-    private func openStudy(_ id: String) throws {
-        let button = app.buttons["scene.\(id)"].firstMatch
-        try XCTSkipUnless(app.reach(button), "\(id) is hidden, because a guide changed. Review the model again.")
-        button.tap()
+    private func checkSource(_ position: String, file: StaticString = #filePath, line: UInt = #line) {
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source), file: file, line: line)
+        XCTAssertTrue(source.label.components(separatedBy: "\n").first?.hasSuffix(" · " + position) == true,
+                      "Expected guide step \(position)", file: file, line: line)
     }
 
-    func testHandGripKeepsTheSelectedPose() throws {
+    func testHandGripKeepsTheSelectedPose() {
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("handStudies")
-        try openStudy("doorBackCheck")
+        tap("scene.handStudies")
+        tap("scene.doorBackCheck")
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
         slider.adjust(toNormalizedSliderPosition: 0.51)
@@ -114,16 +114,17 @@ import XCTest
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
         capture("hand-contact-comparison")
+        checkSource("3/9")
     }
 
-    func testQuickCloseLeavesTheDiscreetReviewAndItsList() throws {
+    func testQuickCloseLeavesTheDiscreetReviewAndItsList() {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("protectionStudies")
+        tap("scene.protectionStudies")
         let close = app.buttons["scene.quickClose"].firstMatch
         XCTAssertTrue(close.becomesHittable(timeout: 6))
-        try openStudy("sharedTraces")
+        tap("scene.sharedTraces")
         XCTAssertTrue(app.buttons["scene.play"].firstMatch.appears())
         XCTAssertTrue(close.becomesHittable(timeout: 6))
         close.tap()
@@ -132,8 +133,8 @@ import XCTest
         XCTAssertFalse(close.exists || app.buttons["scene.sharedTraces"].firstMatch.exists)
     }
 
-    func testProtectionGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "protectionStudies", scene: "noseTransport", image: "passenger-seat")
+    func testProtectionGalleryKeepsTheSelectedPoseAndShowsTheSource() {
+        checkSideView(group: "protectionStudies", scene: "noseTransport", image: "passenger-seat")
         let slider = app.sliders["scene.progress"]
         slider.adjust(toNormalizedSliderPosition: 0.72)
         let position = slider.value as? String
@@ -149,8 +150,8 @@ import XCTest
         XCTAssertTrue(source.label.contains("3/5"))
     }
 
-    func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "outdoorStudies", scene: "shelterLayers", image: "shelter-layers")
+    func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() {
+        checkSideView(group: "outdoorStudies", scene: "shelterLayers", image: "shelter-layers")
         let slider = app.sliders["scene.progress"]
         slider.adjust(toNormalizedSliderPosition: 0.72)
         let position = slider.value as? String
@@ -166,17 +167,17 @@ import XCTest
         XCTAssertTrue(source.label.contains("1/8"))
     }
 
-    func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "homeStudies", scene: "campDaylight", image: "camp-daylight")
+    func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() {
+        checkSideView(group: "homeStudies", scene: "campDaylight", image: "camp-daylight")
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
-    func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() throws {
+    func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("homeStudies")
-        try openStudy("smokeRoom")
+        tap("scene.homeStudies")
+        tap("scene.smokeRoom")
         let slider = app.sliders["scene.progress"].firstMatch
         XCTAssertTrue(app.reach(slider))
         slider.adjust(toNormalizedSliderPosition: 0.65)
@@ -195,20 +196,21 @@ import XCTest
         XCTAssertTrue(source.label.contains("N95"))
     }
 
-    func testSafetyGalleryKeepsTheSelectedWaterLevel() throws {
-        try checkSideView(group: "hazardStudies", scene: "floodFloors", image: "upper-floor-side")
+    func testSafetyGalleryKeepsTheSelectedWaterLevel() {
+        checkSideView(group: "hazardStudies", scene: "floodFloors", image: "upper-floor-side")
     }
 
-    func testBodyGalleryLetsTheViewerSeekAndChangeTheView() throws {
-        try checkSideView(group: "bodyStudies", scene: "quakeDrop", image: "body-review-side")
+    func testBodyGalleryLetsTheViewerSeekAndChangeTheView() {
+        checkSideView(group: "bodyStudies", scene: "quakeDrop", image: "body-review-side")
+        checkSource("1/10")
     }
 
-    private func checkSideView(group: String, scene: String, image: String) throws {
+    private func checkSideView(group: String, scene: String, image: String) {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy(group)
-        try openStudy(scene)
+        tap("scene.\(group)")
+        tap("scene.\(scene)")
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
         slider.adjust(toNormalizedSliderPosition: 0.55)
@@ -222,12 +224,12 @@ import XCTest
         capture(image)
     }
 
-    func testInteractionComparisonKeepsTheCurrentPose() throws {
+    func testInteractionComparisonKeepsTheCurrentPose() {
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("interactions")
-        try openStudy("responseWatch")
+        tap("scene.interactions")
+        tap("scene.responseWatch")
         XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
@@ -240,13 +242,14 @@ import XCTest
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
         capture("interaction-comparison")
+        checkSource("3/7")
     }
 
-    func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() throws {
+    func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("adultHeel")
+        tap("scene.adultHeel")
         let warning = app.staticTexts["scene.medicalNotice"].firstMatch
         XCTAssertTrue(warning.appears())
         XCTAssertEqual(warning.label, "Не проверено медицинским специалистом.")
@@ -256,13 +259,14 @@ import XCTest
         slider.adjust(toNormalizedSliderPosition: 0.5)
         XCTAssertEqual(app.buttons["scene.play"].label, "Воспроизвести")
         capture("adult-hand-contact")
+        checkSource("4/12")
     }
 
-    func testMovementStudyOpensPausedAndCanBeReplayed() throws {
+    func testMovementStudyOpensPausedAndCanBeReplayed() {
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        try openStudy("seatedCover")
+        tap("scene.seatedCover")
         let play = app.buttons["scene.play"]
         XCTAssertTrue(app.reach(play))
         XCTAssertEqual(play.label, "Play")
@@ -276,6 +280,7 @@ import XCTest
         app.navigationBars.buttons.element(boundBy: 0).tap()
         tap("scene.seatedCover")
         XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
+        checkSource("6/10")
     }
     #endif
 

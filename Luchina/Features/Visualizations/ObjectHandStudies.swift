@@ -34,12 +34,13 @@ private extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// The back of the hand touches first. The knob belongs to the door frame of reference.
+    /// Compare smoke at the closed door with smoke that appears only after it opens.
     mutating func doorBackCheck(_ t: Float, alternate: Bool) {
-        let touch = phase(t, 0.02, 0.29) - phase(t, 0.399, 0.537)
-        let alert = phase(t, 0.32, 0.67)
-        let grip = phase(t, 0.57, 0.693)
-        let turn: Float = alternate ? 0.811 * phase(t, 0.696, 1) : 0
+        let alert = phase(t, 0.457, 0.57)
+        let grip = phase(t, 0.635, 0.714)
+        let opening = phase(t, 0.74, 0.90)
+        let closing = phase(t, 0.90, 0.982)
+        let turn: Float = alternate ? 0.69 * (opening - closing) : 0
         let hinge = V3(-1.042, 0, -0.053)
         let frame = objectSpin(turn, objectUp)
         func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { hinge + frame.act([x, y, z]) }
@@ -56,20 +57,32 @@ extension SceneDrawing {
         cylinder(point(1.764, 0.82, 0.071), radius: 0.122, height: 0.033, .brass, rotation: axle)
         cylinder(point(1.764, 0.82, 0.242), radius: 0.062, height: 0.316, .brass, rotation: axle)
         cylinder(point(1.764, 0.82, 0.413), radius: 0.095, height: 0.028, .graphite, rotation: axle)
-        group(visible: t < 0.57 || !alternate) { d in
-            let retreat = phase(t, 0.41, 0.57)
-            let reach: Float = alternate ? retreat : 0
-            let angle = -0.52 * (1 - touch) * (1 - reach) - .pi / 2 * touch
-            let back = objectSpin(angle, objectRight)
-            let approach = V3(0.255 + 0.54 * (1 - touch), 1.526 + 0.217 * retreat, 0.138 + 0.6 * (1 - touch))
-            // Match the wrist on the last open palm frame to its position before the fingers wrap.
-            let ready = point(1.764, 0.82, 0.254) + [0.381, 0.242, 0.426]
-            let surface = approach + (ready - approach) * reach
-            d.workingHand(at: surface, .palm(curl: 0.12 * (1 - touch), spread: 0.36), rotation: back, scale: 0.6)
+        let handle = point(1.764, 0.82, 0.254)
+        group(visible: t < 0.615 || !alternate) { d in
+            let approach = phase(t, 0, 0.158)
+            let lift = phase(t, 0.219, 0.308)
+            let lower = phase(t, 0.275, 0.404)
+            let test = phase(t, 0.395, 0.454)
+            let retreat = phase(t, 0.51, 0.615)
+            // The back lies one palm thickness (0.23 * 0.6) behind the working surface.
+            // Lift clear of the projecting knob before moving down to its end face.
+            let panel = V3(0.255, 1.526, 0.138)
+            let cap = point(1.764, 0.82, 0.427) + V3(-0.0276, 0, 0.138)
+            var surface = panel + V3(0.54, 0.217, 0.6) * (1 - approach)
+            surface.x += (cap.x - panel.x) * lower
+            surface.y += (cap.y - panel.y) * lower
+            surface.z += 0.631 * lift - (panel.z + 0.631 - cap.z) * test
+            // The open hand and the grip share a wrist at the transition.
+            let end = alternate ? handle + [0.381, 0.242, 0.426] : cap + [0.39, 0.236, 0.514]
+            surface += (end - cap) * retreat
+            let pitch = -Float.pi / 2 * approach - 0.52 * (1 - approach)
+            let back = objectSpin(pitch * (1 - retreat), objectRight)
+            d.workingHand(at: surface, .palm(curl: 0, spread: 0.36), rotation: back, scale: 0.6)
         }
-        group(visible: alternate && t >= 0.57) { d in
-            let hand = point(1.764, 0.82, 0.254) + V3(0.261, 0.18, 0.426) * (1 - grip)
-            d.workingHand(at: hand, .grip(radius: 0.062, open: 1 - grip), rotation: frame, scale: 0.6)
+        group(visible: alternate && t >= 0.615) { d in
+            let hand = handle + V3(0.261, 0.18, 0.426) * (1 - phase(t, 0.615, 0.686))
+            let wrist = frame * objectSpin(1.22 * phase(t, 0.676, 0.763), objectFront)
+            d.workingHand(at: hand, .grip(radius: 0.062, open: 1 - grip), rotation: wrist, scale: 0.6)
         }
         group(visible: !alternate && alert > 0) { d in
             for i in -2 ... 2 {
@@ -77,6 +90,16 @@ extension SceneDrawing {
                 let y = 2.45 + 0.149 * alert + 0.066 * sin(Float(i) + t * 9)
                 d.ball([x, y, 0.044 + 0.127 * alert], V3(0.38, 0.29, 0.233) * max(0.001, alert), .graphite)
             }
+        }
+        let smoke = phase(t, 0.862, 0.9) - phase(t, 0.925, 0.957)
+        group(visible: alternate && smoke > 0) { d in
+            for i in 0 ... 4 {
+                let y = 1.33 + Float(i) * 0.202
+                let z = -0.29 - 0.13 * sin(Float(i))
+                d.ball([0.851, y, z], V3(0.37, 0.39, 0.416) * max(0.001, smoke), .graphite)
+            }
+        }
+        group(visible: alternate ? closing > 0.95 : alert > 0.5) { d in
             for i in 0 ... 1 {
                 let x = -0.711 + Float(i) * 0.302
                 for side: Float in [-1, 1] {
