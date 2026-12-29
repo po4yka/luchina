@@ -605,6 +605,17 @@ private final class ClickRecorder: @unchecked Sendable {
             #expect(WeatherGuides.links(from: lightning, step: 1, in: [lightning]).isEmpty)
             #expect(WeatherGuides.sections([lightning], situation: .injured).isEmpty)
             #expect(WeatherGuides.sections([], situation: nil).isEmpty)
+            let car = try #require(catalog.first { $0.id == "car-in-snow" })
+            #expect(car.steps[0].shortcuts.map(\.step) == [4])
+            #expect(car.steps[1].shortcuts.map(\.step) == [2, 7])
+            let surge = try #require(catalog.first { $0.id == "storm-surge" })
+            #expect(surge.steps[3].links == ["after-flood"])
+            #expect(surge.steps[4].links == ["tsunami"])
+            let flash = try #require(catalog.first { $0.id == "flash-flood" })
+            #expect(flash.steps[2].links.isEmpty)
+            #expect(flash.steps[3].links == ["flood-at-home"])
+            #expect(lightning.steps[1].links.contains(strike.id))
+            #expect(!lightning.related(at: 1, in: app, library: library).contains { $0.id == strike.id })
         }
     }
 
