@@ -123,6 +123,18 @@
       "unit": "count",
       "source": "pls",
       "quote": "ratio of 15:2"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "weight": {
+      "amount": 25,
+      "unit": "kilogram",
+      "source": "pls",
+      "quote": "less than 25 kg"
     }
   },
   "title": {
@@ -156,8 +168,8 @@
     },
     {
       "text": {
-        "en": "Check for danger. You can touch the person. If still exposed, move them only if safe, to a substantial building or closed hard-topped car. Do not move them if bleeding or a fracture is suspected. As soon as it is safe, check response and breathing. For severe bleeding, press firmly on the wound or ask someone to do so.",
-        "ru": "Проверьте, нет ли опасности. Человека можно касаться. Если угроза сохраняется, перенесите его в прочное здание или закрытую машину с жёсткой крышей, только если это безопасно. При кровотечении или подозрении на перелом не перемещайте. Как только безопасно, проверьте реакцию и дыхание. При сильном кровотечении сильно прижмите рану сами или попросите помощника."
+        "en": "Check for danger. You can touch the person. If still exposed, move them only if safe, to a substantial building or closed hard-topped car. Do not move them if bleeding or a fracture is suspected. As soon as it is safe, check response and breathing. For severe bleeding, press firmly on the wound or ask someone to do so. Opening the airway takes priority over restricting neck movement.",
+        "ru": "Проверьте, нет ли опасности. Человека можно касаться. Если угроза сохраняется, перенесите его в прочное здание или закрытую машину с жёсткой крышей, только если это безопасно. При кровотечении или подозрении на перелом не перемещайте. Как только безопасно, проверьте реакцию и дыхание. При сильном кровотечении сильно прижмите рану сами или попросите помощника. Проходимость дыхательных путей важнее ограничения движений шеи."
       },
       "support": [
         {
@@ -167,13 +179,17 @@
         {
           "source": "rcuk",
           "passage": "Life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ]
     },
     {
       "text": {
-        "en": "Unresponsive? Open the airway. Gasps are abnormal. Without normal breathing start CPR now. Follow the dispatcher. For a child or infant, give {first-breaths} initial rescue breaths if able. If unable, start compressions immediately. Ask a helper to fetch an AED. See the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Нет реакции? Откройте дыхательные пути. Судорожные вдохи не норма. Без нормального дыхания сразу начните СЛР. Слушайте оператора. Ребёнку или младенцу по возможности сначала сделайте {first-breaths} искусственных вдохов. Если не можете, сразу начинайте нажатия. Попросите помощника принести автоматический дефибриллятор. См. карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
+        "en": "Unresponsive? Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for no more than {check} seconds. No normal breathing, gasps or doubt about normal breathing? Start CPR now. For an adult, start chest compressions immediately.\n\nFor a child or infant attempt {first-breaths} initial breaths if able. Unless there are clear signs of life such as movement or coughing, start compressions immediately after these attempts even if the chest did not rise. If unable to give breaths and no signs of life, start compressions immediately. If a child coughs or moves without normal breathing, continue rescue breaths. If signs of life cease, resume compressions. Ask a helper for an AED. Follow the dispatcher. See the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Нет реакции? Приподнимите подбородок и осторожно запрокиньте голову. У младенца держите голову прямо. Проверяйте дыхание не дольше {check} секунд. Нет нормального дыхания, только судорожные вдохи или сомневаетесь? Сразу начните СЛР. У взрослого сразу начинайте нажатия на грудную клетку.\n\nРебёнку или младенцу по возможности сначала сделайте {first-breaths} попыток искусственного вдоха. Если нет явных признаков жизни, например движений или кашля, после этих попыток сразу начните нажатия, даже если грудь не поднялась. Если вдохи невозможны и нет признаков жизни, сразу начните нажатия. Если ребёнок кашляет или двигается без нормального дыхания, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия. Попросите помощника принести автоматический дефибриллятор. Слушайте оператора. См. карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -195,13 +211,21 @@
         {
           "source": "abls",
           "passage": "Use of an AED"
+        },
+        {
+          "source": "nhs",
+          "passage": "Open airway, check breathing and rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
         }
       ]
     },
     {
       "text": {
-        "en": "Press on the lower half of the breastbone {rate-min}–{rate-max} times per minute. Allow full recoil. For adults press {depth-min}–{depth-max} cm deep. For infants and children press about a third of chest depth, about {infant-depth} cm in infants or {child-depth} cm in children.",
-        "ru": "Нажимайте на нижнюю половину грудины {rate-min}–{rate-max} раз в минуту. Давайте грудной клетке полностью расправляться. У взрослых глубина нажатий {depth-min}–{depth-max} см. У младенцев и детей нажимайте примерно на треть глубины грудной клетки, около {infant-depth} см у младенцев и {child-depth} см у детей."
+        "en": "Press the lower half of the breastbone {rate-min}–{rate-max} times per minute. Allow full recoil. For adults and adolescents press {depth-min}–{depth-max} cm deep. For infants and children press at least a third of chest depth, about {infant-depth} cm in infants or {child-depth} cm in children. Never exceed {depth-max} cm. For an infant encircle the chest with your hands and press with both thumbs.",
+        "ru": "Нажимайте на нижнюю половину грудины {rate-min}–{rate-max} раз в минуту. Давайте грудной клетке полностью расправляться. У взрослых и подростков глубина нажатий {depth-min}–{depth-max} см. У младенцев и детей нажимайте минимум на треть глубины грудной клетки, около {infant-depth} см у младенцев и {child-depth} см у детей. Никогда не превышайте {depth-max} см. У младенца обхватите грудную клетку кистями и нажимайте обоими большими пальцами."
       },
       "support": [
         {
@@ -220,8 +244,8 @@
     },
     {
       "text": {
-        "en": "For adults give rescue breaths if trained. For a child or infant give them if able. Alternate {compressions} compressions with {breaths} breaths. Rescuers trained in paediatric basic life support use {trained-compressions} compressions per {breaths} breaths for children and infants. If unable to give breaths keep compressing.",
-        "ru": "Взрослым делайте искусственные вдохи, если обучены. Детям и младенцам — если можете. Чередуйте {compressions} нажатий и {breaths} вдоха. Если обучены базовой реанимации детей, у детей и младенцев чередуйте {trained-compressions} нажатий и {breaths} вдоха. Если не можете делать вдохи, продолжайте нажатия."
+        "en": "For adults give rescue breaths if trained. For a child or infant give them if able. Alternate {compressions} compressions with {breaths} breaths. Rescuers trained in paediatric basic life support use {trained-compressions} compressions per {breaths} breaths for children and infants. If unable to give breaths keep compressing. Give only enough air to see the chest rise.",
+        "ru": "Взрослым делайте искусственные вдохи, если обучены. Детям и младенцам — если можете. Чередуйте {compressions} нажатий и {breaths} вдоха. Если обучены базовой реанимации детей, у детей и младенцев чередуйте {trained-compressions} нажатий и {breaths} вдоха. Если не можете делать вдохи, продолжайте нажатия. Вдувайте воздух только до видимого подъёма груди."
       },
       "support": [
         {
@@ -240,8 +264,8 @@
     },
     {
       "text": {
-        "en": "Use an AED as soon as available. Follow its prompts. Keep everyone clear during analysis and shock. Immediately resume compressions after a shock or a no-shock decision.",
-        "ru": "Как только появится автоматический дефибриллятор, используйте его. Следуйте подсказкам прибора. Во время анализа ритма и разряда никто не должен касаться человека. Сразу возобновите нажатия после разряда или сообщения, что разряд не нужен."
+        "en": "Use an AED as soon as available. Follow its prompts. Put pads on bare skin. Below {weight} kg select child mode if available. With adult pads below {weight} kg place one mid-chest just left of the breastbone, the other on the back between the shoulder blades. Otherwise follow pad pictures. Keep compressing while a helper applies pads. Keep everyone clear during analysis and shock. Resume compressions immediately after shock or no-shock decision.",
+        "ru": "Сразу используйте доступный автоматический дефибриллятор и следуйте подсказкам. Клейте электроды на голую кожу. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте на середину груди сразу слева от грудины и на спину между лопатками. В остальных случаях следуйте рисункам. Пока помощник клеит электроды, продолжайте нажатия. При анализе и разряде никто не должен касаться человека. Сразу возобновите нажатия после разряда или сообщения, что разряд не нужен."
       },
       "support": [
         {
@@ -256,13 +280,17 @@
     },
     {
       "text": {
-        "en": "Continue CPR until professionals take over or tell you to stop, the person responds or breathes normally again, or you are exhausted.",
-        "ru": "Продолжайте СЛР, пока медики не сменят вас или не скажут остановиться, человек не начнёт реагировать или нормально дышать либо у вас не кончатся силы."
+        "en": "Continue CPR until professionals take over or tell you to stop, the person responds or breathes normally again, or you are exhausted. If a child shows definite signs of life but no normal breathing, keep giving rescue breaths. Resume compressions if signs of life stop.",
+        "ru": "Продолжайте СЛР, пока медики не сменят вас или не скажут остановиться, человек не начнёт реагировать или нормально дышать либо у вас не кончатся силы. Если у ребёнка есть явные признаки жизни, но нет нормального дыхания, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest, when to stop CPR"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
         }
       ]
     },

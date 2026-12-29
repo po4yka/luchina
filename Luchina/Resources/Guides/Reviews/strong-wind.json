@@ -1,5 +1,5 @@
 {
-  "content": "047ab5bfd667b700",
+  "content": "7da9764ea96ab137",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -503,6 +503,27 @@
           "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "047ab5bfd667b700",
+      "findings": [
+        {
+          "text": "High, step 4, EN/RU: The tornado link precedes immediate protection instructions. Tell trapped occupants to get low and cover their heads before the link. High, step 5, EN/RU: The initial emergency call instruction obscures the driver's sequence. BC Hydro directs drivers who can safely escape to drive clear before calling.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7da9764ea96ab137",
+      "findings": []
     }
   ],
   "decision": null

@@ -84,6 +84,12 @@
       "unit": "count",
       "source": "pls",
       "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "shore": {
+      "amount": 100,
+      "unit": "yard",
+      "source": "strike",
+      "quote": "at least 100 yards away from shore"
     }
   },
   "title": {
@@ -125,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Someone struck? Call emergency services. Touch is safe. Move only if still exposed, safe to do so and no bleeding or fracture is suspected. When safe, check response and breathing. Unresponsive? Gasps are abnormal. Without normal breathing start CPR now. For children and infants give {first-breaths} initial breaths if able. Start chest compressions. Use an AED if available. With normal breathing keep the airway open and monitor breathing. Follow the dispatcher. See the card “Person struck by lightning”.",
-        "ru": "Молния ударила в человека? Вызовите экстренную помощь. Касаться можно. Переносите только при угрозе, если это безопасно, нет кровотечения и подозрения на перелом. Как только безопасно, проверьте реакцию и дыхание. Нет реакции? Судорожные вдохи не норма. Без нормального дыхания сразу начните СЛР. Детям и младенцам по возможности сначала сделайте {first-breaths} спасательных вдохов. Начните нажатия на грудную клетку. Используйте автоматический дефибриллятор, если есть. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Слушайте оператора. См. карточку «В человека ударила молния»."
+        "en": "Someone struck? Call emergency services. Touch is safe. Move only if still exposed, safe to do so and no bleeding or fracture is suspected. When safe, check response. Unresponsive? Open the airway and check breathing. Gasps are abnormal. Without normal breathing start CPR now. For children and infants give {first-breaths} initial breaths if able. Start chest compressions unless there are clear signs of life. If a child coughs or moves without normal breathing, continue rescue breaths. Use an AED if available. With normal breathing keep the airway open and monitor breathing. Follow the dispatcher. See the card “Person struck by lightning”.",
+        "ru": "Молния ударила в человека? Вызовите экстренную помощь. Касаться можно. Переносите только при угрозе, если это безопасно, нет кровотечения и подозрения на перелом. Как только безопасно, проверьте реакцию. Нет реакции? Откройте дыхательные пути и проверьте дыхание. Судорожные вдохи не норма. Без нормального дыхания сразу начните СЛР. Детям и младенцам по возможности сначала сделайте {first-breaths} спасательных вдохов. При отсутствии явных признаков жизни начните нажатия на грудную клетку. Если ребёнок кашляет или двигается без нормального дыхания, продолжайте искусственные вдохи. Используйте автоматический дефибриллятор, если есть. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Слушайте оператора. См. карточку «В человека ударила молния»."
       },
       "support": [
         {
@@ -152,6 +158,10 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "pls",
+          "passage": "Signs of life during paediatric resuscitation"
         }
       ]
     },
@@ -189,8 +199,8 @@
     },
     {
       "text": {
-        "en": "On a boat, return to land, move away from shore and seek safe shelter. If you cannot, stay in the cabin away from metal surfaces and electrical equipment. Without cabin access, drop anchor and get down as low as possible. Use the radio only in an emergency.",
-        "ru": "На лодке вернитесь на сушу, отойдите от воды и идите в безопасное укрытие. Если вернуться нельзя, оставайтесь в каюте подальше от металлических поверхностей и электрооборудования. Если в каюту не попасть, бросьте якорь и пригнитесь как можно ниже. Рацией пользуйтесь только в экстренном случае."
+        "en": "On a boat, return to land and seek shelter immediately. Once ashore, move at least {shore} yards away from the shore. If unable to return to land, stay in the cabin away from metal surfaces and electrical equipment. Without cabin access, drop anchor and get down as low as possible. Use the radio only in an emergency.",
+        "ru": "На лодке вернитесь на сушу и сразу ищите безопасное укрытие. На суше отойдите от берега минимум на {shore} ярдов. Если нельзя вернуться на сушу, оставайтесь в каюте подальше от металлических поверхностей и электрооборудования. Если в каюту не попасть, бросьте якорь и пригнитесь как можно ниже. Рацией пользуйтесь только в экстренном случае."
       },
       "support": [
         {
@@ -204,6 +214,10 @@
         {
           "source": "strike",
           "passage": "Boating, boats with and without cabins"
+        },
+        {
+          "source": "strike",
+          "passage": "Return to shore immediately, once on land"
         }
       ]
     },

@@ -88,6 +88,24 @@
       "checked": "2026-12-29",
       "license": "US public domain",
       "url": "https://www.weather.gov/arx/heat"
+    },
+    "sjababy": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -147,8 +165,8 @@
     },
     {
       "text": {
-        "en": "Confusion, slurred speech, poor coordination, seizure, collapse, shortness of breath, rapid breathing or pulse, very high temperature or hot skin? Call emergency services. If unresponsive and not breathing normally, start CPR. Otherwise cool immediately. Give nothing to drink for suspected heatstroke. See the card “Heatstroke”.",
-        "ru": "Спутанность сознания, невнятная речь, нарушение координации, судороги, обморок, одышка, частое дыхание или сердцебиение, очень высокая температура или горячая кожа? Звоните в экстренную службу. Нет реакции и нормального дыхания? Сразу начните СЛР. Иначе сразу охлаждайте. При подозрении на тепловой удар не давайте пить. См. карточку «Тепловой удар»."
+        "en": "Call emergency services now if unresponsive or heatstroke is suspected. Check breathing. Gasping and panting are abnormal. If unresponsive without normal breathing start CPR now. If unresponsive but breathing normally keep the airway open and monitor breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower.\n\nCall immediately for confusion, slurred speech, poor coordination, seizures, collapse, rapid or difficult breathing, a rapid pulse, very high temperature or hot skin. Also call if still unwell after {rest} minutes of rest, cooling and fluids already given. Do not wait for these minutes if emergency signs appear.\n\nFor suspected heatstroke give nothing to drink. If CPR is not needed, move to a cool place if safe and immediately wet the skin with cool water. Keep cooling, monitor breathing and follow the dispatcher. See the card “Heatstroke”.",
+        "ru": "Нет реакции или возможен тепловой удар? Сразу вызовите экстренную помощь. Проверьте дыхание. Судорожные вдохи и прерывистое дыхание не норма. Нет реакции и нормального дыхания? Сразу начните СЛР. Если нет реакции, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела.\n\nНемедленно звоните при спутанности сознания, невнятной речи, нарушении координации, судорожном приступе, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже. Звоните и в том случае, если человек уже отдыхал, охлаждался и пил {rest} минут, но ему всё ещё плохо. При опасных признаках не ждите.\n\nПри подозрении на тепловой удар не давайте пить. Если СЛР не нужна, по возможности безопасно перенесите человека в прохладу и сразу смочите кожу прохладной водой. Продолжайте охлаждение, следите за дыханием и слушайте оператора. См. карточку «Тепловой удар»."
       },
       "support": [
         {
@@ -162,6 +180,26 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and heat stroke"
+        },
+        {
+          "source": "abls",
+          "passage": "Call for any unresponsive person"
+        },
+        {
+          "source": "sjababy",
+          "passage": "Cradle the baby"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required and cooling"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
         }
       ]
     },
@@ -199,8 +237,8 @@
     },
     {
       "text": {
-        "en": "Close windows and curtains while it is hotter outdoors. Open windows only when it is cooler outside and the air is clean. For wildfire smoke use the card “Extreme heat and wildfire smoke”. If the room gets too hot, seek cooler, cleaner air elsewhere.",
-        "ru": "Если на улице жарче, закройте окна и шторы. Открывайте окна, только когда снаружи прохладнее и воздух чистый. При дыме от природных пожаров откройте карточку «Жара и дым одновременно». Если в комнате слишком жарко, найдите место с более прохладным и чистым воздухом."
+        "en": "Follow evacuation orders immediately. When staying indoors, close windows and curtains if it is hotter outside. For wildfire smoke, close windows and doors. If the room overheats, the power fails or too much smoke enters, seek cooler, cleaner air elsewhere. Open windows only in cooler, cleaner air. See the card “Extreme heat and wildfire smoke”.",
+        "ru": "Если велят эвакуироваться, уходите сразу. Если остаётесь дома и на улице жарче, закройте окна и шторы. При дыме от природных пожаров закройте окна и двери. Если в комнате слишком жарко, отключилось электричество или проникает много дыма, найдите место с более прохладным и чистым воздухом. Открывайте окна, только когда снаружи прохладнее и воздух чище. См. карточку «Жара и дым одновременно»."
       },
       "support": [
         {
@@ -214,6 +252,10 @@
         {
           "source": "clean",
           "passage": "When to find another shelter"
+        },
+        {
+          "source": "clean",
+          "passage": "Leave if power fails, the room overheats or smoke enters"
         }
       ]
     },
@@ -339,8 +381,8 @@
     },
     {
       "text": {
-        "en": "Weak or thirsty without emergency signs? Rest in a cool place. Wet the skin. Sip water only if fully alert, able to swallow and not vomiting. Avoid drinking with cramps and nausea. Seek immediate medical help for vomiting, worsening or symptoms over {prolonged} hour. Call emergency services if still unwell after {rest} minutes of cooling, rest and fluids. See the card “Heat exhaustion”.",
-        "ru": "Слабость или жажда без опасных признаков? Отдыхайте в прохладе. Смачивайте кожу. Пейте воду маленькими глотками только в полном сознании, если можете глотать и нет рвоты. При спазмах с тошнотой не пейте. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. Если через {rest} минут охлаждения, отдыха и питья всё ещё плохо, вызовите экстренную помощь. См. карточку «Тепловое истощение»."
+        "en": "Weak or thirsty without emergency signs? Rest in a cool place. Wet the skin. Sip water only if fully alert, able to swallow and not vomiting. Avoid drinking with cramps and nausea. Seek immediate medical help for vomiting, worsening or symptoms over {prolonged} hour. Still unwell after {rest} minutes of cooling, rest and fluids? Suspect heatstroke. Stop drinks and call emergency services now. Stay with the person. Seek urgent medical advice if care is difficult or the person cannot drink. See the card “Heat exhaustion”.",
+        "ru": "Слабость или жажда без опасных признаков? Отдыхайте в прохладе. Смачивайте кожу. Пейте воду маленькими глотками только в полном сознании, если можете глотать и нет рвоты. При спазмах с тошнотой не пейте. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. Если через {rest} минут охлаждения, отдыха и питья всё ещё плохо, возможен тепловой удар. Больше не давайте пить и срочно вызовите экстренную помощь. Оставайтесь рядом. Срочно обратитесь за медицинской помощью, если трудно помочь или человек не может пить. См. карточку «Тепловое истощение»."
       },
       "support": [
         {
@@ -354,6 +396,10 @@
         {
           "source": "nwsheatill",
           "passage": "Heat cramps and heat exhaustion"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke, do not give fluids"
         }
       ]
     }

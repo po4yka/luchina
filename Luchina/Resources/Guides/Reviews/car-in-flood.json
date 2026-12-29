@@ -1,5 +1,5 @@
 {
-  "content": "b2c5a8383e9ee79f",
+  "content": "38717d1daa0a2369",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -273,6 +273,40 @@
           "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b2c5a8383e9ee79f",
+      "findings": [
+        {
+          "text": "High, step 2, EN: The roof instruction depends on fast flow, unlike step 1 and Russian. Rising cabin water also requires action without fast flow.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e9da36bba7570a94",
+      "findings": [
+        {
+          "text": "High, step 2, RU: «Если выхода нет» omits «безопасного». A physically accessible but dangerous exit must not prevent roof escape when cabin water rises.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "38717d1daa0a2369",
+      "findings": []
     }
   ],
   "decision": null

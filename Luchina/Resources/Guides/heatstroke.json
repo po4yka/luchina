@@ -60,6 +60,12 @@
       "unit": "minute",
       "source": "rcuk",
       "quote": "continue cooling for 15 min or until neurological symptoms resolve"
+    },
+    "rest": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nhsheat",
+      "quote": "still being unwell after 30 minutes of resting in a cool place"
     }
   },
   "title": {
@@ -77,8 +83,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect heatstroke? Call emergency services now. Check response and breathing. If unresponsive and not breathing normally, start CPR. Otherwise begin rapid cooling now. Give nothing to drink. Signs include confusion, slurred speech, poor coordination, seizures, collapse, shortness of breath, fast breathing or pulse, very high temperature or hot skin, wet or dry.",
-        "ru": "Подозреваете тепловой удар? Срочно звоните в экстренную службу. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР. В остальных случаях немедленно охлаждайте человека. Не давайте пить. Признаки включают спутанность сознания, невнятную речь, нарушение координации, судороги, обморок, одышку, частое дыхание или сердцебиение, очень высокую температуру или горячую кожу, влажную или сухую."
+        "en": "Check that you can approach safely. Suspect heatstroke? Call emergency services now. Check response and breathing. If unresponsive and not breathing normally, start CPR. Otherwise begin rapid cooling now. Give nothing to drink. Signs include confusion, slurred speech, poor coordination, seizures, collapse, shortness of breath, fast breathing or pulse, very high temperature or hot skin, wet or dry. Already rested, cooled and had fluids for {rest} minutes before heatstroke was suspected, but still unwell? Call now. Give no more fluids. Never wait if you suspect heatstroke.",
+        "ru": "Убедитесь, что подойти безопасно. Подозреваете тепловой удар? Срочно звоните в экстренную службу. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР. В остальных случаях немедленно охлаждайте человека. Не давайте пить. Признаки включают спутанность сознания, невнятную речь, нарушение координации, судорожный приступ, обморок, одышку, частое дыхание или сердцебиение, очень высокую температуру или горячую кожу, влажную или сухую. Если до подозрения на тепловой удар человек уже отдыхал, охлаждался и пил {rest} минут, но ему всё ещё плохо, звоните немедленно. Больше не давайте пить. При подозрении на тепловой удар не ждите."
       },
       "support": [
         {
@@ -96,13 +102,17 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and first aid assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Scene safety"
         }
       ]
     },
     {
       "text": {
-        "en": "No response? Gasps or panting are abnormal. If in doubt about normal breathing, start CPR now and use an AED if available. Follow the dispatcher. See the card “CPR for an adult” or the card “CPR for a child or an infant”. With normal breathing monitor the airway and breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower. See the card “Unconscious but breathing”.",
-        "ru": "Нет реакции? Судорожные вдохи или частое прерывистое дыхание не норма. Если сомневаетесь, нормально ли человек дышит, сразу начните СЛР и используйте автоматический дефибриллятор, если он есть. Слушайте оператора. См. карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу». При нормальном дыхании следите за дыханием и проходимостью дыхательных путей. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела. См. карточку «Без сознания, но дышит»."
+        "en": "No response? Gasps or panting are abnormal. If breathing is abnormal, absent or doubtful, start CPR now. Whenever CPR is needed, use an AED as soon as available. Follow the dispatcher. See the card “CPR for an adult” or the card “CPR for a child or an infant”. With normal breathing monitor the airway and breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower. See the card “Unconscious but breathing”.",
+        "ru": "Нет реакции? Судорожные вдохи или частое прерывистое дыхание не норма. Если дыхание отсутствует, ненормальное или вызывает сомнения, сразу начните СЛР. При СЛР используйте автоматический дефибриллятор, как только он появится. Слушайте оператора. См. карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу». При нормальном дыхании следите за дыханием и проходимостью дыхательных путей. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела. См. карточку «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -121,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Do not interrupt CPR to move or cool the person. If CPR is not needed and moving is safe, move into shade or a cool room. If spinal injury is possible, minimise neck movement and follow the dispatcher. Ask for help to cool the person immediately.",
-        "ru": "Не прерывайте СЛР ради перемещения или охлаждения. Если СЛР не нужна и перемещение безопасно, перенесите человека в тень или прохладную комнату. При возможной травме позвоночника сводите движения шеи к минимуму и слушайте оператора. Попросите помочь немедленно охладить человека."
+        "en": "Do not interrupt CPR to move or cool the person. If CPR is not needed and moving is safe, move into shade or a cool room. If spinal injury is possible, minimise neck movement and follow the dispatcher. Ask for help to cool the person immediately. An open airway takes priority over restricting neck movement.",
+        "ru": "Не прерывайте СЛР ради перемещения или охлаждения. Если СЛР не нужна и перемещение безопасно, перенесите человека в тень или прохладную комнату. При возможной травме позвоночника сводите движения шеи к минимуму и слушайте оператора. Попросите помочь немедленно охладить человека. Проходимость дыхательных путей важнее ограничения движений шеи."
       },
       "support": [
         {
@@ -181,8 +191,8 @@
     },
     {
       "text": {
-        "en": "Give nothing to drink. Check breathing repeatedly. If the person becomes unresponsive and is not breathing normally, start CPR and follow the dispatcher.",
-        "ru": "Не давайте пить. Регулярно проверяйте дыхание. Если человек перестал реагировать и не дышит нормально, начните СЛР и следуйте указаниям оператора."
+        "en": "Give nothing to drink. Check breathing repeatedly. If the person becomes unresponsive and is not breathing normally, start CPR and follow the dispatcher. Tell the dispatcher about any loss of consciousness. If breathing normally but less responsive, maintain the airway and follow the positioning instructions above.",
+        "ru": "Не давайте пить. Регулярно проверяйте дыхание. Если человек перестал реагировать и не дышит нормально, начните СЛР и следуйте указаниям оператора. Сообщите оператору о потере сознания. Если дыхание нормальное, но реакция снижена, держите дыхательные пути открытыми и соблюдайте указания о положении тела выше."
       },
       "support": [
         {
@@ -192,13 +202,17 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with the person. When cooling with water, you can fan wet skin by hand. Follow the dispatcher. Without a core temperature reading, stop active cooling after {cool} minutes or when neurological signs such as confusion resolve, whichever comes first. Monitor breathing until help arrives.",
-        "ru": "Оставайтесь рядом. При охлаждении водой можно обмахивать мокрую кожу вручную. Следуйте указаниям оператора. Если внутренняя температура тела неизвестна, прекратите активное охлаждение через {cool} минут или при исчезновении неврологических признаков, например спутанности сознания, если они прошли раньше. Следите за дыханием до прибытия помощи."
+        "en": "Stay with the person. In a cool place you can fan wet skin by hand. Very hot air can make overheating worse. Follow the dispatcher. Without a core temperature reading, stop active cooling after {cool} minutes or when neurological signs such as confusion resolve, whichever comes first. Monitor breathing until help arrives.",
+        "ru": "Оставайтесь рядом. В прохладном месте можно обмахивать мокрую кожу вручную. Очень горячий воздух может усилить перегрев. Следуйте указаниям оператора. Если внутренняя температура тела неизвестна, прекратите активное охлаждение через {cool} минут или при исчезновении неврологических признаков, например спутанности сознания, если они прошли раньше. Следите за дыханием до прибытия помощи."
       },
       "support": [
         {
@@ -208,6 +222,10 @@
         {
           "source": "rcuk",
           "passage": "First aid and heat stroke"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke, fan warning"
         }
       ]
     }

@@ -88,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "In a flood-prone area under warning, go to high ground now by a dry route. Obey evacuation orders at once. Never enter floodwater. If trapped, go to the highest safe floor, never an enclosed attic. Call emergency services and signal for help.",
-        "ru": "Если вы в зоне угрозы наводнения, сразу уходите на возвышенность по сухому пути. Приказ об эвакуации выполняйте немедленно. В воду не входите. Если выход отрезан, поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак. Звоните в экстренную службу и подавайте сигналы."
+        "en": "In a flood-prone area under warning, go to high ground now by a dry route. Avoid bridges over fast water. Obey evacuation orders immediately. Never enter floodwater. If trapped, go to the highest safe floor, never an enclosed attic. If trapped or in danger, call emergency services and signal for help.",
+        "ru": "При предупреждении о наводнении в зоне риска сразу уходите на возвышенность по сухому пути. Избегайте мостов над быстрым потоком. Выполняйте приказ об эвакуации немедленно. В воду не входите. Если выход отрезан, поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак. Если вы в ловушке или в опасности, вызовите экстренную помощь и подавайте сигналы."
       },
       "support": [
         {
@@ -99,6 +99,10 @@
         {
           "source": "flood",
           "passage": "Avoid Flood Waters"
+        },
+        {
+          "source": "bridges",
+          "passage": "FL-6, Stay off bridges over fast-moving water"
         }
       ]
     },

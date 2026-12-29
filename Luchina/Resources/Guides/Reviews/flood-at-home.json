@@ -1,5 +1,5 @@
 {
-  "content": "050c928acdca9f99",
+  "content": "ae000492514a56fc",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -646,6 +646,40 @@
           "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "050c928acdca9f99",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: A dry evacuation route may cross an unsafe bridge over fast water. The bridge warning comes after instructions to leave.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9a7acd35c99345ca",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Explicitly tell trapped occupants to call emergency services even if their current floor feels safe. The NWS specifies this.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ae000492514a56fc",
+      "findings": []
     }
   ],
   "decision": null

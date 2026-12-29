@@ -1,5 +1,5 @@
 {
-  "content": "4c8152b3f0bf97c4",
+  "content": "3aa5354a827a507d",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -348,6 +348,27 @@
           "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c8152b3f0bf97c4",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Calling emergency services and signalling appear unconditional. Restrict these instructions to people trapped or in immediate danger. High, step 1, EN/RU: Immediate departure precedes the bridge warning in step 7. A dry bridge over fast water can collapse. Medium, step 5, EN/RU: The Emergency bag reference assumes the card is visible. Its review status is not supplied. Medium, step 8, EN/RU: The Flood water in the home reference assumes the card is visible. Its review status is not supplied.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3aa5354a827a507d",
+      "findings": []
     }
   ],
   "decision": null

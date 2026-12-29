@@ -1,5 +1,5 @@
 {
-  "content": "dd3e6f2e330c3f29",
+  "content": "22f55c5c0602a231",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -65,6 +65,27 @@
           "resolution": "EPA clean room guidance supports recirculation, limiting outside-air intakes and exhaust, filtration, avoiding indoor pollution and relocation when the room overheats. NHS and RCUK support emergency escalation, checking breathing and cooling for suspected heatstroke."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dd3e6f2e330c3f29",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Closing windows and limiting exhaust ventilation omits EPA advice to avoid gas, propane and wood-burning stoves indoors. Medium, step 4, EN/RU: The guide requires cleaner outdoor air before ventilation but omits monitoring local smoke and air-quality updates to identify safe opportunities.",
+          "resolution": "EPA clean room guidance supports recirculation, limiting outside-air intakes and exhaust, filtration, avoiding indoor pollution and relocation when the room overheats. NHS and RCUK support emergency escalation, checking breathing and cooling for suspected heatstroke."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "22f55c5c0602a231",
+      "findings": []
     }
   ],
   "decision": null

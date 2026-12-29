@@ -2,6 +2,14 @@ import XCTest
 
 @MainActor
 final class AccessTests: XCTestCase {
+    private func revealWeatherRow(_ row: XCUIElement, in app: XCUIApplication) {
+        for _ in 0 ..< 24 {
+            if row.exists && row.isHittable && row.frame.midY < app.frame.height * 0.85 { return }
+            app.dragUp()
+        }
+        XCTAssertTrue(row.exists && row.isHittable)
+    }
+
     func testWeatherFromLockedScreen() {
         continueAfterFailure = false
         for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
@@ -12,22 +20,27 @@ final class AccessTests: XCTestCase {
             let urgent = app.buttons["public.urgent"].firstMatch
             XCTAssertTrue(urgent.appears(timeout: 15))
             urgent.tap()
-            open(app.buttons["weather.open"], in: app)
+            let weather = app.buttons["weather.open"]
+            revealWeatherRow(weather, in: app)
+            weather.tap()
+            let filter = app.buttons["weather.filter"]
+            revealWeatherRow(filter, in: app)
             let card = app.buttons["guide.lightning"]
-            XCTAssertTrue(card.appears(timeout: 10))
+            revealWeatherRow(card, in: app)
             attach(app, "Weather-\(locale)")
-            open(card, in: app)
+            card.tap()
             let next = app.buttons["guide.next"]
             XCTAssertTrue(next.appears(timeout: 10))
             attach(app, "Lightning-\(locale)")
             if locale == "ru-GE" {
                 next.tap()
                 let link = app.buttons["guide.related.lightning-strike"]
-                open(link, in: app)
-                XCTAssertTrue(app.buttons["guide.related.cpr-adult"].appears(timeout: 10))
+                revealWeatherRow(link, in: app)
+                link.tap()
+                revealWeatherRow(app.buttons["guide.related.cpr-adult"], in: app)
                 app.navigationBars.buttons.element(boundBy: 0).tap()
-                XCTAssertTrue(link.appears(timeout: 10))
-                XCTAssertTrue(app.buttons["Предыдущий шаг"].exists)
+                XCTAssertTrue(app.buttons["Предыдущий шаг"].appears(timeout: 10))
+                revealWeatherRow(link, in: app)
             }
             app.terminate()
         }

@@ -34,6 +34,24 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjababy": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -65,8 +83,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stop activity and start cooling now. Call emergency services for suspected heatstroke, confusion, slurred speech, poor coordination, seizures, fainting, fast or difficult breathing, rapid pulse, very high temperature or hot skin. Give nothing to drink for suspected heatstroke. If unresponsive and not breathing normally, start CPR immediately. Get medical help now for vomiting, worsening or symptoms lasting over {prolonged} hour. See the card “Heatstroke”.",
-        "ru": "Прекратите нагрузку и сразу начните охлаждение. При подозрении на тепловой удар, спутанности сознания, невнятной речи, нарушении координации, судорогах, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже вызовите экстренную помощь. При подозрении на тепловой удар не давайте пить. Нет реакции и нормального дыхания? Сразу начните СЛР. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. См. карточку «Тепловой удар»."
+        "en": "Stop activity. Call emergency services now if unresponsive or heatstroke is suspected. Check breathing. Gasping and panting are abnormal. If unresponsive without normal breathing start CPR now. If unresponsive but breathing normally keep the airway open and monitor breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower.\n\nCall immediately for confusion, slurred speech, poor coordination, seizures, collapse, rapid or difficult breathing, a rapid pulse, very high temperature or hot skin. Also call if still unwell after {rest} minutes of rest, cooling and fluids already given. Do not wait for these minutes if emergency signs appear.\n\nFor suspected heatstroke give nothing to drink. If CPR is not needed, move to a cool place if safe and immediately wet the skin with cool water. Keep cooling, monitor breathing and follow the dispatcher. Get immediate medical help for vomiting, worsening or symptoms over {prolonged} hour. See the card “Heatstroke”.",
+        "ru": "Прекратите нагрузку. Нет реакции или возможен тепловой удар? Сразу вызовите экстренную помощь. Проверьте дыхание. Судорожные вдохи и прерывистое дыхание не норма. Нет реакции и нормального дыхания? Сразу начните СЛР. Если нет реакции, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела.\n\nНемедленно звоните при спутанности сознания, невнятной речи, нарушении координации, судорожном приступе, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже. Звоните и в том случае, если человек уже отдыхал, охлаждался и пил {rest} минут, но ему всё ещё плохо. При опасных признаках не ждите.\n\nПри подозрении на тепловой удар не давайте пить. Если СЛР не нужна, по возможности безопасно перенесите человека в прохладу и сразу смочите кожу прохладной водой. Продолжайте охлаждение, следите за дыханием и слушайте оператора. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. См. карточку «Тепловой удар»."
       },
       "support": [
         {
@@ -80,13 +98,37 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Call for any unresponsive person"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Cooling the skin"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and heat stroke"
+        },
+        {
+          "source": "sjababy",
+          "passage": "Cradle the baby"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required and cooling"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
         }
       ]
     },
     {
       "text": {
-        "en": "For heat exhaustion alone, rest in a cool place. Remove excess clothing. Wet the skin with cool water. Stay with the person. If still unwell after {rest} minutes of rest, cooling and fluids, call emergency services. Count from the start of cooling. Start the timer only if cooling starts now. Never wait if worse. If symptoms have lasted over {prolonged} hour, get medical help immediately.",
-        "ru": "Только при тепловом истощении без опасных признаков отдыхайте в прохладе. Снимите лишнюю одежду. Смачивайте кожу прохладной водой. Оставайтесь рядом. Если через {rest} минут отдыха, охлаждения и питья всё ещё плохо, звоните в экстренную службу. Считайте от начала охлаждения. Запускайте таймер, только если начинаете охлаждение сейчас. При ухудшении не ждите. Если симптомы длятся более {prolonged} часа, срочно обратитесь за медицинской помощью."
+        "en": "For heat exhaustion alone, rest in a cool place. Remove excess clothing. Wet the skin with cool water. Stay with the person. Give water only if fully alert, able to swallow and not vomiting. Do not give drinks with suspected heatstroke or cramps with nausea. If still unwell after {rest} minutes of rest, cooling and fluids, suspect heatstroke. Stop drinks and call emergency services immediately. Count from the start of cooling. Start the timer only if cooling starts now. Never wait if worse. If symptoms have lasted over {prolonged} hour, get medical help immediately.",
+        "ru": "Только при тепловом истощении без опасных признаков отдыхайте в прохладе. Снимите лишнюю одежду. Смачивайте кожу прохладной водой. Оставайтесь рядом. Давайте воду, только если человек в полном сознании, может глотать и нет рвоты. При подозрении на тепловой удар или при спазмах с тошнотой не давайте пить. Если через {rest} минут отдыха, охлаждения и питья всё ещё плохо, возможен тепловой удар. Больше не давайте пить и срочно вызовите экстренную помощь. Считайте от начала охлаждения. Запускайте таймер, только если начинаете охлаждение сейчас. При ухудшении не ждите. Если симптомы длятся более {prolonged} часа, срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -100,6 +142,14 @@
         {
           "source": "nwsheatill",
           "passage": "Heat exhaustion, first aid"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "First aid for heat cramps, exhaustion and heat stroke"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke, do not give fluids"
         }
       ],
       "timer": "rest"
@@ -130,8 +180,8 @@
     },
     {
       "text": {
-        "en": "Call emergency services now for suspected heatstroke. Seek immediate medical help for vomiting or worsening. Do not wait for a timer. For heat exhaustion alone, call if still unwell after {rest} minutes of rest, cooling and fluids. Count from the start of cooling.",
-        "ru": "При возможном тепловом ударе вызовите экстренную помощь. При рвоте или ухудшении срочно обратитесь за медицинской помощью. Не ждите таймера. Только при тепловом истощении без этих признаков звоните, если через {rest} минут отдыха, охлаждения и питья всё ещё плохо. Считайте от начала охлаждения."
+        "en": "For suspected heatstroke call emergency services now. For vomiting or worsening get medical help immediately. Never wait for a timer. Call emergency services if still unwell after {rest} minutes of rest, cooling and fluids. Count from the start of cooling. If still unwell at that point, suspect heatstroke and stop drinks.",
+        "ru": "При подозрении на тепловой удар вызовите экстренную помощь. При рвоте или ухудшении срочно обратитесь за медицинской помощью. Не ждите таймера. Если через {rest} минут отдыха, охлаждения и питья всё ещё плохо, звоните в экстренную службу. Считайте от начала охлаждения. Если к этому моменту всё ещё плохо, возможен тепловой удар. Больше не давайте пить."
       },
       "support": [
         {
@@ -141,6 +191,10 @@
         {
           "source": "nwsheatill",
           "passage": "Heat exhaustion, when to seek help"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke, do not give fluids"
         }
       ]
     }

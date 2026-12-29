@@ -258,7 +258,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("hot-weather", ["low": 2, "high": 3, "rest": 30, "prolonged": 1]),
     ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
     ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
-    ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15]), ("frostbite", ["short": 15, "long": 30]),
+    ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
     ("missing-relative", ["wait": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
@@ -272,8 +272,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
-    ("lightning", ["wait": 30, "first-breaths": 5]),
-    ("lightning-strike", ["first-breaths": 5, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
+    ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
+    ("lightning-strike", ["first-breaths": 5, "weight": 25, "check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
                           "child-depth": 5, "infant-depth": 4, "compressions": 30, "breaths": 2, "trained-compressions": 15]),
     ("strong-wind", ["line": 10, "away-feet": 20]), ("weather-prepare", ["days": 3]),
     ("mercury-spill", ["air": 24]),
@@ -585,8 +585,11 @@ private final class ClickRecorder: @unchecked Sendable {
             let guide = try #require(catalog.first { $0.id == id })
             let passages = AnswerFinder.steps([guide], app)
             #expect(passages.count == guide.steps.count)
-            for passage in passages {
+            for (index, source) in passages.enumerated() {
+                var passage = source
+                passage.isEnough = true
                 let entry = passage.safeEntry
+                #expect(entry.isEnough == (index == 0))
                 #expect(entry.text == guide.steps.first?.text && !entry.isForModel)
                 #expect(entry.target.id == SearchTarget.step(guide, 0).id)
             }

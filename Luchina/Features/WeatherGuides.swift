@@ -97,10 +97,11 @@ enum WeatherGuides {
 }
 
 struct WeatherLink: View {
+    enum Route: Hashable { case list }
     @Environment(\.appLocale) private var app
 
     var body: some View {
-        NavigationLink { WeatherGuideList() } label: {
+        NavigationLink(value: Route.list) {
             Label(app.text("Extreme weather", table: "Weather"), systemImage: "cloud.bolt.rain.fill")
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -110,6 +111,7 @@ struct WeatherLink: View {
 
 struct WeatherGuideList: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var situation: WeatherGuides.Situation?
 
     var body: some View {
@@ -123,11 +125,27 @@ struct WeatherGuideList: View {
             if filters.isEmpty {
                 Text(app.text("No results"))
             } else {
-                Picker(app.text("Situation", table: "Weather"), selection: $situation) {
-                    Text(app.text("All situations", table: "Weather")).tag(WeatherGuides.Situation?.none)
-                    ForEach(filters, id: \.self) { filter in
-                        Text(app.text(filter.title, table: "Weather")).tag(Optional(filter))
+                Menu {
+                    Picker(app.text("Situation", table: "Weather"), selection: $situation) {
+                        Text(app.text("All situations", table: "Weather")).tag(WeatherGuides.Situation?.none)
+                        ForEach(filters, id: \.self) { filter in
+                            Text(app.text(filter.title, table: "Weather")).tag(Optional(filter))
+                        }
                     }
+                    .pickerStyle(.inline)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(app.text("Situation", table: "Weather")).font(.subheadline).foregroundStyle(.secondary)
+                            Text(selected.map { app.text($0.title, table: "Weather") } ?? app.text("All situations", table: "Weather"))
+                        }
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+                    }
+                    .frame(minHeight: 44)
+                    .menuRow()
                 }
                 .accessibilityIdentifier("weather.filter")
                 if app.guides.language != app.language {
@@ -143,7 +161,7 @@ struct WeatherGuideList: View {
             }
         }
         .onChange(of: revision) { situation = selected }
-        .navigationTitle(app.text("Extreme weather", table: "Weather"))
+        .navigationTitle(textSize.isAccessibilitySize ? app.text("Weather", table: "Weather") : app.text("Extreme weather", table: "Weather"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

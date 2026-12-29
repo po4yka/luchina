@@ -95,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now if you suspect hypothermia. Signs include shivering, drowsiness, slurred speech, slow breathing, exhaustion, clumsy hands, memory loss, confusion, cold pale, blue or grey skin or no response. In babies watch for cold skin and very low energy.",
-        "ru": "При подозрении на переохлаждение сразу звоните в экстренную службу. Признаки включают дрожь, сонливость, невнятную речь, редкое дыхание, упадок сил, неловкость рук, провалы в памяти, спутанность сознания, холодную бледную, синюшную или серую кожу или отсутствие реакции. У младенцев следите за холодной кожей и выраженной вялостью."
+        "en": "Check that you can approach safely. Call emergency services now if you suspect hypothermia. Signs include shivering, drowsiness, slurred speech, slow breathing, exhaustion, clumsy hands, memory loss, confusion, cold pale, blue or grey skin or no response. In babies watch for cold skin and very low energy.",
+        "ru": "Убедитесь, что подойти безопасно. При подозрении на переохлаждение сразу звоните в экстренную службу. Признаки включают дрожь, сонливость, невнятную речь, редкое дыхание, упадок сил, неловкость рук, провалы в памяти, спутанность сознания, холодную бледную, синюшную или серую кожу или отсутствие реакции. У младенцев следите за холодной кожей и выраженной вялостью."
       },
       "support": [
         {
@@ -114,13 +114,17 @@
         {
           "source": "nhsfrost",
           "passage": "Important: Hypothermia"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Scene safety"
         }
       ]
     },
     {
       "text": {
-        "en": "No response? Open the airway. Gasps are abnormal. Without normal breathing start CPR now, even if the person seems dead. For a drowning casualty on land or a rescue boat, or a child or infant, give {first-breaths} initial breaths if able. Start chest compressions immediately. Include breaths if able. Dry the chest quickly and use an available AED. Follow the dispatcher. Keep warming without interrupting CPR. Continue until response, normal breathing, handover or exhaustion. With normal breathing protect the airway and monitor breathing. Unless injury is suspected, turn them on their side or cradle a baby with the head supported slightly lower.",
-        "ru": "Нет реакции? Откройте дыхательные пути. Судорожные вдохи не норма. Без нормального дыхания сразу начните СЛР, даже если человек кажется мёртвым. При утоплении после извлечения на сушу или в спасательную лодку, а также у детей и младенцев по возможности сначала сделайте {first-breaths} вдохов. Сразу начните нажатия на грудную клетку. По возможности чередуйте их с вдохами. Если есть автоматический дефибриллятор, быстро вытрите грудь и используйте прибор. Слушайте оператора. Согревайте, не прерывая СЛР. Продолжайте до восстановления реакции или нормального дыхания, смены спасателя или истощения сил. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела."
+        "en": "No response? Open the airway. Gasps or slow laboured breaths are abnormal. Without normal breathing start CPR now, even if the person seems dead. Follow the dispatcher.\n\nFor children, infants or drowning casualties brought onto land or a rescue boat, give {first-breaths} initial rescue breaths if able. Start chest compressions immediately unless there are clear signs of life. If a child moves or coughs but is not breathing normally, continue rescue breaths. Resume compressions if signs of life stop.\n\nInclude breaths if trained or directed, or if able for children and drowning casualties. Otherwise keep compressing. Keep warming without interrupting CPR.\n\nDry the chest and use an available AED. Follow its prompts. Keep clear during analysis and shock. Resume compressions immediately after shock or no-shock decision. Continue until response, normal breathing, handover or exhaustion.\n\nWith normal breathing protect the airway and monitor breathing. Unless injury is suspected, turn the person on their side or cradle a baby with the head supported slightly lower.",
+        "ru": "Нет реакции? Откройте дыхательные пути. Судорожные вдохи или редкое затруднённое дыхание не норма. Без нормального дыхания сразу начните СЛР, даже если человек кажется мёртвым. Слушайте оператора.\n\nДетям, младенцам и при утоплении после извлечения на сушу или в спасательную лодку по возможности сначала сделайте {first-breaths} искусственных вдохов. При отсутствии явных признаков жизни сразу начните нажатия на грудную клетку. Если ребёнок двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия.\n\nЧередуйте нажатия с вдохами, если обучены или так сказал оператор. Детям и при утоплении делайте вдохи, если можете. Иначе продолжайте нажатия. Согревайте, не прерывая СЛР.\n\nЕсли есть автоматический дефибриллятор, вытрите грудь и используйте его. Слушайте подсказки. При анализе и разряде не касайтесь человека. После разряда или сообщения, что он не нужен, сразу возобновите нажатия. Продолжайте до восстановления реакции или нормального дыхания, смены спасателя или истощения сил.\n\nПри нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела."
       },
       "support": [
         {
@@ -158,6 +162,10 @@
         {
           "source": "abls",
           "passage": "Chest compressions, rescue breaths and defibrillation"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
         }
       ]
     },

@@ -699,6 +699,19 @@
           "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "04a2857f04290752",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: The Hypothermia card may be unavailable. Make the reference conditional on availability.",
+          "resolution": "The instructions precede the link. The guide verifier requires approval of every named target before approval of the referring card."
+        }
+      ]
     }
   ],
   "decision": null

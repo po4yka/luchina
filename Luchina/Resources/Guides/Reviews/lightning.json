@@ -1,5 +1,5 @@
 {
-  "content": "61b0ee64d6f6a8ee",
+  "content": "44a6b0066d043620",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -244,6 +244,19 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "44a6b0066d043620",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: After advising rescue breaths for a coughing or moving child, omit restarting compressions immediately if signs of life disappear.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "3d88a56d593d3073",
       "findings": [
         {
@@ -287,6 +300,45 @@
       "findings": [
         {
           "text": "High, step 2, EN/RU: Adult compression-first instructions cover children and infants without the five initial rescue breaths recommended by paediatric guidelines. High, step 2, EN/RU: Omits using an AED as soon as available. The separate lightning-strike card may be unavailable. High, step 2, EN/RU: Gives no airway protection or breathing monitoring instructions for an unresponsive person breathing normally. Medium, step 5, EN/RU: Omits the CDC minimum distance of 100 yards from shore after returning to land.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61b0ee64d6f6a8ee",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Open the airway before assessing breathing and giving rescue breaths. The current sequence mentions airway maintenance only with normal breathing. Medium, step 5, EN/RU: CDC specifies moving at least 100 yards from shore after landing. The guide omits this minimum distance.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "45fd632cdfd2e0e5",
+      "findings": [
+        {
+          "text": "Medium, step 5, EN/RU: CDC specifies moving at least 100 yards from shore after landing. The guide omits this minimum distance.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fb68efce98aaab99",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: After initial rescue breaths, start compressions only if the child shows no clear signs of life. High, step 5, EN: “If you cannot” ambiguously refers to moving 100 yards inland. Cabin advice applies when returning to shore is impossible.",
           "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
         }
       ]
