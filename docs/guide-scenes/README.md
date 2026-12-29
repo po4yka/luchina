@@ -39,7 +39,7 @@ Use the same camera position and time when you change a condition. The compariso
 
 The 18 fire guides have 23 models for 20 of 86 steps. The other steps keep the text first. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
 
-In a Debug review session, open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. For close views of individual movements, see [Human movement studies](people/README.md).
+Open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. For close views of individual movements, see [Human movement studies](people/README.md).
 
 | Guide and step | What to check |
 | --- | --- |
