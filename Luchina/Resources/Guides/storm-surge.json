@@ -8,88 +8,97 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "nwshur2": {
-      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/safety/hurricane-action",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
-    "floodnow": {
+    "flood": {
       "title": "During a Flood",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/flood-during",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
-    "readywind": {
-      "title": "Hurricanes",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/hurricanes",
-      "region": "US",
-      "published": "2026-10-16",
-      "checked": "2026-12-27",
       "license": "US public domain"
     },
-    "floodready": {
-      "title": "Floods",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/floods",
-      "region": "US",
-      "published": "2026-12-14",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "stormend": {
+    "hurricaneafter": {
       "title": "After a Hurricane",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/hurricane-after",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "US public domain"
     },
-    "cdcreenter": {
-      "title": "Safety Guidelines: Reentering Your Flooded Home",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+    "nwshur2": {
+      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-action",
       "region": "US",
-      "published": "2026-08-24",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwstsu": {
+      "title": "During a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-during",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "prepflood": {
+      "title": "Before a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-before",
+      "region": "US",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "fema": {
+      "title": "Kentucky Survivors: Tornado and Flood Safety Information",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/print/pdf/node/693974",
+      "region": "US",
+      "published": "2025-04-02",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "Natural Disasters",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
     }
   },
   "values": {},
   "title": {
-    "en": "Storm surge",
-    "ru": "Штормовой нагон воды"
+    "en": "Coastal storm surge",
+    "ru": "Штормовой нагон воды на побережье"
   },
   "scope": {
-    "en": "A storm pushes seawater onto the coast.",
-    "ru": "Шторм гонит морскую воду на берег."
+    "en": "When a storm pushes seawater onto the coast. A tsunami alert needs a separate response.",
+    "ru": "Когда шторм гонит морскую воду на берег. При предупреждении о цунами действуйте по инструкции для цунами."
   },
   "terms": {
-    "en": "storm surge coastal flooding hurricane sea inundation",
-    "ru": "штормовой нагон воды шторм море затопило побережье высокий прилив"
+    "en": "storm surge coastal flooding high tide hurricane sea rising",
+    "ru": "штормовой нагон морская вода побережье затопление берега море поднимается"
   },
   "steps": [
     {
       "text": {
-        "en": "In low-lying coastal areas, move to high ground before water cuts you off. Evacuate immediately when ordered along official routes. Do not wait for the strongest wind.",
-        "ru": "На низком побережье уходите на возвышенность до того, как вода отрежет путь. По приказу об эвакуации сразу уходите указанными маршрутами. Не ждите усиления ветра."
+        "en": "Evacuate now if ordered or if flooding threatens your area. Take a dry route to high ground before water rises. Do not wait for stronger winds.",
+        "ru": "При приказе об эвакуации или угрозе затопления местности уходите сразу. По сухому пути доберитесь до возвышенности до подъёма воды. Не ждите усиления ветра."
       },
       "support": [
         {
           "source": "nwshur2",
-          "passage": "Evacuation and storm surge"
+          "passage": "Storm surge and evacuation orders"
         },
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "flood",
+          "passage": "Get to Higher Ground"
         }
       ],
       "links": [
@@ -98,33 +107,33 @@
     },
     {
       "text": {
-        "en": "Stay off beaches and flooded roads. Do not walk or drive through water. Do not use a basement that could flood.",
-        "ru": "Не выходите на пляж или затопленную дорогу. Не идите и не езжайте через воду. Не укрывайтесь в подвале, который может затопить."
+        "en": "Before flooding starts, identify a route out of the low coastal area. Tell family where you plan to go. Follow local evacuation instructions.",
+        "ru": "До затопления найдите путь из прибрежной низины. Сообщите близким, куда направитесь. Следуйте местным указаниям об эвакуации."
       },
       "support": [
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "nwshur2",
+          "passage": "Prepare to evacuate"
         },
         {
-          "source": "readywind",
-          "passage": "Dealing with the weather"
+          "source": "prepflood",
+          "passage": "Know Your Risk"
         }
       ]
     },
     {
       "text": {
-        "en": "If trapped, go to the highest safe floor. Avoid a closed attic. Call emergency services.",
-        "ru": "Если путь отрезан, поднимитесь на самый верхний безопасный этаж. Избегайте чердака без выхода. Вызовите экстренную службу."
+        "en": "Never drive or walk through floodwater. If trapped in a building, go to the highest safe floor now. Avoid basements and enclosed attics. Call emergency services if possible. Use the roof only as a last resort and signal for help.",
+        "ru": "Не идите и не едьте через воду. Если выход из здания отрезан, сразу поднимитесь на самый высокий безопасный этаж. Избегайте подвалов и закрытых чердаков. По возможности звоните в экстренную службу. На крышу выходите только в крайнем случае. Подавайте сигналы."
       },
       "support": [
         {
-          "source": "floodready",
-          "passage": "Trapped in a building"
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         },
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
         }
       ],
       "links": [
@@ -133,21 +142,44 @@
     },
     {
       "text": {
-        "en": "Return only with official clearance. Avoid fallen wires and flooded roads. Do not enter a damaged building, one with a suspected gas leak or one with electrical hazards. Stay out of buildings surrounded by floodwater.",
-        "ru": "Возвращайтесь только с разрешения властей. Избегайте упавших проводов и затопленных дорог. Не входите в повреждённое здание, при подозрении на утечку газа или опасности поражения током. Не входите в здания, окружённые водой."
+        "en": "Wait for official permission to return. A lull in the wind can be temporary. Stay out of damaged buildings or those surrounded by water or smelling of gas.",
+        "ru": "Возвращайтесь только с разрешения властей. Затишье может быть временным. Не входите в повреждённые здания, здания в окружении воды или с запахом газа."
       },
       "support": [
         {
-          "source": "stormend",
-          "passage": "Return home safely"
+          "source": "hurricaneafter",
+          "passage": "Return home"
         },
         {
-          "source": "cdcreenter",
-          "passage": "Gas leak and electrical hazards"
+          "source": "nwshur2",
+          "passage": "Eye of the storm"
+        },
+        {
+          "source": "hurricaneafter",
+          "passage": "Returning home"
+        },
+        {
+          "source": "ge",
+          "passage": "After a flood"
         }
       ],
       "links": [
         "after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "For an official tsunami warning, stay out of the water, avoid beaches and waterways and follow local evacuation instructions. Only if safe from flooding and other threats, stay outside the hazard and evacuation zones unless directed otherwise. In a hazard or evacuation zone or low coastal area, a strong or long earthquake, unusual sea movement or a loud ocean roar is enough to act. On the beach or by water, act after any earthquake. During shaking drop, cover and hold on. When safe, go high or inland immediately. Do not wait for an alert. Return only after official clearance.",
+        "ru": "При официальном предупреждении о цунами не входите в воду, держитесь подальше от пляжей и водотоков и следуйте местным указаниям об эвакуации. Если вы вне зон опасности и эвакуации, оставайтесь на месте только при отсутствии угрозы затопления, других опасностей и иных указаний служб. В зоне риска, зоне эвакуации или прибрежной низине достаточно одного признака — сильных или долгих толчков, необычного движения моря или громкого гула с моря. На пляже или у воды реагируйте на любое землетрясение. При толчках опуститесь на землю, укройтесь и держитесь. Как только безопасно, уходите выше или вглубь суши. Не ждите оповещения. Возвращайтесь только с разрешения служб."
+      },
+      "support": [
+        {
+          "source": "nwstsu",
+          "passage": "Natural and official warnings"
+        }
+      ],
+      "links": [
+        "tsunami"
       ]
     }
   ]

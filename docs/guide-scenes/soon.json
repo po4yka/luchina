@@ -56,19 +56,19 @@
     ]
   },
   "car-in-snow": {
-    "version": 2,
-    "content": "0e0a14558ec961da",
+    "version": 1,
+    "content": "e23fc68f5f73b10c",
     "steps": [
-      ["terrain", "Occupants stay sheltered unless in danger. Possible carbon monoxide poisoning requires immediate fresh air and medical help.", "Turn from the seat toward the road as visibility drops. Verify that the figure stays inside while landmarks disappear."],
+      ["terrain", "Occupants stay buckled while safe. Suspected carbon monoxide exposure requires immediate exit to fresh air and a call for help.", "Check that nobody returns to turn off the engine."],
       ["communication", "With phone service, a location marker moves beside the emergency call control and a listening symbol.", "Compare the working phone and no service views. Identify the location information shown before the listening stage."],
       ["equipment", "Check the exhaust before each start. An unsafe inspection or suspected damage keeps the engine off.", "Look along the exhaust pipe and scrub back to find the snow obstruction before the engine starts."],
       ["equipment", "Only a working fuel engine with a clear outlet can run briefly with the window ajar. A new blockage stops it.", "Pause during and between runs. Compare the engine state, heater cycle and window gap with the guide clock."],
-      ["decision", "Suspected poisoning leads to fresh air and urgent medical assistance, even after the engine stops.", "Compare the exit and the call for help with the engine on and off."],
+      ["decision", "Suspected poisoning leads to fresh air and an emergency call. The dispatcher guides the response from a safe place.", "Check that the route stays outside until it is safe to return."],
       ["equipment", "Show the external signal only when safe. The cabin light comes on while the engine runs at night.", "Change daylight to night and compare the cloth outside with the cabin light during and between engine runs."],
       ["equipment", "The bonnet rises only after the snow stops and it is safe to go outside.", "Scrub across the last falling snow and identify the first frame in which the bonnet lifts."],
-      ["pair", "Seated figures move closer as warm layers cover their bodies and heads.", "Look from above to compare seat spacing, then turn sideways to check coverage of heads and bodies."],
-      ["body", "An awake passenger moves arms and legs within the seat space.", "Replay the seated movement and locate the arm and leg motion that fits within the available cabin space."],
-      ["supplies", "Snow melts in a container while the path from loose snow to the mouth stays blocked.", "Follow the snow into the container. Check that no loose snow travels directly to the mouth."],
+      ["pair", "Dry layers cover the seated occupants. They sit close and remove extra layers before sweating.", "Compare the coverage of both heads and bodies from the side."],
+      ["body", "Only a well passenger in a safe vehicle moves arms and legs to keep warm. Possible carbon monoxide exposure requires immediate exit.", "Check the exit before the seated movement. Drowsiness or confusion requires an emergency call."],
+      ["supplies", "The passenger uses safe drinking water. Loose snow stays outside the drinking container.", "Check that the passenger does not eat snow."],
       ["terrain", "The view widens to show the stationary car and deep snow with pushing and heavy digging blocked.", "Circle the car and verify that neither the rear pushing position nor a heavy digging path becomes active."]
     ]
   },

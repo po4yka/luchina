@@ -6,6 +6,105 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "0e5a20872c5d579a",
+      "findings": [
+        {
+          "text": "High | Steps 1–2 | EN/RU | Blanket advice to remain inside during fast flow overrides NWSF’s immediate escape instruction when wheels remain grounded and safe escape exists. High | Steps 1–2 | EN/RU | Evidence missing for climbing onto the roof when interior water rises. Ready.gov is inaccessible, and supplied NWSF guidance omits this maneuver. High | Steps 1–3 | EN/RU | Emergency calls precede instructions for immediate safe escape, conflicting with step 5 and London Fire Brigade guidance to call after exiting. High | Step 1 | EN/RU | Unqualified emergency-call instruction can include drivers who merely encounter a flooded road. NWSF reserves rescue calls for danger to life. High | Step 1 | RU | «Уже в быстром потоке?» omits the English condition that occupants are trapped, broadening the instruction to remain inside. Medium | Step 4 | RU | «Все фары» means all headlights, narrowing the source instruction to activate all vehicle lights, including hazard lights.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "199e88ee3c456533",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Extends FEMA's stay-inside instruction beyond rapidly moving water to all situations without a grounded vehicle and safe dry exit.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f0021391f8ca627",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU, The fast-flow instruction omits the no-safe-exit condition from step 1, conflicting with immediate escape when grounded and safely accessible.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6ccf37a66213c8de",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: The instruction to climb onto the roof when water rises inside omits the condition that safe escape is impossible. Medium, step 5, EN/RU: NWSF limits emergency calls to life-threatening situations. The unconditional call after escape follows LFB but leaves this source conflict unresolved.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d080f46ae93f2141",
+      "findings": [
+        {
+          "text": "High, step 2, RU: The standalone roof instruction drops the no-safe-exit condition, potentially directing occupants onto the roof despite a safe dry escape.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b2c5a8383e9ee79f",
+      "findings": [
+        {
+          "text": "High, step 2, EN: The roof instruction depends on fast flow, unlike step 1 and Russian. Rising cabin water also requires action without fast flow.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e9da36bba7570a94",
+      "findings": [
+        {
+          "text": "High, step 2, RU: «Если выхода нет» omits «безопасного». A physically accessible but dangerous exit must not prevent roof escape when cabin water rises.",
+          "resolution": "The NWSF vehicle guidance limits the dry escape to wheels on the ground. FEMA covers fast flow, no safe exit and water rising inside. The steps now distinguish an approaching driver from trapped occupants. LFB and NWSF are applied to emergencies and the call does not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "38717d1daa0a2369",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "728be1ddea8f8138",
       "findings": [
         {

@@ -15,11 +15,12 @@ struct GuideBrowser: View {
 
     var body: some View {
         let _ = PackageStore.shared.guideRevision
-        let index = GuideTopics(Guide.catalog(app))
+        let catalog = Guide.catalog(app)
+        let index = GuideTopics(catalog)
         List {
             switch page {
             case .index:
-                collections(index)
+                collections(index, hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
             case .incidents:
                 if index.incidents.isEmpty { empty }
                 if app.guides.language != app.language {
@@ -39,7 +40,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, hasWeather: Bool) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -80,6 +81,7 @@ struct GuideBrowser: View {
                 }
             }
             Section {
+                if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
                     let count = index[group].count
