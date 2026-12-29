@@ -1,0 +1,44 @@
+{
+  "content": "4ce12b2654deda8c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91334e6a43174b2a",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU, tornado): Restore the condition that people in tents, sheds or mobile homes should move to a sturdy building if time permits. The unconditional instruction to leave immediately could send them outside as the tornado strikes.",
+          "resolution": "Added the time condition for reaching a sturdy building."
+        },
+        {
+          "text": "Step 3 (EN/RU, tornado): Include the alternative of leaving the vehicle for a low-lying ditch or ravine when sturdy shelter is unreachable. The card gives only the in-car fallback. In English, also clarify the condition as 'If you cannot reach shelter and choose to stay in the car'.",
+          "resolution": "Included the low-ground option with traffic and flood exclusions. The NWS gives it as an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d4b080973cb69de",
+      "findings": [
+        {
+          "text": "Step 3 (tornado): Russian «идите туда» suggests leaving the vehicle and walking. Specify driving to the nearest safe shelter when reachable, as recommended by the source.",
+          "resolution": "Russian and English now specify driving to reachable safe shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ce12b2654deda8c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,57 +1,39 @@
 {
   "format": 2,
   "id": "sinking-car",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "car.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "canal": {
-      "title": "Car canal escape",
-      "publisher": "Drowning Prevention Coalition of Palm Beach County",
-      "url": "https://discover.pbc.gov/drowningprevention/PDF/Car_Canal_Brochure.pdf#page=1",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "ri": {
-      "title": "Vehicle in Water",
-      "publisher": "Rhode Island Division of Motor Vehicles",
-      "url": "https://dmv.ri.gov/node/1301",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "rail": {
-      "title": "Driver Manual",
-      "publisher": "New Jersey Motor Vehicle Commission",
-      "url": "https://www.nj.gov/corrections/pdf/OPSS/FRARA/2026/Attachment%2012%20driver%20manual%20English.pdf#page=108",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
-    "escapeStudy": {
-      "title": "My car is sinking. Automobile submersion, lessons in vehicle escape",
-      "publisher": "Giesbrecht and McDonald",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/20681239/",
+    "driver": {
+      "title": "Driver’s Handbook – Vehicle in water",
+      "publisher": "Manitoba Public Insurance",
+      "url": "https://www.mpi.mb.ca/Documents/CompleteHandbook.pdf#page=108",
       "region": "CA",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
+      "license": "Facts only. Text in our own words."
     },
-    "ge": {
-      "title": "Emergency calls in Georgia",
-      "publisher": "Public Safety Command Center 112",
-      "url": "https://112.gov.ge/?lang=en&page_id=1715",
-      "region": "GE",
+    "glass": {
+      "title": "Turn Around Don’t Drown",
+      "publisher": "Houston Police Department",
+      "url": "https://www.houstontx.gov/police/pdfs/brochures/english/turn_around_dont_drown.pdf#page=2",
+      "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
+      "license": "Facts only. Text in our own words."
+    },
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -60,35 +42,27 @@
     "ru": "Машина тонет"
   },
   "scope": {
-    "en": "A vehicle has plunged into deep water. For a car stranded in floodwater, use the flood guidance.",
-    "ru": "Машина погружается в глубокую воду. Для машины, застрявшей в паводковом потоке, есть инструкция о наводнении."
+    "en": "The vehicle is sinking in deep water.",
+    "ru": "Машина погружается в глубокую воду."
   },
   "terms": {
-    "en": "sinking car submerged electric window child seatbelt underwater escape",
-    "ru": "машина тонет упала в реку автомобиль под водой окно стеклоподъёмник ремень автокресло"
+    "en": "sinking submerged car escape window seatbelt underwater child",
+    "ru": "тонет машина под водой выбраться окно дверь не открывается автокресло салон уходит под воду"
   },
   "steps": [
     {
       "text": {
-        "en": "If the car is sinking, unbuckle now. Open a side window immediately while power works. Release children from their restraints. Help them out through the window and get out now. Leave belongings behind.",
-        "ru": "Если машина тонет, отстегнитесь. Сразу опустите боковое стекло, пока работает электропривод. Освободите детей от ремней и креплений кресел. Помогите им выбраться через окно и немедленно выбирайтесь сами. Оставьте вещи."
+        "en": "Undo your belt and open a side window immediately. Free children and others needing help. Cut jammed belts with an escape tool if available. Help children out first, up toward the surface. Get out immediately. Do not wait for the car to fill.",
+        "ru": "Отстегнитесь и сразу откройте боковое окно. Освободите детей и тех, кому нужна помощь. Заклинивший ремень по возможности перережьте аварийным резаком. Первыми выведите детей через окно, помогите им подняться к поверхности и сразу выбирайтесь сами. Не ждите заполнения салона."
       },
       "support": [
         {
-          "source": "canal",
-          "passage": "Escape and laminated versus tempered window glass"
+          "source": "driver",
+          "passage": "Vehicle in water, belts, windows and children"
         },
         {
-          "source": "ri",
-          "passage": "Power windows and child restraints"
-        },
-        {
-          "source": "rail",
-          "passage": "Railroad crossings and submerged vehicles"
-        },
-        {
-          "source": "escapeStudy",
-          "passage": "Conclusions on early escape and children"
+          "source": "glass",
+          "passage": "Escape through a window"
         }
       ],
       "links": [
@@ -97,37 +71,37 @@
     },
     {
       "text": {
-        "en": "Window stuck? Try another side window. On tempered glass, use a window escape tool in a lower corner. These tools do not work on laminated glass. Avoid opening a door while the car floats. Water can rush in.",
-        "ru": "Окно не открывается? Попробуйте другое боковое окно. Если стекло закалённое, примените аварийный стеклобой в нижнем углу. На многослойном стекле такой инструмент не работает. Пока машина на плаву, не открывайте дверь. Вода может быстро заполнить салон."
+        "en": "If the window is jammed, use an escape tool on tempered side glass. Without a tool, strike or kick the edge nearest the front of the car. Laminated glass may resist breaking. Try another opening.",
+        "ru": "Если окно заклинило, используйте аварийный стеклобой на закалённом боковом стекле. Без него ударьте по краю стекла ближе к передней части машины, например ногой. Многослойное стекло может не разбиться. Ищите другой выход."
       },
       "support": [
         {
-          "source": "canal",
-          "passage": "Escape and laminated versus tempered window glass"
+          "source": "glass",
+          "passage": "Escape tool and laminated glass"
         },
         {
-          "source": "ri",
-          "passage": "Power windows and child restraints"
+          "source": "driver",
+          "passage": "Open or break windows"
         }
       ]
     },
     {
       "text": {
-        "en": "Get clear of the sinking vehicle. Call emergency services from safety. Tell them where the vehicle went in and who is still inside.",
-        "ru": "Отдалитесь от тонущей машины. Из безопасного места вызовите экстренные службы. Сообщите, где машина ушла под воду и кто остался внутри."
+        "en": "Water pressure can block the doors. Use the open window, swim to the surface and get to safety. Call emergency services as soon as you are out.",
+        "ru": "Давление воды может заблокировать двери. Выбирайтесь через открытое окно, всплывайте и добирайтесь до безопасного места. Как только выберетесь, звоните в экстренную службу."
       },
       "support": [
         {
-          "source": "ri",
-          "passage": "Power windows and child restraints"
+          "source": "driver",
+          "passage": "Water pressure and escape"
         },
         {
-          "source": "rail",
-          "passage": "Railroad crossings and submerged vehicles"
+          "source": "glass",
+          "passage": "Swim to safety. Do not use a cell phone while submerged"
         },
         {
-          "source": "ge",
-          "passage": "When and how to call"
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
         }
       ],
       "links": [
