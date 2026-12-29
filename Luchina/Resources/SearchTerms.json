@@ -347,7 +347,7 @@
    "terms": "Allergie allergischer Schock Anaphylaxie Bienenstich Wespe Nüsse Schwellung Hals Zunge Adrenalin Ausschlag Quaddeln"
   },
   "en": {
-   "names": "allergic allergy anaphylaxis anaphylactic sting"
+   "names": "allergic allergy anaphylaxis anaphylactic sting reaction"
   },
   "es": {
    "names": "alergia alérgico anafilaxia picadura",
@@ -601,7 +601,7 @@
    "terms": "Lawine Schnee verschüttet LVS Sonde Schaufel Hang Ski"
   },
   "en": {
-   "names": "avalanche"
+   "names": "avalanche buried"
   },
   "es": {
    "names": "avalancha alud",
@@ -624,7 +624,7 @@
    "terms": "lawina śnieg przysypany narty sonda łopata stok detektor"
   },
   "ru": {
-   "names": "лавина"
+   "names": "лавина засыпало лавиной"
   },
   "uk": {
    "names": "лавина",
@@ -633,31 +633,64 @@
  },
  "avalanche-caught": {
   "de": {
-   "names": "Lawine reißt mich mit"
+   "names": "Lawinemitgerissen",
+   "exact": [
+    "Lawine reißt mich mit"
+   ]
   },
   "en": {
-   "names": "caught in avalanche"
+   "names": "caughtinavalanche",
+   "exact": [
+    "caught in avalanche",
+    "caught in an avalanche",
+    "i am caught in an avalanche"
+   ]
   },
   "es": {
-   "names": "me arrastra una avalancha"
+   "names": "arrastraavalancha",
+   "exact": [
+    "me arrastra una avalancha"
+   ]
   },
   "fr": {
-   "names": "emporté par une avalanche"
+   "names": "emportéavalanche",
+   "exact": [
+    "emporté par une avalanche"
+   ]
   },
   "it": {
-   "names": "travolto da valanga"
+   "names": "travoltovalanga",
+   "exact": [
+    "travolto da valanga",
+    "travolto da una valanga"
+   ]
   },
   "ka": {
-   "names": "ზვავი მიმათრევს"
+   "names": "ზვავიმიმათრევს",
+   "exact": [
+    "ზვავი მიმათრევს"
+   ]
   },
   "pl": {
-   "names": "porwała mnie lawina"
+   "names": "porwałalawina",
+   "exact": [
+    "porwała mnie lawina"
+   ]
   },
   "ru": {
-   "names": "меня несёт лавина попал в лавину"
+   "names": "несётлавина тащитлавина",
+   "exact": [
+    "меня несёт лавина",
+    "попал в лавину",
+    "я попал в лавину",
+    "меня захватила лавина"
+   ]
   },
   "uk": {
-   "names": "мене несе лавина"
+   "names": "неселавина",
+   "exact": [
+    "мене несе лавина"
+   ]
   }
  },
  "battery-fire": {
@@ -702,7 +735,7 @@
    "terms": "folgt mir Stalker"
   },
   "en": {
-   "names": "followed stalker"
+   "names": "followed stalker someoneisfollowing"
   },
   "es": {
    "names": "me siguen perseguido",
@@ -1049,7 +1082,7 @@
    "names": "საბაგირო გაჩერდა"
   },
   "pl": {
-   "names": "kolejka linowa wyciąg stoi"
+   "names": "kolejkalinowa kolejkilinowej wyciąg"
   },
   "ru": {
    "names": "канатная дорога подъёмник застрял"
@@ -1292,19 +1325,22 @@
    "names": "impossible d’évacuer seul fauteuil roulant"
   },
   "it": {
-   "names": "non riesco a evacuare da solo sedia a rotelle"
+   "names": "evacuare sedia a rotelle",
+   "exact": [
+    "non riesco a evacuare da solo"
+   ]
   },
   "ka": {
    "names": "დამოუკიდებლად ვერ გავდივარ ეტლი კიბე"
   },
   "pl": {
-   "names": "nie mogę się ewakuować bez pomocy wózek"
+   "names": "ewakuować bez pomocy wózek"
   },
   "ru": {
-   "names": "не могу эвакуироваться самостоятельно коляска лестница"
+   "names": "эвакуироваться самостоятельно коляска лестница"
   },
   "uk": {
-   "names": "не можу евакуюватися самостійно візок сходи"
+   "names": "евакуюватися самостійно візок сходи"
   }
  },
  "car-in-flood": {
@@ -1761,7 +1797,7 @@
    "terms": "Kleidung brennt Person brennt Flammen wälzen stehenbleiben hinlegen rollen"
   },
   "en": {
-   "names": "clothes fire"
+   "names": "clothes fire clothescaughtfire"
   },
   "es": {
    "names": "ropa llamas",
@@ -1781,7 +1817,7 @@
   },
   "pl": {
    "names": "ubranie pali",
-   "terms": "ubranie pali odzież płonie człowiek płomienie turlać"
+   "terms": "ubranie pali odzież płonie płomienie turlać"
   },
   "ru": {
    "names": "одежда горит"
@@ -1911,7 +1947,7 @@
    "terms": "ხანძარი სამზარეულოში ზეთი ცხიმი ტაფა ქურა იწვის ტოსტერი მიკროტალღური"
   },
   "pl": {
-   "names": "kuchnia olej patelnia pożar",
+   "names": "kuchnia olej patelnia pożar palisięolej",
    "terms": "pożar w kuchni olej tłuszcz patelnia kuchenka frytownica toster mikrofalówka"
   },
   "ru": {
@@ -2000,19 +2036,32 @@
  },
  "crash-occupant": {
   "de": {
-   "names": "wir sind verunglückt"
+   "names": "verunglückt",
+   "exact": [
+    "wir sind verunglückt"
+   ]
   },
   "en": {
-   "names": "we crashed my car hit"
+   "names": "wecrashed icrashed",
+   "exact": [
+    "we crashed",
+    "i was in a crash"
+   ]
   },
   "es": {
    "names": "hemos chocado"
   },
   "fr": {
-   "names": "nous avons eu un accident"
+   "names": "accidentés",
+   "exact": [
+    "nous avons eu un accident"
+   ]
   },
   "it": {
-   "names": "ci siamo scontrati"
+   "names": "scontrati",
+   "exact": [
+    "ci siamo scontrati"
+   ]
   },
   "ka": {
    "names": "ავარიაში მოვყევი"
@@ -2021,10 +2070,17 @@
    "names": "mieliśmy kolizję"
   },
   "ru": {
-   "names": "я попал в ДТП мы врезались"
+   "names": "врезались",
+   "exact": [
+    "я попал в ДТП",
+    "мы врезались"
+   ]
   },
   "uk": {
-   "names": "я потрапив у ДТП"
+   "names": "врізалися",
+   "exact": [
+    "я потрапив у ДТП"
+   ]
   }
  },
  "dam-failure": {
@@ -2032,28 +2088,28 @@
    "names": "Dammbruch Deichbruch"
   },
   "en": {
-   "names": "dam failure levee breach burst"
+   "names": "dam levee dambreach leveebreach"
   },
   "es": {
-   "names": "rotura presa dique de"
+   "names": "presa dique"
   },
   "fr": {
-   "names": "rupture barrage digue de"
+   "names": "barrage digue"
   },
   "it": {
-   "names": "cedimento diga argine"
+   "names": "diga argine"
   },
   "ka": {
-   "names": "კაშხლის გარღვევა"
+   "names": "კაშხლის"
   },
   "pl": {
-   "names": "przerwanie tamy wału"
+   "names": "tamy wału"
   },
   "ru": {
-   "names": "прорыв дамбы плотины прорвало плотину"
+   "names": "дамбы плотины дамбу плотину"
   },
   "uk": {
-   "names": "прорив греблі дамби"
+   "names": "греблі дамби"
   }
  },
  "danger-at-home": {
@@ -2878,7 +2934,7 @@
    "names": "Notunterkunft Evakuierung Anmeldung"
   },
   "en": {
-   "names": "evacuation shelter reception registration"
+   "names": "evacuation shelter registration"
   },
   "es": {
    "names": "refugio evacuación registro alojamiento"
@@ -4252,6 +4308,9 @@
   "uk": {
    "names": "трекер AirTag маячок",
    "terms": "трекер AirTag маячок GPS прихований сумка машина стеження сталкінг"
+  },
+  "en": {
+   "names": "tracker"
   }
  },
  "home-fire": {
@@ -4307,7 +4366,10 @@
    "names": "bambino chiuso auto caldo"
   },
   "ka": {
-   "names": "ბავშვი ჩაკეტილ მანქანაში სიცხე"
+   "names": "ბავშვი ჩაკეტილ მანქანაში",
+   "exact": [
+    "ბავშვი ჩაკეტილ მანქანაში სიცხე"
+   ]
   },
   "pl": {
    "names": "dziecko w nagrzanym aucie"
@@ -4559,7 +4621,7 @@
    "names": "ქარხნის ავარია სირენა"
   },
   "pl": {
-   "names": "awaria zakładu syrena"
+   "names": "awaria przemysłowa fabryka syrena"
   },
   "ru": {
    "names": "авария на заводе предприятии сирена"
@@ -4788,7 +4850,10 @@
    "names": "срочно покинуть дом немедленно выходить"
   },
   "uk": {
-   "names": "терміново залишити дім негайно виходити"
+   "names": "терміново покинути дім негайно виходити",
+   "exact": [
+    "терміново залишити дім"
+   ]
   }
  },
  "light-and-heat-without-power": {
@@ -4870,7 +4935,7 @@
     "vom Blitz getroffen",
     "Blitzschlag"
    ],
-   "names": "Blitzschlag vom Blitz getroffen"
+   "names": "Blitzschlag Blitz"
   },
   "en": {
    "exact": [
@@ -4884,7 +4949,7 @@
     "lightning hit me",
     "lightning strike"
    ],
-   "names": "lightning struck by hit"
+   "names": "lightning"
   },
   "es": {
    "exact": [
@@ -4892,20 +4957,20 @@
     "golpeado por un rayo",
     "me golpeó un rayo"
    ],
-   "names": "rayo le cayó un golpeado por me golpeó"
+   "names": "rayo"
   },
   "fr": {
    "exact": [
     "personne foudroyée",
     "frappé par la foudre"
    ],
-   "names": "foudroyé frappé par la foudre coup de"
+   "names": "foudroyé foudre"
   },
   "it": {
    "exact": [
     "colpito da un fulmine"
    ],
-   "names": "fulmine colpito da un"
+   "names": "fulmine"
   },
   "ka": {
    "exact": [
@@ -4913,7 +4978,7 @@
     "მეხი დაეცა",
     "ელვამ დაარტყა"
    ],
-   "names": "მეხი დაეცა ელვამ დაარტყა"
+   "names": "მეხი ელვამ"
   },
   "pl": {
    "exact": [
@@ -4922,7 +4987,7 @@
     "uderzenie pioruna",
     "uderzył mnie piorun"
    ],
-   "names": "piorunem uderzył piorun uderzenie pioruna mnie"
+   "names": "piorunem piorun pioruna"
   },
   "ru": {
    "exact": [
@@ -4938,7 +5003,7 @@
     "в меня попала молния",
     "ударило молнией что делать"
    ],
-   "names": "молнией удар молнии ударила молния в человека"
+   "names": "молнией молния молнии"
   },
   "uk": {
    "exact": [
@@ -4946,36 +5011,76 @@
     "вдарила блискавка",
     "удар блискавки"
    ],
-   "names": "блискавкою вдарила блискавка удар блискавки"
+   "names": "блискавкою блискавка блискавки"
   }
  },
  "lost-child": {
   "de": {
-   "names": "ich habe meine Eltern verloren"
+   "names": "Elternverloren",
+   "exact": [
+    "ich habe meine Eltern verloren"
+   ]
   },
   "en": {
-   "names": "i lost my parents cannot find mum"
+   "names": "lostmyparents lostmymum lostmymom",
+   "exact": [
+    "i lost my parents",
+    "i cannot find my mum",
+    "cannot find mum"
+   ]
   },
   "es": {
-   "names": "me perdí no encuentro a mis padres"
+   "names": "perdímispadres",
+   "exact": [
+    "me perdí no encuentro a mis padres",
+    "no encuentro a mis padres"
+   ]
   },
   "fr": {
-   "names": "je suis perdu je ne trouve plus mes parents"
+   "names": "perdumesparents",
+   "exact": [
+    "je suis perdu je ne trouve plus mes parents",
+    "je ne trouve plus mes parents"
+   ]
   },
   "it": {
-   "names": "mi sono perso non trovo i genitori"
+   "names": "persoigenitori",
+   "exact": [
+    "mi sono perso non trovo i genitori",
+    "non trovo i genitori"
+   ]
   },
   "ka": {
-   "names": "დავიკარგე მშობლებს ვერ ვპოულობ"
+   "names": "მშობლებიდავკარგე",
+   "exact": [
+    "დავიკარგე",
+    "მშობლებს ვერ ვპოულობ"
+   ]
   },
   "pl": {
-   "names": "zgubiłem się nie widzę rodziców"
+   "names": "zgubiłemrodziców zgubiłamrodziców",
+   "exact": [
+    "zgubiłem się nie widzę rodziców",
+    "nie widzę rodziców"
+   ]
   },
   "ru": {
-   "names": "я потерял родителей потерялась не вижу маму"
+   "names": "потерялродителей потерялародителей",
+   "exact": [
+    "я потерял родителей",
+    "я потеряла родителей",
+    "я потерялся",
+    "я потерялась",
+    "не вижу маму"
+   ]
   },
   "uk": {
-   "names": "я загубився не бачу батьків"
+   "names": "загубивбатьків загубилабатьків",
+   "exact": [
+    "я загубився",
+    "я загубилася",
+    "не бачу батьків"
+   ]
   }
  },
  "lost-outdoors": {
@@ -5463,7 +5568,7 @@
    "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "names": "fall fell fallen down stairs ladder",
+   "names": "fall fell fallen down stairs ladder floor",
    "terms": "grandma grandpa granny fell down"
   },
   "es": {
@@ -5568,31 +5673,58 @@
  },
  "person-on-tracks": {
   "de": {
-   "names": "Person im Gleis Bahnsteig"
+   "names": "Gleis Bahnsteig",
+   "exact": [
+    "Person im Gleis"
+   ]
   },
   "en": {
-   "names": "person fell onto train tracks platform"
+   "names": "traintracks subwaytracks platform",
+   "exact": [
+    "person fell onto train tracks"
+   ]
   },
   "es": {
-   "names": "persona cayó vías andén"
+   "names": "vías andén",
+   "exact": [
+    "persona cayó a las vías"
+   ]
   },
   "fr": {
-   "names": "personne tombée sur les voies quai"
+   "names": "voies quai",
+   "exact": [
+    "personne tombée sur les voies"
+   ]
   },
   "it": {
-   "names": "persona caduta binari banchina"
+   "names": "binari banchina",
+   "exact": [
+    "persona caduta sui binari"
+   ]
   },
   "ka": {
-   "names": "ადამიანი ლიანდაგზე დაეცა"
+   "names": "ლიანდაგზე ლიანდაგი",
+   "exact": [
+    "ადამიანი ლიანდაგზე დაეცა"
+   ]
   },
   "pl": {
-   "names": "człowiek na torach peron"
+   "names": "torach tory peron",
+   "exact": [
+    "człowiek na torach"
+   ]
   },
   "ru": {
-   "names": "человек упал на пути платформа метро"
+   "names": "рельсы рельсах путях платформа",
+   "exact": [
+    "человек упал на пути"
+   ]
   },
   "uk": {
-   "names": "людина впала на колії"
+   "names": "колії коліях платформа",
+   "exact": [
+    "людина впала на колії"
+   ]
   }
  },
  "pets": {
@@ -5652,35 +5784,38 @@
   },
   "uk": {
    "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
+  },
+  "en": {
+   "names": "readsmymessages readingmymessages"
   }
  },
  "phone-unavailable": {
   "de": {
-   "names": "Handy verloren Akku leer"
+   "names": "Handyverloren Akkuleer"
   },
   "en": {
-   "names": "phone lost flat battery"
+   "names": "phonelost lostphone flatbattery deadbattery"
   },
   "es": {
-   "names": "teléfono perdido sin batería"
+   "names": "teléfonoperdido sinbatería"
   },
   "fr": {
-   "names": "téléphone perdu batterie vide"
+   "names": "téléphoneperdu batterievide"
   },
   "it": {
-   "names": "telefono perso batteria scarica"
+   "names": "telefonoperso batteriascarica"
   },
   "ka": {
-   "names": "ტელეფონი დავკარგე ელემენტი დაჯდა"
+   "names": "ტელეფონიდავკარგე ელემენტიდაჯდა"
   },
   "pl": {
-   "names": "zgubiony telefon rozładowana bateria"
+   "names": "zgubionytelefon rozładowanabateria"
   },
   "ru": {
-   "names": "потерял телефон разрядился сел аккумулятор"
+   "names": "потерялтелефон разрядился аккумулятор"
   },
   "uk": {
-   "names": "загубив телефон розрядилась батарея"
+   "names": "загубивтелефон розрядилась батарея"
   }
  },
  "place.clinic": {
@@ -6060,7 +6195,7 @@
    "terms": "Atombombe Strahlung radioaktiv Fallout Kernkraftwerk Reaktor"
   },
   "en": {
-   "names": "nuclear reactor accident radiation fallout"
+   "names": "nuclearreactor reactoraccident nuclear radiation fallout"
   },
   "es": {
    "names": "accidente central nuclear radiación",
@@ -6130,7 +6265,10 @@
    "names": "paso a nivel bloqueado"
   },
   "fr": {
-   "names": "passage à niveau bloqué"
+   "names": "niveau bloqué",
+   "exact": [
+    "passage à niveau bloqué"
+   ]
   },
   "it": {
    "names": "passaggio a livello bloccato"
@@ -6139,7 +6277,7 @@
    "names": "რკინიგზის გადასასვლელი"
   },
   "pl": {
-   "names": "utknął przejazd kolejowy"
+   "names": "utknął przejazd przejazdkolejowy przejeździekolejowym"
   },
   "ru": {
    "names": "застрял на переезде"
@@ -6457,25 +6595,40 @@
    "names": "Steinschlag Felssturz"
   },
   "en": {
-   "names": "rockfall falling rocks"
+   "names": "rockfall rocks"
   },
   "es": {
-   "names": "caída de rocas"
+   "names": "desprendimiento rocas",
+   "exact": [
+    "caída de rocas"
+   ]
   },
   "fr": {
-   "names": "chute de pierres"
+   "names": "éboulement pierres",
+   "exact": [
+    "chute de pierres"
+   ]
   },
   "it": {
-   "names": "caduta massi"
+   "names": "massi",
+   "exact": [
+    "caduta massi"
+   ]
   },
   "ka": {
    "names": "ქვათაცვენა"
   },
   "pl": {
-   "names": "spadające skały"
+   "names": "skały",
+   "exact": [
+    "spadające skały"
+   ]
   },
   "ru": {
-   "names": "камнепад падают камни"
+   "names": "камнепад камни",
+   "exact": [
+    "падают камни"
+   ]
   },
   "uk": {
    "names": "каменепад"
@@ -6483,31 +6636,31 @@
  },
  "rubble-witness": {
   "de": {
-   "names": "Menschen verschüttet Klopfen"
+   "names": "verschüttet Klopfen"
   },
   "en": {
-   "names": "someone trapped under rubble tapping"
+   "names": "rubble tapping"
   },
   "es": {
-   "names": "persona atrapada escombros"
+   "names": "escombros"
   },
   "fr": {
-   "names": "personne sous les décombres"
+   "names": "décombres"
   },
   "it": {
-   "names": "persona sotto le macerie"
+   "names": "macerie"
   },
   "ka": {
-   "names": "ადამიანი ნანგრევებში"
+   "names": "ნანგრევებში"
   },
   "pl": {
-   "names": "człowiek pod gruzami"
+   "names": "gruzami gruzach"
   },
   "ru": {
-   "names": "слышу стук человек под завалом"
+   "names": "завалом завалами слышустук"
   },
   "uk": {
-   "names": "людина під завалами"
+   "names": "завалами завалом"
   }
  },
  "safe-location-sharing": {
@@ -7736,7 +7889,7 @@
   },
   "pl": {
    "names": "atakuje napastnik",
-   "terms": "napad bije złapał bójka obrona"
+   "terms": "napadnięto pobił bije złapał bójka obrona"
   },
   "ru": {
    "names": "напали нападающий"
@@ -8043,7 +8196,7 @@
    "terms": "Warnung aufgehoben Leitung spülen Filter Eis braun"
   },
   "en": {
-   "names": "water restored boil notice lifted"
+   "names": "waterrestored boil notice lifted"
   },
   "es": {
    "names": "vuelve el agua",
@@ -8222,44 +8375,51 @@
    "exact": [
     "Unwettervorsorge"
    ],
-   "names": "Unwettervorsorge"
+   "names": "Unwettervorsorge",
+   "terms": "Wetter Wettervorhersage"
   },
   "en": {
    "exact": [
     "prepare for severe weather",
     "storm preparation"
    ],
-   "names": "prepare for severe weather"
+   "names": "prepare for severe weather",
+   "terms": "weather forecast"
   },
   "es": {
    "exact": [
     "prepararse para el temporal"
    ],
-   "names": "prepararse para el temporal"
+   "names": "prepararse para el temporal",
+   "terms": "tiempo meteorología"
   },
   "fr": {
    "exact": [
     "préparation aux intempéries"
    ],
-   "names": "préparation aux intempéries"
+   "names": "préparation aux intempéries",
+   "terms": "météo temps"
   },
   "it": {
    "exact": [
     "prepararsi al maltempo"
    ],
-   "names": "prepararsi al maltempo"
+   "names": "prepararsi al maltempo",
+   "terms": "meteo previsioni"
   },
   "ka": {
    "exact": [
     "უამინდობისთვის მზადება"
    ],
-   "names": "უამინდობისთვის მზადება"
+   "names": "უამინდობისთვის მზადება",
+   "terms": "ამინდი პროგნოზი"
   },
   "pl": {
    "exact": [
     "przygotowanie do burzy"
    ],
-   "names": "przygotowanie do burzy"
+   "names": "przygotowanie do burzy",
+   "terms": "pogoda prognoza"
   },
   "ru": {
    "exact": [
@@ -8267,13 +8427,15 @@
     "штормовое предупреждение",
     "как подготовиться к опасной погоде"
    ],
-   "names": "подготовка к непогоде"
+   "names": "подготовка к непогоде",
+   "terms": "погода прогноз"
   },
   "uk": {
    "exact": [
     "підготовка до негоди"
    ],
-   "names": "підготовка до негоди"
+   "names": "підготовка до негоди",
+   "terms": "погода прогноз"
   }
  },
  "wildfire-near-home": {
@@ -8314,19 +8476,32 @@
  },
  "wildfire-outdoors": {
   "de": {
-   "names": "Waldbrand beim Wandern"
+   "names": "Wanderwaldbrand",
+   "exact": [
+    "Waldbrand beim Wandern"
+   ]
   },
   "en": {
    "names": "wildfire outdoors forest fire hiking"
   },
   "es": {
-   "names": "incendio forestal senderismo"
+   "names": "senderismoincendio",
+   "exact": [
+    "incendio forestal senderismo"
+   ]
   },
   "fr": {
-   "names": "feu de forêt randonnée"
+   "names": "randonnéefeu",
+   "exact": [
+    "feu de forêt randonnée",
+    "feu de forêt en randonnée"
+   ]
   },
   "it": {
-   "names": "incendio boschivo escursione"
+   "names": "escursioneincendio",
+   "exact": [
+    "incendio boschivo escursione"
+   ]
   },
   "ka": {
    "names": "ხანძარი ტყეში"
