@@ -87,15 +87,24 @@ The images replace the colors of the ground, water and vegetation. Streets, buil
 | [Sentinel-2 quarterly mosaics](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html) of the Copernicus Data Space | [Legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). Attribution: `Contains modified Copernicus Sentinel data [Year]` | For the packages. The download needs a free account. |
 | [ESA WorldCover composites](https://registry.opendata.aws/esa-worldcover-vito-composites/) of 2021 | CC BY 4.0 | For tests, without an account |
 
-You need `uv` and `pmtiles`. The script gets `rasterio` (BSD-3-Clause) and `numpy` (BSD-3-Clause) into a separate environment. They are not in the app. A source is one file with red, green and blue, or a folder with `B04.tif`, `B03.tif` and `B02.tif`. With more than one source, the first one with data for a pixel wins.
+You need `uv` and `pmtiles`. The script gets `rasterio`, `numpy` and `scipy` (all BSD-3-Clause) into a separate environment. They are not in the app. A source is one file with red, green and blue, or a folder with `B04.tif`, `B03.tif` and `B02.tif`. With more than one source, the first one with data for a pixel wins.
 
 ```sh
 ./scripts/build-images.py mosaic-31TCH --box 1.40,42.42,1.79,42.66 --output files/
 ```
 
-The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two sources. The share includes the edges of the outer tiles that are outside the box. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
+The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two satellite passes. The share includes the edges of the outer tiles that are outside the box. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
 
-The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. The colors change a little at the edge of two mosaics. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 258 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. In the parts that were examined, the edges of the mosaics are visible on the sea, but not on the land. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. Georgia is the largest area that was built. The simulator installed this file from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
+The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 258 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. The published version 1 of Georgia is older than the correction of the colors below, so the edges of its mosaics are visible on the sea. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. Georgia is the largest area that was built. The simulator installed this file from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
+
+### Colors of neighboring mosaics
+
+A Copernicus mosaic consists of scenes, and each scene has its own correction of the haze. The first 16 rows of a mosaic and its first 962 or 968 columns come from the scenes of its neighbors. This position is the same in all 135 mosaics of Armenia, Cyprus and France. At the edge of a UTM zone, the columns have no such line. The change is up to 6 % of white on the sea and is visible as a straight line. The script removes it in two steps:
+
+1. It measures the change along each line and adds it to the rows and columns of the neighbor. A mosaic then has one level of colors.
+2. It compares the mosaics where they overlap and gives each one a smooth correction. The correction is complete at the edge and becomes three times smaller each 20–30 km.
+
+The correction changes the colors a little and no shapes. It does not apply to a file that is not a complete Copernicus mosaic. The slanted edges between two passes of the satellite stay. They are weak and visible mostly on the sea.
 
 ### Images of a country
 
@@ -120,7 +129,7 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 
 These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The colors of two adjacent mosaics can be different, because the script does not balance them. The difference is visible as a line on the sea, and on the land of Cyprus.
 
-Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
+Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
 ## Display
 
