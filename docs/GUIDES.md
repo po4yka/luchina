@@ -10,6 +10,10 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+**Injuries, wounds and bites** follows **Health and first aid**. The topic has no row when the catalog has no available injury guides. The severe allergy guide stays under Health and first aid. A link to it can appear in bite and sting guides when both guides are available.
+
+An injury guide puts the first action before the scope on screen and in speech. A shortcut goes to a step of the same guide. A related guide opens at its first step. Use the return button to go back to the previous step and its timer. The return list stays in memory only while the view is open. The app omits unavailable and discreet guides from these links. Country instructions refer to the place of the incident. Do not infer it from the interface language.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -47,7 +51,8 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
-| `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
+| `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
+| `shortcuts` | Optional list on the first step. Each entry has a `label` in English and Russian and a `step` number from 2 to the last step. The first step is 1. Include all conditions for the action at the destination. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 

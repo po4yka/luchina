@@ -14,7 +14,10 @@ import UIKit
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 12)
+        #expect(topics.count == 13)
+        #expect(index[.injuries].count == 34)
+        #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
+        #expect(index[.injuries].contains { $0.id == "marine-sting" })
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })
@@ -66,5 +69,46 @@ import UIKit
         #expect(updated.groups(in: .topic) == [.digital, .other])
         #expect(updated[.other].map(\.id) == [extra.id])
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func injuryStepsAndTimers(_ language: AppLanguage) throws {
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let restricted = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        func guide(_ id: String) throws -> Guide {
+            Guide(try #require(library.guides.first { $0.id == id }), language)
+        }
+        let bleeding = try guide("severe-bleeding")
+        #expect(bleeding.steps.first?.shortcuts.first?.index == 3)
+        #expect(bleeding.steps[3].text.contains("5") && bleeding.steps[3].text.contains("7"))
+        #expect(!bleeding.steps.contains { $0.timer != nil })
+        #expect(bleeding.related(at: 0, in: library, language: language).contains { $0.id == "tourniquet" })
+        #expect(bleeding.related(at: 0, in: restricted, language: language).isEmpty)
+        let burns = try guide("burns")
+        #expect(burns.steps.compactMap(\.timer) == [1200, 3600])
+        #expect(try guide("nosebleed").steps[1].timer == 600)
+        #expect(try guide("animal-bite").steps[3].timer == 900)
+        #expect(try guide("marine-sting").steps[3].timer == 1800)
+        #expect(try guide("sprain").steps[3].timer == 1200)
+        #expect(burns.spokenInstruction(at: 0).hasPrefix(burns.steps[0].text))
+        let scope = try #require(burns.scope)
+        #expect(burns.spokenInstruction(at: 0).hasSuffix(scope))
+        for item in library.guides {
+            let card = Guide(item, language)
+            for shortcut in card.steps[0].shortcuts {
+                #expect(!shortcut.label.isEmpty && shortcut.index > 0 && card.steps.indices.contains(shortcut.index))
+            }
+        }
+    }
+
+    @Test func badShortcutCannotOpenAnotherStep() throws {
+        let data = try #require(GuideLibrary.bundledFiles["burns"])
+        let source = String(decoding: data, as: UTF8.self)
+        for target in [0, 1, 4, 999] {
+            let changed = source.replacingOccurrences(of: #""step": 3"#, with: "\"step\": \(target)")
+            #expect(source != changed)
+            #expect(throws: (any Error).self) { try GuideDocument.load(Data(changed.utf8), id: "burns") }
+        }
     }
 }

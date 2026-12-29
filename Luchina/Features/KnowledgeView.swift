@@ -9,6 +9,7 @@ struct Guide: Identifiable {
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
+        var shortcuts: [(index: Int, label: String)] = []
     }
 
     struct Source: Identifiable {
@@ -34,6 +35,50 @@ struct Guide: Identifiable {
     var updated: String?
     var version = 0
     var bundledContent: String?
+
+    var isInjury: Bool { GuideTopics.membership[id]?.contains(.injuries) == true }
+
+    func spokenInstruction(at index: Int) -> String {
+        let action = steps[index].speech ?? steps[index].text
+        guard index == 0, isInjury, let scope else { return action }
+        return action + " " + scope
+    }
+
+    /// Never use the raw bundled files here. A review or withdrawal can hide either end of a link.
+    func related(at index: Int, in library: GuideLibrary, language: AppLanguage) -> [Guide] {
+        guard isInjury, !discreet, library.guides.contains(where: { $0.id == id && $0.version == version }) else { return [] }
+        var ids: [String] = []
+        if index == 0 {
+            switch id {
+            case "severe-bleeding": ids = ["tourniquet", "open-chest", "abdominal-injury", "embedded-object"]
+            case "amputation", "crush-injury", "embedded-object": ids = ["severe-bleeding", "tourniquet"]
+            case "internal-bleeding", "open-chest", "abdominal-injury": ids = ["severe-bleeding", "spine-injury"]
+            case "burns": ids = ["eye-injury", "electric-shock", "sunburn"]
+            case "frostbite": ids = ["hypothermia"]
+            case "older-fall", "face-injury": ids = ["head-injury", "broken-bone"]
+            case "snake-bite", "tick-bite", "insect-sting": ids = ["allergic-reaction"]
+            case "minor-wound", "puncture-wound": ids = ["severe-bleeding", "wound-infection"]
+            case "animal-bite": ids = ["severe-bleeding", "amputation"]
+            case "sprain", "dislocation", "finger-injury": ids = ["broken-bone"]
+            case "rib-injury": ids = ["open-chest"]
+            default: break
+            }
+        }
+        let text = steps[index].text
+        if text.contains("CPR") || text.contains("СЛР") { ids.insert(contentsOf: ["cpr-adult", "cpr-child"], at: 0) }
+        if text.contains("“") || text.contains("«") {
+            ids += library.guides.filter { item in
+                guard let title = item.title[language.rawValue] else { return false }
+                return text.contains("“\(title)”") || text.contains("«\(title)»")
+            }.map(\.id).sorted()
+        }
+        var seen: Set = [id]
+        return ids.compactMap { target in
+            guard seen.insert(target).inserted,
+                  let document = library.guides.first(where: { $0.id == target }), document.discreet != true else { return nil }
+            return Guide(document, language)
+        }
+    }
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -88,7 +133,8 @@ extension Guide {
                  speech: step.speech.map { guide.render($0, language) },
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
+                 shortcuts: (step.shortcuts ?? []).map { ($0.step - 1, guide.render($0.label, language)) })
         }
     }
 }
@@ -154,7 +200,9 @@ struct KnowledgeView: View {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
-                if cards.isEmpty {
+                if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
+                    Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
+                } else if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
                                 detail: Guide.catalog(app).contains(where: \.medical)
@@ -267,6 +315,7 @@ struct GuideView: View {
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
+    @State private var history: [OpenGuide] = []
     @State private var speaker = AVSpeechSynthesizer()
     @State private var speechStart: Task<Void, Never>?
     @State private var rhythm = Rhythm()
@@ -293,6 +342,13 @@ struct GuideView: View {
                     .padding(.horizontal).padding(.vertical, 4)
                     .accessibilityIdentifier("guide.callNote")
             }
+            if let previous = history.last,
+               GuideLibrary.bundled.guides.contains(where: { $0.id == previous.id && $0.version == previous.guide.version }) {
+                Button(previous.guide.title, systemImage: "chevron.backward") {
+                    if let last = history.popLast() { place = last }
+                }
+                .accessibilityIdentifier("guide.return")
+            }
             if isWithdrawn {
                 List {
                     EmergencyCall()
@@ -307,12 +363,12 @@ struct GuideView: View {
                 stepControls
             }
         }
-        .id(step)
+        .id("\(guide.id).\(step)")
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn ? guide.title : app.text("Step \(step + 1) of \(guide.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
-        .onChange(of: step) {
+        .onChange(of: "\(guide.id).\(step)") {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
@@ -360,7 +416,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = guide.spokenInstruction(at: step)
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -385,8 +441,7 @@ struct GuideView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    if step == 0 && !guide.isInjury { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
@@ -397,12 +452,16 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || guide.isInjury { scope }
                 }
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
+                }
+                ForEach(guide.steps[step].shortcuts, id: \.index) { link in
+                    Button(link.label, systemImage: "arrow.forward.to.line") { place.step = link.index }
+                        .accessibilityIdentifier("guide.jump.\(link.index + 1)")
                 }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                     if guide.discreet { asksToRead = true } else { readAloud() }
@@ -414,6 +473,18 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                }
+                ForEach(guide.related(at: step, in: .bundled, language: app.guides.language)) { next in
+                    Button(next.title, systemImage: next.icon) {
+                        if let index = history.firstIndex(where: { $0.id == next.id }) {
+                            place = history[index]
+                            history.removeSubrange(index...)
+                        } else {
+                            history.append(place)
+                            place = OpenGuide(guide: next)
+                        }
+                    }
+                    .accessibilityIdentifier("guide.related.\(next.id)")
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)

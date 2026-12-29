@@ -163,6 +163,17 @@ P0. Allow 4–6 engineering weeks. Content production and the [medical content r
 
 Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
+### Injury guides, 29 December 2026
+
+The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides in the Debug catalog. It includes 12 revised guides and 22 new ones. The related guide for a severe allergic reaction stays in Health and first aid. The new guides extend the original targets below.
+
+- Immediate danger covers internal bleeding, open chest wounds, abdominal injuries, embedded objects, amputation, tourniquets, spinal injuries and crush injuries.
+- Other injuries cover small wounds, punctures, wound infections, sprains, dislocations, rib injuries, finger injuries, splinters, face injuries, tooth injuries and sunburn. Separate guides cover insect stings, spiders and scorpions, and marine stings.
+- The topic, [search](SEARCH.md#guides-and-urgent-terms), links and step shortcuts use the local catalog. All nine interface languages have topic labels and search terms. The new [scene plans](guide-scenes/step-comparisons.md#injury-guides) do not enable public scenes.
+- **Open** — Resolve the findings in the [review records](../Luchina/Resources/Guides/Reviews) and obtain the owner's decision for each exact version. Keep all 35 changes hidden. Hold the merge until the owner decides on version 2 of `severe-bleeding`. Four approved guides refer to it. Repeat the guide checks after each decision.
+
+### Original targets
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |

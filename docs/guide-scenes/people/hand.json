@@ -1,6 +1,6 @@
 {
   "allergic-reaction/5": {
-    "content": "03c42317f70dd2a3",
+    "content": "70c512672b13f5bb",
     "view": "Oblique macro view along the skin surface, with an inset from above.",
     "start": "Keep the skin patch still. Distinguish a retained sting from a cause that the person cannot remove.",
     "motion": "On the removable branch, track the clear gap that opens between the sting and the skin as the hand moves away.",
@@ -48,10 +48,10 @@
     "scene": "powderAway"
   },
   "severe-bleeding/1": {
-    "content": "b1c9058986c59319",
+    "content": "a8e333076711e756",
     "view": "Overhead wound marker with a second view level with the skin.",
     "start": "The supported forearm has one marker. The palm starts above it after the scene safety check.",
-    "motion": "Lower the palm to the marker and keep it there. Keep the speaker call in the text and the open chest case separate.",
+    "motion": "Lower the palm only on the plain forearm example. Leave objects, fractures, the eye, chest and abdomen outside this example.",
     "check": "Project the contact onto the marker. The animation must not specify a force or confirm that bleeding has stopped.",
     "scene": "bleedContact"
   },
@@ -72,55 +72,55 @@
     "scene": "cleanupHands"
   },
   "animal-bite/1": {
-    "content": "03e5ce6b1296a73c",
+    "content": "5bf3ad6105c2d8de",
     "view": "Cross-section through a clean cloth and the bite marker, with a view from above.",
     "start": "Open only the heavy bleeding branch. Keep the skin in place and show the cloth between the hand and the marker.",
     "motion": "Lower the palm onto the cloth. Follow its contact with the marked site while the hand holds steady.",
     "check": "The cloth remains under the hand. Keep the severe bleeding guide available. Do not show a confirmed outcome.",
     "scene": "bitePressure"
   },
-  "animal-bite/2": {
-    "content": "03e5ce6b1296a73c",
+  "animal-bite/4": {
+    "content": "5bf3ad6105c2d8de",
     "view": "Oblique view of the wash area. Give a small scratch the same close framing as a bite.",
-    "start": "Select the branch without heavy bleeding. Keep the affected area in view under the outlet.",
+    "start": "Use a small mark on intact support. Exclude heavy bleeding, loss of a part and an open chest wound.",
     "motion": "Track soap and running water across the selected mark. Rotate the limb to keep the wash visible at the edge.",
     "check": "Change the bite to a small scratch. The guide minimum stays the same and the animation does not start the timer.",
     "scene": "biteWash"
   },
   "animal-bite/5": {
-    "content": "03e5ce6b1296a73c",
+    "content": "5bf3ad6105c2d8de",
     "view": "Side view of the skin, drying material and separate clean dressing.",
     "start": "Begin after washing. Place the two materials apart so their order is clear.",
     "motion": "Show gentle contact and lift the drying material clear. Lower the clean dressing over the same site without dragging it.",
     "check": "Pause between contacts. A large or deep wound or persistent bleeding still reveals the hospital path after coverage.",
     "scene": "biteDressing"
   },
-  "broken-bone/3": {
-    "content": "94c85126b35a4c51",
+  "broken-bone/6": {
+    "content": "f3e0e58296723139",
     "view": "Side cutaway of the injured region with fixed bone landmarks and a separate surface wound.",
     "start": "On the wound branch, show the clean cloth or dressing above the bleeding site. Lock the position of the limb.",
     "motion": "Follow hand contact through the cloth at the surface. Keep each bone landmark visible as the hand covers the wound.",
-    "check": "Compare the bone positions before and during contact. Show no attempt to realign the bone and no claim that bleeding has stopped.",
+    "check": "Keep pressure off the fracture and any exposed bone. The cloth shows coverage only.",
     "scene": "clothContact"
   },
-  "broken-bone/4": {
-    "content": "94c85126b35a4c51",
+  "broken-bone/7": {
+    "content": "f3e0e58296723139",
     "view": "Three-quarter view from the fingertips to the elbow. Show the underside of the wrist in a second view.",
     "start": "Keep the injured arm at rest. Identify the rings, bracelet and watch separately.",
     "motion": "Follow each item clear of the fingers or wrist. The towel then comes under the forearm and forms the sling.",
     "check": "Check the wrist and fingers before the sling takes the weight. The injured hand never grips or lifts an item.",
     "scene": "clearWrist"
   },
-  "burns/2": {
-    "content": "3b12ff2a3d5f7287",
+  "burns/3": {
+    "content": "327924185d42907c",
     "view": "Close view of the protecting hand and exposed site. Use separate skin and eye views for the rinse.",
     "start": "Start with the emergency call. Mark available gloves, removable clothing and dry residue as separate conditions.",
     "motion": "Show the applicable protection and removal stages before rinsing. Follow cool or lukewarm water to the selected site. Keep brushing away from the eye.",
     "check": "Trace the order back to the call. Preserve the guide interval. No cream or second chemical enters the scene.",
     "scene": "chemicalCall"
   },
-  "burns/4": {
-    "content": "3b12ff2a3d5f7287",
+  "burns/6": {
+    "content": "327924185d42907c",
     "view": "Cross-section through the cooled area. Allow rotation under the limb to see both film edges.",
     "start": "Keep the thermal burn marker still. Select the cooled state and the available film option.",
     "motion": "The hands lower the sheet from above. It rests loosely on the marked area while both free edges remain visible.",
@@ -136,7 +136,7 @@
     "scene": "separateBedding"
   },
   "eye-injury/3": {
-    "content": "12bf6036b40d2a2b",
+    "content": "1aced318102341b1",
     "view": "Side view through the gap between the fingertips and the eye. Retain a frontal inset of the object.",
     "start": "Fix the object relative to the eye. Keep the hand outside the face outline.",
     "motion": "Stop the hand before contact and withdraw it. Bring the emergency call and hospital options into view immediately.",
@@ -152,7 +152,7 @@
     "scene": "floodTin"
   },
   "frostbite/5": {
-    "content": "b0eaa7e0c9d67ffb",
+    "content": "7aac73fb5ae0cfc6",
     "view": "Close views along a finger and into a boot opening, with the warm room visible behind.",
     "start": "Start in the warm place. Keep the affected part supported. Show each tight item on the relevant limb.",
     "motion": "Open the garment or boot and track it clear of the limb. Follow the ring past the fingertip. Keep the skin in view between items.",
@@ -160,7 +160,7 @@
     "scene": "freeFinger"
   },
   "frostbite/7": {
-    "content": "b0eaa7e0c9d67ffb",
+    "content": "7aac73fb5ae0cfc6",
     "view": "Side view at the waterline with the two hands identified separately. Use a face inset for the cloth.",
     "start": "Retain the guide conditions for distance to care and risk of refreezing. Keep the affected area out of the water initially.",
     "motion": "The unaffected hand checks the water first. Show the warm water branch separately from a warm wet cloth at the nose or ears and the body heat alternative.",
@@ -312,7 +312,7 @@
     "scene": "shardWrap"
   },
   "nosebleed/2": {
-    "content": "be45da7dcb797a56",
+    "content": "6fa3dc28782a58dd",
     "view": "Front close view of the nose and mouth with a profile inset.",
     "start": "A seated figure already leans forward with the mouth open. Pads approach from opposite sides.",
     "motion": "Bring the pads together just above the nostrils. Hold the contact while the mouth stays open.",
@@ -328,7 +328,7 @@
     "scene": "crashDressing"
   },
   "snake-bite/4": {
-    "content": "b5fb0f11d701d1dc",
+    "content": "8f7be76c5c556b80",
     "view": "Close view along the limb with a cross-section of the cuff.",
     "start": "The limb rests on a pad. A loose clasp and a cuff sit beside the marked area.",
     "motion": "Finger pads separate the clasp. The two halves lift away and the cuff opens while the support stays fixed.",

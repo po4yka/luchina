@@ -154,8 +154,15 @@ def check_guide(guide, stem, resources=RESOURCES):
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
     for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm", "shortcuts"}, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
+        targets = set()
+        for link in step.get("shortcuts", []):
+            require(step is guide["steps"][0] and set(link) == {"step", "label"} and type(link["step"]) is int
+                    and 1 < link["step"] <= len(guide["steps"]), f"{name} has a wrong shortcut")
+            require(link["step"] not in targets, f"{name} has a repeated shortcut")
+            targets.add(link["step"])
+            check_text(guide, link["label"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
         support = step.get("support", [])
@@ -164,7 +171,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],
                     f"{name} has a wrong source passage")
             cited.add(item["source"])
-        for field, units in {"timer": {"second", "minute"}, "rhythm": {"per-minute"}}.items():
+        for field, units in {"timer": {"second", "minute", "hour"}, "rhythm": {"per-minute"}}.items():
             if field in step:
                 require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
         if image := step.get("illustration"):

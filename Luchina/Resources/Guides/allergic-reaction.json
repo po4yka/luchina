@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "allergic-reaction",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "allergens.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "anaph": {
       "title": "Anaphylaxis",
@@ -50,8 +50,8 @@
   "steps": [
     {
       "text": {
-        "en": "One sudden sign is enough: swollen lips, mouth, tongue or throat; tight throat or hoarse voice; hard to breathe or swallow; wheeze or very fast breathing; fainting, sudden strong dizziness, confusion or drowsiness; blue, grey or pale lips or skin; a child limp or not responding as usual. If there is no response and no normal breathing, go to the CPR step at once.",
-        "ru": "Достаточно одного внезапного признака: отёк губ, рта, языка или горла; сдавило горло, осиплость; трудно дышать или глотать; хрипы, очень частое дыхание; обморок, сильное головокружение, спутанность или сонливость; синие, серые или бледные губы, кожа; ребёнок обмяк или реагирует не как обычно. Нет реакции и нормального дыхания — сразу к шагу о СЛР."
+        "en": "Suspect anaphylaxis for sudden swelling of lips, mouth, tongue or throat, tight throat, rapid, noisy or difficult breathing, trouble swallowing, blue, grey or pale lips or skin, sudden severe dizziness, confusion or drowsiness, collapse or a limp or poorly responsive child. Use their adrenaline auto-injector now if available. Call an ambulance. If unresponsive and not breathing normally start CPR.",
+        "ru": "Подозревайте анафилаксию при внезапном отёке губ, рта, языка или горла, сдавлении горла, частом, шумном или трудном дыхании, нарушении глотания, синих, серых или бледных губах или коже, внезапном сильном головокружении, спутанности, сонливости, обмороке, резкой вялости или слабой реакции ребёнка. Сразу примените автоинъектор адреналина пострадавшего, если есть. Вызовите скорую. Нет реакции и нормального дыхания — начните СЛР."
       },
       "support": [
         {
@@ -69,13 +69,44 @@
         {
           "source": "anaph",
           "passage": "Things you can do to help prevent anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Position",
+            "ru": "Положение тела"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "No response",
+            "ru": "Нет реакции"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Second injector",
+            "ru": "Второй автоинъектор"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If the person has an adrenaline auto-injector, use it at once, even if the signs are mild; the person or you can inject. If you do not know how, first call the emergency number and follow them. Inject into the outer thigh as the injector instructions say. Start the timer. The person must not stand or walk: let them lie, or sit if breathing is hard.",
-        "ru": "Есть автоинъектор с адреналином — используйте сразу, даже при лёгких признаках. Укол может сделать сам человек или вы. Если не умеете, сначала позвоните в экстренную службу и слушайте указания. Колите в наружную часть бедра по инструкции на приборе. Включите таймер. Вставать и ходить нельзя: пусть лежит, при трудном дыхании — сидит."
+        "en": "If not already given, use the adrenaline auto-injector immediately for suspected anaphylaxis. Follow its instructions for the outer thigh. Call an ambulance immediately. Time from the first injection. Do not wait for the timer before calling. If signs persist {second} minutes after the injection, use a second injector if available. Do not delay if the timer started late. Do not let the person stand or walk even after improvement.",
+        "ru": "При подозрении на анафилаксию, если ещё не сделали инъекцию, немедленно используйте автоинъектор адреналина по его инструкции в наружную сторону бедра. Сразу вызовите скорую. Отсчитывайте время от первой инъекции. Не откладывайте звонок до конца отсчёта. Если через {second} минут после инъекции признаки сохраняются, используйте второй автоинъектор при наличии. Не ждите, если таймер запустили поздно. Не давайте человеку вставать или ходить даже после улучшения."
       },
       "support": [
         {
@@ -97,6 +128,14 @@
         {
           "source": "anaph",
           "passage": "Things you can do to help prevent anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
         }
       ],
       "timer": "second"

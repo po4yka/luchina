@@ -1,4 +1,17 @@
-# Review of 56 scenes with unchanged steps
+# Guide step comparisons
+
+## Injury guides
+
+The injury revision changes the guide codes for 13 guides, including the related allergy guide. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. Relative to `50741d3`, 20 stay available in Debug and 30 return to the Debug gallery. The public gallery still has six scenes. This comparison checks the source and step mapping only. It does not approve a scene for first aid.
+
+- Check pressure on an unobstructed forearm only. Exclude an eye injury, a fracture, an embedded object and an open chest or abdominal wound. Keep the two tourniquet positions and the time record separate.
+- Check the eye rinse without penetration or glued lids. The loose fabric example applies to a heat burn only. Keep the fallen cable exclusion area separate from the household example.
+- Check the supported limb in the UK snake bite example. Keep the Australian pressure procedure separate. The tweezers example does not apply to an Australian live tick.
+- Check the step numbers after the new initial assessment in older falls, fractures and head injuries. Do not infer that someone can safely stand from a movement study.
+
+Ten new entries are plans only. The [immediate plans](immediate.json) cover `amputation/3`, `amputation/4`, `tourniquet/2`, `tourniquet/3`, `open-chest/2`, `embedded-object/2` and `abdominal-injury/2`. The [other plans](soon.json) cover `tooth-injury/2`, `sprain/4` and `finger-injury/2`.
+
+## Review of 56 scenes with unchanged steps
 
 At `939fb7f`, the [study register](../../Luchina/Resources/StudySources.json) still pointed to earlier copies of 28 [guides](../../Luchina/Resources/Guides). Each full guide had a different content code. The app hid these scenes even though the step numbers still matched. The old codes match the guide files at `c84ffc3` for 52 scenes and at `183fcb6` for the four scenes in `being-followed`.
 

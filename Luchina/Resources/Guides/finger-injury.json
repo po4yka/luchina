@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "id": "finger-injury",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "broken-finger": {
+      "title": "Broken finger or thumb",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-finger/",
+      "region": "GB",
+      "published": "2025-11-20",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nail": {
+      "title": "Fingertip Injuries",
+      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
+      "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/trauma-orthopaedics/hand-clinic/hand-trauma/fingertip-injuries/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Crushed finger or injured nail",
+    "ru": "Травма пальца или ногтя"
+  },
+  "scope": {
+    "en": "After trapping a fingertip in a door or hitting a nail.",
+    "ru": "Если прищемили палец дверью или ударили по ногтю."
+  },
+  "terms": {
+    "en": "finger thumb nail bed slammed door crushed fingertip",
+    "ru": "палец ноготь ногтевая пластина почернел прищемил дверью молоток"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone. Do not press on bone. Also seek emergency care for a partially detached tip or wound over a possible fracture. Press firmly on bleeding soft tissue, around any fracture or stuck object.",
+        "ru": "Немедленно вызовите помощь, если кончик пальца оторван, кровь идёт сильно, палец искривлён, посинел, онемел или видна кость. Не давите на кость. Частичный отрыв кончика пальца или рана над возможным переломом тоже требуют экстренной помощи. Сильно прижмите кровоточащие мягкие ткани вокруг места перелома или застрявшего предмета."
+      },
+      "support": [
+        {
+          "source": "broken-finger",
+          "passage": "When to get help and what to do while waiting"
+        },
+        {
+          "source": "fracture",
+          "passage": "What to do for an open fracture"
+        },
+        {
+          "source": "nail",
+          "passage": "Crush injuries"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "fracture",
+          "passage": "What to do for an open fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "nail",
+          "passage": "Fingertip amputation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Remove rings from the injured hand before swelling worsens. Keep the finger still, raise the hand and cover cuts with a clean dressing.",
+        "ru": "Снимите кольца с пострадавшей руки до усиления отёка. Не двигайте пальцем, приподнимите кисть, прикройте порезы чистой повязкой."
+      },
+      "support": [
+        {
+          "source": "broken-finger",
+          "passage": "When to get help and what to do while waiting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An injured nail can hide damage to the fingertip. Get urgent care for a displaced nail, an open wound, painful swelling, bruising or difficulty moving the finger.",
+        "ru": "Под повреждённым ногтем может быть травма кончика пальца. При смещении ногтя, открытой ране, болезненном отёке, синяке или затруднении движений срочно обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "broken-finger",
+          "passage": "When to get help and what to do while waiting"
+        },
+        {
+          "source": "nail",
+          "passage": "Treatment of Fingertip Injuries"
+        }
+      ]
+    }
+  ]
+}

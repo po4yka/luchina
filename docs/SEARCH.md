@@ -16,6 +16,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+For injury guides, an exact match with a search name or an example phrase selects that guide in the guide list and in the question search. The comparison ignores case and punctuation and treats Russian ё and е alike. It uses the interface language, the guide language and English. For example, “рана груди засасывает воздух” selects `open-chest`. If the guide is unavailable, the list shows a general notice. A dangerous phrase or an urgent subject can still give a verified regional call. Without a verified number the app gives no substitute guide. Other queries use the ordinary index.
+
 The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.

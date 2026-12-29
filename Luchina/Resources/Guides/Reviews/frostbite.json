@@ -1,5 +1,5 @@
 {
-  "content": "8cd11fcffc2cc3e1",
+  "content": "7aac73fb5ae0cfc6",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -621,6 +621,51 @@
           "resolution": "No change. The app gives no medicines and no doses. A doctor or a pharmacist decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7aac73fb5ae0cfc6",
+      "findings": [
+        {
+          "text": "Step 1 · High · Both languages omit difficulty staying awake as a warning sign of hypothermia requiring emergency care (nhsfrost L80–84, hypothermia L31–33).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–6 · High · Both languages omit staying with a person who has suspected hypothermia and keeping them awake through conversation (hypothermia L48–56).",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 · Moderate · Both languages direct severe cases to a general hospital without specifying immediate emergency department assessment (nhsfrost L40–47).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 6–7 · High · Both languages introduce local warming before establishing on those screens that hypothermia is absent and refreezing is preventable (cdcfrost L120–126, nlmfrost L87–93).",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 · Moderate · Both languages omit the 15–30 minute soaking interval and the signs that rewarming is complete (nlmfrost L84).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 7–8 · Moderate · Both languages omit protective dressings when medical help is nearby and separation of affected fingers or toes (nlmfrost L83–85).",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 · Moderate · Both languages omit the explicit warning against hot baths, and Russian narrows the blister warning to puncturing alone (nhsfrost L72–78, nlmfrost L95–96).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7aac73fb5ae0cfc6",
+      "findings": []
     }
   ],
   "decision": null

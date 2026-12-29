@@ -44,6 +44,11 @@ struct GuideDocument: Decodable {
         let illustration: Illustration?
         let timer: String?
         let rhythm: String?
+        struct Shortcut: Decodable {
+            let step: Int
+            let label: [String: String]
+        }
+        let shortcuts: [Shortcut]?
     }
 
     let format: Int
@@ -78,7 +83,12 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        return steps.allSatisfy(valid)
+        return steps.enumerated().allSatisfy { index, step in
+            let links = step.shortcuts ?? []
+            return valid(step) && Set(links.map(\.step)).count == links.count && links.allSatisfy {
+                index == 0 && $0.step > 1 && $0.step <= steps.count && readable($0.label)
+            }
+        }
     }
 
     private func valid(_ step: Step) -> Bool {
@@ -113,6 +123,7 @@ struct GuideDocument: Decodable {
         return switch value.unit {
         case "second": value.amount
         case "minute": value.amount * 60
+        case "hour": value.amount * 3600
         default: nil
         }
     }
@@ -182,7 +193,9 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "tourniquet", "amputation",
+        "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
+        "person-in-water", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
         "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",

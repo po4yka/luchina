@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "frostbite",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "nhsfrost": {
-      "title": "Frostbite",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/frostbite/",
-      "region": "GB",
-      "published": "2025-06-09",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "cdcfrost": {
       "title": "Preventing Frostbite",
       "publisher": "US CDC",
@@ -25,6 +16,24 @@
       "published": "2026-08-25",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "hypothermia": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "nhsfrost": {
+      "title": "Frostbite",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/frostbite/",
+      "region": "GB",
+      "published": "2025-06-09",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "nlmfrost": {
       "title": "Frostbite",
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person shivers a lot, is confused or cannot stay awake, start with the card “Hypothermia”.",
-        "ru": "Если человек сильно дрожит, у него спутано сознание или его неудержимо клонит в сон, начните с карточки «Переохлаждение»."
+        "en": "Get out of the cold. Call an ambulance for suspected hypothermia, slow breathing, slurred speech, confusion or severe shivering. Treat hypothermia first. Seek medical care for any frostbite. No rubbing or direct heat. Avoid walking on frozen feet. Do not thaw if refreezing is possible.",
+        "ru": "Уйдите с холода. При подозрении на переохлаждение, редком дыхании, невнятной речи, спутанности или сильной дрожи вызовите скорую. Сначала помогите при переохлаждении. При любом обморожении нужен врач. Не растирайте и не грейте прямым теплом. Не наступайте на обмороженные стопы, если возможно. Не отогревайте при риске повторного замерзания."
       },
       "support": [
         {
@@ -63,6 +72,38 @@
         {
           "source": "nhsfrost",
           "passage": "Immediate action required: Call 999 or go to A&E if:"
+        },
+        {
+          "source": "cdcfrost",
+          "passage": "First aid"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "Do not"
+        },
+        {
+          "source": "hypothermia",
+          "passage": "Emergency signs"
+        },
+        {
+          "source": "nhsfrost",
+          "passage": "Urgent medical help"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "When to seek help",
+            "ru": "Когда обращаться за помощью"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Safe warming",
+            "ru": "Как согреть"
+          }
         }
       ]
     },
@@ -136,8 +177,8 @@
     },
     {
       "text": {
-        "en": "If medical help is not near, first check with a hand that is not frozen that the water is warm, not hot: numb skin does not feel a burn. Then put the frozen part into the water. On the nose and ears, put a cloth with warm water. If there is no warm water, warm the part with body heat, for example under an armpit.",
-        "ru": "Если медицинская помощь далеко, сначала проверьте здоровой рукой, что вода тёплая, но не горячая: онемевшая кожа не чувствует ожога. Потом опустите в воду обмороженное место. К носу и ушам прикладывайте ткань, смоченную тёплой водой. Если тёплой воды нет, согревайте теплом тела, например под мышкой."
+        "en": "If medical help is not near, first check with a hand that is not frozen that the water is warm, not hot: numb skin does not feel a burn. Then put the frozen part into the water. On the nose and ears, put a cloth with warm water. If there is no warm water, warm the part with body heat, for example under an armpit. Only thaw if the area cannot freeze again.",
+        "ru": "Если медицинская помощь далеко, сначала проверьте здоровой рукой, что вода тёплая, но не горячая: онемевшая кожа не чувствует ожога. Потом опустите в воду обмороженное место. К носу и ушам прикладывайте ткань, смоченную тёплой водой. Если тёплой воды нет, согревайте теплом тела, например под мышкой. Отогревайте только без риска повторного замерзания."
       },
       "support": [
         {
@@ -151,6 +192,10 @@
         {
           "source": "nlmfrost",
           "passage": "First Aid"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "First aid"
         }
       ]
     },
@@ -200,13 +245,17 @@
     },
     {
       "text": {
-        "en": "Drink something warm without alcohol.",
-        "ru": "Выпейте что-нибудь тёплое без алкоголя."
+        "en": "Offer a warm non-alcoholic drink only if fully awake and able to swallow.",
+        "ru": "Предложите тёплое безалкогольное питьё, только если человек полностью в сознании и может глотать."
       },
       "support": [
         {
           "source": "nhsfrost",
           "passage": "What to do while waiting for help with frostbite"
+        },
+        {
+          "source": "hypothermia",
+          "passage": "While waiting for help"
         }
       ]
     }

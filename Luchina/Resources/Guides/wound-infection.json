@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "id": "wound-infection",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "animal-and-human-bites": {
+      "title": "Animal and human bites",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible wound infection",
+    "ru": "Рана воспалилась"
+  },
+  "scope": {
+    "en": "After a cut, scrape or bite.",
+    "ru": "После пореза, ссадины или укуса."
+  },
+  "terms": {
+    "en": "infected pus redness wound weeping swelling fever",
+    "ru": "нагноение гной краснота отёк воспаление загноилась рана температура"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance for possible shock. Watch for loss of response, confusion, rapid breathing, a rapid weak pulse or cold, damp, pale or grey skin. Monitor breathing. Prevent chilling or overheating. Do not give food or drink.",
+        "ru": "При подозрении на шок вызовите скорую. Признаки — отсутствие реакции, спутанность сознания, частое дыхание, частый слабый пульс, холодная влажная, бледная или серая кожа. Следите за дыханием. Берегите от холода и перегрева. Не давайте еду или питьё."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "shock",
+          "passage": "Emergency Steps and Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.",
+        "ru": "Срочно обратитесь к врачу, если боль усиливается, появилась краснота, отёк, гной, жар или ухудшилось самочувствие."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After a bite, also get urgent help for heat, darker skin, leakage or a bad smell. Tell the clinician how the wound happened and whether dirt or a foreign body may remain. Deep wounds, stuck objects or bleeding that will not stop require emergency care.",
+        "ru": "После укуса срочно обратитесь за помощью и при горячей или потемневшей коже, выделениях или неприятном запахе. Сообщите врачу, как получена рана и могли ли остаться грязь или инородное тело. При глубокой ране, застрявшем предмете или непрекращающемся кровотечении нужна экстренная помощь."
+      },
+      "support": [
+        {
+          "source": "animal-and-human-bites",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Immediate action"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the dressing over a small cut clean and dry while you arrange care. Replace it if wet or dirty.",
+        "ru": "Пока ждёте помощи, держите повязку на небольшом порезе чистой и сухой. Замените её, если она промокла или испачкалась."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "How to clean and dress a cut or graze"
+        }
+      ]
+    }
+  ]
+}

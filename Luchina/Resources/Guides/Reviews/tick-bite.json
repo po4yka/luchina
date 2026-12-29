@@ -1,5 +1,5 @@
 {
-  "content": "4a19ed4fa566318b",
+  "content": "74a3711095aa0a1d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -203,6 +203,63 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "74a3711095aa0a1d",
+      "findings": [
+        {
+          "text": "Step 1 · High · Both languages omit wheezing and persistent coughing as warning signs of tick anaphylaxis (autick L85–90).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 · High · Both languages place card navigation before immediate adrenaline administration and omit following an available allergy action plan (autick L178–187).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 · High · Both languages omit urgent medical help if freezing is impossible or the Australian tick remains attached after the expected five minutes (autick L144–150).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 · Moderate · Both languages omit the separate Australian recommendation for an embedded tick and apply the spray instructions generally (autick L144–146).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2–3 · High · Both languages split grasping and pulling across screens, delaying the warning against squeezing until after the tick is grasped (tick L39–40).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 · Moderate · Both languages omit available US alternatives to fine-tipped tweezers despite the instruction to avoid delaying removal (tick L38–39).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2–3 · Moderate · Both languages omit the warning against heat and substances such as petroleum jelly to force detachment in the US (tick L49–51).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 · Moderate · Both languages omit nausea from urgent assessment criteria and omit the one-month TBE and three-month Lyme exposure windows (nhstbe L98–103, nhslyme L108–113).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 · Moderate · Both languages suggest Lyme disease without distinguishing Australian exposure, where locally acquired Lyme disease is unsupported (autick L215–219).",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 · Low · English ambiguously recommends lightweight clothing while Russian correctly specifies light-coloured clothing (nhslyme L107).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "74a3711095aa0a1d",
+      "findings": []
     }
   ],
   "decision": null

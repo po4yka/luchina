@@ -1,5 +1,5 @@
 {
-  "content": "c57cbe8a95237b68",
+  "content": "1aced318102341b1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -331,6 +331,51 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "c57cbe8a95237b68",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1aced318102341b1",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 5 — High — Both languages restrict object precautions to penetrating injuries and permit rinsing embedded objects that have not penetrated the eyeball (MedlinePlus L80, L112–117).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Russian narrows the object shortcut to confirmed penetration, making guidance harder to find for a stuck object (MedlinePlus L112–117).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages omit continued flushing after removing remaining contact lenses and need a timer completion warning to continue rinsing while awaiting help (MedlinePlus L119–123, NHS Eye injuries L17).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — Moderate — Both languages apply the general 20-minute minimum to superglue without distinguishing its specific 15-minute rinse and poison-centre guidance (Poison Control L68–70).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages omit protective gloves and avoiding chemical contamination before handling affected clothing (NHS Acid and chemical burns L38–41).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High — Both languages omit protecting a protruding object from pressure with a rigid shield and loosely covering both eyes (MedlinePlus L114–117).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — High — The dust shortcut bypasses emergency warning signs in both languages and should exclude high-speed debris, vision changes and severe pain before recommending home rinsing (NHS Eye injuries L16–25).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1aced318102341b1",
       "findings": []
     }
   ],

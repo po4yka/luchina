@@ -1,5 +1,5 @@
 {
-  "content": "b5fb0f11d701d1dc",
+  "content": "8f7be76c5c556b80",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -191,6 +191,47 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f7be76c5c556b80",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 5, EN/RU: Explicitly restrict the entire pressure-bandaging procedure to Australia because the country qualifier currently attaches directly to washing and subsequent commands can sound universal (RCUK L260–262, Healthdirect L146–157).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1, RU: Specify pressure immobilisation in the Australian instruction because the Russian wording only requests bandages and immobilisation (Healthdirect L141 and L153–156).",
+          "resolution": null
+        },
+        {
+          "text": "High — Steps 1 and 5, EN/RU: Add an immediate response and breathing check before the bandaging shortcut, which bypasses the CPR assessment in step 3 (RCUK L66–76, Healthdirect L142).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 2, EN/RU: The restriction permitting assisted hospital transport only when an ambulance cannot come lacks support in the UK excerpt, which permits either route immediately (NHS Snake bites L20–27).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 5, EN/RU: Specify that the second bandage covers the bitten arm or leg and include the supplied tightness check to make Australian pressure immobilisation actionable (Healthdirect L154–156).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6, EN/RU: Explicitly require unresponsiveness before directing a normally breathing person to the unconscious-person guide (RCUK L80–83).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f7be76c5c556b80",
+      "findings": []
     }
   ],
   "decision": null

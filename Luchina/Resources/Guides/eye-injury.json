@@ -1,13 +1,22 @@
 {
   "format": 1,
   "id": "eye-injury",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "eye.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
     "eye": {
       "title": "Eye injuries",
       "publisher": "NHS",
@@ -17,14 +26,23 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "acid": {
-      "title": "Acid and chemical burns",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
-      "region": "GB",
-      "published": "2024-06-05",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "glue": {
+      "title": "Super glue",
+      "publisher": "Poison Control",
+      "url": "https://www.poison.org/articles/super-glue",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -56,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number (for shampoo, see the step about dust). Do not get the chemical on yourself: wear gloves if you have them. Hold the eye open and use plenty of clean, cool or lukewarm water, without a strong flow, for at least {rinse} minutes, and continue until medical help takes over.",
-        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу (про шампунь есть в шаге о пыли). Следите, чтобы вещество не попало на вас: наденьте перчатки, если они есть. Держите глаз открытым и промывайте большим количеством чистой прохладной или чуть тёплой воды без сильной струи не меньше {rinse} минут, и продолжайте, пока вас не сменят медики."
+        "en": "Piercing injury? Do not press, touch or remove the object. Get emergency help. For a chemical splash, rinse immediately and call emergency services. Use gentle clean cool or lukewarm water for at least {rinse} minutes and until help arrives. Hold lids open unless glued shut. Tilt the affected eye down and to the side. The timer is a minimum.",
+        "ru": "Глаз пробит? Не давите, не трогайте и не вынимайте предмет. Срочно вызовите помощь. При попадании химиката немедленно промывайте глаз и вызовите скорую. Используйте слабую струю чистой прохладной или чуть тёплой воды не менее {rinse} минут и до прибытия помощи. Держите веки открытыми, если они не склеены. Наклоните голову повреждённым глазом вниз и вбок. Таймер показывает минимум."
       },
       "support": [
         {
@@ -75,14 +93,49 @@
         {
           "source": "acid",
           "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Embedded objects and chemicals"
+        },
+        {
+          "source": "glue",
+          "passage": "Super glue in the eye"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Chemical in the eye"
         }
       ],
-      "timer": "rinse"
+      "timer": "rinse",
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Object in the eye",
+            "ru": "Предмет пробил глаз"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "High-speed impact or change in vision",
+            "ru": "Удар на высокой скорости или изменение зрения"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Dust or shampoo",
+            "ru": "Пыль или шампунь"
+          }
+        }
+      ]
     },
     {
       "text": {
-        "en": "While you rinse, take off clothing that has the chemical on it. If the chemical is on the skin, also use the card “Burns and scalds”. Follow the advice on the packaging and take the container with you. Put nothing on the burn, such as creams. A chemical burn must be checked in hospital, even if it feels better. The person must not drive there themselves.",
-        "ru": "Пока промываете, снимите одежду, на которую попало вещество. Если оно попало на кожу, действуйте и по карточке «Ожоги». Следуйте указаниям на упаковке и возьмите ёмкость с собой. Ничего не наносите на ожог, в том числе кремы. Химический ожог должны осмотреть в больнице, даже если стало легче. Самому ехать туда за рулём человеку нельзя."
+        "en": "While you rinse, take off clothing that has the chemical on it. If the chemical is on the skin, also use the card “Burns and scalds”. Follow the advice on the packaging and take the container with you. Put nothing on the burn, such as creams. A chemical burn must be checked in hospital, even if it feels better. The person must not drive there themselves. After flushing, try to remove remaining contact lenses. Do not force glued lids apart.",
+        "ru": "Пока промываете, снимите одежду, на которую попало вещество. Если оно попало на кожу, действуйте и по карточке «Ожоги». Следуйте указаниям на упаковке и возьмите ёмкость с собой. Ничего не наносите на ожог, в том числе кремы. Химический ожог должны осмотреть в больнице, даже если стало легче. Самому ехать туда за рулём человеку нельзя. После промывания попробуйте снять оставшиеся контактные линзы. Не разлепляйте веки силой."
       },
       "support": [
         {
@@ -108,13 +161,21 @@
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Chemical in the eye"
+        },
+        {
+          "source": "glue",
+          "passage": "Super glue in the eye"
         }
       ]
     },
     {
       "text": {
-        "en": "If something has pierced the eye, do not remove it, and do not touch or rub the eye. Call the emergency number or go to an emergency department at once. The person must not drive.",
-        "ru": "Если что-то проткнуло глаз, не вынимайте это, не трогайте и не трите глаз. Сразу звоните в экстренную службу или поезжайте в приёмное отделение. Самому за руль человеку нельзя."
+        "en": "If something has pierced the eye, do not remove it, and do not touch or rub the eye. Call the emergency number or go to an emergency department at once. The person must not drive. Do not press. Seek immediate medical advice for a cut, scratch or blow to the eye.",
+        "ru": "Если что-то проткнуло глаз, не вынимайте это, не трогайте и не трите глаз. Сразу звоните в экстренную службу или поезжайте в приёмное отделение. Самому за руль человеку нельзя. Не давите. При порезе, царапине или ударе по глазу немедленно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -128,6 +189,10 @@
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Cuts scratches or blows"
         }
       ]
     },

@@ -20,11 +20,11 @@ class GuideTests(unittest.TestCase):
         self.review = {"content": "code", "checks": [self.check(vendor) for vendor in ("Anthropic", "OpenAI")], "decision": None}
 
     def check(self, vendor):
-        return {"vendor": vendor, "model": "test", "version": 1, "date": "2026-12-26", "content": "code",
+        return {"vendor": vendor, "model": "test", "version": self.guide["version"], "date": "2026-12-26", "content": "code",
                 "findings": [{"text": "Test", "resolution": "Fixed"}]}
 
     def approve(self):
-        self.review["decision"] = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "code"}
+        self.review["decision"] = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": self.guide["version"], "content": "code"}
 
     def reject(self, message, change):
         guide = copy.deepcopy(self.guide)
@@ -80,6 +80,13 @@ class GuideTests(unittest.TestCase):
             verifier["check_guide"](self.guide | {"discreet": value}, "burns")
         for value in ("true", 1, None):
             self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
+
+    def test_shortcuts_use_valid_steps_and_both_languages(self):
+        for target in [False, 1, -1, len(self.guide["steps"]) + 1]:
+            self.reject("wrong shortcut", lambda guide: guide["steps"][0]["shortcuts"][0].update(step=target))
+        self.reject("unknown language", lambda guide: guide["steps"][0]["shortcuts"][0]["label"].pop("ru"))
+        self.reject("wrong shortcut", lambda guide: guide["steps"][1].update(shortcuts=guide["steps"][0]["shortcuts"]))
+        self.reject("repeated shortcut", lambda guide: guide["steps"][0]["shortcuts"][1].update(step=3))
 
     def test_a_card_can_only_name_a_visible_card(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding")}
