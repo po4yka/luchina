@@ -22,6 +22,18 @@ import Testing
     }
 
     @Test(arguments: VisualScene.allCases)
+    func stepMarksFollowTheStillPoses(_ scene: VisualScene) {
+        var playback = ScenePlayback(scene.keyPoses())
+        let count = (scene.keyPoses() ?? SceneKeyPose.uniform).count
+        let marks = playback.marks(count)
+        #expect(marks == marks.sorted() && Set(marks).count == count)
+        for step in 0 ..< count {
+            playback.seek(marks[step])
+            #expect(playback.step == step)
+        }
+    }
+
+    @Test(arguments: VisualScene.allCases)
     func everyFrameReusesTheSameMeshSlotsAndCanBeReplayed(_ scene: VisualScene) {
         let start = scene.drawing(at: 0).parts
         let end = scene.drawing(at: 1).parts

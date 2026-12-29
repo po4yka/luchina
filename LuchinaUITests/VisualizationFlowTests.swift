@@ -40,16 +40,23 @@ import XCTest
             let step = app.staticTexts["scene.step"].firstMatch
             if name == "height" {
                 XCTAssertEqual(step.label, "The phone points at the base of the tower.")
-                tap("scene.highlight")
-                XCTAssertTrue(app.buttons["scene.highlight"].wait(for: \.isSelected, toEqual: true, timeout: 3))
+                let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+                tap("scene.viewpoint")
+                app.buttons["Highlight moving parts"].firstMatch.tap()
+                XCTAssertTrue(surface.wait(for: \.isSelected, toEqual: true, timeout: 3))
                 capture("height-highlight")
                 tap("scene.play")
                 XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
                 play.tap()
                 XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
-                tap("scene.in")
-                tap("scene.reset")
-                XCTAssertFalse(app.buttons["scene.highlight"].isSelected)
+                tap("scene.viewpoint")
+                app.buttons["Zoom in"].firstMatch.tap()
+                app.buttons["Reset view"].firstMatch.tap()
+                XCTAssertTrue(surface.wait(for: \.isSelected, toEqual: false, timeout: 3))
+                tap("scene.next")
+                XCTAssertTrue(step.wait(for: \.label, toEqual: "The phone points at the top of the tower.", timeout: 3))
+                tap("scene.previous")
+                XCTAssertTrue(step.wait(for: \.label, toEqual: "The phone points at the base of the tower.", timeout: 3))
             }
             slider.adjust(toNormalizedSliderPosition: 0.5)
             capture("\(name)-middle")
@@ -94,6 +101,8 @@ import XCTest
 
     #if DEBUG
     private func checkSource(_ position: String, file: StaticString = #filePath, line: UInt = #line) {
+        // A swipe from the middle of a small iPhone starts on the thumb of the slider, and then the page does not move.
+        app.dragUp()
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source), file: file, line: line)
         XCTAssertTrue(source.label.components(separatedBy: "\n").first?.hasSuffix(" · " + position) == true,
@@ -104,6 +113,9 @@ import XCTest
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
+        // On a small iPhone, a full swipe moves this row from behind the tab bar to behind the navigation bar.
+        let row = app.buttons["scene.handStudies"]
+        for _ in 0 ..< 12 where !row.exists || row.frame.maxY > app.frame.height * 0.8 { app.dragUp() }
         tap("scene.handStudies")
         tap("scene.doorBackCheck")
         let slider = app.sliders["scene.progress"]
@@ -296,9 +308,9 @@ import XCTest
         let next = app.buttons["guide.next"]
         XCTAssertTrue(next.isHittable)
         XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
-        let reset = app.buttons["scene.reset"]
-        XCTAssertTrue(reset.isHittable)
-        XCTAssertLessThanOrEqual(reset.frame.maxX, app.frame.maxX - 16)
+        let camera = app.buttons["scene.viewpoint"]
+        XCTAssertTrue(camera.isHittable)
+        XCTAssertLessThanOrEqual(camera.frame.maxX, app.frame.maxX - 16)
         capture("meeting-large")
         next.tap()
         XCTAssertTrue(app.buttons["scene.play"].disappears())
@@ -332,7 +344,7 @@ import XCTest
                     XCTAssertTrue(reply.shows("1"))
                     XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
                     let description = app.staticTexts["scene.description"].firstMatch
-                    if !description.isHittable { app.swipeDown() }
+                    XCTAssertTrue(app.reach(description))
                     XCTAssertTrue(description.wait(for: \.label, toEqual: "A separate reply travels back to the sender.", timeout: 3))
                     capture("reply")
                 }
@@ -367,7 +379,15 @@ import XCTest
             let play = app.buttons["scene.play"]
             XCTAssertTrue(app.reach(play), locale)
             XCTAssertFalse(play.label.isEmpty, locale)
-            XCTAssertTrue(app.buttons["scene.reset"].isHittable, locale)
+            // The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
+            if !app.buttons["scene.viewpoint"].isHittable {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
+                    forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
+                    withVelocity: .slow, thenHoldForDuration: 0.1)
+            }
+            XCTAssertTrue(app.buttons["scene.viewpoint"].isHittable, locale)
+            XCTAssertTrue(play.isHittable, locale)
+            XCTAssertLessThanOrEqual(app.buttons["scene.next"].frame.maxX, app.descendants(matching: .any)["scene.slow"].firstMatch.frame.minX, locale)
             XCTAssertTrue(app.sliders["scene.progress"].isHittable, locale)
             XCTAssertTrue(app.descendants(matching: .any)["scene.slow"].firstMatch.isHittable, locale)
             capture("controls-\(locale)")

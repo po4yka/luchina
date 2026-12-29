@@ -706,6 +706,7 @@ extension VisualScene {
     private let joints: SceneLayer?
     private var bodies: [SceneBody] = []
     private var shadows: [ModelEntity] = []
+    private var floor: ModelEntity?
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
     private var colors: [SceneTint?] = []
     private var darkMode: Bool?
@@ -746,6 +747,15 @@ extension VisualScene {
             }
             for body in bodies { model.addChild(body.root) }
         }
+        if let material = SceneStudio.floor() {
+            let box = layout.bounds
+            let node = ModelEntity(mesh: .generatePlane(width: 1, depth: 1), materials: [material])
+            node.components.set(DynamicLightShadowComponent(castsShadow: false))
+            node.scale = [box.extents.x * 1.4, 1, box.extents.z * 1.4]
+            node.position = [box.center.x, box.min.y - 0.004, box.center.z]
+            model.addChild(node)
+            floor = node
+        }
         colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
         if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
             let plane = MeshResource.generatePlane(width: 1, depth: 1)
@@ -761,27 +771,27 @@ extension VisualScene {
     func install(in content: inout RealityViewCameraContent) {
         content.camera = .virtual
         for light in Self.lights(at: layout.bounds.center, size: simd_length(layout.bounds.extents),
-                                 side: scene.story?.mirror == true ? -1 : 1, people: !bodies.isEmpty) { content.add(light) }
+                                 side: scene.story?.mirror == true ? -1 : 1) { content.add(light) }
         content.add(camera)
         content.add(model)
     }
 
     /// The side is -1 when a story shows the mirror image of the people. The light then stays on the same side of them.
-    static func lights(at target: V3, size: Float, side: Float, people: Bool) -> [Entity] {
+    static func lights(at target: V3, size: Float, side: Float) -> [Entity] {
         let key = DirectionalLight()
-        key.light.intensity = 2050
+        key.light.intensity = 1450
         key.light.color = UIColor(red: 1, green: 0.96, blue: 0.91, alpha: 1)
         key.look(at: target, from: target + [-3.4 * side, 6.2, 3.2], relativeTo: nil)
         // One shadow map covers the whole motion, even when the camera moves.
-        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size),
+        // A map wider than the scene has larger texels, so the edge of each shadow is soft.
+        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size * 2.5),
                            depthBias: 1.5)
         let rim = PointLight()
         rim.position = target + [2.4 * side, 2.1, -2.7]
         rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
         rim.light.intensity = 1500
         rim.light.attenuationRadius = 9
-        guard people else { return [key, rim] }
-        // People bend over each other, so the hands are often in the shadow of the key light.
+        // The fill light makes each shadow weak. A hand in a shadow stays readable.
         let fill = DirectionalLight()
         fill.light.intensity = 900
         fill.look(at: target, from: target + [2.2 * side, 3.4, 3], relativeTo: nil)
@@ -799,6 +809,8 @@ extension VisualScene {
             darkMode = dark
             self.contrast = contrast
             materials.removeAll(keepingCapacity: true)
+            // The floor patch only adds depth, so Increase Contrast removes it.
+            floor?.components.set(OpacityComponent(opacity: contrast ? 0 : dark ? 0.45 : 0.13))
         }
         if moved || repaint {
             if moved {
