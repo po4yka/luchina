@@ -6,43 +6,34 @@
   "medical": true,
   "symbol": "antenna.radiowaves.left.and.right.slash",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
-    "femacall": {
-      "title": "What's the best way to communicate after a disaster?",
-      "publisher": "US FEMA",
-      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
-      "region": "US",
-      "published": "2025-06-18",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "ge": {
+      "title": "FAQ",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "tsunamiready": {
-      "title": "Tsunamis",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/tsunamis",
+    "ut": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
       "region": "US",
-      "published": "2026-05-11",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "kidsready": {
-      "title": "Make a Plan",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/kids/make-a-plan",
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
       "region": "US",
-      "published": "2026-04-29",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "evacready": {
-      "title": "Evacuation",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/evacuation",
-      "region": "US",
-      "published": "2026-03-20",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdcradstay": {
       "title": "What to Do to Shelter in Place for a Chemical Emergency",
@@ -50,17 +41,17 @@
       "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
       "region": "US",
       "published": "2026-06-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "eqready": {
-      "title": "Earthquakes",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/earthquakes",
+    "ca": {
+      "title": "Communication Plan",
+      "publisher": "Sacramento County",
+      "url": "https://sacramentoready.saccounty.gov/us/en/prepare/communication-plan.html",
       "region": "US",
-      "published": "2026-09-09",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -69,8 +60,8 @@
     "ru": "Как связаться с близкими после ЧС"
   },
   "scope": {
-    "en": "For the first hours when phone networks are overloaded or damaged.",
-    "ru": "Для первых часов, когда связь перегружена или повреждена."
+    "en": "When local calls are difficult after a disaster.",
+    "ru": "Когда после бедствия трудно дозвониться."
   },
   "terms": {
     "en": "phone network overloaded no signal text message family contact",
@@ -79,109 +70,141 @@
   "steps": [
     {
       "text": {
-        "en": "If somebody is in danger, call the emergency number. Keep phone calls for this.",
-        "ru": "Если кому-то грозит опасность, звоните в экстренную службу. Другие звонки отложите."
+        "en": "If someone is in immediate danger, call emergency services now. Keep other calls to a minimum. Listen for official instructions on the radio. If told to shelter during a chemical emergency, stay inside until officials say it is safe to leave.",
+        "ru": "При непосредственной опасности сразу звоните в экстренную службу. Остальные звонки сведите к минимуму. Слушайте указания служб по радио. Если при химической аварии велели укрыться, оставайтесь внутри, пока службы не разрешат выйти."
       },
       "support": [
         {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
+          "source": "ge",
+          "passage": "WHEN TO CALL 112"
         },
         {
-          "source": "tsunamiready",
-          "passage": "Be Safe AFTER"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Send your family a text message, do not call: a message is more likely to get through.",
-        "ru": "Отправьте близким сообщение, а не звоните: у сообщения больше шансов дойти."
-      },
-      "support": [
-        {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
+          "source": "ut",
+          "passage": "Family communication plans"
         },
         {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Write briefly: if you are safe, where you are and where you are going. The card “Share your status” helps.",
-        "ru": "Напишите коротко: в безопасности ли вы, где вы и куда идёте. Поможет карточка «Как сообщить свой статус»."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "ut",
+          "passage": "Emergency information sources"
         },
         {
           "source": "cdcradstay",
-          "passage": "Stay connected"
+          "passage": "Next steps"
         }
       ]
     },
     {
       "text": {
-        "en": "Write also to your contact in another city. That person can pass on news between you.",
-        "ru": "Напишите и близкому человеку в другом городе. Он сможет передавать новости между вами."
+        "en": "Do not send a message if it could put you at risk. If someone may monitor you, try a device they cannot access and have never had access to, in person or remotely. Use only an account they cannot access.",
+        "ru": "Не пишите, если это может вам навредить. При подозрении на слежку по возможности используйте устройство, к которому у этого человека нет и никогда не было доступа ни лично, ни удалённо. Выберите недоступную ему учётную запись."
       },
       "support": [
         {
-          "source": "kidsready",
-          "passage": "Make a Plan"
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
         },
         {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "nnedvplan",
+          "passage": "Steps to Increase Security: Get a new device"
         }
       ]
     },
     {
       "text": {
-        "en": "Post on social media that you are safe, if the internet works.",
-        "ru": "Если работает интернет, напишите в социальных сетях, что вы в безопасности."
+        "en": "If it is safe, try a short text to someone you trust. Say how you are and what help you need. Give your location only if safe. See the card “Share your status”.",
+        "ru": "Если это безопасно, попробуйте отправить короткое сообщение тому, кому доверяете. Скажите, как вы и какая помощь нужна. Указывайте место, только если это безопасно. Поможет карточка «Как сообщить свой статус»."
       },
       "support": [
         {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
         },
         {
-          "source": "eqready",
-          "passage": "After an Earthquake"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you must leave the place, leave a note: when you left and where you are going.",
-        "ru": "Если приходится уйти, оставьте записку: когда ушли и куда идёте."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is no connection, go to the meeting place that you agreed on, but only if the way is safe and officials allow it.",
-        "ru": "Если связи нет, идите туда, где договорились встретиться, но только если путь безопасен и власти разрешают."
-      },
-      "support": [
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
         },
         {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "nnedvplan",
+          "passage": "Steps to Increase Privacy: Protect your address"
+        },
+        {
+          "source": "ut",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "ut",
+          "passage": "Family communication plans"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A text may get through when a call cannot. Do not assume it arrived. Ask for a reply. Try the person outside your area who agreed to relay family news. If the internet works, email is another option.",
+        "ru": "Сообщение может пройти, даже если не удаётся дозвониться. Не считайте его доставленным. Попросите ответить. Свяжитесь с тем, кто согласился передавать вести семье из другого района. Если интернет работает, можно написать по электронной почте."
+      },
+      "support": [
+        {
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
+        },
+        {
+          "source": "ut",
+          "passage": "Why is communication important?"
+        },
+        {
+          "source": "ut",
+          "passage": "Family communication plans"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Say you are safe only if you are. If somebody may be tracking you, avoid public updates and notes that could reveal your route or destination.",
+        "ru": "Сообщайте, что вы в безопасности, только если это так. Если за вами могут следить, избегайте публикаций и записок, по которым можно узнать ваш маршрут или место назначения."
+      },
+      "support": [
+        {
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Steps to Increase Privacy: Protect your address"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Steps to Increase Security: Protect your location"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow official instructions even after you reach your family. Go to the agreed meeting place only when travel is allowed and both the route and the place are safe.",
+        "ru": "Следуйте указаниям служб, даже если связались с близкими. Идите к условленному месту встречи, только когда передвижение разрешено и безопасны и путь, и само место."
+      },
+      "support": [
+        {
+          "source": "ut",
+          "passage": "Emergency information sources"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Find a place to shelter if you are not home"
+        },
+        {
+          "source": "ca",
+          "passage": "Reuniting with family members"
+        },
+        {
+          "source": "ut",
+          "passage": "Family reunification plans"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Next steps"
         }
       ]
     }

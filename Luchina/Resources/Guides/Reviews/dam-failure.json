@@ -1,0 +1,51 @@
+{
+  "content": "7c49b8bce036004c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "681013ac3a97cf1e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "12c67712fa349dd1",
+      "findings": [
+        {
+          "text": "Scope (EN/RU, dam): Include overtopping as a danger even without a breach. English limits the event to upstream failure, while Russian also covers people beside a levee.",
+          "resolution": "The scope now includes overflow and locations near levees, as in the Tennessee guidance."
+        },
+        {
+          "text": "Step 1 (EN/RU, floodnow, dam): Add floodnow as support for immediate movement to higher ground. The cited dam excerpt establishes rapid flooding and following officials but does not give that specific instruction.",
+          "resolution": "Added NWS as a second source. Tennessee also specifies higher ground for imminent flooding."
+        },
+        {
+          "text": "Step 2 (EN/RU, dam): Explicitly include streams and other flood-control structures. 'Channels' and 'каналов' do not reliably cover streams.",
+          "resolution": "Named streams and other structures in both languages."
+        },
+        {
+          "text": "Step 3 (EN/RU, floodnow): Explicitly prohibit walking through floodwater and driving around barricades during evacuation. Waiting until step 4 to mention avoiding floodwater leaves the immediate escape route ambiguous.",
+          "resolution": "The route now excludes walking through water and bypassing barricades."
+        },
+        {
+          "text": "Step 4 (EN/RU, dam): Add the post-flood warning to stay away from unstable banks, levees and structures.",
+          "resolution": "Added the warning about banks, levees and structures from the Tennessee recovery section."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7c49b8bce036004c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

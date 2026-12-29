@@ -1,0 +1,117 @@
+{
+  "format": 2,
+  "id": "sinking-car",
+  "version": 2,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "driver": {
+      "title": "Driver’s Handbook – Vehicle in water",
+      "publisher": "Manitoba Public Insurance",
+      "url": "https://www.mpi.mb.ca/Documents/CompleteHandbook.pdf#page=108",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "glass": {
+      "title": "Turn Around Don’t Drown",
+      "publisher": "Houston Police Department",
+      "url": "https://www.houstontx.gov/police/pdfs/brochures/english/turn_around_dont_drown.pdf#page=2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Car sinking in deep water",
+    "ru": "Машина тонет"
+  },
+  "scope": {
+    "en": "The vehicle is sinking in deep water.",
+    "ru": "Машина погружается в глубокую воду."
+  },
+  "terms": {
+    "en": "sinking submerged car escape window seatbelt underwater child",
+    "ru": "тонет машина под водой выбраться окно дверь не открывается автокресло салон уходит под воду"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Undo your belt and open a side window immediately. Free children and others needing help. Cut jammed belts with an escape tool if available. Help children out first, up toward the surface. Get out immediately. Do not wait for the car to fill.",
+        "ru": "Отстегнитесь и сразу откройте боковое окно. Освободите детей и тех, кому нужна помощь. Заклинивший ремень по возможности перережьте аварийным резаком. Первыми выведите детей через окно, помогите им подняться к поверхности и сразу выбирайтесь сами. Не ждите заполнения салона."
+      },
+      "support": [
+        {
+          "source": "driver",
+          "passage": "Vehicle in water, belts, windows and children"
+        },
+        {
+          "source": "glass",
+          "passage": "Escape through a window"
+        }
+      ],
+      "links": [
+        "car-in-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "If the window is jammed, use an escape tool on tempered side glass. Without a tool, strike or kick the edge nearest the front of the car. Laminated glass may resist breaking. Try another opening.",
+        "ru": "Если окно заклинило, используйте аварийный стеклобой на закалённом боковом стекле. Без него ударьте по краю стекла ближе к передней части машины, например ногой. Многослойное стекло может не разбиться. Ищите другой выход."
+      },
+      "support": [
+        {
+          "source": "glass",
+          "passage": "Escape tool and laminated glass"
+        },
+        {
+          "source": "driver",
+          "passage": "Open or break windows"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Water pressure can block the doors. Use the open window, swim to the surface and get to safety. Call emergency services as soon as you are out.",
+        "ru": "Давление воды может заблокировать двери. Выбирайтесь через открытое окно, всплывайте и добирайтесь до безопасного места. Как только выберетесь, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "driver",
+          "passage": "Water pressure and escape"
+        },
+        {
+          "source": "glass",
+          "passage": "Swim to safety. Do not use a cell phone while submerged"
+        },
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ],
+      "links": [
+        "cold-water",
+        "person-in-water"
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "Escape first. Call once clear of the car.",
+    "ru": "Сначала выбирайтесь. Звоните, когда будете вне машины в безопасности."
+  }
+}

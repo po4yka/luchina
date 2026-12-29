@@ -22,7 +22,7 @@ actor GemmaModel: AnswerModel {
 
     func close() { engine = nil }
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         try Task.checkCancellation()
         guard let engine else { throw CancellationError() }
         // The most probable word each time: the same input gives the same text.

@@ -1,0 +1,143 @@
+{
+  "format": 2,
+  "id": "rubble-witness",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "building.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nyc": {
+      "title": "Building Collapses and Explosions",
+      "publisher": "NYC Emergency Management",
+      "url": "https://www.nyc.gov/site/em/ready/building-collapses-explosions.page",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdceqafter": {
+      "title": "Safety Guidelines: After an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Someone is under debris",
+    "ru": "Человек под завалом"
+  },
+  "scope": {
+    "en": "For witnesses outside a damaged building.",
+    "ru": "Для очевидцев снаружи повреждённого здания."
+  },
+  "terms": {
+    "en": "hear tapping trapped person rubble building collapse rescue",
+    "ru": "слышу стук под завалами человек обломки рухнул дом спасатели"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay clear of damaged buildings and debris. Do not go in to search. If you smell gas, move away before using a phone.",
+        "ru": "Держитесь подальше от повреждённых зданий и обломков. Не входите для поисков. При запахе газа отойдите, прежде чем пользоваться телефоном."
+      },
+      "support": [
+        {
+          "source": "nyc",
+          "passage": "Trapped in debris and after a collapse"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
+        }
+      ],
+      "links": [
+        "building-explosion",
+        "trapped-under-rubble"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call emergency services from safety. Give the exact address, where you heard voices or tapping and how many people may be trapped.",
+        "ru": "Из безопасного места вызовите спасателей. Назовите точный адрес, откуда слышны голоса или стук и сколько людей может быть под завалом."
+      },
+      "support": [
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        },
+        {
+          "source": "nyc",
+          "passage": "Trapped in debris and after a collapse"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report fire, gas or fallen wires. Stay outside the cordon. Follow rescuers’ instructions. Do not return until officials say it is safe.",
+        "ru": "Сообщите об огне, газе или оборванных проводах. Оставайтесь за ограждением. Следуйте указаниям спасателей. Возвращайтесь только с разрешения служб."
+      },
+      "support": [
+        {
+          "source": "nyc",
+          "passage": "Trapped in debris and after a collapse"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        },
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        }
+      ],
+      "links": [
+        "power-line-down"
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "Move away from a suspected gas leak before calling.",
+    "ru": "При подозрении на утечку газа звоните вдали от неё."
+  }
+}

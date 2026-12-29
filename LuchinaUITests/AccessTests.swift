@@ -2,6 +2,50 @@ import XCTest
 
 @MainActor
 final class AccessTests: XCTestCase {
+    private func revealWeatherRow(_ row: XCUIElement, in app: XCUIApplication) {
+        for _ in 0 ..< 24 {
+            if row.exists && row.isHittable && row.frame.midY < app.frame.height * 0.85 { return }
+            app.dragUp()
+        }
+        XCTAssertTrue(row.exists && row.isHittable)
+    }
+
+    func testWeatherFromLockedScreen() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15))
+            urgent.tap()
+            let weather = app.buttons["weather.open"]
+            revealWeatherRow(weather, in: app)
+            weather.tap()
+            let filter = app.buttons["weather.filter"]
+            revealWeatherRow(filter, in: app)
+            let card = app.buttons["guide.lightning"]
+            revealWeatherRow(card, in: app)
+            attach(app, "Weather-\(locale)")
+            card.tap()
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(next.appears(timeout: 10))
+            attach(app, "Lightning-\(locale)")
+            if locale == "ru-GE" {
+                next.tap()
+                let link = app.buttons["guide.link.lightning-strike"]
+                revealWeatherRow(link, in: app)
+                link.tap()
+                revealWeatherRow(app.buttons["guide.link.cpr-adult"], in: app)
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(app.buttons["guide.previous"].appears(timeout: 10))
+                revealWeatherRow(link, in: app)
+            }
+            app.terminate()
+        }
+    }
+
     func testUrgentBeforeSetup() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "setup", "-AppleLanguages", "(en)"]
@@ -14,6 +58,35 @@ final class AccessTests: XCTestCase {
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["setup.continue"].appears(timeout: 8))
+    }
+
+    func testDisasterShortcutsWhileLocked() {
+        continueAfterFailure = false
+        for (locale, word) in [("en-KG", "Kyrgyzstan"), ("ru-KG", "Кыргызстан")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 12))
+            urgent.tap()
+            open(app.buttons["guide.earthquake"], in: app)
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            XCTAssertTrue(instruction.appears(timeout: 8))
+            XCTAssertTrue(instruction.label.contains(word))
+            open(app.buttons["guide.jump.9"], in: app)
+            XCTAssertTrue(app.buttons["guide.previous"].appears(timeout: 8))
+            XCTAssertFalse(instruction.label.contains(word))
+            app.buttons["guide.previous"].tap()
+            XCTAssertTrue(app.buttons["guide.previous"].disappears(timeout: 8))
+            XCTAssertTrue(instruction.label.contains(word))
+            open(app.buttons["guide.link.after-earthquake"], in: app)
+            XCTAssertTrue(app.buttons["guide.link.after-earthquake"].disappears(timeout: 8))
+            open(app.buttons["guide.jump.3"], in: app)
+            XCTAssertTrue(app.buttons["guide.previous"].appears(timeout: 8))
+            XCTAssertFalse(app.buttons["inventory.add"].exists)
+            app.terminate()
+        }
     }
 
     /// Opens the hidden cards in setup and with a locked plan. It never uses the call link.
@@ -126,7 +199,7 @@ final class AccessTests: XCTestCase {
             app.activate()
             XCTAssertTrue(app.secondStep.appears(timeout: 8))
         }
-        app.buttons["Previous step"].tap()
+        app.buttons["guide.previous"].tap()
         // The text of the first step can fill the screen above the timer.
         XCTAssertTrue(reveal(app.buttons["Stop the timer"], in: app).exists)
         attach(app, "Burns-timer")

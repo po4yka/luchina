@@ -82,7 +82,7 @@ import Testing
         let medical = try #require(ordered.first { $0.id == "medical-devices-without-power" })
         #expect(medical.urgency == .immediate)
         let wire = try #require(ordered.first { $0.id == "power-line-down" })
-        #expect(wire.steps.compactMap(\.choice).count == 4)
+        #expect(wire.steps.first?.choices.count == 4)
         for guide in ordered {
             for (i, step) in guide.steps.enumerated() where !step.links.isEmpty {
                 #expect(guide.related(at: i, catalog: catalog).map(\.id) == step.links)

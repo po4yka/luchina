@@ -1,0 +1,102 @@
+{
+  "format": 2,
+  "id": "metro-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tram.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bart": {
+      "title": "Injury prevention and evacuations",
+      "publisher": "Bay Area Rapid Transit",
+      "url": "https://www.bart.gov/guide/safety/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "platform": {
+      "title": "What to do if…",
+      "publisher": "Tokyo Metro",
+      "url": "https://www.tokyometro.jp/lang_en/corporate/safety/safety_pocketguide/emergency/index.html",
+      "region": "JP",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "train": {
+      "title": "On-board train emergency and evacuation instructions",
+      "publisher": "MTA Metro-North Railroad",
+      "url": "https://www.mta.info/document/76901#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Emergency on the metro",
+    "ru": "Авария в метро"
+  },
+  "scope": {
+    "en": "A train has stopped between stations, or there is smoke or fire.",
+    "ru": "Поезд остановился между станциями, появился дым или огонь."
+  },
+  "terms": {
+    "en": "metro subway underground train tunnel smoke fire emergency intercom",
+    "ru": "метро метрополитен поезд в тоннеле задымление пожар связь с машинистом"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke, fire or an injury, use the intercom or alarm immediately. Give the carriage number if visible. Follow the operator. If the carriage is unsafe, move away from danger through a safe passage to another carriage if possible.",
+        "ru": "При дыме, огне или травме сразу используйте связь с машинистом или кнопку тревоги. Если видите номер вагона, назовите его. Слушайте машиниста. Если в вагоне опасно и есть безопасный проход, перейдите в другой вагон."
+      },
+      "support": [
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        },
+        {
+          "source": "platform",
+          "passage": "Fall from the platform, fire on a train and intercoms"
+        },
+        {
+          "source": "train",
+          "passage": "In an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If stopped in a tunnel, do not force doors or step onto the tracks on your own. Power may still be on and trains may be moving. Listen for announcements.",
+        "ru": "При остановке в тоннеле не открывайте двери силой и не выходите самостоятельно на пути. Напряжение может сохраняться, движение поездов может продолжаться. Слушайте объявления."
+      },
+      "support": [
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        },
+        {
+          "source": "train",
+          "passage": "In an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During an evacuation use the doors and path staff indicate. Report anyone who needs help. Keep clear of rails and electrical equipment, including equipment under the train.",
+        "ru": "При эвакуации используйте двери и путь, которые укажет персонал. Сообщите, кому нужна помощь. Держитесь подальше от рельсов и электрооборудования, в том числе под вагоном."
+      },
+      "support": [
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        }
+      ]
+    }
+  ]
+}

@@ -10,9 +10,9 @@ private let day = 86400.0
 @Test func `each mode shows the priorities of the specification`() {
     #expect(Mode.normal.priorities == [.readiness, .expiring, .updates])
     #expect(Mode.preparing.priorities == [.nextDay, .battery, .downloads, .cash, .confirmation])
-    #expect(Mode.offline.priorities == [.channels, .exchange, .family, .contacts, .points])
+    #expect(Mode.offline.priorities == [.channels, .guides, .exchange, .family, .contacts, .points])
     #expect(Mode.blackout.priorities == [.battery, .water, .food, .medicines, .guides])
-    #expect(Mode.evacuating.priorities == [.gathering, .people, .route, .documents, .things, .guides])
+    #expect(Mode.evacuating.priorities == [.guides, .gathering, .people, .route, .documents, .things])
 }
 
 @Test func `a locked plan leaves only public priorities`() {

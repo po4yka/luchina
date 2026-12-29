@@ -1,0 +1,31 @@
+{
+  "content": "314dc29aca575213",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a6fc5c5a7771552f",
+      "findings": [
+        {
+          "text": "Step 3, medium: The offline boiling instructions omit the full rolling boil duration of 1 minute, or 3 minutes above 6,500 feet, and the warning that home filtration does not replace boiling (CDC, Boil water advisory, Boiling water).",
+          "resolution": "Step 3 now gives both CDC boiling times, the elevation in feet and metres, and the instruction to boil filtered tap water."
+        },
+        {
+          "text": "Step 3, medium: Omits the warning against cooling boiled water with freezer ice, which can reintroduce contamination (Philadelphia Water Department, What actions do I need to take?).",
+          "resolution": "Step 3 now warns against cooling boiled water with freezer ice, as Philadelphia Water Department advises."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "314dc29aca575213",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,6 @@
 import Foundation
 @testable import Luchina
+import simd
 import Testing
 import UIKit
 
@@ -31,6 +32,60 @@ import UIKit
         #expect(player.progress == 1)
     }
 
+    @Test func playbackRestsInEachPoseAndReducedMotionStopsAtTheNextOne() {
+        var player = ScenePlayback([
+            SceneKeyPose(0, hold: 1, "Start position"), SceneKeyPose(0.4, travel: 1, hold: 2, "Middle position"),
+            SceneKeyPose(1, travel: 4, "End position"),
+        ])
+        player.toggle()
+        var seen: [Float] = [], steps: [Int] = []
+        for _ in 0 ..< 16 {
+            player.advance(by: .milliseconds(500))
+            seen.append(player.position)
+            steps.append(player.step)
+        }
+        let expected: [Float] = [0, 0, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.475, 0.55, 0.625, 0.7, 0.775, 0.85, 0.925, 1]
+        #expect(zip(seen, expected).allSatisfy { abs($0 - $1) < 0.0001 })
+        #expect(steps == [0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2])
+        #expect(!player.playing && player.progress == 1)
+        for (progress, step, position) in [(Float(0.05), 0, Float(0)), (0.2, 1, 0.4), (0.45, 1, 0.4), (0.6, 2, 1)] {
+            player.seek(progress)
+            player.stop(reducedMotion: true)
+            #expect(player.step == step && player.position == position)
+        }
+    }
+
+    @Test func eachOpenSceneRestsInItsKeyPosesAndLeavesTimeToRead() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        for scene in VisualScene.available(in: library) {
+            for alternate in scene.comparison == nil ? [false] : [false, true] {
+                let poses = try #require(scene.keyPoses(alternate: alternate), "\(scene)")
+                let times = try #require(scene.keyPoses())
+                #expect(poses.map(\.position) == times.map(\.position) && poses.map(\.travel) == times.map(\.travel)
+                    && poses.map(\.hold) == times.map(\.hold), "\(scene)")
+                #expect(poses.first?.position == 0 && poses.first?.travel == 0, "\(scene)")
+                #expect(poses.last?.position == 1 && poses.last?.hold == 0, "\(scene)")
+                #expect(zip(poses, poses.dropFirst()).allSatisfy { $0.position < $1.position && $1.travel > 0 }, "\(scene)")
+                for pose in poses {
+                    let rest = scene.drawing(at: pose.position, alternate: alternate).parts
+                    for near in [pose.position - 0.004, pose.position + 0.004] {
+                        let parts = scene.drawing(at: near, alternate: alternate).parts
+                        #expect(zip(rest, parts).allSatisfy {
+                            simd_distance($0.center, $1.center) < 0.004 && simd_distance($0.size, $1.size) < 0.004
+                        }, "\(scene) moves at \(pose.position)")
+                    }
+                }
+                // The caption changes when the motion starts. A quiet reader needs about a second for 20 characters.
+                for pose in poses.dropFirst().dropLast() {
+                    for language in AppLanguage.allCases {
+                        let caption = AppLocale(language: language, region: "GE").text(pose.caption, table: "Visualizations")
+                        #expect(Float(caption.count) / 20 <= pose.travel + pose.hold, "\(scene) \(language) \(caption)")
+                    }
+                }
+            }
+        }
+    }
+
     @Test(arguments: ["meeting-point", "share-status"])
     func onlyCurrentBundledStepsHaveScenes(_ id: String) throws {
         let expected: [VisualScene] = id == "meeting-point"
@@ -60,7 +115,7 @@ import UIKit
         let changed = GuideLibrary(files: [id: data + Data([32])], withdrawals: list)
         let replacement = try #require(changed.guides.first)
         #expect(VisualScene.guideScene(for: Guide(replacement, .english), step: 0, in: changed) == nil)
-        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
+        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(document.version)],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
         let removed = GuideLibrary(files: files, withdrawals: withdrawal, showHidden: true)
         #expect(removed.withdrawals.contains(id, document.version))
         for current in [changed, removed, GuideLibrary(files: files, withdrawals: Data())] {
@@ -159,6 +214,7 @@ import UIKit
                             .crashDressing, .crashCover,
                             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp,
                             .fieldVerge, .fieldBoundaries,
+                            .waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary,
                             .shelterLayers, .shelterDoor, .shelterRock, .tarpRunoff, .snowTrench,
                             .shelterMarker, .shelterWatch,
                             .secondSlab, .snowSearchTeam, .shovelRamp, .breathingAccess, .snowInsulation,
@@ -223,7 +279,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 90)
+        #expect(home.count == 95)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -260,7 +316,24 @@ import UIKit
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
-            ("home-fire", [(.doorBackCheck, 3)])
+            ("home-fire", [(.doorBackCheck, 3)]),
+            ("missing-child", [(.searchNoWait, 1), (.searchPriority, 2), (.searchTimes, 3), (.searchAlert, 4),
+                               (.roomSurvey, 5), (.searchThreshold, 6), (.searchCompanion, 7), (.searchFolder, 8)]),
+            ("chemical-release", [(.irritationSites, 2), (.eyewearAside, 3)]),
+            ("evacuation", [(.evacuationWear, 4), (.neighbourOffer, 6)]),
+            ("evacuation-plan", [(.routePartner, 8)]),
+            ("go-bag", [(.sealPouch, 4)]),
+            ("assisted-evacuation", [(.exitRehearsal, 1), (.keyPass, 2), (.quietCorner, 8)]),
+            ("contact-plan", [(.contactMatch, 7)]),
+            ("pets", [(.petExit, 2), (.petCarer, 3)]),
+            ("water-supply", [(.separateWater, 2)]),
+            ("heater-water", [(.waterCircuits, 4)]),
+            ("handwashing-station", [(.washStation, 2)]),
+            ("toilet-without-water", [(.linedBucket, 4), (.linerChange, 7), (.wipeAndGel, 8)]),
+            ("sewage-spill", [(.cleanBoundary, 12), (.workClothes, 13)]),
+            ("tap-water-notice", [(.spongeWash, 5), (.tapDecision, 6)]),
+            ("infant-feeding", [(.feedingPause, 1), (.wristDrops, 9)]),
+            ("hygiene-without-water", [(.gelCoverage, 4), (.waterproofPatch, 10)]),
         ]
         for (guide, steps) in restored {
             for (scene, step) in steps {
@@ -273,14 +346,16 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 276)
-        // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
-        let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
-        if !hiddenStudies.isEmpty {
-            Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
+        #expect(additional.count == 281)
+        // The road crash guide no longer tells the reader to switch off the engines.
+        #expect(!studies.contains(.crashIgnition))
+        for scene in all where scene != .crashIgnition {
+            let source = try #require(sources[scene.id])
+            #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
+                    "Check the current step for \(scene.id)")
         }
-        // The nine power models add nine distinct sources to the grouped gallery.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 53)
+        // All steps of after-sexual-assault keep the text first.
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 58)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

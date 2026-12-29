@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "smoke.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "wildfire": {
       "title": "Wildfires",
@@ -23,7 +23,7 @@
       "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
       "region": "US",
       "published": "2026-12-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "breath": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "region": "GB",
       "published": "2024-01-30",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "smoke": {
@@ -41,16 +41,34 @@
       "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "sl": {
+      "title": "Wildfires",
+      "publisher": "Salt Lake County Emergency Management",
+      "url": "https://saltlakecountyem.gov/be-prepared-community-outreach/wildfires/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "niosh": {
+      "title": "Protecting Workers and the Public from Wildfire Smoke",
+      "publisher": "US CDC, NIOSH",
+      "url": "https://www.cdc.gov/niosh/bulletin/2023/wildfire-smoke.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {
     "mask": {
       "amount": 95,
       "unit": "count",
-      "source": "wildfire",
-      "quote": "Use an N95 mask to protect yourself from smoke inhalation"
+      "source": "niosh",
+      "quote": "N95"
     },
     "child": {
       "amount": 2,
@@ -74,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Follow alerts. If you are told to leave, leave at once. If the fire is very close, leaving before an order can be the best choice.",
-        "ru": "Следите за оповещениями. Если велят эвакуироваться, уходите сразу. Если огонь совсем близко, уйти без приказа может быть лучше всего."
+        "en": "If fire approaches or officials order evacuation, leave by a safe route immediately. With smoke alone, close doors and windows if safe. If it gets too hot or smoky inside, move to a cool place with cleaner air.",
+        "ru": "Если огонь близко или велели эвакуироваться, сразу уходите по безопасному пути. Если есть только дым и оставаться безопасно, закройте двери и окна. Если дома жарко или дымно, перейдите в прохладное место с более чистым воздухом."
       },
       "support": [
         {
@@ -85,25 +103,93 @@
         {
           "source": "smokeair",
           "passage": "If there is an active fire in your area and it is very close to your house"
+        },
+        {
+          "source": "smokeair",
+          "passage": "Stay indoors and keep indoor air clean"
+        },
+        {
+          "source": "sl",
+          "passage": "Evacuation and smoky conditions"
+        }
+      ],
+      "links": [
+        "wildfire-near-home",
+        "home-fire"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Severe symptoms",
+            "ru": "Тяжёлые симптомы"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "A child is unwell",
+            "ru": "Ребёнку плохо"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Cleaner air indoors",
+            "ru": "Как очистить воздух"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Air conditioning",
+            "ru": "Кондиционер"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "Masks and respirators",
+            "ru": "Маски и респираторы"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out, call the emergency number, say where you are and turn on the lights.",
-        "ru": "Если не можете выбраться, звоните в экстренную службу, скажите, где вы, и включите свет."
+        "en": "If fire cuts off your escape, call emergency services, give your location and turn the lights on.",
+        "ru": "Если огонь отрезал путь, вызовите экстренную службу, назовите место и включите свет."
       },
       "support": [
         {
           "source": "wildfire",
           "passage": "Stay Safe During"
+        },
+        {
+          "source": "sl",
+          "passage": "If trapped"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number at once for severe difficulty breathing or speaking, sudden confusion, a tight or heavy chest, pain that spreads to the arms, back, neck or jaw, or very pale, blue or grey lips or skin (on dark skin, look at the palms). Do not drive yourself to hospital. With asthma, call in the same way and use the card “Asthma attack”.",
-        "ru": "Сразу звоните в экстренную службу, если человеку очень трудно дышать или говорить, у него внезапная спутанность сознания, тяжесть или сдавление в груди, боль отдаёт в руки, спину, шею или челюсть либо губы или кожа сильно бледные, синие или серые (на тёмной коже смотрите на ладони). Не ведите машину в больницу сами. При астме звоните так же и действуйте по карточке «Приступ астмы»."
+        "en": "Call the emergency number at once for gasping, choking or severe difficulty breathing or speaking, sudden confusion, a tight or heavy chest, pain that spreads to the arms, back, neck or jaw, or very pale, blue or grey lips or skin (on dark skin, look at the palms). Do not drive yourself to hospital. With asthma, call in the same way and use the card “Asthma attack”.",
+        "ru": "Сразу звоните в экстренную службу, если человек задыхается, судорожно хватает воздух или не может говорить из-за одышки, у него внезапная спутанность сознания, тяжесть или сдавление в груди, боль отдаёт в руки, спину, шею или челюсть либо губы или кожа сильно бледные, синие или серые (на тёмной коже смотрите на ладони). Не ведите машину в больницу сами. При астме звоните так же и действуйте по карточке «Приступ астмы»."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        "asthma-attack"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call emergency services at once if a child has difficulty breathing (grunts, stomach sucks in under the ribs), has very pale, blue or grey lips or skin, is suddenly confused (agitated, odd, keeps crying), or is limp or does not respond as usual.",
+        "ru": "Сразу звоните в экстренную службу, если ребёнку трудно дышать (кряхтит, живот втягивается под рёбрами), губы или кожа сильно бледные, синие или серые, сознание внезапно спутано (возбуждён, ведёт себя странно, не перестаёт плакать), он обмяк или реагирует не как обычно."
       },
       "support": [
         {
@@ -114,20 +200,8 @@
     },
     {
       "text": {
-        "en": "Call at once if a child has difficulty breathing (grunts, stomach sucks in under the ribs), has very pale, blue or grey lips or skin, is suddenly confused (agitated, odd, keeps crying), or is limp or does not respond as usual.",
-        "ru": "Сразу звоните, если ребёнку трудно дышать (кряхтит, живот втягивается под рёбрами), губы или кожа сильно бледные, синие или серые, сознание внезапно спутано (возбуждён, ведёт себя странно, не перестаёт плакать), он обмяк или реагирует не как обычно."
-      },
-      "support": [
-        {
-          "source": "breath",
-          "passage": "Immediate action required"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Get urgent medical advice for breathing that is harder than usual, nausea or vomiting, coughing blood, pain or swelling in one leg, or a racing or irregular heart. See a doctor for new or worse symptoms. Smoke is worst for children, older people, pregnant women and people with heart, lung or kidney disease or diabetes.",
-        "ru": "Срочно спросите врача, если дышать труднее обычного, тошнит или рвёт, кашель с кровью, болит или отекла одна нога, сердце колотится или бьётся неровно. При новых симптомах или ухудшении обратитесь к врачу. Дым опаснее для детей, пожилых, беременных и людей с болезнями сердца, лёгких, почек или диабетом."
+        "en": "Get urgent medical advice for breathing that is harder than usual, nausea or vomiting, coughing blood, pain or swelling in one leg, or a racing or irregular heart. See a doctor for new or worse symptoms. Smoke can be especially harmful to children, older people, pregnant women and people with heart, lung or chronic kidney disease or diabetes.",
+        "ru": "Срочно спросите врача, если дышать труднее обычного, тошнит или рвёт, кашель с кровью, болит или отекла одна нога, сердце колотится или бьётся неровно. При новых симптомах или ухудшении обратитесь к врачу. Дым особенно опасен для детей, пожилых, беременных и людей с болезнями сердца, лёгких, хроническими болезнями почек или диабетом."
       },
       "support": [
         {
@@ -226,8 +300,8 @@
     },
     {
       "text": {
-        "en": "Outside, wear an approved, close-fitting respirator, for example N{mask}; if it does not fit, a well-fitting mask. No respirators or masks below {child} years. For a child, choose a size that covers the nose, goes under the chin and does not block the view.",
-        "ru": "На улице носите сертифицированный, плотно прилегающий респиратор, например N{mask}; если не прилегает — хорошо сидящую маску. Респираторы и маски не для детей младше {child} лет. Ребёнку подбирайте размер, который закрывает нос, заходит под подбородок и не мешает смотреть."
+        "en": "Use a snug approved respirator such as N{mask}. Cloth or surgical masks offer little protection from fine smoke. No masks or respirators below age {child} years. Check fit on children. If dizzy, short of breath or unwell, move to cleaner air, remove the respirator and seek medical help.",
+        "ru": "Используйте плотно прилегающий сертифицированный респиратор, например N{mask}. Тканевые и медицинские маски слабо защищают от мелких частиц дыма. До {child} лет нельзя ни маски, ни респираторы. У детей проверьте прилегание. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -241,8 +315,16 @@
         {
           "source": "wildfire",
           "passage": "Stay Safe During"
+        },
+        {
+          "source": "niosh",
+          "passage": "Masks and respirators for children"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Use a snug approved respirator such as N {mask}. Cloth or surgical masks offer little protection from fine smoke. No masks or respirators below age {child} years. Check fit on children. If dizzy, short of breath or unwell, move to cleaner air, remove the respirator and seek medical help.",
+        "ru": "Используйте плотно прилегающий сертифицированный респиратор, например эн {mask}. Тканевые и медицинские маски слабо защищают от мелких частиц дыма. До {child} лет нельзя ни маски, ни респираторы. У детей проверьте прилегание. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью."
+      }
     },
     {
       "text": {

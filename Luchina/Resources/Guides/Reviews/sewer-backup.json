@@ -1,0 +1,112 @@
+{
+  "content": "cd56d4ed3d293e65",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0d34374e6af1a9a9",
+      "findings": [
+        {
+          "text": "Step 2, high: Gas precautions cover smell only, omit other suspected leaks and do not prohibit reentry until cleared (cdcreenter, first reentry).",
+          "resolution": "Step 2 now covers every suspected gas leak and prohibits return until cleared, as CDC advises."
+        },
+        {
+          "text": "Step 3, high: Neither language explicitly instructs users to disconnect power when safely accessible from dry ground or obtain electrical clearance before restoring it (cdcreenter, first reentry).",
+          "resolution": "Step 3 now directs the reader to disconnect the main supply only if safe from dry ground. Otherwise an electrician must disconnect it and the system needs inspection before restart."
+        },
+        {
+          "text": "Step 4, high: Missing the gas-line safety check before attempting to clear a sewer blockage, where applicable (seattle, If you have a sewer backup, item 6).",
+          "resolution": "Step 4 now directs the reader to check gas line risks with the gas utility before anyone clears a buried sewer line. Seattle specifies this check for side sewers."
+        },
+        {
+          "text": "Step 6, high: Safe entry is undefined for damaged buildings. CDC requires a safety inspection before reentry (cdcreenter, first reentry).",
+          "resolution": "Step 6 now requires a safety inspection before entering a damaged building."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2ac872901e2bde4a",
+      "findings": [
+        {
+          "text": "Step 4, high: Making the gas utility check conditional could lead to clearing a buried sewer without checking for a gas line. Seattle, If you have a sewer backup, item 6, requires the call before attempting clearance.",
+          "resolution": "Step 4 now requires a gas line risk check before clearing a buried sewer. It identifies the call to the gas utility as a Seattle procedure, as stated in Seattle item 6."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4a11712d557852bc",
+      "findings": [
+        {
+          "text": "Step 3, high: Wet appliances without standing water or wet wiring can remain energized. CDC, Be aware of any electrical hazards, requires main power shutoff for wet electrical equipment or circuits, including those near water.",
+          "resolution": "Step 3 now covers wet appliances and wiring, including equipment near water and hazards after water recedes. It retains the dry access rule and electrician clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0bc25b4d54028042",
+      "findings": [
+        {
+          "text": "Step 3, high: Flooded fuel-burning heaters may remain supplied with fuel. Seattle, Avoid danger, directs shutting off fuel to furnaces, heaters and water heaters.",
+          "resolution": "Step 3 now directs the user to have a specialist shut off fuel to flooded heating equipment and water heaters, as Seattle advises. Steps 2 and 3 keep the user out of danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "760010e96f3b7aa5",
+      "findings": [
+        {
+          "text": "Step 2, high: Only wounds receive immediate washing instructions. The cleanup referral comes after several other steps, delaying decontamination of splashed eyes and exposed skin (CDC workers, Basic hygiene practices; San Joaquin, Preventing Skin & Wound Infection).",
+          "resolution": "Steps 2 and 3 now give the same immediate exposure care as the sewage spill guide, before electrical isolation or the plumbing call. CDC and San Joaquin County cover splashes in the eyes and washing exposed skin and wounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4df6caf287a1e72d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "654cba608f3813e2",
+      "findings": [
+        {
+          "text": "Step 4, high: Restart guidance omits disconnecting flooded appliances and checking their motors before reuse. These precautions appear only in the later cleanup referral. Seattle, Avoid danger, requires unplugging appliances and expert motor removal, drying and inspection.",
+          "resolution": "Step 4 now includes the Seattle precautions on professional disconnection before restoring power and motor inspection before reuse. This precedes any cleanup or laundry."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cd56d4ed3d293e65",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

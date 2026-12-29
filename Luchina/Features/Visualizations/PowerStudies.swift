@@ -88,6 +88,7 @@ extension SceneDrawing {
     }
 
     mutating func cableHeating(_ t: Float) {
+        contact(.zero, width: 1.7, depth: 1.2)
         let turn = simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
         for z: Float in [-0.47, 0.47] {
             cylinder([0, 0.92, z], radius: 0.86, height: 0.05, .slate, rotation: turn)
@@ -124,6 +125,7 @@ extension SceneDrawing {
     mutating func usableCharge(_ t: Float) {
         for i in 0 ... 1 {
             let x = Float(i) * 1.16 - 0.58
+            contact([x, 0, 0], width: 1, depth: 0.6)
             box([x, 0.9, 0], [0.86, 1.8, 0.4], .graphite, radius: 0.06)
             box([x, 1.86, 0], [0.32, 0.12, 0.28], .aluminum)
             for j in 0 ... 8 {
@@ -156,6 +158,7 @@ extension SceneDrawing {
     }
 
     mutating func coolerSeal(_ t: Float) {
+        contact(.zero, width: 1.4, depth: 1.1)
         box([0, 0.92, -0.44], [1.22, 1.84, 0.08], .aluminum)
         for x: Float in [-0.57, 0.57] { box([x, 0.92, 0], [0.08, 1.84, 0.9], .porcelain) }
         for i in 0 ... 4 {

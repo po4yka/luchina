@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "stuck-in-lift",
   "version": 2,
   "urgency": "soon",
@@ -8,23 +8,41 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "escape": {
-      "title": "Escape",
-      "publisher": "Fire Kills, UK Government",
-      "url": "https://firekills.campaign.gov.uk/escape/",
-      "region": "GB",
-      "published": "2026-03-25",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "lift": {
       "title": "Stuck in an Elevator? 3 Things You Must Know",
       "publisher": "Technical Safety BC",
       "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
       "region": "CA",
       "published": "2019-08-28",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cambridge": {
+      "title": "Elevator Rescues",
+      "publisher": "Cambridge Fire Department",
+      "url": "https://www.cambridgema.gov/cfd/news/detail?path=%2Fsitecore%2Fcontent%2Fhome%2Fcfd%2Fnews%2F2024%2F04%2Felevatorrescues",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     }
   },
   "values": {},
@@ -43,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a fire or medical emergency, call emergency services now. Say you are trapped in a lift and give the location. Otherwise press the alarm or call button. If there is no answer, call emergency services.",
-        "ru": "При пожаре или угрозе здоровью сразу вызовите экстренную службу. Скажите, что застряли в лифте, и укажите адрес. Иначе нажмите кнопку тревоги или вызова диспетчера. Нет ответа — вызовите экстренную службу."
+        "en": "Fire, smoke, rising water or a medical emergency? Call emergency services now. Say you are trapped in a lift and give the address and lift number if visible. Press the alarm or call button. Do not force the doors.",
+        "ru": "Пожар, дым, прибывает вода или кому-то плохо? Немедленно вызовите экстренные службы. Скажите, что застряли в лифте, назовите адрес и номер лифта, если виден. Нажмите кнопку тревоги или связи. Не раздвигайте двери."
       },
       "support": [
         {
@@ -53,23 +71,47 @@
         },
         {
           "source": "escape",
-          "passage": "Escape plan and what to do if there is a fire"
+          "passage": "Escaping through smoke"
+        },
+        {
+          "source": "cambridge",
+          "passage": "Calling for elevator rescue"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
         }
       ]
     },
     {
       "text": {
-        "en": "If you know of a fire in the building, call the emergency number at once, say you are in the lift and stay inside.",
-        "ru": "Если знаете о пожаре в здании, сразу звоните в экстренную службу, скажите, что вы в лифте, и оставайтесь внутри."
+        "en": "Report smoke or water entering the lift immediately. Keep low in smoke. Follow the dispatcher and rescuers. Do not climb out between floors.",
+        "ru": "Сразу сообщите, если в кабину попадает дым или вода. При дыме держитесь ниже. Следуйте указаниям диспетчера и спасателей. Не выбирайтесь между этажами."
       },
       "support": [
         {
           "source": "lift",
-          "passage": "Do Not Try to Escape on Your Own"
+          "passage": "Press the call button and do not try to escape"
         },
         {
           "source": "escape",
-          "passage": "If you’re older or have mobility issues"
+          "passage": "Escaping through smoke"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If nobody answers, call the emergency number.",
+        "ru": "Если никто не отвечает, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
         }
       ]
     },
@@ -99,17 +141,17 @@
     },
     {
       "text": {
-        "en": "Stay in the lift: it has ventilation. Breathe slowly and deeply.",
-        "ru": "Оставайтесь в кабине: в ней есть вентиляция. Дышите медленно и глубоко."
+        "en": "During an ordinary stop without smoke, fire or water, wait for trained help in the ventilated cabin. Report any change immediately.",
+        "ru": "При обычной остановке без дыма, огня и воды дождитесь специалистов в кабине. В ней есть вентиляция. Об изменениях сразу сообщайте диспетчеру."
       },
       "support": [
         {
           "source": "lift",
-          "passage": "Do Not Try to Escape on Your Own"
+          "passage": "Press the call button and do not try to escape"
         },
         {
-          "source": "lift",
-          "passage": "Take a Deep Breath"
+          "source": "ge",
+          "passage": "When and how to call"
         }
       ]
     },

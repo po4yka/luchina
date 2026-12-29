@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "id": "hail",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cloud.hail.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "skywarn": {
+      "title": "Skywarn Weather Spotter Training and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/media/hgx/BasicSkywarn_2024.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "thunder": {
+      "title": "During a Thunderstorm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/thunderstorm-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Large hail",
+    "ru": "Крупный град"
+  },
+  "scope": {
+    "en": "For a hail warning or falling hailstones.",
+    "ru": "При предупреждении о граде или когда град уже идёт."
+  },
+  "terms": {
+    "en": "hail hailstorm hailstones large hail glass",
+    "ru": "град крупный град градины побило стёкла градом"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before hail starts, get to the nearest sturdy shelter if there is time. On foot, enter a sturdy building now. Indoors, avoid windows and skylights. In a vehicle, stay inside while hail falls.",
+        "ru": "До начала града по возможности доберитесь до ближайшего прочного укрытия. Если вы пешком, сразу зайдите в прочное здание. Внутри отойдите от окон, в том числе в крыше. Если вы в машине и уже идёт град, оставайтесь в ней."
+      },
+      "support": [
+        {
+          "source": "thunder",
+          "passage": "At Your House and Outside"
+        },
+        {
+          "source": "skywarn",
+          "passage": "Hail Safety, Indoors"
+        },
+        {
+          "source": "skywarn",
+          "passage": "Hail safety, driving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not shelter under a tree or in a shed. If there is time indoors, close the curtains to contain broken glass.",
+        "ru": "Не прячьтесь под деревом или в сарае. В помещении, если есть время, закройте шторы, чтобы задержать осколки стекла."
+      },
+      "support": [
+        {
+          "source": "thunder",
+          "passage": "Outside"
+        },
+        {
+          "source": "skywarn",
+          "passage": "Hail Safety, Indoors"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If driving in hail, slow down. Pull off the road and stop where safe. Stay in the car while hail is falling.",
+        "ru": "Если град застал за рулём, сбавьте скорость. Съезжайте с дороги и остановитесь в безопасном месте. Пока идёт град, оставайтесь в машине."
+      },
+      "support": [
+        {
+          "source": "skywarn",
+          "passage": "Hail Safety, Driving"
+        },
+        {
+          "source": "thunder",
+          "passage": "In a Vehicle"
+        }
+      ],
+      "links": [
+        "lightning"
+      ]
+    },
+    {
+      "text": {
+        "en": "In a stopped car, turn away from the glass. Cover yourself with a coat or blanket to protect against shards.",
+        "ru": "В остановившейся машине отвернитесь от стёкол. Укройтесь курткой или одеялом для защиты от осколков."
+      },
+      "support": [
+        {
+          "source": "skywarn",
+          "passage": "Hail Safety, Driving"
+        }
+      ]
+    }
+  ]
+}

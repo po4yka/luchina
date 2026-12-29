@@ -1,0 +1,242 @@
+{
+  "content": "655079ffd0d153fc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cbad4de39b98c7c",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (response): Moving quickly as far away as possible is deferred until the last step. Someone who exits may remain near the release while calling or attempting decontamination.",
+          "resolution": "Step 1 now includes the immediate move away from the building in CDC Get away."
+        },
+        {
+          "text": "Steps 1 and 4 (city, response): The card gives no clear escape instruction for someone near the release who is unsure whether exposure occurred. Raleigh advises leaving by an uncontaminated route if possible, while CDC distinguishes confirmed non-exposure.",
+          "resolution": "Step 1 includes those near the release even if exposure is uncertain. Step 5 covers those in unaffected areas, consistent with Raleigh and CDC."
+        },
+        {
+          "text": "Step 2 (dispatch, location): Requiring a call from safety can delay rescue for someone trapped without a safe location. Tell trapped callers to call immediately from the safest position available and give their exact room and callback number.",
+          "resolution": "Step 2 now tells trapped callers to call at once from the safest place available and give rescuers the location and callback number."
+        },
+        {
+          "text": "Step 3 (eye, acid, clean): Both languages omit the minimum 20-minute eye rinse, continued irrigation while awaiting help for strong chemicals, and about one hour of running water for chemical burns. The card referral must not interrupt first aid.",
+          "resolution": "Steps 3 and 4 now give the NHS eye and burn rinse times, continued rinsing for strong chemicals and uninterrupted care."
+        },
+        {
+          "text": "Step 3 (clean, acid): The clothing instruction omits protective gloves where available, cutting off overhead garments, removing contact lenses and isolating contaminated items.",
+          "resolution": "Steps 3 and 4 now cover gloves, lenses, garments that pass over the head and separating items. The linked guide gives the complete CDC cleanup sequence."
+        },
+        {
+          "text": "Step 5 (shelter): The trapped-person instructions omit shutting off fans, air conditioning and forced-air heating where safely possible. Sealing gaps alone leaves potential air circulation routes.",
+          "resolution": "Step 6 now includes stopping fans, air conditioning and forced-air heating if safe, from the CDC shelter instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b0d83069b8c31625",
+      "findings": [
+        {
+          "text": "Step 3 [clean, eye]: Both languages give a duration only for splashes. For burning eyes or impaired vision after fumes without a splash, the CDC specifies 10–15 minutes of flushing and no eye drops.",
+          "resolution": "Step 3 now specifies the CDC rinse time for symptoms from fumes alone and excludes eye drops, separate from direct eye contact."
+        },
+        {
+          "text": "Step 4 [clean, response]: Both languages omit immediate washing of contaminated but unburned skin and hair. The instruction to rinse burns alone can leave other chemicals on the body.",
+          "resolution": "Step 4 now calls for immediate washing of other skin and hair with mild soap and water. The NHS water-only instruction still applies to a burn."
+        },
+        {
+          "text": "Steps 1 and 6 [city, shelter]: For a trapped person, stopping ventilation and sealing the room appear only after potentially prolonged rinsing instructions. This can delay protection from continuing exposure.",
+          "resolution": "Step 1 now includes shelter, closing the door, safe shutdown of air systems and sealing gaps before the first-aid detail, following Raleigh and CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4a1a6c853f1eb193",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (chlorine): For confirmed indoor chlorine exposure when escape is impossible, the generic shelter instructions omit the direction to reach the highest safely accessible ground. A low shelter can increase exposure.",
+          "resolution": "Step 1 now gives the CDC safe height choice for confirmed chlorine and the opposite choice for confirmed ammonia when trapped. It specifies no floor for an unknown gas."
+        },
+        {
+          "text": "Steps 3–4 (clean, response, acid): Both languages can lead users to finish 20 minutes or more of eye rinsing before removing contaminated clothing and washing skin. Instruct them to start decontamination concurrently if possible, without interrupting eye rinsing.",
+          "resolution": "Step 3 now makes simultaneous removal and washing explicit where possible, without stopping the eye rinse. This preserves prompt cleanup and the NHS irrigation advice."
+        },
+        {
+          "text": "Step 4 (clean, city, chlorine): Simply setting contaminated items aside can expose others. Specify safe containment or, for chlorine when responders are available, leaving the items for responders, reporting their location and moving away.",
+          "resolution": "Step 5 now distinguishes the CDC chlorine exception from protected double bagging. Others stay away and washing must not wait."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4a1a6c853f1eb193",
+      "findings": [
+        {
+          "text": "Step 3 (eye, clean): Same issues as chemical-release Step 3—neither source limits the 10–15 minute eye rinse to 'fumes alone' (risking under-rinsing gas, vapor, or mist exposures), vision changes are not flagged as needing immediate emergency care (eye), and Russian 'едкое' ('caustic/corrosive') is narrower than English 'strong chemicals'. Add eye's rinse-safety details (not hot/cool or lukewarm water, gentle flow, hold the eye open) and warn not to put contact lenses back in. Reorder and clarify 'Remove contaminated glasses and lenses. Wash your hands. Do not interrupt rinsing.', which conflicts for a lone person and risks touching eyes with unwashed contaminated hands.",
+          "resolution": "The guide now gives the CDC range for burning or abnormal vision and the longer NHS minimum if a chemical entered the eye. It drops the restriction to fumes. It adds emergency help for vision changes and retains continued rinsing for a strong chemical. The guide now includes gentle flow, open eyes, clean hands and no lens reuse. Simultaneous cleanup is conditional on uninterrupted irrigation."
+        },
+        {
+          "text": "Step 4 (acid, clean, chlorine): Same gaps as chemical-release Step 4—omits the fallback when overhead clothes cannot be cut off (close eyes and mouth, hold breath); lukewarm water, not scrubbing, and keeping runoff out of eyes, nose, and mouth when washing skin and hair; warning not to apply creams or other chemicals to burns and that burns need hospital treatment; and isolating/double-bagging contaminated items (or leaving them for responders for chlorine) and keeping them out of regular trash instead of only 'Set dirty items aside'.",
+          "resolution": "The next steps now cover protective removal, the overhead fallback, washing without scrubbing or face runoff, water alone and hospital care for burns, and CDC containment and disposal. The linked guide covers the full cleanup sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b1a555a537667c0",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (chlorine, ammonia): Both languages limit immediate evacuation to people exposed or near the release. For confirmed indoor chlorine or ammonia, the sources instruct occupants to leave the building if they can escape safely.",
+          "resolution": "Added the specific CDC instruction to leave by a safe route for an indoor chlorine or ammonia release, even if no exposure is known."
+        },
+        {
+          "text": "Step 3 (acid, chlorine): Both languages tell users to remove clothing and wash skin in parallel with eye rinsing before warning them to thaw frozen clothing and brush off dry chemicals first.",
+          "resolution": "Step three now directs the reader to follow the next step in parallel. Step four gives the chlorine and dry chemical precautions before removal and washing."
+        },
+        {
+          "text": "Steps 3–5 (response, clean): Neither language gives the immediate fallback of wiping off chemicals when undressing and showering are impossible, potentially prolonging exposure.",
+          "resolution": "Added the CDC fallback for people who cannot shower. Blot liquid gently and do not rub."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f1504177ebdf0fde",
+      "findings": [
+        {
+          "text": "Step 1 (chlorine, ammonia): For indoor releases from household cleaners, the card omits opening windows and doors to admit fresh air when safe to do so before leaving.",
+          "resolution": "The CDC advice to ventilate applies only to household cleaners that release chlorine or ammonia. Added that condition and kept the safe exit first."
+        },
+        {
+          "text": "Steps 4–5 (response, clean, acid): Putting the hour-long burn rinse before washing other contaminated skin and hair can delay decontamination. Wash other areas immediately while continuing the burn rinse if possible.",
+          "resolution": "Step four now says to wash the other exposed areas while rinsing burns where possible. Step five explains how to keep soap off burns."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf2eaaed9533a3d2",
+      "findings": [
+        {
+          "text": "Step 3 (clean, chlorine): For eye irritation from fumes alone, flushing before removing contaminated clothing and washing skin reverses the recommended order and can delay decontamination by 10–15 minutes.",
+          "resolution": "Separated direct eye contamination from irritation by fumes. For fumes alone the CDC sequence starts with undressing and washing. If undressing is impossible it skips to lens removal and eye flushing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f4aa3100388b8f5f",
+      "findings": [
+        {
+          "text": "Step 4 (acid): Both languages instruct users to brush off dry chemicals before removing contaminated clothing. The source removes clothing first to prevent further skin contamination.",
+          "resolution": "Followed the NHS order for dry chemicals. Remove clothing, carefully brush dry material off skin, then rinse."
+        },
+        {
+          "text": "Step 4 (clean): Both languages restrict blotting liquid to people who cannot undress and shower. The source directs everyone to blot contaminated skin and hair before undressing.",
+          "resolution": "The CDC liquid blotting step now precedes undressing. It applies even if a shower is available."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee586b9a6df6053a",
+      "findings": [
+        {
+          "text": "Step 3 (clean, chlorine): Both languages explicitly direct contact lens removal only when undressing is impossible. People who can undress also need to remove contaminated lenses before flushing eyes after fume exposure.",
+          "resolution": "The instruction to remove contact lenses with clean hands now applies whether or not the person can undress. Direct splashes still require immediate rinsing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ad2dc4694316bbc6",
+      "findings": [
+        {
+          "text": "Steps 3–4 (clean, acid, eye): The sequence can delay skin decontamination for at least 20 minutes or until help arrives during eye irrigation. Start skin decontamination concurrently when possible.",
+          "resolution": "Step three tells the reader to start cleaning exposed skin immediately, during eye rinsing if possible."
+        },
+        {
+          "text": "Step 5 (clean): Both languages omit the minimum 2–3-minute wash duration, risking incomplete chemical removal.",
+          "resolution": "Added the wash duration from CDC to step five and its value table."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a836d15ddaab07d9",
+      "findings": [
+        {
+          "text": "Step 4 (chlorine, city): Remove contaminated jewellery and accessories as well as clothing. Leaving them against the skin can prolong exposure.",
+          "resolution": "Step four now includes jewellery and accessories, as in the CDC chlorine instructions."
+        },
+        {
+          "text": "Step 5 (clean, chlorine): After washing, dry the body and put on clean clothes to remove residual chemicals and prevent hypothermia.",
+          "resolution": "Step five now includes drying and changing into clean clothes after washing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "611b524b3cf96ac4",
+      "findings": [
+        {
+          "text": "Step 2 (poison): Both languages require exposure rather than suspected exposure, potentially delaying emergency help after possible inhalation or contact.",
+          "resolution": "Step two includes suspected exposure, as in the poisoning source."
+        },
+        {
+          "text": "Step 4 (clean, chlorine): Both languages instruct users to remove contaminated clothing only. Remove as many layers as possible, since contamination may not be apparent.",
+          "resolution": "Step four now calls for removal of as many layers as possible even when they look clean."
+        },
+        {
+          "text": "Step 5 (clean): Both languages defer bagging contaminated clothing until after washing and dressing, risking recontamination. Bag removed clothing before washing, except when chlorine responders will handle it.",
+          "resolution": "Step four separates dirty items immediately, before washing, and keeps the chlorine responder exception. Urgent rinsing must not wait for bagging."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "655079ffd0d153fc",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

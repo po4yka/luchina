@@ -756,7 +756,7 @@ extension SceneDrawing {
             d.box(desk + [0, 0.337, 0], [1.816, 0.076, 0.551], .sand, radius: 0.035)
             d.box(desk + [-0.497, 0.518, 0], [0.53, 0.324, 0.051], .ink, radius: 0.024)
             d.box(desk + [-0.497, 0.52, 0.027], [0.473, 0.251, 0.013], .sky)
-            d.carePhone([1.096, 0, 0.021], scale: 1.053, progress: phase(t, 0.033, 0.569))
+            d.carePhone([1.096, 0, 0.021], scale: 1.053, progress: phase(t, 0, 0.569))
             let span = 0.027 + 0.657 * phase(t, 0, 0.382)
             d.rod([-0.031, 0.421, 0.225], [-0.031 + span, 0.421, 0.225], radius: 0.028, .gold)
             d.ball([-0.031 + span, 0.421, 0.225], V3(repeating: 0.119), .amber)

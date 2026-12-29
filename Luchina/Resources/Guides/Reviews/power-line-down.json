@@ -1,5 +1,5 @@
 {
-  "content": "531708981dda1feb",
+  "content": "d98bf11dd0eb233c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 2, both, low: The card uses 10 metres for someone already near a fallen line on foot. Seattle City Light gives a minimum of 20 feet for this situation, while BC Hydro supports the more conservative 10-metre clearance. Seattle City Light says at least 20 feet away, BC Hydro says 10 metres. The card keeps the longer BC Hydro distance.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: The Russian condition and the shuffle technique were unclear.",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 2, both, low: The card extends the shuffling distance for someone already near a fallen line from Seattle City Light's minimum of 20 feet to 33 feet. BC Hydro supports the greater distance as a general safety perimeter and explicitly requires shuffling that far after leaving a vehicle. Seattle City Light says at least 20 feet, BC Hydro says 10 metres.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 3, en, medium: “Do not enter water” may be understood as an instruction for pedestrians only. The CDC explicitly warns against driving through standing water containing downed lines, and the Russian version makes this clear.",
@@ -188,7 +188,7 @@
         },
         {
           "text": "Step 6, both, medium: The card gives general permission to drive away safely when a line is on the car. Seattle City Light says to stay inside and call, the CDC describes continuing to drive when the line falls while driving, and BC Hydro gives the drive-away instruction under pole contact. The card does not distinguish a stationary car with a fallen line from these cases. Seattle City Light says stay inside and call, BC Hydro and CDC allow driving away.",
-          "resolution": "Follow BC Hydro. Driving clear requires a safe route, no injury and no obstruction. Otherwise stay inside except for immediate danger."
+          "resolution": "Step 6 now distinguishes an already moving car from a stopped, damaged or blocked one. CDC addresses a line falling while driving. Seattle advises staying inside. BC Hydro limits driving to a safe route and an uninjured driver."
         },
         {
           "text": "Step 6, 10, both, 2 low: The distance from both the car and the line.",
@@ -237,7 +237,7 @@
       "findings": [
         {
           "text": "Step 2, both, low: The card applies the 10-metre distance to shuffling away on foot. Seattle specifies at least 20 feet for this situation, while BC Hydro gives the larger 10-metre general exclusion distance. The card adopts the more conservative limit. Seattle City Light says at least 20 feet, BC Hydro says 10 metres.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 5, both, high: The card says to stay away from a person who received a shock but omits the explicit minimum distance of 10 metres (33 feet) from that person. Step 1 gives distances from the line and certain vehicles only.",
@@ -259,85 +259,11 @@
     },
     {
       "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
+      "model": "GPT-6",
       "version": 2,
       "date": "2026-12-29",
-      "content": "afd367021ed88686",
-      "findings": [
-        {
-          "text": "Шаг 1, высокий. Указание отойти на 10 метров без предупреждения о способе движения допускает обычную ходьбу, запрещённую Seattle City Light.",
-          "resolution": null
-        },
-        {
-          "text": "Шаги 1, 4–5, высокий. BC Hydro требует дистанции 10 метров также от аварийной машины и пострадавшего без видимого контакта с проводом.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 2, средний. «Уже ближе» без точки отсчёта непонятно отдельно. Укажите расстояние до провода и связанных с ним объектов.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 3, высокий. Пропущено предупреждение BC Hydro считать повреждённый провод действующим даже без искр, дыма или гудения.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 4, критический. «Как описано ниже» недоступно при отдельном открытии. BC Hydro требует выпрыгнуть, одновременно не касаясь машины и земли.",
-          "resolution": "Steps four and six to nine now keep the BC Hydro exit condition beside each instruction and explain the jump and landing to witnesses."
-        },
-        {
-          "text": "Шаг 5, высокий. После подтверждения безопасности отсутствует переход к первой помощи при электротравме, которую прямо предусматривает BC Hydro.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 6, высокий. Не указано, откуда отсчитывать 10 метров. BC Hydro требует отъехать от источника электричества.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 6, средний. После успешного отъезда отсутствует вызов электросетевой компании, предусмотренный CDC наряду с экстренными службами.",
-          "resolution": null
-        },
-        {
-          "text": "Шаги 6–7, критический. Безусловное требование оставаться внутри пропускает исключение BC Hydro для пожара или другой непосредственной угрозы.",
-          "resolution": "Steps four and six to nine now keep the BC Hydro exit condition beside each instruction and explain the jump and landing to witnesses."
-        },
-        {
-          "text": "Шаг 7, высокий. Не указан предел ожидания. BC Hydro требует оставаться внутри до прибытия помощи.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 9, критический. При отдельном открытии команда выпрыгнуть не ограничена непосредственной угрозой, как требует BC Hydro.",
-          "resolution": "Steps four and six to nine now keep the BC Hydro exit condition beside each instruction and explain the jump and landing to witnesses."
-        },
-        {
-          "text": "Шаг 9, высокий. Запрет касаться машины только при приземлении уже требования BC Hydro исключить одновременный контакт одежды или тела с землёй.",
-          "resolution": null
-        },
-        {
-          "text": "Шаг 9, высокий. Пропущено предупреждение BC Hydro не оступиться при приземлении и сразу продолжать движение сомкнутыми ступнями.",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "36d1c7d3c9633437",
-      "findings": [
-        {
-          "text": "Step 4 (line): The witness branch shifts to direct jumping instructions without clearly identifying occupants as the intended actors, particularly in Russian.",
-          "resolution": "The witness tells the occupants what to do. The last shuffle is conditional on an emergency jump. See BC Hydro instructions for occupants and witnesses."
-        },
-        {
-          "text": "Steps 6–7 (line): The vehicle branch directs occupants to call and wait despite immediate danger, without explicitly routing them to the emergency exit sequence.",
-          "resolution": null
-        },
-        {
-          "text": "Steps 9–10 (line): The unconditional shuffle instruction follows a conditional stay-inside instruction. Specify that shuffling applies only after an unavoidable emergency exit.",
-          "resolution": "The witness tells the occupants what to do. The last shuffle is conditional on an emergency jump. See BC Hydro instructions for occupants and witnesses."
-        }
-      ]
+      "content": "d98bf11dd0eb233c",
+      "findings": []
     }
   ],
   "decision": null

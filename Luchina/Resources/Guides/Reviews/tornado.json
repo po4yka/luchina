@@ -1,0 +1,78 @@
+{
+  "content": "177e9876c1908dfc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bdf5ed69316e9105",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: The small interior room recommendation borrows hurricane guidance but omits its lowest-level condition. The supplied tornado passage does not specify a floor. Medium, step 1, EN/RU: The absolute basement restriction lacks direct support. The flood source addresses actual flooding and electrical hazards, without requiring certainty that a basement cannot flood. Medium, step 2, EN/RU: The list of unsafe shelters omits storage facilities, which the tornado source explicitly identifies as unsafe. Medium, step 3, EN/RU: The vehicle instructions omit the source's alternative of leaving the vehicle for a low-lying area when shelter is unreachable. The source does not address concurrent flooding. Medium, step 4, EN/RU: Following the tornado plan omits the explicit instruction to proceed quickly and calmly to the designated tornado shelter.",
+          "resolution": "NWS specifies an interior shelter on the lowest safe floor, leaving mobile homes for sturdy shelter, avoiding large rooms, and head protection if trapped in a car. The text distinguishes the flood risk before using a basement."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8fac69e8e2fb49b0",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: No last-resort instructions when indoor shelter is unreachable. NWS advises getting low in a low spot and covering the head. High, step 2, EN/RU: Mobile-home occupants are not explicitly told to leave for a nearby stronger building. The instruction addresses people already outside. Medium, step 1, EN/RU: Omits NWS advice to shield the body with blankets, pillows or cushions against flying debris. Medium, step 1, EN/RU: The absolute basement flood-risk restriction lacks direct support. The flood source addresses rising water and electrical hazards.",
+          "resolution": "NWS specifies an interior shelter on the lowest safe floor, leaving mobile homes for sturdy shelter, avoiding large rooms, and head protection if trapped in a car. The text distinguishes the flood risk before using a basement."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "177e9876c1908dfc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91334e6a43174b2a",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU, tornado): Restore the condition that people in tents, sheds or mobile homes should move to a sturdy building if time permits. The unconditional instruction to leave immediately could send them outside as the tornado strikes.",
+          "resolution": "Added the time condition for reaching a sturdy building."
+        },
+        {
+          "text": "Step 3 (EN/RU, tornado): Include the alternative of leaving the vehicle for a low-lying ditch or ravine when sturdy shelter is unreachable. The card gives only the in-car fallback. In English, also clarify the condition as 'If you cannot reach shelter and choose to stay in the car'.",
+          "resolution": "Included the low-ground option with traffic and flood exclusions. The NWS gives it as an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d4b080973cb69de",
+      "findings": [
+        {
+          "text": "Step 3 (tornado): Russian «идите туда» suggests leaving the vehicle and walking. Specify driving to the nearest safe shelter when reachable, as recommended by the source.",
+          "resolution": "Russian and English now specify driving to reachable safe shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ce12b2654deda8c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

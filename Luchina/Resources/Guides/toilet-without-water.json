@@ -6,15 +6,24 @@
   "medical": true,
   "symbol": "toilet.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "dohtoilet": {
-      "title": "Toilet Use During an Emergency",
-      "publisher": "Washington State Department of Health",
-      "url": "https://doh.wa.gov/node/5926",
+    "seattle": {
+      "title": "Side Sewer Backups",
+      "publisher": "Seattle Public Utilities",
+      "url": "https://seattle.gov/utilities/your-services/sewer-and-drainage/side-sewers/backups",
       "region": "US",
-      "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "portland": {
+      "title": "What to Do After a Sewer Backup",
+      "publisher": "City of Portland",
+      "url": "https://www.portland.gov/bes/sewer-backups",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "beready_water": {
@@ -23,134 +32,188 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "cdcfindwater": {
-      "title": "How to Find Clean Water in an Emergency",
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
       "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
       "region": "US",
-      "published": "2025-06-25",
-      "checked": "2026-12-26",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "dohtoilet": {
+      "title": "Toilet Use During an Emergency",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/community-and-environment/wastewater-management/toilet-use-during-emergencies",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "kctoilet": {
       "title": "How to create an emergency toilet",
       "publisher": "King County, Washington",
       "url": "https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
       "region": "US",
-      "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandemerg",
+      "quote": "Wash your hands with soap and water for at least 20 seconds"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "cdchandemerg",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    }
+  },
   "title": {
     "en": "Toilet without running water",
     "ru": "Туалет без воды"
   },
   "scope": {
-    "en": "For a toilet that does not flush, when there is no water or the sewerage does not work.",
-    "ru": "Когда унитаз не смывает: нет воды или не работает канализация."
+    "en": "When the water is off or a toilet will not flush.",
+    "ru": "Если отключили воду или унитаз не смывает."
   },
   "terms": {
-    "en": "toilet flush sewer no water bucket bag waste",
-    "ru": "туалет унитаз не смывает канализация ведро пакет отходы нет воды"
+    "en": "toilet flush sewer no water bucket bag waste blocked",
+    "ru": "туалет унитаз не смывает канализация ведро пакет отходы нет воды засор"
   },
   "steps": [
     {
       "text": {
-        "en": "If a toilet at a neighbour, a friend or in a public place works, use it.",
-        "ru": "Если работает туалет у соседей, друзей или в общественном месте, пользуйтесь им."
+        "en": "If a drain is blocked, sewage backs up, the toilet overflows or you are unsure, stop using drains. Do not flush. Avoid sewage. Keep children and pets away. Never use electrical equipment in standing water. Call a plumber.",
+        "ru": "При засоре, обратном токе стоков, переполнении унитаза или сомнениях прекратите слив. Не смывайте. Не касайтесь стоков. Не подпускайте детей и животных. Не пользуйтесь электроприборами, стоя в воде. Вызовите сантехника."
       },
       "support": [
         {
-          "source": "dohtoilet",
-          "passage": "Option 1"
+          "source": "seattle",
+          "passage": "If you have a sewer backup, Protect your home"
+        },
+        {
+          "source": "portland",
+          "passage": "Step 1: Call a Plumber"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect your family"
+        },
+        {
+          "source": "seattle",
+          "passage": "Avoid danger"
         }
+      ],
+      "links": [
+        "sewer-backup"
       ]
     },
     {
       "text": {
-        "en": "If only the water is off and the sewerage works, you can flush with water that is not safe to drink, for example rainwater.",
-        "ru": "Если нет только воды, а канализация работает, смывать можно водой, которую нельзя пить, например дождевой."
+        "en": "Only if the water supply alone is off and drains work, use collected rainwater to flush if local rules allow. Never drink it. It can carry germs.",
+        "ru": "Если отключили только воду и канализация исправна, для смыва можно взять собранную дождевую воду, если это разрешено. Не пейте её. В ней могут быть микробы."
       },
       "support": [
         {
           "source": "beready_water",
           "passage": "Actions to take to prepare for water outages"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "seattle",
+          "passage": "If you have a sewer backup, Protect your home"
         }
       ]
     },
     {
       "text": {
-        "en": "If the sewerage does not work or you have nothing to flush with, close the water valve of the toilet. If you want to keep the water in the tank, take it out now, but leave enough for one flush. Then flush the last water out of the bowl. Drink the water from the tank only if it is clear, no toilet cleaner was in the tank and there is no warning about the tap water.",
-        "ru": "Если канализация не работает или смывать нечем, перекройте подачу воды к унитазу. Если хотите сохранить воду из бачка, наберите её сейчас, но оставьте на один смыв. Потом спустите остаток воды из чаши. Пейте воду из бачка, только если она прозрачная, в бачок не клали чистящее средство и нет предупреждения о воде из-под крана."
+        "en": "If you cannot flush safely, use a working toilet elsewhere. If none is available, make a separate temporary toilet.",
+        "ru": "Если безопасно смыть нельзя, найдите работающий туалет в другом месте. Если его нет, устройте отдельный временный туалет."
       },
       "support": [
         {
           "source": "dohtoilet",
-          "passage": "Option 2"
-        },
-        {
-          "source": "cdcfindwater",
-          "passage": "Inside the home"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Put a strong rubbish bag inside another one and line the bowl with them under the seat. You can also line a bucket and put a toilet seat on it.",
-        "ru": "Вложите один прочный мусорный пакет в другой и застелите ими чашу под сиденьем. Вместо унитаза подойдёт ведро с такими же пакетами: сверху положите сиденье."
-      },
-      "support": [
-        {
-          "source": "dohtoilet",
-          "passage": "Option 2"
-        },
-        {
-          "source": "dohtoilet",
-          "passage": "Option 3"
+          "passage": "Option 1"
         },
         {
           "source": "kctoilet",
-          "passage": "Line a waste container"
+          "passage": "How to convert a flush toilet or make an emergency toilet from a pail"
         }
       ]
     },
     {
       "text": {
-        "en": "Pour cat litter, sawdust or peat into the inner bag. It absorbs liquid and reduces the smell.",
-        "ru": "Насыпьте во внутренний пакет кошачий наполнитель, опилки или торф. Они впитывают жидкость и уменьшают запах."
+        "en": "Put a strong rubbish bag inside another strong bag. Line a bucket with both bags. Fit a toilet seat and a cover.",
+        "ru": "Вложите прочный мусорный пакет в другой такой же пакет. Застелите ими ведро. Установите сиденье и крышку."
       },
       "support": [
         {
+          "source": "kctoilet",
+          "passage": "Line a waste container"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "When creating an emergency toilet"
+        },
+        {
           "source": "dohtoilet",
           "passage": "Option 2"
-        },
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put cat litter or sawdust into the inner bag to absorb liquid. Keep the toilet away from food and drinking water.",
+        "ru": "Насыпьте во внутренний пакет кошачий наполнитель или опилки, чтобы впитать жидкость. Поставьте туалет подальше от еды и питьевой воды."
+      },
+      "support": [
         {
           "source": "kctoilet",
           "passage": "Add absorbent material"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "When creating an emergency toilet"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the lid closed and the toilet away from food. Stay with small children when they use it.",
-        "ru": "Держите крышку закрытой. Устройте туалет подальше от еды. Не оставляйте в нём маленьких детей одних."
+        "en": "Keep the lid closed between uses. Stay with small children when they use the toilet. Set up a handwashing station nearby.",
+        "ru": "После каждого использования закрывайте крышку. Не оставляйте маленьких детей в туалете одних. Устройте рядом место для мытья рук."
       },
       "support": [
         {
           "source": "kctoilet",
-          "passage": "When creating an emergency toilet, it is always important to:"
+          "passage": "When creating an emergency toilet"
         }
       ]
     },
     {
       "text": {
-        "en": "Tie the inner bag when it is full, and always at the end of the day. Then put in a new one. Keep the bags where children and animals cannot reach them.",
-        "ru": "Завязывайте внутренний пакет, когда он наполнится, и обязательно в конце дня. Затем вложите новый. Держите пакеты там, где до них не доберутся дети и животные."
+        "en": "Tie the inner bag when full and at the end of each day. Fit a new inner bag and add fresh litter or sawdust. Keep used bags away from children and animals.",
+        "ru": "Завяжите внутренний пакет, когда он наполнится, и обязательно в конце дня. Вложите новый пакет и насыпьте свежий наполнитель или опилки. Храните использованные пакеты подальше от детей и животных."
       },
       "support": [
         {
@@ -165,26 +228,45 @@
     },
     {
       "text": {
-        "en": "Wash your hands with soap and water each time. If there is no water, use wet wipes and hand sanitizer.",
-        "ru": "Каждый раз мойте руки с мылом. Если воды нет, возьмите влажные салфетки и антисептик для рук."
+        "en": "After toilet use or handling or storing waste bags, scrub hands with soap for at least {wash} seconds. Rinse with safe running water. Without water, use wipes and then sanitizer with at least {alcohol}% alcohol. It works less well on dirty hands. Wash as soon as possible.",
+        "ru": "После туалета, смены пакета или его переноса на хранение трите руки с мылом не меньше {wash} секунд. Смойте под струёй безопасной воды. Без воды используйте салфетки, затем антисептик с содержанием спирта от {alcohol}%. На грязных руках он действует хуже. При первой возможности вымойте руки."
       },
       "support": [
         {
           "source": "dohtoilet",
           "passage": "Option 2"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
         }
-      ]
+      ],
+      "links": [
+        "handwashing-station"
+      ],
+      "timer": "wash",
+      "timerEnd": {
+        "en": "Rinse your hands with safe running water.",
+        "ru": "Смойте мыло под струёй безопасной воды."
+      },
+      "speech": {
+        "en": "After toilet use or handling or storing waste bags, scrub hands with soap for at least {wash} seconds. Rinse with safe running water. Without water, use wipes and then sanitizer with at least {alcohol} percent alcohol. It works less well on dirty hands. Wash as soon as possible.",
+        "ru": "После туалета, смены пакета или его переноса на хранение трите руки с мылом не меньше {wash} секунд. Смойте под струёй безопасной воды. Без воды используйте салфетки, затем антисептик с содержанием спирта от {alcohol} процентов. На грязных руках он действует хуже. При первой возможности вымойте руки."
+      }
     },
     {
       "text": {
-        "en": "Ask local officials where to take the bags. Put them into ordinary rubbish only if officials allow it.",
-        "ru": "Узнайте у местных властей, куда сдавать пакеты. Выбрасывайте их с обычным мусором, только если это разрешили."
+        "en": "Ask local officials where to take the sealed bags. Put them in household rubbish only if officials announce that this is allowed during the emergency.",
+        "ru": "Спросите у местных властей, куда сдать завязанные пакеты. Выбрасывайте их с бытовым мусором, только если власти объявили, что на время аварии это разрешено."
       },
       "support": [
         {
           "source": "kctoilet",
           "passage": "Disposal"
         }
+      ],
+      "links": [
+        "waste-storage"
       ]
     }
   ]

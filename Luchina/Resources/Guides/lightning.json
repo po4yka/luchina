@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cloud.bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nwslightsafe": {
       "title": "Lightning Safety",
@@ -35,15 +35,6 @@
       "checked": "2026-12-27",
       "license": "US public domain"
     },
-    "ltgmyth": {
-      "title": "Lightning Myths",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/safety/lightning-myths",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
@@ -51,6 +42,33 @@
       "region": "GB",
       "published": "2025-10-27",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "strike": {
+      "title": "Safety Guidelines: Lightning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/lightning/safety/",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -60,6 +78,18 @@
       "unit": "minute",
       "source": "nwslight",
       "quote": "wait 30 minutes after the last rumble of thunder"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "shore": {
+      "amount": 100,
+      "unit": "yard",
+      "source": "strike",
+      "quote": "at least 100 yards away from shore"
     }
   },
   "title": {
@@ -77,8 +107,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you hear thunder or see lightning, go at once into a building with electricity and water pipes, or into a car with a metal roof, and close the windows. No place outdoors is safe. A tent, an open shelter and a small shed do not protect you.",
-        "ru": "Если слышите гром или видите молнию, сразу идите в здание с электричеством и водопроводом или в машину с металлической крышей и закройте окна. На улице безопасных мест нет. Палатка, навес и небольшой сарай не защищают."
+        "en": "Thunder or lightning? Get inside now. Choose a building with wiring and plumbing or a metal-roofed car with the windows closed. Nowhere outdoors is safe. Tents, open shelters and small sheds do not protect you.",
+        "ru": "Гремит гром или сверкает молния? Сразу укройтесь в здании с проводкой и водопроводом или в машине с металлической крышей и закрытыми окнами. На улице безопасных мест нет. Палатка, навес и небольшой сарай не защищают."
       },
       "support": [
         {
@@ -97,26 +127,80 @@
           "source": "nwslight",
           "passage": "you see bright flashes in the sky. What should you do? Get everyone into vehicles or the restrooms"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "No shelter",
+            "ru": "Нет укрытия"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "In a boat",
+            "ru": "На лодке"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Indoors",
+            "ru": "В помещении"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "When can I go out?",
+            "ru": "Когда можно выйти?"
+          }
+        }
+      ],
+      "links": [
+        "lightning-strike"
       ]
     },
     {
       "text": {
-        "en": "If lightning hit a person, call the emergency number. You can touch the person: the body does not hold electricity. Lightning can strike again: move with the person to a safe place as soon as you can. If the person does not respond and does not breathe normally, do not delay CPR: use the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Если молния ударила в человека, звоните в экстренную службу. К нему можно прикасаться: тело не накапливает электричество. Молния может ударить снова: как можно скорее переберитесь с ним в безопасное место. Если он не реагирует и не дышит нормально, не откладывайте СЛР: откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "Someone struck? Call emergency services. Touch is safe. Move only if still exposed, safe to do so and no bleeding or fracture is suspected. When safe, check response. Unresponsive? Open the airway and check breathing. Gasps are abnormal. Without normal breathing start CPR now. For an adult start compressions immediately. Add rescue breaths if trained. Otherwise continue compressions. For children and infants attempt {first-breaths} initial breaths if able, then immediately start compressions unless the child shows clear signs of life. If unable to give breaths and no signs of life, start compressions immediately. If a child coughs or moves without normal breathing, continue rescue breaths. If signs of life cease, restart compressions immediately. Use an AED as soon as available and follow its instructions. With normal breathing keep the airway open and monitor breathing. Follow the dispatcher. See the card “Person struck by lightning”.",
+        "ru": "Молния ударила в человека? Вызовите экстренную помощь. Касаться можно. Переносите только при угрозе, если это безопасно, нет кровотечения и подозрения на перелом. Как только безопасно, проверьте реакцию. Нет реакции? Откройте дыхательные пути и проверьте дыхание. Судорожные вдохи не норма. Без нормального дыхания сразу начните СЛР. У взрослого сразу начинайте нажатия на грудную клетку. Если обучены, чередуйте их с искусственными вдохами. Иначе продолжайте нажатия. Ребёнку или младенцу по возможности сначала сделайте {first-breaths} попыток искусственного вдоха. Затем сразу начните нажатия, если у ребёнка нет явных признаков жизни. Если вдохи невозможны и нет признаков жизни, сразу начните нажатия. Если ребёнок кашляет или двигается без нормального дыхания, продолжайте искусственные вдохи. Если признаки жизни исчезли, сразу возобновите нажатия. Как только появится автоматический дефибриллятор, используйте его и следуйте его командам. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Слушайте оператора. См. карточку «В человека ударила молния»."
       },
       "support": [
         {
-          "source": "ltgmyth",
-          "passage": "A lightning victim is electrified."
-        },
-        {
-          "source": "ltgmyth",
-          "passage": "The human body does not store electricity"
+          "source": "strike",
+          "passage": "Call for help, Assess the situation and Respond"
         },
         {
           "source": "rcuk",
-          "passage": "If the person is unresponsive and not breathing normally, start CPR"
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Chest compressions and rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Initial rescue breaths"
+        },
+        {
+          "source": "abls",
+          "passage": "AED"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "pls",
+          "passage": "Signs of life during paediatric resuscitation"
         }
+      ],
+      "links": [
+        "lightning-strike",
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
@@ -133,8 +217,8 @@
     },
     {
       "text": {
-        "en": "Stay away from water, wet things, and metal such as fences and poles. If you are in a group, move apart from each other. Do not shelter at a cave entrance or under a small rock overhang.",
-        "ru": "Держитесь подальше от воды, мокрых вещей и металла, например заборов и столбов. Если вас несколько, разойдитесь в стороны. Не прячьтесь у входа в пещеру и под небольшим скальным навесом."
+        "en": "Get out of the water immediately. Keep away from water, wet items and metal, including fences and poles. Spread out if in a group. Avoid cliffs, cave entrances and rock overhangs.",
+        "ru": "Сразу выйдите из воды. Отойдите от воды, мокрых предметов и металла, в том числе заборов и столбов. Если вы в группе, разойдитесь в стороны. Избегайте скальных обрывов, входов в пещеры и скальных навесов."
       },
       "support": [
         {
@@ -144,13 +228,17 @@
         {
           "source": "nwslight",
           "passage": "Cave entrances are dangerous during thunderstorms. Small overhangs can allow arcs to cross the gap"
+        },
+        {
+          "source": "strike",
+          "passage": "Avoid open spaces and contact with water"
         }
       ]
     },
     {
       "text": {
-        "en": "On a boat, return to land and go to a safe place. If you cannot, drop the anchor and get as low as you can. If there is a cabin, stay inside it, away from metal. Use the radio only in an emergency.",
-        "ru": "На лодке возвращайтесь на берег и идите в безопасное место. Если не можете, бросьте якорь и опуститесь как можно ниже. Если есть каюта, оставайтесь внутри, подальше от металла. Рацией пользуйтесь только в экстренном случае."
+        "en": "On a boat, return to land and seek shelter immediately. Once ashore, move at least {shore} yards away from the shore. If unable to return to land, stay in the cabin away from metal surfaces and electrical equipment. Without cabin access, drop anchor and get down as low as possible. Use the radio only in an emergency.",
+        "ru": "На лодке вернитесь на сушу и сразу ищите безопасное укрытие. На суше отойдите от берега минимум на {shore} ярдов. Если нельзя вернуться на сушу, оставайтесь в каюте подальше от металлических поверхностей и электрооборудования. Если в каюту не попасть, бросьте якорь и пригнитесь как можно ниже. Рацией пользуйтесь только в экстренном случае."
       },
       "support": [
         {
@@ -160,13 +248,21 @@
         {
           "source": "nwslight",
           "passage": "If you are out and cannot get back to land and safety, drop anchor and get as low as possible"
+        },
+        {
+          "source": "strike",
+          "passage": "Boating, boats with and without cabins"
+        },
+        {
+          "source": "strike",
+          "passage": "Return to shore immediately, once on land"
         }
       ]
     },
     {
       "text": {
-        "en": "Indoors, stay away from windows, doors, balconies, porches and open garages. You can use a mobile phone. Do not touch wired phones, electrical equipment or cables, and do not unplug them during the storm. Do not wash or use water. Do not lie on a concrete floor or lean on a concrete wall.",
-        "ru": "В доме держитесь подальше от окон, дверей, балконов, крыльца и открытого гаража. Мобильным телефоном пользоваться можно. Не трогайте проводной телефон, электроприборы и провода и не выдёргивайте их из розеток во время грозы. Не мойтесь и не включайте воду. Не лежите на бетонном полу и не прислоняйтесь к бетонной стене."
+        "en": "Indoors, stay away from windows, doors, balconies, porches and open garages. Use a mobile phone only if it is not plugged into a wall outlet. Do not touch wired phones, electrical equipment or cables, and do not unplug them during the storm. Avoid plumbing and running water. Do not lie on a concrete floor or lean on a concrete wall.",
+        "ru": "В доме держитесь подальше от окон, дверей, балконов, крыльца и открытого гаража. Пользуйтесь мобильным телефоном, только если он не подключён к розетке. Не трогайте проводной телефон, электроприборы и провода и не выдёргивайте их из розеток во время грозы. Не касайтесь труб, сантехники и проточной воды. Не лежите на бетонном полу и не прислоняйтесь к бетонной стене."
       },
       "support": [
         {
@@ -176,13 +272,17 @@
         {
           "source": "nwslightin",
           "passage": "Stay off balconies, porches and out of open garages or car ports"
+        },
+        {
+          "source": "strike",
+          "passage": "Avoid electronic equipment"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay in the safe place for {wait} minutes after the last thunder.",
-        "ru": "Оставайтесь в безопасном месте ещё {wait} минут после последнего раската грома."
+        "en": "Stay sheltered for {wait} minutes after the last thunder. Start the wait again after every new rumble.",
+        "ru": "Оставайтесь в укрытии {wait} минут после последнего раската грома. После каждого нового раската начинайте отсчёт заново."
       },
       "support": [
         {
