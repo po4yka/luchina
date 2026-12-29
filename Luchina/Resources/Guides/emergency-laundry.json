@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "id": "emergency-laundry",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "washer.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "livonia": {
+      "title": "Sewer Backups",
+      "publisher": "City of Livonia",
+      "url": "https://livonia.gov/1718/Sewer-Backups",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "notice": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "epa": {
+      "title": "Start Saving",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/watersense/start-saving",
+      "region": "US",
+      "published": "2026-05-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "scotland": {
+      "title": "Washing clothes at home",
+      "publisher": "NHS Scotland",
+      "url": "https://www.nipcm.hps.scot.nhs.uk/media/2374/2024-11-29-washing-clothes-at-home-leaflet-digital.pdf",
+      "region": "GB",
+      "published": "2024-11-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "clean": {
+      "title": "When and How to Clean and Disinfect Your Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "illness": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "noro": {
+      "title": "How to Prevent Norovirus",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/norovirus/prevention/index.html",
+      "region": "US",
+      "published": "2025-01-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "clean",
+      "quote": "Immediately wash your hands with soap and water for 20 seconds"
+    }
+  },
+  "title": {
+    "en": "Do laundry with limited water",
+    "ru": "Как стирать, когда мало воды"
+  },
+  "scope": {
+    "en": "For household clothes and bedding. Do not use this routine for items contaminated with sewage, chemicals or floodwater.",
+    "ru": "Для домашней одежды и белья. Эти действия не подходят для вещей, на которые попали стоки, химикаты или паводковая вода."
+  },
+  "terms": {
+    "en": "laundry washing clothes bedding dirty soiled sheets laundry basket washing machine drying towels water outage",
+    "ru": "стирка постирать одежда грязное бельё простыни полотенца стиральная машина высушить нехватка воды"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never operate electrical equipment while standing in water. Do not reconnect a flooded washer or dryer. Have a qualified technician remove, dry and inspect the motor, wiring and insulation first. If sewage backs up, stop using the washer and drains. Do not use tap water under a do-not-use or unknown notice.",
+        "ru": "Не пользуйтесь электроприборами, стоя в воде. Не подключайте затопленную стиральную или сушильную машину. Сначала специалист должен снять, просушить и проверить двигатель, проводку и изоляцию. При обратном токе стоков не пользуйтесь машиной и сливами. При запрете на использование воды или неясном предупреждении не берите воду из крана."
+      },
+      "support": [
+        {
+          "source": "livonia",
+          "passage": "Cleaning Up After Floods/Sewer Backups"
+        },
+        {
+          "source": "notice",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "livonia",
+          "passage": "Appliances and Clean-Up Tips"
+        }
+      ],
+      "links": [
+        "sewer-backup"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the local notice before washing. A boil water notice usually allows normal laundry. If told not to drink the water, check with the water supplier whether you can wash clothes.",
+        "ru": "Сначала прочтите местное предупреждение. При требовании кипятить воду обычно можно стирать как всегда. Если воду запретили пить, узнайте у поставщика, можно ли стирать."
+      },
+      "support": [
+        {
+          "source": "notice",
+          "passage": "Boil water advisory, Laundry"
+        },
+        {
+          "source": "notice",
+          "passage": "Do not drink water advisory"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "During a mains outage, reserve alternative water supplies for drinking, handwashing and food preparation. When water is available, save it on ordinary laundry with a full load or adjust the water level. Do not overload the washer.",
+        "ru": "При отключении воды берегите запас только для питья, мытья рук и готовки. Когда вода доступна, экономьте её при обычной стирке. Загружайте машину полностью или регулируйте уровень воды. Не перегружайте машину."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "epa",
+          "passage": "Save Indoors, In the laundry room"
+        },
+        {
+          "source": "scotland",
+          "passage": "Normal laundry"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash ordinary clothes with detergent at the temperature on the care label. After loading, wash hands with soap and safe water. Wash again before touching clean items. Dry clothes completely, on a line or rack if needed.",
+        "ru": "Обычные вещи стирайте со средством при температуре на ярлыке. После загрузки вымойте руки безопасной водой с мылом. Перед контактом с чистыми вещами вымойте снова. Полностью высушите вещи, при необходимости на верёвке или сушилке."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "How to safely clean various surfaces, laundry items"
+        },
+        {
+          "source": "scotland",
+          "passage": "Steps 3 and 4"
+        },
+        {
+          "source": "scotland",
+          "passage": "Top tips"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wear rubber or disposable gloves for items that may have vomit or faeces on them. Hold them away from your body. Do not shake them. Carry them in a tied plastic bag. Wash separately at once with detergent and hot water. For suspected norovirus, use the longest hot cycle.",
+        "ru": "Если на вещи могли попасть рвотные массы или кал, сначала наденьте резиновые или одноразовые перчатки. Держите вещи подальше от тела. Не встряхивайте. Переносите в завязанном пластиковом пакете. Сразу стирайте отдельно со средством в горячей воде. При подозрении на норовирус выберите самый длинный горячий цикл."
+      },
+      "support": [
+        {
+          "source": "scotland",
+          "passage": "Step 1"
+        },
+        {
+          "source": "illness",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        },
+        {
+          "source": "noro",
+          "passage": "Wash laundry well"
+        },
+        {
+          "source": "clean",
+          "passage": "Laundry items"
+        },
+        {
+          "source": "scotland",
+          "passage": "Step 3"
+        },
+        {
+          "source": "scotland",
+          "passage": "Step 2"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After loading, discard the bag. Wash reusable rubber gloves with soap and warm safe water. Remove gloves and wash hands at once with soap and safe water. Wear fresh waterproof gloves. Clean the washer door, work surfaces and basket. Under a boil notice, use bottled or boiled water for cleaning.",
+        "ru": "После загрузки выбросьте пакет. Вымойте многоразовые резиновые перчатки тёплой безопасной водой с мылом. Снимите перчатки и сразу вымойте руки безопасной водой с мылом. Наденьте новые непромокаемые перчатки. Очистите дверцу, рабочие поверхности и корзину. Если воду велено кипятить, для уборки берите бутилированную или кипячёную воду."
+      },
+      "support": [
+        {
+          "source": "scotland",
+          "passage": "After putting the laundry into the washing machine"
+        },
+        {
+          "source": "clean",
+          "passage": "How to safely clean various surfaces, laundry items"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "notice",
+          "passage": "Boil water advisory, Cleaning"
+        },
+        {
+          "source": "noro",
+          "passage": "Clean and disinfect surfaces"
+        },
+        {
+          "source": "scotland",
+          "passage": "Step 2"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For possible vomit or faeces, use a registered disinfectant against norovirus. In the US, check for EPA registration. Ventilate. Follow the label for protection, dilution and use. Never mix products. Disinfect promptly. Keep surfaces wet for the full label time. Wash again with soap and hot safe water.",
+        "ru": "Если могли попасть рвотные массы или кал, возьмите зарегистрированное средство против норовируса. В США проверьте регистрацию в Агентстве по охране окружающей среды. Проветривайте. Наденьте защиту, разводите и применяйте средство по инструкции. Не смешивайте средства. Сразу обработайте поверхность. Держите её влажной всё указанное время. Снова вымойте горячей безопасной водой с мылом."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "Clean and disinfect surfaces"
+        },
+        {
+          "source": "clean",
+          "passage": "How to disinfect safely"
+        }
+      ],
+      "links": [
+        "household-diarrhoea"
+      ]
+    },
+    {
+      "text": {
+        "en": "Immediately after cleaning, remove gloves and wash your hands with soap and safe water. Start this timer when you begin scrubbing. Scrub for at least {wash} seconds. Rinse and dry.",
+        "ru": "Сразу после уборки снимите перчатки и вымойте руки безопасной водой с мылом. Запустите этот таймер, когда начнёте тереть руки. Трите не менее {wash} секунд. Смойте мыло и вытрите руки."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "How to disinfect safely"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        }
+      ],
+      "timer": "wash"
+    },
+    {
+      "text": {
+        "en": "Wash hands with soap and safe water again before handling clean items. If you suspect norovirus, machine dry on the highest heat setting. Dry all items completely. Carry clean clothes in a clean bag.",
+        "ru": "Перед контактом с чистыми вещами снова вымойте руки безопасной водой с мылом. При подозрении на норовирус сушите вещи в машине при максимальной температуре. Полностью высушите все вещи. Для чистой одежды возьмите чистый пакет."
+      },
+      "support": [
+        {
+          "source": "scotland",
+          "passage": "Step 6 and Top tips"
+        },
+        {
+          "source": "noro",
+          "passage": "Wash laundry well"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "clean",
+          "passage": "Laundry items"
+        }
+      ]
+    }
+  ]
+}

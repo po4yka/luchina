@@ -1,0 +1,110 @@
+{
+  "content": "62457beaa38653f3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e248b14173d452b",
+      "findings": [
+        {
+          "text": "Step 1, high: Omits urgent dehydration triggers, including fewer wet nappies in children under five and infants stopping feeds (NHS illness, Urgent advice).",
+          "resolution": "Corrected. Step 1 calls for urgent help for dehydration and specifically names stopped breast or bottle feeds and fewer wet nappies. This includes children under five in NHS Urgent advice."
+        },
+        {
+          "text": "Step 1, high: Omits emergency escalation for bloody or green vomit, sudden severe abdominal pain, confusion or reduced responsiveness (NHS illness, Immediate action required).",
+          "resolution": "Corrected. The opening scope gives emergency signs from NHS Immediate action required. It distinguishes yellow-green vomit in children and directs readers to local emergency services."
+        },
+        {
+          "text": "Step 3, medium: The timer covers washing generally instead of at least 20 seconds of scrubbing after lathering and before rinsing (CDC cdchandwash, How it works).",
+          "resolution": "Corrected. Step 3 now starts the timed scrub after lathering and directs rinsing and drying afterwards, as in CDC About Handwashing."
+        },
+        {
+          "text": "Step 3, medium: Omits handwashing before and after caring for someone with vomiting or diarrhoea (CDC cdchandwash, Key times to wash hands).",
+          "resolution": "Corrected. Step 3 names both before and after caring for the sick person, as in CDC Key times to wash hands."
+        },
+        {
+          "text": "Step 5, medium: Both languages instruct immediate cleanup before putting on gloves. Put gloves on before touching contamination (CDC noro, Clean and disinfect surfaces).",
+          "resolution": "Corrected. Step 5 requires gloves before touching any contamination, following CDC Clean and disinfect surfaces."
+        },
+        {
+          "text": "Step 6, medium: Omits washing hard surfaces with soap and water before disinfection. Paper towel wiping alone may leave material that reduces disinfectant effectiveness (CDC clean, How to disinfect safely).",
+          "resolution": "Corrected. Step 6 now starts with soap and water on hard surfaces before disinfection, as in CDC How to disinfect safely."
+        },
+        {
+          "text": "Step 6, medium: Russian omits the explicit requirement that the disinfectant label specify effectiveness against norovirus (CDC noro, Clean and disinfect surfaces).",
+          "resolution": "Corrected. Both languages now require a product label that specifies activity against norovirus in step 6."
+        },
+        {
+          "text": "Step 8, medium: Glove removal and handwashing follow machine drying, risking transfer from dirty laundry to clean items. Wash hands immediately after loading and before handling clean laundry (NHS Scotland, After putting the laundry into the washing machine and Top tips).",
+          "resolution": "Corrected. Step 8 now directs immediate glove removal and handwashing after loading and another wash before touching clean items. I added NHS Scotland as the source for this sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6c8e6eb21fb5226",
+      "findings": [
+        {
+          "text": "Step 1, high: Missing emergency triggers could delay ambulance care for suspected poisoning, stiff neck with light sensitivity, sudden severe headache, abnormal skin colour or severe breathing difficulty (NHS illness, Immediate action required).",
+          "resolution": "Clarified. The opening warning now includes severe breathing difficulty and sudden severe pain. Step 1 directs readers to check additional emergency signs before cleaning. Steps 1–2 of both linked guides, dehydration and child-dehydration, cover all the listed NHS emergency triggers."
+        },
+        {
+          "text": "Step 1, high: English says vomiting prevents drinking, which can miss people who drink but cannot retain fluids. Russian correctly covers this (NHS illness, Urgent advice).",
+          "resolution": "Corrected. Step 1 now refers to inability to keep fluids down in both languages, as in NHS Urgent advice."
+        },
+        {
+          "text": "Step 1, high: Missing urgent referral for concerns about a baby under 12 months, vomiting lasting over 2 days or diarrhoea lasting over 7 days could delay assessment (NHS illness, Urgent advice).",
+          "resolution": "Clarified. Step 1 now calls for urgent help for concerns about a baby. The age-specific guides linked there give the NHS duration thresholds in dehydration step 9 and child-dehydration step 5. The latter also specifies the infant age. These clinical limits stay with the assessment instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6607290b3f7136d",
+      "findings": [
+        {
+          "text": "Step 2, medium: Limiting food preparation restrictions to suspected norovirus may lead people with unexplained diarrhoea or vomiting to prepare food for others. NHS illness, ‘Diarrhoea and vomiting can spread easily’, advises avoiding this whenever possible.",
+          "resolution": "Added the general NHS advice on food preparation before the specific CDC restriction for suspected norovirus."
+        },
+        {
+          "text": "Step 2, medium: Russian prohibits preparing and serving food but omits other handling, allowing a sick person to touch food for others. CDC norovirus, “If you are sick,” prohibits handling food.",
+          "resolution": "The Russian restriction now includes touching food for others, per CDC If you are sick."
+        },
+        {
+          "text": "Step 6, medium: A norovirus label claim alone may lead users to select an unregistered disinfectant. CDC norovirus, “Clean and disinfect surfaces,” specifies an EPA-registered product against norovirus or an appropriate bleach solution.",
+          "resolution": "Step 6 specifies registration and the US EPA condition in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "de0a031dcb327f82",
+      "findings": [
+        {
+          "text": "Step 2, medium: Russian prohibits preparing and serving food but omits other handling, allowing an ill person to handle food for others. CDC, How to Prevent Norovirus, 'If you are sick', prohibits handling food for at least 48 hours after symptoms stop.",
+          "resolution": "The CDC restriction on handling food now applies to all contact throughout illness and the full wait in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62457beaa38653f3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -167,7 +167,7 @@ struct AnswersView: View {
             EmergencyCall().accessibilityIdentifier("answers.urgent")
             if let guide {
                 NavigationLink(value: SearchTarget.guide(guide)) {
-                    DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: .red)
+                    DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon, color: .red)
                 }
                 .id(AnswerFinder.Result.firstGuide)
                 .accessibilityIdentifier("answers.urgent.guide")
@@ -356,7 +356,7 @@ extension AnswerPassage {
     func origin(_ app: AppLocale) -> String {
         switch target {
         case let .step(guide, index):
-            app.text("Guide · \(guide.title) · Step \(index + 1) of \(guide.steps.count)", table: "Answers")
+            guide.hasChoices ? guide.title : app.text("Guide · \(guide.title) · Step \(index + 1) of \(guide.steps.count)", table: "Answers")
         case let .passage(package, _, _):
             app.text("Book · \(package.manifest.title(app)) · \(app.day(package.manifest.published))", table: "Search") + " · " + ([title, section].filter { !$0.isEmpty }.joined(separator: " · "))
         default: title

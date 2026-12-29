@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "hammer.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "kgquake": {
       "title": "Как вести себя при землетрясении",
@@ -14,7 +14,7 @@
       "url": "https://www.mchs.gov.kg/ru/news/kak-vesti-sebya-pri-zemletryasenii",
       "region": "KG",
       "published": "2024-01-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "kzquakeb": {
@@ -23,7 +23,7 @@
       "url": "https://www.gov.kz/org/emer-zhambyl/press/news/details/690427?lang=ru",
       "region": "KZ",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdceq": {
@@ -32,7 +32,7 @@
       "url": "https://www.cdc.gov/earthquakes/safety/index.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "eqready": {
@@ -41,7 +41,7 @@
       "url": "https://www.ready.gov/earthquakes",
       "region": "US",
       "published": "2026-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kgbag": {
@@ -50,7 +50,7 @@
       "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
       "region": "KG",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "tsunamiready": {
@@ -61,6 +61,33 @@
       "published": "2026-05-11",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "gedis": {
+      "title": "Natural Disasters",
+      "publisher": "Emergency Response Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "cdceqduring": {
+      "title": "Safety Guidelines: During an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "fematsu": {
+      "title": "Be Prepared for a Tsunami",
+      "publisher": "US FEMA",
+      "region": "US",
+      "url": "https://www.ready.gov/sites/default/files/2024-08/ready-gov_tsunami_info-sheet.pdf#page=2",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {
@@ -86,8 +113,8 @@
   "steps": [
     {
       "text": {
-        "en": "Learn what your local officials advise for your type of building. In Kyrgyzstan, for example, they tell people on the ground floor or in a private house to run outside, people on higher floors to stay in the building and not to go to the stairs, and nobody to hide under a table. In the Zhambyl region of Kazakhstan they advise people to leave the building quickly by the stairs, not by the lift.",
-        "ru": "Узнайте, что рекомендуют местные власти именно для вашего дома. Например, в Кыргызстане с первого этажа и из частного дома советуют выбегать на улицу, а со второго этажа и выше — оставаться в здании и не выходить на лестницу. Под стол там советуют не прятаться. В Жамбылской области Казахстана советуют быстро выйти из здания по лестнице, а не на лифте."
+        "en": "Check the local advice for your building and floor. Agree how to protect children and people who cannot get down unaided.",
+        "ru": "Узнайте местные рекомендации для вашего здания и этажа. Договоритесь, как защитить детей и тех, кто не может опуститься на пол без помощи."
       },
       "support": [
         {
@@ -97,13 +124,63 @@
         {
           "source": "kzquakeb",
           "passage": "Как действовать во время землетрясения"
+        },
+        {
+          "source": "cdceq",
+          "passage": "Plan and practice"
+        },
+        {
+          "source": "gedis",
+          "passage": "Earthquake, before the shaking stops"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop, Cover, Hold On"
         }
-      ]
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia, plan to stay inside during shaking, away from stairs, lifts and glass. Choose cover near you.",
+            "ru": "В Грузии во время толчков оставайтесь внутри, подальше от лестниц, лифтов и стекла. Заранее выберите укрытие рядом."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "Earthquake, before the shaking stops"
+            }
+          ]
+        },
+        "KG": {
+          "text": {
+            "en": "In Kyrgyzstan, check the ministry’s advice for your floor. It calls for leaving a private house or the ground floor, staying inside on upper floors and avoiding tables and beds as shelters.",
+            "ru": "В Кыргызстане проверьте рекомендации МЧС для своего этажа. Из частного дома или с первого этажа советуют выйти, выше — оставаться внутри. Под столами и кроватями укрываться не советуют."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            }
+          ]
+        },
+        "KZ": {
+          "text": {
+            "en": "Check the instructions for your area and building. In the Zhambyl region officials advise a quick exit by stairs, without the lift. Plan where to shelter if you cannot leave.",
+            "ru": "Уточните правила для вашего региона и здания. В Жамбылской области советуют быстро выйти по лестнице без лифта. Выберите укрытие на случай, если выйти невозможно."
+          },
+          "support": [
+            {
+              "source": "kzquakeb",
+              "passage": "Как действовать во время землетрясения"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
-        "en": "If local officials give no other advice, choose a safe place in each room: under a strong table or at an inside wall, away from windows and furniture that can fall.",
-        "ru": "Если местные власти не советуют иного, выберите в каждой комнате безопасное место: под прочным столом или у внутренней стены, подальше от окон и мебели, которая может упасть."
+        "en": "Unless local instructions differ, choose a nearby sturdy table in each room. Only where no sturdy shelter is near, choose an inside wall away from glass and falling furniture.",
+        "ru": "Если местные указания не отличаются, выберите в каждой комнате прочный стол поблизости. Только там, где рядом нет прочного укрытия, выберите внутреннюю стену подальше от стекла и падающей мебели."
       },
       "support": [
         {
@@ -118,8 +195,8 @@
     },
     {
       "text": {
-        "en": "Practise with the whole family what your local officials advise. If they give no other advice: drop to hands and knees, cover the head and neck, hold on.",
-        "ru": "Потренируйтесь всей семьёй делать то, что советуют местные власти. Если они не советуют иного: опуститься на четвереньки, закрыть голову и шею, держаться за опору."
+        "en": "Practise the local plan. Unless advised otherwise, drop to hands and knees if able, get under nearby sturdy cover and hold on until shaking stops. Protect your head and neck even without shelter. If you cannot get down, sit or remain seated with head and neck covered.",
+        "ru": "Отработайте местный план. Если нет иных указаний, по возможности опуститесь на четвереньки, спрячьтесь под прочным укрытием рядом и держитесь до конца толчков. Даже без укрытия защитите голову и шею. Если не можете опуститься, сядьте или оставайтесь сидеть, прикрыв голову и шею."
       },
       "support": [
         {
@@ -130,7 +207,21 @@
           "source": "cdceq",
           "passage": "Drop, cover, and hold on during your earthquake drill."
         }
-      ]
+      ],
+      "regional": {
+        "KG": {
+          "text": {
+            "en": "Practise the local plan for your floor. Leave a private house or the ground floor. Stay inside on higher floors, away from windows, stairs and lifts. Avoid sheltering under tables and beds.",
+            "ru": "Отработайте местный план для своего этажа. Из частного дома или с первого этажа выходите наружу. Выше оставайтесь внутри, подальше от окон, лестниц и лифтов. Не укрывайтесь под столами и кроватями."
+          },
+          "support": [
+            {
+              "source": "kgquake",
+              "passage": "Как вести себя при землетрясении"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -230,6 +321,9 @@
           "source": "cdceq",
           "passage": "Plan and practice what to do if an earthquake strikes."
         }
+      ],
+      "links": [
+        "meeting-point"
       ]
     },
     {
@@ -241,6 +335,10 @@
         {
           "source": "tsunamiready",
           "passage": "Prepare NOW"
+        },
+        {
+          "source": "fematsu",
+          "passage": "Prepare now"
         }
       ]
     }
