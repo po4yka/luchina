@@ -60,6 +60,20 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    /// On the smallest phone, a full swipe can move an entire row behind the navigation bar.
+    private func openFirstAid(_ locale: String) {
+        let link = any("guides.firstAid")
+        for _ in 0 ..< 10 {
+            if link.exists && link.isHittable && link.frame.midY < app.tabBars.firstMatch.frame.minY {
+                link.tap()
+                return
+            }
+            app.dragUp()
+        }
+        capture("First aid entry \(locale)")
+        XCTFail("First aid entry is unreachable in \(locale)")
+    }
+
     func testFirstAidBranches() {
         launch("ru-GE", ["-showHiddenGuides"])
         app.openTab(4)
@@ -82,7 +96,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["en-001", "ru-GE", "ru-KZ", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
             launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.firstAid"))
+            openFirstAid(locale)
             XCTAssertTrue(app.reach(any("guide.cpr-adult")), locale)
             capture("First aid \(locale)")
             tap(any("guide.cpr-adult"))

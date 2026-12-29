@@ -1,5 +1,5 @@
 {
-  "content": "a6d80c20936b367b",
+  "content": "f6049176086ad343",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -129,11 +129,67 @@
       "findings": [
         {
           "text": "Step 2: Explicitly open the adult airway before checking breathing, as the primary survey requires head tilt and chin lift to prevent an obstructed airway being mistaken for cardiac arrest.",
-          "resolution": null
+          "resolution": "Made the head tilt and chin lift explicit for adults as well as children without suspected neck injury."
         },
         {
           "text": "Step 2: Put the no-phone exception before the instruction and link to start CPR, because RCUK requires a lone adult rescuer without help to summon emergency services first.",
-          "resolution": null
+          "resolution": "Placed the no-connection exception before the general CPR instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a866f264b8a55a12",
+      "findings": [
+        {
+          "text": "Step 4: Explicitly start adult chest compressions immediately, as RCUK requires “Start chest compressions as soon as possible” and the current instructions describe only the child sequence.",
+          "resolution": "Specified immediate adult compressions before giving the separate child sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6484de991accde8c",
+      "findings": [
+        {
+          "text": "Step 5: Specify side-lying for adults and children to protect the airway when the optional link is unavailable, as RCUK requires a 'lateral (side-lying) recovery position'.",
+          "resolution": "Specified the side position for adults and children separately from infant support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4bf22e25b3400c4",
+      "findings": [
+        {
+          "text": "Step 2: The abnormal-breathing link bypasses step 3 for lone rescuers without a connection, risking failure to summon help as required by RCUK adult BLS.",
+          "resolution": "Limited the direct CPR shortcut to cases where a call is in progress."
+        },
+        {
+          "text": "Step 3: If someone answers the shout, explicitly have them call emergency services and start CPR immediately for abnormal breathing, as required by RCUK BLS.",
+          "resolution": "Added instructions for a helper who answers the shout."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "faf39a63258ea579",
+      "findings": [
+        {
+          "text": "Step 3: The unconditional instruction to start CPR can delay emergency activation for a lone rescuer without a phone attending an adult; RCUK requires calling as quickly as possible and starting CPR on return.",
+          "resolution": "Restricted immediate CPR in the helper branch to a helper making the call. The lone adult rescue branch now states when to start CPR."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "a4ef65f7d2656509",
+  "content": "202febc7b482f29b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -125,9 +125,17 @@
       "findings": [
         {
           "text": "Step 1: Include throat tightness as an immediate ambulance trigger even without visible swelling or difficulty swallowing, as NHS Anaphylaxis specifies “your throat feels tight or you're struggling to swallow”.",
-          "resolution": null
+          "resolution": "Added throat tightness as an independent emergency sign."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "202febc7b482f29b",
+      "findings": []
     }
   ],
   "decision": null

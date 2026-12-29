@@ -1,5 +1,5 @@
 {
-  "content": "3fa087e96066e8a2",
+  "content": "d996dbbd39b5be89",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -129,7 +129,63 @@
       "findings": [
         {
           "text": "Step 3: Direct rescuers back to immediate adrenaline treatment for suspected anaphylaxis with gastrointestinal symptoms, because RCUK lists “Abdominal pain, vomiting, or diarrhoea” and requires adrenaline as soon as possible.",
-          "resolution": null
+          "resolution": "Added immediate auto-injector use and a direct return to anaphylaxis care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "280c2c48f50354d6",
+      "findings": [
+        {
+          "text": "Step 3: Include abdominal pain with vomiting after an insect bite in urgent medical advice, as NHS specifies “you have tummy pain and are being sick” after either a bite or sting.",
+          "resolution": "Included urgent advice for stomach pain with vomiting after a bite as well as a sting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6a9824385ede6141",
+      "findings": [
+        {
+          "text": "Step 3: Remove post-sting abdominal pain with vomiting from the urgent-advice branch to avoid delaying emergency treatment, as RCUK lists 'Abdominal pain, vomiting, or diarrhoea' under suspected anaphylaxis.",
+          "resolution": "Escalate gastrointestinal symptoms after a sting immediately. The separate urgent advice is for a bite without signs of anaphylaxis."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e94ab79d2024258",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: Distinguish feeling faint from mild dizziness to avoid delaying emergency treatment, as RCUK lists “feeling faint” among signs of suspected anaphylaxis.",
+          "resolution": "Distinguished feeling faint from mild dizziness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "282d274320a5e9c1",
+      "findings": [
+        {
+          "text": "Step 3: Move gastrointestinal warning signs after a sting to step 1 to prevent delayed emergency treatment; RCUK lists “Abdominal pain, vomiting, or diarrhoea” under suspected anaphylaxis.",
+          "resolution": "Included gastrointestinal symptoms in the initial anaphylaxis check."
+        },
+        {
+          "text": "Step 3: Linking back to step 1 after directing immediate adrenaline use risks an immediate repeat injection; RCUK requires persistent symptoms five minutes after administration.",
+          "resolution": "Removed the return link and distinguished a first injection from a repeat injection."
         }
       ]
     }

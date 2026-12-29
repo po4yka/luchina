@@ -176,8 +176,8 @@
     },
     {
       "text": {
-        "en": "If a neck injury is possible, check the airway first. Roll onto the back only for airway care or CPR, keeping the neck aligned. Minimise neck movement. An open airway comes first. Otherwise turn a child onto their back and gently tilt the head. Lift the chin. Keep an infant’s head neutral.\n\nLook, listen and feel for normal breathing for up to {check} seconds. Gasping, panting or slow laboured breathing is abnormal. If breathing is abnormal or uncertain, start CPR now. Alone without a phone or signal? Follow the next step immediately.",
-        "ru": "При возможной травме шеи сначала проверьте дыхательные пути. Поворачивайте на спину только для их открытия или СЛР, сохраняя шею на одной линии с туловищем. Берегите шею, но дыхательные пути важнее. Если травмы нет, ребёнка поверните на спину и осторожно запрокиньте голову. Поднимите подбородок. У младенца держите голову ровно.\n\nНе дольше {check} секунд смотрите на грудь, слушайте и ощущайте дыхание щекой. Судорожные вздохи, частое прерывистое или медленное натужное дыхание ненормальны. Если дыхание ненормальное или под сомнением, сразу начинайте СЛР. Одни без телефона или связи? Сразу к следующему шагу."
+        "en": "If a neck injury is possible, check the airway first. Roll onto the back only for airway care or CPR, keeping the neck aligned. Minimise neck movement. An open airway comes first. If no neck injury is suspected turn a child onto their back. For adults and children without suspected neck injury gently tilt the head and lift the chin. Keep an infant’s head neutral.\n\nLook, listen and feel for normal breathing for up to {check} seconds. Gasping, panting or slow laboured breathing is abnormal. Alone without a phone or signal? Follow the next step immediately. Otherwise if breathing is abnormal or uncertain, start CPR now.",
+        "ru": "При возможной травме шеи сначала проверьте дыхательные пути. Поворачивайте на спину только для их открытия или СЛР, сохраняя шею на одной линии с туловищем. Берегите шею, но дыхательные пути важнее. Если травма шеи маловероятна, ребёнка поверните на спину. Взрослому или ребёнку без признаков травмы шеи осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно.\n\nНе дольше {check} секунд смотрите на грудь, слушайте и ощущайте дыхание щекой. Судорожные вздохи, частое прерывистое или медленное натужное дыхание ненормальны. Одни без телефона или связи? Сразу к следующему шагу. В остальных случаях, если дыхание ненормальное или под сомнением, сразу начинайте СЛР."
       },
       "support": [
         {
@@ -220,8 +220,8 @@
           "version": 1,
           "step": 4,
           "label": {
-            "en": "No normal breathing or unsure",
-            "ru": "Дыхание ненормальное или под сомнением"
+            "en": "Help called · no normal breathing or unsure",
+            "ru": "Помощь вызвана · дыхание ненормальное или под сомнением"
           }
         },
         {
@@ -237,8 +237,8 @@
     },
     {
       "text": {
-        "en": "Alone without a connection? Shout for help. If nobody can come and a child is unresponsive with abnormal or uncertain breathing, do CPR for {alone} minute before going for help. Start with {first-breaths} breaths if able, then compressions. If unable to give breaths start compressions immediately. In other cases if nobody can come, go to call now. Return immediately and reassess response and breathing.",
-        "ru": "Одни без связи? Зовите на помощь. Если некому прийти и ребёнок не реагирует, а дыхание ненормальное или под сомнением, проводите СЛР {alone} минуту и только затем идите за помощью. Сначала {first-breaths} вдохов, если можете, затем нажатия. Если не можете делать вдохи, сразу начинайте нажатия. В остальных случаях, если некому прийти, идите вызывать помощь сразу. Немедленно вернитесь и снова проверьте реакцию и дыхание."
+        "en": "Alone without a connection? Shout for help.\n\nIf someone comes, have them call. While they call, start CPR if there is no response and breathing is abnormal or uncertain.\n\nIf nobody can come, go to call now, except for an unresponsive child with abnormal or uncertain breathing. In that case first do CPR for {alone} minute. Give {first-breaths} initial breaths if able, then compressions. If breaths are impossible start compressions immediately.\n\nReturn immediately. Check response and breathing again. If unresponsive and breathing is abnormal or uncertain start or continue CPR.",
+        "ru": "Одни без связи? Зовите на помощь.\n\nЕсли кто-то пришёл, поручите ему вызов. Пока помощник звонит, начинайте СЛР, если реакции нет и дыхание ненормальное или под сомнением.\n\nЕсли некому прийти, идите за помощью сразу. Исключение — ребёнок без реакции с ненормальным или сомнительным дыханием. В этом случае до ухода проводите СЛР {alone} минуту. Сначала {first-breaths} вдохов, если можете, затем нажатия. Если вдохи невозможны, сразу начинайте нажатия.\n\nНемедленно вернитесь и снова проверьте реакцию и дыхание. Если реакции нет и дыхание ненормальное или под сомнением, начинайте или продолжайте СЛР."
       },
       "support": [
         {
@@ -307,8 +307,8 @@
     },
     {
       "text": {
-        "en": "No response and breathing abnormal or uncertain? Start CPR at once. Follow the dispatcher. For a child start with {first-breaths} rescue breaths if possible. Do not repeat this initial set. Immediately start compressions after the breaths or if breaths are impossible. Attach an AED as soon as available and follow its prompts. Stand clear during analysis or shock.",
-        "ru": "Нет реакции, а дыхание ненормальное или под сомнением? Сразу начинайте СЛР. Слушайте оператора. У ребёнка начните с {first-breaths} искусственных вдохов, если можете. Начальные вдохи не повторяйте. После вдохов или если вдохи невозможны сразу начинайте нажатия. Как только появится дефибриллятор, подключите его и следуйте подсказкам. Не касайтесь человека при анализе и разряде."
+        "en": "No response and breathing abnormal or uncertain? Start CPR at once. For an adult start chest compressions immediately. Follow the dispatcher. For a child start with {first-breaths} rescue breaths if possible. Do not repeat this initial set. Immediately start compressions after the breaths or if breaths are impossible. Attach an AED as soon as available and follow its prompts. Stand clear during analysis or shock.",
+        "ru": "Нет реакции, а дыхание ненормальное или под сомнением? Сразу начинайте СЛР. У взрослого немедленно начинайте нажатия на грудную клетку. Слушайте оператора. У ребёнка начните с {first-breaths} искусственных вдохов, если можете. Начальные вдохи не повторяйте. После вдохов или если вдохи невозможны сразу начинайте нажатия. Как только появится дефибриллятор, подключите его и следуйте подсказкам. Не касайтесь человека при анализе и разряде."
       },
       "support": [
         {
@@ -368,8 +368,8 @@
     },
     {
       "text": {
-        "en": "Only with normal breathing and no suspected injury, use the age-specific recovery position. Cradle an infant with the head supported a little lower than the body. With possible injury minimise neck movement. Keep the airway open and monitor breathing continuously.",
-        "ru": "Только при нормальном дыхании без подозрения на травму выберите безопасное положение по возрасту. Младенца держите на руках, поддерживая голову чуть ниже туловища. При возможной травме сведите движения шеи к минимуму. Держите дыхательные пути открытыми, непрерывно следите за дыханием."
+        "en": "Only with normal breathing and no suspected injury, turn an adult or child onto their side in the recovery position. Cradle an infant with the head supported a little lower than the body. With possible injury minimise neck movement. Keep the airway open and monitor breathing continuously.",
+        "ru": "Только при нормальном дыхании без подозрения на травму поверните взрослого или ребёнка на бок в безопасное положение. Младенца держите на руках, поддерживая голову чуть ниже туловища. При возможной травме сведите движения шеи к минимуму. Держите дыхательные пути открытыми, непрерывно следите за дыханием."
       },
       "support": [
         {

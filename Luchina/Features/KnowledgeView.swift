@@ -166,6 +166,13 @@ struct KnowledgeView: View {
                 Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
             }
             let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
+            if words.isEmpty, FirstAidSection.hasGuides(in: cards) {
+                NavigationLink(value: GuideBrowser.Page.collection(.health)) {
+                    Label(app.text("First aid", table: "GuideBrowser"), systemImage: "cross.case.fill")
+                        .font(.headline).fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guides.firstAid")
+            }
             if words.isEmpty, session?.urgent == false, cards.contains(where: { $0.id != SearchTerms.call }) {
                 Section {
                     NavigationLink(value: GuideBrowser.Page.index) {
@@ -179,13 +186,6 @@ struct KnowledgeView: View {
                     }
                     .accessibilityIdentifier("guides.browse")
                 }
-            }
-            if words.isEmpty, FirstAidSection.hasGuides(in: cards) {
-                NavigationLink(value: GuideBrowser.Page.collection(.health)) {
-                    Label(app.text("First aid", table: "GuideBrowser"), systemImage: "cross.case.fill")
-                        .font(.headline).fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
-                }
-                .accessibilityIdentifier("guides.firstAid")
             }
             Section {
                 if app.guides.language != app.language {
