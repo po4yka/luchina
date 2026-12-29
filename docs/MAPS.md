@@ -49,6 +49,14 @@ The script leaves out places with the access `private` or `no` and places that a
 | Armenia, zoom 0–15, outline | 93 MB | 0.9 MB | 9,278 |
 | Cyprus, zoom 0–15, outline | 56 MB | 0.4 MB | 3,980 |
 | France, zoom 0–15, outline | 5.4 GB | 18 MB | 178,822 |
+| Azerbaijan, zoom 0–15, outline | 120 MB | 1.1 MB | 10,892 |
+| Belgium, zoom 0–15, outline | 766 MB | 2.3 MB | 21,727 |
+| Luxembourg, zoom 0–15, outline | 71 MB | 0.2 MB | 2,049 |
+| Malta, zoom 0–15, outline | 8.4 MB | 0.1 MB | 1,034 |
+| Moldova, zoom 0–15, outline | 167 MB | 1.5 MB | 14,175 |
+| Netherlands, zoom 0–15, outline | 1.2 GB | 2.6 MB | 23,963 |
+| Slovakia, zoom 0–15, outline | 459 MB | 2.7 MB | 28,346 |
+| Slovenia, zoom 0–15, outline | 436 MB | 0.8 MB | 7,119 |
 
 The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 178,822 places of France need about 160 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
@@ -121,13 +129,21 @@ The outline is the `.poly` file of the [Geofabrik](https://download.geofabrik.de
 
 Select a quarter with few clouds and no snow: the third quarter in the north, the first in the south and the dry season near the equator.
 
-| Country | Mosaics | Download | Tiles of zoom 13 | Archive | Total time |
-| --- | --- | --- | --- | --- | --- |
-| Armenia | 11 | 5.5 GB | 2,422 | 58 MB | 15 minutes |
-| Cyprus | 8 | 3.1 GB | 2,356 | 35 MB | 12 minutes |
-| France | 116 | 53 GB | 70,307 | 1.6 GB | 3 hours 6 minutes |
+| Country | Mosaics | Download | Tiles of zoom 13 | Archive |
+| --- | --- | --- | --- | --- |
+| Armenia | 11 | 5.5 GB | 2,422 | 58 MB |
+| Azerbaijan | 36 | 17 GB | 10,636 | 213 MB |
+| Belgium | 14 | 6.8 GB | 3,663 | 102 MB |
+| Cyprus | 8 | 3.1 GB | 2,356 | 34 MB |
+| France | 116 | 53 GB | 70,307 | 1.6 GB |
+| Luxembourg | 5 | 2.5 GB | 320 | 9.0 MB |
+| Malta | 2 | 0.8 GB | 364 | 2.6 MB |
+| Moldova | 11 | 5.3 GB | 3,432 | 63 MB |
+| Netherlands | 17 | 7.7 GB | 6,710 | 113 MB |
+| Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
+| Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
 
-These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The corrected archives (version 2) have no visible line on land. A weak straight line stays on the sea of France near Saint-Tropez.
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta and Azerbaijan.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
