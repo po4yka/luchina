@@ -368,7 +368,7 @@ struct SceneViewpoint: Equatable {
         case .signalPosition: (0.12, 0.79)
         case .beaconSky: (0.36, 0.54)
         case .noseTransport: (-0.28, 0.62)
-        case .noseContact: (-0.32, 0.04)
+        case .noseContact: (0.62, -0.1)
         case .noseInterval: (-0.07, 1.06)
         case .noseReview: (-0.08, 1.04)
         case .snakeDistance: (-0.14, 0.47)
