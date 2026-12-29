@@ -296,7 +296,7 @@ extension SceneDrawing {
         face(at: head, look: pose * simd_quatf(angle: alternate ? -0.226 : 0, axis: careRight), tiedHair: false)
         rod(hip - careRight * 0.686, head, radius: 0.083, .skin)
         for f: Float in [-1, 1] {
-            let shoulder = hip - careRight * 0.636 + right * f * 0.293
+            let shoulder = hip - careRight * 0.636 + right * f * AdultFigure.shoulder
             let wrist: V3
             let pole: V3
             let hand: V3
@@ -309,8 +309,7 @@ extension SceneDrawing {
                 pole = [0, 0, -f]
                 hand = [1, 0, 0]
             }
-            let elbow = recoveryElbow(shoulder, wrist, pole)
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            recoveryArm(shoulder, wrist, pole: pole, .teal)
             recoveryHands(wrist, simd_normalize(hand), -careUp, f)
             let leg = hip + right * f * 0.146
             let bend = alternate && f > 0
@@ -598,8 +597,8 @@ extension SceneDrawing {
             let leg = adult + [f * 0.14, 0, 0]
             recoveryLeg(leg, leg - careUp * 0.562, leg - careUp * 1.099)
             box(leg + [0, -1.127, 0.051], [0.199, 0.158, 0.339], .rubber, radius: 0.061)
-            let shoulder = adult + [f * 0.293, 0.63, 0]
-            let elbow = shoulder + [f * 0.107, -0.401, 0]
+            let shoulder = adult + [f * AdultFigure.shoulder, 0.63, 0]
+            let elbow = shoulder + [f * 0.107, -0.344, 0]
             let hand = elbow + [0, -0.369, 0.021]
             recoveryArmLinks(shoulder, elbow, hand, .teal)
             recoveryHands(hand, -careUp, -careRight * f, f)

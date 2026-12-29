@@ -14,7 +14,7 @@ import Testing
     func bothAdultsKeepTheirSupportsAndArmLengths(_ scene: VisualScene) throws {
         for i in 0 ... 80 {
             let parts = scene.drawing(at: Float(i) / 80).parts
-            let trunk = try #require(parts.first { $0.tint == .teal && $0.size == [0.631, 0.773, 0.419] })
+            let trunk = try #require(parts.first { $0.tint == .teal && $0.size == [AdultFigure.jacket, 0.773, 0.419] })
             #expect(trunk.center == [-0.364, 0.21, 0])
             let knees = parts.filter { $0.size == V3(repeating: 0.208) && $0.center.z == -0.9 }
             #expect(knees.count == 2 && knees.allSatisfy { $0.center.y == 0.126 })
@@ -29,7 +29,7 @@ import Testing
             let shoes = parts.filter { $0.shape == .turned(.shoe) && $0.center.z < -1 }
             #expect(heels.count == 2 && heels.allSatisfy { abs($0.center.y - $0.size.y / 2) < 0.0001 })
             #expect(shoes.count == 2 && shoes.allSatisfy { abs($0.center.y - $0.size.z / 2) < 0.0001 })
-            for (width, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411), (0.269, 0.721), (0.207, 0.634)] {
+            for (width, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041), (0.269, 0.721), (0.207, 0.634)] {
                 let links = parts.filter { $0.size.x == width && $0.size.z == width }
                 #expect(links.count == 4 && links.allSatisfy { abs($0.size.y - length) < 0.0001 })
             }

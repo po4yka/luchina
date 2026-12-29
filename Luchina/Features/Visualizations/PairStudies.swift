@@ -183,7 +183,7 @@ extension SceneDrawing {
         rod(chest, head, radius: 0.09, .skin)
         ball(pelvis - upAxis * 0.025, [0.52, 0.265, 0.356], .graphite, rotation: orientation)
         let tilt = orientation * simd_quatf(angle: 0.05, axis: [1, 0, 0])
-        turned(pelvis + [facing * 0.017, 0.355, 0], [0.63, 0.779, 0.422], .jacket, shirt, rotation: tilt)
+        turned(pelvis + [facing * 0.017, 0.355, 0], [AdultFigure.jacket, 0.779, 0.422], .jacket, shirt, rotation: tilt)
         turned(pelvis + upAxis * 0.042, [0.55, 0.069, 0.373], .knuckle, .fabric, rotation: tilt)
         turned(chest + upAxis * 0.093, [0.279, 0.088, 0.258], .knuckle, .ink, rotation: tilt)
         rod(pelvis + forward * 0.187 + upAxis * 0.071, chest + forward * 0.207, radius: 0.012, .ink)
@@ -195,7 +195,7 @@ extension SceneDrawing {
             let ankle = origin + forward * foot.x + upAxis * (0.11 + foot.y) + outside * 0.156
             walkingLeg(hip: pelvis + outside * 0.146, ankle: ankle, forward: forward, facing: orientation,
                        ground: origin.y, lift: foot.y)
-            let shoulder = chest + outside * 0.296
+            let shoulder = chest + outside * AdultFigure.shoulder
             let swing = -halfSpan * side
             var upper = swing - 0.064
             var lower = swing + 0.237
@@ -230,17 +230,17 @@ extension SceneDrawing {
                 }
             }
             let arm = forward * sin(upper) - upAxis * cos(upper)
-            let elbow = shoulder + (arm * cos(spread) + outside * sin(spread)) * 0.415
+            let elbow = shoulder + (arm * cos(spread) + outside * sin(spread)) * AdultFigure.upperArm
             let along = forward * sin(lower) - upAxis * cos(lower)
-            let wrist = elbow + along * 0.37
+            let wrist = elbow + along * AdultFigure.forearm
             let upward = forward * cos(lower) + upAxis * sin(lower)
             let palm = simd_normalize(upward * open - outside * (1 - open))
-            ball(shoulder, V3(repeating: 0.195), shirt)
-            limb(shoulder, elbow, width: 0.202, overlap: 0.121, profile: .sleeve, tint: shirt)
+            ball(shoulder, V3(repeating: 0.182), shirt)
+            limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.121, profile: .sleeve, tint: shirt)
             let cuff = elbow - simd_normalize(elbow - shoulder) * 0.043
-            rod(cuff, elbow, radius: 0.083, .fabric)
-            ball(elbow, V3(repeating: 0.145), .skin)
-            limb(elbow, wrist, width: 0.145, overlap: 0.045, profile: .forearm, tint: .skin)
+            rod(cuff, elbow, radius: 0.075, .fabric)
+            ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
+            limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.045, profile: .forearm, tint: .skin)
             ball(wrist, V3(repeating: 0.088), .skin)
             let hand = grip ? -upAxis : along
             fingers(wrist: wrist, forward: hand, palm: palm, side: side, flex: grip ? 1 : 0.19 * (1 - open))
