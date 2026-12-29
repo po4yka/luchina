@@ -44,7 +44,7 @@ struct VisualizationPlayer: View {
                 ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
             } else if visible && phase == .active {
                 SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
-                             viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
+                             viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: highlight,
                              unavailable: $unavailable)
                     .frame(height: canvasHeight)
                     .accessibilityElement(children: .ignore)
@@ -71,13 +71,15 @@ struct VisualizationPlayer: View {
                         }
                         .accessibilityIdentifier(scene == .awaitReply ? "scene.reply" : "scene.alternate")
                 }
-                cameraButtons
-                Divider()
                 if reducedMotion {
+                    cameraButtons
+                    Divider()
                     stillPositions
                 } else {
+                    // Keep the play button near the model. The bar at the bottom can cover the last row on a small iPhone.
                     playbackControls
                         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    cameraButtons
                 }
             }
         }
@@ -215,9 +217,10 @@ private struct SceneSurface: View {
     let alternate: Bool
     let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
-    @Binding var highlight: Bool
+    let highlight: Bool
     @Binding var unavailable: Bool
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @GestureState private var zoom: Float = 1
     @State private var renderer: SceneRenderer?
 
@@ -232,24 +235,23 @@ private struct SceneSurface: View {
                     return
                 }
                 session.install(in: &content)
-                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, contrast: contrast == .increased, highlight: highlight,
                                  alternate: alternate, showsJoints: showsJoints)
                 renderer = session
             } update: { _ in
-                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, contrast: contrast == .increased, highlight: highlight,
                                  alternate: alternate, showsJoints: showsJoints)
             } placeholder: {
                 ProgressView()
             }
             .contentShape(.rect)
-            .onTapGesture { highlight.toggle() }
             .gesture(SceneRotation(viewpoint: $viewpoint))
             .simultaneousGesture(MagnifyGesture()
                 .updating($zoom) { value, state, _ in state = Float(value.magnification) }
                 .onEnded { value in viewpoint = viewpoint.magnified(by: Float(value.magnification)) })
         }
         .background {
-            RadialGradient(colors: [Color(uiColor: .systemGray5), Color(uiColor: .secondarySystemGroupedBackground)],
+            RadialGradient(colors: [Color(uiColor: contrast == .increased ? .secondarySystemGroupedBackground : .systemGray5), Color(uiColor: .secondarySystemGroupedBackground)],
                            center: .init(x: 0.45, y: 0.41), startRadius: 8, endRadius: 224)
         }
         .clipShape(.rect(cornerRadius: 22))

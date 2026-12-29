@@ -135,6 +135,33 @@ import Testing
         }
     }
 
+    /// Two people in the same color hide the contact between the hands and the skin. Only in the last step the patient moves without help.
+    @Test(arguments: scenes) func theHighlightKeepsTheHelperApartFromThePatient(_ scene: VisualScene) {
+        let acting = SceneLayout(scene).actingPeople, looks = Set(people(scene, 0).enumerated().filter { acting.contains($0.offset) }.map(\.element.person.look))
+        #expect(looks.contains(.helper))
+        #expect(looks.contains(.patient) == (scene == .adultUntil))
+    }
+
+    @Test @MainActor func theHighlightMarksTheSkinAndTheClothesAreMatte() async throws {
+        let source = try await SceneBody.load(), body = try SceneBody(source, mesh: SceneBody.mesh(source, bareChest: false))
+        func tints(_ look: ScenePerson.Look, mark: SceneTint?) -> Set<SceneTint> {
+            var used = Set<SceneTint>()
+            body.paint(ScenePerson(look: look, pose: CPRPoses.patient()), mark: mark) { tint in
+                used.insert(tint)
+                return tint.material(dark: false, contrast: false)
+            }
+            return used
+        }
+        let looks: [ScenePerson.Look] = [.patient, .helper, .second]
+        for look in looks {
+            #expect(!tints(look, mark: nil).contains(.amber), "\(look)")
+            let marked = tints(look, mark: .amber)
+            #expect(marked.isSuperset(of: [.amber, .ink]) && marked.isDisjoint(with: [.skin, .helperSkin, .sage, .blue, .teal]), "\(look)")
+        }
+        #expect(Set(looks.map { tints($0, mark: nil).intersection([.sage, .blue, .teal]) }).count == 3)
+        #expect(body.materials.allSatisfy { ($0 as? PhysicallyBasedMaterial)?.metallic.scale ?? 0 == 0 })
+    }
+
     @Test func aDamagedModelFileGivesAnErrorInsteadOfACrash() {
         for json in ["", "{}", #"{"joints":[{"name":"root","parent":0,"translation":[0,0,0],"rotation":[0,0,0,1]}],"shapes":{}}"#,
                      #"{"joints":[{"name":"root","parent":-1,"translation":[0],"rotation":[0,0,0,1]}],"shapes":{}}"#] {

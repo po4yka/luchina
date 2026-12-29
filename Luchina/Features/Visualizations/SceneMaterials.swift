@@ -76,6 +76,8 @@ extension SceneTint {
         case .amber: 0xFC8122
         case .gold: 0xFFC453
         case .sand: 0xE1C7A6
+        case .mat: dark ? 0x7C8898 : 0xE1C7A6
+        case .still: dark ? 0x4F6078 : 0xA3B1C1
         case .clay: 0xC87855
         case .sage: 0x73AE92
         case .wood: 0xC68B58
@@ -96,10 +98,24 @@ extension SceneTint {
         }
     }
 
-    @MainActor func material(dark: Bool) -> PhysicallyBasedMaterial {
+    /// Red, green and blue from 0 to 1. With Increase Contrast, pale parts become darker on the light background
+    /// and dark parts become lighter on the dark background. The hue and the order of the tints stay the same.
+    func color(dark: Bool, contrast: Bool) -> SIMD3<Double> {
         let rgb = rgb(dark: dark)
-        let tint = UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
-                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        let color = SIMD3(Double(rgb >> 16), Double(rgb >> 8 & 255), Double(rgb & 255)) / 255
+        guard contrast else { return color }
+        let light = Self.luminance(color)
+        return color * pow((dark ? max(light, 0.13 + 0.3 * light) : min(light, 0.12 + 0.4 * light)) / light, 1 / 2.2)
+    }
+
+    static func luminance(_ color: SIMD3<Double>) -> Double {
+        func linear(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear(color.x) + 0.7152 * linear(color.y) + 0.0722 * linear(color.z)
+    }
+
+    @MainActor func material(dark: Bool, contrast: Bool) -> PhysicallyBasedMaterial {
+        let color = color(dark: dark, contrast: contrast)
+        let tint = UIColor(red: color.x, green: color.y, blue: color.z, alpha: 1)
         var surface = PhysicallyBasedMaterial()
         surface.roughness = 0.53
         var texture: TextureResource?
@@ -119,7 +135,7 @@ extension SceneTint {
         case .wood:
             texture = SurfaceMaps.grain
             surface.roughness = 0.64
-        case .rubber, .sand, .clay, .sage:
+        case .rubber, .sand, .mat, .still, .clay, .sage:
             surface.roughness = 0.85
         case .glass:
             surface.roughness = 0.11

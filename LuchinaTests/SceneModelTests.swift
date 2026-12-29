@@ -212,18 +212,26 @@ import Testing
         }
     }
 
+    private func light(_ tint: SceneTint, dark: Bool, contrast: Bool = false) -> Double {
+        SceneTint.luminance(tint.color(dark: dark, contrast: contrast)) + 0.05
+    }
+
     @Test func theHelperStaysDistinctFromTheOtherPerson() {
-        func light(_ tint: SceneTint, _ dark: Bool) -> Float {
-            let rgb = tint.rgb(dark: dark)
-            let linear = [rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255].map { value -> Float in
-                let v = Float(value) / 255
-                return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
-            }
-            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-        }
         for dark in [false, true] {
-            #expect((light(.skin, dark) + 0.05) / (light(.helperSkin, dark) + 0.05) >= 3)
+            #expect(light(.skin, dark: dark) / light(.helperSkin, dark: dark) >= 3)
+            #expect(light(.skin, dark: dark, contrast: true) / light(.helperSkin, dark: dark, contrast: true) >= 2)
         }
+    }
+
+    /// The backgrounds are white and the dark gray of a grouped cell.
+    @Test func increaseContrastSeparatesEachPartFromTheBackground() {
+        for tint in SceneTint.allCases {
+            #expect(1.05 / light(tint, dark: false, contrast: true) >= 2, "\(tint)")
+            #expect(light(tint, dark: true, contrast: true) / 0.0616 >= 2.8, "\(tint)")
+            #expect(light(tint, dark: false, contrast: true) <= light(tint, dark: false) + 0.0001, "\(tint)")
+            #expect(light(tint, dark: true, contrast: true) >= light(tint, dark: true) - 0.0001, "\(tint)")
+        }
+        #expect(1.05 / light(.porcelain, dark: false) < 1.3)
     }
 
     @Test func aCurveIsRoundedButStraightWallsAndDrawnPointsStay() throws {

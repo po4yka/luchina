@@ -468,6 +468,9 @@ struct SceneLayout {
     private(set) var moving = Set<Int>()
     private(set) var movingJoints = Set<Int>()
     private(set) var movingPeople = Set<Int>()
+    /// The people that the highlight marks. A helper tilts the head of the patient by 5 cm at most.
+    /// Such a patient stays neutral, so the hands of the helper stay clear on the skin.
+    private(set) var actingPeople = Set<Int>()
     /// The largest size of each part during the motion. It selects the detail of the mesh.
     private(set) var reach: [V3] = []
     private(set) var jointReach: [V3] = []
@@ -507,9 +510,9 @@ struct SceneLayout {
                     boxes[index].formUnion(part.center + half)
                 }
                 for (person, figure) in drawing.people.enumerated() {
-                    if zip(first.people[person].joints.positions, figure.joints.positions).contains(where: { simd_distance($0, $1) > 0.002 }) {
-                        movingPeople.insert(person)
-                    }
+                    let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
+                    if far > 0.002 { movingPeople.insert(person) }
+                    if far > (figure.person.look == .patient ? 0.1 : 0.002) { actingPeople.insert(person) }
                     for (joint, box) in figure.boxes.enumerated() {
                         bodies[person][joint].formUnion(box.center - box.half)
                         bodies[person][joint].formUnion(box.center + box.half)
@@ -602,6 +605,7 @@ extension VisualScene {
         }
     }
 
+    var materials: [any RealityKit.Material] { model.model?.materials ?? [] }
     var partNames: Set<String> { Set(parts.compactMap(\.name)) }
     var shapeNames: Set<String> {
         Set(model.components[BlendShapeWeightsComponent.self]?.weightSet.flatMap(\.weightNames) ?? [])
@@ -643,17 +647,25 @@ extension VisualScene {
         model.components.set(shapes)
     }
 
-    /// The parts of the model have names. The eyes keep the colors of the file. The highlight changes the clothes only.
-    func paint(_ person: ScenePerson, clothes: SceneTint?, _ material: (SceneTint) -> PhysicallyBasedMaterial) {
+    /// The parts of the model have names. The eyes keep the colors of the file.
+    /// A mark colors the skin. The clothes become dark, so the hands stay clear against them.
+    func paint(_ person: ScenePerson, mark: SceneTint?, _ material: (SceneTint) -> PhysicallyBasedMaterial) {
         let dark = person.look == .helper
+        func cloth(_ tint: SceneTint) -> PhysicallyBasedMaterial {
+            var surface = material(tint)
+            surface.metallic = 0.0
+            surface.clearcoat = 0.0
+            surface.roughness = 0.9
+            return surface
+        }
         model.model?.materials = parts.map { part in
             switch part.name {
-            case "Skin", "SkinUnderShirt": material(dark ? .helperSkin : .skin)
-            case "Nails": material(dark ? .helperNail : .nail)
+            case "Skin", "SkinUnderShirt": mark.map(cloth) ?? material(dark ? .helperSkin : .skin)
+            case "Nails": mark.map(cloth) ?? material(dark ? .helperNail : .nail)
             case "Hair": material(person.look == .second ? .leather : .rubber)
-            case "Lips": material(dark ? .helperLips : .lips)
-            case "Shirt": material(clothes ?? (person.look == .patient ? .sage : dark ? .blue : .amber))
-            case "Trousers": material(clothes ?? (person.look == .patient ? .graphite : dark ? .ink : .slate))
+            case "Lips": mark.map(cloth) ?? material(dark ? .helperLips : .lips)
+            case "Shirt": cloth(mark != nil ? .ink : person.look == .patient ? .sage : dark ? .blue : .teal)
+            case "Trousers": cloth(mark != nil ? .ink : person.look == .patient ? .graphite : dark ? .ink : .slate)
             case "Shoes": material(.rubber)
             default: part
             }
@@ -674,6 +686,7 @@ extension VisualScene {
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
     private var colors: [SceneTint?] = []
     private var darkMode: Bool?
+    private var contrast = false
     private var view: SceneViewpoint?
     private var ratio: Float = 0
     private var pose: SceneDrawing
@@ -749,15 +762,16 @@ extension VisualScene {
         content.add(model)
     }
 
-    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool,
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, contrast: Bool, highlight: Bool,
                 alternate: Bool, showsJoints: Bool) {
         let diagram = showsJoints && joints != nil
         let switched = pose.showsJoints != diagram
-        let changed = darkMode != dark
+        let changed = darkMode != dark || self.contrast != contrast
         let moved = switched || progress != time || self.alternate != alternate
         let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
+            self.contrast = contrast
             materials.removeAll(keepingCapacity: true)
         }
         if moved || repaint {
@@ -778,9 +792,9 @@ extension VisualScene {
                     node.transform = Transform(scale: (part.size + 2 * layer.lifts[index]) / layer.baseSizes[index],
                                                rotation: part.rotation, translation: part.center)
                 }
-                let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
+                let tint: SceneTint = highlight ? (moving ? .amber : .still) : part.tint
                 if switched || changed || colors[index] != tint {
-                    let surface = materials[tint] ?? tint.material(dark: dark)
+                    let surface = materials[tint] ?? tint.material(dark: dark, contrast: contrast)
                     materials[tint] = surface
                     node.model?.materials = [surface]
                     colors[index] = tint
@@ -789,9 +803,9 @@ extension VisualScene {
             for (index, (body, figure)) in zip(bodies, pose.people).enumerated() {
                 if moved || progress == nil { body.pose(figure) }
                 if repaint {
-                    let clothes: SceneTint? = highlight ? (layout.movingPeople.contains(index) ? .amber : dark ? .ink : .silver) : nil
-                    body.paint(figure.person, clothes: clothes) { tint in
-                        let surface = materials[tint] ?? tint.material(dark: dark)
+                    let mark: SceneTint? = highlight ? (layout.actingPeople.contains(index) ? .amber : .porcelain) : nil
+                    body.paint(figure.person, mark: mark) { tint in
+                        let surface = materials[tint] ?? tint.material(dark: dark, contrast: contrast)
                         materials[tint] = surface
                         return surface
                     }

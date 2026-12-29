@@ -41,7 +41,7 @@ extension SceneDrawing {
 
     mutating func draw(_ stage: SceneStage) {
         focus = stage.focus
-        box(stage.ground.center - [0, 0.012, 0], [stage.ground.width, 0.024, stage.ground.depth], .sand, radius: 0.010)
+        box(stage.ground.center - [0, 0.012, 0], [stage.ground.width, 0.024, stage.ground.depth], .mat, radius: 0.010)
         for person in stage.people { self.person(person) }
         for figure in people { shade(figure.joints, floor: stage.ground.center.y) }
         for prop in stage.props {
