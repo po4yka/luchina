@@ -69,7 +69,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Weather guides show it below the instruction. Other guides show it above the first instruction and below later instructions. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -81,6 +81,16 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
 | `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+## Routes within a guide
+
+Use format 2 when the first action depends on the situation. Keep the format 1 fields `choice` and `shortcuts` separate from format 2 routes. The first step must give any action that cannot wait for a choice. Keep all essential instructions in the guide. A link can disappear after a withdrawal.
+
+- A step can have a list of `choices`. Each entry has a `label` in English and Russian and one destination. Use `step` for a later step number, starting at one, or `guide` for a related guide ID. Include at least two distinct labels and at least one step in the same guide. The reader must select a route before continuing.
+- Set `end` to `true` on the last step of an early branch. Back follows the selected route. The verifier rejects unreachable steps and cycles within a guide.
+- Use `links` for optional guide IDs. Only visible guides can open. Discreet guides cannot send or receive links. A reference in prose or speech still requires the target to have approval.
+- For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
+- The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
 
 ### Links and choices
 

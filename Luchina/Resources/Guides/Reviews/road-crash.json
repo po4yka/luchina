@@ -1,5 +1,5 @@
 {
-  "content": "89c4af28b4bf1b5b",
+  "content": "46786fedf2b3f943",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -30,7 +30,7 @@
         },
         {
           "text": "Step 2, both, 1 high: No instruction for a lone rescuer without phone or signal.",
-          "resolution": null
+          "resolution": "Step 2 now distinguishes adult and child CPR and continued pressure for severe bleeding. See RCUK Adult BLS, Paediatric BLS and First Aid."
         },
         {
           "text": "Step 2, both, 2 medium, 7 low: Small wording points in the call report and in the term for no response.",
@@ -280,6 +280,14 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "46786fedf2b3f943",
+      "findings": []
     }
   ],
   "decision": null
