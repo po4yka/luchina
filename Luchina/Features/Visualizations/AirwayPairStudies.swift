@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -170,7 +169,7 @@ extension SceneDrawing {
         let normal = frame.act(frontAirway)
         let side = frame.act(acrossAirway)
         // The radius of the elliptical jacket along the floor normal changes during the turn.
-        let clearance = simd_length(V3(0.3155 * sin(angle), 0.2095 * cos(angle), 0))
+        let clearance = simd_length(V3(AdultFigure.jacket / 2 * sin(angle), 0.2095 * cos(angle), 0))
         let hip = V3(0.46, clearance + 0.001, -0.205 * sin(angle))
         let head = hip - acrossAirway * 0.947
         box([0, -0.036, -0.12], [1.739, 0.072, 1.381], .fabric, radius: 0.03)
@@ -337,4 +336,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

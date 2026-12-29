@@ -117,7 +117,7 @@ final class AnswerFlowTests: XCTestCase {
         // One number, several numbers, and no number.
         for (locale, question, help) in [("ru-GE", "Папа упал и не дышит", "answers.urgent"), ("ru-KZ", "Папа упал и не дышит", "answers.urgent"),
                                          ("en-001", "My father is not breathing", "answers.urgent.guide")] {
-            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("answers.open"))
             ask(question)

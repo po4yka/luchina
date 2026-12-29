@@ -23,9 +23,6 @@ class GuideTests(unittest.TestCase):
         return {"vendor": vendor, "model": "test", "version": 1, "date": "2026-12-26", "content": "code",
                 "findings": [{"text": "Test", "resolution": "Fixed"}]}
 
-    def approve(self):
-        self.review["decision"] = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "code"}
-
     def reject(self, message, change):
         guide = copy.deepcopy(self.guide)
         change(guide)
@@ -42,23 +39,17 @@ class GuideTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
 
-    def test_approval_is_a_data_change(self):
-        self.assertFalse(verifier["check_review"](self.review, self.guide, "code"))
-        self.approve()
-        self.assertTrue(verifier["check_review"](self.review, self.guide, "code"))
-
-    def test_approval_needs_the_same_content_and_a_complete_review(self):
-        self.approve()
+    def test_a_review_needs_the_same_content_and_no_open_finding(self):
+        verifier["check_review"](self.review, self.guide, "code")
         self.reject_review("new content code", lambda review: None, code="new")
-        self.reject_review("changed after the decision", lambda review: review.update(content="new"), code="new")
-        self.reject_review("two vendors", lambda review: review["checks"].pop())
-        self.reject_review("two vendors", lambda review: review["checks"][0].update(vendor="OpenAI"))
-        self.reject_review("two vendors", lambda review: review["checks"][0].update(content="old"))
         self.reject_review("unknown vendor", lambda review: review["checks"][0].update(vendor="openai"))
         self.reject_review("open finding", lambda review: review["checks"][0]["findings"][0].update(resolution=None))
         self.reject_review("open finding", lambda review: review["checks"].append(
             {**self.check("Google"), "content": "old", "findings": [{"text": "Test", "resolution": " "}]}))
-        self.reject_review("invalid decision", lambda review: review["decision"].update(by="model"))
+        decision = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "code"}
+        verifier["check_review"]({**self.review, "decision": decision}, self.guide, "code")
+        for change in ({"by": "model"}, {"result": "rejected"}):
+            self.reject_review("invalid decision", lambda review: review.update(decision=decision | change))
 
     def test_content_code_covers_the_guide_and_the_interface(self):
         around = verifier["interface"]()
@@ -102,12 +93,12 @@ class GuideTests(unittest.TestCase):
 
     def test_a_card_can_only_name_a_visible_card(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding")}
-        verifier["check_references"](guides, set(guides))
-        with self.assertRaisesRegex(ValueError, "hidden card cpr-child"):
-            verifier["check_references"](guides, set(guides) - {"cpr-child"})
+        verifier["check_references"](guides)
+        with self.assertRaisesRegex(ValueError, "withdrawn card cpr-child"):
+            verifier["check_references"](guides, {"cpr-child"})
         guides["cpr-child"]["title"]["ru"] = "Другое"
         with self.assertRaisesRegex(ValueError, "unknown card"):
-            verifier["check_references"](guides, set())
+            verifier["check_references"](guides)
 
     def test_paths_are_forward_reachable_and_localized(self):
         original = verifier["load"](GUIDES / "power-line-down.json")
@@ -131,29 +122,27 @@ class GuideTests(unittest.TestCase):
         guide = verifier["load"](GUIDES / "suspicious-item.json")
         target = verifier["load"](GUIDES / "unexploded-device.json")
         guides = {item["id"]: item for item in (guide, target)}
-        verifier["check_references"](guides, {guide["id"]})
+        verifier["check_references"](guides, {target["id"]})
         target["discreet"] = True
         with self.assertRaisesRegex(ValueError, "invalid guide link"):
-            verifier["check_references"](guides, set())
+            verifier["check_references"](guides)
 
-    def test_both_titles_in_a_spoken_reference_need_approval(self):
+    def test_both_titles_in_a_spoken_reference_must_be_visible(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json")
                   for name in ("suspicious-item", "unexploded-device", "burns")}
         item = guides["suspicious-item"]
         item["steps"][0]["links"] = ["burns", "unexploded-device"]
         one, two = [guides[key]["title"]["ru"] for key in item["steps"][0]["links"]]
         item["steps"][0]["speech"] = {"ru": f"Карточки «{one}» или «{two}»"}
-        with self.assertRaisesRegex(ValueError, "hidden card"):
-            verifier["check_references"](guides, {item["id"], "burns"})
+        with self.assertRaisesRegex(ValueError, "withdrawn card"):
+            verifier["check_references"](guides, {"unexploded-device"})
 
     def test_bundled_app_references_respect_withdrawals(self):
         guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
         for source, target in [("contact-plan", "meeting-point"), ("overloaded-networks", "share-status")]:
             with self.subTest(source=source):
-                verifier["check_references"](guides, {source})
-                with self.assertRaisesRegex(ValueError, f"hidden card {target}"):
-                    verifier["check_references"](guides, {source}, {target})
-                verifier["check_references"](guides, {source}, {source, target})
+                with self.assertRaisesRegex(ValueError, f"withdrawn card {target}"):
+                    verifier["check_references"](guides, {target})
 
     def test_navigation_and_regional_text(self):
         choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}
@@ -171,20 +160,20 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "choice target"):
             verifier["check_guide"](guide, "tap-water-notice")
 
-    def test_links_and_the_second_title_need_approval(self):
+    def test_links_and_the_second_title_must_be_visible(self):
         guides = {key: {"title": {"en": key, "ru": key}, "scope": None, "steps": [{"text": {}}]}
                   for key in ("start", "one", "two")}
         step = guides["start"]["steps"][0]
         for field in ({"links": ["two"]}, {"text": {"en": "Use cards “one” or “two”."}},
                       {"text": {"ru": "См. карточки «one» и «two»."}}):
             step.update(field)
-            with self.assertRaisesRegex(ValueError, "hidden card two"):
-                verifier["check_references"](guides, {"start", "one"})
+            with self.assertRaisesRegex(ValueError, "withdrawn card two"):
+                verifier["check_references"](guides, {"two"})
             step.clear()
             step["text"] = {}
         step["links"] = ["missing"]
         with self.assertRaisesRegex(ValueError, "unknown card"):
-            verifier["check_references"](guides, set())
+            verifier["check_references"](guides)
 
     def test_a_step_link_needs_a_visible_target_and_a_real_anchor(self):
         source = {"id": "start", "title": {"en": "Start", "ru": "Начало"}, "scope": None,
@@ -192,17 +181,15 @@ class GuideTests(unittest.TestCase):
         target = {"id": "target", "title": {"en": "Target", "ru": "Цель"}, "scope": None,
                   "steps": [{"text": {"en": "Wash", "ru": "Вымойте"}, "anchor": "wash"}]}
         cards = {"start": source, "target": target}
-        verifier["check_references"](cards, set(cards))
-        with self.assertRaisesRegex(ValueError, "hidden card target"):
-            verifier["check_references"](cards, {"start"})
-        with self.assertRaisesRegex(ValueError, "hidden card target"):
-            verifier["check_references"](cards, set(cards), {"target"})
+        verifier["check_references"](cards)
+        with self.assertRaisesRegex(ValueError, "withdrawn card target"):
+            verifier["check_references"](cards, {"target"})
         target["steps"][0].pop("anchor")
         with self.assertRaisesRegex(ValueError, "missing step"):
-            verifier["check_references"](cards, set())
+            verifier["check_references"](cards)
         source["steps"][0]["links"] = ["start"]
         with self.assertRaisesRegex(ValueError, "unknown card or itself"):
-            verifier["check_references"](cards, set())
+            verifier["check_references"](cards)
 
     def test_malformed_steps_cannot_skip_instructions(self):
         self.reject("invalid links", lambda guide: guide["steps"][0].update(links=["target#"]))

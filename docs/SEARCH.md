@@ -16,9 +16,9 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
-The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
+The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
-In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
+In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong.
 
 For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
 A hidden immediate example gives only the available emergency call. A hidden title cannot become a link.
@@ -127,5 +127,5 @@ The search adds 67 KB to the Luchina core. The project linked the release core f
 | Check | Content |
 | --- | --- |
 | Rust tests in [search.rs](../Core/src/search.rs) | Order, spelling errors, word forms, writing systems and random input |
-| [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, hidden guides, the plan after a lock, and damaged or missing sources |
+| [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, withdrawn guides, the plan after a lock, and damaged or missing sources |
 | [Search UI tests](../LuchinaUITests/SearchFlowTests.swift) | All public sources with a locked plan, a private record that disappears after a lock, a closed keyboard above an open guide, and the first step with the largest text |

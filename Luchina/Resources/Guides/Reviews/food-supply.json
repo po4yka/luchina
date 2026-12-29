@@ -1,5 +1,5 @@
 {
-  "content": "86b63b4ab00b73ff",
+  "content": "a99d8bdca104fd31",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily figure follows the UK guidance, but the US source recommends one gallon per person per day for drinking and sanitation. The card does not acknowledge the different recommendations or explain whether the stated supply covers sanitation. Be Ready: 3 litres per person per day of bottled water. Ready.gov kit: one gallon per person per day for drinking and sanitation. The card keeps 3 litres. The owner decides.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says \"at least\" 3 litres of bottled drinking water and that washing and cooking need extra water. 3 litres is the UK drinking figure; the Ready.gov gallon covers drinking and sanitation."
         },
         {
           "text": "Step 4, both, low: The card makes 3 litres a daily minimum. The UK passage specifies 3 litres per person per day and explicitly applies 'at least' to the number of days.",
@@ -75,7 +75,7 @@
         },
         {
           "text": "Step 4, 8, both, 1 medium, 1 low: Water quantity and the limit for dented cans differ between sources. Same decisions as before: 3 litres (Be Ready) and the stricter can rule (Ready.gov).",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now states that 3 litres (Be Ready) is for drinking and that washing and cooking need more. Step 8 keeps the stricter Ready.gov rule to discard any dented can."
         },
         {
           "text": "Step 5, both, low: The card specifically lists infant formula but omits the broader recommendation to stock food for infants. Readers may overlook infant food other than formula.",
@@ -140,7 +140,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily allowance follows the UK passage, but the US passage recommends one gallon per person per day for drinking and sanitation. The card does not distinguish these recommendations or say whether the supply must cover sanitation when tap water is unavailable. Be Ready and Ready.gov give different water amounts; open owner point.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says that the 3 litres is drinking water, a minimum, and that washing and cooking need extra water."
         },
         {
           "text": "Step 5, ru, low: “Диетическое питание” can mean food marketed for dieting rather than food that meets a person's specific dietary requirements. The English version more clearly indicates a special diet.",
@@ -224,6 +224,43 @@
         {
           "text": "Step 1, 4, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a99d8bdca104fd31",
+      "findings": [
+        {
+          "text": "Step 1, low: \"Does not spoil\" sounds like food with no expiry.",
+          "resolution": "No change. Step 7 says to check expiry dates and replace expired food."
+        },
+        {
+          "text": "Step 4, low: Sources give different amounts of water, and the extra amount is not set.",
+          "resolution": "No change. The card gives the UK minimum for drinking and says that washing and cooking need more."
+        },
+        {
+          "text": "Step 5, high: Bottles are listed without the condition of safe water to wash them.",
+          "resolution": "No change. Step 5 names the card \"Feed an infant without safe water\", which says to use a disposable cup if bottles cannot be washed and sanitized."
+        },
+        {
+          "text": "Step 5, low: The Russian words for special diet food can read as ordinary diet products.",
+          "resolution": "No change. The words are used for food for a diet that a person needs, and the step starts with \"if needed\"."
+        },
+        {
+          "text": "Step 6, medium: Airtight containers for food in cardboard boxes are missing.",
+          "resolution": "No change. This protects stored food but is not needed on a short card; steps 7 and 8 cover checking and discarding."
+        },
+        {
+          "text": "Step 8, medium: Not tasting doubtful food and not eating food reached by flood water are missing.",
+          "resolution": "No change. Step 8 says to discard food you are not sure about and names the card \"Food after a flood\"."
+        },
+        {
+          "text": "Step 8, low: Covered containers, clean utensils, rubbish and the two-hour rule are missing.",
+          "resolution": "No change. These concern handling food during an emergency, not keeping a supply."
         }
       ]
     }

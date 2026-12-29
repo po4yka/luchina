@@ -25,7 +25,7 @@ final class DiscreetFlowTests: XCTestCase {
 
     private func launch(_ locale: String = "en-GE", language: String = "en", large: Bool = false, setup: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
-        app.launchArguments = ["-appLocale", setup ? "" : locale, "-AppleLanguages", "(\(language))", "-isolatedInventoryTests", "-showHiddenGuides", "-discreetGuide", "burns"] + arguments
+        app.launchArguments = ["-appLocale", setup ? "" : locale, "-AppleLanguages", "(\(language))", "-isolatedInventoryTests", "-discreetGuide", "burns"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
     }
