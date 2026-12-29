@@ -721,7 +721,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
-        guard let current = library.guides.first(where: { $0.id == guide.id }),
+        guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,
+              let current = library.guides.first(where: { $0.id == guide.id }),
               guide.version == current.version, guide.bundledContent == current.bundledContent else { return nil }
         let steps = scenes(for: current)
         return steps.indices.contains(step) ? steps[step] : nil

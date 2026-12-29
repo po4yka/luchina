@@ -88,8 +88,9 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.navigationBars.buttons.element(boundBy: 0).tap()
             tap(any("guide.severe-bleeding"))
-            tap(any("guide.related.tourniquet"))
-            tap(any("guide.return"))
+            tap(any("guide.link.tourniquet"))
+            XCTAssertTrue(any("guide.instruction").appears())
+            app.navigationBars.buttons.element(boundBy: 0).tap()
             XCTAssertTrue(app.reach(any("guide.jump.4")))
             app.terminate()
         }

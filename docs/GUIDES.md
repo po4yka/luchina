@@ -12,7 +12,7 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 **Injuries, wounds and bites** follows **Health and first aid**. The topic has no row when the catalog has no available injury guides. The severe allergy guide stays under Health and first aid. A link to it can appear in bite and sting guides when both guides are available.
 
-An injury guide puts the first action before the scope on screen and in speech. A shortcut goes to a step of the same guide. A related guide opens at its first step. Use the return button to go back to the previous step and its timer. The return list stays in memory only while the view is open. The app omits unavailable and discreet guides from these links. Country instructions refer to the place of the incident. Do not infer it from the interface language.
+An injury guide puts the first action before the scope on screen and in speech. A shortcut goes to a step of the same guide. A related guide opens at its first step. Use Back to return to the previous step and its timer. The app omits unavailable and discreet guides from these links. Country instructions refer to the place of the incident. Do not infer it from the interface language.
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
 
@@ -53,13 +53,14 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. |
+| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
 | `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
-| `shortcuts` | Optional list on the first step. Each entry has a `label` in English and Russian and a `step` number from 2 to the last step. The first step is 1. Include all conditions for the action at the destination. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
+| `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
+| `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ### Links and choices

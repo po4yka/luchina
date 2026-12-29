@@ -38,6 +38,18 @@ struct GuideDocument: Decodable {
             let label: [String: String]
         }
 
+        struct Shortcut: Decodable {
+            let step: Int
+            let label: [String: String]
+        }
+
+        struct Regional: Decodable {
+            let text: [String: String]
+            let support: [Support]
+        }
+
+        let shortcuts: [Shortcut]?
+        let regional: [String: Regional]?
         let text: [String: String]
         let speech: [String: String]?
         let support: [Support]?
@@ -45,11 +57,6 @@ struct GuideDocument: Decodable {
         let timer: String?
         let timerEnd: [String: String]?
         let rhythm: String?
-        struct Shortcut: Decodable {
-            let step: Int
-            let label: [String: String]
-        }
-        let shortcuts: [Shortcut]?
         /// A named entry point remains valid when a new version moves the step.
         let anchor: String?
         let links: [String]?
@@ -93,15 +100,23 @@ struct GuideDocument: Decodable {
         let choices = steps.indices.filter { steps[$0].choice != nil }
         guard Set(anchors).count == anchors.count,
               choices.isEmpty || (choices.first == 1 && choices.count > 1) else { return false }
-        return steps.enumerated().allSatisfy { index, step in
-            let links = step.shortcuts ?? []
-            return valid(step) && Set(links.map(\.step)).count == links.count && links.allSatisfy {
-                index == 0 && $0.step > 1 && $0.step <= steps.count && readable($0.label)
-            }
-        }
+        return steps.enumerated().allSatisfy { valid($1, at: $0) }
     }
 
-    private func valid(_ step: Step) -> Bool {
+    private func valid(_ step: Step, at index: Int) -> Bool {
+        if let shortcuts = step.shortcuts {
+            let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
+            guard !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
+                  shortcuts.allSatisfy({ $0.step > index + 1 && $0.step <= last && readable($0.label) })
+            else { return false }
+        }
+        if let regional = step.regional {
+            guard !regional.isEmpty else { return false }
+            for (code, variant) in regional {
+                guard code.wholeMatch(of: /[A-Z]{2}/) != nil, readable(variant.text), !variant.support.isEmpty,
+                      variant.support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+            }
+        }
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
@@ -213,11 +228,17 @@ struct GuideLibrary {
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "tourniquet", "amputation",
         "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
         "person-in-water", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
-        "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
-        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
+        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
+        "sinking-car", "car-in-flood",
+        "fell-through-ice", "cold-water", "rip-current",
+        "avalanche-caught", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
+        "electric-shock", "heart-attack", "after-strangulation",
+        "flash-flood", "dam-failure", "storm-surge", "tsunami",
+        "debris-flow", "rockfall", "landslide",
+        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
-        "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
+        "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
+        "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "kidnapped", "ransom-demand",

@@ -1,0 +1,60 @@
+{
+  "content": "4a0f9bfcf5a2dcae",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d22c337e64024e22",
+      "findings": [
+        {
+          "text": "Step 1 (gedis, park, ucanr): The gedis excerpt lacks the forest-fire passage. Early evacuation and vegetation-free ground are supported, but the emergency-call and location-reporting instructions need the relevant excerpt.",
+          "resolution": "Salt Lake County explicitly advises a trapped caller to give their location. Added this source."
+        },
+        {
+          "text": "Steps 1–2 (park): Present a ditch or depression on level ground as an alternative when first trapped. The excerpt does not require waiting until flames are about to overtake the person before lying face down and covering the body.",
+          "resolution": "Moved the depression to the first trapped step and removed the wait for flames."
+        },
+        {
+          "text": "Step 3 (ucanr): Specify the best-constructed available building, wet towels across window and door edges, and remaining inside while the fire front passes. The current step omits the duration of sheltering.",
+          "resolution": "Added the building selection, towels and duration of shelter from UC ANR."
+        },
+        {
+          "text": "Step 3 (readyfire, ucanr): The readyfire excerpt is empty and this card's ucanr excerpt does not specify staying low or reporting the exact location. Obtain the missing support.",
+          "resolution": "UC ANR specifies staying low and Salt Lake County specifies giving a location."
+        },
+        {
+          "text": "Step 4 (readyfire, park, ucanr): The empty readyfire excerpt leaves hot ash, falling branches and burning debris unverified. Add the supported warning to avoid fallen electrical wires and treat them as energized.",
+          "resolution": "Replaced the debris list with ash and the live-wire warning using CDC and UC ANR."
+        },
+        {
+          "text": "Step 4 (readyfire): Russian 'тлеющих обломков' means smouldering debris and narrows the English 'burning debris'. Align both versions with the retrieved passage once available.",
+          "resolution": "Removed the ambiguous debris wording in both versions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e78374f28f496eaf",
+      "findings": [
+        {
+          "text": "Steps 1–3 (park, ucanr): Separate the shelter choices before directing trapped people to open ground. Use an accessible solid building when available and reserve lying face down outdoors for people without shelter.",
+          "resolution": "Put a sturdy building before open ground. The outdoor position applies only without shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4a0f9bfcf5a2dcae",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

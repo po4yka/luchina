@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "avalanche-caught",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "mountain.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "caught": {
+      "title": "Avalanche Safety Tips",
+      "publisher": "Wasatch County Sheriff",
+      "url": "https://www.wasatchsheriff.gov/post/avalanche-safety-tips-from-wasatch-county-sheriff-s-office",
+      "region": "US",
+      "published": "2024-02-09",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "airbag": {
+      "title": "Glossary – Avalanche Airbag",
+      "publisher": "Avalanche Canada",
+      "url": "https://avalanche.ca/glossary?q=facets",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "comprescue": {
+      "title": "Companion Rescue",
+      "publisher": "US National Avalanche Center, avalanche.org",
+      "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/",
+      "region": "US",
+      "published": "2022-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Caught in an avalanche",
+    "ru": "Меня захватила лавина"
+  },
+  "scope": {
+    "en": "Snow is moving under you or carrying you.",
+    "ru": "Снег поехал у вас под ногами или уже несёт вас."
+  },
+  "terms": {
+    "en": "caught buried avalanche escape air pocket snow slide",
+    "ru": "меня накрыло засыпало тащит вниз лавина воздух у лица снежная доска"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Try to get to the side of the moving snow. If you have an avalanche airbag, pull its handle now.",
+        "ru": "Попытайтесь уйти в сторону из движущегося снега. Если у вас лавинный рюкзак с подушкой безопасности, сразу потяните за рукоятку."
+      },
+      "support": [
+        {
+          "source": "caught",
+          "passage": "If caught in an avalanche"
+        },
+        {
+          "source": "airbag",
+          "passage": "Avalanche Airbag"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "As the snow slows, try to stay at the surface with swimming movements. Protect your mouth with one arm. Make space in front of your face with the other.",
+        "ru": "Когда снег замедляется, старайтесь удержаться на поверхности плавательными движениями. Одной рукой прикройте рот, другой освободите место перед лицом."
+      },
+      "support": [
+        {
+          "source": "caught",
+          "passage": "If caught in an avalanche"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If buried, shield your mouth with one arm and clear space in front of your face with the other if you can. Call or send SOS as soon as possible. If you escape and companions are missing, search immediately if safe. Do not delay the search to call.",
+        "ru": "Если вас засыпало, одной рукой прикройте рот, другой по возможности освободите место перед лицом. Как можно скорее звоните или подайте сигнал SOS. Если выбрались и кто-то пропал, сразу начните поиск, если безопасно. Не откладывайте его ради звонка."
+      },
+      "support": [
+        {
+          "source": "caught",
+          "passage": "If caught in an avalanche"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Emergency response"
+        }
+      ],
+      "links": [
+        "avalanche"
+      ]
+    }
+  ]
+}
