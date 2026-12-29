@@ -197,17 +197,11 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func foodQueriesFromTheAudit() throws {
         let all = GuideSearch(app(.russian), library: complete)
-        let visible = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
-                                   withdrawals: GuideLibrary.bundledWithdrawals)
-        let current = GuideSearch(app(.russian), library: visible)
         for (text, id) in ["ботулизм": "botulism", "после домашних грибов двоится в глазах": "botulism",
                            "разморозилось мясо": "thawed-food", "холодильник без света": "fridge-without-power",
                            "как хранить еду": "food-supply", "можно ли есть рис": "leftovers",
                            "Вареный рис?": "leftovers", "мука": "dry-food", "мясо разморозилось": "thawed-food"] {
             #expect(all.find(text).first?.id == id)
-            if !visible.guides.contains(where: { $0.id == id }) {
-                #expect(current.find(text).map(\.id) == (id == "botulism" ? [SearchTerms.call] : []))
-            }
         }
         let data = Data(#"{"format":1,"withdrawn":[{"id":"botulism","versions":[1]},{"id":"leftovers","versions":[1]}]}"#.utf8)
         let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data)

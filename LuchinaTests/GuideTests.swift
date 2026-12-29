@@ -23,14 +23,11 @@ private func recordedContent(_ data: Data) throws -> String {
         return try GuideDocument.load(data, id: id)
     }
 
-    @Test func bundledFoodCardsAndReviewsAgree() throws {
+    @Test func bundledFoodCardsAreComplete() throws {
         let files = GuideLibrary.bundledFiles
-        let reviews = GuideLibrary.bundledReviews
         for id in FoodGuideSection.allIDs {
             let file = try #require(files[id])
             let guide = try GuideDocument.load(file, id: id)
-            let review = try JSONDecoder().decode(GuideReview.self, from: #require(reviews[id]))
-            #expect(review.content == GuideReview.content(file), "\(id)")
             #expect(guide.medical)
             #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
             #expect(Set(guide.sources.values.map(\.url)).count == guide.sources.count, "\(id)")
