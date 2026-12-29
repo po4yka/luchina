@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "dust-storm",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "wind",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dust": {
+      "title": "Dust Storms and Haboobs",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-dust-storm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "nwswindduring": {
+      "title": "During a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-during",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "dustair": {
+      "title": "The Journey of Dust",
+      "publisher": "NASA",
+      "url": "https://eospso.gsfc.nasa.gov/sites/default/files/publications/TheJourneyofDust_508.pdf#page=11",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dust or sand storm",
+    "ru": "Пыльная или песчаная буря"
+  },
+  "scope": {
+    "en": "Blowing dust obscures the road or fills the air.",
+    "ru": "Из-за пыли или песка плохо видно дорогу или трудно дышать."
+  },
+  "terms": {
+    "en": "dust storm sandstorm haboob visibility",
+    "ru": "пыльная песчаная буря пыль песок дорогу не видно"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not drive into dense dust. Before visibility drops, pull completely off the roadway as far as safely possible. Only after stopping off the road, turn off all lights, set the parking brake and take your foot off the brake.",
+        "ru": "Не въезжайте в плотную пыль. Пока видно дорогу, по возможности полностью съедьте с неё как можно дальше. Только после остановки вне проезжей части выключите все огни, включите стояночный тормоз и уберите ногу с педали тормоза."
+      },
+      "support": [
+        {
+          "source": "dust",
+          "passage": "Dust storm safety tips"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot pull off yet, turn the lights on and leave them on while driving. Slow down to match visibility, sound the horn occasionally and look for a safe exit. Never stop in a traffic lane.",
+        "ru": "Если пока нельзя съехать, включите фары и не выключайте их во время движения. Снизьте скорость с учётом видимости, иногда подавайте звуковой сигнал и ищите безопасный съезд. Не останавливайтесь на полосе движения."
+      },
+      "support": [
+        {
+          "source": "dust",
+          "passage": "Dust storm safety tips"
+        },
+        {
+          "source": "nwswindduring",
+          "passage": "During a Dust Storm"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay indoors with windows and doors closed. If you have to go out, limit your time outside and avoid strenuous activity. Switch air conditioning off.",
+        "ru": "Оставайтесь в помещении, закройте окна и двери. Если необходимо выйти, сократите время на улице и избегайте тяжёлой нагрузки. Выключите кондиционер."
+      },
+      "support": [
+        {
+          "source": "dustair",
+          "passage": "Dust storm safety tips"
+        },
+        {
+          "source": "nwswindduring",
+          "passage": "Dust storm safety"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "flash-flood",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "floodnow": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "floodout": {
+      "title": "Outdoor Activities – Flooding Safety and Preparedness",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/rnk/outdoorsflooding",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "flash": {
+      "title": "Flash Floods",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/mkx/taw-flash_floods",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Flash flood",
+    "ru": "Внезапный паводок"
+  },
+  "scope": {
+    "en": "A flash flood threatens or water begins rising nearby.",
+    "ru": "Угроза внезапного паводка или рядом начинает прибывать вода."
+  },
+  "terms": {
+    "en": "flash flood rising water canyon underpass downpour wash",
+    "ru": "внезапный паводок ливень затопило переход ущелье русло поток"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Near a stream or channel, climb to high ground at even a slight rise. Leave belongings behind. Leave low campsites and canyons. Do not try to outrun water along the valley floor.",
+        "ru": "У ручья или русла даже при небольшом подъёме воды сразу уходите на возвышенность. Бросьте вещи. Уходите из низких лагерей и ущелий. Не пытайтесь обогнать воду по дну долины."
+      },
+      "support": [
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        },
+        {
+          "source": "floodout",
+          "passage": "Outdoor recreation and flash flooding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never walk, swim or drive through floodwater. Turn back from flooded underpasses or bridges. Stay off bridges over fast water.",
+        "ru": "Не переходите, не переплывайте и не переезжайте затопленные участки. Развернитесь перед залитым переходом или мостом. Не выходите и не выезжайте на мост над бурным потоком."
+      },
+      "support": [
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ],
+      "links": [
+        "car-in-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "If moving water cuts you off, get to the highest point you can safely reach. Call emergency services and report your location.",
+        "ru": "Если поток отрезал путь, поднимитесь как можно выше, не заходя в воду. Позвоните в экстренную службу и сообщите, где вы."
+      },
+      "support": [
+        {
+          "source": "floodnow",
+          "passage": "Higher ground and avoiding flood waters"
+        }
+      ],
+      "links": [
+        "flood-at-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow official warnings. Rain upstream can cause flooding even if it is dry where you are. Stay away from the channel.",
+        "ru": "Следите за предупреждениями властей. Ливень выше по течению может вызвать паводок и там, где сухо. Не возвращайтесь к руслу."
+      },
+      "support": [
+        {
+          "source": "flash",
+          "passage": "Flash flood hazards"
+        },
+        {
+          "source": "floodout",
+          "passage": "Outdoor recreation and flash flooding"
+        }
+      ]
+    }
+  ]
+}
