@@ -14,7 +14,7 @@
       "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
       "region": "GB",
       "published": "2026-12-26",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "floodready": {
@@ -32,7 +32,7 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cdcfloodwater": {
@@ -41,26 +41,44 @@
       "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "floodnow": {
+    "flood": {
       "title": "During a Flood",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/flood-during",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "US public domain"
     },
-    "nwsroof": {
-      "title": "Floods",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/pbz/floods",
+    "fema": {
+      "title": "Kentucky Survivors: Tornado and Flood Safety Information",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/print/pdf/node/693974",
+      "region": "US",
+      "published": "2025-04-02",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "bridges": {
+      "title": "CERT Hazard Annexes, Floods",
+      "publisher": "US FEMA",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "US public domain",
+      "url": "https://www.ready.gov/sites/default/files/2019.CERT_.HazardAnnexes.IG_.FINAL_.508c.pdf#page=132"
+    },
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -79,25 +97,29 @@
   "steps": [
     {
       "text": {
-        "en": "As water rises or when ordered to evacuate, go to high ground now if a safe dry route remains. Otherwise go to the highest safe floor. Avoid a closed attic. Never cross floodwater. Call emergency services if in danger.",
-        "ru": "Если вода поднимается или объявлена эвакуация, сразу уходите на возвышенность, пока есть безопасный сухой путь. Иначе поднимитесь на самый высокий безопасный этаж. Избегайте закрытого чердака. Не переходите воду. При опасности вызовите экстренную службу."
+        "en": "If water rises or you are told to leave, get to high ground now by a dry route. Avoid bridges over fast water. Never enter floodwater. If trapped, go to the highest safe floor, never a closed attic. If trapped or in danger, call emergency services and follow the dispatcher. Signal for help.",
+        "ru": "Если вода прибывает или велят уходить, сразу уходите по сухому пути на возвышенность. Избегайте мостов над быстрым потоком. В воду не входите. Если выход отрезан, поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак. В ловушке или при опасности звоните в экстренную службу и следуйте указаниям оператора. Подавайте сигналы."
       },
       "support": [
         {
           "source": "lfbflood",
-          "passage": "What should I do if water is coming into my home?"
+          "passage": "If you are trapped"
         },
         {
           "source": "floodready",
-          "passage": "During a Flood"
+          "passage": "Stay Safe During"
         },
         {
-          "source": "floodready",
-          "passage": "Trapped in a building"
+          "source": "flood",
+          "passage": "Get to Higher Ground and Avoid Flood Waters"
         },
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
+        },
+        {
+          "source": "bridges",
+          "passage": "FL-6, Stay off bridges over fast-moving water"
         }
       ],
       "shortcuts": [
@@ -126,17 +148,21 @@
     },
     {
       "text": {
-        "en": "If you cannot leave the building safely, go to the highest floor. Take children, pets and the phone with you.",
-        "ru": "Если безопасно выйти из здания нельзя, поднимитесь на самый верхний этаж. Возьмите с собой детей, домашних животных и телефон."
+        "en": "If trapped, get everyone to the highest safe floor immediately. Avoid enclosed attics. Take pets and your phone only if safe and without delaying escape.",
+        "ru": "Если выход отрезан, немедленно поднимитесь со всеми на самый высокий безопасный этаж. Избегайте закрытых чердаков. Берите животных и телефон, только если это безопасно и не задержит спасение."
       },
       "support": [
         {
           "source": "floodready",
-          "passage": "During a Flood"
+          "passage": "Trapped in a building"
         },
         {
-          "source": "beflood",
-          "passage": "Actions you can take if you are about to be flooded or during a flood"
+          "source": "lfbflood",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
         }
       ]
     },
@@ -151,8 +177,8 @@
           "passage": "During a Flood"
         },
         {
-          "source": "nwsroof",
-          "passage": "Trapped in a building"
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
         }
       ]
     },
@@ -167,15 +193,15 @@
           "passage": "During a Flood"
         },
         {
-          "source": "nwsroof",
-          "passage": "Trapped in a building"
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not enter a basement or room with submerged outlets or cords. Do not touch wet switches or appliances. Never operate them while standing in water.",
-        "ru": "Не заходите в подвал или комнату, если розетки или шнуры в воде. Не касайтесь мокрых выключателей и приборов. Не пользуйтесь ими, стоя в воде."
+        "en": "Do not touch wet switches or appliances. While you stand in water, do not touch any switches or appliances. Stay out of rooms with submerged sockets or cables. Leave the area immediately if you see sparks or hear buzzing, crackling, snapping or popping.",
+        "ru": "Не трогайте мокрые выключатели и приборы. Если стоите в воде, не трогайте никакие выключатели и приборы. Не входите в комнаты, где розетки или провода под водой. Если видите искры, слышите гудение, треск, щелчки или хлопки, немедленно покиньте опасное место."
       },
       "support": [
         {
@@ -187,15 +213,19 @@
           "passage": "Actions you can take if you are about to be flooded or during a flood"
         },
         {
-          "source": "floodnow",
-          "passage": "Practice electrical safety"
+          "source": "fema",
+          "passage": "Page two, electrical safety"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Never use wet appliances"
         }
       ]
     },
     {
       "text": {
-        "en": "Turn off the gas, electricity and water if you can do it safely from a dry place. Do not go back down to the water to do it.",
-        "ru": "Отключите газ, электричество и воду, если это можно безопасно сделать с сухого места. Не спускайтесь ради этого обратно к воде."
+        "en": "Shut off utilities only if time permits, from a dry safe place, without delaying escape. Do not go back towards the water.",
+        "ru": "Отключайте газ, электричество и воду, только если есть время и сухое безопасное место. Не задерживайте выход и не возвращайтесь к воде."
       },
       "support": [
         {
@@ -205,6 +235,10 @@
         {
           "source": "beflood",
           "passage": "Actions you can take if you are about to be flooded or during a flood"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, evacuation and electrical safety"
         }
       ]
     },
@@ -229,13 +263,17 @@
         {
           "source": "floodready",
           "passage": "After a Flood"
+        },
+        {
+          "source": "bridges",
+          "passage": "FL-6, Stay off bridges over fast-moving water"
         }
       ]
     },
     {
       "text": {
-        "en": "If you called for help and are in a safe dry place, stay there and wait for the rescuers. They first go to the people in the greatest danger.",
-        "ru": "Если вы вызвали помощь и находитесь в безопасном сухом месте, оставайтесь там и ждите спасателей. Сначала они едут к тем, кому грозит самая большая опасность."
+        "en": "If you have called for help and are in a safe dry place, stay there and wait for rescuers. Keep following the dispatcher.",
+        "ru": "Если вы вызвали помощь и находитесь в безопасном сухом месте, оставайтесь там и ждите спасателей. Следуйте указаниям оператора."
       },
       "support": [
         {
@@ -246,8 +284,8 @@
     },
     {
       "text": {
-        "en": "Keep children and pets out of flood water. If the water touched your skin, wash it and your hands with soap and clean water.",
-        "ru": "Не пускайте детей и домашних животных в паводковую воду. Если она попала на кожу, вымойте это место и руки чистой водой с мылом."
+        "en": "Keep children and pets out of floodwater. Wash exposed skin and hands with soap and clean water as soon as possible.",
+        "ru": "Не пускайте детей и животных в паводковую воду. Как можно скорее вымойте все места, куда попала вода, и руки чистой водой с мылом."
       },
       "support": [
         {

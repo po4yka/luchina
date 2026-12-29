@@ -1,5 +1,5 @@
 {
-  "content": "1cf10faf4499b46b",
+  "content": "93bb752060dcf4ec",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 3, both, medium: The instruction to operate the cooker does not address the conflicting Connecticut warning against adjusting appliance controls in the affected area. Readers cannot tell which controls they may safely touch. Card keeps Queensland (\"turn off the gas appliance\") and HSE (\"Turn the appliance off\"). Connecticut PURA says \"Don't adjust thermostats or appliance controls\". The card limits it to closing the gas at the appliance when the smell is weak.",
-          "resolution": "Removed the instruction to operate an appliance. Connecticut PURA prohibits adjustment of appliance controls. Con Edison directs immediate exit and a call from a safe place."
+          "resolution": "Steps 1 to 3 use the Connecticut no-controls rule. Local advice about shutting off appliances is not a safe prerequisite to leaving an unknown installation."
         },
         {
           "text": "Step 3, 4, both, 1 high, 1 medium, 1 low: The exit and the time of the call were not clear, and a neighbour's home was excluded.",
@@ -347,82 +347,12 @@
       "findings": []
     },
     {
-      "vendor": "Google",
-      "model": "gemini-4-hydrogen-high",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "624605043bb518c4",
-      "findings": [
-        {
-          "text": "Steps 1–9. Check the exit order, appliance controls, safe location, response and breathing checks and the authority to return. Some excerpts were missing.",
-          "resolution": "Keep the Connecticut and Con Edison exit procedure. SOCAR covers the closed door. The later text makes the priority of calls, electrical equipment and both CPR conditions explicit. The spoken expansion preserves the meaning of CPR."
-        }
-      ]
-    },
-    {
       "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
+      "model": "GPT-6",
+      "version": 2,
       "date": "2026-12-29",
-      "content": "624605043bb518c4",
-      "findings": [
-        {
-          "text": "Steps 1, 2, 4 and 7. Put the emergency priority first. Name electrical hazards. Make both CPR conditions explicit in speech and text.",
-          "resolution": "Revised the warning, call sequence and response and breathing conditions. See Connecticut PURA and Resuscitation Council UK."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "be6c003a2acebfc6",
-      "findings": [
-        {
-          "text": "Steps 1–4 and 6: The instruction to help nearby people without delaying evacuation comes after the calls. Move it into the initial evacuation instructions. Step 7, text and speech: Normal breathing alone triggers the unconscious-person guide. Require reduced responsiveness as well and preserve the RCUK exception against recovery positioning after trauma. Step 8: The cited gasleak excerpt does not specify who can authorize re-entry. Supply evidence for the stated clearance condition.",
-          "resolution": "Steps 1 and 7 now specify when to help and when to use the recovery guide. Pennsylvania PUC names the emergency services and gas utility as the authorities for return."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "d7111f2ef82c8b32",
-      "findings": [
-        {
-          "text": "Step 3 — Ambiguous in both languages. Specify the flat door while already inside the building. The SOCAR passage does not instruct someone outside a building to leave it. Steps 4–7 — The sequence can delay CPR while the caller makes a second report to the gas utility. Prioritize dispatcher instructions and immediate CPR once safely outside. Step 5 — Both languages prohibit starting machinery but omit operating machinery that is already running. The gasleak passage prohibits both positioning and operating powered equipment.",
-          "resolution": "Named the flat door in the SOCAR case, prioritized dispatcher instructions and first aid over the gas report, and covered operating vehicles and equipment as in Connecticut PURA."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "5a9e0c5f3e7600ca",
-      "findings": [
-        {
-          "text": "Step 2 — The Russian wording about windows and valves omits the specific actions of opening windows and closing valves. Make both actions explicit to prevent misinterpretation. Step 7 — English text and speech use ambiguous wording about gasps. State explicitly that gasping is abnormal breathing, matching the Russian version. Step 7 — The recovery-position referral omits the RCUK trauma exception. Include it in both languages and speech to prevent inappropriate movement after an explosion or fall.",
-          "resolution": "Made the two window and valve actions explicit. The revised first aid step and its speech distinguish gasps from normal breathing and include the injury condition before the recovery guide."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "884d738edcf55fb4",
-      "findings": [
-        {
-          "text": "Step 7, text and speech: RCUK recommends the recovery position for reduced responsiveness with normal breathing and no trauma. Both languages omit that action and rely on another card. Step 7, text and speech: The supplied RCUK passage excludes trauma from recovery positioning without the added clear-airway condition. Provide evidence for that qualification or clarify the distinction.",
-          "resolution": "Both languages direct the reader to the existing recovery guide for normal breathing and reduced responsiveness. Its spinal injury steps cover airway priority. This preserves the withdrawal and approval dependency on that guide."
-        }
-      ]
+      "content": "93bb752060dcf4ec",
+      "findings": []
     }
   ],
   "decision": null

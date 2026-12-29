@@ -47,7 +47,8 @@ private extension SceneProfile {
 
 extension SceneDrawing {
     mutating func childBreathing(_ t: Float) {
-        let rise = 0.033 * (1 - cos(3 * .pi * t))
+        // Contrast the fixed rail with repeated short excursions. Playback is not a rate scale.
+        let rise = 0.033 * (1 - cos(9 * .pi * t))
         let pose = ChildPose(tilt: 0)
         childOnSupport(pose, full: false, rise: rise)
         let mark = pose.body([-0.274, 0.526, 0.158])

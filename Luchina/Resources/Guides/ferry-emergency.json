@@ -1,0 +1,109 @@
+{
+  "format": 2,
+  "id": "ferry-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "ferry",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "ferry": {
+      "title": "Important safety information",
+      "publisher": "Irish Ferries",
+      "url": "https://www.irishferries.com/globalassets/ships/isle-of-inisheer/facilities/welcomeaboard-isleofinisheer-deckplan.pdf.pdf#page=1",
+      "region": "IE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "sea": {
+      "title": "Passenger safety orientation",
+      "publisher": "US Coast Guard",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol7/xhtml/CFR-2025-title46-vol7.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "muster": {
+      "title": "Emergency instructions and muster list",
+      "publisher": "US Coast Guard",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol7/xhtml/CFR-2025-title46-vol7-part199.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Emergency on a ferry or ship",
+    "ru": "Авария на пароме или судне"
+  },
+  "scope": {
+    "en": "For passengers on a vessel with a crew.",
+    "ru": "Для пассажиров судна с экипажем."
+  },
+  "terms": {
+    "en": "ship sinking ferry boat alarm life jacket muster evacuation",
+    "ru": "судно тонет паром теплоход корабль тревога спасжилет эвакуация"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "On an alarm listen to the announcement and follow the crew. When called to assemble, go to the indicated muster station using the marked route.",
+        "ru": "При тревоге слушайте объявление и выполняйте команды экипажа. По сигналу сбора идите к указанному месту сбора по обозначенному пути."
+      },
+      "support": [
+        {
+          "source": "ferry",
+          "passage": "Safety on board and assembly stations"
+        },
+        {
+          "source": "sea",
+          "passage": "46 CFR 185.506"
+        },
+        {
+          "source": "muster",
+          "passage": "46 CFR Part 199, crew duties and muster stations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the crew’s instructions for life jackets. Use the fitting directions on board. Ask for help with a child’s jacket or if you need assistance.",
+        "ru": "Следуйте командам экипажа о спасательных жилетах. Надевайте жилет по инструкции на борту. Попросите помочь с детским жилетом или если вам нужна помощь."
+      },
+      "support": [
+        {
+          "source": "muster",
+          "passage": "46 CFR Part 199, crew duties and muster stations"
+        },
+        {
+          "source": "ferry",
+          "passage": "Safety on board and assembly stations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with your group at the assembly point. Follow the crew’s orders about when and where to board a lifeboat or raft.",
+        "ru": "Оставайтесь со своей группой в месте сбора. Садитесь в шлюпку или на плот в указанном экипажем месте по его команде."
+      },
+      "support": [
+        {
+          "source": "muster",
+          "passage": "46 CFR Part 199, crew duties and muster stations"
+        },
+        {
+          "source": "sea",
+          "passage": "46 CFR 185.506"
+        }
+      ],
+      "links": [
+        "cold-water"
+      ]
+    }
+  ]
+}

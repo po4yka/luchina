@@ -1,0 +1,123 @@
+{
+  "format": 2,
+  "id": "person-on-tracks",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tram.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "platform": {
+      "title": "What to do if…",
+      "publisher": "Tokyo Metro",
+      "url": "https://www.tokyometro.jp/lang_en/corporate/safety/safety_pocketguide/emergency/index.html",
+      "region": "JP",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "bart": {
+      "title": "Injury prevention and evacuations",
+      "publisher": "Bay Area Rapid Transit",
+      "url": "https://www.bart.gov/guide/safety/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Person on the tracks",
+    "ru": "Человек упал на пути"
+  },
+  "scope": {
+    "en": "At a railway or metro platform. Equipment differs between stations.",
+    "ru": "На железнодорожной платформе или в метро. Оснащение станций различается."
+  },
+  "terms": {
+    "en": "fell station platform train tracks railway emergency stop",
+    "ru": "упал платформа пути метро поезд рельсы человек кнопка экстренной остановки"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you see someone fall, press the marked platform emergency stop button immediately if present. Shout for staff and alert them by intercom. Do not jump down. Do not assume trains have stopped.",
+        "ru": "Видите падение? Если на платформе есть кнопка экстренной остановки поезда, сразу нажмите её. Зовите сотрудников и свяжитесь с ними по переговорному устройству. Не прыгайте вниз. Не считайте, что поезда уже остановились."
+      },
+      "support": [
+        {
+          "source": "platform",
+          "passage": "Fall from the platform, fire on a train and intercoms"
+        },
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I fell onto the tracks",
+            "ru": "Я на путях"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "I am on the platform",
+            "ru": "Я на платформе"
+          },
+          "step": 2
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell staff where the person fell, including the station, platform and a nearby sign. Call emergency services for urgent rescue. Stay clear of the edge and do not touch electrical equipment.",
+        "ru": "Сообщите сотрудникам станцию, платформу и ориентир у места падения. Для срочного спасения вызовите экстренные службы. Держитесь подальше от края и не трогайте электрооборудование."
+      },
+      "support": [
+        {
+          "source": "platform",
+          "passage": "Fall from the platform, fire on a train and intercoms"
+        },
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "If you fell, shout for someone to alert staff and stop the train. Keep clear of electrical rails and cables. Follow station emergency signs and staff instructions. Do not assume there is a safe space under every platform.",
+        "ru": "Если упали вы, громко попросите позвать сотрудников и остановить поезд. Держитесь подальше от контактного рельса и кабелей. Следуйте аварийным указателям и инструкциям персонала. Под краем платформы не везде есть безопасная ниша."
+      },
+      "support": [
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        },
+        {
+          "source": "platform",
+          "passage": "Fall from the platform, fire on a train and intercoms"
+        }
+      ]
+    }
+  ]
+}

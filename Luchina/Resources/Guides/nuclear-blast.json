@@ -1,0 +1,133 @@
+{
+  "format": 2,
+  "id": "nuclear-blast",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "blast": {
+      "title": "Be prepared for a nuclear explosion",
+      "publisher": "FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2024-03/ready.gov_nuclear-explosion-hazard-info-sheet.pdf#page=2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "radfaq": {
+      "title": "Frequently Asked Questions about Radiation Emergencies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/faq/",
+      "region": "US",
+      "published": "2024-04-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "radwash": {
+      "title": "How to Self-Decontaminate after a Radiation Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/prevention/self-decontaminate.html",
+      "region": "US",
+      "published": "2024-04-15",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdcki": {
+      "title": "Potassium Iodide (KI)",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html",
+      "region": "US",
+      "published": "2025-01-30",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Nuclear explosion",
+    "ru": "Ядерный взрыв"
+  },
+  "scope": {
+    "en": "For a warning or a nuclear blast. A reactor accident has separate guidance.",
+    "ru": "При предупреждении о ядерном взрыве или самом взрыве. Для аварии на АЭС есть отдельная инструкция."
+  },
+  "terms": {
+    "en": "nuclear flash explosion shock wave bomb fallout mushroom cloud",
+    "ru": "ядерный взрыв вспышка атомная бомба ударная волна осадки"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Blast happening outside? Take cover behind a barrier and lie face down. In a vehicle, stop safely and duck down. After the shock wave, get inside immediately. If warned before a blast, enter the nearest building now and stay away from windows.",
+        "ru": "Взрыв застал на улице? Укройтесь за преградой и лягте лицом вниз. В машине безопасно остановитесь и пригнитесь. После ударной волны сразу зайдите в здание. Если о взрыве предупредили заранее, немедленно зайдите в ближайшее здание и отойдите от окон."
+      },
+      "support": [
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not wait for fallout. A car gives little protection. Go to a basement or the centre of a substantial building, away from the roof, outer walls and windows. Follow emergency broadcasts now.",
+        "ru": "Не ждите осадков. Машина защищает плохо. Спуститесь в подвал или уйдите в середину капитального здания, подальше от крыши, наружных стен и окон. Сразу слушайте сообщения экстренных служб."
+      },
+      "support": [
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
+        },
+        {
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once sheltered, carefully take off dusty outer clothes, seal them in a bag away from people and animals and wash exposed skin and hair. Do not go out to collect relatives.",
+        "ru": "В укрытии осторожно снимите запылённую верхнюю одежду, закройте в пакете вдали от людей и животных. Вымойте открытые участки кожи и волосы. Не выходите за близкими."
+      },
+      "support": [
+        {
+          "source": "radwash",
+          "passage": "Remove clothes, wash and protect wounds"
+        },
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
+        }
+      ],
+      "links": [
+        "radioactive-dust"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay sheltered unless there is immediate danger or officials direct you to leave. Follow their route. Do not leave to look for potassium iodide. It does not protect against the many hazards of fallout.",
+        "ru": "Оставайтесь в укрытии, кроме прямой опасности или указания властей выйти. Следуйте указанному маршруту. Не выходите за йодидом калия. Он не защищает от множества опасностей радиоактивных осадков."
+      },
+      "support": [
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
+        },
+        {
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
+        },
+        {
+          "source": "cdcki",
+          "passage": "Limits of KI and risks after a nuclear detonation"
+        }
+      ],
+      "links": [
+        "radiation-emergency"
+      ]
+    }
+  ]
+}
