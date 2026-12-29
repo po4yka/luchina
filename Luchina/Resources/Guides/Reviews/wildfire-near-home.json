@@ -1,5 +1,5 @@
 {
-  "content": "5d2bcf40a0973820",
+  "content": "2c86504cd16f70aa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -326,7 +326,7 @@
         },
         {
           "text": "Step 4, both, 1 low: The card says to turn off the engine, while one source says the car should remain on with air recirculation. The card follows NFCC; the source conflict should be a deliberate decision.",
-          "resolution": null
+          "resolution": "Removed the engine command. CFA and UC ANR disagree. Only common protective actions remain."
         },
         {
           "text": "Step 4, ru, 1 low: 'Ждите, пока огонь пройдёт, потом на ней не ездите' is awkward and unclear; for example, 'После этого не пытайтесь ехать на этой машине'.",
@@ -476,7 +476,7 @@
         },
         {
           "text": "Step 4, both, 1 high: The sources disagree about the engine of a car that is a shelter.",
-          "resolution": null
+          "resolution": "Removed the engine command. CFA and UC ANR disagree. Only common protective actions remain."
         },
         {
           "text": "Step 4, both, 3 high: Signs that the fire has passed and the way out of the car.",
@@ -519,6 +519,105 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d7da1314c31ff95a",
+      "findings": [
+        {
+          "text": "Title and step 1 choices (ucanr, carfire): Russian 'Лесной пожар' narrows the stated scope to forest fires. Use 'Природный пожар'. Change 'В машине' to indicate being trapped without safer shelter, preserving the last-resort condition.",
+          "resolution": "Broadened the Russian title and specified the trapped-car condition in the shortcut."
+        },
+        {
+          "text": "Step 1 (readyfire, nfccwf, gedis): Early evacuation is supported by ucanr, but the first two excerpts are empty and gedis lacks the forest-fire passage. Obtain support for the precise evacuation triggers, belongings warning and emergency-call procedure.",
+          "resolution": "UC ANR supports leaving early. Added Salt Lake County for the trapped call and location."
+        },
+        {
+          "text": "Step 2 (ucanr): Add wet towels across window and door edges to limit smoke and flame entry.",
+          "resolution": "Added wet towels when possible, after the emergency call and closure of doors and windows."
+        },
+        {
+          "text": "Step 2 (nfccwf, readyfire): Both excerpts are empty. Verify the advice to shelter in the building centre when surrounded, avoid windows, report the exact location and turn on lights.",
+          "resolution": "Removed the centre instruction. The building step uses UC ANR and Salt Lake County instructions."
+        },
+        {
+          "text": "Step 3 (nfccwf, ucanr): The building-fire exception and burnt-ground advice lack the nfccwf excerpt. ucanr supports exiting after the front passes. Make the exception explicit before the instruction to stay inside once verified.",
+          "resolution": "Added the South Australian Country Fire Service checklist for the burning-house exception and burnt ground."
+        },
+        {
+          "text": "Step 4 (ucanr, carfire): Restore 'if possible' for parking off-road and explicitly say to remain inside the vehicle until the fire passes. The carfire excerpt lacks the vehicle procedure for vents, lights, positioning and wool blankets.",
+          "resolution": "Qualified parking and explicitly kept the occupants inside until the fire passes, in line with CFA."
+        },
+        {
+          "text": "Step 4 (carfire): Russian 'закройте ... забор наружного воздуха' is unclear. Specify closing the outside-air intake or vents once the vehicle instructions are verified.",
+          "resolution": "The Russian wording now specifies stopping the outside air supply."
+        },
+        {
+          "text": "Step 5 (nfccwf, ucanr): The nfccwf excerpt is empty. Verify the wall, glass, ditch, face-down position, fabrics and soil or damp vegetation instructions. ucanr supports selecting the largest available area with little or nothing to burn.",
+          "resolution": "Replaced the wall and soil advice with the California State Parks last-resort instructions for a person on foot."
+        },
+        {
+          "text": "Step 6 (readyfire, smokeair): The empty readyfire excerpt prevents verification of N95 advice. The supplied smokeair excerpt does not specify relocation when too hot or smoky. Treat N95 as a respirator designation, not a count.",
+          "resolution": "CDC and NIOSH distinguish particle filtration from protection against gases and fire. The step does not present a respirator as fire protection."
+        },
+        {
+          "text": "Steps 7 and 9 (readyfire): The excerpt is empty. Obtain support for public shelter information, phone charging, evacuation planning, emergency bags and practice with pets.",
+          "resolution": "Added Utah for charged phones and evacuation planning and Salt Lake County for shelter notices."
+        },
+        {
+          "text": "Step 8 (rdp, readyfire): Both excerpts are empty. The embedded 1.5–10 m intermediate-zone label does not establish a minimum 10 m entirely combustible-free perimeter. Verify the clearance rule and hose coverage before displaying them.",
+          "resolution": "The distance now applies to stored firewood. The British Columbia manual gives the minimum in metres."
+        },
+        {
+          "text": "Step 10 (ucanr, readyfire): Add that fallen wires must be treated as energized. The empty readyfire excerpt leaves return authorization, other listed hazards and underground heat unverified.",
+          "resolution": "The step now treats every downed wire as live. UC ANR covers hazards after the fire passes."
+        },
+        {
+          "text": "Step 11 (readyfire): The excerpt is empty. Verify the cleanup protective equipment and wetting procedure, including any safety conditions.",
+          "resolution": "Added CDC ash protection. The return restriction remains in the previous step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f87a1d49ba44bf4",
+      "findings": [
+        {
+          "text": "Step 1 (ut, ucanr): Advise leaving early while a safe route remains if the location or escape route may become compromised. Waiting for nearby flames or an evacuation order can leave people trapped.",
+          "resolution": "The trigger now includes an escape route that could be blocked."
+        },
+        {
+          "text": "Step 2 (sa): Specify a shelter room with two exits, including one directly outdoors, whenever possible. A single blocked exit can trap occupants if the building catches fire.",
+          "resolution": "Added two exits where possible with a direct outdoor route per South Australian guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "54ad26a5e66bf3a3",
+      "findings": [
+        {
+          "text": "Step 11 (cleanup): Add protective goggles and specify a properly fitted NIOSH-approved N95 respirator in both languages to prevent eye and respiratory exposure during ash cleanup.",
+          "resolution": "Added goggles, proper fit and the respirator type to text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2c86504cd16f70aa",
+      "findings": []
     }
   ],
   "decision": null
