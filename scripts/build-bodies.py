@@ -663,8 +663,8 @@ def assemble(body):
     hem = body.points[np.unique(np.array(open_edges(cloth)))]
     below = np.zeros(len(body.points), bool)
     below[np.concatenate(cloth)] = True
-    # The collar is open, so more skin is visible there. Elsewhere, a wide strip would show through the folds.
-    strip = (0.06 - 0.045 * ramp(abs(body.points[:, 0]), 0.03 * body.scale, 0.07 * body.scale)) * body.scale
+    # The front of the collar is open, so a strip of skin is visible there. Elsewhere, the hem touches the skin and a strip would come through the folds.
+    strip = (0.06 - 0.065 * ramp(abs(body.points[:, 0]), 0.03 * body.scale, 0.07 * body.scale)) * body.scale
     below[below] = [np.linalg.norm(hem - body.points[v], axis=1).min() > strip[v] for v in np.nonzero(below)[0]]
     for i, f in enumerate(s.faces):
         if labels[i] == "Skin" and below[f].all():
