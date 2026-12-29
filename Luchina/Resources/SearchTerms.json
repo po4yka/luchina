@@ -93,7 +93,10 @@
    "terms": "pobili obrażenia zgłoszenie policja"
   },
   "ru": {
-   "names": "избили побои"
+   "names": "избили побои",
+   "exact": [
+    "меня избили"
+   ]
   },
   "uk": {
    "names": "побили побої",
@@ -1349,7 +1352,7 @@
    "names": "car in flood water"
   },
   "es": {
-   "names": "coche en el agua",
+   "names": "coche inundación inundada",
    "terms": "coche inundación carretera inundada ventanilla atrapado"
   },
   "fr": {
@@ -1858,35 +1861,65 @@
  },
  "confined-space": {
   "de": {
-   "names": "Gefahr Aufzug",
-   "terms": "Gefahr Aufzug Parkhaus"
+   "names": "GefahrAufzug",
+   "terms": "Gefahr Aufzug Parkhaus",
+   "exact": [
+    "Gefahr Aufzug"
+   ]
   },
   "en": {
-   "names": "elevator entrapment"
+   "names": "elevatorentrapment",
+   "exact": [
+    "elevator entrapment"
+   ]
   },
   "es": {
-   "names": "peligro ascensor",
-   "terms": "peligro ascensor garaje"
+   "names": "peligroascensor",
+   "terms": "peligro ascensor garaje",
+   "exact": [
+    "peligro ascensor"
+   ]
   },
   "fr": {
-   "names": "danger ascenseur",
-   "terms": "danger ascenseur parking"
+   "names": "dangerascenseur",
+   "terms": "danger ascenseur parking",
+   "exact": [
+    "danger ascenseur"
+   ]
   },
   "it": {
-   "names": "pericolo ascensore",
-   "terms": "pericolo ascensore garage"
+   "names": "pericoloascensore",
+   "terms": "pericolo ascensore garage",
+   "exact": [
+    "pericolo ascensore"
+   ]
   },
   "ka": {
-   "names": "საფრთხე ლიფტში"
+   "names": "საფრთხელიფტში",
+   "exact": [
+    "საფრთხე ლიფტში"
+   ],
+   "terms": "საფრთხე ლიფტში"
   },
   "pl": {
-   "names": "zagrożenie w windzie"
+   "names": "zagrożeniewwindzie",
+   "exact": [
+    "zagrożenie w windzie"
+   ],
+   "terms": "zagrożenie windzie"
   },
   "ru": {
-   "names": "опасность в лифте"
+   "names": "опасностьвлифте",
+   "exact": [
+    "опасность в лифте"
+   ]
   },
   "uk": {
-   "names": "небезпека в ліфті"
+   "names": "небезпекавліфті",
+   "exact": [
+    "небезпека в ліфті"
+   ],
+   "terms": "небезпека ліфті"
   }
  },
  "contact-plan": {
@@ -5604,7 +5637,7 @@
    "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
   },
   "en": {
-   "names": "spyware stalkerware snooping monitored surveillance messages"
+   "names": "readsmymessages readingmymessages"
   }
  },
  "phone-unavailable": {
@@ -6841,10 +6874,17 @@
    "names": "ჩუმი გამოძახება"
   },
   "pl": {
-   "names": "ciche wezwanie pomocy"
+   "names": "cichewezwanie",
+   "exact": [
+    "ciche wezwanie pomocy"
+   ],
+   "terms": "ciche wezwanie pomocy"
   },
   "ru": {
-   "names": "беззвучный вызов"
+   "names": "беззвучныйвызов",
+   "exact": [
+    "беззвучный вызов"
+   ]
   },
   "uk": {
    "names": "не можу говорити"
@@ -7024,7 +7064,11 @@
    "names": "acecho reiterado"
   },
   "fr": {
-   "names": "harcèlement répété"
+   "names": "harcèlementrépété",
+   "exact": [
+    "harcèlement répété"
+   ],
+   "terms": "harcèlement répété"
   },
   "it": {
    "names": "atti persecutori"
@@ -7225,7 +7269,10 @@
  },
  "stuck-in-lift": {
   "de": {
-   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür"
+   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür",
+   "exact": [
+    "im Aufzug stecken geblieben"
+   ]
   },
   "es": {
    "terms": "ascensor atrapado atascado puertas"
@@ -7719,7 +7766,10 @@
    "terms": "napad bije złapał bójka obrona"
   },
   "ru": {
-   "names": "напали нападающий ударили избили"
+   "names": "напали нападающий",
+   "exact": [
+    "меня ударили"
+   ]
   },
   "uk": {
    "names": "напали нападник",
@@ -7847,7 +7897,7 @@
    "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
    "terms": "побиття погрожує"
   }
  },
