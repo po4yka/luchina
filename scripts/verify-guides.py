@@ -119,6 +119,13 @@ def check_review(review, guide, code):
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
     for guide in guides.values():
+        for step in guide["steps"]:
+            # Buttons are optional. A withdrawal removes the button, not the instruction.
+            links = step.get("links", []) + [c["guide"] for c in step.get("choices", []) if "guide" in c]
+            for target in links:
+                require(target in guides and target != guide["id"] and not guides[target].get("discreet"),
+                        f"{guide['id']} has an invalid guide link to {target}")
+            require(len(set(links)) == len(links), f"{guide['id']} has duplicate guide links")
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
@@ -133,7 +140,7 @@ def check_guide(guide, stem, resources=RESOURCES):
     fields = set(guide) - {"discreet"}
     require(fields == FIELDS, f"{stem} has missing or unknown fields: {fields ^ FIELDS}")
     require(isinstance(guide.get("discreet", False), bool), f"{stem} needs true or false in discreet")
-    require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
+    require(type(guide["format"]) is int and guide["format"] in (1, 2) and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
     require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
     require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")
     require(guide["medical"] is (name not in APP_GUIDES), f"{name} must use the reviewed format")
@@ -153,9 +160,38 @@ def check_guide(guide, stem, resources=RESOURCES):
     for text in texts:
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
-    for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+    fields = {"text", "speech", "support", "illustration", "timer", "rhythm"}
+    if guide["format"] == 2:
+        fields |= {"choices", "links", "end"}
+    reachable = {1}
+    for number, step in enumerate(guide["steps"], 1):
+        require(number in reachable, f"{name} has an unreachable step {number}")
+        require({"text"} <= set(step) <= fields, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
+        choices, links = step.get("choices", []), step.get("links", [])
+        require(isinstance(links, list) and all(isinstance(key, str) and key for key in links),
+                f"{name} has invalid links")
+        require(isinstance(choices, list) and ("end" not in step or step["end"] is True and not choices),
+                f"{name} has an invalid end or choice list")
+        if "choices" in step:
+            require(len(choices) >= 2 and any(isinstance(c, dict) and "step" in c for c in choices),
+                    f"{name} needs a choice inside the guide")
+            for choice in choices:
+                require(isinstance(choice, dict) and set(choice) in ({"label", "step"}, {"label", "guide"}),
+                        f"{name} needs one destination per choice")
+                check_text(guide, choice["label"], used)
+                if "step" in choice:
+                    target = choice["step"]
+                    require(type(target) is int and number < target <= len(guide["steps"]),
+                            f"{name} has an invalid step destination")
+                    reachable.add(target)
+                else:
+                    require(isinstance(choice["guide"], str) and choice["guide"], f"{name} has an invalid guide link")
+            for language in LANGUAGES:
+                require(len({c["label"][language].strip() for c in choices}) == len(choices),
+                        f"{name} has duplicate choice labels")
+        elif not step.get("end"):
+            reachable.add(number + 1)
         if "speech" in step:
             check_text(guide, step["speech"], used)
         support = step.get("support", [])

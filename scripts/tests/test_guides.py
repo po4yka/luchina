@@ -163,3 +163,33 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):
             verifier["check_withdrawals"]({"format": 1, "withdrawn": [
                 {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})
+
+    def test_routes_cannot_skip_the_review_or_fall_through(self):
+        def branch(guide):
+            guide["format"] = 2
+            guide["steps"][0]["choices"] = [
+                {"label": {"en": "First", "ru": "Первый"}, "step": 2},
+                {"label": {"en": "Other", "ru": "Другой"}, "step": 3}
+            ]
+        branch(self.guide)
+        verifier["check_guide"](self.guide, "burns")
+        self.reject("unknown step field", lambda g: g.update(format=1))
+        self.reject("invalid end", lambda g: g["steps"][0].update(end=True))
+        for bad in (1, 0, 900, True, 1.5):
+            self.reject("invalid step destination", lambda g: g["steps"][0]["choices"][0].update(step=bad))
+        self.reject("one destination", lambda g: g["steps"][0]["choices"][0].update(guide="home-fire"))
+        self.reject("unreachable", lambda g: g["steps"][0]["choices"][0].update(step=3))
+        self.reject("duplicate choice", lambda g: g["steps"][0]["choices"][0]["label"].update(ru="Другой"))
+        self.reject("choice inside", lambda g: g["steps"][0].update(choices=[]))
+
+    def test_optional_buttons_require_known_public_destinations(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("home-fire-plan", "home-fire")}
+        guide = guides["home-fire-plan"]
+        # No target is required to understand the instruction. A hidden target gives no button.
+        guides["home-fire"]["steps"] = [{"text": {"en": "Test", "ru": "Проверка"}}]
+        verifier["check_references"](guides, {"home-fire-plan"})
+        for target in ("missing", "home-fire-plan", "home-fire"):
+            guides["home-fire"]["discreet"] = True
+            guide["steps"][0]["links"] = [target]
+            with self.assertRaisesRegex(ValueError, "invalid guide link"):
+                verifier["check_references"](guides, set())

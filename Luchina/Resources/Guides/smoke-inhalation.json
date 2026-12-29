@@ -1,0 +1,355 @@
+{
+  "format": 2,
+  "id": "smoke-inhalation",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "lungs.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "smoke": {
+      "title": "Inhaled substance or foreign object",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/inhaled-substance-or-object",
+      "region": "AU",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eci": {
+      "title": "Smoke inhalation",
+      "publisher": "NSW Health, Emergency Care Institute",
+      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/smoke-inhalation",
+      "region": "AU",
+      "published": "2026-12-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "Give five initial rescue breaths."
+    },
+    "early": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "eci",
+      "quote": "up to 24—36 hours"
+    },
+    "late": {
+      "amount": 36,
+      "unit": "hour",
+      "source": "eci",
+      "quote": "up to 24—36 hours"
+    }
+  },
+  "title": {
+    "en": "Breathed in smoke from a fire",
+    "ru": "Надышался дымом при пожаре"
+  },
+  "scope": {
+    "en": "After breathing in fire smoke, even without burns.",
+    "ru": "Если вдохнули дым при пожаре, даже без ожогов."
+  },
+  "terms": {
+    "en": "smoke inhalation breathed smoke inhaled fumes fire coughing hoarse voice soot shortness of breath breathing after fire",
+    "ru": "надышался надышалась надышались наглотался наглоталась наглотались дыма дымом вдохнул вдохнула гарью продуктами горения отравление пожар кашель кашляет осип трудно дышать ребёнок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to fresh air safely. Trapped? Shut the door and call for rescue now. Never enter smoke to rescue anyone.\nIn safety, call an ambulance now for no response, trouble breathing, hoarseness, prolonged coughing or confusion. If unresponsive and not breathing normally, start CPR now.\nOn your way out, crawl low under smoke. Use stairs, never lifts. Check the door and handle with the back of your hand. If either is warm or smoke seeps around the door, keep it shut. Try another safe exit. Stay out. Report the fire and where missing people may be.",
+        "ru": "Выйдите на свежий воздух безопасным путём. Выход отрезан? Закройте дверь и сразу вызовите спасателей. Не идите за людьми в дым.\nВ безопасном месте сразу вызовите скорую, если человек не реагирует, ему трудно дышать, осип голос, начался затяжной кашель или спуталось сознание. Нет реакции и нормального дыхания? Немедленно начните реанимацию.\nНа пути к выходу ползите под дымом. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если дверь или ручка тёплая либо из щелей идёт дым, не открывайте. Ищите другой безопасный выход. Не возвращайтесь. Сообщите о пожаре и где искать пропавших."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "In safety, no response",
+            "ru": "В безопасности, человек не реагирует"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "In safety, the person responds",
+            "ru": "В безопасности, человек реагирует"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response? Call the emergency number on speaker. Check breathing as you call. Report smoke inhalation. Follow the operator.\nFor a child, lift the chin and tilt the head. Keep an infant’s head neutral. In children, check breathing for up to {check} seconds.\nSlow, laboured breaths, gasps or panting are abnormal. If breathing is abnormal, absent or uncertain, start CPR now.\nFor an adult, press the centre of the chest. If untrained, press continuously.\nFor a child or infant, give {breaths} rescue breaths first if able. Start compressions. Alternate compressions with rescue breaths. If unable to give breaths, compress continuously.\nFollow any available defibrillator’s prompts. Continue CPR until clear signs of life such as normal breathing, speech, eye opening or purposeful movement. Stop if professionals take over or tell you to stop, or you are exhausted.\nNormal breathing? Turn them on their side unless you suspect injury. Keep checking breathing.",
+        "ru": "Нет реакции? Вызовите скорую по громкой связи. Пока звоните, проверьте дыхание. Скажите, что человек вдохнул дым. Следуйте указаниям диспетчера.\nРебёнку приподнимите подбородок и запрокиньте голову. Голову младенца держите на линии шеи. У детей проверяйте дыхание до {check} секунд.\nРедкие, натужные вдохи, судорожные вздохи и частое поверхностное дыхание ненормальны. Нет нормального дыхания или сомневаетесь? Начните реанимацию.\nВзрослому нажимайте на центр груди. Если не обучены, нажимайте непрерывно.\nРебёнку, включая младенца, сначала сделайте {breaths} вдохов, если можете. Сразу начните нажатия. Чередуйте нажатия со вдохами. Если не можете делать вдохи, сразу начните непрерывные нажатия.\nЕсли есть автоматический дефибриллятор, следуйте подсказкам. Продолжайте реанимацию до явных признаков жизни — нормального дыхания, речи, открывания глаз или осознанных движений. Остановитесь, если медики сменили вас или велели остановиться либо у вас совсем не осталось сил.\nДышит нормально? Поверните на бок, если не подозреваете травму. Следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        }
+      ],
+      "end": true,
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call an ambulance now for trouble breathing, hoarseness, prolonged coughing, confusion or no response. Report smoke inhalation. Watch breathing. If the person vomits, keep their head turned to the side to prevent choking.\nIf the person responds less than usual or not at all but breathes normally, turn them on their side unless you suspect injury. If unresponsive and not breathing normally, start CPR immediately.\nGet urgent care for any other symptoms. Even if well, seek medical attention. Serious lung irritation can start early or take up to {early}–{late} hours to appear.",
+        "ru": "Сразу вызывайте скорую, если трудно дышать, осип голос, начался затяжной кашель, спуталось сознание или нет реакции. Сообщите о вдыхании дыма. Следите за дыханием. При рвоте поверните голову человека набок, чтобы он не захлебнулся.\nЕсли человек реагирует слабее обычного или не реагирует совсем, но дышит нормально, поверните его на бок, если нет подозрения на травму. Нет реакции и нормального дыхания? Сразу начните реанимацию.\nПри других симптомах срочно обратитесь к врачу. Даже при хорошем самочувствии обратитесь за медицинской помощью. Признаки серьёзного раздражения лёгких могут появиться вскоре после пожара или с задержкой до {early}–{late} часов."
+      },
+      "support": [
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
+        },
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ],
+      "end": true,
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position",
+        "burns",
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped, gather in a room away from the fire, with a window if possible. Shut the door. Call the emergency number now. Give your location and say who breathed in smoke. Report symptoms.\nBlock door gaps and vents with cloth. Signal from the window. Do not jump. After rescue, get medical attention even if you feel well.",
+        "ru": "Если выход отрезан, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, кто надышался дымом и какие есть симптомы.\nЗакройте тканью щели у двери и вентиляционные отверстия. Подайте сигнал из окна. Не прыгайте. После спасения обратитесь за медицинской помощью, даже если чувствуете себя хорошо."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    }
+  ]
+}

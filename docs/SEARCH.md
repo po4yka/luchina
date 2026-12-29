@@ -26,6 +26,18 @@ The keys with the prefix `call.` are subjects that have no guide: `call.birth` a
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
 
+### Fire and smoke
+
+Keep separate entries for a burning vehicle and a wildfire around a vehicle,
+a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
+Use the complete example phrases in both guide languages before ranking single
+words. Index the scenario names separately from low-weight words in the full
+instructions. For example, a breathing check by itself does not imply smoke.
+When a hidden urgent fire guide wins, show only the regional call if available.
+For a multiword search that selects an immediate fire guide, keep that guide and
+any call result. A second set of instructions can contradict the first one.
+Test both the list and the example phrases in `GuideSearchTests`.
+
 ## Ranking
 
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:

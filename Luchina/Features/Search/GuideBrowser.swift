@@ -10,6 +10,7 @@ struct GuideBrowser: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var grouping = GuideGrouping.topic
+    @Environment(Session.self) private var session: Session?
     let page: Page
 
     var body: some View {
@@ -20,12 +21,17 @@ struct GuideBrowser: View {
             case .index:
                 collections(index)
             case let .collection(group):
+                if session?.urgent != false { EmergencyCall() }
                 guides(index[group], in: group)
             }
         }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .toolbar {
+            if session?.urgent == false {
+                ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
+            }
+        }
     }
 
     @ViewBuilder private func collections(_ index: GuideTopics) -> some View {

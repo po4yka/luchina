@@ -6,7 +6,7 @@ The regional emergency call guide stays in [Regions.json](../Luchina/Resources/R
 
 ## Browse guides
 
-In **Guides**, select **Browse guides**. The menu starts at **By topic**. You can also select a place, a person, a stage or a resource that is not available. Select a row to see its guides in order of urgency. Go back to change the selection. The selection does not limit [search](SEARCH.md). The regional call and the full list stay on the first screen. **Urgent** opens that list directly, including during setup.
+In **Guides**, select **Browse guides**. The menu starts at **By topic**. You can also select a place, a person, a stage or a resource that is not available. Select a row to see its guides in order of urgency. Go back to change the selection. The selection does not limit [search](SEARCH.md). The regional call and the full list stay on the first screen. **Urgent** opens that list directly, including during setup. It also has a shortcut to **Fire and smoke** if the catalog has a visible guide for that topic.
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
@@ -50,6 +50,24 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+### Conditional steps
+
+Use format 2 for a guide with branches. An older reader must reject the guide
+if it cannot follow the branches. Format 1 rejects the new step fields.
+
+- `choices` replaces Next. Supply at least two distinct labels in English and
+  Russian. For each choice, set either `step` (a later step, counted from one)
+  or `guide` (an optional guide ID). Keep at least one route within the guide.
+- `end: true` finishes a path even when more steps follow. Do not include
+  choices on that step. Without either field, continue in order. All steps must
+  be reachable from the start. Previous follows the steps that the reader took.
+- `links` contains optional guide IDs. Keep each path complete when a link or
+  guide choice is unavailable. Never depend on a hidden or withdrawn guide.
+  Keep an urgent action in the text even if the next guide explains it in detail.
+- Read the scope with the first instruction. Open a conditional guide at the
+  first step when the reader comes from an answer. A later step can apply only
+  to a person who made a specific choice.
 
 ## Discreet guides
 

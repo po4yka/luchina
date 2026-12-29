@@ -66,23 +66,87 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        # The home fire guide moved the crawl into the door step. The replacement
-        # clothing fire storyboard has no model. Keep the old crawl hidden.
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (188, 185))
-        self.assertIsNone(boards["body"]["home-fire/8"]["scene"])
-        self.assertEqual(boards["hand"]["home-fire/3"]["scene"], "doorBackCheck")
-        self.assertIn("smokeCrawl", hidden)
-        for group, count in (("pair", 58), ("body", 84), ("hand", 43)):
+        self.assertEqual((total, linked), (186, 187))
+        self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
+        self.assertEqual(boards["hand"]["home-fire/2"]["scene"], "doorBackCheck")
+        self.assertNotIn("smokeCrawl", hidden)
+        for group, count in (("pair", 58), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 224)
+        self.assertEqual(len(studies), 420)
+        self.assertEqual(len(boards["objects"]), 231)
+
+    def test_fire_studies_match_current_guides_and_steps(self):
+        guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "cook-without-power",
+                  "cooking-fire", "electrical-fire", "home-fire", "home-fire-plan", "oven-fire",
+                  "public-building-fire", "smoke-inhalation", "stairwell-smoke", "trapped-by-fire",
+                  "vehicle-fire", "wildfire-near-home", "wildfire-preparation", "wildfire-smoke", "wildfire-trapped"}
+        boards, studies = verifier["read_people"]()
+        self.assertFalse(guides.intersection(self.check()[2]))
+        scenes = {name: f"{s['guide']}/{s['step']}" for name, s in studies.items() if s["guide"] in guides}
+        self.assertEqual(len(scenes), 25)
+        self.assertFalse(set(scenes).intersection(verifier["check_people"](self.groups, boards, studies)[2]))
+        steps = {f"{name}/{i}" for group in self.groups.values() for name, row in group.items() if name in guides
+                 for i, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
+        details = boards["body"]["clothes-on-fire/1"]["details"]
+        self.assertEqual(details, ["strideStop", "faceCoverDrop", "coveredRoll"])
+        self.assertCountEqual((step for name, step in scenes.items() if name not in details), steps)
+        self.assertEqual(scenes["stopDropRoll"], "clothes-on-fire/1")
+        self.assertEqual(scenes["doorBackCheck"], "home-fire/2")
+        self.assertEqual(scenes["smokeCrawl"], "home-fire/3")
+        self.assertEqual(scenes["watchPan"], "cook-without-power/5")
+        self.assertEqual(scenes["tinBeforeHeat"], "cook-without-power/7")
+
+    def test_wildfire_split_preserves_the_same_available_model_only_at_the_reviewed_step(self):
+        moves = {
+            "wildfireLights": (2, "wildfire-trapped", 2),
+            "smokeRoom": (6, "wildfire-smoke", 2),
+            "clearLot": (8, "wildfire-preparation", 2),
+            "wildfireDrill": (9, "wildfire-preparation", 1),
+            "buriedHeat": (10, "after-fire", 1),
+            "wetRubble": (11, "after-fire", 3),
+        }
+        self.assertEqual(verifier["WILDFIRE_MOVES"], moves)
+        actual = verifier["coverage"](verifier["RESOURCES"])
+        for scene, (number, guide, step) in moves.items():
+            old = ("Debug", "wildfire-near-home", scene)
+            new = ("Debug", guide, scene)
+            before, after = {old: (number, "available")}, {new: actual[new]}
+            with self.subTest(scene=scene), contextlib.redirect_stdout(io.StringIO()) as output:
+                verifier["compare"](before, after)
+                self.assertIn(f"`wildfire-near-home/{number}` → `{guide}/{step}`", output.getvalue())
+                for invalid in [
+                    {new: (step + 1, "available")},
+                    {new: (step, "source changed")},
+                    {new: (step, "missing step")},
+                    {("Debug", guide, "replacement"): (step, "available")},
+                    {("Debug", "other-guide", scene): (step, "available")},
+                    {("Public", guide, scene): (step, "available")},
+                    {},
+                ]:
+                    with self.assertRaisesRegex(SystemExit, "Lost 1"):
+                        verifier["compare"](before, invalid)
+                with self.assertRaisesRegex(SystemExit, "Lost 1"):
+                    verifier["compare"]({old: (number + 1, "available")}, after)
+
+    def test_motion_details_cannot_bypass_the_primary_study_or_step_check(self):
+        for change, error in [
+            ({"scene": None}, "details need a primary"),
+            ({"details": []}, "nonempty list"),
+            ({"details": ["stopDropRoll"]}, "invalid study"),
+            ({"details": ["coolPatch"]}, "wrong step"),
+        ]:
+            with self.subTest(change=change):
+                boards, studies = verifier["read_people"]()
+                boards["body"]["clothes-on-fire/1"].update(change)
+                with self.assertRaisesRegex(ValueError, error):
+                    verifier["check_people"](self.groups, boards, studies)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
-                  "wildfire-near-home", "mercury-spill", "radiation-emergency", "strong-wind",
+                  "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
-        self.assert_visual_coverage(guides, 84)
+        self.assert_visual_coverage(guides, 76)
 
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",

@@ -1,0 +1,80 @@
+{
+  "content": "a9651f9998051054",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1ccfe6f0f7b85737",
+      "findings": [
+        {
+          "text": "Step 1: Restricting the entry warning to buildings leaves damaged outdoor sites accessible. Albuquerque Fire Rescue L61 warns against entering the damaged site because hidden remains can reignite. Extend the warning to the entire damaged site.",
+          "resolution": "The Albuquerque exclusion now covers the entire damaged site, including buildings."
+        },
+        {
+          "text": "Step 1: Returning in darkness increases exposure to hidden hazards. CDC after L72 recommends waiting until daylight before returning to buildings. Add this condition.",
+          "resolution": "Added the CDC daylight condition to the initial return warning."
+        },
+        {
+          "text": "Step 2: The warning covers drinking water only. CDC after L53 says contaminated private wells may also be unsafe for other uses. Extend the warning accordingly.",
+          "resolution": "The private-well warning now covers other uses as well as drinking, as in CDC guidance."
+        },
+        {
+          "text": "Step 3: Leaving suspected asbestos alone does not address contamination hidden in ash. Washington DOH wa says to assess hazards before cleanup and obtain certified testing if asbestos is suspected. Make this a prerequisite to cleaning.",
+          "resolution": "The cleanup step now requires hazard assessment and certified testing for suspected asbestos before work, as in Washington DOH."
+        },
+        {
+          "text": "Step 3: Avoiding visibly damaged batteries misses hazardous enclosed spaces and potentially damaged devices. Washington DOH wa says not to enter enclosed spaces containing lithium-ion products or touch items whose batteries may be damaged. Add both precautions before cleanup.",
+          "resolution": "The step now excludes enclosed areas with lithium-ion products and warns against touching devices with potentially damaged batteries, as in Washington DOH."
+        },
+        {
+          "text": "Step 3: The damp-cloth method is presented for any cold ash on hard surfaces. EPA air L181 limits this method to lightly dusted areas. Restrict the instruction accordingly to avoid disturbing heavier deposits.",
+          "resolution": "The damp cloth method now applies only to a light dusting of cold ash on safe hard surfaces, as in EPA guidance."
+        },
+        {
+          "text": "Step 3: The respirator instruction omits certification. CDC after L49 specifies a NIOSH-approved, correctly worn N95. Include the approval requirement.",
+          "resolution": "The cleanup step now requires a tight fit and NIOSH approval for the respirator, as in CDC guidance."
+        },
+        {
+          "text": "Step 3: Cleanup instructions omit decontamination, risking continued exposure and spread of ash. CDC after L48 and EPA air L180 advise promptly washing ash from skin, eyes or mouth and changing shoes and clothing before leaving the cleanup site.",
+          "resolution": "The final step now covers prompt rinsing of exposed skin, eyes and mouth and changing shoes and clothes before leaving, as in CDC and EPA guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6eb1643a3c1d4a38",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Returning residents may encounter lingering wildfire smoke. CDC after L41–43 says smoke can persist for days. Add an air-quality check and instructions to reduce smoke exposure.",
+          "resolution": "The first step now checks air quality, warns of lingering smoke and advises avoiding exertion in smoke, as in CDC and EPA."
+        },
+        {
+          "text": "Step 3 (EN/RU): A generic certified inspector may lack asbestos qualifications. Washington State wa specifies an AHERA-certified building inspector. Require an inspector certified specifically for asbestos assessment.",
+          "resolution": "The inspector must now be certified specifically for asbestos assessment. AHERA is a US credential, so the international guide states the qualification without imposing that jurisdiction’s scheme elsewhere."
+        },
+        {
+          "text": "Step 3 (EN/RU): The lithium-ion enclosure warning appears after users may already have entered. Washington State wa prohibits entry into such enclosed spaces. Move the warning to step 1 before entry.",
+          "resolution": "The warning against entering enclosed spaces with lithium-ion products now appears before entry. The cleanup step retains the separate no-touch rule for potentially damaged devices."
+        },
+        {
+          "text": "Step 3 (EN/RU): Users may resume cleanup after asbestos testing even if contamination is confirmed. Washington State wa directs residents to obtain guidance on removal and disposal. Tell users to suspend cleanup and obtain that guidance if asbestos is detected.",
+          "resolution": "Suspected asbestos stops cleanup. If confirmed, users are directed to local authorities for removal and disposal requirements, as in Washington DOH guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9651f9998051054",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

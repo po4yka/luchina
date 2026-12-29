@@ -1,5 +1,5 @@
 {
-  "content": "93db62defb4550af",
+  "content": "de90efc078cbc83b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,7 +14,7 @@
         },
         {
           "text": "Step 1, both, high: The card omits the warning against fighting the fire yourself. The Home Office says to leave this to professionals, while Fire Kills allows an exception only for a very small fire with a clear escape route. Home Office, What to do if there is a fire, says not to tackle fires. Fire Kills, If you discover a fire, permits it only for a very small fire with a clear way out. Step 2 keeps Fire Kills and sends a burning battery to its own card.",
-          "resolution": null
+          "resolution": "Removed the small-fire exception. Step 1 directs people to leave by a safe route and leave firefighting to the fire service, as in Home Office, What to do if there is a fire. Fire Kills does not require anyone to fight the fire."
         },
         {
           "text": "Step 1, both, low: The card does not warn that some children may sleep through a smoke alarm. A reader getting everyone out could assume that the alarm has already awakened them.",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 4, both, medium: The absolute ban on using a lift agrees with Fire Kills but omits the USFA exception when the fire department directs residents to use it. USFA, High-rise residents, permits a lift when the fire department directs it. Fire Kills says never use a lift. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "Step 3 uses stairs by default and includes the exception only on direct fire service instructions, as in USFA, Home Fire Escape Plans, High-rise residents. No reader chooses a lift independently."
         },
         {
           "text": "Step 4, both, medium: The high-rise escape instructions omit the warning to avoid balconies during a fire.",
@@ -143,11 +143,11 @@
         },
         {
           "text": "Step 2, both, high: The exception allowing people to tackle a very small fire with a clear escape route follows Fire Kills, but the Home Office instructs people to leave firefighting to professionals. The card gives untrained readers the more permissive advice without explaining this conflict. Same decision as before and of the owner (choice 4): Fire Kills permits it for a very small fire with a clear way out, Home Office does not. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "Removed the small-fire exception. Step 1 directs people to leave by a safe route and leave firefighting to the fire service, as in Home Office, What to do if there is a fire. Fire Kills does not require anyone to fight the fire."
         },
         {
           "text": "Step 5, both, medium: The absolute prohibition on using a lift follows Fire Kills but omits the US Fire Administration's exception when the fire department directs residents to use one. Readers could interpret the card as requiring them to disregard that direction. Same decision as before: USFA permits a lift when the fire department directs it, Fire Kills says never. The card keeps Fire Kills.",
-          "resolution": null
+          "resolution": "Step 3 uses stairs by default and includes the exception only on direct fire service instructions, as in USFA, Home Fire Escape Plans, High-rise residents. No reader chooses a lift independently."
         },
         {
           "text": "Step 2, 6, 7, 8, 10, both, 5 high, 6 medium, 3 low: The call, the unknown location, the trapped case, burning clothes, burns and first aid details are in other steps or in the linked cards.",
@@ -212,7 +212,7 @@
         },
         {
           "text": "Step 4, both, low: The absolute prohibition on lifts agrees with Fire Kills but omits the US Fire Administration exception when the fire department directs residents to use one. The sources differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Step 3 uses stairs by default and includes the exception only on direct fire service instructions, as in USFA, Home Fire Escape Plans, High-rise residents. No reader chooses a lift independently."
         },
         {
           "text": "Step 4, ru, 2 low: Russian wording of the lift and the fire alarm.",
@@ -265,7 +265,7 @@
         },
         {
           "text": "Step 4, both, medium: The absolute ban on lifts omits the USFA exception when the fire department directs residents to use one. Fire Kills supports the absolute ban, so the passages differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Step 3 uses stairs by default and includes the exception only on direct fire service instructions, as in USFA, Home Fire Escape Plans, High-rise residents. No reader chooses a lift independently."
         },
         {
           "text": "Step 5, both, high: The instruction to block gaps does not mention ventilation openings. Ready.gov explicitly says to cover vents as well as cracks around doors to keep smoke out.",
@@ -324,6 +324,99 @@
         {
           "text": "Step 2, both, low: Uncertain: the step permits fighting a very small fire but does not say to leave if it grows or does not go out at once. A reader whose fire is not in a pan may keep trying while the escape time runs out.",
           "resolution": "No change, left out on purpose. The step permits only a very small fire, and in doubt the reader leaves."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c28b0b12a66cf256",
+      "findings": [
+        {
+          "text": "Steps 1–2: Immediate evacuation advice precedes the door check, which users can bypass. Homefire L300 and fires require checking before opening. Put the warning before the exit instruction and apply it to every closed door.",
+          "resolution": "The first step now puts the door and handle check before the exit instruction, as in Homefire and Fires."
+        },
+        {
+          "text": "Step 2: Smoke around a door prompts keeping it shut but omits trying another exit. Fires explicitly requires the second route. Add this instruction for smoke as well as warmth.",
+          "resolution": "Step 2 directs the reader to try another exit in both cases, as in Fires."
+        },
+        {
+          "text": "Steps 3–4: Reporting someone cut off is deferred to firefighters. Fires requires telling the emergency operator their location. Include this in the initial call.",
+          "resolution": "Both outside call paths now report missing people and locations to the operator, as in Fires."
+        },
+        {
+          "text": "Step 5: Window signalling lacks precautions against incoming smoke. Escapeplan L83 requires opening only if safe and closing immediately if smoke enters. Add both conditions and specify a visible signal as in fires.",
+          "resolution": "Step 5 adds the window precautions from Escapeplan and the visible signals from Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c3a3eb2bc30807a6",
+      "findings": [
+        {
+          "text": "Step 1: Warning everyone and waking sleepers without a safety limit could send someone toward people cut off by fire before step 3. Ready.gov (fires) says to leave and report inaccessible people. Add that limit to the initial instruction.",
+          "resolution": "Step 1 now limits waking others to safe access and excludes crossing fire or smoke, as in Fires."
+        },
+        {
+          "text": "Step 5: The blanket ban on climbing down conflicts with Home Office guidance (homefire L311–314) allowing careful window escape from the ground or first floor. Distinguish safe low-level escape from dangerous descent from height.",
+          "resolution": "The warning now covers descent from height. Homefire allows a possible low-level escape. This path applies only when no safe exit exists."
+        },
+        {
+          "text": "Step 5: Trapped users who cannot call may have no effective way to attract rescuers. Ready.gov (fires) specifies signalling at a window, and high L119 specifies shouting for help. Give both instructions explicitly.",
+          "resolution": "Step 5 now specifies the window, shouting and a visible signal, as in High and Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c133b73599d81afa",
+      "findings": [
+        {
+          "text": "Step 1 (both languages): The long opening delays the evacuation and trapped-person instructions, especially when read aloud. USFA plan L128–129 warns that escape time may be under two minutes. Lead with the immediate escape or shelter-and-call decision and shorten the opening.",
+          "resolution": "Moved the trapped call to the opening. The door check stays before opening a door and the time limit stays last, as in Homefire, Fires and Plan."
+        },
+        {
+          "text": "Step 4 (Russian): Instructions to tell the operator who may still be inside and where come after assembly, counting and medical advice. On the direct 1→4 path this could delay rescue. Ready.gov fires requires reporting their location to the operator. Move this instruction immediately after the call instruction.",
+          "resolution": "Step 4 now reports missing people to the operator immediately in Russian too, as in Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3f05a9b6317cf67f",
+      "findings": [
+        {
+          "text": "Step 1 delays the evacuation instruction with a lengthy spoken preamble and door checks. USFA plan L128–129 warns that escape time may be under two minutes. Lead with warning others and immediate safe evacuation, then give the trapped alternative and route checks.",
+          "resolution": "Step 1 opens with a warning and immediate escape by a clear route, as in Plan. The door check is mandatory before opening."
+        },
+        {
+          "text": "Steps 1–2 omit staying low until step 3, which trapped users can bypass entirely. Ready.gov fires and high L94 advise crawling below smoke. Give this instruction before anyone moves through smoke.",
+          "resolution": "Step 1 covers low movement before door checks, as in Fires and High."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61e476c23152619f",
+      "findings": [
+        {
+          "text": "Step 1: The long opening delays the outside call and access to branch instructions. USFA plan L128–129 warns that escape may take less than two minutes. Put the immediate escape, trapped and outside actions first, and move secondary details into their branches.",
+          "resolution": "The opening now gives evacuation and both call conditions before the secondary details. Door and smoke precautions remain available even to readers who leave without pressing a button, as in Fires and Plan."
         }
       ]
     }

@@ -177,7 +177,9 @@ private extension SceneDrawing {
             rod(tip, tip + [-0.182 * sign, 0, side * 0.139], radius: 0.039, .blue)
         }
     }
+}
 
+extension SceneDrawing {
     mutating func incidentCar(_ origin: V3, _ tint: SceneTint, lights: Bool = false) {
         box(origin + up * 0.232, [1.169, 0.255, 0.601], tint, radius: 0.074)
         box(origin + [-0.041, 0.414, 0], [0.69, 0.217, 0.543], .graphite, radius: 0.087)
@@ -195,7 +197,7 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func warningTriangle(_ foot: V3) {
+    private mutating func warningTriangle(_ foot: V3) {
         let top = foot + up * 0.412
         for sign: Float in [-1, 1] {
             let p = foot + across * (0.236 * sign)
@@ -213,7 +215,7 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func roadsideFigure(_ pos: V3, _ color: SceneTint) {
+    private mutating func roadsideFigure(_ pos: V3, _ color: SceneTint) {
         for side: Float in [-1, 1] {
             let foot = pos + across * (side * 0.061)
             rod(foot + up * 0.018, foot + up * 0.223, radius: 0.044, .graphite)

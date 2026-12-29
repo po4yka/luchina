@@ -1,0 +1,47 @@
+{
+  "content": "ecdec9c7d392a28b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "976f2c5621b370c4",
+      "findings": [
+        {
+          "text": "Step 1: Accessible keys alone may be difficult to locate during escape. Fire Kills L30 says to keep door and window keys near their respective exits, never in locks, and tell everyone where they are.",
+          "resolution": "Added the Fire Kills guidance to keep keys accessible near the correct exit, out of the lock, and tell everyone their location."
+        },
+        {
+          "text": "Step 1: Residents may plan to escape by lift. Fire Kills L53 and USFA usplan L147–153 recommend identifying exit stairs and using stairs instead of lifts, subject to fire department directions.",
+          "resolution": "Residents now identify stairs and use them unless firefighters direct otherwise, as in the USFA guidance for high-rise residents."
+        },
+        {
+          "text": "Step 2: The mains connection instruction implies all alarms require wiring. USFA alarms L164–165 also permits battery-operated alarms. Specify that only qualified electricians should install hardwired alarms.",
+          "resolution": "The installation step now distinguishes battery units from wired alarms and reserves wired installation for a qualified electrician, as in USFA."
+        },
+        {
+          "text": "Step 2: Incorrect mounting may impair detection. USFA alarms L163 specifies ceilings or high wall positions. Include this placement guidance.",
+          "resolution": "The step now specifies a ceiling or high wall location in accordance with the device instructions, as in USFA."
+        },
+        {
+          "text": "Step 3: Generic maintenance advice omits replacement intervals. USFA alarms L202–204 specifies replacing 9-volt batteries at least annually and smoke alarms every 10 years.",
+          "resolution": "The USFA intervals for replaceable nine-volt batteries and alarm replacement are now explicit and sourced separately."
+        },
+        {
+          "text": "Step 5: The real-fire instructions omit calling emergency services and could leave the fire unreported. Fire Kills L62 and USFA usplan L154 say to call once safely outside. Include this before reporting missing people.",
+          "resolution": "The real-fire instructions now include the emergency call from safety outside before reporting missing people, as in Fire Kills and USFA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ecdec9c7d392a28b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

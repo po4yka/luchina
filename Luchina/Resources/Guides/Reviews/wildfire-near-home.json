@@ -1,5 +1,5 @@
 {
-  "content": "5d2bcf40a0973820",
+  "content": "b36e23b90b1116f6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -326,7 +326,7 @@
         },
         {
           "text": "Step 4, both, 1 low: The card says to turn off the engine, while one source says the car should remain on with air recirculation. The card follows NFCC; the source conflict should be a deliberate decision.",
-          "resolution": null
+          "resolution": "Removed the engine instruction. The separate wildfire-trapped guide covers a vehicle as shelter. It leaves out the disputed engine setting and uses the UC ANR guidance on location, windows and protection from heat. The vehicle-fire guide covers a different event, when the vehicle itself burns."
         },
         {
           "text": "Step 4, ru, 1 low: 'Ждите, пока огонь пройдёт, потом на ней не ездите' is awkward and unclear; for example, 'После этого не пытайтесь ехать на этой машине'.",
@@ -476,7 +476,7 @@
         },
         {
           "text": "Step 4, both, 1 high: The sources disagree about the engine of a car that is a shelter.",
-          "resolution": null
+          "resolution": "Removed the engine instruction. The separate wildfire-trapped guide covers a vehicle as shelter. It leaves out the disputed engine setting and uses the UC ANR guidance on location, windows and protection from heat. The vehicle-fire guide covers a different event, when the vehicle itself burns."
         },
         {
           "text": "Step 4, both, 3 high: Signs that the fire has passed and the way out of the car.",
@@ -517,6 +517,102 @@
         {
           "text": "Step 11, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1b8a9344f03b37d0",
+      "findings": [
+        {
+          "text": "Step 1: The Russian title limits the guide to forest fires although the scope includes grass fires. Use 'Природный пожар рядом с домом' so people facing grass fires can identify the guide.",
+          "resolution": "The Russian title now covers wildfires generally. The scope specifies forest and grass fires."
+        },
+        {
+          "text": "Step 1: Immediate evacuation advice omits protection against heat and flying embers. CAL FIRE Get Ready to Go L41–46 recommends long clothing, sturdy footwear and head, face and eye protection. Add a brief instruction that does not delay departure.",
+          "resolution": "Added protective clothing, footwear and head, face and eye protection from CAL FIRE, conditional on not delaying evacuation."
+        },
+        {
+          "text": "Step 1: 'Take shelter' gives no criteria for choosing a safe location when escape is blocked. UC L20–27 and CAL FIRE L275–297 distinguish a sturdy building, a vegetation-free vehicle location and clear ground on foot. Include the essential distinctions directly because the trapped guide may be unavailable.",
+          "resolution": "The initial step now distinguishes shelter in a sturdy building, a nonburning car clear of vegetation and a covered position on clear ground, as in UC ANR and CAL FIRE."
+        },
+        {
+          "text": "Step 1: The trapped-person call omits reporting the nature of the emergency, following dispatcher instructions and staying on the line. National 911 Program L136–139 supports all three. Add them alongside the location instruction.",
+          "resolution": "The trapped call now names the wildfire, blocked escape and precise location and asks callers to follow instructions and stay on the line, as in the National 911 Program."
+        },
+        {
+          "text": "Step 1: The 'Only smoke outside' choice can divert someone under an evacuation order to indoor shelter advice. CAL FIRE L214–221 requires immediate compliance with evacuation directions. Restrict this choice to cases without a fire threat or evacuation instruction.",
+          "resolution": "The smoke-only choice now excludes a direct threat or an evacuation notice, as required by CAL FIRE."
+        },
+        {
+          "text": "Step 2: The Russian condition 'Если эвакуация возможна' drops the English safety requirement and could encourage use of a dangerous route. Restore 'Если можно безопасно эвакуироваться', consistent with the guide's evacuation and trapped branches.",
+          "resolution": "The Russian condition again explicitly requires a safe evacuation route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d3d0273f262949ef",
+      "findings": [
+        {
+          "text": "Step 1: The emergency call and blocked-escape report are not explicitly conditional on being trapped. People evacuating safely could report a nonexistent obstruction and delay departure. CAL FIRE L214–221 and L272–294 distinguish evacuation from entrapment. Limit these instructions to trapped users in both languages.",
+          "resolution": "The emergency call is now explicitly conditional on being trapped. The detailed blocked-escape report is in a separate local branch, outside the safe evacuation route."
+        },
+        {
+          "text": "Step 1: Trapped vehicle occupants may remain upright with windows and vents open while calling. CAL FIRE L278–282 and UC L43–44 require closing outside air, recirculating, covering up and lying on the floor before calling. Include these actions directly because the trapped-guide shortcut can disappear.",
+          "resolution": "The local blocked route now covers parking, shutting windows and outside air vents, covering up and lying down before calling. UC ANR calls for recirculation while Victoria CFA instructs drivers to turn fans off. The international guide keeps the common outside-air precaution and follows CAL FIRE without prescribing a disputed fan setting."
+        },
+        {
+          "text": "Step 1: The building shelter instruction omits protection from smoke and radiant heat when the trapped-guide shortcut is unavailable. CAL FIRE L296–297 and UC L21, L34–35 specify closing doors and windows without locking them and staying low away from windows, exterior walls and the fire. Add these essentials.",
+          "resolution": "The local branch now includes a sturdy building, closed but unlocked doors and windows, and a low position away from heat, windows and exterior walls, as in CAL FIRE and UC ANR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6baefbf09bbceb9d",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): The trapped branch ends without telling readers to remain in a safe building or nonburning car until the fire front passes. UC L34 and L43–46 and CFA L142 warn against exposure during passage. State the shelter duration explicitly.",
+          "resolution": "Both building and car instructions now require staying inside until the fire passes while the shelter remains safe, as in UC ANR and CFA."
+        },
+        {
+          "text": "Step 3 (EN/RU): The on-foot instruction omits moving to a large area with minimal combustible material before lying down. UC L25–26, CAL FIRE L287–289 and CFA L148 support moving clear of fuel and away from the fire first. Add that action.",
+          "resolution": "The local branch now directs people on foot without shelter away from flames to a large low-fuel area before lying down, as in UC ANR, CAL FIRE and CFA."
+        },
+        {
+          "text": "Step 3 (EN/RU): The car instruction permits stopping in the roadway without addressing traffic exposure. UC L27 and CFA L139–140 advise parking off the road where possible. Add that condition.",
+          "resolution": "Parking now specifies a spot off the road if possible as well as clear of vegetation, following UC ANR and CFA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61a1fff1535fd15e",
+      "findings": [
+        {
+          "text": "Step 1 in Russian makes head, face and eye protection a separate unconditional command, potentially delaying evacuation. CAL FIRE L214–220 requires immediate departure. Apply the time-permitting condition to all protective clothing, as in English.",
+          "resolution": "The time condition now covers all clothing and protection in both languages, as in CAL FIRE."
+        },
+        {
+          "text": "Step 3 omits gathering household members when trapped at home, risking separation and leaving occupants unaccounted for. CAL FIRE L293–294 directs readers to gather the family and call. Add this to the building instructions.",
+          "resolution": "The shelter instruction now gathers everyone, as in CAL FIRE."
+        },
+        {
+          "text": "Step 3 omits monitoring for embers entering the building, allowing an indoor fire to develop unnoticed while occupants shelter. UC L36 specifically calls for watching for embers and addressing spot fires. Add the monitoring instruction and clarify what to do if shelter becomes unsafe.",
+          "resolution": "The reader watches for embers and reports a new fire. UC covers embers. The guide does not direct an untrained reader to fight a fire."
         }
       ]
     }

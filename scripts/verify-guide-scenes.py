@@ -80,6 +80,18 @@ def coverage(resources, studies=None):
     return records
 
 
+# The wildfire guide was split. Each record identifies the same model at both exact steps.
+# Moving a different model or losing the original without a current replacement is still a loss.
+WILDFIRE_MOVES = {
+    "wildfireLights": (2, "wildfire-trapped", 2),
+    "smokeRoom": (6, "wildfire-smoke", 2),
+    "clearLot": (8, "wildfire-preparation", 2),
+    "wildfireDrill": (9, "wildfire-preparation", 1),
+    "buriedHeat": (10, "after-fire", 1),
+    "wetRubble": (11, "after-fire", 3),
+}
+
+
 def compare(before, after):
     """A new study cannot compensate for the loss of a different one."""
     print("## 3D guide scenes\n")
@@ -103,11 +115,24 @@ def compare(before, after):
             print(f"- {kind} `{name}/{step}` · `{scene}` ({state})")
         print("\n</details>")
 
+    transfers = {}
+    for scene, (old_step, guide, step) in WILDFIRE_MOVES.items():
+        old = ("Debug", "wildfire-near-home", scene)
+        new = ("Debug", guide, scene)
+        if (old not in after and new not in before and before.get(old) == (old_step, "available")
+                and after.get(new) == (step, "available")):
+            transfers[old] = new
+    if transfers:
+        print("\n### Wildfire guide split\n")
+        for old, new in transfers.items():
+            print(f"- Debug `{old[1]}/{before[old][0]}` → `{new[1]}/{after[new][0]}` · `{old[2]}` (available)")
+        print()
+
     withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}
-    lost = previous - current - withdrawn
+    lost = previous - current - withdrawn - transfers.keys()
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)
-    details("New", after.keys() - before.keys())
+    details("New", after.keys() - before.keys() - set(transfers.values()))
     details("Restored", (current - previous) & before.keys())
     details("Moved", {k for k in current & previous if before[k][0] != after[k][0]})
     details("Hidden", hidden)
@@ -159,7 +184,7 @@ def check_people(groups, boards, studies):
         require(set(board) == keys, f"{family}: check storyboards for {sorted(keys ^ set(board))}")
         for key, row in board.items():
             guide = expected[key][1]
-            require(isinstance(row, dict) and set(row) == set(fields) | {"scene", "content"},
+            require(isinstance(row, dict) and set(row) - {"details"} == set(fields) | {"scene", "content"},
                     f"{key}: invalid storyboard fields")
             require(row["content"] == guide["content"], f"{key}: stale storyboard")
             require(all(isinstance(row[k], str) and row[k].strip() for k in fields)
@@ -169,6 +194,11 @@ def check_people(groups, boards, studies):
             designs[design] = key
             if row["scene"] is not None:
                 bind(key, row["scene"])
+            if "details" in row:
+                require(row["scene"] is not None and isinstance(row["details"], list) and row["details"],
+                        f"{key}: details need a primary study and a nonempty list")
+                for detail in row["details"]:
+                    bind(key, detail)
     movements = len(used)
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")
@@ -238,6 +268,13 @@ def main():
     boards, studies = read_people()
     total, previews, hidden = check_people(groups, boards, studies)
     models = {(s["guide"], s["step"]): name for name, s in studies.items() if name not in hidden}
+    for family in PEOPLE:
+        for key, row in boards[family].items():
+            if "details" in row:
+                name, number = key.split("/")
+                models[name, int(number)] = ", ".join(
+                    scene for scene in [row["scene"], *row["details"]] if scene not in hidden
+                )
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:

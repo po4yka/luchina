@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "cook-without-power",
   "version": 1,
   "urgency": "plan",
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "foodstock": {
       "title": "Food",
@@ -106,6 +106,33 @@
       "published": "2025-10-28",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "kitchen": {
+      "title": "Kitchen safety",
+      "publisher": "West Sussex Fire and Rescue Service",
+      "url": "https://www.westsussex.gov.uk/fire-emergencies-and-crime/west-sussex-fire-and-rescue-service/home-fire-safety/kitchen-safety",
+      "region": "GB",
+      "published": "2025-09-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -277,14 +304,25 @@
     },
     {
       "text": {
-        "en": "If a pan catches fire, never use water. Cover it with a lid only if the fire is very small and the way out is clear. If not, get everyone out and call the emergency number. Use the card “Kitchen fire”.",
-        "ru": "Если загорелась сковорода или кастрюля, не лейте воду. Накройте крышкой, только если огонь совсем маленький, а выход свободен. Иначе выведите всех и позвоните в экстренную службу. Действуйте по карточке «Пожар на кухне»."
+        "en": "If a pan catches fire, never use water or move the pan. Do not try to put the fire out. Get everyone away from the fire and call the emergency number from a safe place.",
+        "ru": "Если загорелась сковорода или кастрюля, не лейте воду и не двигайте посуду. Не пытайтесь потушить огонь сами. Уведите всех от огня и из безопасного места позвоните в экстренную службу."
       },
       "support": [
         {
-          "source": "pan",
-          "passage": "Messages to share"
+          "source": "homefire",
+          "passage": "What to do if a pan catches fire"
+        },
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
         }
+      ],
+      "links": [
+        "cooking-fire"
       ]
     },
     {

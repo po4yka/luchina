@@ -1,5 +1,5 @@
 {
-  "content": "07938ffc19aa0e49",
+  "content": "90b7d60998517072",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -94,7 +94,7 @@
         },
         {
           "text": "Step 6, both, low: The prohibition on vacuuming omits the EPA exception for a vacuum with a HEPA filter. The CDC gives the broader advice to avoid vacuuming, so the card follows the stricter of the two passages. Card keeps CDC: do not vacuum. EPA excepts \"a vacuum with a HEPA filter\". Kept the stricter rule, the reader may not know the filter class.",
-          "resolution": null
+          "resolution": "The step now gives the EPA exception for a vacuum with a HEPA filter. If the filter type is unknown, follow the CDC precaution and do not vacuum."
         },
         {
           "text": "Step 6, both, low: The card presents all listed activities as absolute prohibitions. The CDC qualifies its advice about indoor burning with «as much as possible», and the EPA advises avoiding these activities.",
@@ -277,6 +277,92 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1acbad0f1461705c",
+      "findings": [
+        {
+          "text": "Step 1: The guide omits monitoring local emergency alerts while sheltering, which can delay evacuation as conditions change. EPA Air L69–78 and CDC L79–82 recommend tracking nearby fires and official alerts. Add this instruction before the choices.",
+          "resolution": "The initial step now instructs readers to monitor local alerts and nearby fires, as in CDC and EPA."
+        },
+        {
+          "text": "Step 2: Loss of electricity is missing as a reason to reconsider sheltering at home. EPA Clean L63–69 identifies power failure alongside excessive heat and smoke. Add it as a reason to consider alternative shelter.",
+          "resolution": "Power failure now prompts consideration of alternate shelter along with heat and smoke, as in EPA clean-room guidance."
+        },
+        {
+          "text": "Step 2: The air-cleaner instruction omits continuous operation at the highest feasible fan speed. EPA Clean L82 and EPA Air L143–146 also recommend checking and replacing dirty filters. Add these measures to maintain effective filtration.",
+          "resolution": "The clean-room step now calls for continuous use at the highest feasible setting and frequent checks and replacement of dirty filters, as in EPA."
+        },
+        {
+          "text": "Step 3: Urgent medical advice is limited to increased breathlessness. NHS L35–41 also lists difficulty breathing, nausea or vomiting, coughing up blood, unilateral leg pain or swelling and palpitations. Include these urgent triggers to prevent delayed assessment.",
+          "resolution": "The symptom step now includes the full NHS urgent list and retains a separate emergency call for severe signs."
+        },
+        {
+          "text": "Step 3: The guide omits observable signs of breathing distress and abnormal skin colour that caregivers may miss. NHS L18–21 and L30–33 describe gasping, inability to speak, grunting, pulling in under the ribs and checking palms on darker skin. Add concise recognition cues.",
+          "resolution": "Added gasping, inability to speak, grunting, pulling in under the ribs and palm colour checks for darker skin from the NHS."
+        },
+        {
+          "text": "Step 4: The 'Ventilation and filters' branch gives no HVAC filter guidance. CDC L52 and EPA Air L145–146 recommend compatible high-efficiency filters, preferably MERV 13 or higher, frequent fan operation and filter checks. Include these instructions.",
+          "resolution": "The central air step now specifies compatible high-efficiency filters, the CDC preferred rating, frequent fan use and EPA filter checks."
+        },
+        {
+          "text": "Step 5: The absolute prohibition under age 2 lacks explicit support in the supplied excerpts. CDC L66 states that children aged 2 and older can wear masks and respirators, without expressly stating the prohibition. Supply a source for the absolute rule or use the supported age wording.",
+          "resolution": "The step now uses CDC wording on eligibility from the stated age in years. It no longer infers an absolute prohibition."
+        },
+        {
+          "text": "Step 5: 'Many do not fit young children' understates CDC L66–70, which says NIOSH-approved respirators lack suitable sizes for very young children. State that limitation and explain that a child's covering must fit over the nose and under the chin without obstructing vision.",
+          "resolution": "Added the CDC size limitation for very young children and the nose, chin and vision checks."
+        },
+        {
+          "text": "Step 5: Tight fit alone omits practical seal safeguards. NIOSH L75 and Masks L57–59 warn about interfering facial hair and recommend checking the seal each time. Add both precautions.",
+          "resolution": "The outdoor step now warns about facial hair that can break the seal and requires checking fit each time, as in NIOSH."
+        },
+        {
+          "text": "Step 5: The outdoor branch ends without warning about respirator-related heat illness. NIOSH L76 recommends frequent breaks and water, particularly during heat or exertion. Include this warning.",
+          "resolution": "Added frequent rest and drinking water to reduce the risk of overheating, as in NIOSH."
+        },
+        {
+          "text": "Step 5: Outdoor users can finish without seeing the air-quality check in step 6. NIOSH Masks L50 recommends checking conditions before going outside and choosing cleaner periods when possible. Add this advice directly to step 5 without delaying emergency evacuation.",
+          "resolution": "The outdoor step now advises checking air quality and choosing cleaner times for routine trips, explicitly without delaying evacuation."
+        },
+        {
+          "text": "Step 6: The indoor pollution list omits gas, propane and wood-burning appliances, incense and broiling. EPA Air L148–156 and CDC L51 identify these as additional indoor pollution sources. Add them to the avoidance advice.",
+          "resolution": "The indoor step now covers gas, propane and wood appliances, incense and broiling from the EPA list."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9951644fcf92b114",
+      "findings": [
+        {
+          "text": "Step 2: The clean-room instructions omit limiting exhaust fans and range hoods, which can draw smoke into the room. EPA clean L76 advises using them only briefly. Add this precaution.",
+          "resolution": "The clean-room step now limits exhaust fans and range hoods to brief periods to limit smoke entry, as in EPA clean-room guidance."
+        },
+        {
+          "text": "Step 4: The guide omits sealing gaps around window air conditioners and two-hose portable AC window kits, allowing smoke entry. EPA air L139–140 requires tight seals. Add both conditions.",
+          "resolution": "The ventilation step now includes the EPA seal checks for both window units and window kits with two hoses."
+        },
+        {
+          "text": "Step 5: Warning that facial hair can break the seal leaves users without an action when the seal fails. NIOSH L75 and masks L59 say to avoid tight-fitting respirators when facial hair interferes and try another model or size if the seal is poor. State these limits explicitly.",
+          "resolution": "The outdoor step now requires a different size or model for leakage and warns against tight-fitting models when facial hair disrupts the seal, as in NIOSH."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "90b7d60998517072",
+      "findings": []
     }
   ],
   "decision": null

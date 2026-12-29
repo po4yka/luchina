@@ -225,7 +225,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     /// Each result has the best urgent guides, because the check of the words can miss an emergency.
     @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
         let result = try await ask("my phone batery is swolen and getting really hot", books: [book("en")], library: everyGuide)
-        #expect(!result.isUrgent && result.danger.contains { $0.id == "battery-fire" } && result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
+        // Swelling without smoke has a separate guide. It must come before the active-fire guide.
+        #expect((result.urgent ?? result.danger.first)?.id == "battery-warning")
+        #expect(result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
         let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
         #expect(!ferry.isUrgent && ferry.danger.count <= 2)
     }

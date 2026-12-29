@@ -1,20 +1,38 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "clothes-on-fire",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "tshirt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "roll": {
+      "title": "Pictographs: Stop, Drop and Roll",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/gallery/pictographs/stop-drop-roll.html",
+      "region": "US",
+      "published": "2026-05-01",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cool": {
+      "title": "Halloween",
+      "publisher": "Buckinghamshire Fire and Rescue Service",
+      "url": "https://bucksfire.gov.uk/safety-hub/halloween/",
+      "region": "GB",
+      "published": "2026-10-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "homefire": {
       "title": "Fire safety in the home",
       "publisher": "UK Home Office",
       "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
       "region": "GB",
       "published": "2022-05-25",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "fires": {
@@ -23,101 +41,220 @@
       "url": "https://www.ready.gov/home-fires",
       "region": "US",
       "published": "2026-12-15",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "burns": {
+    "nhs": {
       "title": "Burns and scalds",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
       "region": "GB",
       "published": "2026-03-31",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "nhs",
+      "quote": "running water for 20 minutes"
+    }
+  },
   "title": {
     "en": "Clothes on fire",
     "ru": "Горит одежда"
   },
   "scope": {
-    "en": "For burning clothes on you or on another person.",
-    "ru": "Когда одежда горит на вас или на другом человеке."
+    "en": "For you or someone else in burning clothes.",
+    "ru": "Когда одежда горит на вас или другом человеке."
   },
   "terms": {
-    "en": "clothes fire burning person stop drop roll flames blanket",
-    "ru": "горит одежда загорелась человек горит пламя рубашка остановиться лечь катиться одеяло противопожарное полотно"
+    "en": "clothes fire burning person stop drop roll flames jacket sleeve child blanket",
+    "ru": "горит одежда загорелась человек горит ребёнок пламя рубашка куртка рукав кофта платье остановиться лечь катиться одеяло"
   },
   "steps": [
     {
       "text": {
-        "en": "Stop. Do not run: running makes the flames worse. If another person is on fire, shout: “Stop, drop and roll!”",
-        "ru": "Остановитесь. Не бегите: от бега пламя разгорается. Если горит другой человек, крикните ему: «Стой, ложись и катайся по земле!»"
+        "en": "If your clothes catch fire, stop. Do not run. Drop to the ground. Cover your face with your hands. Roll until the flames go out.\nShout these steps to anyone on fire. If you or they cannot roll, smother the flames with a blanket if safe. Ask someone to call the fire service now. Alone? Call as soon as safe.\nOnce the flames are out, get everyone out of the burning building by a safe exit. If trapped, shut the door and call now.",
+        "ru": "Если на вас горит одежда, остановитесь. Не бегите. Лягте на землю или на пол. Закройте лицо руками. Перекатывайтесь, пока огонь не погаснет.\nЕсли горит другой человек, крикните ему, что делать. Если вы или он не можете перекатываться, накройте пламя одеялом, если это безопасно. Попросите сразу вызвать пожарных. Если вы одни, звоните, как только это безопасно.\nКак только огонь на одежде погаснет, выведите всех из горящего здания безопасным путём. Если выход отрезан, закройте дверь и звоните сразу."
       },
       "support": [
+        {
+          "source": "roll",
+          "passage": "Stop, drop and roll"
+        },
+        {
+          "source": "roll",
+          "passage": "If you cannot stop, drop and roll"
+        },
+        {
+          "source": "cool",
+          "passage": "What should I do if my clothing catches fire?"
+        },
         {
           "source": "homefire",
           "passage": "What to do if your clothes catch fire"
         },
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Help someone who cannot roll",
+            "ru": "Человек не может перекатываться"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Safe and the flames are out",
+            "ru": "В безопасности, огонь погас"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Flames out, no safe exit",
+            "ru": "Огонь на одежде погас, выход отрезан"
+          },
+          "step": 4
         }
       ]
     },
     {
       "text": {
-        "en": "Drop to the ground, cover your face with your hands and roll until the fire is out.",
-        "ru": "Лягте на землю или на пол, закройте лицо руками и перекатывайтесь, пока огонь не погаснет."
+        "en": "If you cannot reach the person safely, leave by a safe exit. Call the fire service now and say where they are. Stay out.\nIf safe to help someone who cannot roll, smother the flames with a heavy coat, blanket or towel. Ask someone to call now or call yourself as soon as safe.\nOnce the flames are out, get everyone out of the burning building by a safe exit.\nIf trapped, gather in a room with a window if possible. Shut the door, call now and give your location. Block gaps with cloth and signal from the window.",
+        "ru": "Если к человеку опасно подходить, уходите безопасным путём. Сразу вызовите пожарных и скажите, где человек. Не возвращайтесь.\nЕсли он не может перекатываться и помочь безопасно, накройте пламя тяжёлым пальто, одеялом или полотенцем. Попросите сразу вызвать пожарных или звоните сами, как только это безопасно.\nКак только огонь на одежде погаснет, выведите всех из горящего здания безопасным путём.\nЕсли выход отрезан, соберитесь по возможности в комнате с окном. Закройте дверь, сразу вызовите помощь и скажите, где вы. Закройте щели тканью и подайте сигнал из окна."
       },
       "support": [
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "source": "roll",
+          "passage": "If you cannot stop, drop and roll"
         },
         {
           "source": "homefire",
           "passage": "What to do if your clothes catch fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you or the other person cannot stop, drop and roll, or rolling does not help, cover the flames at once with a heavy coat, a blanket or a towel.",
-        "ru": "Если вы или другой человек не можете остановиться, лечь и перекатываться или это не помогает, сразу плотно накройте пламя тяжёлым пальто, одеялом или полотенцем."
-      },
-      "support": [
+        },
         {
-          "source": "homefire",
-          "passage": "What to do if your clothes catch fire"
+          "source": "cool",
+          "passage": "What should I do if my clothing catches fire?"
         },
         {
           "source": "fires",
           "passage": "During a Fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the building is on fire, get out with everyone near you, stay out and call the emergency number. If you cannot get out or cannot reach someone, use the card “Fire at home”.",
-        "ru": "Если горит здание, выходите вместе с теми, кто рядом, не возвращайтесь и звоните в экстренную службу. Если не можете выйти или добраться до человека, действуйте по карточке «Пожар дома»."
-      },
-      "support": [
+        },
         {
           "source": "homefire",
           "passage": "What to do if there is a fire"
         },
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Safe and the flames are out",
+            "ru": "В безопасности, огонь погас"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "My exit is blocked",
+            "ru": "Мой выход отрезан"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "I am outside, the person is still inside",
+            "ru": "Я снаружи, человек остался внутри"
+          },
+          "step": 5
         }
       ]
     },
     {
       "text": {
-        "en": "When the flames are out, cool the burn with cool water at once and call the emergency number for medical help. Then use the card “Burns and scalds”.",
-        "ru": "Когда пламя погаснет, сразу охлаждайте ожог прохладной водой и вызывайте медицинскую помощь по экстренному номеру. Дальше действуйте по карточке «Ожоги»."
+        "en": "When safe and the flames are out, start cooling the burn immediately. Call the emergency number now. Report the burns and ask for urgent medical help.\nUse cool running water for {cooling} minutes. If there is no running water, use cool bottled water or a wet towel.\nRemove loose clothes and jewellery near the burn. Leave anything stuck in place. Keep the rest of the person warm.",
+        "ru": "Когда огонь погас и вы в безопасности, сразу начните охлаждать ожог. Немедленно звоните в экстренную службу. Сообщите об ожогах и попросите срочную медицинскую помощь.\nИспользуйте прохладную проточную воду {cooling} минут. Если её нет, возьмите прохладную воду из бутылки или мокрое полотенце.\nСнимите свободную одежду и украшения рядом с ожогом. Не отрывайте ничего прилипшего. Остальное тело держите в тепле."
+      },
+      "support": [
+        {
+          "source": "cool",
+          "passage": "What should I do if my clothing catches fire?"
+        },
+        {
+          "source": "nhs",
+          "passage": "What to do if you have a burn or scald"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        }
+      ],
+      "timer": "cooling",
+      "end": true,
+      "links": [
+        "burns",
+        "smoke-inhalation"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out, gather everyone in a room with a window if possible. Close the door. Call the emergency number now. Report your location, the blocked exit and any burns.\nCover vents and door gaps with cloth. Signal from the window. Do not jump.\nOnce safe, immediately cool burns under cool running water for {cooling} minutes. Keep the rest of the person warm. Get urgent medical help.",
+        "ru": "Если выйти нельзя, соберитесь по возможности в комнате с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и есть ли ожоги.\nЗакройте тканью вентиляционные отверстия и щели у двери. Подайте сигнал из окна. Не прыгайте.\nКак только окажетесь в безопасности, сразу охлаждайте ожоги прохладной проточной водой {cooling} минут. Остальное тело держите в тепле. Срочно обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "cool",
+          "passage": "What should I do if my clothing catches fire?"
+        }
+      ],
+      "timer": "cooling",
+      "end": true,
+      "links": [
+        "trapped-by-fire",
+        "burns",
+        "smoke-inhalation"
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone is still inside, stay out. Call the emergency number now. Tell the operator where the person is and that their clothes caught fire. Ask for firefighters and urgent medical help.\nWait at a safe meeting point away from the building. Tell firefighters immediately who is missing and where to look.",
+        "ru": "Если человек остался внутри, не возвращайтесь. Сразу звоните в экстренную службу. Скажите, где человек и что на нём загорелась одежда. Вызовите пожарных и скорую помощь.\nЖдите в безопасном месте сбора вдали от здания. Сразу сообщите пожарным, кто остался внутри и где его искать."
       },
       "support": [
         {
@@ -125,10 +262,19 @@
           "passage": "During a Fire"
         },
         {
-          "source": "burns",
-          "passage": "What to do if you have a burn or scald"
+          "source": "cool",
+          "passage": "What should I do if my clothing catches fire?"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
         }
-      ]
+      ],
+      "end": true
     }
   ]
 }

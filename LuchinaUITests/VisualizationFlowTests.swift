@@ -114,7 +114,7 @@ import XCTest
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
         capture("hand-contact-comparison")
-        checkSource("3/9")
+        checkSource("2/5")
     }
 
     func testQuickCloseLeavesTheDiscreetReviewAndItsList() {
@@ -172,6 +172,24 @@ import XCTest
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
+    func testFireSequenceKeepsTheFullStep() {
+        launch("en-001", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.homeStudies")
+        tap("scene.stopDropRoll")
+        let slider = app.sliders["scene.progress"].firstMatch
+        XCTAssertTrue(app.reach(slider))
+        for position in [0.15, 0.495, 0.62, 1] {
+            slider.adjust(toNormalizedSliderPosition: position)
+            capture("clothing-fire-\(position)")
+        }
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.contains("Clothes on fire · 1/5"))
+        XCTAssertTrue(source.label.contains("Roll until the flames go out"))
+    }
+
     func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
         launch("ru-GE", review: true)
         tap("now.tools")
@@ -191,9 +209,9 @@ import XCTest
         capture("wildfire-order")
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source))
-        XCTAssertTrue(source.label.contains("6/11"))
-        XCTAssertTrue(source.label.contains("«Дым от природного пожара»"))
-        XCTAssertTrue(source.label.contains("N95"))
+        XCTAssertTrue(source.label.contains("2/6"))
+        XCTAssertTrue(source.label.contains("Дым от природного пожара"))
+        XCTAssertTrue(source.label.contains("очиститель"))
     }
 
     func testSafetyGalleryKeepsTheSelectedWaterLevel() {

@@ -1,0 +1,127 @@
+{
+  "content": "9b451f6aa53dab12",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cfd46910aea5b28a",
+      "findings": [
+        {
+          "text": "Step 1: The scope includes people already in communal areas, but the instructions assume they are inside a flat. Diverse L81–85 and cheshire L105 distinguish these situations. Narrow the scope or provide separate instructions for communal areas and people outside.",
+          "resolution": "The scope now specifies people inside their flat, as in Diverse."
+        },
+        {
+          "text": "Steps 1 and 5: Address and floor alone may delay rescue. High L103, cheshire L105 and manchester also request the known fire location, flat number, number trapped and reason escape is impossible. Add these details where applicable.",
+          "resolution": "Steps 1 and 6 include the relevant location, headcount and reason, as in Cheshire and Manchester."
+        },
+        {
+          "text": "Step 2: A stay-put plan can still require evacuation when the alarm sounds. Diverse L70–75 explicitly gives this exception. Make plan-specific evacuation triggers override staying put even without a personal order.",
+          "resolution": "The plan-specific alarm trigger now overrides staying, as in Diverse."
+        },
+        {
+          "text": "Step 2: Someone following a stay-put plan without an explicit instruction to stay has no matching button. High L63 supports staying in this situation. Add a stay-put choice leading to step 6.",
+          "resolution": "The stay choice now covers the plan and direct instructions, as in High."
+        },
+        {
+          "text": "Steps 3 and 5: If smoke blocks the route after leaving the flat, the guide gives no direction to reach shelter. Cheshire L105 advises returning to the flat or a safer neighbour’s flat when safe. Add this before the room instructions.",
+          "resolution": "Step 4 gives the conditional return to shelter from Cheshire before step 6."
+        },
+        {
+          "text": "Step 3: Evacuation omits staying low in smoke, leaving belongings and activating the alarm on the way out. Cheshire L78–84 and plan L151 support these precautions. Add them without encouraging entry into smoke-filled routes.",
+          "resolution": "Step 4 adds the alarm, belongings and smoke precautions from Cheshire and Plan."
+        },
+        {
+          "text": "Step 5: The trapped branch omits safe window-opening conditions and the warning against climbing down from height. Add escapeplan L83 and cheshire L99 precautions.",
+          "resolution": "Step 6 adds the window and height precautions from Escapeplan and Cheshire."
+        },
+        {
+          "text": "Step 6: The stay-put branch omits blocking door gaps and waiting by a window. High L104–105 specifies both to reduce smoke exposure and facilitate rescue. Add them.",
+          "resolution": "Step 3 now includes sealing the door and waiting at a window, as in High."
+        },
+        {
+          "text": "Step 6: This terminal step gives an unqualified instruction to leave if a safe exit exists, which can undermine staying put, and provides no onward evacuation or trapped branches. Tie departure explicitly to danger or an evacuation instruction and route to steps 3 and 5 as appropriate, following high L107–119.",
+          "resolution": "The stay branch now comes before evacuation. It leads to evacuation or shelter only on danger or instruction, as in High."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee528783c281c675",
+      "findings": [
+        {
+          "text": "Steps 2–3: The stay-inside instructions omit police evacuation orders, which could cause residents to disregard an order to leave. Scottish Fire and Rescue Service (high L107–110) includes police. Add them to both evacuation conditions.",
+          "resolution": "Steps 2 and 3 include police evacuation orders from High."
+        },
+        {
+          "text": "Step 3: The stay-inside branch omits closing windows, potentially admitting smoke. Oxford City Council (diverse L40, L73) requires closed doors and windows under its stay-put procedure. Include this precaution when applicable to the building plan.",
+          "resolution": "Step 3 now covers the window rule when the plan requires it, as in Diverse."
+        },
+        {
+          "text": "Step 4: Residents can open a door into fire or heavy smoke without checking it. Ready.gov (fires) and Fire Kills (escape L67) require checking the door and handle, keeping warm or smoke-leaking doors shut and opening cool doors cautiously. Add these checks before leaving.",
+          "resolution": "Step 4 now covers the door and handle checks and when to close the door, as in Fires."
+        },
+        {
+          "text": "Step 6: Trapped users who cannot call are not told to shout for help or where to signal. Cheshire L97, high L119 and Ready.gov (fires) specify attracting attention at a window. Add these instructions.",
+          "resolution": "Step 6 explicitly specifies the window and shouting for help, as in Cheshire and High."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2825ffe11fbcdace",
+      "findings": [
+        {
+          "text": "Step 3 (both languages): If danger develops or evacuation is ordered, the choices require knowing whether the route is clear or blocked before reaching the door checks. This may prompt unsafe inspection. Ready.gov fires requires checking before opening. Provide a route to step 4 when exit safety is unknown.",
+          "resolution": "Step 3 now leads to the route checks without assuming the door is safe, as in Fires."
+        },
+        {
+          "text": "Step 6 (both languages): Trapped residents are never told to report an agreed evacuation arrangement. Manchester explicitly requires informing the operator of an agreed EES. Add this conditional instruction to the rescue call so responders can account for assistance needs.",
+          "resolution": "Step 6 covers any agreed evacuation arrangements from Manchester."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e44aa470bfa37d00",
+      "findings": [
+        {
+          "text": "Step 1 requires an emergency call and detailed reporting before evacuation even when occupants are already in danger or ordered to leave. Cheshire L86 and diverse L75–80 support immediate safe evacuation and calling from safety. Distinguish this case from occupants staying inside or trapped.",
+          "resolution": "Step 1 separates evacuation and the call from safety from the immediate call behind a closed door, as in Cheshire and Diverse."
+        },
+        {
+          "text": "Step 4 omits trying another safe exit when a door is warm or smoke is coming through. Ready.gov fires directs users to their second exit. Include that option before directing them back into a flat to await rescue.",
+          "resolution": "Step 4 now directs the reader to another safe exit when the door is unsafe, as in Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a48ccb9762265a9c",
+      "findings": [
+        {
+          "text": "Step 1: Residents in danger with no safe exit are initially told to leave and call from safety, which can delay rescue. Manchester and Cheshire L105 require an immediate call when escape is blocked. Explicitly give that exception before directing evacuation.",
+          "resolution": "The trapped instruction and immediate call now precede any departure, as in Manchester and Cheshire."
+        },
+        {
+          "text": "Step 1: The instruction to keep the door closed and call before checking the building plan can delay mandatory evacuation on an alarm. Oxford L40 and L75 require immediate departure in such buildings. Include plan-required evacuation in the initial leave condition.",
+          "resolution": "Plan requirements now trigger evacuation directly on step 1, as in Diverse."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

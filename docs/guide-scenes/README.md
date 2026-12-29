@@ -1,12 +1,12 @@
 # Safety examples
 
-The [register](../ROADMAP.md#phase-4-guide-coverage) covers the 45 additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show 237 of the 267 studies. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
+The [register](../ROADMAP.md#phase-4-guide-coverage) covers the additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show 245 of the 275 studies. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
 Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Two await a new comparison. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
 
 ## At home and at camp
 
-The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monoxide`, `mercury-spill`, `radiation-emergency`, `strong-wind`, `wildfire-near-home`, `wood-stove`, `road-crash` and `unexploded-device`.
+The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monoxide`, `mercury-spill`, `radiation-emergency`, `strong-wind`, `wood-stove`, `road-crash` and `unexploded-device`.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/CampHazardStudies.swift) | Reference |
 | --- | --- | --- |
@@ -17,9 +17,9 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. There are 80 new studies. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. The model of two engines (`crashIgnition`) has no step of its own after the last text change, so the app does not show it. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. There are 89 entries in this group. Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
 
-Use the same camera position and time when you change a condition. The 35 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
+Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
 | Guide and new steps | What to inspect | Source for review |
 | --- | --- | --- |
@@ -28,27 +28,36 @@ Use the same camera position and time when you change a condition. The 35 switch
 | campfire-out 1, 2, 4–7 | Check below the surface. Follow the blade along the wood. Check the gap below the hand. When the fire spreads, the people move away before the call symbol. A fixed number of passes cannot establish that the ash is cold. | [Smokey Bear](https://smokeybear.com/campfire-safety) |
 | [camping-carbon-monoxide](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) 1, 3–8 | Locate both people after exit and the driver. Follow the flap, grill, cylinder valve and alarm button. An open flap cannot make indoor use safe. | [NHS](https://www.nhs.uk/conditions/carbon-monoxide-poisoning/), [Cheshire Fire](https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/) |
 | wood-stove 1–8 | Compare the alarm with symptoms alone: both lead outside and to the call. Separate the exit from stove maintenance. Check the flue, the fire that burns down, detector, gap from the stove wall, fuel, door hinge and metal lid. | [EPA installation](https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance), [EPA operation](https://www.epa.gov/burnwise/best-wood-burning-practices) |
-| [wildfire-near-home 1, 2, 6–11](#wildfire-near-your-home) | Compare immediate departure with a blocked exit. Switch the order to leave. Check that a return notice does not remove heat below debris. | [Ready.gov](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
+| [Fire and smoke](#fire-and-smoke) | Compare immediate departure with a blocked exit. Switch the order to leave. Check that a return notice does not remove heat below debris. | [Ready.gov](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
 | [mercury-spill](../../Luchina/Features/Visualizations/HouseholdStudies.swift) 1–3, 5–8 | Trace the exit around the beads. Check the paper folds, tape contact, carpet patch, second bag and open window. | [EPA](https://www.epa.gov/mercury/what-do-if-mercury-thermometer-breaks) |
 | radiation-emergency 1, 2, 5–9 | Follow the indoor route, coat, wash and wipe. Compare a clock with an official notice. Departure and return require separate checks. | [CDC shelter](https://www.cdc.gov/radiation-emergencies/response/get-inside.html), [CDC washing](https://www.cdc.gov/radiation-emergencies/prevention/self-decontaminate.html) |
 | strong-wind 1–5, 7, 8 | Change the flood condition. Compare the shelter, vehicle and road views. Locate the stopping point before a fallen wire and the gap from wet equipment. | [NWS during wind](https://www.weather.gov/safety/wind-during), [NWS after wind](https://www.weather.gov/safety/wind-after) |
 | [road-crash](../../Luchina/Features/Visualizations/RoadsideStudies.swift) 1–6 | Check the approaching traffic, report and helmet. Inspect [both people](../../Luchina/Features/Visualizations/SupportPairStudies.swift) and the [gap between pads](../../Luchina/Features/Visualizations/WoundHandStudies.swift). | [Highway Code](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road) |
 | unexploded-device 1–4, 6–8 | Keep both feet still during a warning. Compare a confirmed path with uncertain ground. A sight line gives no route. Check the car against the sign and road edge. | [UNMAS](https://unmas.org/sites/default/files/handbook_english.pdf#page=81), [3Rs](https://www.denix.osd.mil/uxo/) |
 
-### Wildfire near your home
+### Fire and smoke
 
-On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources/Guides/wildfire-near-home.json) against the [models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift). Steps 3–5 have no model. They cover shelter while the fire passes, shelter in a car and shelter in the open. In Debug, open **Home, camp and roadside → Wildfire near home**. Use the controls below the model to compare the same instant. These checks cover design only.
+The 18 fire guides have 23 Debug models for 20 steps. The other steps keep the text first. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step. The examples have no approval for use in a guide.
 
-| Step | What to check | US source |
-| --- | --- | --- |
-| 1 | Move the bag out of reach. The people and pet start together at the same time in both views. | [Ready.gov, evacuation](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 2 | Match the house that the caller describes to the windows that light up. The caller stays in the closed building. The phone cannot send a location or confirm a rescue. | [Ready.gov, blocked exit](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 6 | Switch the order to leave. In plan view, the smoke stays by the window and clear of the exit. Only the text gives the respirator rating. | [EPA, indoor air and evacuation](https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire) |
-| 7 | Withdraw the opening notice. The check marks disappear. The plug still meets the port before the battery fills. | [Ready.gov, alerts](https://www.ready.gov/wildfires) |
-| 8 | Count 10 intervals of one metre from the wall. The reel feeds the hose around the cleared area to all four corners of this example lot. | [Ready.gov, preparation](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 9 | The two routes pass on different sides of the trees. The family, bag and pet meet at the same destination. | [Ready.gov, routes and pets](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 10 | Lift the barrier. After the smoke clears, heat remains visible below the ground. | [Ready.gov, return](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 11 | Check sleeves, trousers, gloves, soles and respirator before the first drop lands. Dust decreases but does not disappear. | [CDC/NIOSH, cleanup hazards](https://www.cdc.gov/niosh/outdoor-workers/about/wildfire-cleanup-hazards.html) |
+In a Debug review session, open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. For close views of individual movements, see [Human movement studies](people/README.md).
+
+| Guide and step | What to check |
+| --- | --- |
+| `home-fire/2–3` | In **Hands and objects**, check the back of the hand on the door, then on the handle. Smoke around the closed door keeps the latch still. Smoke behind the door reverses the opening. In **Body movements**, inspect the face below the smoke layer. The model cannot identify a safe route. |
+| `trapped-by-fire/2–3` | The door shuts before the towel covers the gap. Look at the window from outside. The light moves behind the glass. There is no climb or jump. |
+| `clothes-on-fire/1, 3` | Follow the last stride, descent and both turns in one playback. Pause on each side and check both hands. Cooling appears in a separate study after the flames go out. |
+| `cooking-fire/1`, `oven-fire/1`, `battery-fire/1` | Follow the person through the opening. The crossed-out drop stays away from the pan. The oven stays shut. The battery stays in place. |
+| `vehicle-fire/1` | Start after the occupants get out. Both move away from traffic and the stationary car. Read the distance in the guide. The diagram has no scale. |
+| `wildfire-near-home/1–2` | Compare departure with and without the bag. Remove the shelter opening notice and check that the marks disappear. The example cannot confirm a real opening. |
+| `wildfire-trapped/2` | Match the house on the phone to the windows that light up. Neither the phone nor the lights confirm rescue. |
+| `wildfire-smoke/2–4` | Compare the room with the purifier and the order to leave. The exit stays clear. Trace the pain marker in **Body movements**. Inspect the closed outside intake and the indoor air path in **Fire and smoke**. |
+| `wildfire-preparation/1–2` | Check two routes to one destination with the pet. Count ten intervals from the house wall. Check the inner strip, the plants farther out and the reach of the hose. The distances are a Canadian example. |
+| `after-fire/1, 3` | Lift the barrier. Heat remains below ground. In the separate cleanup study, check the equipment before the damp cloth wipes the thin layer of cold ash. The example cannot establish safe entry or identify hazardous debris. |
+| `cook-without-power/5, 7` | Check the child’s position at the stove and the opening of the can before heating. The pan fire response is in `cooking-fire/1`. |
+
+The wildfire guide split moved six models to new guides. Run `python3 scripts/verify-guide-scenes.py --compare origin/main` to check that each model remains available. The report checks both guide IDs, both step numbers and the same model ID for each transfer.
+
+After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
 
 ## Snow and water
 
@@ -98,7 +107,7 @@ The 10 guides are `armed-attack`, `intruder-at-home`, `kidnapped`, `missing-chil
 
 ## Personal safety
 
-The 11 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
+The 10 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/PersonalSafetyStudies.swift) | Reference |
 | --- | --- | --- |

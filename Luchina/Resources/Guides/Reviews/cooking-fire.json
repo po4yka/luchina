@@ -1,5 +1,5 @@
 {
-  "content": "b371d07e3d500ff9",
+  "content": "582f0f64d13b23d0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 1, both, high: The card permits readers to tackle a very small pan fire despite the Home Office instruction not to tackle a pan fire themselves. West Sussex, USFA and Fire Kills support intervention under different conditions, so the sources conflict on this point. Home Office, What to do if a pan catches fire, says not to tackle it. West Sussex, If a pan catches fire, and USFA permit covering it. The card keeps the covering, only for a very small fire with a clear way out and a cover at hand, and says that leaving is safest.",
-          "resolution": null
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, 4, both, 1 high, 2 medium: The cover step did not repeat the clear way out or the cover at hand, and the baking sheet was unclear.",
@@ -123,7 +123,7 @@
         },
         {
           "text": "Step 1, 6, both, 2 high: Home Office forbids tackling a pan fire; West Sussex and USFA permit covering it. Same decision as before and of the owner (choice 4). The card keeps the narrow exception.",
-          "resolution": null
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, both, high: The condition for staying can be read as allowing anyone who can safely cut the power to stay, regardless of the size of the fire or whether the escape route is clear. The wording also fails to associate each permitted action explicitly with the corresponding type of fire.",
@@ -184,7 +184,7 @@
         },
         {
           "text": "Step 6, both, high: The instruction to cover a burning pan conflicts with the Home Office instruction not to tackle a pan fire yourself. West Sussex and the US Fire Administration support covering the pan, and Fire Kills permits tackling a very small fire with a clear escape route. Home Office against West Sussex and USFA; owner choice keeps the narrow exception.",
-          "resolution": null
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 7, both, low: The card introduces an immediate deadline for a covered pan fire to go out. The passages do not specify how quickly covering a pan must extinguish the fire.",
@@ -213,7 +213,7 @@
       "findings": [
         {
           "text": "Step 1, 6, both, 2 high: To fight a small pan fire or not Home Office against West Sussex and USFA; the owner choice keeps the narrow exception.",
-          "resolution": null
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, both, high: The two alternatives for staying are not tied to the type of fire. A reader could stay beside a burning electrical appliance simply because a pan lid is available, or beside a burning pan simply because the power can be cut.",
@@ -239,6 +239,107 @@
         {
           "text": "Step 1, both, low: Uncertain: 'either have a cover for the pan at hand or can safely cut the power' lets a reader with a burning pan and no cover stay just because the heat can be turned off, which does not put out burning oil. The Russian says 'прибор' (appliance) for the second option, but the English does not limit it to an electrical appliance.",
           "resolution": "No change, left out on purpose. The step keeps the narrow exception that the owner accepted, and in doubt the reader leaves."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0c8cf2ead1354b44",
+      "findings": [
+        {
+          "text": "Step 1 scope: The excerpts cover pans and chip pans but do not explicitly cover standalone deep-fat fryers. Source support for that extension is missing. Narrow the scope or supply fryer-specific evidence.",
+          "resolution": "The scope now specifies burning oil in a deep fryer. Health Canada supports no water, evacuation and the call. The guide follows the safer Home Office evacuation rule and omits extinguishing methods. The hob control applies only to a pan on the hob."
+        },
+        {
+          "text": "Step 1 RU: The warning prohibits reaching over flames rather than over the pan. Kitchen L54 prohibits leaning over the pan to reach controls, even where flames are not directly underneath. Correct the Russian condition.",
+          "resolution": "Russian now prohibits reaching over the pan to turn off the hob, as in West Sussex kitchen advice."
+        },
+        {
+          "text": "Step 1: Omits precautions against smoke exposure and opening dangerous doors. Homefire L298–300 and fires require staying low, checking doors and avoiding warm doors or those leaking smoke. Add these precautions before evacuation.",
+          "resolution": "Both languages now specify crawling low, checking doors and handles before opening and using another exit for heat or smoke, as in Fire Kills, the Home Office and Ready.gov."
+        },
+        {
+          "text": "Step 1: Omits the prohibition on using lifts during evacuation. Escape L53 and high L97 require using stairs. Add this instruction.",
+          "resolution": "Both languages now specify stairs, no lifts and closing doors behind evacuees on the way out, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: Medical advice covers smoke but omits fume inhalation. Nidirect L197–202 includes both and warns that symptoms may be delayed. Include fumes and delayed symptoms in both languages.",
+          "resolution": "The outside branch now covers both smoke and fumes and warns of delayed symptoms, as in nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "89c04a54fe25db2d",
+      "findings": [
+        {
+          "text": "Step 1: Checking every door before evacuating can delay escape. Per fires and high L93, alert everyone immediately and check only doors on the escape route before opening them.",
+          "resolution": "The first step now calls for an immediate fire warning and checks only a door on the escape route before opening it, as in Scottish Fire and Rescue and Ready.gov."
+        },
+        {
+          "text": "Step 1: A cool door can still conceal fire or heavy smoke. Per fires, open it slowly and be ready to close it immediately.",
+          "resolution": "Added the Ready.gov instruction to open a checked door slowly and be ready to shut it immediately."
+        },
+        {
+          "text": "Step 1: Getting everyone out without an exception for unreachable people can encourage unsafe rescue attempts. Per fires, leave if you cannot reach someone safely and report their location.",
+          "resolution": "Step one now says to leave if a person is not safely reachable and tell the operator who is inside and where, as in Ready.gov."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "39e20fe387371ac7",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The scope includes deep fryers, but the instruction to switch off the hob applies only to stovetop fires and could divert users toward unrelated controls. Health Canada L113–115 gives separate fryer guidance. Restrict the hob instruction explicitly to stovetop fires and direct fryer users to safety and an immediate emergency call.",
+          "resolution": "Only a fire in a pan on the hob now triggers the conditional hob control. For a fryer the guide goes directly from the oil precautions to alerting others, escaping and calling, as in Health Canada and the Home Office."
+        },
+        {
+          "text": "Step 1 (EN/RU): The long spoken sequence delays the emergency call instruction, especially for trapped users. Fire Kills L58–62 and Scottish Fire and Rescue L117 require prompt action. Keep the oil-fire warnings first, then give immediate escape and call instructions before detailed route guidance.",
+          "resolution": "The call conditions now immediately follow the first escape instruction, before detailed door and route checks. The trapped person calls at once, as in Scottish Fire and Rescue. The person who escapes calls from outside, as in Fire Kills. The opening retains the warm-door and smoke warning. A separate local choice covers the detailed check before opening a door."
+        },
+        {
+          "text": "Step 3 (EN/RU): The trapped branch ends without medical advice for smoke exposure. Nidirect L197–202 warns that symptoms can be delayed. Tell users to obtain medical attention after inhaling smoke or fumes, even without immediate symptoms.",
+          "resolution": "Added the nidirect warning to get medical help for smoke or fume inhalation even when symptoms have not yet appeared."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8b4d4e6b2084a6ca",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The spoken scope, repeated scenario and hob-specific instructions delay the alarm and evacuation, especially for deep-fryer users. Fire Kills L58 and Health Canada L113 prioritize getting everyone to safety. Remove the repeated question and move the alarm and evacuation warning forward.",
+          "resolution": "Removed the repeated scenario. The immediate water and movement warnings now lead directly to the fire alert and escape before the optional hob control. The hob condition does not apply to the fryer, as in Health Canada and Fire Kills."
+        },
+        {
+          "text": "Steps 1 → 4: The closed-door branch ends without instructing evacuees to account for everyone and immediately report missing people. Fire Kills L77–85 requires both. Route readers to step 2 after escape or include these instructions in step 4.",
+          "resolution": "The closed-door branch now includes staying out, accounting for everyone and reporting missing people and possible locations to firefighters immediately, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "582f0f64d13b23d0",
+      "findings": [
+        {
+          "text": "Step 1 has a particularly long spoken opening, including hob-specific instructions for deep-fryer users, before the emergency call and branch choices. Health Canada line 113 and Home Office lines 294–296 prioritize getting everyone to safety and calling promptly. Shorten the opening and move conditional escape details to the relevant branches.",
+          "resolution": "The first sentences give the immediate warning and escape action. Speech is optional and does not block the buttons. Retain the route precautions from Fire Kills because readers can leave before choosing a branch. The optional control applies only to a pan on the hob without risk or delay. It does not apply to a deep fryer."
         }
       ]
     }

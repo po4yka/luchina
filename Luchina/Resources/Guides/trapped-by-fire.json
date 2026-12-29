@@ -1,30 +1,48 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "trapped-by-fire",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
-  "symbol": "window.casement",
+  "symbol": "door.left.hand.closed",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "homefire": {
-      "title": "Fire safety in the home",
-      "publisher": "UK Home Office",
-      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
       "region": "GB",
-      "published": "2022-05-25",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "escape": {
-      "title": "Escape",
-      "publisher": "Fire Kills, UK Government",
-      "url": "https://firekills.campaign.gov.uk/escape/",
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
       "region": "GB",
-      "published": "2026-03-25",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "manchester": {
+      "title": "Fire safety information for residents in flats",
+      "publisher": "Greater Manchester Fire and Rescue Service",
+      "url": "https://manchesterfire.gov.uk/media/xhodi32j/flat-fire-safety-evacuation-strategy-over-11m.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cheshire": {
+      "title": "High rise homes, flats and apartments",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/high-rise-homes-flats-and-apartments/",
+      "region": "GB",
+      "published": "2026-05-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "fires": {
       "title": "Home Fires",
@@ -32,8 +50,26 @@
       "url": "https://www.ready.gov/home-fires",
       "region": "US",
       "published": "2026-12-15",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -42,83 +78,75 @@
     "ru": "Пожар отрезал выход"
   },
   "scope": {
-    "en": "For when fire or smoke blocks every way out of the building.",
-    "ru": "Когда огонь или дым закрыли все пути из здания."
+    "en": "For fire or smoke that blocks all safe exits.",
+    "ru": "Когда из-за огня или дыма нет безопасного выхода."
   },
   "terms": {
-    "en": "trapped fire smoke blocked exit window rescue cannot get out",
-    "ru": "пожар отрезал выход дым заблокированы окно спасение не могу выйти огонь на лестнице"
+    "en": "trapped fire smoke blocked exit window rescue cannot get out stairwell door stuck",
+    "ru": "пожар отрезал выход дым заблокированы окно спасение не могу выйти огонь на лестнице заперты дверь выход перекрыт"
   },
   "steps": [
     {
       "text": {
-        "en": "In smoke, crawl low, below the smoke. Get everyone into one room, if possible with a window and a phone. Check a door on the way with the back of your hand. Open it slowly, and only if the door and handle are not warm and no smoke comes around it. If you see fire or heavy smoke, shut it.",
-        "ru": "В дыму ползите ниже дыма. Соберите всех в одной комнате, лучше с окном и телефоном. Дверь по пути проверяйте тыльной стороной ладони. Открывайте её медленно и только если она и ручка не тёплые и из-за неё не идёт дым. Если за дверью огонь или густой дым, закройте её."
+        "en": "Gather everyone nearby in a safe room with a window if possible. Keep children with you. Close the door. Call the emergency number now. Report the fire, address, floor, flat, room, total number trapped and what blocks your exit.\n\nIf still on stairs or in a corridor, stay low under smoke. Reach your flat or a safer neighbour’s flat only if safe. Before opening a door, check it and the handle with the back of your hand. Keep warm or smoke-leaking doors shut. Otherwise open slowly and shut it at once against fire or thick smoke.",
+        "ru": "Соберите всех рядом в безопасной комнате, лучше с окном. Держите детей при себе. Закройте дверь. Сразу вызовите спасателей. Сообщите о пожаре, назовите адрес, этаж, квартиру, комнату, сколько вас всего и что мешает выйти.\n\nЕсли ещё на лестнице или в коридоре, в дыму держитесь ниже. Доберитесь до своей квартиры или укройтесь у соседей, только если безопасно. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Иначе открывайте медленно. При огне или густом дыме сразу закройте."
       },
       "support": [
         {
-          "source": "escape",
-          "passage": "If you’re escaping through smoke:"
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
         },
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "source": "high",
+          "passage": "If you are trapped"
         },
         {
-          "source": "homefire",
-          "passage": "What to do if your escape is blocked"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Close the door of this room. Block the gap below it with bedding or towels. Cover other cracks and air vents with cloth or tape. Keep children with you and do not let them hide.",
-        "ru": "Закройте дверь комнаты. Щель под ней заткните постельными вещами или полотенцами. Другие щели и вентиляционные отверстия закройте тканью или скотчем. Держите детей рядом и не давайте им прятаться."
-      },
-      "support": [
-        {
-          "source": "homefire",
-          "passage": "What to do if your escape is blocked"
+          "source": "manchester",
+          "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
         },
         {
-          "source": "escape",
-          "passage": "If you have young children"
-        },
-        {
-          "source": "escape",
-          "passage": "If you can’t escape:"
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
         },
         {
           "source": "fires",
           "passage": "During a Fire"
         }
-      ]
-    },
-    {
-      "text": {
-        "en": "Call the emergency number. Say where you are, that you cannot get out, and where anyone missing is.",
-        "ru": "Позвоните в экстренную службу. Скажите, где вы, что не можете выйти и где те, кого с вами нет."
-      },
-      "support": [
+      ],
+      "choices": [
         {
-          "source": "homefire",
-          "passage": "What to do if your escape is blocked"
+          "label": {
+            "en": "I reached the operator",
+            "ru": "Дозвонились"
+          },
+          "step": 2
         },
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "label": {
+            "en": "I cannot make a call",
+            "ru": "Не могу позвонить"
+          },
+          "step": 3
         }
       ]
     },
     {
       "text": {
-        "en": "Open the window and shout “Fire, help!”. Signal with a light-coloured cloth or a battery torch.",
-        "ru": "Откройте окно и кричите: «Пожар, помогите!» Машите из окна светлой тканью или фонариком."
+        "en": "Tell the operator about any agreed evacuation arrangements, who needs help to move and where missing people may be. Follow their instructions. Keep the door closed. Seal gaps and vents with cloth. Keep children with you.",
+        "ru": "Сообщите диспетчеру о согласованном порядке эвакуации, кому нужна помощь при движении и где могут быть пропавшие. Следуйте его указаниям. Держите дверь закрытой. Закройте тканью щели и вентиляцию. Держите детей рядом."
       },
       "support": [
         {
-          "source": "homefire",
-          "passage": "What to do if your escape is blocked"
+          "source": "manchester",
+          "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
         },
         {
           "source": "fires",
@@ -128,34 +156,62 @@
     },
     {
       "text": {
-        "en": "If you are two or more floors above the ground floor, do not jump. Wait for the rescuers.",
-        "ru": "Считайте первым этаж на уровне земли. Если вы на третьем этаже или выше, не прыгайте и ждите спасателей."
+        "en": "Keep the door closed and cover gaps and vents with cloth. Signal at the window with a light-coloured cloth or flashlight. Shout for help. Open the window only if safe. Close it immediately if smoke enters. Do not jump or climb down. Wait for rescue and follow the fire service’s instructions.",
+        "ru": "Держите дверь закрытой. Закройте тканью щели и вентиляцию. У окна подайте сигнал светлой тканью или фонариком. Зовите на помощь. Откройте окно, только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь из окна. Ждите спасателей и следуйте их указаниям."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your flat"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We got out",
+            "ru": "Удалось выйти"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Still trapped",
+            "ru": "Выход ещё отрезан"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once outside, call the emergency number yourself. Stay out. Meet away from the building and count everyone. Tell firefighters at once who is missing, where they may be and if pets are inside. Get medical help for anyone who breathed in smoke.",
+        "ru": "С улицы сами позвоните в экстренную службу. Не возвращайтесь. Соберитесь подальше от здания и пересчитайте людей. Сразу скажите пожарным, кого не хватает, где эти люди могут быть и остались ли внутри животные. Тем, кто вдохнул дым, нужна медицинская помощь."
       },
       "support": [
         {
           "source": "escape",
-          "passage": "If you can’t escape:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "You can sometimes get out through the window, but only from the ground floor or one floor above. Throw down bedding, but not the bedding at the door. Lower yourself carefully, do not jump. If the window does not open, break the glass in a bottom corner and cover the edges with a towel.",
-        "ru": "Только с первого или второго этажа иногда можно выбраться через окно. Сбросьте вниз постельные вещи, но не те, что под дверью. Не прыгайте, а осторожно спуститесь. Если окно не открывается, разбейте нижний угол стекла и накройте края полотенцем."
-      },
-      "support": [
-        {
-          "source": "homefire",
-          "passage": "What to do if your escape is blocked"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Once you are out, do not go back. Keep away from the building. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help.",
-        "ru": "Выбравшись, не возвращайтесь. Отойдите от здания. Если кого-то не хватает, сразу скажите пожарным. Всем, кто пострадал от дыма, нужна медицинская помощь."
-      },
-      "support": [
+          "passage": "If you discover a fire"
+        },
         {
           "source": "escape",
           "passage": "Never go back inside"
@@ -163,8 +219,46 @@
         {
           "source": "escape",
           "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
         }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "burns"
       ]
+    },
+    {
+      "text": {
+        "en": "Stay away from the fire with the door closed. If you can now call, call the emergency number immediately. Give the address, floor, flat, room, total number trapped including you, what blocks your exit, assistance needs, where missing people may be and agreed evacuation arrangements. Follow the operator’s instructions.",
+        "ru": "Держитесь подальше от огня за закрытой дверью. Как только сможете, сразу вызовите спасателей. Назовите адрес, этаж, квартиру, комнату и сколько вас всего, включая вас. Скажите, что мешает выйти, кому нужна помощь, где могут быть пропавшие и какой порядок эвакуации согласован. Следуйте указаниям диспетчера."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "manchester",
+          "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
+        }
+      ],
+      "end": true
     }
   ]
 }

@@ -1,0 +1,154 @@
+{
+  "content": "28d1030058c618e7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc2b7e800fa26bcb",
+      "findings": [
+        {
+          "text": "Step 1: The general shelter instruction could prompt occupants to abandon a nonburning vehicle for a building. UC L42–46 says to stay inside until the fire passes and leave on foot only as a last resort. Separate vehicle instructions before recommending relocation.",
+          "resolution": "Step one now directs occupants to stay in a nonburning vehicle before it offers people on foot other shelter, as in UC ANR."
+        },
+        {
+          "text": "Step 1: The Russian choice 'На открытом месте' excludes people on foot in woods or other enclosed terrain. CAL FIRE L284–289 applies to anyone on foot. Change the label to 'Пешком'.",
+          "resolution": "The Russian choice now reads Пешком. It covers anyone on foot as in CAL FIRE."
+        },
+        {
+          "text": "Steps 1 and 3: A burning vehicle needs immediate action even when the optional guide is unavailable. USFA L134–144 requires stopping safely, switching off the engine, getting everyone at least 100 feet away from the vehicle and clear of traffic, never returning or fighting the fire, and calling emergency services. Include these instructions in the current guide.",
+          "resolution": "Both car choices now lead to a local burning-vehicle step. The immediate exit warning is on the first and car steps. The local step carries the USFA and Zorra distance, traffic, call and no-return precautions without needing another guide."
+        },
+        {
+          "text": "Steps 1, 3 and 4: Calling before taking cover can delay protection from approaching flames. CAL FIRE L278–289 places covering up and lying down before calling in the vehicle and pedestrian branches. Preserve that sequence and avoid unnecessary repeat calls.",
+          "resolution": "Step one now makes protection the first action. Both vehicle and pedestrian routes put covering and lying down before the call and avoid duplicate calls, as in CAL FIRE."
+        },
+        {
+          "text": "Step 1: The call instructions omit staying on the line. National 911 Program L139 says not to hang up until instructed. Add this safeguard.",
+          "resolution": "Added the National 911 Program instruction to stay on the line until the operator permits ending the call."
+        },
+        {
+          "text": "Step 2: The building branch omits measures against smoke and ember entry. UC L21 and L36 and CAL FIRE L295 recommend wet towels around openings, cold water in sinks and tubs, and watching for indoor embers. Include these precautions when safe and feasible.",
+          "resolution": "The building step now includes wet towels, cold water and watching for embers. Extra preparations are conditional on safety and time, in line with UC ANR and CAL FIRE."
+        },
+        {
+          "text": "Step 2: The branch ends without explaining when to leave an intact shelter. UC L34–37 and L53 say to remain inside during the fire front, check doors before opening and move to a flame-free area afterward. Add this sequence.",
+          "resolution": "The building route now covers staying inside during the fire front, checking doors and moving to a flame-free area only if safe afterward, per UC ANR and Fire Kills."
+        },
+        {
+          "text": "Step 2: If the building ignites and no safe exit exists, the branch gives no further action. Fire Kills L69–74 recommends a room with a window, closing the door, blocking gaps, calling for help and avoiding jumps. Include an explicit trapped-building fallback that accounts for the wildfire outside.",
+          "resolution": "A dedicated local branch now covers a burning building with no safe exit, a closed room away from the wildfire, signalling, calling and no jumping, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: Leaving lights on is presented as an unconditional trapped-person task. CAL FIRE L113–123 places it under pre-evacuation preparation when time permits. Make it optional and subordinate to immediate protection.",
+          "resolution": "Light use is conditional on safety and available time and comes after immediate protection, as in the CAL FIRE preparation section."
+        },
+        {
+          "text": "Step 3: Closing vents follows CAL FIRE L279, but the guide omits UC L43's instruction to keep the vehicle running with air conditioning on recirculation. Clarify how to exclude outside air while maintaining recirculation.",
+          "resolution": "The car step now excludes outside air and uses recirculation if available. No engine setting is prescribed for a nonburning car because UC ANR and the earlier NFCC advice differ. CAL FIRE prescribes closed windows and vents."
+        },
+        {
+          "text": "Steps 2 and 3: Both branches end before users can see the post-fire electrical and falling-tree warnings in step 4. UC L47–55 applies these hazards generally. Include the warnings in each branch or route all branches through a shared final safety step.",
+          "resolution": "The building and vehicle routes now each lead to a local post-front warning about downed wires, trees and rocks, as in UC ANR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "498606f2018dc0a8",
+      "findings": [
+        {
+          "text": "Step 1: Calling before the vehicle or ground protection instructions can delay lifesaving actions. CAL FIRE L278–289 puts parking, closing vents, covering up and lying down before calling. Move these actions before the call.",
+          "resolution": "The initial step now puts parking clear, closing windows and vents, covering up and lying down before the call in both vehicle and ground scenarios, as in CAL FIRE."
+        },
+        {
+          "text": "Step 3: The guide omits keeping a nonburning vehicle running, which can disable air recirculation. UC L43 specifies keeping it on with AC recirculating. Add this instruction.",
+          "resolution": "No universal engine or fan setting for a nonburning vehicle. UC ANR advises leaving the engine on with recirculation. Victoria CFA explicitly directs drivers to switch off the engine and fans. The international card uses the shared closed windows and outside air precautions and the CAL FIRE sequence. The engine-off instruction for a vehicle that has caught fire is separate."
+        },
+        {
+          "text": "Steps 1, 3 and 5: The burning-car branch ends outdoors while the wildfire may still be approaching. USFA L142 and Zorra support the vehicle clearance distance but do not establish a safe wildfire refuge. Add UC L25–26 and CAL FIRE L287–289 ground protection after leaving the vehicle.",
+          "resolution": "The burning-car step distinguishes the vehicle perimeter from wildfire protection and now includes clear ground, lying face down and covering up if exposed, as in UC ANR and CAL FIRE."
+        },
+        {
+          "text": "Step 5: If the car ignites after an earlier wildfire call has ended, the conditional call instruction can leave responders unaware of the vehicle fire. USFA L144 and call L136–139 support reporting the new emergency. Tell users to call again or update the operator.",
+          "resolution": "When the car ignites, the step now instructs readers to call again or update the operator and report both fires and the location."
+        },
+        {
+          "text": "Step 6: The burning-building branch bypasses the door check in step 7. Fire Kills L53 and L65–67 advise avoiding lifts, crawling below smoke and checking doors before opening. Include these precautions on the escape path.",
+          "resolution": "The burning-building step now checks doors before opening, avoids warm doors and lifts and directs readers to crawl low under smoke, as in Fire Kills."
+        },
+        {
+          "text": "Step 6: The successful escape path lacks explicit instructions to get everyone out promptly, close doors behind them, stay out and report missing people. Fire Kills L58–62 and L77–86 support these actions. Add them and specify calling or updating responders from safety.",
+          "resolution": "A safe escape from a burning building now includes prompt evacuation, closing doors, staying out, calling or updating emergency services and reporting missing people, as in Fire Kills."
+        },
+        {
+          "text": "Steps 4 and 7: Both branches end without the post-fire medical escalation provided in step 8. UC L51 directs people who need medical assistance and cannot leave to call emergency services. Add this condition to both branches.",
+          "resolution": "Both post-front branches now include the UC ANR call for medical help if the reader cannot leave the area."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7ef7d6dc7a6556fc",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long spoken introduction delays urgent action, especially for occupants of a burning car and people on foot. USFA L124–144 and CAL FIRE L274–289 require quick action. Shorten the opening and put situation-specific instructions immediately behind the choices.",
+          "resolution": "Removed the spoken question and the general shelter description. The first step prioritises the burning car and exposed pedestrian. The building and nonburning car choices open their specific instructions immediately."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU): The building route initially directs people to shelter even if the building is already burning. Fire Kills L56–74 requires immediate safe escape or protected refuge. Provide a direct burning-building choice to step 6 and qualify the initial shelter instruction.",
+          "resolution": "The shelter choice now names a building that is not burning. A separate first-step button goes straight to the existing burning-building escape and refuge branch."
+        },
+        {
+          "text": "Steps 1 and 5 (EN/RU): The initial burning-car instruction says to move away and call before specifying the minimum distance and traffic hazard. USFA L142–144 and Zorra steps 3–4 require reaching at least 30 metres (100 feet) away and clear of traffic before calling. Give those conditions with the first exit instruction.",
+          "resolution": "Step one now pairs the initial instruction to get everyone out with both sourced distance units and traffic clearance before the call, as in USFA and Zorra."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU): The on-foot route can leave readers lying on a small clear patch before they learn to seek a large low-fuel area. UC L25–26 and CAL FIRE L287–289 put site selection before lying down and calling. Move that instruction to the first on-foot action.",
+          "resolution": "The first instruction for a pedestrian without shelter now selects a large area with little fuel before lying down or calling. The same sequence follows escape from a burning car."
+        },
+        {
+          "text": "Step 4 (EN/RU): A person outside with access to shelter has no applicable instruction. CFA L136–148 and UC L20 favor available suitable shelter over exposure in the open. Direct them to a suitable building or a nonburning car in a clear space when safely accessible.",
+          "resolution": "The on-foot route now prioritises a safely accessible sturdy building or nonburning car in a clear space before protection on open ground, as in CFA and UC ANR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4997b0534d4486d5",
+      "findings": [
+        {
+          "text": "Step 1 delays urgent building-fire escape and vehicle shelter instructions behind unrelated scenarios, especially when read aloud. Fire Kills L58 and CAL FIRE L278–282 require prompt action. Shorten the opening and route readers immediately to their situation.",
+          "resolution": "Step 1 now identifies burning vehicles and buildings first. Detailed vehicle clearance stays in step 5. Buttons are available without playing speech."
+        },
+        {
+          "text": "Steps 1 and 5 direct exposed people to lie down in the open without first considering accessible shelter. CFA L136–148 reserves open ground for when no building or suitably parked car is available. State that priority before directing people to lie down.",
+          "resolution": "The building or parked car precedes open ground in steps 1 and 5, as in CFA."
+        },
+        {
+          "text": "Step 4 ends after directing people into a building or car, bypassing essential shelter precautions and both shelter-fire branches. UC L21, L34–36 and CAL FIRE L278–281 require specific protective actions. Route those who find shelter to steps 2 or 3.",
+          "resolution": "Step 1 routes people approaching a shelter directly to steps 2 or 3. Step 4 applies only where neither is reachable, as in CFA."
+        },
+        {
+          "text": "Steps 1–3, 5 and 6 omit instructions to follow the dispatcher and remain connected until released. Only step 4 supplies them, after the initial call. National 911 Program L139 requires both. Include them with the first call instruction on every reachable path.",
+          "resolution": "Step 1 gives the operator instruction on the common path before all choices, as in Call."
+        },
+        {
+          "text": "Step 6 omits seeking medical attention after smoke exposure, leaving the burning-building escape branch without this warning. Fire Kills L86 explicitly recommends medical attention for anyone affected by smoke. Add it after escape.",
+          "resolution": "Step 6 includes medical care after smoke exposure, as in Escape."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

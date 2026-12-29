@@ -1,0 +1,139 @@
+{
+  "content": "94288be957fe7a6c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c8984f85df13d92a",
+      "findings": [
+        {
+          "text": "Step 1: Evacuation precedes the electric shock warning, so rescuers may touch someone still connected to electricity. Hd L93–97 requires avoiding contact. Put the warning before the evacuation instruction in both languages.",
+          "resolution": "The prohibition on touching a person before power isolation now precedes evacuation, as Healthdirect requires."
+        },
+        {
+          "text": "Step 1: Omits precautions against smoke exposure and opening dangerous doors. Homefire L298–300 and fires require staying low, checking doors and avoiding warm doors or those leaking smoke. Add these precautions before evacuation.",
+          "resolution": "Both languages now specify crawling low, checking doors and handles before opening and using another exit for heat or smoke, as in Fire Kills, the Home Office and Ready.gov."
+        },
+        {
+          "text": "Step 1: Omits closing doors behind evacuees and avoiding lifts. Escape L53 and L61 identify these precautions against entrapment and fire spread. Add both.",
+          "resolution": "Both languages now specify stairs, no lifts and closing doors behind evacuees on the way out, as in Fire Kills."
+        },
+        {
+          "text": "Steps 1–2: The shock choice ends before either the outside or trapped instructions. A shocked person and a blocked exit can coexist. Preserve access to both location-dependent branches after step 2, consistent with fires and escape.",
+          "resolution": "The shock step now offers the same outside and trapped choices as the first step. Neither outcome requires a separate guide."
+        },
+        {
+          "text": "Step 2: Omits checking responsiveness and breathing once safe, requesting an ambulance for an unresponsive person and starting CPR for abnormal breathing. Hd L101 requires these actions. Include them directly because the branch ends.",
+          "resolution": "The step now requires safe isolation first, checks for a response and normal breathing, an ambulance for no response and CPR for no response with abnormal breathing, as in Healthdirect."
+        },
+        {
+          "text": "Step 2: Generic medical assessment understates the urgency of serious shocks and electrical burns. Hd L80–86 and nidirect L190–191 require ambulance escalation for specified warning signs and emergency department care for electrical burns. State these distinctions.",
+          "resolution": "Healthdirect ambulance triggers are now explicit. The step distinguishes emergency department care for electrical burns under nidirect from medical assessment after even a mild shock."
+        },
+        {
+          "text": "Step 3: Medical advice covers smoke but omits fume inhalation. Nidirect L197–202 includes both and warns that symptoms may be delayed. Include fumes and delayed symptoms in both languages.",
+          "resolution": "The outside branch now covers both smoke and fumes and warns of delayed symptoms, as in nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f58bc79c956cb914",
+      "findings": [
+        {
+          "text": "Step 1: Checking every door before evacuating can delay escape. Per fires and high L93, alert everyone immediately and check only doors on the escape route before opening them.",
+          "resolution": "The first step now calls for an immediate fire warning and checks only a door on the escape route before opening it, as in Scottish Fire and Rescue and Ready.gov."
+        },
+        {
+          "text": "Step 1: A cool door can still conceal fire or heavy smoke. Per fires, open it slowly and be ready to close it immediately.",
+          "resolution": "Added the Ready.gov instruction to open a checked door slowly and be ready to shut it immediately."
+        },
+        {
+          "text": "Step 1: Getting everyone out without an exception for unreachable people can encourage unsafe rescue attempts. Per fires, leave if you cannot reach someone safely and report their location.",
+          "resolution": "Step one now says to leave if a person is not safely reachable and tell the operator who is inside and where, as in Ready.gov."
+        },
+        {
+          "text": "Steps 1–4: The outside and trapped choices bypass all shock assessment and ambulance criteria. Per hd L80–88 and L101, ensure both paths provide shock guidance when applicable, without delaying escape or shelter.",
+          "resolution": "The first choice now establishes whether the reader has escaped or needs shelter. Both branches then lead directly to the same local shock assessment and ambulance criteria. The warning against touching a person before isolation remains on the first step."
+        },
+        {
+          "text": "Step 2: Requiring a very fast or slow heartbeat can delay ambulance care. Per hd L40, include any fast or slow heartbeat in both languages.",
+          "resolution": "The ambulance criteria now include a fast or slow heartbeat without a severity qualifier, as in the Healthdirect opening warning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "86bce4fef53abddf",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long spoken sequence delays the emergency call instruction, especially for trapped users. Fire Kills L58–62 and Scottish Fire and Rescue L117 require prompt action. Move the call conditions immediately after the urgent escape instructions and shorten the opening.",
+          "resolution": "The call conditions now immediately follow the first escape instruction, before detailed door and route checks. The trapped person calls at once, as in Scottish Fire and Rescue. The person who escapes calls from outside, as in Fire Kills. The opening retains the warm-door and smoke warning. A separate local choice covers the detailed check before opening a door."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU): Requiring confirmation that mains power is off even after the victim has escaped can delay CPR. Healthdirect L94–101 identifies continued electrical contact as the hazard. Allow immediate assessment and CPR once the person is safely clear of the electrical source.",
+          "resolution": "Following Healthdirect, both warnings now concern ongoing electrical contact. The step directs readers to check response and breathing immediately once clear of danger. There is no further mains check for someone safely away from the source."
+        },
+        {
+          "text": "Steps 2 and 3 → 4 (EN/RU): Shock victims must pass through accounting or shelter instructions before reaching the breathing check and CPR. Healthdirect L101 requires assessment as soon as safe. Prioritize the shock branch immediately after reaching safety and calling for help.",
+          "resolution": "A direct first-screen route now opens the shock assessment for someone already safe. The step prioritises the emergency call and immediate response and breathing checks. Both location branches retain access to it."
+        },
+        {
+          "text": "Step 4 via step 3 (EN/RU): The trapped shock branch ends without medical advice for smoke exposure. Nidirect L197–202 warns that symptoms can be delayed. Include medical assessment after smoke or fume inhalation on this path.",
+          "resolution": "Added the nidirect warning to get medical help for smoke or fume inhalation even when symptoms have not yet appeared."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe82fd0c619f8a49",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The spoken scope and repeated scenario delay the evacuation warning. Fire Kills L58 and Scottish Fire and Rescue L93 call for immediate evacuation. Remove the repeated question and bring the alarm and evacuation instructions forward.",
+          "resolution": "The scope identifies the electrical fire. The first spoken instruction now alerts others and gives the safety warnings before immediate escape."
+        },
+        {
+          "text": "Steps 1 and 2 → 5: The direct shock branch ends without telling evacuees to stay out, account for everyone or report missing people immediately. Fire Kills L77–85 requires these precautions. Include them on this path without delaying urgent first aid.",
+          "resolution": "After urgent first aid the direct shock route now instructs evacuees to stay out, account for everyone and report missing people immediately without interrupting aid, as in Fire Kills."
+        },
+        {
+          "text": "Steps 3 and 4 → 5: A person who has suffered a shock may need immediate CPR, but the breathing check follows all the fire and smoke advice and another call instruction. Healthdirect L101 calls for assessment as soon as safe. Prioritize the shock assessment once safe and avoid delaying it with a repeat call.",
+          "resolution": "Both location branches now give the Healthdirect assessment and CPR conditions as soon as safe and before routine accounting or smoke follow-up. The shock step checks response and breathing before confirming the ambulance call instead of asking for a repeat call first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "baa4fcabd260cf81",
+      "findings": [
+        {
+          "text": "Step 1 is long enough to delay escape and access to the shock or trapped choices when read aloud. Home Office lines 294–296 and Healthdirect line 101 require prompt action. Shorten the opening and move situational details to the relevant branches.",
+          "resolution": "The first sentences give the immediate warning and escape action. Speech is optional and does not block the buttons. Retain the route precautions from Fire Kills because readers can leave before choosing a branch."
+        },
+        {
+          "text": "Steps 1 and 2 allow a direct jump to terminal step 5 when the shock victim is safe but everyone is still trapped. This bypasses smoke protection and rescue signalling. Ready.gov and Leicestershire lines 80–83 support retaining access to the trapped instructions alongside urgent first aid.",
+          "resolution": "The direct link now specifies that the person is already outside. A trapped person goes to step 4 for shelter, an emergency call, first aid and signalling before step 5, as in Fires and Escapeplan."
+        },
+        {
+          "text": "Steps 3 and 4 defer ambulance advice for a conscious shock victim with severe breathing or heartbeat abnormalities, a previous blackout or a fall until after other tasks and another choice. Healthdirect lines 40 and 80–85 require an ambulance for these conditions. Give the criteria during the initial emergency call or route immediately to shock assessment.",
+          "resolution": "Steps 3 and 4 now include the ambulance criteria from Healthdirect immediately after the check for response and breathing."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,131 @@
+{
+  "content": "810211b5d9fef047",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1dbab88655937430",
+      "findings": [
+        {
+          "text": "Step 1: The choices omit occupants instructed to shelter or move to another floor. High L170–171 allows these alternatives. Add a route that follows the specific instructions without forcing outside evacuation or declaring escape impossible.",
+          "resolution": "Added a separate route for shelter or relocation to another floor under the building plan and emergency instructions, as in USFA high-rise guidance."
+        },
+        {
+          "text": "Step 1: Russian scope says any alarm, broadening the English fire-alarm scope beyond hotel L57–58. Specify a fire alarm to avoid applying fire evacuation advice to unrelated emergencies.",
+          "resolution": "The Russian scope now specifies a fire alarm, consistent with the Scottish hotel guidance."
+        },
+        {
+          "text": "Step 2: Users are told to avoid warm doors without being told how to detect them before opening. Escape L67 requires checking with the back of the hand and keeping warm doors shut. Add both instructions.",
+          "resolution": "Step two now checks each door with the back of the hand before opening and keeps warm doors closed, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: The guide omits crawling low if smoke is encountered on an otherwise usable route. Escape L65 supports this precaution. Add it while retaining the alternative-exit instruction for blocked routes.",
+          "resolution": "Both languages now instruct occupants to crawl low if they encounter smoke and to change exits if smoke blocks the way, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: Generic warnings omit the explicit fire alert. High L163 directs occupants to shout fire or activate the alarm on the way out. Specify these actions when discovering a fire.",
+          "resolution": "The evacuation step now explicitly calls for a fire shout or activating the alarm on the way out, as in USFA high-rise advice."
+        },
+        {
+          "text": "Step 3: The call instructions omit reporting the fire and inability to escape, following operator instructions and staying on the line. Call L136–139 and room require these details. Add them.",
+          "resolution": "The trapped route now reports the fire and blocked exit and tells the caller to follow instructions and stay on the line, as in the National 911 Program and Carson City guidance."
+        },
+        {
+          "text": "Step 3: The shelter instructions omit sealing vents and waiting for rescue. Room and escape L74 support these precautions. Add them to this terminal branch.",
+          "resolution": "The trapped branch now includes blocking vents and waiting for rescue, as in Carson City and Fire Kills."
+        },
+        {
+          "text": "Step 4: The re-entry prohibition covers searching for people only. Escape L77–84 prohibits returning for any reason. Extend the warning to possessions and all other reasons.",
+          "resolution": "Step four now forbids re-entry for any reason, as in Fire Kills."
+        },
+        {
+          "text": "Step 4: Medical attention after smoke exposure is omitted. Escape L86 explicitly recommends it. Include the instruction directly in this step.",
+          "resolution": "Step four now states the Fire Kills instruction to get medical attention after smoke inhalation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ebf08d9652390a32",
+      "findings": [
+        {
+          "text": "Step 2: 'Alert staff' could prompt a search for staff and delay escape. USFA (high L166) limits notification to staff encountered. Add that condition in both languages.",
+          "resolution": "Step two limits staff notification to people encountered on the way out, as in the USFA guidance."
+        },
+        {
+          "text": "Step 5: The terminal branch for users unable to reach safety omits the address, fire and trapped status, and staying on the line. National 911 Program (call L132–139) and Carson City (room, Emergency Phone Procedure) support these details. Route blocked users to step 3 or include its call instructions.",
+          "resolution": "Step five now includes the fire, trapped status, address, floor and room. The caller follows instructions and stays on the line until released, as in the National 911 Program and Carson City."
+        },
+        {
+          "text": "Step 5: Users trapped during a directed floor change or shelter order receive no instructions to seal gaps and vents, signal at a window or avoid jumping. USFA (high L170, L222), Carson City (room) and Fire Kills (escape L71–74) support these precautions. Route them to step 3 or include its shelter instructions.",
+          "resolution": "The directed relocation route now supplies the same closed room, gap and vent sealing, window signal, no-jump and wait instructions as the other trapped branch. These actions do not depend on another guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0badced7f3e5c52e",
+      "findings": [
+        {
+          "text": "Step 1 (English): Taking an alarm seriously does not explicitly require immediate action, and evacuation is phrased conditionally without a clear default when announcements are absent. Hotel L57–58 and high L162 require prompt action. Direct immediate evacuation by the nearest safe exit unless the building plan or emergency instructions specify otherwise.",
+          "resolution": "Step 1 now specifies immediate evacuation unless directed otherwise, as in Hotel and High."
+        },
+        {
+          "text": "Step 5 (both languages): The combined shelter and relocation branch instructs even people told to shelter to use stairs. USFA high L170–171 distinguishes sheltering in place from moving floors. Apply the stairs instruction only when directed to move.",
+          "resolution": "Only a direction to change floors leads to the stairs, as in High."
+        },
+        {
+          "text": "Step 5 (both languages): The direct 1→5 relocation path bypasses all warm-door and smoke precautions and instructions to close doors behind occupants. Fire Kills escape L65–67 and USFA high L162–164 require these protections. Include them for movement between floors.",
+          "resolution": "Step 5 adds door checks, staying low and closing doors from Escape and High."
+        },
+        {
+          "text": "Step 5 (both languages): The emergency call is conditional on a blocked route, so someone instructed to shelter can reach the end without reporting a fire or requesting assistance. USFA high L157 and L170 direct occupants to call for help. Include a call instruction for sheltering occupants who have not called.",
+          "resolution": "The shelter path includes a call if needed, as in High."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bfc0048245bfb7e",
+      "findings": [
+        {
+          "text": "Step 1 limits immediate evacuation to an alarm, although the scope also covers discovering a fire without an alarm. USFA high L161–163 requires prompt escape and warning others. Explicitly trigger the initial action for either fire or alarm.",
+          "resolution": "Both fire discovery and an alarm now trigger action. Step 1 adds the warning from High."
+        },
+        {
+          "text": "Steps 1–3 can send someone facing one blocked exit directly into shelter without checking for another safe exit. Texas exit L39 and escape L23 support alternative routes. Distinguish one blocked route from inability to escape before directing users to shelter.",
+          "resolution": "Step 1 tries another safe route before shelter, as in Exit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8dccdbd7fd39ab40",
+      "findings": [
+        {
+          "text": "Step 5: The combined shelter and relocation branch can tell someone who is safely following instructions to report being trapped and wait for rescue. USFA high L170–171 distinguishes inability to evacuate from directed relocation. Separate these outcomes and explicitly restrict the trapped instructions to blocked escape.",
+          "resolution": "Three separate conditions now distinguish ordered shelter, relocation and inability to escape, as in High. Only the last reports a blocked exit."
+        },
+        {
+          "text": "Step 5: Calling before moving to a directed floor can delay an ordered relocation. USFA high L162–166 and L171 support prompt movement and calling from safety. Separate the shelter call from the relocation instructions and call immediately if movement is blocked.",
+          "resolution": "The relocation instructions now direct the person to move immediately and call from safety, as in High."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

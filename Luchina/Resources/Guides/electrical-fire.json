@@ -1,0 +1,418 @@
+{
+  "format": 2,
+  "id": "electrical-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "electrical": {
+      "title": "Electrical Safety in the Home",
+      "publisher": "City of San José Fire Department",
+      "url": "https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/fire-prevention/electrical-safety-in-the-home",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kitchen": {
+      "title": "Kitchen safety",
+      "publisher": "West Sussex Fire and Rescue Service",
+      "url": "https://www.westsussex.gov.uk/fire-emergencies-and-crime/west-sussex-fire-and-rescue-service/home-fire-safety/kitchen-safety",
+      "region": "GB",
+      "published": "2025-09-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hd": {
+      "title": "Electric shocks and burns",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
+      "region": "AU",
+      "published": "2025-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Appliance, socket or wiring fire",
+    "ru": "Горит электроприбор, розетка или проводка"
+  },
+  "scope": {
+    "en": "For fire or smoke from household electrical equipment.",
+    "ru": "Когда дымит или горит бытовое электрооборудование."
+  },
+  "terms": {
+    "en": "electrical fire wiring wire outlet socket panel breaker plug sparks cable charger power strip appliance toaster burning smell",
+    "ru": "горит загорелась дымит искрит розетка проводка провод кабель удлинитель электрощит щиток вилка электроприбор бытовая техника тостер пахнет горелым"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Shout “Fire!” Never use water. Do not touch anyone who may still be in contact with electricity. Leave now. Call the emergency number outside or now if trapped. Do not fight the fire. Crawl low under smoke. If a door is warm or leaks smoke, keep it shut and try another exit. Use stairs, never lifts. Close doors behind you. Leave and report anyone you cannot reach safely.",
+        "ru": "Крикните «Пожар!» Не лейте воду. Не касайтесь тех, кто может быть под напряжением. Сразу выходите. Звоните в экстренную службу с улицы, а если путь отрезан — сразу. Не тушите сами. В дыму ползите низко. Если дверь тёплая или из щелей идёт дым, не открывайте её. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери. До человека не добраться без риска — выходите и сообщите, где он."
+      },
+      "support": [
+        {
+          "source": "electrical",
+          "passage": "If an electrical fire occurs"
+        },
+        {
+          "source": "kitchen",
+          "passage": "If you have an electrical fire in the kitchen"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "escape",
+          "passage": "Identify escape routes and If you’re escaping through smoke"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Outside after an electric shock",
+            "ru": "Уже снаружи после удара током"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "At a closed door",
+            "ru": "Перед закрытой дверью"
+          },
+          "step": 2
+        }
+      ],
+      "links": [
+        "battery-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "On your way out, switch off mains power only if safe without delay. Before opening an exit-route door, check it and its handle with the back of your hand. Warm or leaking smoke? Keep it shut and try another exit. Otherwise open slowly, ready to shut it immediately. Call the emergency number from outside or now if trapped.",
+        "ru": "По пути к выходу отключите электричество, только если это безопасно и не задержит вас. Перед открытием двери на пути к выходу проверьте её и ручку тыльной стороной кисти. Тепло или дым из щелей? Не открывайте. Ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Звоните в экстренную службу с улицы, а если путь отрезан — сразу."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, If you can’t escape and Never go back inside"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "electrical",
+          "passage": "If an electrical fire occurs"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Outside after an electric shock",
+            "ru": "Уже снаружи после удара током"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once outside, stay out. After a shock, once clear of electrical danger, check response and breathing at once. No response? Request an ambulance. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Call the emergency number if you have not called. Say who is trapped and where. Meet away from the building. Count everyone. Report missing people and pets to firefighters immediately. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "Выйдя наружу, не возвращайтесь. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при краткой потере сознания, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Если ещё не звонили, вызовите экстренную службу. Скажите, кто внутри и где. Соберитесь подальше от здания. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает и остались ли внутри животные. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance? and First aid for an electric shock or burn"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance or go to the emergency department?"
+        }
+      ],
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Someone got an electric shock",
+            "ru": "Человека ударило током"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "No electric shock",
+            "ru": "Никого не ударило током"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped, shelter away from the fire in a room with a window if possible. Close the door. Call the emergency number now. Say where you are trapped. After a shock, once clear of electrical danger, check response and breathing at once. No response? Request an ambulance. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Block gaps and vents with cloth. Signal at the window. Do not jump. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "Если путь отрезан, укройтесь вдали от огня в комнате, по возможности с окном. Закройте дверь. Сразу вызовите экстренную службу. Скажите, где вы и что выйти не можете. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при краткой потере сознания, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Закройте тканью щели и вентиляцию. Подайте знак у окна. Не прыгайте. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance? and First aid for an electric shock or burn"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance or go to the emergency department?"
+        }
+      ],
+      "links": [
+        "trapped-by-fire"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Someone got an electric shock",
+            "ru": "Человека ударило током"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "No electric shock",
+            "ru": "Никого не ударило током"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not touch anyone still in contact with electricity. Once safe, check response and normal breathing immediately. No response? Make sure an ambulance has been called. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Outside, stay out. Without interrupting first aid, account for everyone and report missing people to firefighters at once. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
+        "ru": "Не касайтесь человека под напряжением. Как только опасность миновала, сразу проверьте реакцию и дыхание. Нет реакции — убедитесь, что скорая вызвана. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при краткой потере сознания, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Выйдя наружу, не возвращайтесь. Не прерывая помощь, проверьте, все ли вышли, и сразу сообщите пожарным, кого не хватает. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, electrical burns"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside and After you’ve escaped"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        }
+      ],
+      "links": [
+        "electric-shock",
+        "cpr-adult",
+        "cpr-child"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "While waiting for help, stay outside if you have escaped. If trapped, keep the door shut and follow the operator’s instructions. Get medical help after breathing in smoke or fumes even if symptoms have not appeared yet.",
+        "ru": "В ожидании помощи оставайтесь снаружи, если удалось выйти. Если путь отрезан, держите дверь закрытой и выполняйте указания диспетчера. После вдыхания дыма или паров обратитесь за медицинской помощью, даже если симптомов пока нет."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ]
+    }
+  ]
+}

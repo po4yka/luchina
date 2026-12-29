@@ -1,0 +1,150 @@
+{
+  "format": 2,
+  "id": "home-fire-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "house.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "usplan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2025-04-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "alarms": {
+      "title": "Smoke Alarms",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "battery": {
+      "amount": 9,
+      "unit": "count",
+      "source": "alarms",
+      "quote": "replace 9-volt smoke alarm batteries at least once every year"
+    },
+    "replace": {
+      "amount": 10,
+      "unit": "year",
+      "source": "alarms",
+      "quote": "Get new smoke alarms every 10 years"
+    }
+  },
+  "title": {
+    "en": "Home fire safety and escape plan",
+    "ru": "Пожарная безопасность дома и план выхода"
+  },
+  "scope": {
+    "en": "Plan and practise before a fire.",
+    "ru": "Для подготовки и тренировок до пожара."
+  },
+  "terms": {
+    "en": "home fire drill escape plan family children pets disability smoke alarm detector test battery exits meeting point",
+    "ru": "пожар дома подготовка тренировка учения эвакуация семья дети пожилые инвалидность животные датчик дыма извещатель сигнализация выход место встречи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Learn the building’s fire plan. Mark doors and windows on a map. Find a way out of each room and a second route if possible. Keep exits clear. Keep each key near its door or window, never in the lock. Show everyone where it is. Find the exit stairs. Use stairs, not lifts, unless firefighters direct you otherwise.",
+        "ru": "Изучите пожарный план здания. Отметьте на плане двери и окна. Найдите выход из каждой комнаты и по возможности запасной путь. Освободите проходы. Держите ключи рядом с нужной дверью или окном, не в замке. Покажите всем, где они. Найдите эвакуационные лестницы. Пользуйтесь лестницей, не лифтом, если пожарные не распорядятся иначе."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "Creating your escape plan and If you live in a flat or maisonette"
+        },
+        {
+          "source": "usplan",
+          "passage": "Making and practicing your fire escape plan"
+        },
+        {
+          "source": "usplan",
+          "passage": "High-rise residents"
+        }
+      ],
+      "links": [
+        "home-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Fit linked smoke alarms on each level, in each bedroom and outside each sleeping area. Follow local rules and the manufacturer’s instructions. Mount them on the ceiling or high on a wall. Some alarms run on batteries. Only a qualified electrician should install wired alarms.",
+        "ru": "Установите связанные между собой датчики дыма на каждом этаже, в каждой спальне и снаружи у спальных зон. Соблюдайте местные правила и инструкцию к устройству. Крепите датчики на потолок или высоко на стену. Есть модели на батарейках. Установку проводных датчиков поручите квалифицированному электрику."
+      },
+      "support": [
+        {
+          "source": "alarms",
+          "passage": "Where do I put smoke alarms in my home? and local requirements"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Test alarms monthly. Make sure everyone can detect the alarm. Ask the fire service about devices for people with hearing or sight loss. Follow the instructions. Change replaceable {battery}-volt batteries at least yearly. Replace alarms every {replace} years. Never disable them.",
+        "ru": "Проверяйте датчики ежемесячно. Убедитесь, что сигнал заметят все. При нарушении слуха или зрения узнайте у пожарных о специальных датчиках. Следуйте инструкции. Сменные батарейки на {battery} вольт меняйте не реже раза в год, датчики — каждые {replace} лет. Не отключайте их."
+      },
+      "support": [
+        {
+          "source": "alarms",
+          "passage": "How do I take care of my smoke alarm? and Messages to share"
+        },
+        {
+          "source": "escape",
+          "passage": "If you have a sensory disability"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan how to help children, older people and anyone who has difficulty moving. Keep a phone by the bed if you may need to call for help to get out. Teach children to leave without hiding or going back for toys or pets.",
+        "ru": "Решите, как помочь детям, пожилым и тем, кому трудно передвигаться. Если для выхода может понадобиться помощь, держите телефон у кровати. Учите детей выходить сразу, не прятаться и не возвращаться за игрушками и животными."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "Planning for everyone"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose a safe meeting point outside. Practise together, including at night. Start the drill with the alarm test button. Meet outside and count everyone. In a real fire, call the emergency number as soon as you are safely outside. Report anyone missing. Stay out.",
+        "ru": "Выберите безопасное место встречи снаружи. Тренируйтесь вместе, в том числе ночью. Начните тренировку с кнопки проверки датчика. Соберитесь снаружи и пересчитайте всех. При настоящем пожаре, как только окажетесь снаружи в безопасности, звоните в экстренную службу. Сообщите, кого не хватает. Не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "usplan",
+          "passage": "Making and practicing your fire escape plan"
+        },
+        {
+          "source": "escape",
+          "passage": "Choose a meeting point, Practise your plan and Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        }
+      ]
+    }
+  ]
+}

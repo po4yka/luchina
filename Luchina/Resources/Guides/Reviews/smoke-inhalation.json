@@ -1,0 +1,138 @@
+{
+  "content": "3e61c8eff68c0033",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d120bbe0344ef5f1",
+      "findings": [
+        {
+          "text": "Step 1: The symptom-based call instruction can leave an active fire or an unreachable casualty unreported. Smoke L187, fires and escape L62–77 require calling the fire service from safety and reporting missing people and their locations. Add this independently of symptoms.",
+          "resolution": "Step 1 separates the fire and missing-person report from the ambulance triggers. It prohibits rescue through smoke. See Healthdirect, Ready.gov and Fire Kills, Never go back inside."
+        },
+        {
+          "text": "Step 1: The response choices overlap with the trapped condition, so users can bypass shelter instructions. Prioritize the no-safe-exit choice and restrict the medical choices to people in safety, consistent with escapeplan L80–83 and abls L76–79.",
+          "resolution": "Step 1 puts the trapped action and button first. Both response buttons require a safe place. See Leicestershire, If you can’t get out, and RCUK, Structured first aid assessment."
+        },
+        {
+          "text": "Step 2: Generic CPR instructions omit pediatric rescue breaths. PLS L342–345 specifies opening the airway, checking breathing for no more than 10 seconds and giving five initial breaths before compressions. Include the pediatric sequence and dispatcher guidance.",
+          "resolution": "Step 2 adds the paediatric airway check, its time limit and initial breaths before compressions when possible. It directs the reader to the operator and retains the separate child and adult CPR links. See RCUK, Paediatric basic life support."
+        },
+        {
+          "text": "Step 2: The branch ends without AED or CPR continuation instructions. ABLS L85 and rcuk L71 require using an available AED and continuing CPR until the stated stopping conditions. Add both.",
+          "resolution": "Step 2 includes defibrillator prompts and the conditions for continuing or stopping CPR. See RCUK, When and how to use an AED, and First aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 3: General medical advice understates the urgency for symptomatic people outside the four ambulance triggers. Smoke L193 recommends urgent care for symptoms. Distinguish urgent assessment from routine medical attention.",
+          "resolution": "Step 3 separates the ambulance triggers, urgent care for other symptoms and medical assessment even without symptoms. See NSW Emergency Care Institute, Healthdirect and nidirect."
+        },
+        {
+          "text": "Step 3: The delayed-symptom warning omits the potential 24–36-hour delay in serious lung irritation described by eci, What to expect. Include this interval to prevent premature reassurance.",
+          "resolution": "Step 3 now warns about the possible delay in serious lung irritation. Both ends of the interval come from the NSW Emergency Care Institute, What to expect. It does not advise waiting for symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58d5f017dfd477dc",
+      "findings": [
+        {
+          "text": "Step 1 omits precautions against further smoke exposure during escape. Fire Kills L53–67 and Ready.gov advise crawling low, avoiding lifts and leaving hot or smoke-leaking doors closed. Add these precautions.",
+          "resolution": "Step 1 adds low escape under smoke, stairs instead of lifts and the rule to keep warm or smoke-leaking doors shut. See Fire Kills, Escape, and Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 1 prohibits entering smoke for rescue but does not prohibit returning to the building for other reasons. Fire Kills L75–83 requires staying outside once out. Add an explicit no-reentry instruction.",
+          "resolution": "Step 1 now says to stay out as well as prohibiting entry into smoke to rescue another person. See Fire Kills, Never go back inside."
+        },
+        {
+          "text": "Step 2 places the operator's instructions before the breathing check, potentially delaying CPR. Adult BLS L89–93 and paediatric BLS L342 advise assessing breathing while awaiting connection for adults and trained paediatric rescuers. Clarify the timing.",
+          "resolution": "Step 2 puts the breathing check during the call, before waiting for instructions. The operator still guides the rescuer. See RCUK Adult BLS, Recognising cardiac arrest, and Paediatric BLS, Recommendations for PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 2 identifies gasping but omits slow, laboured breathing and panting, which rescuers could mistake for normal breathing. Adult BLS L93 and paediatric BLS L356 support naming these signs and treating uncertain breathing in children as abnormal.",
+          "resolution": "Step 2 names slow, laboured and panting breaths as well as gasps. Absent, abnormal or uncertain breathing triggers CPR in a person who does not respond. See RCUK Adult BLS, Recognising cardiac arrest, and Paediatric BLS, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 2 gives five initial paediatric breaths but omits continued ventilation. Paediatric BLS L334–335 and L346 require 15:2 for specifically trained rescuers and 30:2 otherwise, with compression-only CPR if breaths cannot be given. Add these instructions.",
+          "resolution": "Step 2 now continues breaths with compressions under dispatcher guidance and gives the compression-only fallback. RCUK Paediatric BLS, Recommendations for untrained rescuers and dispatcher-assisted CPR, directs untrained callers to the dispatcher. The full training-dependent ratios are in cpr-child. This first response to smoke exposure gives the initial actions without requiring a choice of training level or opening a link."
+        },
+        {
+          "text": "Step 2 gives no adult compression location or instruction for untrained rescuers to compress continuously. Adult BLS L119–120 and L136 support adding both so CPR remains actionable without the optional guide.",
+          "resolution": "Step 2 now directs adult compressions to the centre of the chest and specifies continuous compressions for an untrained helper. See RCUK Adult BLS, High-quality chest compressions and Rescue breaths."
+        },
+        {
+          "text": "Step 2 says to open a child's airway without explaining how. Paediatric BLS L343 and L354 specify head tilt and chin lift, keeping an infant's head neutral. Add the age-specific technique to avoid ineffective airway opening.",
+          "resolution": "Step 2 adds the child head tilt and chin lift, with a separate neutral head position for an infant. See RCUK Paediatric BLS, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 3 ends without breathing surveillance for someone with a severe reaction awaiting an ambulance. Healthdirect L203–209 calls for checking breathing, preventing choking during vomiting and starting CPR if breathing stops. Add monitoring and instructions for deterioration.",
+          "resolution": "Step 3 adds breathing checks, positioning the head to prevent choking on vomit and starting CPR if the person becomes unresponsive without normal breathing. See Healthdirect, When to seek emergency care, and RCUK Adult BLS, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 4 ends without directing trapped callers to report smoke exposure or obtain medical assessment after rescue. Healthdirect L203 and nidirect L197 require disclosure in severe cases and medical attention after smoke inhalation. Add both conditions.",
+          "resolution": "Step 4 prompts callers to identify who inhaled smoke, report symptoms and get medical assessment after rescue even if well. See Healthdirect, When to seek emergency care, and nidirect, When to get medical attention."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17f4542a496898c9",
+      "findings": [
+        {
+          "text": "Step 1: The spoken scope and lengthy escape instructions delay the ambulance and CPR instructions for someone already safe but unresponsive. ABLS L79–84 and PLS L329–332 require immediate action. Put the safe-person emergency instructions immediately after the initial safety check.",
+          "resolution": "Step 1 now starts with safe access to fresh air. The ambulance and CPR instructions for someone in safety come immediately after it, before detailed escape advice. The spoken scope is shorter. See RCUK Adult BLS, Recognising cardiac arrest, and Paediatric BLS, Recommendations for untrained rescuers."
+        },
+        {
+          "text": "Step 2: The unresponsive branch omits telling the ambulance operator about smoke inhalation. Healthdirect L203 requires identifying the inhaled substance. Include smoke exposure in the emergency call.",
+          "resolution": "Step 2 now tells the caller to report smoke inhalation while keeping the immediate call and breathing check first. See Healthdirect, When to seek emergency care."
+        },
+        {
+          "text": "Step 3: If the person becomes unresponsive but continues breathing normally, this branch gives no immediate ambulance or recovery-position instructions. ABLS L79–81 and RCUK L82–83 require action. Add directions for loss of responsiveness, including the trauma exception.",
+          "resolution": "Step 3 now includes loss of response as a reason to call an ambulance immediately. It separates normal breathing without suspected injury from abnormal breathing and adds the recovery position link. See RCUK Adult BLS, Recognising cardiac arrest, and First Aid, Recovery position."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "02fa19064e608e47",
+      "findings": [
+        {
+          "text": "Step 1 delays trapped-person instructions behind medical triage during an active fire. Move the blocked-exit action immediately after the safe-escape instruction (escapeplan L80–82).",
+          "resolution": "Step 1 now places the closed door and immediate rescue call directly after the safe fresh-air instruction, before triage. See Leicestershire, If you can’t get out."
+        },
+        {
+          "text": "Step 1 omits checking the door and handle before opening. A hot handle alone can indicate danger. Add the check and direct users to another safe exit (fires, During a Fire).",
+          "resolution": "Step 1 adds the door and handle check and the alternative safe exit for either warmth or smoke. See Ready.gov, During a Fire, and Fire Kills, If you’re escaping through smoke."
+        },
+        {
+          "text": "Step 2 gives no compression-to-breath ratio for children if dispatcher guidance is unavailable. Specify 15:2 for rescuers trained in paediatric BLS and 30:2 otherwise (pls L334, L346).",
+          "resolution": "The instruction to alternate compressions with rescue breaths now applies even without a dispatcher. The step also gives the initial breaths and compression-only fallback. The owner-approved cpr-child guide covers the full procedure, including the no-signal route and the RCUK Paediatric BLS ratios of 15:2 with paediatric training and 30:2 otherwise. This step is for immediate action after inhalation. It retains independent first actions and the direct link for the full age-specific procedure."
+        },
+        {
+          "text": "Step 2 allows stopping CPR for any response, including potentially involuntary movement. Require clear signs of life or normal breathing (rcuk L71, pls L350).",
+          "resolution": "Step 2 replaces an unspecified response with clear signs of life, including purposeful movement and normal breathing. The professional handover, stop instruction, exhaustion and defibrillator prompts remain. See RCUK First Aid, Cardiac arrest, and Paediatric BLS, Recommendations for PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 3 limits recovery positioning to complete unresponsiveness. Include people with reduced responsiveness who breathe normally and have no suspected trauma (rcuk L82–83).",
+          "resolution": "Step 3 now covers reduced as well as absent responsiveness. Normal breathing and no suspected injury are required for the side turn. CPR requires absent response and no normal breathing. See RCUK First Aid, Recovery position."
+        },
+        {
+          "text": "Step 3 presents 24–36 hours as the onset window, potentially obscuring earlier deterioration. Say serious symptoms can take up to 24–36 hours to appear (eci, What to expect).",
+          "resolution": "Step 3 now explains that serious lung irritation may develop early or with a delay of up to 24–36 hours. The medical assessment and urgent symptom advice precede this warning. See NSW Emergency Care Institute, What to expect."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

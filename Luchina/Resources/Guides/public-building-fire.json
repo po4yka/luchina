@@ -1,0 +1,268 @@
+{
+  "format": 2,
+  "id": "public-building-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "building.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "hotel": {
+      "title": "Hotel Fire Safety",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/html/hotel-fire-safety/",
+      "region": "GB",
+      "published": "2023-11-03",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "high": {
+      "title": "Protecting people who live or work in high-rises",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/blog/protecting-people-who-live-or-work-in-high-rises/",
+      "region": "US",
+      "published": "2026-05-01",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "usplan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2025-04-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "exit": {
+      "title": "Have an Exit Strategy",
+      "publisher": "Texas State Fire Marshal’s Office",
+      "url": "https://tdi.texas.gov/Fire/exit-strategy.html",
+      "region": "US",
+      "published": "2023-10-05",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "call": {
+      "title": "Frequently Asked Questions",
+      "publisher": "US National 911 Program",
+      "url": "https://www.911.gov/calling-911/frequently-asked-questions/",
+      "region": "US",
+      "published": "2023-03-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "room": {
+      "title": "What to Do in Case of a Fire",
+      "publisher": "Carson City Fire Department",
+      "url": "https://www.carsoncity.gov/government/departments-a-f/fire-department/information/the-safety-corner/fire-safety-guide-for-senior-citizens/what-to-do-in-case-of-a-fire",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Fire in a public building or hotel",
+    "ru": "Пожар в общественном здании или гостинице"
+  },
+  "scope": {
+    "en": "For a fire or fire alarm at a hotel, shop, office or other public building.",
+    "ru": "При пожаре или пожарной тревоге в гостинице, магазине, офисе или другом общественном здании."
+  },
+  "terms": {
+    "en": "fire alarm evacuation hotel motel hostel room cinema concert venue shopping mall office school restaurant crowd emergency exit stairs",
+    "ru": "пожар сигнализация тревога эвакуация отель гостиница хостел номер кинотеатр театр концерт зал торговый центр магазин тц офис школа ресторан толпа выход лестница"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you discover fire, shout “Fire!” On discovering fire or hearing a fire alarm, leave immediately by the nearest safe exit unless emergency instructions or the building plan say otherwise. Follow exit signs. Use stairs unless firefighters direct you otherwise. If blocked, try another safe exit. If there is none, close a door between you and the fire and call the emergency number now.",
+        "ru": "Заметив пожар, крикните «Пожар!» При пожаре или пожарной тревоге сразу идите к ближайшему безопасному выходу, если план здания или экстренные службы не требуют иного. Следуйте указателям. Идите по лестнице, если пожарные не распорядились иначе. Если путь отрезан, ищите другой безопасный выход. Если его нет, закройте дверь между собой и огнём и сразу вызовите спасателей."
+      },
+      "support": [
+        {
+          "source": "hotel",
+          "passage": "Hotels and Fire exits"
+        },
+        {
+          "source": "high",
+          "passage": "Safety messages to share, If a fire occurs and Additional considerations"
+        },
+        {
+          "source": "usplan",
+          "passage": "High-rise residents"
+        },
+        {
+          "source": "exit",
+          "passage": "Exits in public places"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire occurs"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I can get out",
+            "ru": "Я могу выйти"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "I cannot get out",
+            "ru": "Я не могу выйти"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "I am outside",
+            "ru": "Я уже снаружи"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Told to shelter or change floors",
+            "ru": "Велели укрыться или сменить этаж"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you can get out safely, leave belongings behind. Feel each door with the back of your hand. If it is warm or smoke blocks the way, keep it shut and try another exit. Crawl low if you encounter smoke. If you discover a fire, shout “Fire!” or activate the alarm on the way out. Alert staff you pass. Close doors behind you. Call the emergency number outside.",
+        "ru": "Если можно безопасно выйти, оставьте вещи. Перед открытием проверьте дверь тыльной стороной кисти. Если дверь тёплая или путь перекрыт дымом, не открывайте её. Ищите другой выход. В дыму ползите низко. Заметив огонь, крикните «Пожар!» или включите сигнализацию по пути наружу. Предупредите сотрудников, которых встретите по пути. Закрывайте за собой двери. С улицы звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "If a fire occurs"
+        },
+        {
+          "source": "escape",
+          "passage": "Identify escape routes, If you discover a fire and If you are escaping through smoke"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am outside",
+            "ru": "Я уже снаружи"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "My way is blocked",
+            "ru": "Путь отрезан"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot escape or use the stairs, call the emergency number now. Report the fire and say you are trapped. Give the address, floor and room. Follow instructions. Stay on the line until told to hang up. If possible, shelter in a room with a window. Shut the door. Block gaps and vents. Signal with a cloth at the window. Wait for rescue. Do not jump.",
+        "ru": "Если выйти или спуститься по лестнице не получается, сразу звоните в экстренную службу. Сообщите о пожаре и что выход отрезан. Назовите адрес, этаж и комнату. Выполняйте указания диспетчера. Не кладите трубку без его разрешения. По возможности укройтесь в комнате с окном. Закройте дверь, заделайте щели и вентиляционные отверстия. Подайте знак тканью у окна. Дождитесь спасателей. Не прыгайте."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "Additional considerations and Practice what to do if the door feels hot"
+        },
+        {
+          "source": "escape",
+          "passage": "If you cannot escape"
+        },
+        {
+          "source": "call",
+          "passage": "What happens when you call?"
+        },
+        {
+          "source": "room",
+          "passage": "If You Are Trapped Inside Your Apartment"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once outside, call the emergency number if you have not called. Go to the assembly point and tell staff you are out. Report missing people to firefighters immediately. Do not go back inside for any reason. Get medical help if you breathed in smoke.",
+        "ru": "Выйдя наружу, позвоните в экстренную службу, если ещё не звонили. Идите к месту сбора и сообщите персоналу, что вы вышли. Сразу скажите пожарным, если кого-то не хватает. Ни за кем и ни за чем не возвращайтесь внутрь. Если вдохнули дым, обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "hotel",
+          "passage": "Hotels, assembly point"
+        },
+        {
+          "source": "escape",
+          "passage": "After you have escaped and Never go back inside"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire occurs"
+        }
+      ],
+      "links": [
+        "smoke-inhalation"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "If told to shelter in place, stay there and report the fire if you have not called.\n\nIf directed to another floor, move now. Use stairs unless firefighters direct otherwise. Check doors and handles with the back of your hand. Keep warm or smoke-leaking doors shut. Stay low under smoke and close doors behind you. Call from safety.\n\nOnly if trapped, close the door and call now. Report the fire, address, floor, room and blocked exit. Follow instructions and stay on the line until told to hang up. Seal gaps and vents, signal at the window and wait for rescue. Do not jump.",
+        "ru": "Если велели укрыться на месте, оставайтесь там и сообщите о пожаре, если ещё не звонили.\n\nЕсли велели перейти на другой этаж, идите сразу. Идите по лестнице, если пожарные не распорядились иначе. Проверяйте двери и ручки тыльной стороной кисти. Если они тёплые или идёт дым, не открывайте. В дыму держитесь ниже. Закрывайте за собой двери. Звоните из безопасного места.\n\nТолько если выход отрезан, закройте дверь и сразу звоните. Сообщите о пожаре, назовите адрес, этаж и комнату. Скажите, что выйти не можете. Следуйте указаниям. Не кладите трубку без разрешения диспетчера. Заделайте щели и вентиляцию. Подайте знак у окна и ждите спасателей. Не прыгайте."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "Key messages for the public and Additional considerations"
+        },
+        {
+          "source": "usplan",
+          "passage": "High-rise residents"
+        },
+        {
+          "source": "room",
+          "passage": "If You Are Trapped Inside Your Apartment and Emergency Phone Procedure"
+        },
+        {
+          "source": "call",
+          "passage": "What happens when you call?"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "escape",
+          "passage": "Identify escape routes, If you discover a fire and If you are escaping through smoke"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    }
+  ]
+}

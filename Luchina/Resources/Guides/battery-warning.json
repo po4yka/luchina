@@ -1,0 +1,257 @@
+{
+  "format": 2,
+  "id": "battery-warning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "battery.25percent",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nsw": {
+      "title": "What should I do if my battery is smoking or on fire?",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/what-should-i-do-if-my-battery-is-smoking-or-on-fire",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "nsw",
+      "quote": "cool running water for 20 minutes"
+    }
+  },
+  "title": {
+    "en": "Swollen, overheating or hissing battery",
+    "ru": "Аккумулятор вздулся, перегрелся или шипит"
+  },
+  "scope": {
+    "en": "For lithium-ion batteries in portable devices, e-bikes or scooters.",
+    "ru": "Для литий-ионных аккумуляторов в переносных устройствах, электровелосипедах и самокатах."
+  },
+  "terms": {
+    "en": "swollen battery bulging leaking overheating hissing popping hot cracked damaged phone laptop e-bike scooter power bank dispose recycle crackling discoloured blistered slow charging",
+    "ru": "вздулась вздулся распухла раздулась шипит трещит хлопает горячий нагрелся перегрелся сломался потёк пахнет аккумулятор батарея зарядка телефон ноутбук пауэрбанк самокат утилизация сдать потрескивает изменил цвет пузыри медленно заряжается"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Avoid smoke and fumes. Smoke or flames now or recently? Get everyone out. Do not fight the fire. Call the emergency number outside or now if trapped, even if the fire appears out.\nOther warning signs? Stop use, leave and call the emergency number. Do not delay leaving to unplug anything.\nWatch for extreme heat, swelling, leaks, fumes, odd smells, hissing, popping, crackling, blisters or colour changes. Never touch a swollen or ruptured device or battery.\nIf there was no smoke or fire, switch off and unplug before leaving only if safe without approaching the device. Never go back to unplug it.",
+        "ru": "Избегайте дыма и паров. Есть или недавно были дым или огонь? Уведите всех. Не тушите сами. Даже если всё погасло, звоните в экстренную службу с улицы, а если выход отрезан — сразу.\nДругие опасные признаки? Прекратите использование, уходите и звоните в экстренную службу. Не задерживайтесь ради отключения питания.\nОпасны сильный нагрев, вздутие, течь, испарения, странный запах, шипение, хлопки, треск, пузыри или изменение цвета. Не трогайте прибор или аккумулятор, если он вздулся или лопнул.\nЕсли дыма и огня не было, до ухода можно выключить прибор и отключить питание, только если это безопасно и не нужно подходить. Не возвращайтесь ради отключения."
+      },
+      "support": [
+        {
+          "source": "signs",
+          "passage": "What Are Warning Signs of an Lithium-Ion Battery Fire?"
+        },
+        {
+          "source": "lithium",
+          "passage": "Spot the signs of a damaged battery"
+        },
+        {
+          "source": "nsw",
+          "passage": "If overheating"
+        },
+        {
+          "source": "lithium",
+          "passage": "What to do if a battery or device catches fire"
+        },
+        {
+          "source": "nsw",
+          "passage": "Warning signs"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "lithium",
+          "passage": "Charging a lithium-ion battery"
+        },
+        {
+          "source": "nsw",
+          "passage": "If on fire"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Smoke or flames now or recently",
+            "ru": "Есть или недавно были дым или пламя"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Other warning signs",
+            "ru": "Есть другие опасные признаки"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Only damage, slow or incomplete charging",
+            "ru": "Только повреждение, медленная или неполная зарядка"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Charging an undamaged battery",
+            "ru": "Как заряжать исправный аккумулятор"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the battery is or was smoking or burning, avoid toxic smoke and vapours. Get everyone out by a safe exit. Close doors if safe.\nIf trapped, gather everyone in the safest room away from the fire. Shut the door, call for rescue now and block the gap below with cloth.\nOutside, stay out. Call the emergency number even if smoke and flames have stopped. The battery can reignite.\nGet urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
+        "ru": "Если аккумулятор дымит, горит или уже погас, избегайте ядовитого дыма и паров. Выведите всех безопасным путём. Если безопасно, закройте за собой двери.\nЕсли выход отрезан, соберитесь в самой безопасной комнате подальше от огня. Закройте дверь, сразу вызывайте спасателей и заложите щель под дверью тканью.\nВыйдя, не возвращайтесь. Звоните в экстренную службу, даже если дыма и огня уже нет. Аккумулятор может вспыхнуть снова.\nСрочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или разлетающихся осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "What to do if a battery or device catches fire"
+        },
+        {
+          "source": "nsw",
+          "passage": "If on fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "nsw",
+          "passage": "If overheating"
+        }
+      ],
+      "end": true,
+      "links": [
+        "battery-fire",
+        "trapped-by-fire",
+        "burns",
+        "smoke-inhalation"
+      ],
+      "timer": "cooling"
+    },
+    {
+      "text": {
+        "en": "For other warning signs, avoid fumes. Leave and call the emergency number. Do not return to disconnect power. Never use or charge the device again.\nGet urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
+        "ru": "При других опасных признаках избегайте паров. Уходите и звоните в экстренную службу. Не возвращайтесь, чтобы отключить питание. Больше не используйте и не заряжайте устройство.\nСрочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или разлетающихся осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
+      },
+      "support": [
+        {
+          "source": "signs",
+          "passage": "What Are Warning Signs of an Lithium-Ion Battery Fire?"
+        },
+        {
+          "source": "nsw",
+          "passage": "If on fire"
+        },
+        {
+          "source": "nsw",
+          "passage": "If overheating"
+        },
+        {
+          "source": "lithium",
+          "passage": "Spot the signs of a damaged battery"
+        },
+        {
+          "source": "nsw",
+          "passage": "Warning signs"
+        }
+      ],
+      "end": true,
+      "links": [
+        "battery-fire",
+        "burns",
+        "smoke-inhalation"
+      ],
+      "timer": "cooling"
+    },
+    {
+      "text": {
+        "en": "If there was smoke or fire, stay away and call the emergency number now.\nOtherwise, if the battery may be damaged, takes longer to charge or does not charge fully, stop using and charging it. Never touch a swollen or ruptured device or battery. It can catch fire without warning.\nKeep it out of household waste. Ask the local recycling service how to dispose of it safely before taking it anywhere.",
+        "ru": "Если были дым или огонь, не подходите и сразу звоните в экстренную службу.\nЕсли дыма и огня не было, но аккумулятор мог повредиться, заряжается дольше или не до конца, не используйте и не заряжайте его.\nНе трогайте прибор или аккумулятор, если он вздулся или лопнул. Он может внезапно загореться.\nНе выбрасывайте его с бытовым мусором. Прежде чем куда-либо везти его, узнайте в местной службе утилизации, как безопасно его сдать."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "Spot the signs of a damaged battery"
+        },
+        {
+          "source": "lithium",
+          "passage": "How and where to recycle batteries"
+        },
+        {
+          "source": "lithium",
+          "passage": "How can you tell when a lithium-ion battery is damaged?"
+        },
+        {
+          "source": "nsw",
+          "passage": "Warning signs"
+        },
+        {
+          "source": "nsw",
+          "passage": "If overheating"
+        },
+        {
+          "source": "nsw",
+          "passage": "If on fire"
+        }
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "For an undamaged battery, use the manufacturer-approved charger. Follow the manufacturer’s charging times and unplug when fully charged.\nNever charge while asleep, away from home, on an escape route or near anything that can burn. Leave the device, battery and charger uncovered.",
+        "ru": "Исправный аккумулятор заряжайте только устройством, одобренным производителем. Соблюдайте указанное им время зарядки. При полном заряде отключите зарядное устройство от сети.\nНе заряжайте во сне, в своё отсутствие, на путях эвакуации или рядом с горючими предметами. Не накрывайте прибор, аккумулятор и зарядное устройство."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "Charging a lithium-ion battery"
+        },
+        {
+          "source": "lithium",
+          "passage": "Storing a lithium-ion battery"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

@@ -149,6 +149,7 @@ import UIKit
                             .stoveService, .ashLid,
                             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot,
                             .wildfireDrill, .buriedHeat, .wetRubble,
+                            .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
                             .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch,
                             .wasteLayers, .airAfterSpill,
                             .innerShelter, .coverThenMove, .dustyCoat, .washAfterDust, .shelterWait,
@@ -222,7 +223,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 81)
+        #expect(home.count == 89)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -259,7 +260,19 @@ import UIKit
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
-            ("home-fire", [(.doorBackCheck, 3)])
+            ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
+            ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),
+            ("trapped-by-fire", [(.sealDoor, 2), (.windowSignal, 3)]),
+            ("cooking-fire", [(.panExit, 1)]),
+            ("oven-fire", [(.ovenClosed, 1)]),
+            ("battery-fire", [(.packExit, 1)]),
+            ("vehicle-fire", [(.vehicleExit, 1)]),
+            ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
+            ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
+            ("wildfire-smoke", [(.smokeRoom, 2), (.chestToBack, 3), (.recirculation, 4)]),
+            ("wildfire-trapped", [(.wildfireLights, 2)]),
+            ("wildfire-preparation", [(.wildfireDrill, 1), (.clearLot, 2)]),
+            ("after-fire", [(.buriedHeat, 1), (.wetRubble, 3)])
         ]
         for (guide, steps) in restored {
             for (scene, step) in steps {
@@ -272,14 +285,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 267)
+        #expect(additional.count == 275)
         // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
         let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
         if !hiddenStudies.isEmpty {
             Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
         }
-        // All steps of the 45th guide, after-sexual-assault, keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 44)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 54)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

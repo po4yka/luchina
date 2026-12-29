@@ -1,5 +1,5 @@
 {
-  "content": "dfe340fbb39c8bc6",
+  "content": "b1cdd893e758725d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -313,6 +313,70 @@
         {
           "text": "Step 5, 8, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4b80c4e3f001a0f1",
+      "findings": [
+        {
+          "text": "Step 1: The scope and opening instruction refer generically to devices or batteries, although lithium L74–79 and NSW address lithium-ion batteries. Explicitly limit the scope and opening instruction to lithium-ion devices or batteries to prevent application to unsupported battery types.",
+          "resolution": "The scope and step 1 now specify a lithium-ion battery or a device with one. This matches the scope of the Scottish and NSW guidance."
+        },
+        {
+          "text": "Step 2: The branch ends without immediate burn cooling. NSW L19 specifies cool running water for 20 minutes and emergency care for burns larger than a 20-cent piece. Add cooling and the emergency-care threshold.",
+          "resolution": "Step 2 adds immediate cooling and the 20-minute timer from Fire and Rescue NSW. It calls emergency services for every incident and reports any burn. This covers the NSW emergency threshold without requiring readers worldwide to know the size of an Australian coin or wait to measure the burn."
+        },
+        {
+          "text": "Step 2 (Russian): The translation limits smoke and vapour exposure to confirmed inhalation and debris exposure to being struck. NSW L19 and the English text cover anyone exposed. Restore the broader exposure criterion to avoid withholding urgent assessment.",
+          "resolution": "Step 2 now uses exposure in both languages for all five hazards in the NSW guidance. It does not require proof of inhalation or a direct impact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c94c9d0e5084f15",
+      "findings": [
+        {
+          "text": "Step 1 omits precautions for escaping through smoke or past a dangerous door. Fire Kills L53–67 and Ready.gov advise crawling low, using stairs instead of lifts and avoiding hot or smoke-leaking doors. Add these precautions.",
+          "resolution": "Step 1 now covers low escape below smoke, stairs, and leaving a warm or smoke-leaking door closed. See Fire Kills, Escape, and Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3 ends without medical instructions for trapped people exposed to battery chemicals, smoke, flames or debris. NSW L19 requires urgent medical assistance and immediate 20-minute burn cooling. Tell callers to report exposures and burns, seek urgent medical help and cool burns when safe.",
+          "resolution": "Step 3 now includes medical help for all NSW exposure routes in the rescue call. It has the same immediate burn cooling instruction and timer as step 2, conditional on safety. See Fire and Rescue NSW, If on fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e766ecc5ffb91d2f",
+      "findings": [
+        {
+          "text": "Step 1: The spoken scope is repeated before the evacuation instructions, and the emergency call for trapped occupants comes after the entire escape sequence. Fire and Rescue NSW L17–18 and Scottish Fire and Rescue L117 require prompt evacuation and calling. Remove the repeated condition and move the trapped-person call instruction earlier.",
+          "resolution": "The lithium-ion condition remains in the scope shown and read before step 1. The instruction now starts with immediate evacuation and the call from safety or at once if trapped. See Fire and Rescue NSW, If on fire, and Scottish Fire and Rescue Service, If you are trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dfa83032ffa2af96",
+      "findings": [
+        {
+          "text": "Step 1 scope, especially in Russian, can exclude a battery that has stopped smoking or burning. Explicitly include recent smoke or flames and require an emergency call even if they have stopped, before the branch choices, because the battery can reignite (nsw L43).",
+          "resolution": "The scope now includes recent smoke or flames. The opening instruction requires an emergency call even after these signs disappear and explains the possibility of reignition. See Fire and Rescue NSW, If overheating."
         }
       ]
     }

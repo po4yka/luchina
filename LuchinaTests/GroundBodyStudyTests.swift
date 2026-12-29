@@ -16,7 +16,7 @@ import Testing
         parts.filter { $0.size == size }.map(\.center)
     }
 
-    @Test(arguments: [VisualScene.aftershockHold, .faceCoverDrop, .coveredRoll, .quakeDrop, .tableGrip,
+    @Test(arguments: [VisualScene.aftershockHold, .faceCoverDrop, .coveredRoll, .stopDropRoll, .quakeDrop, .tableGrip,
                       .smokeCrawl, .soleShuffle, .sillJump, .landingShuffle, .restAfterFall, .rollToSupport,
                       .riseToSeat, .householdDrill])
     func theUpperAndLowerLinksKeepTheirLengths(_ scene: VisualScene) throws {

@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, 102 of the 185 linked models had a current source. See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 186 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, 110 of the 187 linked models had a current source. See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -9,16 +9,16 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 | [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 | 0 |
 | Total | 145 | 12 | 18 | 31 | 55 | 29 |
 
-### Additional storyboards
+### Current coverage
 
-| Family | New steps | All steps | Linked models | Available in Debug |
-| --- | ---: | ---: | ---: | ---: |
-| Hands and objects | 6 | 43 | 43 | 20 |
-| Body position and movement | 23 | 85 | 84 | 45 |
-| People together | 14 | 60 | 58 | 37 |
-| Total | 43 | 188 | 185 | 102 |
+| Family | Steps | Linked models | Available in Debug |
+| --- | ---: | ---: | ---: |
+| Hands and objects | 43 | 43 | 21 |
+| Body position and movement | 83 | 86 | 51 |
+| People together | 60 | 58 | 38 |
+| Total | 186 | 187 | 110 |
 
-Three storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The call in `fell-through-ice/2` and the roll in `home-fire/8` need separate checks.
+Two storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The call in `fell-through-ice/2` needs a separate check. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
 The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 
@@ -38,6 +38,7 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 - **check** says what to inspect and which result the model must leave open.
 - **content** identifies the source. Review the whole sequence when it changes.
 - **scene** identifies the Debug model for that step. A null value means that the step has no model.
+- **details** optionally lists additional views of a movement. Each view must match the same guide and step as the primary study.
 
 ## Inspect a model
 
@@ -131,7 +132,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
 | contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
 | evacuation-plan/8 | Follow the helpers to the child, the older person and the person with a walking aid. | The model shows assigned positions. No lifting. |
-| cook-without-power/4 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to a pan fire. The model stops before any response. |
+| cook-without-power/5 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to a pan fire. The model stops before any response. |
 | pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
 
 The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
@@ -154,10 +155,10 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | earthquake/3 | Moving with the table | Check the hand against the table leg as the trunk shifts over the knees. |
 | after-earthquake/4 | A second tremor | Follow the grip through both shifts. The other arm covers the neck. |
 | earthquake-prepare/3 | Rehearsal in pairs | Compare the timing of two adults. Each holds a separate table leg. |
-| home-fire/3 | Below the smoke (hidden) | The revised step combines movement and the door check. Only the door model has a current link. |
+| home-fire/3 | Below the smoke | Compare head height with the smoke boundary. The model cannot identify safe air. |
 | clothes-on-fire/1 | The last step | Follow the last foot to the ground and check the bend at the knee. |
-| clothes-on-fire/2 | Hands over the face | Follow the load from the feet to the pelvis and then to the back. The hands cover the face. |
-| clothes-on-fire/3 | Rolling from side to side | Track contact from the back to each side. The mark stays on the clothing. There is no count. |
+| clothes-on-fire/1 | Hands over the face | Follow the load from the feet to the pelvis and then to the back. The hands cover the face. |
+| clothes-on-fire/1 | Rolling from side to side | Track contact from the back to each side. The flame goes out. The example gives no fixed count. |
 | trapped-under-rubble/1 | A cloth in a small space | Check the cloth against the palm, mouth and nose under the slab. This view omits eye protection. |
 | trapped-under-rubble/3 | Within sight | Follow the marks over the visible arm and trunk. The model gives no result for hidden limbs. |
 | trapped-under-rubble/8 | Space above the head | Check elbow clearance under the slab. Both hands stay over the head during the last tremor. |
@@ -214,7 +215,7 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | poisoning/7 | First water contact | The stream reaches the eye before the guide symbol appears. The symbol has no effect on the water. |
 | eye-injury/1 | The open eye | Follow the stream between the lids. No pressure, duration or result is shown. |
 | eye-injury/5 | No rubbing | For dust only. Check that the hand stays clear of the eye. The example excludes chemicals. |
-| clothes-on-fire/6 | Water on the forearm | After the fire is out, check where water first reaches the forearm. The mark stays visible. |
+| clothes-on-fire/3 | Water on the forearm | After the fire is out, check where water first reaches the forearm. The mark stays visible. |
 | burns/1 | The loose cuff | Compare the loose cuff with the fixed patch. The forearm stays in the stream. No interval is shown. |
 | heatstroke/1 | Dry and damp skin | Compare the same area on both foreheads. Droplets appear in only one example. |
 | hot-weather/4 | A damp sleeve | Check the gap at the sleeve end. The water follows the cloth as the forearm turns. |
@@ -250,10 +251,10 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | Guide and step | Study | Switch | Contact or change to inspect |
 | --- | --- | --- | --- |
 | assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
-| home-fire/3 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
+| home-fire/2 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
 | toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
-| cook-without-power/5 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
 | infant-feeding/6 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 

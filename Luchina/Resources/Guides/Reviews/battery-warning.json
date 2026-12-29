@@ -1,0 +1,106 @@
+{
+  "content": "cb815cffb32e6d17",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4097d0eb7d751e5d",
+      "findings": [
+        {
+          "text": "Step 1: The warning list omits cracking or crackling sounds, casing discolouration and blistering. Signs L87 and NSW L27–30 identify these as warning signs. Include them so users do not select the damage-only branch.",
+          "resolution": "Step 1 now includes crackling, colour changes and blisters on the case. See New York State, Warning Signs, and Fire and Rescue NSW, Warning signs."
+        },
+        {
+          "text": "Steps 1 and 4: Slow or incomplete charging is omitted as a sign of damage. Lithium L65–72 requires stopping use and charging in this case. Explicitly direct these users to the damaged-battery precautions.",
+          "resolution": "The choice on step 1 and the stop-use and stop-charge rule on step 4 cover slow or incomplete charging. See Scottish Fire and Rescue Service, Spot the signs of a damaged battery."
+        },
+        {
+          "text": "Steps 1 and 3: The instruction to stop using the device omits switching it off, and power disconnection is limited to small overheating devices. Signs L93–97 advises switching off and unplugging for warning signs generally. Include safe power isolation where possible without approaching a hazardous device.",
+          "resolution": "Step 3 covers safe shutdown and power disconnection for all devices with warning signs but no fire or smoke. Step 1 prohibits approaching the device to unplug it. The New York advice is limited by NSW warnings about contact, fumes and a rapid fire."
+        },
+        {
+          "text": "Step 2: The trapped branch omits moving everyone to the safest room away from the fire and blocking smoke under the door. Escapeplan L80–83 specifies both. Add these precautions before the branch ends.",
+          "resolution": "Step 2 adds the safest room away from the fire, a closed door, the immediate rescue call and a cloth barrier at the bottom of the door. See Leicestershire, If you can’t get out."
+        },
+        {
+          "text": "Steps 2 and 3: The guide omits urgent medical help after exposure to electrolyte, debris, smoke, vapours or flames and immediate burn cooling. NSW L19 requires urgent assistance and 20 minutes of cool running water for burns. Include these actions in the relevant branches.",
+          "resolution": "Steps 2 and 3 now cover all the NSW exposure routes and immediate cooling in safety. Both have a 20-minute timer. Neither asks the reader to stay near a battery for first aid."
+        },
+        {
+          "text": "Step 5: The damaged-battery branch advances directly to charging instructions for undamaged batteries, outside the stated scope. Lithium L138 prohibits charging a suspected damaged battery. End step 4 and separate preventive charging advice.",
+          "resolution": "Step 4 ends after the disposal instructions. Only the separate choice for an undamaged battery on step 1 opens step 5. The scope now covers charging as well as damage. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc3e5c2f3ada9914",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 give inconsistent timing for disconnecting power. Step 1 directs users to leave before step 3 suggests switching off and disconnecting, potentially prompting a return. New York L93–98 and NSW L34–38 support safe disconnection before leaving. Put that conditional action in step 1 and prohibit returning to disconnect.",
+          "resolution": "Step 1 permits shutdown and disconnection only before leaving, without smoke or fire, only if safe and without approaching the device. Steps 1 and 3 prohibit a return. This applies the New York warning sequence with the NSW safety limit."
+        },
+        {
+          "text": "Steps 1 and 4 omit the explicit prohibition on touching swollen or ruptured batteries with bare hands, including during disposal. NSW L31 identifies severe chemical and thermal burn risks. Add the warning before any handling or transport.",
+          "resolution": "Steps 1 and 4 prohibit touching a swollen or ruptured battery. This includes bare hands and avoids suggesting that gloves make a hazardous battery safe to handle. See Fire and Rescue NSW, Warning signs."
+        },
+        {
+          "text": "Steps 1 and 2 omit an explicit warning to avoid inhaling battery smoke and vapours on the fire branch. NSW L17 identifies them as highly toxic and flammable. Add the warning before evacuation.",
+          "resolution": "Both smoke and fire instructions now warn about fumes before directing people out. Step 2 names toxic smoke and vapours as in Fire and Rescue NSW, If on fire."
+        },
+        {
+          "text": "Step 5 says to keep exits clear but does not prohibit charging along escape routes, where a fire could block evacuation. Scottish Fire and Rescue L93 and L101 explicitly prohibit charging there. Add that restriction.",
+          "resolution": "Step 5 explicitly excludes charging on escape routes. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        },
+        {
+          "text": "Step 5 omits charging-time limits and disconnection when fully charged. Scottish Fire and Rescue L91–103 warns against overcharging and requires following manufacturer instructions and unplugging after charging. Add these safeguards.",
+          "resolution": "Step 5 now requires the manufacturer’s charging times and disconnection at full charge. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        },
+        {
+          "text": "Step 5 prohibits covering only the device. Scottish Fire and Rescue L96 also warns against covering the charger or battery because of overheating and fire risk. Include all three.",
+          "resolution": "Step 5 now says to keep the device, battery and charger uncovered. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5a7932a6fc9fc83",
+      "findings": [
+        {
+          "text": "Steps 1–4: A battery that has stopped smoking or burning can be classified as merely damaged and routed to recycling advice without an emergency call. Fire and Rescue NSW L43 warns of reignition. Include recent smoke or flames in the fire choice and emergency instructions.",
+          "resolution": "Step 1 and its first choice now include recent smoke or flames. Step 2 repeats the call after the visible signs stop. Step 4 puts the same emergency exception before disposal. See Fire and Rescue NSW, If overheating, on reignition."
+        },
+        {
+          "text": "Steps 1 and 3: For fumes without visible smoke or flames, the warning to avoid inhalation comes only after the switch-off instructions and branch selection. Fire and Rescue NSW L17 and L38 identify toxic inhalation risk. Put fume avoidance before any attempt to disconnect power.",
+          "resolution": "Step 1 begins with avoiding smoke and fumes. Shutdown is conditional on no smoke or fire and on safe access without approaching the device. Step 3 keeps the warning against returning. See Fire and Rescue NSW, If on fire and If overheating."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "16bdf69d9c21a1a6",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 omit swollen or ruptured devices from the no-touch warning. Users could handle a damaged casing and sustain chemical or thermal burns. Include both devices and batteries (nsw L31).",
+          "resolution": "Steps 1 and 4 now prohibit touching a swollen or ruptured device as well as the battery, including before disposal. See Fire and Rescue NSW, Warning signs."
+        },
+        {
+          "text": "Step 1 buries the instruction to leave and call for non-fire warning signs after a long symptom list and power-disconnection instructions. Put evacuation and calling prominently before optional disconnection, given the risk of rapid violent failure (nsw L22, signs L93–98).",
+          "resolution": "Step 1 puts leaving and calling before the warning-sign list and optional shutdown. It prohibits any delay or return to unplug the device. The advice applies the rapid-failure warning from Fire and Rescue NSW and the New York shutdown sequence only when disconnection is safe before leaving."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

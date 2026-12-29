@@ -1,20 +1,29 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "cooking-fire",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "frying.pan.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
     "kitchen": {
       "title": "Kitchen safety",
       "publisher": "West Sussex Fire and Rescue Service",
       "url": "https://www.westsussex.gov.uk/fire-emergencies-and-crime/west-sussex-fire-and-rescue-service/home-fire-safety/kitchen-safety",
       "region": "GB",
       "published": "2025-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "escape": {
@@ -23,35 +32,17 @@
       "url": "https://firekills.campaign.gov.uk/escape/",
       "region": "GB",
       "published": "2026-03-25",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "pan": {
-      "title": "Cooking Fire Safety",
-      "publisher": "US Fire Administration",
-      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
-      "region": "US",
-      "published": "2026-09-28",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "homefire": {
-      "title": "Fire safety in the home",
-      "publisher": "UK Home Office",
-      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
       "region": "GB",
-      "published": "2022-05-25",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "burns": {
-      "title": "Burns and scalds",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
-      "region": "GB",
-      "published": "2026-03-31",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "fires": {
       "title": "Home Fires",
@@ -59,84 +50,55 @@
       "url": "https://www.ready.gov/home-fires",
       "region": "US",
       "published": "2026-12-15",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fryer": {
+      "title": "Cooking safety",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/cooking-safety.html",
+      "region": "CA",
+      "published": "2012-11-20",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Kitchen fire",
-    "ru": "Пожар на кухне"
+    "en": "Pan or cooking oil fire",
+    "ru": "Горит масло или посуда на плите"
   },
   "scope": {
-    "en": "For burning oil, a burning pan or a burning electrical appliance. If the fire is not very small or you are not sure, leave at once.",
-    "ru": "Когда горит масло, сковорода, кастрюля или электроприбор. Если огонь не совсем маленький или вы сомневаетесь, сразу уходите."
+    "en": "For a pan or pot fire, or burning oil in a deep fryer.",
+    "ru": "Когда горит посуда на плите или масло во фритюрнице."
   },
   "terms": {
-    "en": "kitchen fire oil fat pan stove cooker frying appliance grease toaster microwave",
-    "ru": "пожар на кухне горит масло жир сковорода плита фритюр прибор тостер микроволновка"
+    "en": "kitchen fire cooking grease oil fat pot pan saucepan fryer frying stove cooker hob flames",
+    "ru": "пожар на кухне вспыхнуло горит масло жир сковорода сковородка кастрюля плита фритюрница фритюр огонь вода"
   },
   "steps": [
     {
       "text": {
-        "en": "Never put water on the fire. Get everyone else out and tell them to call the emergency number: leaving is safest. Stay only if the fire is very small and your way out is clear, and you either have a cover for the pan at hand or can safely cut the power. If you are not sure, leave too.",
-        "ru": "Не лейте на огонь воду. Выведите остальных, пусть звонят в экстренную службу: уйти безопаснее. Оставайтесь, только если огонь совсем маленький, выход свободен, а накрыть посуду есть чем или прибор можно безопасно отключить. Если сомневаетесь, уходите."
-      },
-      "support": [
-        {
-          "source": "escape",
-          "passage": "If you discover a fire:"
-        },
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        },
-        {
-          "source": "homefire",
-          "passage": "What to do if a pan catches fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When you leave, close the doors and do not collect things. Then use the card “Fire at home”. If you cannot get out, use the card “Trapped by a fire”.",
-        "ru": "Уходя, закрывайте двери и не берите вещи. Затем действуйте по карточке «Пожар дома». Если выйти нельзя, действуйте по карточке «Пожар отрезал выход»."
-      },
-      "support": [
-        {
-          "source": "escape",
-          "passage": "If you discover a fire:"
-        },
-        {
-          "source": "escape",
-          "passage": "If you can’t escape:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Once outside, call the emergency number yourself. Keep away from the building and do not go back for anything. Tell the firefighters at once if someone is missing.",
-        "ru": "На улице сами звоните в экстренную службу. Отойдите от здания и не возвращайтесь. Если кого-то не хватает, сразу скажите пожарным."
-      },
-      "support": [
-        {
-          "source": "escape",
-          "passage": "If you discover a fire:"
-        },
-        {
-          "source": "escape",
-          "passage": "Never go back inside"
-        },
-        {
-          "source": "escape",
-          "passage": "After you’ve escaped"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Never put water on a burning pan: burning oil makes a fireball. Do not use a fire extinguisher on a pan of oil: it can spread the fire.",
-        "ru": "Никогда не лейте воду на горящую сковороду или кастрюлю: на горящем масле вспыхнет огненный шар. Не тушите масло огнетушителем: струя может разнести огонь."
+        "en": "Never use water or move the pan. Shout “Fire!” Leave now. For a pan on the hob only, turn off the heat if safe without delay or reaching over the pan. Call the emergency number outside or now if trapped. Do not fight the fire. Crawl low under smoke. If a door is warm or leaks smoke, keep it shut and try another exit. Use stairs, never lifts. Close doors behind you. Leave and report anyone you cannot reach safely.",
+        "ru": "Не лейте воду. Не двигайте посуду. Крикните «Пожар!» Сразу выходите. Если горит посуда на плите, выключите конфорку только без риска и задержки. Не тянитесь над посудой. Звоните в экстренную службу с улицы, а если путь отрезан — сразу. Не тушите сами. В дыму ползите низко. Если дверь тёплая или из щелей идёт дым, не открывайте её. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери. До человека не добраться без риска — выходите и сообщите, где он."
       },
       "support": [
         {
@@ -145,107 +107,87 @@
         },
         {
           "source": "kitchen",
-          "passage": "If a pan catches fire:"
+          "passage": "If you have a chip pan fire"
         },
         {
           "source": "kitchen",
-          "passage": "If you have a chip pan fire:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not move the pan: it can be extremely hot. Turn off the heat only if this is safe. Never lean over the pan.",
-        "ru": "Не двигайте посуду: она очень горячая. Выключайте нагрев, только если это безопасно. Не наклоняйтесь над ней."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "If a pan catches fire:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Cover the pan with a fire blanket, lid or baking sheet only if the fire is very small and your way out is clear. Do not go to search for a cover.",
-        "ru": "Накрывайте посуду противопожарным полотном, крышкой или противнем, только если огонь совсем маленький, а выход свободен. Не уходите искать, чем накрыть."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "If a pan catches fire:"
-        },
-        {
-          "source": "pan",
-          "passage": "Messages to share"
+          "passage": "If a pan catches fire"
         },
         {
           "source": "escape",
-          "passage": "If you discover a fire:"
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "fryer",
+          "passage": "What to do in the event of a fire"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Identify escape routes and If you’re escaping through smoke"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
         }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "At a closed door",
+            "ru": "Перед закрытой дверью"
+          },
+          "step": 4
+        }
+      ],
+      "links": [
+        "clothes-on-fire",
+        "oven-fire",
+        "electrical-fire"
       ]
     },
     {
       "text": {
-        "en": "If the fire grows or does not go out at once, leave now, close the door and call the emergency number from outside.",
-        "ru": "Если огонь растёт или не гаснет сразу, уходите, закройте дверь и звоните в экстренную службу с улицы."
+        "en": "Once outside, call the emergency number if you have not called. Say who is trapped and where. Stay out. Meet away from the building. Count everyone. Tell firefighters at once who is missing, where they may be and if pets are inside. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "С улицы позвоните в экстренную службу, если ещё не звонили. Скажите, кто внутри и где. Не возвращайтесь. Соберитесь подальше от здания. Пересчитайте людей. Сразу скажите пожарным, кого не хватает, где эти люди могут быть и остались ли внутри животные. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
       },
       "support": [
         {
           "source": "escape",
-          "passage": "If you discover a fire:"
+          "passage": "If you discover a fire"
         },
         {
           "source": "escape",
           "passage": "Never go back inside"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When the fire is out, leave the cover on and do not move the pan until it is completely cold. If you are not sure that someone has called the emergency number, go outside and call.",
-        "ru": "Когда огонь погас, не снимайте то, чем накрыли, и не двигайте посуду, пока всё полностью не остынет. Если вы не уверены, что пожарных вызвали, выйдите и позвоните."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "If a pan catches fire:"
-        },
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Never put water on an electrical fire. Unplug the appliance or switch off at the fuse box only if the fire is very small, your way out is clear and it is safe. If the fire does not stop at once, leave. Even if it stops, go outside and call the emergency number.",
-        "ru": "Не тушите электроприбор водой. Выньте вилку или отключите электричество в щитке, только если огонь совсем маленький, выход свободен и это безопасно. Если огонь не погас сразу, уходите. Даже если он погас, выйдите и позвоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "If you have an electrical fire in the kitchen:"
-        },
-        {
-          "source": "escape",
-          "passage": "If you discover a fire:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If your clothes catch fire, do not run: drop, cover your face and roll. Then use the card “Clothes on fire”. For a burn or scald, use the card “Burns and scalds”. Anyone affected by smoke needs medical help.",
-        "ru": "Если загорелась одежда, не бегите: лягте, закройте лицо и перекатывайтесь. Затем действуйте по карточке «Горит одежда». При ожоге действуйте по карточке «Ожоги». Всем, кто пострадал от дыма, нужна медицинская помощь."
-      },
-      "support": [
-        {
-          "source": "homefire",
-          "passage": "What to do if your clothes catch fire"
-        },
-        {
-          "source": "burns",
-          "passage": "What to do if you have a burn or scald"
         },
         {
           "source": "escape",
@@ -254,7 +196,80 @@
         {
           "source": "fires",
           "passage": "During a Fire"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
         }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out safely, gather in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Say where you are trapped. Block door gaps and vents with cloth. Signal from the window. Do not jump. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы и что выход отрезан. Закройте тканью щели у двери и вентиляционные отверстия. Подайте сигнал из окна. Не прыгайте. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Before opening an exit-route door, check it and its handle with the back of your hand. Warm or leaking smoke? Keep it shut. Try another exit. Otherwise open slowly, ready to shut it immediately. Outside, call the emergency number and stay out. Count everyone and tell firefighters at once who is missing and where they may be. If trapped, shelter in a room away from fire. Shut the door. Call now and give your location. Block gaps and vents. Signal at the window. Never jump. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "Перед открытием двери на пути к выходу проверьте её и ручку тыльной стороной кисти. Тепло или дым из щелей? Не открывайте. Ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. С улицы звоните в экстренную службу. Не возвращайтесь. Пересчитайте всех и сразу скажите пожарным, кого не хватает и где эти люди могут быть. Если путь отрезан, укройтесь в комнате вдали от огня. Закройте дверь. Сразу вызовите помощь и назовите точное место. Закройте щели и вентиляцию. Подайте знак у окна. Не прыгайте. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, If you can’t escape and Never go back inside"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
       ]
     }
   ]

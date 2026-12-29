@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "vehicle-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "uscar": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "road": {
+      "title": "Fire Safety on the Road",
+      "publisher": "Township of Zorra Fire and Emergency Services",
+      "url": "https://www.zorra.ca/media/1l1nwjl4/zorra-now-spring-2024-web_revised.pdf#page=4",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "metres": {
+      "amount": 30,
+      "unit": "metre",
+      "source": "road",
+      "quote": "stay at least 30 metres (100 feet away)"
+    },
+    "distance": {
+      "amount": 100,
+      "unit": "foot",
+      "source": "uscar",
+      "quote": "Move everyone at least 100 feet from the burning vehicle"
+    }
+  },
+  "title": {
+    "en": "Vehicle on fire",
+    "ru": "Горит автомобиль"
+  },
+  "scope": {
+    "en": "When the vehicle itself is on fire.",
+    "ru": "Когда горит сама машина."
+  },
+  "terms": {
+    "en": "car vehicle van truck caught fire engine flames smoke under hood bonnet trunk boot moving driving pull over passenger",
+    "ru": "горит машина автомобиль авто загорелся двигатель дым из-под капота огонь в салоне багажник автобус грузовик пассажиры на ходу"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the vehicle catches fire, signal and pull over if you can do so quickly and safely. Stop as soon as it is safe and switch off the engine. Get everyone out now. Keep everyone at least {metres} metres ({distance} feet) away and well clear of traffic. Call the emergency number. Do not open the hood or trunk, fight the fire or go back.",
+        "ru": "Если машина загорелась и можно быстро и безопасно съехать на обочину, включите поворотник и съезжайте. Остановитесь, как только это безопасно, и заглушите двигатель. Сразу выведите всех. Все отойдите от машины минимум на {metres} метров ({distance} футов). Держитесь на этом расстоянии или дальше, вдали от проезжей части. Звоните в экстренную службу. Не открывайте капот и багажник. Не тушите огонь и не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "road",
+          "passage": "Fire Safety on the Road, steps one to four"
+        }
+      ],
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ]
+    }
+  ]
+}

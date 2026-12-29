@@ -46,15 +46,18 @@
   },
   "cook-without-power": {
     "version": 1,
-    "content": "0e6f6e213291ce2c",
+    "content": "20c6d4d932190dcd",
     "steps": [
-      ["supplies", "The tray compares a meal that needs no cooking with factory canned food served cold. The cooker remains off.", "Compare the two meals and identify which items can stay on the tray without a heat source."],
-      ["terrain", "A plan view compares outdoor grill and camp stove positions against the minimum window clearance on the card. Homes, vehicles, garages, sheds and tents stay blocked.", "View the distance from above and check that moving an appliance inside a shed still blocks use."],
-      ["equipment", "The view circles an outdoor cartridge change and shows the separation from flames and sparks.", "Rotate around the exchange area and locate both ignition hazards outside it."],
-      ["pair", "An adult stays beside the flame with a lid near the pan. Children remain away. A pan fire brings up the kitchen fire guide.", "Pause at the pan and check the adult's position, lid location and separation from the children before switching to the fire branch."],
-      ["hand", "The label lifts from a can before the wash, disinfection and opening stages reveal the heat control.", "Scrub back from heating and verify that the lid is already open and the label, wash and disinfection stages came first."],
-      ["decision", "Only meat, fish and eggs kept within the cold storage limit on the card move to full cooking. Uncertain storage opens the power cut card.", "Compare a complete cold storage record with a gap. Check that only the verified branch reaches the cooking view."],
-      ["terrain", "Headache, dizziness or nausea near a flame each trigger the same route outdoors to fresh air and the carbon monoxide guide.", "Select a symptom near the flame and trace the person outdoors before the carbon monoxide guide appears."]
+      ["decision", "A meal needs neither heat nor refrigeration.", "Text first. Check that cold canned food must meet all storage and packaging conditions."],
+      ["decision", "The package or food shows damage.", "Text first. Identify the separate advice for food that may have touched floodwater."],
+      ["decision", "Outdoor cooking site and ventilation.", "Text first. Use the distances in the guide and reject enclosed spaces."],
+      ["decision", "Grill placement and fuel changes.", "Text first. Check clearances from walls, branches and roof edges."],
+      ["pair", "An adult watches a pan with the child outside the cooking area.", "Check the adult’s position and the child’s distance in both views."],
+      ["decision", "A pan catches fire during a power outage.", "Text first. Check that the exit takes priority. The pan stays in place and no water is used."],
+      ["hand", "The label comes off the can before cleaning and opening.", "Check that the lid is open before any heat. Use the guide for cleaning quantities."],
+      ["decision", "A refrigerator loses power.", "Text first. Check the time limit and how the presence of ice changes the decision."],
+      ["decision", "Meat, poultry, fish and eggs still need cooking.", "Text first. Check that the instruction covers each food group."],
+      ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."]
     ]
   },
   "earthquake-prepare": {
@@ -333,6 +336,26 @@
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+    ]
+  },
+  "home-fire-plan": {
+    "version": 1,
+    "content": "ecdec9c7d392a28b",
+    "steps": [
+      ["decision", "A household maps its exits before a fire.", "Text first. Check the alternatives against the building plan. A diagram cannot certify a local route."],
+      ["decision", "Alarm placement in sleeping areas and on each level.", "Text first. Check all locations and how linked alarms work together."],
+      ["decision", "Alarm test and accessible warnings.", "Text first. Check the interval and whether everyone can detect the signal."],
+      ["decision", "Personal evacuation support.", "Text first. Find the arrangement for each person who needs help."],
+      ["decision", "A household practises meeting outside.", "Text first. Check that the drill includes the signal, nighttime practice and the meeting place."]
+    ]
+  },
+  "wildfire-preparation": {
+    "version": 1,
+    "content": "f9b7836ae1c69503",
+    "steps": [
+      ["terrain", "The household and pet practise two routes to their meeting point.", "Compare the paths on both sides of the trees. Check that the destination is the same."],
+      ["terrain", "A scale starts at the wall. A noncombustible strip surrounds the house and plants remain farther out.", "Compare the first strip and the outer zone with the Canadian example. Trace the hose from the tap."],
+      ["decision", "Emergency alerts and backup power.", "Text first. Check the arrangements for the phone, radio and essential medical equipment."]
     ]
   }
 }

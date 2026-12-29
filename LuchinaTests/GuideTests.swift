@@ -238,7 +238,12 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
                          "altitude": 1000, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
     ("older-fall", ["move": 30]),
     ("home-fire", ["escape": 2]),
-    ("wildfire-smoke", ["mask": 95, "child": 2]),
+    ("wildfire-smoke", ["mask": 95, "child": 2, "merv": 13]),
+    ("smoke-inhalation", ["check": 10, "breaths": 5, "early": 24, "late": 36]),
+    ("battery-warning", ["cooling": 20]),
+    ("battery-fire", ["cooling": 20]),
+    ("wildfire-trapped", ["metres": 30, "distance": 100]),
+    ("home-fire-plan", ["battery": 9, "replace": 10]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
     ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1, "hot-f": 90, "hot": 32]),
@@ -280,7 +285,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100, "clear": 300]),
-    ("wildfire-near-home", ["mask": 95, "zone": 10]),
+    ("wildfire-near-home", [:]),
+    ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
+    ("after-fire", ["mask": 95]),
+    ("vehicle-fire", ["metres": 30, "distance": 100]),
+    ("clothes-on-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
     ("spiked-drink", ["watch": 24, "trace": 12]),
@@ -520,4 +529,83 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Suite struct FireGuideTests {
+    private func load(_ id: String) throws -> GuideDocument {
+        try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    }
+
+    @Test func everyRouteIsReachableAndHasASafeEnd() throws {
+        #expect(GuideTopics.fireIDs.count == 18)
+        for id in GuideTopics.fireIDs {
+            let document = try load(id)
+            #expect(document.format == 2 && document.medical, "\(id)")
+            for language in AppLanguage.guideLanguages {
+                let guide = Guide(document, language)
+                let scope = try #require(guide.scope)
+                #expect(guide.steps[0].spoken.hasPrefix(scope), "\(id)")
+                var visited = Set<Int>()
+                var queue = [OpenGuide(guide: guide)]
+                while let position = queue.popLast() {
+                    let origin = position.step
+                    guard visited.insert(origin).inserted else { continue }
+                    let step = guide.steps[origin]
+                    if step.end || !step.choices.isEmpty { #expect(!position.canAdvance) }
+                    var destinations = step.choices.compactMap(\.step)
+                    if position.canAdvance { destinations.append(origin + 1) }
+                    for target in destinations {
+                        var place = position
+                        place.advance(to: target)
+                        #expect(place.step == target && target > origin)
+                        queue.append(place)
+                        place.back()
+                        #expect(place == position)
+                    }
+                    for link in step.links + step.choices.compactMap(\.guide) {
+                        let destination = try load(link)
+                        #expect(destination.discreet != true && link != id)
+                    }
+                }
+                #expect(visited.count == guide.steps.count, "\(id)")
+            }
+        }
+    }
+
+    @Test func answersAlwaysStartBeforeTheFirstChoice() throws {
+        let app = AppLocale(language: .english, region: "GE")
+        let guide = try Guide(load("home-fire"), .english)
+        let passages = AnswerFinder.steps([guide], app)
+        #expect(passages.count == 1)
+        let first = try #require(passages.first)
+        guard case let .step(target, number) = first.target else {
+            Issue.record("Missing guide destination")
+            return
+        }
+        #expect(target.id == guide.id && number == 0)
+    }
+
+    @Test func aBranchCannotBecomeLinear() throws {
+        var file = try object("home-fire")
+        var steps = try #require(file["steps"] as? [[String: Any]])
+        func rejected() throws {
+            file["steps"] = steps
+            let data = try JSONSerialization.data(withJSONObject: file)
+            #expect(throws: (any Error).self) { try GuideDocument.load(data, id: "home-fire") }
+        }
+        file["format"] = 1
+        try rejected()
+        file["format"] = 2
+        var choices = try #require(steps[0]["choices"] as? [[String: Any]])
+        for bad in [0, 1, steps.count + 1] {
+            choices[0]["step"] = bad
+            steps[0]["choices"] = choices
+            try rejected()
+        }
+        steps[0]["choices"] = []
+        try rejected()
+        steps[0]["choices"] = nil
+        steps[0]["end"] = true
+        try rejected()
+    }
 }

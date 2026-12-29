@@ -1,5 +1,5 @@
 {
-  "content": "05df06769c203c96",
+  "content": "756c734f8ea0406f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 6, both, high: The card gives no cooling duration. Ready.gov specifies three to five minutes for a clothing fire, while the NHS specifies 20 minutes for burns. The sources disagree, and the card leaves the reader without a stopping point before moving to the next card. Card keeps NHS: \"Hold the burn or scald under cool running water for 20 minutes\". Ready.gov: \"Use cool water to treat the burn immediately for three to five minutes\". Kept 20 minutes, the same as the card \"Burns and scalds\".",
-          "resolution": null
+          "resolution": "Step 3 gives the NHS cooling time for a thermal burn with a timer, as in the burns guide. The fire service guidance for clothes on fire also gives this time. The shorter Ready.gov interval is no longer used for burn care."
         },
         {
           "text": "Step 6, both, low: The cross-reference to another app card is not in the source passages. Its availability, contents and ability to supply the omitted burn-care instructions cannot be verified from the supplied material.",
@@ -71,7 +71,7 @@
         },
         {
           "text": "Step 7, both, medium: The sources give different cooling durations. The card adopts the NHS duration of 20 minutes without acknowledging that Ready.gov specifically recommends three to five minutes for burns from burning clothes. Same decision as before: NHS 20 minutes, Ready.gov 3 to 5 minutes. The card keeps NHS.",
-          "resolution": null
+          "resolution": "Step 3 gives the NHS cooling time for a thermal burn with a timer, as in the burns guide. The fire service guidance for clothes on fire also gives this time. The shorter Ready.gov interval is no longer used for burn care."
         },
         {
           "text": "Step 1, 4, 6, 7, both, 2 medium, 3 low: Additions and order that do not change safety.",
@@ -116,7 +116,7 @@
         },
         {
           "text": "Step 5, both, high: The card gives no cooling duration and directs readers to the burns card only after cooling and calling. A reader could stop cooling too soon, and the supplied sources disagree on duration, with Ready.gov specifying 3–5 minutes and the NHS specifying 20 minutes. NHS 20 minutes against Ready.gov 3 to 5; the burns card holds 20, as before.",
-          "resolution": null
+          "resolution": "Step 3 gives the NHS cooling time for a thermal burn with a timer, as in the burns guide. The fire service guidance for clothes on fire also gives this time. The shorter Ready.gov interval is no longer used for burn care."
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: Running water and stuck clothing.",
@@ -138,6 +138,90 @@
         {
           "text": "Step 4, both, low: A reader who cannot get out is sent to 'Fire at home' instead of 'Trapped by a fire', which the other fire cards use. The reader must go through the escape steps of that card before reaching the trapped advice.",
           "resolution": "No change, left out on purpose. The card for a fire at home holds the way out and names the card for a blocked way out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b8279b69381c43de",
+      "findings": [
+        {
+          "text": "Steps 1–3: When another person can roll, the guide delays the emergency call until the flames are out. Cool L206 instructs calling the fire service when clothing catches fire. Have a bystander call immediately while extinguishing the flames.",
+          "resolution": "Step 1 asks a bystander to call the fire service immediately, without interrupting the person who must stop, drop and roll. Step 2 repeats the call for a helper. See Buckinghamshire, clothing fires."
+        },
+        {
+          "text": "Step 2: The safety warning comes after the instruction to approach and smother the flames. Fires requires leaving and reporting the location if the person is unreachable. Put the access check first and distinguish unreachable casualties from those who can be helped safely.",
+          "resolution": "Step 2 starts with unsafe access, evacuation and reporting the location. Only someone who can reach the person safely should smother the flames. The cooling choice requires safety and no flames. See Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3: Leaving stuck clothing in place omits removal of nearby loose clothing and jewellery. NHS L27 requires removing these while leaving anything stuck in place. Add both conditions.",
+          "resolution": "Step 3 now distinguishes loose clothes and jewellery near the burn from anything stuck to it. See NHS, What to do if you have a burn or scald."
+        },
+        {
+          "text": "Step 3: No cooling alternative is provided when running water is unavailable. NHS L26 permits cool bottled water or a wet towel. Include these options to avoid delaying cooling.",
+          "resolution": "Step 3 adds the two NHS alternatives if running water is unavailable. Cooling starts as soon as the flames are out and the scene is safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a059eed43a7b66ae",
+      "findings": [
+        {
+          "text": "Steps 1–3 rely on a bystander to call the fire service. A lone casualty or rescuer may delay calling until after the 20-minute cooling instruction. Buckinghamshire L206 and Home Office L302 support calling directly as soon as safe if nobody else can call, without waiting for cooling to finish.",
+          "resolution": "Steps 1 and 2 now tell a lone person to call as soon as safe. Step 3 puts the call and immediate cooling together before the duration, following Buckinghamshire, clothing fires, and Home Office, What to do if there is a fire."
+        },
+        {
+          "text": "Steps 1 and 3 allow a direct transition when flames are out but the person is still trapped. Step 3 assumes safety and gives no escape or rescue instructions. Add a blocked-exit route from step 1 and immediate rescue instructions supported by Home Office L303–309 and Ready.gov.",
+          "resolution": "The choice for cooling on steps 1 and 2 requires both safety and extinguished flames. Step 1 gives the blocked-exit action and opens a new internal step 4 with the shelter and call instructions from Home Office and Ready.gov. No external guide is needed."
+        },
+        {
+          "text": "Step 2 gives trapped users only door closure and a rescue call before an optional shortcut. Home Office L305–309 and Ready.gov also advise gathering in a safer room, blocking smoke entry, reporting the location and signalling for help. Include these actions in the step itself.",
+          "resolution": "Step 2 adds the room, location report, smoke barrier and window signal from Home Office, What to do if your escape is blocked, and Ready.gov, During a Fire. Step 4 also covers vents, jumping and cooling once safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2a6ce03f54c0fe82",
+      "findings": [
+        {
+          "text": "Steps 1–2: After extinguishing the flames, someone still inside a burning building with an available exit has no matching choice or explicit evacuation instruction. Home Office L294–302 requires prompt evacuation. Direct everyone to leave safely before starting burn care.",
+          "resolution": "Steps 1 and 2 send everyone out of a burning building by a safe route as soon as the clothing fire is out. This precedes the safe cooling choice. The blocked-exit route remains available. See Home Office, What to do if there is a fire."
+        },
+        {
+          "text": "Step 4: The trapped branch omits keeping the rest of the person warm during 20 minutes of cooling. Buckinghamshire Fire and Rescue L206 explicitly requires this. Include the warming instruction here.",
+          "resolution": "Step 4 now keeps the rest of the person warm during cooling, as in step 3 and Buckinghamshire Fire and Rescue, What should I do if my clothing catches fire?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7999a1c88112b840",
+      "findings": [
+        {
+          "text": "Step 1 delays instructions for helping someone unable to roll until after evacuation and calling instructions. Put the safe assisted-smothering action alongside stop, drop and roll so a bystander can act immediately (roll L175, homefire L321).",
+          "resolution": "The original step already gave the blanket option before calling, but the person who could not roll was ambiguous. Step 1 now explicitly covers both self-help and assisting another person, with the safety condition immediately after the rolling instructions. See USFA, If you cannot stop, drop and roll, and Home Office, What to do if your clothes catch fire."
+        },
+        {
+          "text": "Step 2 leaves a rescuer who escaped while the casualty is still burning without a matching choice. Add an explicit endpoint for staying outside and awaiting firefighters after reporting the casualty's location (fires, During a Fire).",
+          "resolution": "Step 2 adds a separate choice for the helper outside. Step 5 ends with staying out, reporting the person and their location and waiting away from the building. See Ready.gov, During a Fire, and Fire Kills, After you’ve escaped."
+        },
+        {
+          "text": "Step 3 requests an emergency call without explicitly requesting urgent medical assistance. The preceding call may have requested firefighters only. Tell callers to report burns and request urgent medical help (cool L206).",
+          "resolution": "Step 3 now asks the caller to report the burns and request urgent medical help, alongside immediate cooling. See Buckinghamshire Fire and Rescue, What should I do if my clothing catches fire?"
         }
       ]
     }

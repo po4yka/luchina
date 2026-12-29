@@ -126,7 +126,7 @@ final class AccessTests: XCTestCase {
             app.activate()
             XCTAssertTrue(app.secondStep.appears(timeout: 8))
         }
-        app.buttons["Previous step"].tap()
+        app.buttons["guide.previous"].tap()
         // The text of the first step can fill the screen above the timer.
         XCTAssertTrue(reveal(app.buttons["Stop the timer"], in: app).exists)
         attach(app, "Burns-timer")
