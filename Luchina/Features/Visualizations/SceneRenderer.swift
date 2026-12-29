@@ -705,6 +705,9 @@ extension VisualScene {
     private let surface: SceneLayer
     private let joints: SceneLayer?
     private var bodies: [SceneBody] = []
+    /// The time of the living details, and the updates that move it while the example is on screen.
+    private var clock: Float = 0
+    private var life: EventSubscription?
     private var shadows: [ModelEntity] = []
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
     private var colors: [SceneTint?] = []
@@ -764,6 +767,21 @@ extension VisualScene {
                                  side: scene.story?.mirror == true ? -1 : 1, people: !bodies.isEmpty) { content.add(light) }
         content.add(camera)
         content.add(model)
+        guard scene.story != nil else { return }
+        life = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+            MainActor.assumeIsolated { self?.live(Float(event.deltaTime)) }
+        }
+    }
+
+    /// The people move a little also in a pause. With Reduce Motion, each step is a still picture.
+    private func live(_ elapsed: Float) {
+        guard let story = scene.story, let progress else { return }
+        let still = UIAccessibility.isReduceMotionEnabled
+        guard !still || clock != 0 else { return }
+        clock = still ? 0 : clock + min(elapsed, 0.1)
+        for (body, person) in zip(bodies, story.stage(at: progress, clock: still ? nil : clock).people) {
+            body.pose(SceneDrawing.Figure(person))
+        }
     }
 
     /// The side is -1 when a story shows the mirror image of the people. The light then stays on the same side of them.
@@ -789,7 +807,7 @@ extension VisualScene {
     }
 
     func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, contrast: Bool, highlight: Bool,
-                alternate: Bool, showsJoints: Bool) {
+                alternate: Bool, showsJoints: Bool, clock: Float? = nil) {
         let diagram = showsJoints && joints != nil
         let switched = pose.showsJoints != diagram
         let changed = darkMode != dark || self.contrast != contrast
@@ -826,8 +844,11 @@ extension VisualScene {
                     colors[index] = tint
                 }
             }
+            // The same time of life in the new position, so that a pose does not jump back for one frame.
+            if let clock { self.clock = clock }
+            let alive = self.clock == 0 ? nil : scene.story?.stage(at: time, clock: self.clock).people.map { SceneDrawing.Figure($0) }
             for (index, (body, figure)) in zip(bodies, pose.people).enumerated() {
-                if moved || progress == nil { body.pose(figure) }
+                if moved || progress == nil { body.pose(alive?[index] ?? figure) }
                 if repaint {
                     let mark: SceneTint? = highlight ? (layout.actingPeople.contains(index) ? .amber : .porcelain) : nil
                     body.paint(figure.person, mark: mark) { tint in
@@ -868,6 +889,7 @@ extension VisualScene {
             ?? layout.framing(view, aspect: aspect)
         var view = view
         view.yaw += pose.focus?.turn ?? 0
+        view.elevation += pose.focus?.tilt ?? 0
         var lens = OrthographicCameraComponent()
         lens.scaleDirection = .vertical
         // RealityKit specifies the distance from the axis to the edge of the view.
