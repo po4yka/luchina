@@ -513,20 +513,6 @@
       ["terrain", "Overnight tents form a stepped profile after several days below the guide height. Flat pairs mark rest days. Water stays available and alcohol is excluded.", "Compare consecutive sleeping heights above the second threshold, ignoring daytime peaks. Find each rest interval and the initial low stay."]
     ]
   },
-  "camping-carbon-monoxide": {
-    "version": 1,
-    "content": "1951ab49cb7a924c",
-    "steps": [
-      ["home", "An alarm or an illness cue after present or recent combustion, a generator included, sends all occupants into fresh air. Nobody goes back in, even to turn the appliance off.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
-      ["communication", "Outside, the emergency call comes first. The carbon monoxide card and, without a signal, the card for distress signals follow.", "Text first. Remove the signal. Both cards must stay available and nobody goes back in to find a signal."],
-      ["communication", "Each urgent sign from the guide opens an emergency call example. Travel choices show another driver or an ambulance, followed by the carbon monoxide card.", "Choose weakness alone. Locate the emergency call and verify the affected person never takes the wheel."],
-      ["home", "Portable stoves, heaters, gas lamps and barbecues remain outside each enclosed space. An open flap, door or window changes the opening only.", "Open the largest flap and inspect the boundary. No portable appliance crosses it, even for brief heating."],
-      ["equipment", "A barbecue remains outdoors after cooking. A timeline continues past the last flame to show that gas release can persist for hours during cooling.", "Scrub beyond the meal. Check that neither an empty grill nor elapsed time produces an indoor storage cue."],
-      ["terrain", "The cook site stays level and clear of the tent entrance. A separate span shows the minimum gap between tents and caravans. The lit barbecue remains attended.", "Trace the illustrated exhaust away from the tent. Identify the endpoints of the spacing line and locate the awake observer."],
-      ["equipment", "Candles stay away and smoking is excluded inside. Cylinders and fuel remain outdoors. A closed gas supply precedes the outdoor cylinder change.", "Check the location and supply state before the change. No connector sequence is implied for a specific appliance."],
-      ["equipment", "Inside a caravan or boat, the alarm test has a separate audible response indicator. A missing response leaves the result unresolved.", "Switch the setting and remove the response. Distinguish a mounted alarm from one whose sound has been checked."]
-    ]
-  },
   "distress-signals": {
     "version": 1,
     "content": "3d0bf96437f3d6e6",
@@ -661,6 +647,15 @@
       ["decision", "An observation strip separates early and later rash windows in the guide after a bite. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the walk in a forest or grass is still reported to the doctor and that the rash can look like a bruise on darker skin."],
       ["body", "An inspection sequence separates clothing from skin, then reveals separate child and pet outlines.", "Inspect every layer without a pain marker. No scan declares a person or animal free of ticks."],
       ["supplies", "A trouser hem enters the sock opening. A light swatch makes a dark speck easier to see. A separate panel distinguishes clothing and skin from the cleared path. The label of the repellent decides where it is used.", "Inspect the overlap from the side and compare fabric contrast. No repellent amount, product recommendation or guarantee of protection appears."]
+    ]
+  },
+  "gas-appliance-fault": {
+    "version": 1,
+    "content": "78710a0a4de24491",
+    "steps": [
+      ["decision", "For a gas smell, an alarm or illness, leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["equipment", "The marker points to soot on the wall beside the flue. No control moves.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
+      ["decision", "For a suspected fault without signs of immediate danger, stop using the appliance.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   }
 }

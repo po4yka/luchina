@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "powerplug.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -41,7 +41,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "ndss": {
@@ -61,6 +61,15 @@
       "published": "2026-06-16",
       "checked": "2026-12-28",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -85,8 +94,8 @@
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     },
     "cold-low": {
       "amount": 2,
@@ -180,21 +189,17 @@
     },
     {
       "text": {
-        "en": "Run a generator only outdoors, {away} metres ({away-feet} feet) or more from buildings, windows, doors and attached garages, exhaust away from windows and doors. Never indoors, in a basement or in a garage, even with doors open: its carbon monoxide can kill. See the card “Use a generator safely”.",
-        "ru": "Генератор ставьте только на улице, не ближе {away} метров ({away-feet} футов) от зданий, окон, дверей и пристроенного гаража, выхлопом в сторону от окон и дверей. Не включайте в доме, подвале и гараже, даже с открытыми дверями: угарный газ убивает. См. карточку «Как безопасно пользоваться генератором»."
+        "en": "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. See the card “Use a generator safely”.",
+        "ru": "Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
-          "source": "devices",
-          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
-        },
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        },
-        {
           "source": "cohome",
-          "passage": "Generator safety"
+          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
         }
       ]
     },

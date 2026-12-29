@@ -32,6 +32,29 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: false)
 
 @Suite struct GuideSearchTests {
+    @Test(arguments: [AppLanguage.english, .russian])
+    func heatingGuidesReadActionsBeforeScope(_ language: AppLanguage) throws {
+        let georgia = app(language)
+        let worldwide = app(language, "001")
+        #expect(georgia.resources.gasService?.number == "114")
+        #expect(worldwide.resources.gasService == nil)
+        #expect(Guide.heatingGuides.count == 15)
+        let search = GuideSearch(georgia, library: complete)
+        let catalog = Guide.catalog(georgia, library: complete)
+        for id in Guide.heatingGuides {
+            let guide = try #require(catalog.first { $0.id == id })
+            let scope = try #require(guide.scope)
+            #expect(guide.reading(at: 0) == guide.steps[0].text + " " + scope)
+            for index in guide.steps.indices {
+                let speech = guide.reading(at: index)
+                #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
+            }
+            #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
+            let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
+            #expect(search.near(phrase.text).first?.guide.id == id, "\(phrase.text)")
+        }
+    }
+
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {

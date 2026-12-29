@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "engine.combustion.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
       "region": "US",
       "published": "2026-10-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cohome": {
@@ -32,7 +32,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "outage": {
@@ -50,7 +50,7 @@
       "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
       "region": "US",
       "published": "2026-08-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "co": {
@@ -59,8 +59,26 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "portable": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -73,8 +91,8 @@
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -82,8 +100,8 @@
     "ru": "Как безопасно пользоваться генератором"
   },
   "scope": {
-    "en": "For a portable generator that burns fuel. If a carbon monoxide alarm sounds or you think that someone has poisoning from this gas, get everyone into the fresh air at once, then use the card “Carbon monoxide”.",
-    "ru": "Для переносного генератора на топливе. Если сработал датчик угарного газа или вы думаете, что кто-то им отравился, сразу выведите всех на свежий воздух, затем действуйте по карточке «Угарный газ»."
+    "en": "Portable fuel-burning generator.",
+    "ru": "Переносной топливный генератор."
   },
   "terms": {
     "en": "generator petrol diesel fuel power backup exhaust carbon monoxide",
@@ -92,52 +110,48 @@
   "steps": [
     {
       "text": {
-        "en": "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.",
-        "ru": "Генератор должен работать только на улице. Он не должен работать в доме, подвале, гараже, сарае, машине, кемпере или палатке, даже с открытыми дверями и окнами. Угарный газ из выхлопа не пахнет и может убить."
+        "en": "If a carbon monoxide alarm sounds or poisoning is suspected, leave immediately. Call emergency services from outside and stay out. Never run a generator inside, even in an open garage. Exhaust contains deadly, odourless carbon monoxide.",
+        "ru": "При тревоге датчика угарного газа или подозрении на отравление сразу выйдите. С улицы вызовите экстренную службу и не возвращайтесь. Не запускайте генератор внутри, даже в открытом гараже. Выхлоп содержит смертельно опасный угарный газ без запаха."
       },
       "support": [
         {
-          "source": "devices",
-          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         },
         {
           "source": "cobasics",
           "passage": "Portable generators"
         },
         {
-          "source": "cohome",
-          "passage": "Keep carbon monoxide out"
-        },
-        {
-          "source": "cobasics",
-          "passage": "What it is"
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         }
       ]
     },
     {
       "text": {
-        "en": "Put it at least {away} metres ({away-feet} feet) from buildings, windows, doors, vents and garages, exhaust away from windows and doors. Close the windows and doors that are nearest or downwind. Keep people and pets away. Follow its instructions.",
-        "ru": "Ставьте его не ближе {away} метров ({away-feet} футов) от зданий, окон, дверей, отдушин и гаражей, выхлопом в сторону от окон и дверей. Закройте ближние окна и двери и те, куда ветер несёт выхлоп. Не подпускайте людей и животных. Соблюдайте инструкцию к генератору."
+        "en": "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. Close nearby and downwind windows and doors. Follow the manual.",
+        "ru": "Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. Закройте ближайшие окна и двери и те, куда ветер несёт выхлоп. Следуйте инструкции."
       },
       "support": [
         {
           "source": "cohome",
-          "passage": "Generator safety"
+          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
         },
         {
           "source": "cobasics",
           "passage": "Portable generators"
         },
         {
-          "source": "outage",
-          "passage": "Generator Safety"
+          "source": "portable",
+          "passage": "Carbon Monoxide Hazards and Fire Hazards"
         }
       ]
     },
     {
       "text": {
         "en": "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them.",
-        "ru": "Поставьте датчики угарного газа с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их."
+        "ru": "Поставьте датчики угарного газа с питанием или резервным питанием от батареи у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их."
       },
       "support": [
         {
@@ -164,8 +178,8 @@
     },
     {
       "text": {
-        "en": "Keep the generator dry, out of the rain. Do not touch a wet generator or the devices connected to it, do not plug in anything wet, and do not touch switches or appliances while standing in water: you can get a shock. Let wet equipment dry completely and have an electrician check it before use.",
-        "ru": "Держите генератор сухим, защищайте от дождя. Не трогайте мокрый генератор и подключённые приборы, не подключайте мокрые провода и приборы. Стоя в воде, не касайтесь выключателей и электроприборов: может ударить током. Намокшее полностью высушите и включайте только после проверки электриком."
+        "en": "Keep your hands and the generator dry, out of the rain. Do not touch a wet generator or the devices connected to it, do not plug in anything wet, and do not touch switches or appliances while standing in water: you can get a shock. Let wet equipment dry completely and have an electrician check it before use.",
+        "ru": "Работайте сухими руками. Держите генератор сухим, защищайте от дождя. Не трогайте мокрый генератор и подключённые приборы, не подключайте мокрые провода и приборы. Стоя в воде, не касайтесь выключателей и электроприборов: может ударить током. Намокшее полностью высушите и включайте только после проверки электриком."
       },
       "support": [
         {
@@ -184,41 +198,49 @@
     },
     {
       "text": {
-        "en": "Let the generator cool before you add fuel: spilled fuel can catch fire on hot parts. Handle and keep fuel only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and attached garages.",
-        "ru": "Перед заправкой дайте генератору остыть: на горячих деталях топливо может вспыхнуть. Переливайте и храните топливо только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и пристроенных гаражей."
+        "en": "Switch the engine off and let it cool before refuelling outside. Store fuel in approved containers outside living areas and away from ignition sources.",
+        "ru": "Перед заправкой на улице заглушите двигатель и дайте ему остыть. Храните топливо в разрешённых для этого ёмкостях вне жилых помещений, вдали от источников воспламенения."
       },
       "support": [
         {
-          "source": "outage",
-          "passage": "Generator Safety"
+          "source": "portable",
+          "passage": "Prevent electrocution and fire hazards"
         }
       ]
     },
     {
       "text": {
-        "en": "Use heavy-duty extension cords. Check in the instructions or with the supplier that a medical device can run on a generator. If a life depends on it, use the card “Medical devices and medicines without power”.",
-        "ru": "Берите удлинители, рассчитанные на большую нагрузку. Можно ли питать от генератора медицинский прибор, узнайте в инструкции или у поставщика. Если от прибора зависит жизнь, действуйте по карточке «Медицинские приборы и лекарства без электричества»."
+        "en": "Use intact outdoor extension cords rated above the total connected load. Do not pinch them. Check medical device compatibility with its supplier. If life support fails, call emergency services immediately.",
+        "ru": "Берите целые уличные удлинители с запасом по общей мощности приборов. Не пережимайте провода. Уточните совместимость медицинского прибора у поставщика. При отказе прибора жизнеобеспечения сразу вызовите экстренную службу."
       },
       "support": [
         {
-          "source": "outage",
-          "passage": "Generator Safety"
+          "source": "portable",
+          "passage": "Electrical Hazards"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
         },
         {
           "source": "devices",
-          "passage": "Power Outage"
+          "passage": "Power outage"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not connect a generator to home wiring without an approved device that disconnects it from the grid automatically: when power returns, there can be a major fire, and line workers can be hurt.",
-        "ru": "Не подключайте генератор к проводке дома без одобренного устройства, которое само отсоединяет её от сети: когда вернётся ток, возможны сильный пожар и травмы ремонтников."
+        "en": "Never feed electricity into a wall outlet. Backfeed can kill utility workers even during an outage. Ask the utility and a qualified electrician about an approved transfer system before any connection to home wiring.",
+        "ru": "Никогда не подавайте ток через розетку. Обратная подача может убить ремонтников даже во время отключения. До любого подключения к проводке дома обсудите с сетевой компанией и квалифицированным электриком, какое переключающее устройство разрешено использовать."
       },
       "support": [
         {
+          "source": "portable",
+          "passage": "Electrical Hazards"
+        },
+        {
           "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
+          "passage": "Power generators and automatic-interrupt devices"
         }
       ]
     }

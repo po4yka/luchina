@@ -17,17 +17,17 @@
   },
   "carbon-monoxide-prevention": {
     "version": 1,
-    "content": "c3c57608c4804087",
+    "content": "cff1d539a6312c6b",
     "steps": [
-      ["home", "The roof lifts to reveal carbon monoxide alarms near each sleeping area and in each room with a fuel appliance. A smoke alarm cannot replace them.", "Remove the roof and check every sleeping area and room with a fuel appliance. Distinguish the smoke alarm from the gas alarms."],
-      ["equipment", "The view separates routine tests from battery and alarm replacement on the manufacturer’s calendar.", "Advance the calendar and compare recurring tests with the separate manufacturer dates for the battery and the alarm."],
-      ["home", "An annual visit follows a qualified specialist inspecting the boiler, stove and heaters. A chimney section shows cleaning.", "Trace the yearly visit through each appliance and identify where the view changes from inspection to cleaning."],
-      ["equipment", "The chimney damper opens before ignition. Closure stays blocked until the fire is out and the embers are cold.", "Pause after the flame disappears and check why the damper cannot close while the embers remain hot."],
-      ["home", "The home, garage, vehicle and tent views block the grill, camp stove and generator even with windows open. The generator links to its own guide.", "Open the windows in each enclosure and check that none of the three devices becomes available indoors."],
-      ["home", "The scene switches between the gas oven and the gas hob. Room heating stays blocked for both.", "Compare the oven and hob views and check that neither offers a room heating mode."],
-      ["home", "The garage door rises from closed to fully open while the engine stays off.", "Raise the garage door fully and check that the engine remains off."],
-      ["equipment", "Separate views of an unusual flame, soot or brown stains, repeated pilot light failure and excess condensation each lead to stopping use and contacting a specialist.", "Select a single warning sign and check that it leads to stopping use and contacting a specialist without other signs."],
-      ["home", "A cutaway compares clear vents, flues and chimneys with openings blocked by snow or ice after heavy snow.", "Rotate from the outer wall to the roof and locate snow or ice at each opening in section."]
+      ["equipment", "Show only a routine test of a battery alarm. Never press a button during an emergency.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
+      ["decision", "A qualified specialist must install fuel appliances, service them each year, and check and clean chimneys.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Before you light a stove or fireplace, open the damper.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "If you smell gas, hear an alarm or feel ill, leave immediately and call from safety.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "If you think that a gas appliance leaks carbon monoxide, get everyone outside into the fresh air at once, call emergency services from outside, use the card “Carbon monoxide” and call the gas emergency service.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "For routine prevention, air the rooms.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "contact-plan": {
@@ -104,16 +104,15 @@
   },
   "generator-safety": {
     "version": 1,
-    "content": "76a5f56f6458d016",
+    "content": "ad2bfdf2cf118e5b",
     "steps": [
-      ["home", "Open doors and windows leave generator use blocked in the home, cellar, garage and shed. A separate view shows the generator outdoors.", "Open doors and windows on each cutaway and verify that the generator remains excluded from every enclosed space."],
-      ["terrain", "A scale shows the minimum building clearance on the card. Exhaust points away from windows and doors. The nearest and downwind openings close as wind direction changes.", "Rotate overhead, trace the exhaust away from openings and compare which doors and windows close when the wind changes."],
-      ["equipment", "The roof lifts and a cutaway reveals the battery inside the carbon monoxide alarm in the home.", "Open the alarm cutaway and locate the battery inside its housing."],
-      ["equipment", "The dry setup switches to a wet generator example. A cable cutaway links it to the connected appliance and blocks contact at both ends.", "Follow a cable from the wet generator to the appliance and verify that neither point allows hand contact."],
-      ["equipment", "In the outdoor view, the fuel container stays closed through the hot stage. The refuelling view appears only after cooling.", "Pause while the generator is hot and check that the outdoor fuel container remains closed until the cooling stage ends."],
-      ["equipment", "A heavy-duty extension cord unrolls between the appliance and generator.", "Trace the heavy-duty cord from the appliance to the generator and identify both endpoints."],
-      ["equipment", "A diagram blocks direct connection to home wiring and contrasts it with approved separation from the grid. No wiring procedure appears.", "Compare the blocked direct path with the isolation diagram. Locate where the approved device would separate the grid from home wiring."],
-      ["terrain", "The view circles the generator with people and animals kept away. Its own manufacturer instructions open beside the example.", "Rotate behind the generator and check that people and animals remain outside its area while the manual opens."]
+      ["decision", "If a carbon monoxide alarm sounds or poisoning is suspected, leave immediately.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["equipment", "The arrow points away from the building. Check the distances in the text. The model is not to scale.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
+      ["decision", "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Keep your hands and the generator dry, out of the rain.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Switch the engine off and let it cool before refuelling outside.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Use intact outdoor extension cords rated above the total connected load.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Never feed electricity into a wall outlet.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "go-bag": {
@@ -323,16 +322,35 @@
   },
   "wood-stove": {
     "version": 1,
-    "content": "49353eb7e2224b9b",
+    "content": "ad9c5541cb7be8ba",
     "steps": [
       ["decision", "An alarm or any listed symptom moves every occupant outside. Nobody goes back in. The emergency call appears in both cases and the carbon monoxide card follows.", "Compare the alarm with symptoms alone. Check the same exit and the same call, and the absence of any visible gas test."],
-      ["home", "A report of indoor smoke smell ends the supply of wood and opens a window. The fire burns down. A section checks the open flue before the stove or chimney professional contact appears.", "Follow the open path through the flue. Check that no more wood goes in. Contrast the open flue with a closed damper, which would not satisfy this step."],
+      ["home", "Smoke enters the room. Both people move outside without adjusting the stove.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["home", "Each room with a combustion appliance and the hallway outside the bedrooms get an audible carbon monoxide alarm. A chimney section shows a crack as a possible smoke path and a yearly professional inspection marker.", "Add a second combustion room. Check alarm coverage in both rooms and distinguish the service interval from the alarm response."],
       ["home", "A distance band with one interval for the guide clearance starts at the stove. Curtains, furniture, books and paper move beyond its minimum edge. The extinguisher remains accessible.", "Check the nearest curtain fold and chair corner against the guide clearance from above. Locate the extinguisher without moving furniture."],
       ["supplies", "The damper opens before the fire is lit. Newspaper, small dry sticks and a natural fire starter appear as separate ignition materials. Petrol, kerosene and lighter fluid remain outside the firebox.", "Cycle the three starter options. Verify no bottle, pour or liquid ignition appears."],
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+    ]
+  },
+  "gas-cylinder-safety": {
+    "version": 1,
+    "content": "26ba8270b1994da2",
+    "steps": [
+      ["decision", "If you smell gas, hear hissing or see fire, move away now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["equipment", "The restraint closes around the upright cylinder. Keep the valve at the top.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
+      ["decision", "For a routine change only, work outdoors away from sparks and flames.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Transport only intact cylinders with valves closed, secured upright in a ventilated vehicle.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+    ]
+  },
+  "stove-season-preparation": {
+    "version": 1,
+    "content": "d6a874e95160ae2f",
+    "steps": [
+      ["equipment", "A professional brush moves down a cold flue. Do not show access to the roof.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
+      ["decision", "Keep air inlets clear.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Before lighting, follow the stove instructions and open the chimney damper.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   }
 }

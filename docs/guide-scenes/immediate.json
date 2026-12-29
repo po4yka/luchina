@@ -66,15 +66,14 @@
   },
   "carbon-monoxide": {
     "version": 1,
-    "content": "810539d96cd5b17c",
+    "content": "61a3e02dcfb9a14c",
     "steps": [
-      ["home", "Everyone moves outdoors without a search for a source. The air has no visible gas effect.", "Follow the last person outdoors and check for any detour toward a suspected appliance."],
-      ["communication", "The phone comes into focus only after the group crosses the outside threshold.", "Pause at the door and locate the group when the emergency call appears."],
-      ["communication", "The emergency report shows the listed current symptoms alongside a timeline that retains an earlier loss of consciousness.", "Rewind the illness history and verify that an earlier loss of consciousness remains in the report."],
-      ["decision", "An outdoor view separates the unresponsive person breathing normally from the abnormal breathing branch. Recovery and age-specific CPR stay outside.", "Compare both breathing branches against the threshold and check that each action remains outdoors."],
-      ["home", "The return route stays blocked as the alarm falls silent or the person reports improvement.", "Silence the alarm in the example and try the return path before a specialist has cleared it."],
-      ["communication", "The care route for each affected figure stays open after improvement outdoors. The driver's seat stays blocked.", "Switch to improvement outdoors and check that the affected person's care path excludes driving."],
-      ["home", "Entry and fuel appliances stay blocked until a specialist identifies and corrects the fault.", "Compare fault identification with completed repair. Check when the entrance and appliances change state."]
+      ["home", "The bedroom alarm sounds. Both people leave. No coloured gas or visible fumes appear.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Carbon monoxide has no smell.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Call emergency services from safety.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not go back in, even if the alarm stops or you feel better.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Get urgent medical advice after suspected exposure even if you feel better.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Go back only after a specialist has found and fixed the problem.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "chemical-release": {
@@ -234,30 +233,28 @@
   },
   "gas-cylinder": {
     "version": 1,
-    "content": "f75662f42e763c26",
+    "content": "12a089f07e342099",
     "steps": [
-      ["terrain", "Strong odor, hissing or nearby fire each trigger a retreat for everyone before a distant call marker appears.", "Select hissing without fire and locate each occupant when the call becomes available."],
-      ["home", "A hand stops short of the light switch and electrical devices. Smoking and ignition paths remain blocked.", "Trace the hand near the light switch and compare it with the blocked ignition and smoking paths."],
-      ["equipment", "Only weak odor, no hiss, no fire and quick access reveal appliance shutoff, valve closure and open windows and doors.", "Change one condition at a time and check when the valve sequence disappears."],
-      ["communication", "If the odour persists after ventilation, the group leaves before the call appears.", "Keep the odour after ventilation and follow the exit before the call appears."],
-      ["terrain", "A low section through cellars, pits and drains highlights possible gas accumulation and blocks entry.", "Lower the camera beneath street level and compare the cellar, pit and drain with the blocked routes."],
-      ["equipment", "The view follows the inspection request to a specialist or supplier. The cylinder stays out of use pending the check.", "Advance to the inspection request and verify that requesting a check does not reopen the cylinder."],
-      ["equipment", "Strong odor, hissing or fire blocks inspection. Otherwise the valve opens with ignition blocked. Soap covers hose and joints. Bubbles trigger immediate closure pending repair.", "Zoom in on a hose joint. Select bubbles and check immediate valve closure without appliance ignition."],
-      ["equipment", "The upright cylinder stays outdoors away from heat. Its idle valve closes and the exchange view stays outside.", "Orbit the cylinder during the exchange and check its upright position outside, clear of heat."]
+      ["home", "The cylinder stays in place. Both people move away without touching the valve.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Move away.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "A faint smell or no smell does not prove safety.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "This gas is heavier than air: it can collect in cellars, drains and pits.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not go back until the fire service or gas supplier says it is safe.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "gas-smell": {
     "version": 1,
-    "content": "7a3c319d3a60b7cc",
+    "content": "624605043bb518c4",
     "steps": [
-      ["home", "Open flames go out. Smoking, ignition, switches, plugs, doorbell and phone stay blocked near the odor.", "Trace the exit beside the doorbell and switch. Verify that neither moves as flames go out."],
-      ["home", "Strong odor, hissing or uncertainty sends the group toward the exit. The lift stays blocked.", "Choose uncertainty without a hiss and follow the group past the blocked lift."],
-      ["home", "Weak odor, no hiss and quick access reveal cooker or main valve closure, then open windows and doors and the exit.", "Compare the cooker control with the main valve. Disable quick access and check that both paths close."],
-      ["communication", "The exit route continues past the odour area before the emergency and gas service call options appear.", "Rotate the building and identify the call location relative to the doorway and the odour area."],
-      ["terrain", "People stay beyond the hazard boundary. Leak search, vehicle ignition and machinery remain blocked.", "Switch to the street view and trace where bystanders stop and vehicles remain off."],
-      ["pair", "A sick or dizzy person moves outside away from gas before the emergency report. The outdoor response and breathing check separates recovery and CPR.", "Follow the affected person across the boundary. Locate the response check relative to the gas area."],
-      ["home", "The camera tracks the closed return path until the gas service gives permission.", "Advance time without permission and check that the return path stays shut."],
-      ["equipment", "The specialist check comes before any return to appliance use. The user's hand never restarts the gas supply.", "Compare an inspection request with a completed check. The user never turns the gas control on."]
+      ["decision", "Leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not look for the leak.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "If you smell gas before entering, keep the door closed and leave the building.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "From a safe place outside, immediately report the leak to the gas emergency service.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Keep people away.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["pair", "Both people leave together without a detour. The call follows the exit.", "Check the last person crosses the threshold before the call appears."],
+      ["decision", "Outside, away from gas, call emergency services if a person does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not go back until the gas or fire service says that you can.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not turn the gas back on yourself: call the gas company.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "head-injury": {
@@ -772,6 +769,65 @@
       ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
       ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. The text adds fallen wires. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
+    ]
+  },
+  "camping-carbon-monoxide": {
+    "version": 1,
+    "content": "0574eda488c6ae2a",
+    "steps": [
+      ["home", "An alarm or an illness cue after present or recent combustion, a generator included, sends all occupants into fresh air. Nobody goes back in, even to turn the appliance off.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
+      ["communication", "Outside, the emergency call comes first. The carbon monoxide card and, without a signal, the card for distress signals follow.", "Text first. Remove the signal. Both cards must stay available and nobody goes back in to find a signal."],
+      ["communication", "Each urgent sign from the guide opens an emergency call example. Travel choices show another driver or an ambulance, followed by the carbon monoxide card.", "Choose weakness alone. Locate the emergency call and verify the affected person never takes the wheel."],
+      ["home", "Portable stoves, heaters, gas lamps and barbecues remain outside each enclosed space. An open flap, door or window changes the opening only.", "Open the largest flap and inspect the boundary. No portable appliance crosses it, even for brief heating."],
+      ["equipment", "A barbecue remains outdoors after cooking. A timeline continues past the last flame to show that gas release can persist for hours during cooling.", "Scrub beyond the meal. Check that neither an empty grill nor elapsed time produces an indoor storage cue."],
+      ["terrain", "The cook site stays level and clear of the tent entrance. A separate span shows the minimum gap between tents and caravans. The lit barbecue remains attended.", "Trace the illustrated exhaust away from the tent. Identify the endpoints of the spacing line and locate the awake observer."],
+      ["equipment", "Candles stay away and smoking is excluded inside. Cylinders and fuel remain outdoors. A closed gas supply precedes the outdoor cylinder change.", "Check the location and supply state before the change. No connector sequence is implied for a specific appliance."],
+      ["equipment", "Inside a caravan or boat, the alarm test has a separate audible response indicator. A missing response leaves the result unresolved.", "Switch the setting and remove the response. Distinguish a mounted alarm from one whose sound has been checked."]
+    ]
+  },
+  "chimney-fire": {
+    "version": 1,
+    "content": "efa2309ef0f804ef",
+    "steps": [
+      ["home", "Sparks rise above the flue. Nobody approaches it or stays to inspect it.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Smoke or a burning smell in the loft or adjoining rooms can also mean fire.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Stay outside.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+    ]
+  },
+  "stove-smoke": {
+    "version": 1,
+    "content": "2bb185f5fac32c26",
+    "steps": [
+      ["home", "Smoke enters the room. Both people move outside without adjusting the stove.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Stay out until responders allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+    ]
+  },
+  "gas-cylinder-fire": {
+    "version": 1,
+    "content": "1d71de3a7c5fead4",
+    "steps": [
+      ["home", "Heat reaches the cylinder. Both people retreat. The valve does not move.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Heat can make a cylinder release gas.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Wait for the fire service to allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+    ]
+  },
+  "gas-leak-outside": {
+    "version": 1,
+    "content": "d2a63cd6f7ea9a02",
+    "steps": [
+      ["home", "The flat door stays closed as both people move away.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "Outside, move well away from the leak.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "From safety call the gas emergency service immediately.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+    ]
+  },
+  "gas-alarm": {
+    "version": 1,
+    "content": "5785668935cf51ff",
+    "steps": [
+      ["home", "An unknown alarm starts the exit without a search for its source.", "Check the start, middle and end. The phone appears only after both people leave."],
+      ["decision", "From outside tell responders which alarm sounded, if known.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Only after danger is ruled out, check the manual.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   }
 }

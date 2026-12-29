@@ -135,6 +135,15 @@ struct Helpline: Decodable, Identifiable {
 }
 
 struct RegionalResources: Decodable {
+    /// Operator coverage is narrower than the emergency profile.
+    struct GasService: Decodable {
+        let operatorName: String
+        let number: String
+        let source: URL
+        let checked: String
+    }
+
+    var gasService: GasService? = nil
     let contacts: [EmergencyContact]
     let emergencySource: URL?
     let instructions: [String: [String]]?
@@ -152,6 +161,12 @@ struct RegionalResources: Decodable {
     static let internationalProbes = ["www.who.int", "www.apple.com"]
 
     var valid: Bool {
+        if let service = gasService {
+            guard !contacts.isEmpty, !service.operatorName.isEmpty,
+                  service.number.wholeMatch(of: /[0-9]{3,6}/) != nil,
+                  service.source.scheme == "https", service.source.host != nil,
+                  (try? Date(service.checked, strategy: .iso8601.year().month().day())) != nil else { return false }
+        }
         let hosts = (probes ?? []) + Self.internationalProbes
         guard Set(hosts).count == hosts.count, hosts.count <= 4,
               hosts.allSatisfy({ $0.wholeMatch(of: /[a-z0-9-]+(\.[a-z0-9-]+)+/) != nil }) else { return false }

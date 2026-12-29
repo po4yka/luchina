@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "id": "gas-appliance-fault",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "wrench.and.screwdriver.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Faulty gas boiler or water heater",
+    "ru": "Неисправность газовой колонки или котла"
+  },
+  "scope": {
+    "en": "Soot, a pilot light going out or a change in flame colour.",
+    "ru": "Копоть, гаснущий запальник или изменение цвета пламени."
+  },
+  "terms": {
+    "en": "boiler water heater soot yellow flame condensation",
+    "ru": "котёл колонка газовая пламя жёлтое копоть запальник ванная"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For a gas smell, an alarm or illness, leave now. Avoid switches, flames and phone use inside. Call emergency services from safety. Do not go back to turn off the appliance.",
+        "ru": "При запахе газа, тревоге датчика или недомогании сразу уходите. Внутри не трогайте выключатели, не пользуйтесь огнём и телефоном. Снаружи в безопасном месте вызовите экстренную службу. Не возвращайтесь выключать прибор."
+      },
+      "support": [
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Soot, stains, frequent pilot failure or more condensation on windows can indicate a fault. A yellow or orange flame instead of blue can also be a warning, except on some decorative or flueless appliances.",
+        "ru": "Копоть, пятна, частое угасание запальника или усиленное запотевание окон могут указывать на неисправность. Жёлтое или оранжевое пламя вместо синего тоже бывает признаком опасности, кроме некоторых декоративных и бездымоходных приборов."
+      },
+      "support": [
+        {
+          "source": "gas",
+          "passage": "Signs of incomplete combustion and unsafe appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a suspected fault without signs of immediate danger, stop using the appliance. Have a qualified gas professional check it, ventilation and the flue before reuse. For an alarm, gas smell or illness, leave and call from safety.",
+        "ru": "При подозрении на неисправность без признаков немедленной опасности прекратите использование. До следующего пуска поручите квалифицированному газовому специалисту проверить прибор, вентиляцию и дымоход. При тревоге, запахе газа или недомогании уходите и звоните из безопасного места."
+      },
+      "support": [
+        {
+          "source": "gas",
+          "passage": "Signs of incomplete combustion and unsafe appliances"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        }
+      ]
+    }
+  ]
+}

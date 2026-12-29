@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "id": "gas-cylinder-safety",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "cylinder.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bbq": {
+      "title": "LPG Cylinder Safety",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/lpg-cylinder-safety",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "cuts": {
+      "title": "Power cuts",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "firegas": {
+      "title": "GN 30: Action in the event of fire",
+      "publisher": "British Compressed Gases Association",
+      "url": "https://www.lancaster.gov.uk/assets/attach/12660/gn30.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gassafe": {
+      "title": "Gas safety",
+      "publisher": "Queensland Government",
+      "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
+      "region": "AU",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "odor": {
+      "title": "Important Propane Safety Information",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/important-propane-safety-information/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "propane": {
+      "title": "Safety Guide for Portable Propane Cylinders",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-guide-for-portable-propane-cylinders/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Store and change a gas cylinder",
+    "ru": "Как хранить и менять газовый баллон"
+  },
+  "scope": {
+    "en": "Portable propane or butane cylinders for outdoor use.",
+    "ru": "Переносные баллоны с пропаном или бутаном для уличных приборов."
+  },
+  "terms": {
+    "en": "propane storage transport cylinder change hose valve grill",
+    "ru": "баллон хранить замена перевозка пропан бутан шланг гриль"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you smell gas, hear hissing or see fire, move away now. Do not touch the cylinder. Call for help away from gas. For fire or danger to people call emergency services first.",
+        "ru": "При запахе газа, шипении или огне сразу отойдите. Не трогайте баллон. Зовите помощь вдали от газа. При пожаре или угрозе людям сначала вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        },
+        {
+          "source": "firegas",
+          "passage": "Page 43, cylinders involved in fires"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Store cylinders upright and secured outdoors, away from heat, ignition, drains and low spaces. Close valves when not in use, even on empty cylinders. Keep even empty cylinders away from flames.",
+        "ru": "Храните баллоны на улице вертикально и закрепляйте их вдали от нагрева, огня, стоков и углублений. Если баллоном не пользуются, держите вентиль закрытым, даже когда баллон пуст. Держите даже пустые баллоны вдали от огня."
+      },
+      "support": [
+        {
+          "source": "propane",
+          "passage": "Signs of a cylinder leak and transport of cylinders"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "bbq",
+          "passage": "LPG cylinder safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a routine change only, work outdoors away from sparks and flames. Shut off the gas before disconnecting. Follow the maker’s instructions. Check the hose and fittings for damage. Do not use damaged parts. Never test with a flame. If you suspect a leak, leave and call from safety.",
+        "ru": "Плановую замену делайте на улице вдали от искр и огня. До отсоединения перекройте газ. Следуйте инструкции изготовителя. Проверьте целостность шланга и соединений. Повреждённые детали не используйте. Никогда не проверяйте огнём. При подозрении на утечку уходите и звоните из безопасного места."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Portable gas heaters"
+        },
+        {
+          "source": "bbq",
+          "passage": "LPG cylinder safety"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Transport only intact cylinders with valves closed, secured upright in a ventilated vehicle. Go directly to your destination. Remove them on arrival. For a leak, get away without handling the cylinder and call from safety.",
+        "ru": "Перевозите только целые баллоны с закрытыми вентилями, закрепив вертикально в проветриваемой машине. Едьте сразу к месту назначения. По прибытии выгрузите их. При утечке отойдите, не трогая баллон, и звоните из безопасного места."
+      },
+      "support": [
+        {
+          "source": "propane",
+          "passage": "Signs of a cylinder leak and transport of cylinders"
+        },
+        {
+          "source": "bbq",
+          "passage": "LPG cylinder safety"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        }
+      ]
+    }
+  ]
+}

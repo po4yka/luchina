@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "fireplace.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhsco": {
       "title": "Carbon monoxide poisoning",
@@ -23,7 +23,7 @@
       "url": "https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance",
       "region": "US",
       "published": "2026-10-13",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "epawood": {
@@ -50,7 +50,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "dswarm": {
@@ -59,7 +59,7 @@
       "url": "https://www.dsfire.gov.uk/safety/home/stay-warm-safely-winter",
       "region": "GB",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "damper": {
@@ -70,6 +70,33 @@
       "published": "2026-12-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ash": {
+      "title": "Tips for a Better Burn",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/tips-better-burn",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "chimney": {
+      "title": "Winter safety – Chimneys",
+      "publisher": "Northamptonshire Fire and Rescue Service",
+      "url": "https://www.northantsfire.gov.uk/winter-safety-chimneys/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {
@@ -95,8 +122,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds, or anyone has a headache, feels dizzy, sick or weak, has chest or muscle pain, finds it hard to breathe, is confused or has passed out, everyone must go outside at once. Do not go back in, even if you feel better. Call the emergency number and use the card “Carbon monoxide”.",
-        "ru": "Если сработал датчик угарного газа либо у кого-то болит или кружится голова, появились тошнота, слабость, боль в груди или мышцах, одышка, спутанность или потеря сознания, все должны сразу выйти на улицу. Не возвращайтесь, даже если стало легче. Звоните в экстренную службу и действуйте по карточке «Угарный газ»."
+        "en": "If a carbon monoxide alarm sounds or anyone feels ill, get everyone outside now. Call emergency services from outside. Do not go back in, even if you feel better. Report headache, dizziness, nausea, weakness, chest or muscle pain, trouble breathing, confusion or fainting. See “Carbon monoxide”.",
+        "ru": "Если сработал датчик угарного газа или кому-то плохо, сразу выйдите все на улицу. Снаружи вызовите экстренную службу. Не возвращайтесь, даже если стало легче. Сообщите о головной боли, головокружении, тошноте, слабости, боли в груди или мышцах, одышке, спутанности или потере сознания. Действуйте по карточке «Угарный газ»."
       },
       "support": [
         {
@@ -135,13 +162,17 @@
     },
     {
       "text": {
-        "en": "If you smell smoke in the home, put no more wood in the stove and open a window. Make sure that the flue is open. Then call a stove or chimney professional.",
-        "ru": "Если в доме пахнет дымом, не подкладывайте дрова и откройте окно. Убедитесь, что заслонка дымохода открыта. Затем вызовите печника или трубочиста."
+        "en": "If smoke enters the room, leave now. Call emergency services from outside. Do not wait by the stove or adjust the damper. Stay out. Roaring or sparks above the chimney may indicate a chimney fire.",
+        "ru": "Если дым идёт в комнату, сразу уходите. С улицы вызовите экстренную службу. Не стойте у печи и не трогайте заслонку. Не возвращайтесь. Гул или искры над трубой могут означать пожар в дымоходе."
       },
       "support": [
         {
-          "source": "epainstall",
-          "passage": "Do you smell smoke in your home?"
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
         }
       ]
     },
@@ -243,33 +274,41 @@
     },
     {
       "text": {
-        "en": "Keep the stove doors closed: carbon monoxide can come out into the home. Open them only to add wood or to stir the fire. Do not let the fire smoulder: that is not safe.",
-        "ru": "Держите дверцы печи закрытыми: через них в дом может пойти угарный газ. Открывайте их, только чтобы подложить дрова или поворошить огонь. Не давайте дровам тлеть: это небезопасно."
+        "en": "During normal burning keep the stove doors closed: carbon monoxide can come out into the home. Open them only to add wood or to stir the fire. Do not let the fire smoulder: that is not safe. Make sure the fire is out before bed or leaving. Keep the damper open until the embers are cold.",
+        "ru": "Во время обычной топки держите дверцы печи закрытыми: через них в дом может пойти угарный газ. Открывайте их, только чтобы подложить дрова или поворошить огонь. Не давайте дровам тлеть: это небезопасно. Перед сном или уходом убедитесь, что огонь погас. Не закрывайте заслонку, пока угли не остынут."
       },
       "support": [
         {
           "source": "epawood",
           "passage": "Safe Wood-Burning Practices"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
         }
       ]
     },
     {
       "text": {
-        "en": "Take the ashes out regularly. Put them in a metal container with a metal lid. Keep it outdoors, away from the building, on a surface that cannot burn.",
-        "ru": "Регулярно выгребайте золу. Складывайте её в металлическую ёмкость с металлической крышкой. Держите ёмкость на улице, подальше от дома, на негорючей поверхности."
+        "en": "Wait until ashes are cold before removing them. Use a metal container with a metal lid. Keep it outside on a noncombustible surface away from buildings.",
+        "ru": "Дождитесь полного остывания золы и только тогда выгребайте её. Используйте металлическую ёмкость с металлической крышкой. Держите её на улице, на негорючей поверхности вдали от зданий."
       },
       "support": [
         {
+          "source": "ash",
+          "passage": "Remove the ashes after they have cooled"
+        },
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
+        },
+        {
           "source": "epawood",
-          "passage": "Safe Wood-Burning Practices"
-        },
-        {
-          "source": "damper",
-          "passage": "shoveled into a metal bucket with a metal lid"
-        },
-        {
-          "source": "damper",
-          "passage": "placed outside on the ground away from the building"
+          "passage": "Best Wood-Burning Practices"
         }
       ]
     }

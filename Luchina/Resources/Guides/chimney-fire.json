@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "id": "chimney-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chimney": {
+      "title": "Winter safety – Chimneys",
+      "publisher": "Northamptonshire Fire and Rescue Service",
+      "url": "https://www.northantsfire.gov.uk/winter-safety-chimneys/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "epainstall": {
+      "title": "Wood-Burning Installation and Maintenance",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Chimney fire",
+    "ru": "Горит сажа в дымоходе"
+  },
+  "scope": {
+    "en": "Roaring in the flue, sparks or flames above the chimney.",
+    "ru": "Гул в трубе, искры или пламя над дымоходом."
+  },
+  "terms": {
+    "en": "chimney fire roaring sparks soot burning attic",
+    "ru": "гудит труба искры крыша пожар чердак горит сажа дымоход"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get out now and warn others as you leave. Call the fire service from outside. Say you suspect a chimney fire. Stay out.",
+        "ru": "Сразу выходите, предупредите других по пути. С улицы вызовите пожарных. Скажите, что, возможно, горит дымоход. Не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Smoke or a burning smell in the loft or adjoining rooms can also mean fire. Leave and call from outside. Do not delay to inspect the chimney or adjust the damper.",
+        "ru": "Дым или запах гари на чердаке или в соседней комнате тоже может означать пожар. Выходите и звоните снаружи. Не задерживайтесь ради осмотра трубы или регулировки заслонки."
+      },
+      "support": [
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay outside. Tell firefighters where anyone still inside may be. Do not go back until they allow it. Have the stove and flue professionally checked before reuse.",
+        "ru": "Оставайтесь снаружи. Сообщите пожарным, где могли остаться люди. Ждите разрешения пожарных на вход. Перед новой топкой поручите специалисту проверить печь и дымоход."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        },
+        {
+          "source": "epainstall",
+          "passage": "Do you smell smoke in your home?"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        }
+      ]
+    }
+  ]
+}

@@ -122,7 +122,20 @@ def check_references(guides, approved):
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
-                for title in re.findall(pattern, text.get(language, "")):
+                value = text.get(language, "")
+                # After a card reference, include alternatives that share the same noun.
+                references = re.finditer(pattern, value)
+                linked = []
+                for match in references:
+                    linked.append(match.group(1))
+                    rest = value[match.end():]
+                    alternative = r"\s+(?:or|and) “([^”]+)”" if language == "en" else r"\s+(?:или|и) «([^»]+)»"
+                    while following := re.match(alternative, rest):
+                        linked.append(following.group(1))
+                        rest = rest[following.end():]
+                quotes = r"“([^”]+)”" if language == "en" else r"«([^»]+)»"
+                linked.extend(title for title in re.findall(quotes, value) if title in titles)
+                for title in set(linked):
                     require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
                     require(guide["id"] not in approved or titles[title] in approved,
                             f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")

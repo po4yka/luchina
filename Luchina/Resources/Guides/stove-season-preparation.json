@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "id": "stove-season-preparation",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "fireplace.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chimney": {
+      "title": "Winter safety – Chimneys",
+      "publisher": "Northamptonshire Fire and Rescue Service",
+      "url": "https://www.northantsfire.gov.uk/winter-safety-chimneys/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "damper": {
+      "title": "Fireplace, Wood Stove, and Chimney Safety",
+      "publisher": "Massachusetts Department of Fire Services",
+      "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "epainstall": {
+      "title": "Wood-Burning Installation and Maintenance",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "epawood": {
+      "title": "Best Wood-Burning Practices",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/best-wood-burning-practices",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Smoke Alarms",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Before the first fire of winter",
+    "ru": "Как подготовить печь и дымоход к зиме"
+  },
+  "scope": {
+    "en": "A wood stove or fireplace after a long break.",
+    "ru": "Дровяная печь или камин после простоя."
+  },
+  "terms": {
+    "en": "winter inspect chimney sweep cracks first fire stove",
+    "ru": "зима первая растопка печь трубочист чистка дымоход осмотр трещины"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before lighting an unfamiliar or long unused stove, have a professional inspect and clean the stove and chimney. After damage or a chimney fire, wait for inspection and repairs. Do not share the flue with another appliance.",
+        "ru": "Перед растопкой незнакомой печи или после простоя поручите специалисту осмотр и чистку печи и дымохода. После повреждений или пожара в трубе дождитесь проверки и ремонта. Не подключайте к тому же дымоходу другой прибор."
+      },
+      "support": [
+        {
+          "source": "epainstall",
+          "passage": "Do you smell smoke in your home?"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "damper",
+          "passage": "Do not share a chimney flue"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep air inlets clear. Check smoke and carbon monoxide alarms, their batteries and expiry dates. Keep combustibles away. Prepare dry, untreated firewood.",
+        "ru": "Следите, чтобы приточные отверстия были свободны. Проверьте датчики дыма и угарного газа, батареи и сроки службы. Уберите горючие вещи от печи. Подготовьте сухие необработанные дрова."
+      },
+      "support": [
+        {
+          "source": "gas",
+          "passage": "Signs of incomplete combustion and unsafe appliances"
+        },
+        {
+          "source": "smoke",
+          "passage": "Testing and accessible smoke alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "epawood",
+          "passage": "Best Wood-Burning Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before lighting, follow the stove instructions and open the chimney damper. If smoke enters the room, the flue roars or an alarm sounds, get out immediately and call emergency services from outside. Stay out.",
+        "ru": "Перед растопкой следуйте инструкции к печи и откройте заслонку дымохода. Если дым идёт в комнату, гудит труба или сработал датчик, сразу выйдите и с улицы вызовите экстренную службу. Не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        }
+      ]
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "format": 1,
   "id": "camping-carbon-monoxide",
   "version": 1,
-  "urgency": "soon",
+  "urgency": "immediate",
   "medical": true,
   "symbol": "tent.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nico": {
       "title": "Carbon monoxide dangers if camping, caravanning or boating",
@@ -14,7 +14,7 @@
       "url": "https://www.nidirect.gov.uk/news/carbon-monoxide-dangers-if-camping-caravanning-or-boating",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "chescamp": {
@@ -23,7 +23,7 @@
       "url": "https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/",
       "region": "GB",
       "published": "2025-07-26",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nhsco": {
@@ -41,7 +41,25 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -58,8 +76,8 @@
     "ru": "Горелка или мангал в палатке"
   },
   "scope": {
-    "en": "Carbon monoxide in a tent, awning, caravan or boat cabin. Appliances that are built in, installed correctly and maintained correctly are different, but they also need an alarm.",
-    "ru": "Угарный газ в палатке, под тентом, в доме на колёсах или каюте. Встроенные приборы, которые правильно установлены и обслуживаются, — другой случай, но и с ними нужен датчик."
+    "en": "Tent, awning, camper or boat cabin.",
+    "ru": "Палатка, тент, автодом или каюта."
   },
   "terms": {
     "en": "tent stove burner barbecue grill heater gas lamp caravan camper carbon monoxide fumes camping",
@@ -68,29 +86,25 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds, or somebody feels ill in a tent, awning, caravan or cabin where a flame, a stove, a barbecue or a generator is or was in use, get everyone out into the fresh air at once. Do not go back in, even to turn the appliance off.",
-        "ru": "Если сработал датчик угарного газа или кому-то стало плохо в палатке, под тентом, в доме на колёсах или каюте, где пользуются или пользовались огнём, горелкой, мангалом или генератором, сразу выведите всех на свежий воздух. Не возвращайтесь, даже чтобы выключить прибор."
+        "en": "If the alarm sounds or anyone feels ill near a burner, grill or engine, get outside now. Help only if safe. Call emergency services from fresh air. Do not go back even to switch equipment off.",
+        "ru": "При тревоге датчика или недомогании рядом с горелкой, мангалом или двигателем сразу выйдите на свежий воздух. Помогайте, только если безопасно. Снаружи вызовите экстренную службу. Не возвращайтесь даже ради выключения прибора."
       },
       "support": [
         {
-          "source": "nhsco",
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
-          "source": "nico",
-          "passage": "If affected, you should:"
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
         },
         {
-          "source": "cohome",
-          "passage": "Follow these steps if your carbon monoxide alarm sounds"
-        },
-        {
-          "source": "nico",
-          "passage": "Faulty gas cookers, appliances, or petrol-powered generators have led to carbon monoxide poisoning"
-        },
-        {
-          "source": "nhsco",
-          "passage": "do not go back into the affected building until you have got advice"
+          "source": "chescamp",
+          "passage": "Carbon Monoxide awareness"
         }
       ]
     },
@@ -152,8 +166,8 @@
     },
     {
       "text": {
-        "en": "Never use a portable stove, heater, gas lamp, barbecue or other appliance that burns fuel in a tent, awning, caravan or cabin. Do not take it inside, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly.",
-        "ru": "Никогда не пользуйтесь переносной горелкой, обогревателем, газовой лампой, мангалом или другим прибором на топливе в палатке, под тентом, в доме на колёсах или каюте. Не заносите их внутрь даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро."
+        "en": "Never use a portable stove, heater, gas lamp, barbecue or other appliance that burns fuel in a tent, awning, caravan or cabin. Do not take it inside, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly. Use only properly installed and serviced built-in appliances for their intended purpose in a caravan or cabin.",
+        "ru": "Никогда не пользуйтесь переносной горелкой, обогревателем, газовой лампой, мангалом или другим прибором на топливе в палатке, под тентом, в доме на колёсах или каюте. Не заносите их внутрь даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро. В автодоме или каюте используйте по назначению только правильно установленные и обслуженные встроенные приборы."
       },
       "support": [
         {
@@ -171,6 +185,10 @@
         {
           "source": "chescamp",
           "passage": "fuel-burning equipment should never be used inside a tent, camper, or other enclosed shelter"
+        },
+        {
+          "source": "nico",
+          "passage": "Built-in appliances in caravans and boats"
         }
       ]
     },

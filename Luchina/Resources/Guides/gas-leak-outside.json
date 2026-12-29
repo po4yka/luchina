@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "id": "gas-leak-outside",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "building.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gassafe": {
+      "title": "Gas safety",
+      "publisher": "Queensland Government",
+      "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
+      "region": "AU",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gegas": {
+      "title": "Useful Information",
+      "publisher": "SOCAR Georgia Gas",
+      "url": "https://www.socargas.ge/ru/useful/details/2",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "lpg": {
+      "title": "About liquefied petroleum gas (LPG)",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/lpg/about.htm",
+      "region": "GB",
+      "published": "2024-09-23",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Gas in the stairwell or street",
+    "ru": "Пахнет газом в подъезде или на улице"
+  },
+  "scope": {
+    "en": "Outside a flat, near a cellar or a broken pipe.",
+    "ru": "У двери квартиры, возле подвала или повреждённой трубы."
+  },
+  "terms": {
+    "en": "gas leak street hallway stairs basement pipe pavement",
+    "ru": "газ подъезд лестница подвал двор улица труба шипит за дверью"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move away now. If you smell gas before entering a flat, keep its door closed. If in the building, leave by the stairs. Warn others by voice. Do not use phones, switches, doorbells or flames near gas.",
+        "ru": "Сразу уходите. Если пахнет газом перед входом в квартиру, не открывайте её дверь. Если вы в здании, выходите по лестнице. Предупредите других голосом. Вблизи газа не пользуйтесь телефоном, выключателями, звонками и огнём."
+      },
+      "support": [
+        {
+          "source": "gegas",
+          "passage": "Если вы в здании почувствовали запах газа"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell gas inside and outside"
+        },
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outside, move well away from the leak. Do not investigate, enter a cellar, start an engine or drive into the area. Keep others away.",
+        "ru": "На улице отойдите подальше от утечки. Не ищите её источник, не входите в подвал, не заводите двигатель и не въезжайте в опасную зону. Не подпускайте других."
+      },
+      "support": [
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell gas inside and outside"
+        },
+        {
+          "source": "lpg",
+          "passage": "Properties of LPG"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From safety call the gas emergency service immediately. For danger to people, an uncontrolled leak, fire or explosion, call emergency services first. Give the location and say who may be inside. Stay away until cleared.",
+        "ru": "Из безопасного места сразу звоните в аварийную газовую службу. При угрозе людям, неконтролируемой утечке, пожаре или взрыве сначала вызовите экстренную службу. Назовите адрес или ориентир и скажите, кто мог остаться внутри. Не возвращайтесь без разрешения."
+      },
+      "support": [
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "gegas",
+          "passage": "Если вы в здании почувствовали запах газа"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        }
+      ]
+    }
+  ]
+}

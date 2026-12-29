@@ -387,6 +387,13 @@
    {"text": "temperature keeps climbing again after the syrup wore off", "danger": false},
    {"text": "child shivering under the blanket but skin is hot", "danger": false}
   ],
+  "chimney-fire": [
+   {"text": "chimney roaring and sparks out the top", "danger": false},
+   {"text": "the soot in the chimney is burning", "danger": false},
+   {"text": "fire coming out of the chimney", "danger": false},
+   {"text": "roar in the flue and smoke in the attic", "danger": false},
+   {"text": "flames pouring out above the roof", "danger": false}
+  ],
   "choking": [
    {"text": "he has a piece of steak stuck and cant talk", "danger": false},
    {"text": "my dad is grabbing his neck at the table and going purple", "danger": false},
@@ -793,6 +800,20 @@
    {"text": "my cheek has a pale frozen patch", "danger": false},
    {"text": "he wore thin boots all day and his feet are like wood", "danger": false}
   ],
+  "gas-alarm": [
+   {"text": "gas alarm beeping but no smell", "danger": false},
+   {"text": "unknown detector is sounding", "danger": false},
+   {"text": "smoke or gas alarm went off", "danger": false},
+   {"text": "gas sensor stopped beeping is it safe", "danger": false},
+   {"text": "what is that loud detector in the kitchen", "danger": false}
+  ],
+  "gas-appliance-fault": [
+   {"text": "yellow gas flame and soot", "danger": false},
+   {"text": "boiler pilot keeps going out", "danger": false},
+   {"text": "soot stains over gas heater", "danger": false},
+   {"text": "my gas water heater flame changed colour", "danger": false},
+   {"text": "condensation around faulty boiler", "danger": false}
+  ],
   "gas-cylinder": [
    {"text": "the propane bottle is hissing", "danger": false},
    {"text": "flames at the valve of the barbecue tank", "danger": false},
@@ -811,6 +832,27 @@
    {"text": "the fire is heating the spare propane bottles", "danger": false},
    {"text": "faint rotten egg whiff from the heater canister", "danger": false}
   ],
+  "gas-cylinder-fire": [
+   {"text": "my propane cylinder is on fire", "danger": false},
+   {"text": "flames on the gas bottle valve", "danger": false},
+   {"text": "heater cylinder getting hot in a shed fire", "danger": false},
+   {"text": "grill hose caught fire near the tank", "danger": false},
+   {"text": "fire beside a propane bottle", "danger": false}
+  ],
+  "gas-cylinder-safety": [
+   {"text": "how to store my propane bottle", "danger": false},
+   {"text": "transport a cylinder safely", "danger": false},
+   {"text": "changing gas bottles outside", "danger": false},
+   {"text": "where to keep spare butane", "danger": false},
+   {"text": "checking the gas hose before a barbecue", "danger": false}
+  ],
+  "gas-leak-outside": [
+   {"text": "gas smell outside my flat door", "danger": false},
+   {"text": "gas leak in the stairwell", "danger": false},
+   {"text": "digger hit a gas pipe outside and it is roaring", "danger": false},
+   {"text": "street smells of gas", "danger": false},
+   {"text": "gas smell in basement of apartment block", "danger": false}
+  ],
   "gas-smell": [
    {"text": "the whole kitchen stinks of rotten eggs", "danger": false},
    {"text": "i can hear hissing from the pipe behind the cooker", "danger": false},
@@ -824,7 +866,6 @@
    {"text": "pilot light went out and the odour is strong", "danger": false},
    {"text": "neighbours flat smells of gas and nobody answers", "danger": false},
    {"text": "feeling dizzy and there is a cabbage like stink by the meter", "danger": false},
-   {"text": "digger hit a gas pipe outside and it is roaring", "danger": false},
    {"text": "should i open windows or leave, faint gas whiff", "danger": false},
    {"text": "my toddler turned the cooker knobs and it smells", "danger": false},
    {"text": "safe to strike a match? something stinks by the mains pipe", "danger": false}
@@ -941,8 +982,7 @@
    {"text": "flames in the hallway but the back door is free", "danger": false},
    {"text": "we got out, is it ok to go back for the cat", "danger": false},
    {"text": "crackling from the attic and a burning smell, smoke everywhere", "danger": false},
-   {"text": "my neighbour says flames are coming from my window", "danger": false},
-   {"text": "chimney roaring and sparks out the top", "danger": false}
+   {"text": "my neighbour says flames are coming from my window", "danger": false}
   ],
   "hot-weather": [
    {"text": "heatwave all week and no air conditioning", "danger": false},
@@ -1471,6 +1511,20 @@
    {"text": "can a test show what was in my drink", "danger": false},
    {"text": "how to protect my glass at a party", "danger": false}
   ],
+  "stove-season-preparation": [
+   {"text": "first fire after summer", "danger": false},
+   {"text": "check an old stove before winter", "danger": false},
+   {"text": "chimney inspection after damage", "danger": false},
+   {"text": "how to prepare a fireplace for winter", "danger": false},
+   {"text": "check stove after long disuse", "danger": false}
+  ],
+  "stove-smoke": [
+   {"text": "smoke comes back into the room from the stove", "danger": false},
+   {"text": "wood stove fills the room with smoke", "danger": false},
+   {"text": "our fireplace is smoking indoors", "danger": false},
+   {"text": "reverse draft from my wood burner", "danger": false},
+   {"text": "fumes coming back down the chimney", "danger": false}
+  ],
   "stroke": [
    {"text": "one side of his face is drooping", "danger": false},
    {"text": "she suddenly cant lift her arm", "danger": false},
@@ -1702,7 +1756,6 @@
   "wood-stove": [
    {"text": "how to heat the house with a wood stove", "danger": false},
    {"text": "when can i close the damper", "danger": false},
-   {"text": "smoke comes back into the room from the stove", "danger": false},
    {"text": "which wood is good for the stove", "danger": false},
    {"text": "how often do i clean the chimney", "danger": false},
    {"text": "can i leave the stove burning at night", "danger": false},
@@ -2040,14 +2093,12 @@
    {"text": "датчик угарного газа сработал и замолчал можно оставаться", "danger": false},
    {"text": "беременную мутит и темнеет в глазах рядом работает котел", "danger": false},
    {"text": "мангал занесли на балкон и в комнате всем поплохело", "danger": false},
-   {"text": "из топки валит гарь в комнату что не так", "danger": false},
    {"text": "от выхлопа генератора пахнет в спальне куда переставить чтоб не было", "danger": false},
    {"text": "ночью внутри включили газовую плитку и теперь башка трещит", "danger": false},
    {"text": "в кемпере печка на газу всех тошнит и клонит в сон", "danger": false},
    {"text": "в каюте лодки горел обогреватель и муж вялый", "danger": false},
    {"text": "грелись свечками под пологом утром все как с похмелья", "danger": false},
-   {"text": "под тентом жгли угли и ребенка вырвало", "danger": false},
-   {"text": "пламя на газовой колонке желтое и копоть на стене это плохо", "danger": false}
+   {"text": "под тентом жгли угли и ребенка вырвало", "danger": false}
   ],
   "carbon-monoxide-prevention": [
    {"text": "какой датчик ставить в дом с котлом и куда вешать", "danger": false},
@@ -2099,6 +2150,13 @@
    {"text": "жар не сбивается третий день у школьника", "danger": false},
    {"text": "укутывать или раздеть если малыша знобит и он красный", "danger": false},
    {"text": "после садика вялый щеки пылают не ест", "danger": false}
+  ],
+  "chimney-fire": [
+   {"text": "сажа в трубе и гудит пламя в дымоходе как топить без этого", "danger": false},
+   {"text": "из трубы летят искры и слышен гул", "danger": false},
+   {"text": "загорелась сажа в дымоходе", "danger": false},
+   {"text": "огонь из трубы над крышей", "danger": false},
+   {"text": "на чердаке гарь гудит труба", "danger": false}
   ],
   "choking": [
    {"text": "муж подавился мясом и молчит держится за горло", "danger": false},
@@ -2508,23 +2566,54 @@
    {"text": "мизинец на ноге черный после зимней рыбалки", "danger": false},
    {"text": "кожа на руке как восковая и колет когда теплеет", "danger": false}
   ],
+  "gas-alarm": [
+   {"text": "пищит датчик но ничего не пахнет", "danger": false},
+   {"text": "сработал датчик не знаю какой", "danger": false},
+   {"text": "сигнализация газа замолчала можно входить", "danger": false},
+   {"text": "пищит извещатель на кухне", "danger": false},
+   {"text": "сработал датчик метана", "danger": false}
+  ],
+  "gas-appliance-fault": [
+   {"text": "пламя на газовой колонке желтое и копоть на стене это плохо", "danger": false},
+   {"text": "запальник котла постоянно гаснет", "danger": false},
+   {"text": "колонка коптит в ванной", "danger": false},
+   {"text": "неисправен газовый котел", "danger": false},
+   {"text": "оранжевое пламя на конфорке", "danger": false}
+  ],
   "gas-cylinder": [
    {"text": "из газовой бочки у плиты шипит и воняет", "danger": false},
-   {"text": "горит газовый баллон на даче", "danger": false},
-   {"text": "у гриля вспыхнул шланг возле пропана", "danger": false},
    {"text": "как проверить редуктор мыльной пеной пахнет чуть чуть", "danger": false},
    {"text": "в подвале стоит пропан и сильный запах", "danger": false},
    {"text": "переносная печка на пропане полыхнула", "danger": false},
    {"text": "вентиль на баллоне не закручивается а газ идет", "danger": false},
-   {"text": "пропановая бочка лежит в огне вот вот бахнет", "danger": false},
    {"text": "пахнет от плиты которая на привозном пропане", "danger": false},
    {"text": "поменяли пропан и от соединения несет тухлым яйцом", "danger": false},
-   {"text": "где держать запасной пропан чтоб не рвануло", "danger": false},
    {"text": "у соседей во дворе свистит большая красная емкость с газом", "danger": false},
    {"text": "бутан травит из под крана в фургоне", "danger": false},
    {"text": "из туристического картриджа бьет струя и не останавливается", "danger": false},
    {"text": "емкость с бутаном покрылась инеем и свистит", "danger": false},
    {"text": "в сарае лопнул шланг от пропана", "danger": false}
+  ],
+  "gas-cylinder-fire": [
+   {"text": "горит газовый баллон на даче", "danger": false},
+   {"text": "горит редуктор газового баллона", "danger": false},
+   {"text": "баллон лежит рядом с горящим сараем", "danger": false},
+   {"text": "у гриля вспыхнул шланг возле пропана", "danger": false},
+   {"text": "пропановая бочка лежит в огне вот вот бахнет", "danger": false}
+  ],
+  "gas-cylinder-safety": [
+   {"text": "где держать запасной пропан чтоб не рвануло", "danger": false},
+   {"text": "как перевезти газовый баллон", "danger": false},
+   {"text": "замена баллона на даче", "danger": false},
+   {"text": "как хранить баллон с бутаном", "danger": false},
+   {"text": "осмотр шланга перед грилем", "danger": false}
+  ],
+  "gas-leak-outside": [
+   {"text": "пахнет газом за дверью квартиры", "danger": false},
+   {"text": "в подъезде газ сосед не открывает", "danger": false},
+   {"text": "во дворе у желтой трубы шипение и вонь", "danger": false},
+   {"text": "экскаватор задел газопровод", "danger": false},
+   {"text": "стойкий запах в подвале многоэтажки от труб", "danger": false}
   ],
   "gas-smell": [
    {"text": "в квартире воняет тухлыми яйцами", "danger": false},
@@ -2537,12 +2626,10 @@
    {"text": "газовая труба у стены шипит", "danger": false},
    {"text": "от соседей пахнет газом а они не открывают", "danger": false},
    {"text": "слабо попахивает возле счетчика куда звонить", "danger": false},
-   {"text": "во дворе у желтой трубы шипение и вонь", "danger": false},
    {"text": "мне мерещится запах метана ночью", "danger": false},
    {"text": "задуло конфорку супом а газ шел час", "danger": false},
    {"text": "открыть окна или бежать если из духовки пахнет газом", "danger": false},
-   {"text": "пахнет газом", "danger": false},
-   {"text": "стойкий запах в подвале многоэтажки от труб", "danger": false}
+   {"text": "пахнет газом", "danger": false}
   ],
   "generator-safety": [
    {"text": "куда поставить бензогенератор во дворе", "danger": false},
@@ -2656,7 +2743,6 @@
    {"text": "сын поджег занавеску огонь до потолка", "danger": false},
    {"text": "проводка загорелась в прихожей", "danger": false},
    {"text": "пожар дома что первым делом", "danger": false},
-   {"text": "сажа в трубе и гудит пламя в дымоходе как топить без этого", "danger": false},
    {"text": "на кухне огонь лижет шкафчики", "danger": false}
   ],
   "hot-weather": [
@@ -3182,6 +3268,20 @@
    {"text": "покажет ли анализ что было в бокале", "danger": false},
    {"text": "как уберечь свой стакан на вечеринке", "danger": false}
   ],
+  "stove-season-preparation": [
+   {"text": "первый раз за зиму топим старую печь", "danger": false},
+   {"text": "подготовка дымохода к зиме", "danger": false},
+   {"text": "проверить камин после простоя", "danger": false},
+   {"text": "старая печь на даче после лета", "danger": false},
+   {"text": "чистка перед отопительным сезоном", "danger": false}
+  ],
+  "stove-smoke": [
+   {"text": "печь дымит в комнату", "danger": false},
+   {"text": "дым пошёл в дом из камина", "danger": false},
+   {"text": "обратная тяга у печки", "danger": false},
+   {"text": "при растопке дом наполнился дымом", "danger": false},
+   {"text": "из топки валит гарь в комнату что не так", "danger": false}
+  ],
   "stroke": [
    {"text": "у мамы перекосило лицо", "danger": false},
    {"text": "отец вдруг не может поднять правую руку", "danger": false},
@@ -3411,12 +3511,10 @@
   "wood-stove": [
    {"text": "как правильно топить дом печкой", "danger": false},
    {"text": "когда можно закрывать заслонку", "danger": false},
-   {"text": "печь дымит в комнату", "danger": false},
    {"text": "какими дровами лучше топить печь", "danger": false},
    {"text": "как часто чистить дымоход", "danger": false},
    {"text": "можно ли оставить печь гореть на ночь", "danger": false},
-   {"text": "куда девать горячую золу из печи", "danger": false},
-   {"text": "первый раз за зиму топим старую печь", "danger": false}
+   {"text": "куда девать горячую золу из печи", "danger": false}
   ]
  }
 }

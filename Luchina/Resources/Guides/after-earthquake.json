@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "nwstsnow": {
       "title": "During a Tsunami",
@@ -62,13 +62,40 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "outageko": {
-      "title": "정전 (Power Outages, Korean edition)",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/ko/power-outages",
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
       "region": "US",
-      "published": "2025-10-28",
-      "checked": "2026-12-26",
+      "published": "2026-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "femaco": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf#page=23",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -76,14 +103,14 @@
     "away": {
       "amount": 6,
       "unit": "metre",
-      "source": "outageko",
-      "quote": "창문에서 최소 20피트(6미터)"
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
     },
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cdceqafter",
-      "quote": "at least 20 feet from any window, door, or vent"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -193,21 +220,29 @@
     },
     {
       "text": {
-        "en": "Do not light a flame and do not touch switches or appliances until you are sure that there is no gas leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove in the home, the basement or the garage. Use them only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and vents.",
-        "ru": "Не зажигайте огонь и не трогайте выключатели и приборы, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь генератором, мангалом или походной плиткой в доме, подвале или гараже. Ставьте их только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и вентиляционных отверстий."
+        "en": "Avoid flames, switches and appliances until a gas leak is ruled out. If you smell gas, leave and call from safety. Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. Use grills and camp stoves only outdoors, at least {away-feet} feet from any building opening. Never burn charcoal on an enclosed balcony. See the card “Use a generator safely”.",
+        "ru": "Не пользуйтесь огнём, выключателями и приборами, пока не исключена утечка газа. При запахе газа уходите и звоните из безопасного места. Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. Гриль, мангал и походную горелку используйте только на улице, не ближе {away-feet} футов от любых проёмов зданий. Не жгите уголь на застеклённом балконе. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
-          "source": "cdceqafter",
-          "passage": "Inside the home"
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
         },
         {
-          "source": "cdceqafter",
-          "passage": "Prevent carbon monoxide poisoning."
+          "source": "cobasics",
+          "passage": "Portable generators"
         },
         {
-          "source": "outageko",
-          "passage": "정전 시 가전제품 사용"
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "femaco",
+          "passage": "Power outage, page 23, generators, camp stoves and charcoal grills"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, enclosed spaces"
         }
       ]
     },

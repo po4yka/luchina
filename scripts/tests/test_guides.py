@@ -90,6 +90,13 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_second_card_in_a_choice_also_needs_approval(self):
+        for language, value in (("en", "See the card “Adult” or “Child”."), ("ru", "См. карточку «Adult» или «Child».")):
+            guides = {i: dict(id=i, title=dict(ru=i, en=i), scope=None, steps=[]) for i in ("Start", "Adult", "Child")}
+            guides["Start"]["steps"] = [{"text": {language: value}}]
+            with self.assertRaisesRegex(ValueError, "hidden card Child"):
+                verifier["check_references"](guides, {"Start", "Adult"})
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))

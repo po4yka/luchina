@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "lightbulb.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "candle": {
       "title": "Candle Fire Safety",
@@ -23,7 +23,7 @@
       "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
       "region": "GB",
       "published": "2026-10-28",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "powercut": {
@@ -59,7 +59,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "outage": {
@@ -77,7 +77,7 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "heaters": {
@@ -88,6 +88,33 @@
       "published": "2025-11-05",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "portable": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "femaco": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf#page=23",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -106,8 +133,8 @@
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     },
     "clear-metre": {
       "amount": 1,
@@ -279,29 +306,29 @@
     },
     {
       "text": {
-        "en": "Never heat with a cooker or oven. No grill, camping stove or generator indoors, in a garage, shed, vehicle, camper or tent, even with doors open. Outdoors, {away} metres ({away-feet} feet) or more from windows and doors, a generator also from vents, buildings and garages. Refuel it only when cool. See the card “Use a generator safely”.",
-        "ru": "Не грейтесь плитой или духовкой. Мангал, гриль, туристическую горелку и генератор не используйте в доме, гараже, сарае, машине, кемпере и палатке, даже с открытыми дверями. На улице — не ближе {away} метров ({away-feet} футов) от окон и дверей, генератор — и от отдушин, зданий и гаражей. Генератор заправляйте, только когда он остыл. См. карточку «Как безопасно пользоваться генератором»."
+        "en": "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. Use grills and camp stoves only outdoors, at least {away-feet} feet from any building opening. Never burn charcoal on an enclosed balcony. Never heat with a cooker or oven. Never run an engine in a garage. Stop the generator and let it cool before refuelling. See the card “Use a generator safely”.",
+        "ru": "Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. Гриль, мангал и походную горелку используйте только на улице, не ближе {away-feet} футов от любых проёмов зданий. Не жгите уголь на застеклённом балконе. Не грейтесь плитой или духовкой. Не запускайте двигатель в гараже. Перед заправкой заглушите генератор и дайте ему остыть. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
         },
         {
-          "source": "outage",
-          "passage": "Generator Safety"
+          "source": "cobasics",
+          "passage": "Portable generators"
         },
         {
-          "source": "co",
-          "passage": "How to prevent carbon monoxide poisoning"
+          "source": "portable",
+          "passage": "Carbon Monoxide Hazards and Fire Hazards"
+        },
+        {
+          "source": "femaco",
+          "passage": "Power outage, page 23, generators, camp stoves and charcoal grills"
         },
         {
           "source": "cohome",
-          "passage": "Generator safety"
-        },
-        {
-          "source": "devices",
-          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
+          "passage": "Keep carbon monoxide out, enclosed spaces"
         }
       ]
     },

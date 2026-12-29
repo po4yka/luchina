@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "id": "gas-alarm",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "sensor.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "natural": {
+      "title": "Natural Gas Detector Manual",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/-/media/files/coned/documents/safety/safety/gas-safety/new-cosmos-natural-gas-detector/natural-gas-detector-manual.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "odor": {
+      "title": "Important Propane Safety Information",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/important-propane-safety-information/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "smoke": {
+      "title": "Smoke Alarms",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "tones": {
+      "title": "Smoke & Carbon Monoxide Alarms",
+      "publisher": "City of DuPont Fire Department",
+      "url": "https://www.dupontwa.gov/768/Smoke-Carbon-Monoxide-Alarms",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Gas, smoke or carbon monoxide alarm",
+    "ru": "Сработал датчик газа, дыма или угарного газа"
+  },
+  "scope": {
+    "en": "Alarm or an unfamiliar warning sound.",
+    "ru": "Тревога или непонятный сигнал извещателя."
+  },
+  "terms": {
+    "en": "detector alarm beeping smoke carbon monoxide methane propane",
+    "ru": "сигнализация пищит извещатель датчик тревога дым метан пропан угарный газ"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If an alarm sounds or you are unsure, get everyone outside now. Avoid switches, flames and phones indoors. From safety call emergency services. Do not go back if the sound stops.",
+        "ru": "При тревоге или сомнениях сразу выходите все на улицу. Внутри не трогайте выключатели, не пользуйтесь огнём и телефоном. Из безопасного места вызовите экстренную службу. Если сигнал стих, не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "tones",
+          "passage": "Alarm patterns and emergency response"
+        },
+        {
+          "source": "natural",
+          "passage": "What to do when the alarm sounds"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From outside tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. Natural gas and propane need detectors rated for those gases. Check the label only after permission to return.",
+        "ru": "Снаружи скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. Читайте маркировку только после разрешения на вход."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "Testing and accessible smoke alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "natural",
+          "passage": "What to do when the alarm sounds"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only after danger is ruled out, check the manual. A short chirp can mean a low battery or end of service life. Patterns vary. Replace batteries or the unit as directed and test it. For hearing loss choose suitable visual or vibrating alerts.",
+        "ru": "Только когда опасность исключена, сверьтесь с инструкцией. Короткий писк может означать разряд батареи или конец срока службы. Сигналы различаются. По инструкции замените батарею или прибор и проверьте его. При снижении слуха подберите световое или вибрационное оповещение."
+      },
+      "support": [
+        {
+          "source": "tones",
+          "passage": "Alarm patterns and emergency response"
+        },
+        {
+          "source": "smoke",
+          "passage": "Testing and accessible smoke alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,10 @@ The app bundle contains 39 country mappings and Worldwide. The scope includes al
 
 **Scope of verification.** The table records the public sources checked on 2026-12-25 for the [bundled summaries](../Luchina/Resources/Regions.json). Each summary is available in English and Russian. The app does not check the caller's location, coverage, operator language or ability to place a call. The register covers selected mobile call targets. It is not an exhaustive directory of local services. No test calls are permitted.
 
+### Gas leaks in Georgia
+
+On 2026-12-29, [SOCAR Georgia Gas](https://www.socargas.ge/en/in-case-of-emergency) listed 114 for its network and Sakorggazi. The gas guides give this number as text only for customers in the service area. The region selection does not identify the supplier. For an immediate threat to people, [112 Georgia](https://112.gov.ge/?lang=en&page_id=1715) is the emergency contact. Make the call from a safe place. Other regions keep their own emergency contacts. No test call is necessary.
+
 ## European Union
 
 The [EU facts page](https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en) and [member list](https://www.government.nl/themes/international-cooperation/european-union/eu-eea-efta-and-schengen-area-countries) establish the group. The [European Commission](https://digital-strategy.ec.europa.eu/en/policies/112) confirms free emergency calls to 112 from mobile and fixed phones across the EU for police, fire or ambulance services. Use the shared `eu` profile only for these explicit mappings.

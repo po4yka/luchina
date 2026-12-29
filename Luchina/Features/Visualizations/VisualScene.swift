@@ -60,6 +60,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case outsideCylinder, cabinAlarm
     case stoveExit, fluePath, stoveSurvey, stoveGap, stoveStarters
     case fuelBasket, stoveService, ashLid
+    case coEscape, cylinderRetreat, chimneySparks, smokeRetreat, cylinderHeat, stairwellExit, detectorExit
+    case alarmCheck, generatorExhaust, boilerSoot, uprightBottle, winterFlue
     case wildfireLeave, wildfireLights, smokeRoom, shelterBulletin, clearLot
     case wildfireDrill, buriedHeat, wetRubble
     case spillExit, spreadBlocks, shardWrap, beadLift, absorbentPatch
@@ -351,6 +353,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ("Wood stove", [
             .stoveExit, .fluePath, .stoveSurvey, .stoveGap, .stoveStarters, .fuelBasket, .stoveService,
             .ashLid,
+        ]),
+        ("Gas and heating", [
+            .coEscape, .cylinderRetreat, .chimneySparks, .smokeRetreat,
+            .cylinderHeat, .stairwellExit, .detectorExit, .alarmCheck,
+            .generatorExhaust, .boilerSoot, .uprightBottle, .winterFlue,
         ]),
         ("Wildfire near home", [
             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot, .wildfireDrill,
@@ -912,7 +919,19 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .outsideCylinder: "cylinder"
         case .cabinAlarm: "speaker.wave.2"
         case .stoveExit: "door.left.hand.open"
-        case .fluePath: "window.casement"
+        case .fluePath: "smoke.fill"
+        case .coEscape: "door.left.hand.open"
+        case .cylinderRetreat: "cylinder.fill"
+        case .chimneySparks: "flame.fill"
+        case .smokeRetreat: "smoke.fill"
+        case .cylinderHeat: "flame.circle.fill"
+        case .stairwellExit: "building.2.fill"
+        case .detectorExit: "bell.fill"
+        case .alarmCheck: "bell.fill"
+        case .generatorExhaust: "bolt.fill"
+        case .boilerSoot: "wrench.fill"
+        case .uprightBottle: "cylinder.fill"
+        case .winterFlue: "fireplace.fill"
         case .stoveSurvey: "house"
         case .stoveGap: "ruler"
         case .stoveStarters: "newspaper"
@@ -1346,7 +1365,19 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .outsideCylinder: app.text("Outdoor gas supply", table: "Visualizations")
         case .cabinAlarm: app.text("Alarm test", table: "Visualizations")
         case .stoveExit: app.text("Everybody goes outside", table: "Visualizations")
-        case .fluePath: app.text("Window and flue", table: "Visualizations")
+        case .fluePath: app.text("Smoke indoors", table: "Visualizations")
+        case .coEscape: app.text("Carbon monoxide alarm", table: "Visualizations")
+        case .cylinderRetreat: app.text("Gas leak", table: "Visualizations")
+        case .chimneySparks: app.text("Chimney fire", table: "Visualizations")
+        case .smokeRetreat: app.text("Smoke indoors", table: "Visualizations")
+        case .cylinderHeat: app.text("Fire near a cylinder", table: "Visualizations")
+        case .stairwellExit: app.text("Closed door", table: "Visualizations")
+        case .detectorExit: app.text("Unknown alarm", table: "Visualizations")
+        case .alarmCheck: app.text("Alarm button", table: "Visualizations")
+        case .generatorExhaust: app.text("Exhaust direction", table: "Visualizations")
+        case .boilerSoot: app.text("Soot", table: "Visualizations")
+        case .uprightBottle: app.text("Upright cylinder", table: "Visualizations")
+        case .winterFlue: app.text("Chimney brush", table: "Visualizations")
         case .stoveSurvey: app.text("Two stove rooms", table: "Visualizations")
         case .stoveGap: app.text("Space by the stove", table: "Visualizations")
         case .stoveStarters: app.text("Dry kindling", table: "Visualizations")
@@ -1798,7 +1829,19 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .outsideCylinder: app.text("The gas supply closes before the cylinder moves.", table: "Visualizations")
         case .cabinAlarm: app.text("The arcs represent a sound after the test button goes in.", table: "Visualizations")
         case .stoveExit: app.text("Both people leave and call from outside. The alarm or the symptoms are enough.", table: "Visualizations")
-        case .fluePath: app.text("No more wood goes in and the fire burns down. The window opens. The flue stays open.", table: "Visualizations")
+        case .fluePath: app.text("Both people move away before the call.", table: "Visualizations")
+        case .coEscape: app.text("Both people move away before the call.", table: "Visualizations")
+        case .cylinderRetreat: app.text("Both people move away before the call.", table: "Visualizations")
+        case .chimneySparks: app.text("Both people move away before the call.", table: "Visualizations")
+        case .smokeRetreat: app.text("Both people move away before the call.", table: "Visualizations")
+        case .cylinderHeat: app.text("Both people move away before the call.", table: "Visualizations")
+        case .stairwellExit: app.text("Both people move away before the call.", table: "Visualizations")
+        case .detectorExit: app.text("Both people move away before the call.", table: "Visualizations")
+        case .alarmCheck: app.text("The test button moves.", table: "Visualizations")
+        case .generatorExhaust: app.text("The arrow points away from the house.", table: "Visualizations")
+        case .boilerSoot: app.text("The marker points to soot.", table: "Visualizations")
+        case .uprightBottle: app.text("The strap holds the cylinder upright.", table: "Visualizations")
+        case .winterFlue: app.text("A professional cleans the cold flue.", table: "Visualizations")
         case .stoveSurvey: app.text("A detector in each room and a separate chimney inspection.", table: "Visualizations")
         case .stoveGap: app.text("The gap starts at the outer face of the stove.", table: "Visualizations")
         case .stoveStarters: app.text("Dry sticks or newspaper move through the stove opening.", table: "Visualizations")
@@ -2236,7 +2279,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .outsideCylinder: drawing.outsideCylinder(t)
         case .cabinAlarm: drawing.cabinAlarm(t, alternate: alternate)
         case .stoveExit: drawing.stoveExit(t, alternate: alternate)
-        case .fluePath: drawing.fluePath(t)
+        case .fluePath, .coEscape, .cylinderRetreat, .chimneySparks, .smokeRetreat, .cylinderHeat, .stairwellExit, .detectorExit:
+            drawing.heatingEscape(self, t)
+        case .alarmCheck, .generatorExhaust, .boilerSoot, .uprightBottle, .winterFlue:
+            drawing.heatingEquipment(self, t)
         case .stoveSurvey: drawing.stoveSurvey(t)
         case .stoveGap: drawing.stoveGap(t)
         case .stoveStarters: drawing.stoveStarters(t, alternate: alternate)

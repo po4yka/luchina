@@ -1,9 +1,49 @@
 #if DEBUG
+import Foundation
 import simd
 @testable import Luchina
 import Testing
 
 @Suite struct HeatSourceStudyTests {
+    @Test(arguments: [VisualScene.coEscape, .cylinderRetreat, .chimneySparks, .smokeRetreat, .fluePath,
+                      .cylinderHeat, .stairwellExit, .detectorExit])
+    func bothPeopleClearTheHazardBeforeCalling(_ scene: VisualScene) {
+        for frame in 0 ... 32 {
+            let t = Float(frame) / 32
+            let parts = scene.drawing(at: t).parts.filter(\.visible)
+            let heads = parts.filter { $0.tint == .skin && $0.size == V3(repeating: 0.171) }
+            #expect(heads.count == 2)
+            let phone = parts.contains { $0.size == V3(0.555, 0.098, 0.882) }
+            if phone { #expect(heads.allSatisfy { $0.center.x > 1.5 }) }
+            if frame == 32 { #expect(phone) }
+            if frame == 0 { #expect(!phone) }
+        }
+    }
+
+    @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInBothLanguages() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let available = Set(VisualScene.studies(in: library))
+        let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
+        struct Source: Decodable { let guide: String }
+        let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
+            .filter { Guide.heatingGuides.contains($0.value.guide) }
+        #expect(Set(sources.values.map(\.guide)) == Guide.heatingGuides)
+        #expect(sources.count == 28)
+        for id in sources.keys.sorted() {
+            let scene = try #require(VisualScene(rawValue: id))
+            #expect(available.contains(scene))
+            for language in [AppLanguage.english, .russian] {
+                let label = try #require(scene.reviewSource(in: library, language: language))
+                #expect(!label.contains("{"))
+            }
+            let renderer = try SceneRenderer(scene)
+            for t: Float in [0, 0.5, 1, 0.25] {
+                renderer.render(at: t, view: .overview(scene), aspect: 1, dark: t == 1, highlight: t == 0.5,
+                                alternate: false, showsJoints: false)
+            }
+        }
+    }
+
     private let tolerance: Float = 0.0001
 
     private func part(_ scene: VisualScene, _ t: Float, _ size: V3, alternate: Bool = false) throws -> SceneDrawing.Part {

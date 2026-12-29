@@ -1,5 +1,5 @@
 {
-  "content": "eff8a07e2c5b7b96",
+  "content": "cff1d539a6312c6b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,7 +249,7 @@
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, although Ready.gov allows at least 20 feet from windows and doors and Health Canada allows at least 6 metres from buildings. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
-          "resolution": null
+          "resolution": "Corrected. CDC requires more than twenty feet from windows, doors and vents. Health Canada gives a separate minimum of six metres from buildings. The text and the two value sources keep both conditions."
         },
         {
           "text": "Step 6, ru, medium: «Не держите включённым» can be understood as prohibiting prolonged running only. The NHS identifies starting engines in enclosed spaces as a risk, and Health Canada explicitly prohibits even turning on gas-powered equipment in a garage or shed.",
@@ -295,11 +295,11 @@
       "findings": [
         {
           "text": "Card, both, medium: For suspected poisoning, the card goes straight to evacuation. The NHS first advises stopping suspected appliances if possible, while Health Canada calls for immediate evacuation without searching for the source when an alarm sounds. The step follows Health Canada: everyone goes out at once.",
-          "resolution": null
+          "resolution": "The guide applies Health Canada’s immediate evacuation and emergency call sequence to alarms. NHS distinguishes less severe symptoms and permits stopping an appliance if possible. For an unknown exposure the guide takes the precaution of exiting first and seeking help outside. It does not ask the reader to judge severity indoors. Notify the gas service from safety if a gas appliance is suspected."
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, while Ready.gov permits at least 20 feet from windows and doors and Health Canada permits at least 6 metres from buildings. The step follows Ready.gov and Health Canada.",
-          "resolution": null
+          "resolution": "Corrected. CDC requires more than twenty feet from windows, doors and vents. Health Canada gives a separate minimum of six metres from buildings. The text and the two value sources keep both conditions."
         },
         {
           "text": "Step 5, ru, medium: «Берите только комнатные» is vague about what makes a heater or lamp suitable. The source requires equipment specifically designed for indoor use.",

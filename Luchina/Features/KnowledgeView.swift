@@ -35,6 +35,26 @@ struct Guide: Identifiable {
     var version = 0
     var bundledContent: String?
 
+    // These guides must lead with the exit or the safety condition, also after a direct search hit.
+    static let heatingGuides: Set<String> = [
+        "gas-smell", "gas-cylinder", "carbon-monoxide", "carbon-monoxide-prevention", "wood-stove",
+        "generator-safety", "camping-carbon-monoxide", "chimney-fire", "stove-smoke", "gas-cylinder-fire",
+        "gas-leak-outside", "gas-alarm", "gas-appliance-fault", "gas-cylinder-safety", "stove-season-preparation",
+    ]
+
+    var exitFirst: Bool { Self.heatingGuides.contains(id) }
+
+    var gasWarning: Bool {
+        ["gas-smell", "gas-cylinder", "gas-cylinder-fire", "gas-leak-outside", "gas-alarm",
+         "gas-appliance-fault", "gas-cylinder-safety"].contains(id)
+    }
+
+    func reading(at index: Int) -> String {
+        let instruction = steps[index].speech ?? steps[index].text
+        guard exitFirst, index == 0, let scope else { return instruction }
+        return instruction + " " + scope
+    }
+
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
         let guides = library.guides.map { Guide($0, app.language) }
@@ -288,6 +308,12 @@ struct GuideView: View {
     var body: some View {
         VStack(spacing: 0) {
             // The call button in the bar above is on the screen in each step, so the note is there too.
+            if guide.gasWarning && !isWithdrawn {
+                Text(app.guides.language == .russian
+                     ? "Звоните только вдали от газа" : "Call only away from gas")
+                    .font(.subheadline.bold()).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("guide.safeCall")
+            }
             if guide.discreet {
                 callNote.font(.footnote).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .padding(.horizontal).padding(.vertical, 4)
@@ -360,7 +386,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = guide.reading(at: step)
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -386,18 +412,18 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    if step == 0 && !guide.exitFirst { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.reading(at: step))"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || guide.exitFirst { scope.accessibilityHidden(step == 0 && guide.exitFirst) }
                 }
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
@@ -445,6 +471,22 @@ struct GuideView: View {
             // The note at the top has a size limit. This one has the full text size and covers each call below.
             if guide.discreet { callNote }
             EmergencyCall()
+            if ["gas-smell", "gas-leak-outside", "gas-appliance-fault", "carbon-monoxide"].contains(guide.id) {
+                Section {
+                    let ru = app.guides.language == .russian
+                    if let line = app.resources.gasService {
+                        Text(ru ? "Только для абонентов \(line.operatorName) в зоне обслуживания. При угрозе людям сначала вызовите экстренную службу."
+                                : "Only for \(line.operatorName) customers in its service area. For danger to people, call emergency services first.")
+                        Text(ru ? "Аварийная газовая служба · \(line.number)" : "Gas emergency service · \(line.number)")
+                            .accessibilityLabel(Text((ru ? "Аварийная газовая служба " : "Gas emergency service ") + line.number.map(String.init).joined(separator: " ")))
+                        Link(app.text("Source · \(app.regionName(app.region)) (online)"), destination: line.source)
+                        Text(app.text("\(app.regionName(app.region)) · Checked on \(line.checked)", table: "Guides"))
+                    } else {
+                        Text(ru ? "В безопасном месте найдите аварийный номер поставщика в счёте за газ. При угрозе людям сразу вызывайте экстренную службу."
+                                : "From safety, check your gas bill for the supplier’s emergency number. For danger to people call emergency services immediately.")
+                    }
+                }
+            }
             HelplineSection(guide: guide.id)
         }
     }

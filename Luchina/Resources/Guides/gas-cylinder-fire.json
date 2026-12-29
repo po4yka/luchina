@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "id": "gas-cylinder-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "firegas": {
+      "title": "GN 30: Action in the event of fire",
+      "publisher": "British Compressed Gases Association",
+      "url": "https://www.lancaster.gov.uk/assets/attach/12660/gn30.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gassafe": {
+      "title": "Gas safety",
+      "publisher": "Queensland Government",
+      "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
+      "region": "AU",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "odor": {
+      "title": "Important Propane Safety Information",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/important-propane-safety-information/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "propane": {
+      "title": "Safety Guide for Portable Propane Cylinders",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-guide-for-portable-propane-cylinders/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Gas cylinder exposed to fire",
+    "ru": "Баллон горит или нагревается от пожара"
+  },
+  "scope": {
+    "en": "Fire at the cylinder, hose or valve, or a fire nearby.",
+    "ru": "Огонь у баллона, шланга или вентиля либо пожар рядом."
+  },
+  "terms": {
+    "en": "cylinder propane tank hose regulator fire hot flames",
+    "ru": "горит газовый баллон нагревается пожар вентиль шланг редуктор огонь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get everyone well away now. Do not approach, move the cylinder or touch the valve. Call the fire service from a safe place away from gas. Report the cylinder and its location.",
+        "ru": "Сразу уведите всех подальше. Не приближайтесь, не переносите баллон и не трогайте вентиль. Вдали от газа вызовите пожарных. Скажите, где находится баллон."
+      },
+      "support": [
+        {
+          "source": "firegas",
+          "passage": "Page 43, cylinders involved in fires"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Heat can make a cylinder release gas. Stay away even if flames disappear. Keep others away. Do not use a phone, switches or flames near the leak.",
+        "ru": "От нагрева из баллона может выйти газ. Держитесь подальше, даже если пламя исчезло. Не подпускайте других. Вблизи утечки не пользуйтесь телефоном, выключателями или огнём."
+      },
+      "support": [
+        {
+          "source": "propane",
+          "passage": "Signs of a cylinder leak and transport of cylinders"
+        },
+        {
+          "source": "odor",
+          "passage": "Odor loss and what to do if you suspect a leak"
+        },
+        {
+          "source": "firegas",
+          "passage": "Page 43, cylinders involved in fires"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wait for the fire service to allow entry. Do not use a cylinder or fittings exposed to fire, smoke or excessive heat. Contact the supplier from safety for inspection or collection.",
+        "ru": "Ждите разрешения пожарных на вход. Не используйте баллон и арматуру после воздействия огня, дыма или сильного нагрева. Из безопасного места договоритесь с поставщиком об осмотре или вывозе."
+      },
+      "support": [
+        {
+          "source": "firegas",
+          "passage": "Page 43, cylinders involved in fires"
+        }
+      ]
+    }
+  ]
+}
