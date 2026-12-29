@@ -10,7 +10,6 @@ struct PlacesView: View {
     @State private var search = ""
 
     var body: some View {
-        let nearest = search.isEmpty && !area.placesFailed ? area.places.nearest(from: model.start) : [:]
         List {
             if area.placesFailed {
                 DetailLabel(title: app.text("The list of places cannot be opened", table: "Maps"),
@@ -34,19 +33,7 @@ struct PlacesView: View {
                         }
                     }
                 }
-                Section {
-                    ForEach(PlaceKind.allCases, id: \.self) { kind in
-                        if let hit = nearest[kind] {
-                            NavigationLink { PlaceList(model: model, area: area, kind: kind, close: close) } label: {
-                                DetailLabel(title: kind.title(app), detail: app.text("Nearest: \(app.distance(hit.meters))", table: "Maps") + (hit.place.notForDrinking == true ? " · " + app.text("Not for drinking", table: "Maps") : ""),
-                                            symbol: kind.symbol, color: Color(uiColor: kind.color))
-                            }
-                            .accessibilityIdentifier("places.\(kind.rawValue)")
-                        } else {
-                            DetailLabel(title: kind.title(app), detail: app.text("None in the data of this map", table: "Maps"), symbol: kind.symbol, color: .secondary)
-                        }
-                    }
-                } footer: { DataNote(area: area) }
+                KindRows(model: model, area: area, close: close)
             } else {
                 HitRows(model: model, area: area, kind: nil, search: search, close: close)
             }
@@ -75,6 +62,47 @@ struct PlaceList: View {
         .navigationTitle(kind.title(app))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+    }
+}
+
+/// The nearest place of each kind.
+private struct KindRows: View {
+    private struct Query: Equatable {
+        let area: String
+        let latitude: Double
+        let longitude: Double
+    }
+
+    @Environment(\.appLocale) private var app
+    let model: MapModel
+    let area: SavedArea
+    let close: () -> Void
+    @State private var nearest: [PlaceKind: PlaceIndex.Hit]?
+
+    var body: some View {
+        let start = model.start
+        Section {
+            if let nearest {
+                ForEach(PlaceKind.allCases, id: \.self) { kind in
+                    if let hit = nearest[kind] {
+                        NavigationLink { PlaceList(model: model, area: area, kind: kind, close: close) } label: {
+                            DetailLabel(title: kind.title(app), detail: app.text("Nearest: \(app.distance(hit.meters))", table: "Maps") + (hit.place.notForDrinking == true ? " · " + app.text("Not for drinking", table: "Maps") : ""),
+                                        symbol: kind.symbol, color: Color(uiColor: kind.color))
+                        }
+                        .accessibilityIdentifier("places.\(kind.rawValue)")
+                    } else {
+                        DetailLabel(title: kind.title(app), detail: app.text("None in the data of this map", table: "Maps"), symbol: kind.symbol, color: .secondary)
+                    }
+                }
+            } else {
+                ProgressView()
+            }
+        } footer: { DataNote(area: area) }
+        .task(id: Query(area: area.id, latitude: start.latitude, longitude: start.longitude)) {
+            let places = area.places
+            let found = await Task.detached(priority: .userInitiated) { places.nearest(from: start) }.value
+            if !Task.isCancelled { nearest = found }
+        }
     }
 }
 
