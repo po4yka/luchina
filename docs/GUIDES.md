@@ -20,7 +20,7 @@ A step can link to a guide by its exact title in the language of the steps. Some
 
 Open **Guides → Outdoor survival** or **Browse guides → By topic → Outdoor survival**. Both routes use the same catalog. The ten subjects include related guides from first aid, supplies and disasters. **Immediate action** lists each urgent guide once. The top-level count is the number of distinct guides. If the catalog has no matching guides, the entry is absent. A blank search restores the entry. The emergency list still opens directly.
 
-A step can offer a choice such as self-rescue or help from the bank. **Previous step** follows the choices that the reader made. A link to another guide opens it on the navigation stack. Use the navigation bar to return to the original step. Speech includes the scope at the start. The guide language applies to all choices. For the Debug review flow see [Outdoor survival studies](guide-scenes/README.md#outdoor-survival-studies).
+A step can offer a choice such as self-rescue or help from the bank. **Previous step** follows the choices that the reader made. A link to another guide opens it on the navigation stack. Use the navigation bar to return to the original step. Speech includes the scope at the start. The guide language applies to all choices. For the studies see [Outdoor survival studies](guide-scenes/README.md#outdoor-survival-studies).
 
 ### Extreme weather
 

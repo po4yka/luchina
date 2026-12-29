@@ -52,7 +52,7 @@ On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources
 
 ## Outdoor survival studies
 
-Use a Debug build with `-showHiddenGuides`. Open **Guides → Outdoor survival**. Select a topic and then a guide. At a step with an exact match, open **Internal previews**. Pause and rotate the scene. Compare the poses at the start, middle and end with the scope and the whole step. **Done** returns to the same step. A withdrawn guide or a new edition cannot use a study of another edition. These studies have no release approval.
+Open **Now → Tools → 3D examples** and select a study. Pause and rotate the scene. Compare the poses at the start, middle and end with the scope and the whole step. A withdrawn guide or a new edition cannot use a study of another edition.
 
 Each of the 24 outdoor scenarios has a dedicated study. [The register](studies.json) and [the test](../../LuchinaTests/BackcountryStudyTests.swift) specify the steps.
 
