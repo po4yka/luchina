@@ -1,5 +1,5 @@
 {
-  "content": "6848d232f80c76e9",
+  "content": "b8c979243781269d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -451,6 +451,19 @@
         {
           "text": "Step 1: Move medical advice immediately after evacuation and the emergency call. Both languages bury it after routine detector installation advice and omit the NHS requirement to seek advice as soon as possible. Step 7 (missing evidence): The supplied HSE passage supports stopping use of unsafe appliances but does not establish soot, pilot failure or unusual flame colour as diagnostic warning signs.",
           "resolution": "The first step now gives urgent medical advice before prevention. The HSE domestic FAQ lists the indicators in the full page."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6848d232f80c76e9",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions omit Health Canada's explicit instruction not to search for the CO source. Include it with immediate evacuation to prevent delays. Step 7 — The gas-smell response omits Con Edison's prohibition on operating phones, electrical devices, vehicles or flames near a suspected leak. Calling from safety alone does not address these ignition hazards. Step 7 — Missing evidence. The supplied HSE and Health Canada passages do not establish soot, extinguished pilot lights or unusual flame colour as the specified warning signs. Verify the supporting passage.",
+          "resolution": "Added the source search and ignition restrictions from Health Canada and Con Edison. HSE domestic FAQ gives the fault indicators."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "e3b0c12539558350",
+  "content": "f7067ce7f746bc6d",
   "checks": [
     {
       "vendor": "Google",
@@ -102,6 +102,19 @@
         {
           "text": "Step 2: Both languages omit the cited NSW precaution to direct pressure-relief valves away from buildings and combustible materials where possible. Step 3: Queensland explicitly directs immediate supply shutoff when a routine bubble test reveals a leak. The card omits this action. Distinguish controlled testing from an uncontrolled leak requiring immediate evacuation. Step 4: The supplied transport excerpts support upright securing and ignition avoidance but do not establish vehicle ventilation, direct travel or immediate unloading. Obtain the missing transport passage.",
           "resolution": "Follow the manufacturer instructions during a routine change. The card does not ask an untrained person to approach a leak or operate a valve after a failed test. Local requirements for transport and shutoff need an owner decision."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e3b0c12539558350",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 — The blanket no-touch instruction conflicts with the propane guide's conditional valve closure and Queensland's immediate shutoff after a positive leak test. Distinguish routine test leaks from fire, heat or visible vapour emergencies. Steps 1 and 3 — Fire-service clearance to return does not establish equipment safety. The propane guide requires professional inspection before reuse. BCGA explicitly prohibits using heat-, smoke- or fire-damaged equipment. Step 4 — Missing evidence. The supplied transport excerpts support upright restraint, closed valves and ignition precautions, but do not establish vehicle ventilation, direct travel or immediate unloading. Verify those passages separately.",
+          "resolution": "Added a separate inspection before reuse. PERC gives transport precautions. Do not approach a damaged cylinder. The valve action depends on the condition of the cylinder and the surrounding area."
         }
       ]
     }

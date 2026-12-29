@@ -1,5 +1,5 @@
 {
-  "content": "942cd9604308a921",
+  "content": "53bf81b3d8d05ca8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -301,6 +301,19 @@
         {
           "text": "Step 2: Include flames above the chimney as an independent evacuation trigger. Northamptonshire identifies this sign, which the other chimney emergency cards already cover. Step 2 (source conflict): Northamptonshire conditionally permits closing dampers and air vents when safe. The unconditional prohibition on damper adjustment is stricter. Distinguish the evacuation-first policy from the cited conditional guidance. Step 3: Smoke alarm placement omits bedrooms and the areas immediately outside sleeping spaces. USFA specifies both in addition to every level.",
           "resolution": "Added flames above the chimney and bedroom alarm placement. Northamptonshire makes the damper action conditional. Keep the evacuation procedure pending the owner decision."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "942cd9604308a921",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions prohibit return without specifying when it becomes safe. Health Canada requires professional correction of the cause, and NHS requires medical advice before return after suspected poisoning. Step 2 — The unconditional prohibition on adjusting the damper conflicts with Northamptonshire's conditional chimney-fire guidance. Distinguish avoiding evacuation delays from an absolute prohibition when safe closure is possible. Step 5 — Both versions omit Lethbridge's explicit exception for gas odour. Before lighting, instruct users to evacuate without attempting ignition if they smell gas.",
+          "resolution": "Clarified the return conditions and the gas smell exception. As the Northamptonshire action is conditional, the card does not instruct a person to approach a fire."
         }
       ]
     }

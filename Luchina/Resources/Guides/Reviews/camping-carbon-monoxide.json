@@ -1,5 +1,5 @@
 {
-  "content": "524c1cc2d8cebd34",
+  "content": "5ed9a93124a4ff47",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -408,6 +408,19 @@
         {
           "text": "Step 2: Both languages specify medical advice before returning without stating its urgency until the later symptom discussion. Make prompt medical assessment explicit here for suspected exposure, including when symptoms improve.",
           "resolution": "The revised second step explicitly calls for urgent medical advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "524c1cc2d8cebd34",
+      "findings": [
+        {
+          "text": "Steps 1–2 — Both versions instruct users to call emergency services twice consecutively. Make the second instruction conditional on the first call not having connected, especially for spoken playback. Step 2 — Both versions place cross-card navigation before urgent medical advice. Move medical assessment and the return restriction ahead of navigation to avoid delaying care after exposure.",
+          "resolution": "Made the repeat call conditional and moved medical advice before the later guide references."
         }
       ]
     }

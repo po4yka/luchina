@@ -1,5 +1,5 @@
 {
-  "content": "e42b45dd29c5002d",
+  "content": "42d95d8c6ed17f20",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -413,6 +413,19 @@
         {
           "text": "Step 1: Both languages make medical advice a prerequisite for returning but omit the NHS instruction to seek it as soon as possible after suspected poisoning. Step 6: FDA specifically directs people dependent on powered medical devices to notify their electricity provider and fire department. The general emergency call leaves the electricity provider notification uncovered.",
           "resolution": "The first step gives urgent medical advice and the FDA emergency service call. Advance notification to the provider concerns preparation before an outage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e42b45dd29c5002d",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions say to leave and call from outside, although symptoms may begin outdoors beside the generator. Explicitly direct people away from exhaust into fresh air immediately, as CPSC specifies. Steps 2–3 — Generator operation precedes alarm installation and testing in both versions. Make working CO alarms a precondition for operation, consistent with CDC and CPSC guidance.",
+          "resolution": "The first action covers people near exhaust outdoors. The placement step now requires working alarms before use."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "2d54962c1f7c0deb",
+  "content": "21bf3d6ef58f6f27",
   "checks": [
     {
       "vendor": "Google",
@@ -84,6 +84,19 @@
         {
           "text": "Step 3 (Russian): «Или видно пламя» can include ordinary visible fire in the stove. Specify flames emerging from the chimney, matching the English trigger and Northamptonshire guidance.",
           "resolution": "The Russian warning now identifies flames coming from the chimney."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d54962c1f7c0deb",
+      "findings": [
+        {
+          "text": "Step 1 — Russian only prohibits connecting another appliance to the same flue. English also prohibits existing shared use. Require checking for an existing shared flue before lighting in Russian. Step 3 — Both versions omit Lethbridge's explicit prohibition on lighting a heating appliance when gas is smelled. Place the evacuation instruction before ignition. Step 3 — The return warning gives no clearance condition after a CO alarm. Specify that a professional must correct the cause before re-entry, as Health Canada requires.",
+          "resolution": "The guide now explicitly excludes a shared flue in use and lighting during a suspected leak. The return conditions apply to carbon monoxide alarms."
         }
       ]
     }

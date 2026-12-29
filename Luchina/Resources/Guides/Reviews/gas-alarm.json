@@ -1,5 +1,5 @@
 {
-  "content": "85b767d3bdf6cfec",
+  "content": "275d8c87b07ec4f7",
   "checks": [
     {
       "vendor": "Google",
@@ -115,6 +115,19 @@
         {
           "text": "Step 1 (Russian): «Не включайте технику» prohibits starting equipment but omits operating equipment already running. Match the broader English prohibition and explicitly include starting vehicles. Step 2: The carbon monoxide branch omits urgent medical advice after suspected exposure and before re-entry. Professional correction of the source alone does not satisfy both NHS and Health Canada guidance. Step 3 (missing evidence): The supplied excerpts do not establish the specific recommendation for visual or vibrating alerts. Provide the relevant accessibility guidance.",
           "resolution": "The Russian warning now covers using equipment as well as starting it. Added urgent medical advice. USFA describes strobe and vibrating alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "85b767d3bdf6cfec",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions direct everyone outside but omit the outdoor-leak case. Con Edison explicitly requires leaving the affected area even when already outside. Clarify that reaching the doorway is insufficient. Step 2 — Both versions mention urgent medical advice separately from CO re-entry clearance. NHS requires obtaining that advice before returning after suspected poisoning, even if the source has been corrected. Step 2 — Both versions omit the distinction between permission to return and permission to reuse gas equipment. The supplied propane guidance requires professional inspection before reuse, and Connecticut prohibits restoring shut-off gas yourself.",
+          "resolution": "Added outdoor withdrawal, professional clearance, the medical condition for return and a separate check before appliance reuse."
         }
       ]
     }
