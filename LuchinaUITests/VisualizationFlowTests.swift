@@ -31,10 +31,12 @@ import XCTest
 
     /// The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
     private func showTopOfModel() {
-        guard !app.buttons["scene.viewpoint"].isHittable else { return }
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
-            forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
-            withVelocity: .slow, thenHoldForDuration: 0.1)
+        // The distance depends on where the search for the last control stopped.
+        for _ in 0 ..< 4 where !app.buttons["scene.viewpoint"].isHittable {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
+                forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
+                withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
     }
 
     private func capture(_ name: String) {
