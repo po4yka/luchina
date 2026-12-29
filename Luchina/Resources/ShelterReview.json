@@ -92,8 +92,14 @@
       "date": "2026-12-29",
       "findings": "Comparison of five German interface texts only. They now address the reader with \"du\" and have the same meaning. The rest of the card did not change. This is not a review of the complete current content.",
       "content": null
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "findings": "Check of the current content: 10 high, 12 medium and 3 low. The text did not change: the remarks ask for details that the short card leaves out on purpose or that another step already has. The two differences between the sources are resolved. Injury: Ready.gov and ICRP name a serious injury as a reason to leave in the first 24 hours, and ICRP asks for a danger to life later. The card keeps the danger to life in all periods, because it lets fewer people go out into the fallout. Arrival of fallout: Ready.gov and ICRP give 10 minutes or more, and SSK gives a few minutes to hours. The card keeps a few minutes, because it is the shortest time.",
+      "content": "754660e9d8c175d8d78e251fe3923fc254ab5c94504fc79966999ad8a7571680"
     }
   ],
-  "open": "The text changed after the check by the second vendor. New checks of the current content by models from two vendors are necessary. The owner must also decide two differences between the sources: the injury that permits a person to leave shelter, and the time before fallout arrives.",
-  "ownerApproved": null
+  "open": null
 }

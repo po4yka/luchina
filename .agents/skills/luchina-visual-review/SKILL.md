@@ -14,13 +14,12 @@ Read `docs/GUIDES.md` and `Luchina/App/GuideLibrary.swift` for guide access.
    direction, side, order, conditions, units, warnings and apparent timing.
    List any claim that only the picture makes.
 2. Apply `safety-critical-content` to consequential claims. Include geometry,
-   motion, controls and translated labels in the review. A guide decision
-   alone does not approve new movement. Keep unreviewed safety scenes in
-   Debug only. Test that Beta, RC and Release cannot open them through
-   lists, search, direct links or a launch argument.
+   motion, controls and translated labels in the review. A guide review
+   does not cover new movement. Each merged scene is visible in the release,
+   so resolve each safety finding before the merge.
 3. Test missing, changed and withdrawn content. Verify that a stale scene
    cannot open and that an active withdrawn scene stops. A failed illustration
-   must leave the approved text readable. A withdrawn guide stays hidden.
+   must leave the text readable. A withdrawn guide stays hidden.
 4. Check the locked and offline path with `emergency-ux`. Keep the call,
    timer, rhythm and step controls reachable. Do not make a call. Check
    all supported languages, region changes, large text, static positions

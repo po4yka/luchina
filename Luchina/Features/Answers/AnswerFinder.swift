@@ -55,7 +55,7 @@ final class AnswerFinder {
         let question: String
         /// The guide or the call that must be first. The app then generates no text.
         var urgent: Guide?
-        /// Also true if the region has no number and no guide has an approval.
+        /// Also true if the region has no number and no guide is available.
         var isUrgent = false
         var needsReview = false
         var passages: [AnswerPassage] = []

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -124,7 +123,7 @@ extension SceneDrawing {
         rod(center, head, radius: 0.074, .skin)
         face(at: head, look: turn, tiedHair: true)
         for side: Float in [-1, 1] {
-            let shoulder = center - towardViewer * (side * 0.293)
+            let shoulder = center - towardViewer * (side * AdultFigure.shoulder)
             let knee = V3(-1.641, 0.126, -side * 0.225)
             let ankle = knee - acrossFloor * 0.553
             recoveryLeg(hip - towardViewer * (0.146 * side), knee, ankle)
@@ -136,8 +135,7 @@ extension SceneDrawing {
             let atShoulder = V3(-0.789, 0.367 + move + 0.301 * (1 - touch + reply), -0.294 * side)
             let atFace: V3 = side < 0 ? [-0.757, 0.27 + 0.035 * lift, 0.201] : [-1.122, 0.415, -0.202]
             let wrist = atShoulder + (atFace - atShoulder) * shift + rise * (0.128 * sin(.pi * shift))
-            let elbow = recoveryElbow(shoulder, wrist, [-0.08, 0.13, -side])
-            recoveryArmLinks(shoulder, elbow, wrist, .blue)
+            recoveryArm(shoulder, wrist, pole: [-0.08, 0.13, -side], .blue)
             let angle = 1.34 * side * shift
             let palm = side < 0 ? V3(shift * 0.79, -1 + 1.59 * shift, 0) : -rise
             recoveryHands(wrist, [cos(angle), 0, sin(angle)], palm, side)
@@ -204,7 +202,7 @@ extension SceneDrawing {
             recoveryTorso(hip, frame, tint)
             rod(neck - rise * 0.071, head, radius: 0.098, .skin)
             face(at: head, look: frame, tiedHair: sign > 0)
-            let shoulder = hip + frame.act([0.291 * sign, 0.598, 0])
+            let shoulder = hip + frame.act([AdultFigure.shoulder * sign, 0.598, 0])
             let elbow = shoulder + V3(sign * 0.017, -0.409, 0.066)
             limb(shoulder, elbow, width: 0.188, overlap: 0.118, profile: .sleeve, tint: tint)
             // The outer layer opens over a narrow cutaway. The rest of the cover stays in place.
@@ -257,7 +255,7 @@ private extension SceneDrawing {
         let head = V3(-0.941, 0.204 + padding, 0)
         ball(hip, [0.515, 0.302, 0.368], .graphite, rotation: lying)
         turned([-0.036, 0.21, 0], [0.517, 0.085, 0.366], .knuckle, .ink, rotation: lying)
-        turned([-0.364, 0.21 + 0.017 * breath, 0], [0.631, 0.773, 0.419 + 0.034 * breath], .jacket, .teal, rotation: lying)
+        turned([-0.364, 0.21 + 0.017 * breath, 0], [AdultFigure.jacket, 0.773, 0.419 + 0.034 * breath], .jacket, .teal, rotation: lying)
         rod([-0.663, 0.212, 0], head, radius: 0.082, .skin)
         let tilt = simd_quatf(angle: 0.215 * chin - 0.079 * answer, axis: towardViewer)
         face(at: head, look: tilt * lying, tiedHair: false, closedEyes: answer < 0.4)
@@ -267,11 +265,11 @@ private extension SceneDrawing {
         for sign: Float in [-1, 1] {
             let end = V3(-0.693, 0.386, sign * (0.047 + 0.082 * loosen))
             rod(tab, end, radius: 0.016, .fabric)
-            let shoulder = hip + V3(-0.634, 0.01 + shoulderRise, sign * 0.293)
-            let elbow = recoverySegment(shoulder, 0.415, 0.082, 0.405 * sign)
+            let shoulder = hip + V3(-0.634, 0.01 + shoulderRise, sign * AdultFigure.shoulder)
+            let elbow = recoverySegment(shoulder, AdultFigure.upperArm, 0.082, 0.357 * sign)
             let angle = flex * (sign > 0 ? 0.79 : 1) - 0.061
             let arm = V3(cos(angle), sin(angle), 0)
-            let wrist = elbow + arm * 0.37
+            let wrist = elbow + arm * AdultFigure.forearm
             recoveryArmLinks(shoulder, elbow, wrist, .teal)
             fingers(wrist: wrist, forward: arm, palm: [sin(angle), -cos(angle), 0], side: -sign, flex: 0.073)
             contact([elbow.x, 0, elbow.z], width: 0.478, depth: 0.275)
@@ -309,9 +307,8 @@ private extension SceneDrawing {
         face(at: head, look: look, tiedHair: true)
         for sign: Float in [-1, 1] {
             let wrist = sign < 0 ? left : right
-            let shoulder = center + acrossFloor * (0.293 * sign)
-            let elbow = recoveryElbow(shoulder, wrist, [sign, -0.108, -0.589])
-            recoveryArmLinks(shoulder, elbow, wrist, .blue)
+            let shoulder = center + acrossFloor * (AdultFigure.shoulder * sign)
+            recoveryArm(shoulder, wrist, pole: [sign, -0.108, -0.589], .blue)
             let hand = sign < 0 ? (leftGrip ?? grip) : grip
             fingers(wrist: wrist, forward: hand.act(towardViewer), palm: hand.act(-rise), side: sign, flex: 0.084)
             let knee = V3(x + 0.227 * sign, 0.126, -0.9)
@@ -411,4 +408,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

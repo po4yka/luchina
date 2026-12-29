@@ -116,7 +116,7 @@ final class FamilyFlowTests: XCTestCase {
     /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
     func testRhythmLocksFamilyScreens() {
         for start in ["member", "preview"] {
-            openFamily(arguments: ["-showHiddenGuides"])
+            openFamily()
             let screen = start == "member" ? app.buttons["editor.cancel"] : app.buttons["paper.share"]
             if start == "member" {
                 tap(app.buttons["family.members"])

@@ -1,4 +1,4 @@
-"""Check the image tool with synthetic mosaics. Run with: uv run --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py"""
+"""Check the image tool with synthetic mosaics. Run with: uv run --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py"""
 
 import importlib.util
 import json
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-READY = all(importlib.util.find_spec(name) for name in ("rasterio", "numpy")) and shutil.which("pmtiles")
+READY = all(importlib.util.find_spec(name) for name in ("rasterio", "numpy", "scipy")) and shutil.which("pmtiles")
 if READY:
     import numpy
     import rasterio
@@ -72,6 +72,56 @@ class ImageToolTests(unittest.TestCase):
         red = alone[3] == 255
         self.assertTrue((both[0][red] == 255).all() and (both[1][red] == 0).all())
         self.assertTrue((both[1][~red & (both[3] == 255)] == 255).all())
+
+    def test_lines_between_scenes_disappear(self):
+        for name, value in dict(MOSAIC=600, TOP=16, LEFT=(100, 106), PART=100).items():
+            self.addCleanup(setattr, tool, name, getattr(tool, name))
+            setattr(tool, name, value)
+        # The first columns of the mosaic come from a scene with more haze.
+        source = mosaic(self.folder / "east", slice(0, 106), (300, 400, 600))
+        for name, value in zip(("B04", "B03", "B02"), (200, 260, 300)):
+            with rasterio.open(source / f"{name}.tif", "r+") as file:
+                file.write(numpy.full((584, 494), value, "int16"), 1, window=tool.Window(106, 16, 494, 584))
+                file.write(numpy.full((16, 600), 500, "int16"), 1, window=tool.Window(0, 0, 600, 16))
+        line, (_, down), (_, across) = lines = tool.steps(source)
+        self.assertEqual(line, 106)
+        numpy.testing.assert_allclose(down.mean(1), (-100, -140, -300))
+        numpy.testing.assert_allclose(across[:, -1], (-300, -240, -200))
+        changes = tool.corrections([source], [lines])
+        # Without a neighbor, the main part keeps its colors.
+        self.assertFalse(changes[0][2].any())
+        for tile in tool.tiles(BOX, 13):
+            image = tool.picture([tool.open_source(source, changes[0], lines)], tile, 3000)
+            self.assertLessEqual(numpy.ptp(image[:3, image[3] > 0], axis=1).max(), 1)
+
+    def test_other_sources_and_mosaics_without_a_line_keep_their_colors(self):
+        for name, value in dict(MOSAIC=600, LEFT=(100, 106), PART=30).items():
+            self.addCleanup(setattr, tool, name, getattr(tool, name))
+            setattr(tool, name, value)
+        source = mosaic(self.folder / "ground", slice(0, 600), (200, 200, 200))
+        for seed, name in enumerate(("B04", "B03", "B02")):
+            with rasterio.open(source / f"{name}.tif", "r+") as file:
+                file.write(numpy.random.default_rng(seed).integers(100, 900, (600, 600), "int16"), 1)
+        self.assertFalse(tool.steps(source)[1][1].any())
+        plain = self.folder / "plain.tif"
+        with rasterio.open(plain, "w", driver="GTiff", width=600, height=600, count=3, dtype="int16", nodata=0,
+                           crs="EPSG:32631", transform=from_origin(375500, 4708500, 10, 10)) as file:
+            file.write(numpy.full((3, 600, 600), 2000, "int16"))
+        self.assertIsNone(tool.steps(plain))
+        for _, _, change in tool.corrections([source, plain], [tool.steps(source), None]):
+            self.assertFalse(change.any())
+
+    def test_neighbors_agree_at_their_edge(self):
+        for name, value in dict(MOSAIC=600, LEFT=(100, 106), PART=100).items():
+            self.addCleanup(setattr, tool, name, getattr(tool, name))
+            setattr(tool, name, value)
+        west, east = (mosaic(self.folder / name, slice(0, 600), (200, 200, 200)) for name in ("west", "east"))
+        # The complete overlap is in the strip of the second mosaic, which changes by 100.
+        places, flat = numpy.array([0, 600]), numpy.zeros((3, 2))
+        lines = (106, (places, flat), (places, flat)), (600, (places, flat + 100), (places, flat))
+        one, two = (change[2] for change in tool.corrections([west, east], lines))
+        numpy.testing.assert_allclose(one, two + 100, atol=6)
+        numpy.testing.assert_allclose(one, 50, atol=4)
 
     def test_outline_removes_the_tiles_outside(self):
         path = self.folder / "area.poly"

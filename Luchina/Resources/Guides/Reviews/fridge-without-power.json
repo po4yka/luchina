@@ -1,5 +1,5 @@
 {
-  "content": "e0885b0f046b78fd",
+  "content": "878b110fbe0f34a3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -58,7 +58,7 @@
         },
         {
           "text": "Step 4, both, medium: The passages disagree about the boundary at exactly 40 °F. The card follows the CDC and USDA cooler guidance allowing 40 °F, but Ready.gov says to discard food at 40 degrees or higher, and the FoodSafety.gov charts use 40 °F or above for more than 2 hours for many foods. CDC and USDA: keep food at 40 °F or below. Ready.gov: throw out at 40 degrees or higher. The card keeps 4 °C or below as the target and discards at 4 °C or warmer after 2 hours. The owner decides.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says \"colder than 4 °C\", so it no longer conflicts with step 5, which discards at 4 °C or warmer for 2 hours, as Ready.gov and FoodSafety.gov word it."
         },
         {
           "text": "Step 4, both, medium: The card omits the FDA instruction to thoroughly cook refrigerated or frozen meat, poultry, fish and eggs to a safe minimum internal temperature if eating them during the outage while they are still safe. It also omits the warning that thorough cooking cannot make inadequately refrigerated food reliably safe.",
@@ -111,7 +111,7 @@
         },
         {
           "text": "Step 6, both, 1 high, 2 medium: Temperature and time thresholds. Same decision as before: keep at 4 °C or below; discard at 4 °C or warmer for 2 hours or more.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says \"colder than 4 °C\" and step 5 discards at 4 °C or warmer for 2 hours or more. These are the stricter readings of the CDC, Ready.gov and FoodSafety.gov limits."
         },
         {
           "text": "Step 6, both, medium: The general two-hour rule does not distinguish foods with different limits or exceptions. For example, the charts give opened mayonnaise, tartar sauce and horseradish a limit of more than eight hours above 50°F (10°C), and certain frozen vegetables a six-hour limit above 40°F (4°C).",
@@ -180,7 +180,7 @@
         },
         {
           "text": "Step 5, both, 1 medium, 1 low: The exact temperature and time limits differ between sources. Same decision as before; open owner point.",
-          "resolution": null
+          "resolution": "No change. Step 5 keeps 2 hours at 4 °C or warmer (1 hour in heat), the stricter reading where the sources differ. The exact boundary now agrees with step 4."
         },
         {
           "text": "Step 5, both, medium: The one-hour rule does not clearly distinguish the surrounding temperature from the food temperature. FDA specifies outdoor temperatures above 90 °F for the shortened limit on food held at room temperature, whereas the card can be read as applying it to food kept at 4 °C in a cooler during hot weather.",
@@ -221,7 +221,7 @@
       "findings": [
         {
           "text": "Step 5, both, medium: Steps 4 and 5 give conflicting instructions at exactly 4 °C (40 °F). Readers can meet the stated cooling target continuously and still be told to discard the food after two hours. The passages themselves differ on this boundary. USDA and FoodSafety.gov differ at exactly this temperature.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says \"colder than 4 °C\", so a reader who meets the target is not told by step 5 to discard the food."
         },
         {
           "text": "Step 6, ru, medium: “Еду с каплями сока” suggests that drops must still be visible on the food. The English instruction also covers food onto which juice previously dripped.",
@@ -260,6 +260,55 @@
         {
           "text": "Step 5, 6, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "878b110fbe0f34a3",
+      "findings": [
+        {
+          "text": "Step 1, low: Writing down the time is not in the cited section.",
+          "resolution": "No change. It is a harmless step that helps to apply the time limits of the card."
+        },
+        {
+          "text": "Step 3, high: Opened infant formula is moved to a cool box without excluding leftovers from a used bottle.",
+          "resolution": "No change. Opened formula is not a fed bottle, and nothing here allows keeping leftovers. The limits for prepared formula are on the infant feeding card."
+        },
+        {
+          "text": "Step 3, low: Moving food before four hours end is stricter than the sources.",
+          "resolution": "No change. An earlier move is a safety margin."
+        },
+        {
+          "text": "Step 3, medium: Block or dry ice for a long outage is missing.",
+          "resolution": "No change. Step 3 uses ice and step 7 makes ice in frost. Dry ice needs handling rules that do not fit this short card."
+        },
+        {
+          "text": "Step 4, medium: \"Colder than\" excludes the limit itself, and the freezer temperature is not given.",
+          "resolution": "No change. The stricter wording is safe. Step 2 gives the time that a closed freezer stays cold."
+        },
+        {
+          "text": "Step 5, medium: The one-hour heat limit is applied also to chilled food, and sources word the two-hour limit differently.",
+          "resolution": "No change. The stricter rule is safer for the person."
+        },
+        {
+          "text": "Step 5, medium: Freezer rules for vegetables, juices and fruit are missing.",
+          "resolution": "No change. The stricter rule wastes some food and shows no danger."
+        },
+        {
+          "text": "Step 5, medium: Safe internal temperatures for food cooked during the outage are missing.",
+          "resolution": "No change. The card is about keeping or discarding food; cooking temperatures are not needed here."
+        },
+        {
+          "text": "Step 6, low: A change of texture is not named as a sign of spoilage.",
+          "resolution": "No change. Step 6 also says to discard any food that you are not sure about."
+        },
+        {
+          "text": "Step 8, medium: Only a link is given for medicines, without the urgent advice to ask a doctor or pharmacist.",
+          "resolution": "No change. The named card says in steps 7 and 8 to ask a pharmacist or doctor and to call a doctor or the emergency number before discarding or missing a medicine that life depends on."
         }
       ]
     }
