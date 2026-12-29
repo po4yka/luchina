@@ -15,7 +15,7 @@ INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
-         "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+         "day", "week", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -76,7 +76,8 @@ def check_text(guide, text, used):
 def check_value(guide, key, value):
     name = f"{guide['id']}/{key}"
     require(set(value) - {"within"} == {"amount", "unit", "source", "quote"}, f"{name} has missing or unknown fields")
-    require(value["unit"] in UNITS and value["amount"] > 0, f"{name} has an unknown unit or amount")
+    require(value["unit"] in UNITS and type(value["amount"]) in (int, float) and value["amount"] > 0,
+            f"{name} has an unknown unit or amount")
     require(value["source"] in guide["sources"], f"{name} has an unknown source")
     require(len(value["quote"].split()) < 15, f"{name} needs a shorter quote")
     quoted = {float(number.replace(",", "")) for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", value["quote"])}
@@ -120,8 +121,12 @@ def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
     for guide in guides.values():
         for step in guide["steps"]:
-            for target in step.get("links", []):
-                require(target in guides, f"{guide['id']} links to unknown guide {target}")
+            for link in step.get("links", []):
+                target, _, anchor = link.partition("#")
+                require(target in guides and target != guide["id"], f"{guide['id']}: unknown or self link {link}")
+                require(not anchor or any(s.get("anchor") == anchor for s in guides[target]["steps"]),
+                        f"{guide['id']}: missing step {link}")
+                require(guide["id"] not in approved or target in approved, f"{guide['id']}: hidden target {link}")
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
@@ -157,19 +162,35 @@ def check_guide(guide, stem, resources=RESOURCES):
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
     require("region" not in guide["steps"][0], f"{name} needs a common first step")
+    anchors = [s["anchor"] for s in guide["steps"] if "anchor" in s]
+    require(len(set(anchors)) == len(anchors) and all(re.fullmatch(r"[a-z]+(-[a-z]+)*", x) for x in anchors),
+            f"{name}: invalid anchor")
+    choices = [i for i, s in enumerate(guide["steps"]) if "choice" in s]
+    require(not choices or (choices[0] == 1 and len(choices) > 1), f"{name}: invalid choices")
     for step in guide["steps"]:
         if "part" in step:
             check_text(guide, step["part"], used)
         if "region" in step:
             require(re.fullmatch("[A-Z]{2}", step["region"]), f"{name} needs a country code")
+        if "timerEnd" in step:
+            require("timer" in step, f"{name}: timer message without a timer")
+            check_text(guide, step["timerEnd"], used)
+        if "choice" in step:
+            check_text(guide, step["choice"], used)
         if "links" in step:
             links = step["links"]
-            require(isinstance(links, list) and all(isinstance(link, str) for link in links)
-                    and name not in links and len(links) == len(set(links)), f"{name} has invalid links")
-        require({"text"} <= set(step) <= {"text", "speech", "part", "region", "links", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+            require(isinstance(links, list) and links and all(isinstance(x, str) for x in links)
+                    and len(set(links)) == len(links) and all(x.partition("#")[0] != name for x in links)
+                    and all(re.fullmatch(r"[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?", x) for x in links),
+                    f"{name}: invalid links")
+        require({"text"} <= set(step) <= {"text", "speech", "part", "region", "support", "illustration", "timer", "rhythm", "choice", "anchor", "links", "timerEnd"}, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
+            for language in LANGUAGES:
+                visible = re.findall(r"\{[a-z-]+\}", step["text"][language])
+                spoken = re.findall(r"\{[a-z-]+\}", step["speech"][language])
+                require(visible == spoken, f"{name}/{language} has different values in speech and text")
         support = step.get("support", [])
         require(support or not guide["medical"], f"{name} has a step without a source passage")
         for item in support:

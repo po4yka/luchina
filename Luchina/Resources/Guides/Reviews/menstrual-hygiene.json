@@ -1,0 +1,35 @@
+{
+  "content": "0ac8e76db6e588c1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "89904a3c8b9b2cf0",
+      "findings": [
+        {
+          "text": "Step 2, medium: The sanitizer fallback omits the warning against using it on visibly dirty or greasy hands and the instruction to rub all hand surfaces until dry (CDC cdcsanit, How it works and Don'ts).",
+          "resolution": "Corrected. Step 2 now excludes visibly dirty or greasy hands and requires rubbing all hand surfaces until dry, as in CDC Hand Sanitizer Guidelines."
+        },
+        {
+          "text": "Step 3, medium: The general change interval covers only pads and period underwear, leaving other products such as menstrual cups without change guidance (CDC period, Stay healthy during your period).",
+          "resolution": "Corrected. Step 3 now applies the general interval to all period products, followed by the specific tampon interval and limit from CDC Stay healthy during your period. Speech matches both languages."
+        },
+        {
+          "text": "Step 8, medium: Restricts worsening menstrual symptoms to heavier or longer periods, although these are examples of a broader reason to seek care (CDC period, Keep in mind).",
+          "resolution": "Corrected. Step 8 now treats heavier or longer periods as examples of worse symptoms, consistent with CDC Keep in mind."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ac8e76db6e588c1",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

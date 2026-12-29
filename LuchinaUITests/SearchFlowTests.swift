@@ -120,6 +120,55 @@ final class SearchFlowTests: XCTestCase {
         capture("Infant guide")
     }
 
+    func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {
+        launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.browse"))
+
+        // A full swipe can move a short row past the screen. Keep its centre above the fixed step controls.
+        func openRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+            let row = any(id)
+            for _ in 0 ..< 24 {
+                if row.exists, row.isHittable, row.frame.midY < app.frame.height * 0.75 {
+                    row.tap()
+                    return
+                }
+                app.dragUp()
+            }
+            XCTFail("Could not reach \(id)", file: file, line: line)
+        }
+
+        openRow("browse.group.wash")
+        let shortcut = any("water.quick.tap-water-notice")
+        openRow("water.quick.tap-water-notice")
+        let next = app.buttons["guide.next"]
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertFalse(next.exists)
+        openRow("guide.choice.2")
+
+        let boiling = app.staticTexts.matching(NSPredicate(format: "identifier == 'guide.instruction' AND label CONTAINS %@", "Кипятить воду")).firstMatch
+        XCTAssertTrue(boiling.appears())
+        XCTAssertTrue(boiling.label.hasPrefix("Шаг 1 из 4"))
+        openRow("guide.link.safer-water")
+        XCTAssertTrue(app.staticTexts["Как сделать воду безопаснее"].firstMatch.appears())
+        app.navigationBars.buttons.firstMatch.tap()
+
+        // The link can still be at the top of the list, with the instruction above the visible area.
+        XCTAssertTrue(app.navigationBars["Шаг 1 из 4"].appears())
+        for step in 2 ... 4 {
+            XCTAssertTrue(next.wait(for: \.label, toEqual: "Далее", timeout: 4))
+            next.tap()
+            let current = app.staticTexts.matching(NSPredicate(format: "identifier == 'guide.instruction' AND label BEGINSWITH %@", "Шаг \(step) из 4")).firstMatch
+            XCTAssertTrue(current.appears())
+            XCTAssertTrue(current.label.contains("Кипятить воду"), current.label)
+        }
+        XCTAssertTrue(next.wait(for: \.label, toEqual: "Готово", timeout: 4))
+        capture("Last step of the boil water notice")
+        next.tap()
+        XCTAssertTrue(shortcut.appears())
+        XCTAssertFalse(next.exists)
+    }
+
     func testBrowseGroupsAndReturnToGlobalSearch() {
         launch("en-001", ["-showHiddenGuides"])
         app.openTab(4)

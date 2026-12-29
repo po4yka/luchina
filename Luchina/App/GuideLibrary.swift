@@ -42,11 +42,16 @@ struct GuideDocument: Decodable {
         let speech: [String: String]?
         let part: [String: String]?
         let region: String?
-        let links: [String]?
         let support: [Support]?
         let illustration: Illustration?
         let timer: String?
+        let timerEnd: [String: String]?
         let rhythm: String?
+        /// A named entry point remains valid when a new version moves the step.
+        let anchor: String?
+        let links: [String]?
+        /// A choice starts an alternative path. It ends before the next choice.
+        let choice: [String: String]?
     }
 
     let format: Int
@@ -81,6 +86,10 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+        let anchors = steps.compactMap(\.anchor)
+        let choices = steps.indices.filter { steps[$0].choice != nil }
+        guard Set(anchors).count == anchors.count,
+              choices.isEmpty || (choices.first == 1 && choices.count > 1) else { return false }
         return steps.allSatisfy(valid)
     }
 
@@ -90,7 +99,13 @@ struct GuideDocument: Decodable {
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
         if let part = step.part, !readable(part) { return false }
         if let region = step.region, !region.contains(/^[A-Z]{2}$/) { return false }
-        if let links = step.links, links.contains(id) || Set(links).count != links.count { return false }
+        if let choice = step.choice, !readable(choice) { return false }
+        if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
+        if let links = step.links {
+            guard !links.isEmpty, Set(links).count == links.count,
+                  links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
+        }
+        if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }
