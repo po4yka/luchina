@@ -167,6 +167,7 @@
 		656C4FD72F19E9BDAA9B8484 /* FileTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADD1B0108D7E6F8350A1185 /* FileTransfer.swift */; };
 		6759A886D6D7BB6DEB226DF5 /* ShelterReview.json in Resources */ = {isa = PBXBuildFile; fileRef = 1FC975DB496832D3366C31C8 /* ShelterReview.json */; };
 		67807A2BA8B4462CBBC3C0DE /* WaterStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74AF31D920DB403211ED5BC8 /* WaterStudies.swift */; };
+		67E543BDE5D018D68152DACB /* MLXModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590E5C1760EB0711BCE5B410 /* MLXModel.swift */; };
 		683070FD0DC8087300A26A6E /* ExperienceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93507F60E9D4F809640C81B0 /* ExperienceTests.swift */; };
 		68BF537F089D1101374DB275 /* ObservationBodyStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F1FB919DCCE1FC606A5BDC /* ObservationBodyStudies.swift */; };
 		68F8F67B3DCFB524078D21C5 /* CareSearchStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8AC9481C2167B88493C263 /* CareSearchStudies.swift */; };
@@ -395,6 +396,7 @@
 		FB8EE80603F2728816B8392E /* InstrumentScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF898A1D229A08894A244F4 /* InstrumentScenes.swift */; };
 		FBAEC78E0F4C00249A3B43F2 /* PaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454D929B9249EC32CA35B7DD /* PaperView.swift */; };
 		FC03662A4AC4F820B69A294B /* RestoreSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E03453AA5D83CCD7F6AD98F3 /* RestoreSection.swift */; };
+		FCEC6A05177E59BDA27A77EE /* MLXLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 2E397D336602BBC632941F03 /* MLXLibrary */; };
 		FD64ECC7B3362E148CA042D4 /* Stars.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BC1812F5BB1FC53CFBD0BD5 /* Stars.xcstrings */; };
 /* End PBXBuildFile section */
 
@@ -507,6 +509,7 @@
 		286915EF9A35210C52BD56EF /* MeetingSafetyStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSafetyStudies.swift; sourceTree = "<group>"; };
 		295BC1A3EA2E8FF8CC30FEDA /* GuideBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideBrowser.swift; sourceTree = "<group>"; };
 		29EE04E1F2307443D0385B27 /* Morse.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Morse.xcstrings; sourceTree = "<group>"; };
+		2A606DC49F1C7B7945716816 /* MLXLibrary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MLXLibrary; path = Packages/MLXLibrary; sourceTree = SOURCE_ROOT; };
 		2BB44C30329B63A77A3ED133 /* Rhythm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rhythm.swift; sourceTree = "<group>"; };
 		2BDDE96CF009681165AE0BA0 /* RoutePairStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePairStudies.swift; sourceTree = "<group>"; };
 		2CD17CFE4309CD764C04E317 /* PairStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairStudies.swift; sourceTree = "<group>"; };
@@ -577,7 +580,9 @@
 		58756BA3F978692867BE90F2 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
 		58AAD054DD15EAA783BC60CB /* VisualizationFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualizationFlowTests.swift; sourceTree = "<group>"; };
 		58E536D17EEED6DDB75583B2 /* SimpleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleView.swift; sourceTree = "<group>"; };
+		590E5C1760EB0711BCE5B410 /* MLXModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLXModel.swift; sourceTree = "<group>"; };
 		598D428F9B0E13F25CCFDA33 /* PublicFunction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicFunction.swift; sourceTree = "<group>"; };
+		5A826772B31EFA779AD20B8B /* Luchina.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Luchina.entitlements; sourceTree = "<group>"; };
 		5A83D5072CF703BD1B55762A /* System.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = System.xcstrings; sourceTree = "<group>"; };
 		5A8AC9481C2167B88493C263 /* CareSearchStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareSearchStudies.swift; sourceTree = "<group>"; };
 		5B215BB68D44450493C38D4B /* MapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCanvas.swift; sourceTree = "<group>"; };
@@ -827,6 +832,7 @@
 				E95A834E3B4BA7BF2F8EECCF /* MapLibre in Frameworks */,
 				3DF1ECECCAB1DC64E613BB8E /* RouteLibrary in Frameworks */,
 				C9F62C90CCECD1CD2AEC7033 /* LiteRTLM in Frameworks */,
+				FCEC6A05177E59BDA27A77EE /* MLXLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -956,6 +962,7 @@
 			isa = PBXGroup;
 			children = (
 				3CE1363B319DB59B2E73365D /* LanguageLibrary */,
+				2A606DC49F1C7B7945716816 /* MLXLibrary */,
 				84538F4CABD034830E1B7044 /* RouteLibrary */,
 			);
 			path = Packages;
@@ -1209,6 +1216,7 @@
 				00E5A50E61F156D9F20FD899 /* AppIconRC.icon */,
 				222300661CEAF47461BAB27B /* Assets.xcassets */,
 				96E9CF43356671DB66B581C8 /* Info.plist */,
+				5A826772B31EFA779AD20B8B /* Luchina.entitlements */,
 				CCCE2A84B1F82B997295DF89 /* App */,
 				EC9FBE7A24D16756E04DDC0C /* Data */,
 				7A7452F74A7922427BD9B4DF /* Features */,
@@ -1224,6 +1232,7 @@
 				B2D9E57453B983A70A0F83FA /* AnswerModel.swift */,
 				3926405DA75C434A411B1E7A /* AnswersView.swift */,
 				4BE0D66CBAD6946D71A0820B /* GemmaModel.swift */,
+				590E5C1760EB0711BCE5B410 /* MLXModel.swift */,
 			);
 			path = Answers;
 			sourceTree = "<group>";
@@ -1548,6 +1557,7 @@
 				619C6DEB69CFF2D9342C1600 /* MapLibre */,
 				E9D649141234FEAB73944149 /* RouteLibrary */,
 				5298859AD7BACC856526542B /* LiteRTLM */,
+				2E397D336602BBC632941F03 /* MLXLibrary */,
 			);
 			productName = Luchina;
 			productReference = C13FD921AA64E495A17B85D9 /* Luchina.app */;
@@ -1605,6 +1615,7 @@
 			packageReferences = (
 				EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
 				6D741C09B0A6CF2E8D4156B8 /* XCLocalSwiftPackageReference "Packages/LanguageLibrary" */,
+				87FBD2624CCD053703B1D1D6 /* XCLocalSwiftPackageReference "Packages/MLXLibrary" */,
 				8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -1824,6 +1835,7 @@
 				611BCB836D8278C7B2CB2DDD /* LocalFile.swift in Sources */,
 				C760D5E22E4D281A2FB4964E /* LocalLink.swift in Sources */,
 				9FA847D5E0503CB4CE6059D7 /* LuchinaApp.swift in Sources */,
+				67E543BDE5D018D68152DACB /* MLXModel.swift in Sources */,
 				E662CA561F9E592E1F7FD018 /* MapCanvas.swift in Sources */,
 				49846A8A05E66FBAB8365DD7 /* MapGlyphs.swift in Sources */,
 				92BCD2497AD41D18B00D298E /* MapModel.swift in Sources */,
@@ -2121,6 +2133,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconBeta;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Luchina/Luchina.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2433,6 +2446,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDebug;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Luchina/Luchina.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2466,6 +2480,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconRC;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Luchina/Luchina.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2654,6 +2669,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Luchina/Luchina.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2747,6 +2763,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/LanguageLibrary;
 		};
+		87FBD2624CCD053703B1D1D6 /* XCLocalSwiftPackageReference "Packages/MLXLibrary" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MLXLibrary;
+		};
 		8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/RouteLibrary;
@@ -2765,6 +2785,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		2E397D336602BBC632941F03 /* MLXLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MLXLibrary;
+		};
 		5298859AD7BACC856526542B /* LiteRTLM */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LiteRTLM;

@@ -25,14 +25,14 @@ import Testing
     }
 
     @Test func faceStaysAboveWaterAsHipsRiseAndLimbsOpen() throws {
-        for scene in [VisualScene.coldRecline, .iceScull, .bankVoice] {
-            let start = pose(scene, 0)
-            let finish = pose(scene, 1)
+        for scene in [VisualScene.coldRecline, .iceScull, .iceVoice, .bankVoice] {
+            let start = pose(scene, 0, alternate: scene == .iceVoice)
+            let finish = pose(scene, 1, alternate: scene == .iceVoice)
             let firstHip = try #require(start.last { $0.tint == .graphite && $0.size.x == 0.515 })
             let lastHip = try #require(finish.last { $0.tint == .graphite && $0.size.x == 0.515 })
             #expect(lastHip.center.y > firstHip.center.y + 0.43)
             for i in 0 ... 32 {
-                let parts = pose(scene, Float(i) / 32)
+                let parts = pose(scene, Float(i) / 32, alternate: scene == .iceVoice)
                 let face = try #require(parts.last { $0.shape == .turned(.face) })
                 for feature in [V3(0, -0.077, 0.152), V3(0, -0.033, 0.174)] {
                     #expect((face.center + face.rotation.act(feature)).y > 0)
@@ -40,6 +40,24 @@ import Testing
                 let thighs = parts.filter { $0.shape == .turned(.trousers) }.suffix(2)
                 #expect(thighs.allSatisfy { abs($0.size.y - 0.721) < 0.0001 })
             }
+        }
+    }
+
+    @Test func theCallerStaysOnTheBankWhileThePersonSlidesOutOrFloats() throws {
+        func hip(_ t: Float, _ floating: Bool) throws -> V3 {
+            let parts = pose(.iceVoice, t, alternate: floating)
+            #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+            let hips = parts.filter { $0.tint == .graphite && $0.size.x == 0.515 }
+            try #require(hips.count == 2)
+            #expect(hips[0].center.x < -3.02)
+            return hips[1].center
+        }
+        for floating in [false, true] {
+            let start = try hip(0, floating)
+            #expect(try hip(0.22, floating) == start)
+            let end = try hip(1, floating)
+            #expect(floating ? end.x > 0 : end.x < -1)
+            #expect(end.y > start.y + 0.43)
         }
     }
 
@@ -52,28 +70,6 @@ import Testing
             #expect(hip.center.x > 0.5)
             let helper = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
             #expect(helper.center.x < -0.7)
-        }
-    }
-
-    @Test func onlyTheBrokenEdgeLeadsToFloatingAsTheCallerStaysOnLand() throws {
-        #expect(VisualScene.iceVoice.comparison != nil)
-        for i in 0 ... 32 {
-            let time = Float(i) / 32
-            let intact = pose(.iceVoice, time)
-            let broken = pose(.iceVoice, time, alternate: true)
-            let first = try jacket(intact)
-            let second = try jacket(broken)
-            if time <= 0.35 { #expect(first.center == second.center) }
-            let mouth = try #require(broken.last { $0.size == [0.063, 0.011, 0.019] })
-            #expect(mouth.center.y > 0)
-            for parts in [intact, broken] {
-                let caller = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
-                #expect(caller.center.x < -3.022)
-            }
-            if i == 32 {
-                #expect(first.center.x < -1.5 && first.center.y > 0.13)
-                #expect(second.center.x > 0.5 && second.rotation.act([0, 0, 1]).y > 0.95)
-            }
         }
     }
 

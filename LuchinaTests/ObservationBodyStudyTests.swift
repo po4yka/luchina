@@ -49,13 +49,14 @@ import Testing
     }
 
     @Test func theChildsBackAndHeadStayOnTheMat() throws {
-        for i in 0 ... 60 {
-            let parts = VisualScene.childBreathing.drawing(at: Float(i) / 60).parts
+        for i in 0 ... 90 {
+            let parts = VisualScene.childBreathing.drawing(at: Float(i) / 90).parts
             let torso = try #require(parts.first { $0.size.x == 0.47 && $0.size.y == 0.76 })
             let skull = try #require(parts.first { $0.size == ChildPose.occiput })
             #expect(abs(torso.center.y - torso.size.z / 2 - ChildPose.support) < 0.0001)
             #expect(abs(skull.center.y - skull.size.z / 2 - ChildPose.support) < 0.0001)
-            if i == 20 { #expect(torso.size.z > 0.37) }
+            if i.isMultiple(of: 20) { #expect(torso.size.z < 0.32) }
+            if i % 20 == 10 { #expect(torso.size.z > 0.37) }
         }
     }
 

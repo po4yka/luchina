@@ -171,7 +171,7 @@ extension SceneDrawing {
 
     mutating func mealAtRest(_ t: Float, alternate: Bool) {
         let look = phase(t, 0.08, 0.56)
-        let slide = alternate ? 0 : phase(t, 0.32, 0.88)
+        let slide = phase(t, 0.04, 0.36)
         let actor = Mannequin.seated(0, 0, -0.03, 0.049 + 0.221 * look)
         observerFloor(2.32, 2.24)
         observerBody(actor, turn: -0.64 * look + 0.3 * slide)
@@ -182,11 +182,17 @@ extension SceneDrawing {
         }
         let p = V3(-0.761 + 0.521 * slide, 1.069, 0.495)
         box(p, [0.521, 0.042, 0.558], .silver, radius: 0.02)
-        cylinder(p + upRest * 0.043, radius: 0.21, height: 0.044, .porcelain)
-        for i in 0 ... 3 {
-            let a = Float(i) * .pi / 2
-            ball(p + V3(0.091 * sin(a), 0.093, 0.091 * cos(a)), [0.129, 0.063, 0.13], .sand)
+        // A cutaway tracks the amount left, with pauses between sips. There is no volume scale.
+        let bottom = p + upRest * 0.053
+        cylinder(p + upRest * 0.037, radius: 0.173, height: 0.032, .porcelain)
+        for side: Float in [-1, 1] {
+            rod(bottom + [0.166 * side, 0, 0], bottom + [0.166 * side, 0.359, 0],
+                radius: 0.012, .porcelain)
         }
+        let sips = phase(t, 0.39, 0.51) + phase(t, 0.62, 0.74) + phase(t, 0.85, 0.97)
+        let height: Float = 0.328 - (alternate ? 0.034 : 0.079) * sips
+        cylinder(bottom + upRest * (height / 2), radius: 0.151, height: height, .water)
+        cylinder(bottom + upRest * height, radius: 0.151, height: 0.008, .sky)
     }
 
     /// Keep the pelvis, wrists and feet supported as the torso rotates above the seat.

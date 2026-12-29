@@ -178,7 +178,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     let source = try #require(GuideLibrary.bundledFiles["burns"])
     let text = try #require(String(data: source, encoding: .utf8))
     let changes = [
-        ("\"format\": 1", "\"format\": 2"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
+        ("\"format\": 1", "\"format\": 3"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
         ("{cooling} minutes", "30 minutes"), ("{cooling} minutes", "{missing} minutes"), ("\"timer\": \"cooling\"", "\"timer\": \"child\""),
         ("\"source\": \"nhs\"", "\"source\": \"none\""), ("\"soon\"", "\"later\""), ("\"scope\"", "\"range\""),
     ]
@@ -299,7 +299,10 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("strong-wind", ["line": 10, "away-feet": 20]), ("weather-prepare", ["days": 3]),
     ("mercury-spill", ["air": 24]),
     ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
-    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("radiation-emergency", ["stay": 24]),
+    ("road-crash", ["alone": 1, "cooling": 20]),
+    ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
+    ("vehicle-fire", ["distance": 100, "metres": 30]),
     ("fell-through-ice", ["breaths": 5, "check": 10]),
     ("person-in-water", ["breaths": 5, "check": 10]),
     ("river-rescue", ["breaths": 5, "check": 10]),
@@ -307,7 +310,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("wild-animals", ["wash": 15]),
     ("river-crossing", ["pole": 2, "adults": 3, "children": 2, "line": 5]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
-    ("unexploded-device", ["phone": 100, "clear": 300]),
+    ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
@@ -579,6 +582,58 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Test(arguments: [AppLanguage.english, .russian])
+func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
+    let id = "power-line-down"
+    let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    let guide = Guide(document, language)
+    #expect(guide.steps[0].spoken.hasPrefix(guide.steps[0].text))
+    var reader = OpenGuide(guide: guide)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 6) // The second step of the vehicle path cannot bypass the choice.
+    #expect(reader.step == 0)
+    reader.advance(to: 5)
+    #expect(reader.canAdvance)
+    reader.advance(to: 6)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 7)
+    #expect(reader.step == 6)
+    reader.goBack()
+    #expect(reader.step == 5)
+    reader.goBack()
+    #expect(reader.step == 0)
+    reader.advance(to: 7)
+    #expect(reader.step == 7 && reader.canAdvance)
+    reader.goBack()
+    #expect(reader.step == 0)
+}
+
+@Test func rejectMalformedGuidePaths() throws {
+    let id = "power-line-down"
+    var file = try object(id)
+    var steps = try #require(file["steps"] as? [[String: Any]])
+    var choices = try #require(steps[0]["choices"] as? [[String: Any]])
+    for invalid in [0, 1, 6, steps.count + 1] {
+        // A duplicate of step six leaves the original fire escape path unreachable.
+        choices[0]["step"] = invalid
+        steps[0]["choices"] = choices
+        file["steps"] = steps
+        let data = try JSONSerialization.data(withJSONObject: file)
+        #expect(throws: (any Error).self) { try GuideDocument.load(data, id: id) }
+    }
+}
+
+@Test(arguments: [AppLanguage.english, .russian])
+func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
+    for id in ["sinking-car", "unexploded-device", "suspicious-item", "trapped-under-rubble", "gas-smell", "gas-cylinder", "hazardous-spill"] {
+        let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        let guide = Guide(document, language)
+        #expect(guide.callWarning == nil)
+        let warning = try #require(guide.actionWarning)
+        #expect(guide.steps.allSatisfy { $0.spoken.hasPrefix(warning) && $0.spoken.contains($0.text) })
+    }
 }
 
 @Suite struct WeatherGuideTests {

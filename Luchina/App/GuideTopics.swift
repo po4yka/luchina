@@ -100,7 +100,29 @@ enum GuideGroup: String, CaseIterable, Identifiable {
 struct GuideTopics {
     private var rows: [GuideGroup: [Guide]] = [:]
 
+    /// This collection crosses topics. Only visible guides can create a section.
+    struct IncidentSection: Identifiable {
+        let id: String
+        let guides: [Guide]
+    }
+
+    private(set) var incidents: [IncidentSection] = []
+
+    static let incidentGroups: [(String, Set<String>)] = [
+        ("Road crashes and breakdowns", ["road-crash", "crash-occupant", "road-breakdown", "vehicle-fire", "electric-vehicle-crash", "hot-car", "road-tunnel", "rail-crossing"]),
+        ("Vehicles in water or snow", ["sinking-car", "car-in-flood", "car-in-snow"]),
+        ("Passenger transport", ["train-emergency", "metro-emergency", "person-on-tracks", "bus-emergency", "aircraft-emergency", "ferry-emergency", "cable-car"]),
+        ("Buildings and infrastructure", ["building-explosion", "trapped-under-rubble", "rubble-witness", "stuck-in-lift", "power-line-down", "dam-failure"]),
+        ("Chemicals and spills", ["industrial-incident", "chemical-release", "chemical-decontamination", "hazardous-spill", "mercury-spill"]),
+        ("Radiation and fallout", ["nuclear-blast", "radiation-emergency", "radioactive-dust"]),
+        ("Suspicious items and ammunition", ["suspicious-item", "unexploded-device"]),
+    ]
+
     init(_ catalog: [Guide]) {
+        incidents = Self.incidentGroups.compactMap { title, ids in
+            let matches = catalog.filter { !$0.discreet && ids.contains($0.id) }
+            return matches.isEmpty ? nil : IncidentSection(id: title, guides: matches)
+        }
         for guide in catalog where guide.id != SearchTerms.call {
             var groups = Self.membership[guide.id] ?? [.other]
             switch guide.urgency {
@@ -129,6 +151,7 @@ struct GuideTopics {
         "after-sexual-assault": [.safety, .hours, .day, .recovery, .myself],
         "after-storm": [.disasters, .recovery, .home, .street, .noPower],
         "after-strangulation": [.health, .pregnancy, .myself],
+        "aircraft-emergency": [.travel, .transit, .abroad, .disability],
         "algae-water": [.wash, .hours, .water, .wilderness, .pet],
         "allergic-reaction": [.health, .adult, .child, .pregnancy],
         "altitude-sickness": [.outdoors, .hours, .wilderness, .myself],
@@ -148,7 +171,10 @@ struct GuideTopics {
         "blizzard": [.disasters, .street, .wilderness, .noHeat],
         "break-free": [.safety, .myself],
         "broken-bone": [.health, .hours, .adult, .child],
+        "building-explosion": [.civil, .home, .street, .work],
         "burns": [.health, .hours, .home, .child, .adult],
+        "bus-emergency": [.travel, .transit, .child, .disability],
+        "cable-car": [.travel, .transit, .wilderness],
         "camp-hygiene": [.outdoors, .wilderness, .noWater],
         "camp-site": [.outdoors, .wilderness],
         "campfire": [.outdoors, .wilderness],
@@ -160,6 +186,7 @@ struct GuideTopics {
         "car-in-snow": [.travel, .hours, .car, .myself, .noHeat],
         "carbon-monoxide": [.utilities, .home],
         "carbon-monoxide-prevention": [.utilities, .home, .noPower],
+        "chemical-decontamination": [.civil, .work, .street, .home, .child],
         "chemical-exposure": [.civil, .home, .street, .work, .myself, .actNow],
         "chemical-indoors": [.civil, .home, .work, .school, .actNow],
         "chemical-release": [.civil, .home, .street, .work, .shelter, .actNow],
@@ -175,7 +202,8 @@ struct GuideTopics {
         "cooking-fire": [.utilities, .home],
         "cpr-adult": [.health, .adult],
         "cpr-child": [.health, .child, .infant],
-        "dam-failure": [.disasters, .water, .street, .home],
+        "crash-occupant": [.travel, .car, .street, .myself],
+        "dam-failure": [.disasters, .street, .home, .car, .water],
         "danger-at-home": [.safety, .home, .myself],
         "debris-flow": [.disasters, .street, .home, .wilderness, .car],
         "dehydration": [.health, .hours, .day, .adult, .child],
@@ -188,6 +216,7 @@ struct GuideTopics {
         "earthquake": [.disasters, .disability, .home, .street, .car, .work, .school],
         "earthquake-prepare": [.disasters, .home],
         "electric-shock": [.health, .home, .work],
+        "electric-vehicle-crash": [.travel, .car, .street],
         "emergency-laundry": [.wash, .extended, .home, .shelter, .noWater],
         "emergency-shelter": [.outdoors, .hours, .wilderness, .noHeat],
         "evacuate-or-shelter": [.evacuation, .home, .street, .shelter, .actNow],
@@ -206,6 +235,7 @@ struct GuideTopics {
         "family-separated": [.family, .hours, .day, .noSignal, .reunite],
         "family-tracing": [.family, .extended, .recovery, .abroad, .reunite],
         "fell-through-ice": [.outdoors, .water, .wilderness],
+        "ferry-emergency": [.travel, .transit, .water, .child, .disability],
         "field-toilet": [.wash, .extended, .wilderness, .noWater],
         "fight-back": [.safety, .myself],
         "find-water": [.outdoors, .wilderness, .noWater],
@@ -228,6 +258,7 @@ struct GuideTopics {
         "go-bag": [.evacuation, .home, .familyPreparation],
         "hail": [.disasters, .street, .home, .car, .school, .work, .hours],
         "handwashing-station": [.wash, .day, .extended, .home, .shelter, .noWater],
+        "hazardous-spill": [.travel, .car, .street, .work],
         "head-injury": [.health, .adult, .child],
         "heart-attack": [.health, .adult],
         "heat-and-smoke": [.disasters, .hours, .home, .noPower],
@@ -238,11 +269,13 @@ struct GuideTopics {
         "hidden-tracker": [.digital, .hours, .car, .myself],
         "hiking-kit": [.outdoors, .wilderness, .myself],
         "home-fire": [.utilities, .home],
+        "hot-car": [.family, .child, .infant, .car, .street],
         "hot-weather": [.disasters, .hours, .extended, .home, .street, .child, .older, .pregnancy],
         "household-diarrhoea": [.wash, .hours, .day, .home, .shelter, .child, .adult],
         "hygiene-without-water": [.wash, .day, .extended, .home, .shelter, .noWater],
         "hypothermia": [.health, .wilderness, .street, .noHeat, .noCare],
         "ice-storm": [.disasters, .hours, .home, .street, .noHeat, .noPower],
+        "industrial-incident": [.civil, .home, .work, .street, .school, .shelter],
         "infant-feeding": [.family, .day, .extended, .infant, .noWater, .shelter],
         "intimate-image-threats": [.digital, .hours, .myself],
         "intruder-at-home": [.safety, .home, .myself],
@@ -262,6 +295,7 @@ struct GuideTopics {
         "meeting-point": [.evacuation, .noSignal, .reunite, .familyPreparation],
         "menstrual-hygiene": [.wash, .day, .extended, .home, .shelter, .noWater],
         "mercury-spill": [.utilities, .hours, .home, .pregnancy, .child],
+        "metro-emergency": [.travel, .transit],
         "missed-check-in": [.family, .hours, .noSignal, .reunite, .stayInTouch],
         "missing-child": [.family, .child, .school, .street, .actNow, .reunite],
         "missing-relative": [.family, .hours, .day, .noSignal, .actNow, .reunite],
@@ -269,10 +303,12 @@ struct GuideTopics {
         "no-communication": [.digital, .hours, .noSignal, .stayInTouch],
         "no-running-water": [.wash, .hours, .day, .home, .noWater],
         "nosebleed": [.health, .hours, .child, .adult],
+        "nuclear-blast": [.civil, .home, .street, .car, .shelter],
         "older-fall": [.family, .hours, .home, .older, .myself],
         "out-of-water": [.outdoors, .wilderness, .hours, .noWater],
         "overloaded-networks": [.digital, .hours, .noSignal, .stayInTouch],
         "person-in-water": [.outdoors, .water],
+        "person-on-tracks": [.travel, .transit],
         "pets": [.family, .pet, .home, .shelter, .leaveArea, .familyPreparation],
         "phone-surveillance": [.digital, .hours, .myself],
         "phone-unavailable": [.digital, .hours, .noSignal, .noPower, .stayInTouch],
@@ -280,6 +316,8 @@ struct GuideTopics {
         "power-cut": [.utilities, .hours, .home, .noPower],
         "power-line-down": [.utilities, .street, .car],
         "radiation-emergency": [.civil, .hours, .shelter, .home, .street],
+        "radioactive-dust": [.civil, .shelter, .home, .pet],
+        "rail-crossing": [.travel, .car, .street],
         "ransom-demand": [.safety],
         "recovery-position": [.health, .adult, .child, .infant],
         "report-coordinates": [.outdoors, .wilderness, .hours, .noSignal],
@@ -287,9 +325,12 @@ struct GuideTopics {
         "rip-current": [.outdoors, .water, .myself],
         "river-crossing": [.outdoors, .wilderness, .water],
         "river-rescue": [.outdoors, .wilderness, .water],
+        "road-breakdown": [.travel, .car, .street],
         "road-crash": [.travel, .street, .car],
+        "road-tunnel": [.travel, .car, .street],
         "robbery": [.safety, .hours, .street, .myself, .noDocuments],
         "rockfall": [.disasters, .wilderness, .street, .car],
+        "rubble-witness": [.civil, .street, .work, .home],
         "safe-location-sharing": [.digital, .hours, .myself, .stayInTouch],
         "safer-meeting": [.safety, .street, .car, .myself],
         "safer-water": [.wash, .extended, .home, .noWater, .pregnancy],
@@ -313,6 +354,7 @@ struct GuideTopics {
         "strong-wind": [.disasters, .home, .street],
         "stuck-in-lift": [.utilities, .hours, .home, .work, .myself],
         "sudden-confusion": [.health, .adult, .older],
+        "suspicious-item": [.civil, .transit, .work, .school, .street],
         "swept-away": [.disasters, .water, .myself],
         "swept-downstream": [.outdoors, .wilderness, .water, .myself],
         "tap-water-notice": [.wash, .hours, .day, .home, .noWater],
@@ -320,6 +362,7 @@ struct GuideTopics {
         "toilet-without-water": [.wash, .day, .extended, .home, .noWater],
         "tornado": [.disasters, .home, .street, .car, .work, .school],
         "trail-wildfire": [.outdoors, .wilderness],
+        "train-emergency": [.travel, .transit],
         "trapped-by-fire": [.utilities, .home, .work, .myself],
         "trapped-under-rubble": [.civil, .myself, .noSignal],
         "trip-plan": [.outdoors, .wilderness, .myself],
@@ -327,6 +370,7 @@ struct GuideTopics {
         "under-attack": [.safety, .street, .myself],
         "unexploded-device": [.civil, .street, .wilderness],
         "unsafe-cans": [.supplies, .hours, .home],
+        "vehicle-fire": [.travel, .car, .street],
         "violence-at-home-now": [.safety, .home, .myself],
         "volcanic-ash": [.disasters, .home, .car, .street, .day],
         "volcanic-eruption": [.disasters, .wilderness, .street, .home],

@@ -60,6 +60,7 @@ import UIKit
         let index = GuideTopics(catalog)
         #expect(index.groups(in: .evacuationFamily) == GuideGrouping.evacuationFamily.groups)
         let location = try #require(catalog.first { $0.id == "safe-location-sharing" })
+        #expect(location.actionWarning == nil)
         #expect(location.discreet && location.callWarning?[language.rawValue]?.isEmpty == false)
         #expect(location.related(at: 0, in: app, library: library).isEmpty)
         let selection = Set(GuideGrouping.evacuationFamily.groups.flatMap { index[$0].map(\.id) })
@@ -163,7 +164,9 @@ import UIKit
         var place = try #require(Guide.destination("tap-water-notice", in: catalog))
         #expect(place.selecting && place.next == nil && place.previous == nil)
         #expect(place.choices == [1, 2, 6, 8])
-        place.step = 1
+        place.advance(to: 1)
+        place.advance(to: 2)
+        #expect(place.step == 1 && !place.canAdvance)
         place.jump(to: 2)
         #expect(place.step == 1)
         place.goBack()
@@ -194,6 +197,20 @@ import UIKit
     }
 }
 
+@Test(arguments: AppLanguage.allCases)
+func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
+    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    let app = AppLocale(language: language, region: "001")
+    let catalog = Guide.catalog(app, library: library)
+    let index = GuideTopics(catalog)
+    let ids = index.incidents.flatMap { $0.guides.map(\.id) }
+    #expect(index.incidents.count == 7)
+    #expect(ids.count == 34 && Set(ids).count == ids.count)
+    #expect(GuideTopics([]).incidents.isEmpty)
+    let subset = GuideTopics(catalog.filter { $0.id == "sinking-car" })
+    #expect(subset.incidents.flatMap { $0.guides.map(\.id) } == ["sinking-car"])
+}
+
 @Suite struct NaturalDisasterTests {
     private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
 
@@ -210,7 +227,13 @@ import UIKit
         #expect(Set(guides.map(\.id)) == added)
         for guide in guides {
             let scope = try #require(guide.scope)
-            #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            if guide.id == "sinking-car" {
+                let warning = try #require(guide.actionWarning)
+                #expect(guide.instruction(at: 0).hasPrefix(warning + " " + guide.steps[0].text))
+                #expect(guide.instruction(at: 0).hasSuffix(scope))
+            } else {
+                #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            }
             #expect(guide.instruction(at: 1) == (guide.steps[1].speech ?? guide.steps[1].text))
             #expect(GuideLibrary.urgentOrder.contains(guide.id) == (guide.urgency == .immediate))
         }
@@ -300,7 +323,7 @@ extension GuideTopicsTests {
         #expect(place.step == 5)
         place.goBack()
         #expect(place.step == 0)
-        for _ in 0..<5 { place.jump(to: try #require(place.next)) }
+        for _ in 0..<5 { place.advance(to: try #require(place.next)) }
         #expect(place.step == 9)
         place.goBack()
         #expect(place.step == 4)

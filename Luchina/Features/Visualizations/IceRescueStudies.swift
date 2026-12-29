@@ -177,12 +177,12 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func backFloat(_ t: Float, center: Float, yaw: Float, scull: Bool) {
+    mutating func backFloat(_ t: Float, center: Float, yaw: Float, scull: Bool, breath: Float = 0) {
         let rise = phase(t, 0.07, 0.73)
         let spread = phase(t, 0.12, 0.89)
         let chest = V3(center - 0.593 * rise * sin(yaw), 0.068 - 0.081 * rise, 0)
         let body = RescuePose(chest, yaw: yaw, pitch: -0.22 - 1.295 * rise, gaze: -0.31 - 1.21 * rise)
-        rescueTorso(body, breathing: 0.54 * coldBreath(t))
+        rescueTorso(body, breathing: breath + 0.54 * coldBreath(t))
         rescueRipple(chest, rise, radius: 0.444)
         for side: Float in [-1, 1] {
             let sweep: Float = scull ? side * sin(19 * t) * spread : 0
@@ -208,15 +208,19 @@ extension SceneDrawing {
     mutating func iceBeacon(_ t: Float, alternate: Bool) { callFromBank(t, ice: true, pet: alternate) }
     mutating func bankBeacon(_ t: Float) { callFromBank(t, ice: false, pet: false) }
 
+    /// The caller stays on land. The person in the water settles before moving.
     mutating func iceVoice(_ t: Float, alternate: Bool) {
-        rescueBank(ice: false, edge: -3.022, width: 1.72, depth: 2.99)
-        shoreCall(t, at: -3.924)
-        iceLip(phase(t, 0.124, 1), alternate: alternate, floatOnBreak: true)
+        rescueBank(ice: true, edge: -3.02, width: 1.47)
+        callerOnLand(phase(t, 0, 0.23), ice: true)
+        let breath = coldBreath(min(1, t / 0.22)) * (1 - phase(t, 0.16, 0.22))
+        let move = max(0, (t - 0.22) / 0.78)
+        iceLip(move, alternate: false, floating: alternate, breath: breath)
+        group(visible: alternate) { $0.backFloat(move, center: 0.814, yaw: -.pi / 2, scull: false, breath: breath) }
     }
 
     mutating func bankVoice(_ t: Float) {
         bankSection(t, ice: false)
-        shoreCall(t, at: -1.55)
+        callerOnLand(phase(t, 0.04, 0.37), ice: false)
         backFloat(phase(t, 0.19, 1), center: 0.814, yaw: -.pi / 2, scull: false)
     }
 
@@ -309,10 +313,9 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func shoreCall(_ t: Float, at x: Float) {
-        let call = phase(t, 0.04, 0.37)
-        let helper = shoreHelper(x, lean: 0.096, low: false, gaze: 0.606, voice: call)
-        rescueVoice(helper.mouth, direction: [1, -0.74, 0], progress: call)
+    mutating func callerOnLand(_ call: Float, ice: Bool) {
+        let helper = shoreHelper(ice ? -3.79 : -1.55, lean: 0.096, low: false, gaze: ice ? 0.39 : 0.606, voice: call)
+        rescueVoice(helper.mouth, direction: [1, ice ? -0.4 : -0.74, 0], progress: call)
         for side: Float in [-1, 1] {
             rescueArm(helper, side, wrist: helper.chest + [0.302, -0.384 + 0.588 * call, -0.21 * side],
                       pole: [0.43, -1, -side], along: [1, 1 - call, 0], palm: [0, 0, side])
@@ -469,16 +472,13 @@ extension SceneDrawing {
         immersionBreath(t, ice: true)
     }
 
-    mutating func iceLip(_ t: Float, alternate: Bool, floatOnBreak: Bool = false) {
+    mutating func iceLip(_ t: Float, alternate: Bool, floating: Bool = false, breath: Float = 0) {
         let turn = phase(t, 0.024, 0.21)
         let brace = phase(t, 0.198, 0.362)
         let clear = alternate ? phase(t, 0.41, 0.714) : 0
         let kick = alternate ? 0 : phase(t, 0.374, 0.645)
         let move = alternate ? 0 : phase(t, 0.588, 0.984)
-        // A caller on shore can see both outcomes. First try the edge. Only after it fails
-        // does the swimmer clear the fragments, release the edge and lean back to float.
-        let drift = alternate && !floatOnBreak ? phase(t, 0.727, 0.989) : 0
-        let recline = alternate && floatOnBreak ? phase(t, 0.578, 0.99) : 0
+        let drift = alternate ? phase(t, 0.727, 0.989) : 0
         let breakOff = alternate ? phase(t, 0.356, 0.423) : 0
         let edge = -0.562 * breakOff
         rescueWater(-0.562, 2.43, depth: 2.552, ice: true, t: t)
@@ -489,13 +489,11 @@ extension SceneDrawing {
             ball(track, [0.271, 0.011, 0.132], .silver)
             ball(track - [0.186, 0, 0], [0.094, 0.01, 0.118], .silver)
         }
-        let pitch = 0.114 + 1.415 * kick - 1.629 * recline
-        let x = 0.325 - 0.33 * kick - 1.995 * move - 0.388 * drift
-        let y = 0.072 + 0.137 * brace + 0.148 * kick - 0.139 * breakOff
-        let chest = V3(x + 1.042 * recline, y - 0.083 * recline, 0)
-        let body = RescuePose(chest, yaw: -0.123 - 1.448 * turn, pitch: pitch,
-                              gaze: -0.09 + 0.593 * kick - 1.43 * recline)
-        rescueTorso(body)
+        let pitch = 0.114 + 1.415 * kick
+        let chest = V3(0.325 - 0.33 * kick - 1.995 * move - 0.388 * drift,
+                       0.072 + 0.137 * brace + 0.148 * kick - 0.139 * breakOff, 0)
+        let body = RescuePose(chest, yaw: -0.123 - 1.448 * turn, pitch: pitch, gaze: -0.09 + 0.593 * kick)
+        group(visible: !floating) { $0.rescueTorso(body, breathing: breath) }
         for side: Float in [-1, 1] {
             // The two lip fragments start under the palms. After the break they
             // sink to the waterline, rotate away and never support the torso.
@@ -506,21 +504,23 @@ extension SceneDrawing {
             let rest = body.point(side * 0.563, -0.181, 0.112)
             let support = V3(-0.253 - 1.952 * move + 0.208 * clear - 0.31 * drift,
                              0.18 - 0.083 * breakOff, side * (0.352 + 0.538 * clear - 0.331 * drift))
-            let held = rest + (support - rest) * brace + surfaceUp * (0.273 * sin(.pi * brace))
-            let wrist = held + (body.point(side * 1.015, -0.354, -0.031) - held) * recline
-            rescueArm(body, side, wrist: wrist, pole: [0, 0.112, side],
-                      along: [-1, 0, side * 0.34 * clear], palm: -surfaceUp, curl: 0.02)
-            let beat = side * sin(t * 46) * sin(.pi * kick)
-            let ankle = rescueLeg(body, side, flex: 0.229 * (1 - kick) + 0.295 * beat - 0.13 * recline,
-                                  bend: 0.34 * (1 - kick) + 0.29 * abs(beat) - 0.084 * recline,
-                                  spread: 0.044 + 0.39 * recline, foot: 0.789 + 0.43 * kick - 0.479 * recline)
-            group(visible: !alternate && kick > 0.41 && kick < 1) { d in
-                d.rescueRipple(ankle, abs(beat), radius: 0.169)
+            let wrist = rest + (support - rest) * brace + surfaceUp * (0.273 * sin(.pi * brace))
+            group(visible: !floating) { d in
+                d.rescueArm(body, side, wrist: wrist, pole: [0, 0.112, side],
+                            along: [-1, 0, side * 0.34 * clear], palm: -surfaceUp, curl: 0.02)
+                let beat = side * sin(t * 46) * sin(.pi * kick)
+                let ankle = d.rescueLeg(body, side, flex: 0.229 * (1 - kick) + 0.295 * beat,
+                                        bend: 0.34 * (1 - kick) + 0.29 * abs(beat), spread: 0.044,
+                                        foot: 0.789 + 0.43 * kick)
+                d.group(visible: !alternate && kick > 0.41 && kick < 1) {
+                    $0.rescueRipple(ankle, abs(beat), radius: 0.169)
+                }
             }
-            contact([wrist.x, 0.13, wrist.z], width: 0.465, depth: 0.244, strength: 0.51 * brace * (1 - breakOff))
+            contact([wrist.x, 0.13, wrist.z], width: 0.465, depth: 0.244,
+                    strength: floating ? 0 : 0.51 * brace * (1 - breakOff))
         }
-        contact([chest.x + 0.208, 0.13, 0], width: 1.169, depth: 0.743, strength: 0.491 * move)
-        group(visible: move < 0.62) { $0.rescueRipple([max(edge + 0.315, chest.x), 0, 0], t, radius: 0.36) }
+        contact([chest.x + 0.208, 0.13, 0], width: 1.169, depth: 0.743, strength: floating ? 0 : 0.491 * move)
+        group(visible: !floating && move < 0.62) { $0.rescueRipple([max(edge + 0.315, chest.x), 0, 0], t, radius: 0.36) }
     }
 
     mutating func iceRoll(_ t: Float) {
