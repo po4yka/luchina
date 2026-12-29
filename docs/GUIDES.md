@@ -10,7 +10,17 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+Select **Evacuation, family and communication** in the menu to find guides by task. You can act now, find each other, contact your family, leave the danger area, check what to do after evacuation or prepare as a family. A task can include guides from different topics. The **Evacuation** and **No internet** modes on **Now** also show relevant guides with the plan locked.
+
+A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
+
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
+
+### Extreme weather
+
+[WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
+
+Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
 
 ### Maintain the collections
 
@@ -46,15 +56,17 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
+| `scope` | The people and conditions that the guide applies to. Weather guides show it below the instruction. Other guides show it above the first instruction and below later instructions. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. |
+| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
 | `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
+| `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
+| `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ### Links and choices
@@ -85,7 +97,7 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step. An ordinary guide that waits below a discreet guide also closes.
 - Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
 - The app asks before it reads a step aloud.
-- Each step tells that a call stays in the call history. The call needs no additional tap.
+- Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
 

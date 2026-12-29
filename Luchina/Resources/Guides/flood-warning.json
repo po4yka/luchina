@@ -2,11 +2,11 @@
   "format": 1,
   "id": "flood-warning",
   "version": 1,
-  "urgency": "soon",
+  "urgency": "immediate",
   "medical": true,
   "symbol": "cloud.heavyrain.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -43,6 +43,33 @@
       "published": "2026-08-24",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "flood": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "fema": {
+      "title": "Kentucky Survivors: Tornado and Flood Safety Information",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/print/pdf/node/693974",
+      "region": "US",
+      "published": "2025-04-02",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "bridges": {
+      "title": "CERT Hazard Annexes, Floods",
+      "publisher": "US FEMA",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain",
+      "url": "https://www.ready.gov/sites/default/files/2019.CERT_.HazardAnnexes.IG_.FINAL_.508c.pdf#page=132"
     }
   },
   "values": {},
@@ -61,22 +88,28 @@
   "steps": [
     {
       "text": {
-        "en": "If officials tell you to leave, leave at once. If the water rises or you are in danger, do not wait for an order: go to higher ground or a higher floor. Use the card “Evacuation”.",
-        "ru": "Если власти велят уходить, уходите сразу. Если вода поднимается или вам грозит опасность, не ждите приказа: уходите на возвышенность или верхний этаж. Действуйте по карточке «Эвакуация»."
+        "en": "In a flood-prone area under warning, go to high ground now by a dry route. Avoid bridges over fast water. Obey evacuation orders immediately. Never enter floodwater. If trapped, go to the highest safe floor, never an enclosed attic. If trapped or in danger, call emergency services and signal for help.",
+        "ru": "При предупреждении о наводнении в зоне риска сразу уходите на возвышенность по сухому пути. Избегайте мостов над быстрым потоком. Выполняйте приказ об эвакуации немедленно. В воду не входите. Если выход отрезан, поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак. Если вы в ловушке или в опасности, вызовите экстренную помощь и подавайте сигналы."
       },
       "support": [
         {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "source": "fema",
+          "passage": "Page two, get to higher ground and trapped in a building"
         },
         {
-          "source": "beflood",
-          "passage": "Actions you can take if you are about to be flooded or during a flood"
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         },
         {
-          "source": "floodready",
-          "passage": "If you are under a flood warning"
+          "source": "bridges",
+          "passage": "FL-6, Stay off bridges over fast-moving water"
         }
+      ],
+      "links": [
+        "flash-flood",
+        "flood-at-home",
+        "evacuation",
+        "dam-failure"
       ]
     },
     {
@@ -88,13 +121,17 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "flood",
+          "passage": "Stay Informed"
         }
       ]
     },
     {
       "text": {
-        "en": "Move people and pets first to a higher floor or higher ground. Move the car and important things only if there is still time and no water on the way.",
-        "ru": "Сначала переведите людей и животных на верхний этаж или на возвышенность. Машину и вещи убирайте, только если ещё есть время и на пути нет воды."
+        "en": "Get people and pets to safety first. Move property or a car only if there is time before evacuation and the route is dry. Do not delay leaving.",
+        "ru": "Сначала переведите людей и животных в безопасное место. Убирайте вещи или машину, только если до эвакуации есть время и путь сухой. Не задерживайте выход."
       },
       "support": [
         {
@@ -109,8 +146,8 @@
     },
     {
       "text": {
-        "en": "Turn off the gas, electricity and water if you can do it safely. Never touch a wet switch, or any switch while you stand in water.",
-        "ru": "Отключите газ, электричество и воду, если это можно сделать безопасно. Никогда не трогайте мокрые щиток и выключатели, а стоя в воде — никакие."
+        "en": "Turn off utilities only if safe and it will not delay escape. Do not touch wet switches or any switch while standing in water.",
+        "ru": "Отключите газ, электричество и воду, только если это безопасно и не задержит выход. Не касайтесь мокрых выключателей, а стоя в воде — никаких."
       },
       "support": [
         {
@@ -120,19 +157,26 @@
         {
           "source": "lfbflood",
           "passage": "What should I do if water is coming into my home?"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, evacuation and electrical safety"
         }
       ]
     },
     {
       "text": {
-        "en": "Put medicines, documents in a waterproof bag, a torch, water and warm waterproof clothes near the door. The card “Emergency bag” has the full list.",
-        "ru": "Положите у выхода лекарства, документы в непромокаемом пакете, фонарик, воду и тёплую непромокаемую одежду. Полный список есть в карточке «Тревожный чемоданчик»."
+        "en": "Only before danger arrives, keep medicines, waterproofed documents, a torch, water and warm waterproof clothes accessible. Do not delay leaving. See the card “Emergency bag”.",
+        "ru": "Заранее положите в доступное место лекарства, документы в непромокаемом пакете, фонарик, воду и тёплую непромокаемую одежду. Не задерживайте выход ради сборов. См. карточку «Тревожный чемоданчик»."
       },
       "support": [
         {
           "source": "beflood",
           "passage": "Actions you can take to prepare if you live in an area at risk of flooding"
         }
+      ],
+      "links": [
+        "go-bag"
       ]
     },
     {
@@ -164,19 +208,26 @@
         {
           "source": "floodready",
           "passage": "During a Flood"
+        },
+        {
+          "source": "bridges",
+          "passage": "FL-6, Stay off bridges over fast-moving water"
         }
       ]
     },
     {
       "text": {
-        "en": "If water comes into the home, use the card “Flood water in the home”.",
-        "ru": "Если вода пошла в дом, действуйте по карточке «Вода заливает дом»."
+        "en": "If water enters the home and there is no dry exit, go to the highest safe floor, never an enclosed attic. Call emergency services. Use the roof only as a last resort and signal for help. See the card “Flood water in the home”.",
+        "ru": "Если вода входит в дом и сухого выхода нет, поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак. Звоните в экстренную службу. На крышу выходите только в крайнем случае. Подавайте сигналы о помощи. См. карточку «Вода заливает дом»."
       },
       "support": [
         {
-          "source": "floodready",
-          "passage": "If you are under a flood warning"
+          "source": "fema",
+          "passage": "Page two, trapped in a building"
         }
+      ],
+      "links": [
+        "flood-at-home"
       ]
     }
   ]

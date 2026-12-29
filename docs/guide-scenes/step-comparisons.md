@@ -8,6 +8,8 @@ We checked `tap-water-notice` again at `1a8649e`. Step 2 changed for an unknown 
 
 The last column describes the part of the step that the [scene code](../../Luchina/Features/Visualizations/VisualScene.swift) represents. This review covers source and code only. It does not establish device behavior, medical accuracy or approval for use in a guide. The full guide retains its conditions and decisions. The models cannot make calls or send messages.
 
+The later revisions of `chemical-release` and `missing-child` changed the instructions and step numbers. The four rows for those guides below describe their current steps. The earlier finding about unchanged text does not apply to these revisions.
+
 ## First aid and exposure
 
 | Guide and step | Scene | What to check |
@@ -16,8 +18,8 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `cpr-adult/5` | `adultRecoil` | The adult chest returns to the fixed rails after one movement. The hands stay in contact. **Scope change in both languages.** The guide now defines CPR and mentions training for rescue breaths. This scene shows recoil only. Playback does not set a rate or depth. |
 | `heatstroke/1` | `heatSkin` | Compare the two marked areas of skin. Droplets appear on one side only. The model cannot detect illness. |
 | `heatstroke/8` | `coolingWatch` | The helper stays beside the person and moves the fan with its handle in the hand. The scene shows no elapsed treatment time or recovery. |
-| `chemical-release/11` | `eyewearAside` | The glasses stay on the tray while both hands turn under the tap. The view covers the hand wash only. |
-| `chemical-release/12` | `irritationSites` | Separate marks appear at the eyes, nose and throat. They identify locations only. |
+| `chemical-release/2` | `irritationSites` | Separate marks at the eyes, nose and throat identify locations only. Exposure is enough to call from safety without waiting for symptoms. |
+| `chemical-release/3` | `eyewearAside` | The glasses stay on the tray while both hands turn under the tap. This detail must not imply a delay or interruption in eye rinsing. |
 | `frostbite/6` | `underArms` | The forearms cross inside the wrap. Each hand reaches the opposite armpit. |
 | `frostbite/8` | `dressedHand` | The towel lifts clear before the forearm rises. The dressing moves with the hand. |
 | `extreme-cold/4` | `infantWarmth` | The awake adult supports the infant against the body. The scene covers the emergency case only. |
@@ -69,8 +71,8 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `under-attack/1` | `refugeShop` | When escape is possible, the route ends at the open shop or at other people if the shop is closed. |
 | `under-attack/2` | `refugeShout` | Repeated sound marks point to witnesses. The handset represents a request for a police call. |
 | `under-attack/6` | `refugeWitnesses` | The call from a safe place remains visible in both cases. Only the case with witnesses adds a request to stay. |
-| `missing-child/1` | `searchPriority` | The marker passes the pool, vehicle and appliance. The shop example links the staff alert directly to a call. |
-| `missing-child/2` | `searchNoWait` | The phone is visible from the start, independent of the search marker. |
+| `missing-child/1` | `searchNoWait` | The police call starts immediately. The search marker moves independently. A helper may search during the call. |
+| `missing-child/2` | `searchPriority` | The marker passes the pool, vehicle and appliance. In the shop view the phone signal starts with the staff alert. |
 | `safer-meeting/1` | `privateDetails` | The trust setting changes the home and work drawers. The bank drawer stays locked. |
 | `safer-meeting/2` | `publicSquare` | The route stays among people in the square and avoids both homes. |
 | `safer-meeting/3` | `twoMeetingTimes` | The place and person appear with two distinct clocks for the call and the expected return. |
@@ -88,3 +90,39 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `help-someone-abused/8` | `supportRemains` | The support link remains when the person stays and when the person returns. It shows no delivery result. |
 | `intimate-image-threats/9` | `otherDevice` | When someone can check the first phone, the help prompt appears only on the second phone. |
 | `kidnapped/6` | `dailyRhythm` | A marker repeats a cycle past food, water, a book and a bed. The clock sets no schedule. **Russian scope change.** The guide now names hostage-taking alongside kidnapping. The English scope already covered both. |
+
+## Weather guides
+
+The following comparison uses the [source steps](../../Luchina/Resources/Guides) in English and Russian and the existing scene code at `50741d3`. The full guides changed. Each row records which part of the new step still matches the existing Debug scene. No scene supplies the complete instruction. The check does not approve a scene for a guide or establish how it renders on a device.
+
+| Guide and step | Scene | What the scene shows and where it applies |
+| --- | --- | --- |
+| `lightning/1` | `thunderShelter` | A substantial building offers shelter. The tent does not. |
+| `lightning/3` | `thunderRidge` | The route leaves high ground. Low trees on the way do not make a safe shelter. |
+| `lightning/4` | `thunderSeparation` | People move away from the shore and fence. |
+| `lightning/5` | `thunderBoat` | The person anchors and gets low in an open boat when return is impossible. |
+| `lightning/6` | `thunderRoom` | The person avoids windows, plumbing and electrical connections. |
+| `strong-wind/1` | `dryRefuge` | An interior refuge avoids windows. A basement requires no flood risk. |
+| `strong-wind/2` | `leaveTrailer` | A person leaves a mobile home before the strong wind arrives. |
+| `strong-wind/3` | `roadCover` | The vehicle provides cover from wind only. Tornadoes and floods require separate decisions. |
+| `strong-wind/4` | `wheelGap` | The driver keeps both hands on the wheel, reduces speed and allows more space. |
+| `strong-wind/5` | `reportWire` | A person stays away from a fallen line and reports it. The text gives the minimum distance. |
+| `strong-wind/6` | `floodFloors` | Higher floors give a way out of rising water. An enclosed attic can trap a person. |
+| `strong-wind/7` | `stormKit` | A loose chair moves inside before high winds. |
+| `strong-wind/8` | `wetEquipment` | A person avoids contact with wet electrical equipment. |
+| `heatstroke/1` | `heatSkin` | Skin can be wet or dry. The text gives other emergency signs. |
+| `heatstroke/8` | `coolingWatch` | A helper fans wet skin by hand during cooling. The scene gives no delay or sign of recovery. |
+| `hot-weather/4` | `coolCloth` | A wet sleeve helps cool the skin. |
+| `extreme-cold/4` | `infantWarmth` | An awake adult supports the head of a baby. The scene gives no sleep instruction. |
+| `extreme-cold/7` | `winterLayers` | Layers protect against cold. |
+| `extreme-cold/8` | `coldDoorway` | The person still shivers on entry. Getting indoors does not establish recovery. |
+| `hypothermia/1` | `seatedShiver` | Shivering is one possible sign. |
+| `hypothermia/3` | `infantTone` | The baby has low muscle tone. |
+| `hypothermia/4` | `shelteredRoute` | The helper moves the person gently to shelter. |
+| `hypothermia/6` | `sharedWarmth` | A helper shares warmth under dry covers when help is far away. |
+| `hypothermia/9` | `warmConversation` | The helper stays and talks to the person. |
+| `frostbite/6` | `underArms` | Body warmth applies only after the risk of refreezing has passed. |
+| `frostbite/8` | `dressedHand` | A loose dry dressing protects the raised hand. |
+| `car-in-snow/8` | `sharedSeat` | Occupants stay close for warmth while the car is safe. |
+| `car-in-snow/9` | `cabinMobility` | Occupants move their limbs only while safe inside. Suspected carbon monoxide requires immediate exit. |
+| `flood-at-home/9` | `floodSkin` | Soap and clean water remove contamination from the skin. |

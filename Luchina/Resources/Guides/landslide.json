@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "triangle.bottomhalf.filled",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "readyland": {
       "title": "Landslides & Debris Flow",
@@ -14,7 +14,7 @@
       "url": "https://www.ready.gov/landslides-debris-flow",
       "region": "US",
       "published": "2026-05-11",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "usgsD": {
@@ -32,61 +32,96 @@
       "url": "https://www.cdc.gov/landslides-and-mudslides/about/index.html",
       "region": "US",
       "published": "2026-08-25",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "slides": {
+      "title": "Signs of landslide development and actions during a landslide",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Landslide or mudflow",
-    "ru": "Оползень или сель"
+    "en": "Landslide",
+    "ru": "Оползень"
   },
   "scope": {
     "en": "For danger from a slope, a stream or a river during or after heavy rain, an earthquake or a wildfire.",
     "ru": "Для опасности со стороны склона, ручья или реки во время или после сильного дождя, землетрясения или лесного пожара."
   },
   "terms": {
-    "en": "landslide mudflow debris flow mudslide slope rocks mud rain collapse",
-    "ru": "оползень сель селевой поток склон камни грязь обвал сошёл сошел дождь горы"
+    "en": "landslide hillside ground sliding cracks slope collapse",
+    "ru": "оползень склон сползает земля трещины сдвиг грунта"
   },
   "steps": [
     {
       "text": {
-        "en": "If you see or hear a slide or mudflow near you, officials tell you to go, or you feel that it is unsafe to stay at home, leave at once. Save yourself, not your things. Do not wait until you are sure that a mudflow is coming: then it will be too late to get away safely.",
-        "ru": "Если рядом виден или слышен оползень или сель, власти объявили эвакуацию или вам кажется, что дома оставаться опасно, уходите сразу. Спасайте себя, а не вещи. Не ждите, пока убедитесь, что сель идёт на вас: тогда безопасно уйти уже не получится."
+        "en": "If already hit indoors, stay inside on the highest floor or on a counter until the slide passes. With rocks already approaching, take sturdy cover now. Evacuate to high ground only while a safe path remains.",
+        "ru": "Если оползень уже ударил в здание, переждите внутри на верхнем этаже или на столешнице. Если приближаются камни, немедленно ищите прочное укрытие. Уходите на возвышенность только пока путь безопасен."
       },
       "support": [
         {
-          "source": "readyland",
-          "passage": "During a Landslide"
+          "source": "slides",
+          "passage": "What to do if a landslide occurs"
         },
         {
-          "source": "readyland",
-          "passage": "Leave if you have been told to evacuate"
+          "source": "cdcls",
+          "passage": "Quickly move away from the path"
+        }
+      ],
+      "links": [
+        "debris-flow",
+        "rockfall"
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Outside",
+            "ru": "На улице"
+          }
         },
         {
-          "source": "usgsD",
-          "passage": "Don’t delay! Save yourself, not your belongings."
+          "step": 3,
+          "label": {
+            "en": "On the road",
+            "ru": "На дороге"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Warning signs",
+            "ru": "Признаки опасности"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "After the slide",
+            "ru": "После схода"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If you are in its path, move out of the path as fast as you can, to the nearest high ground away from it. If rocks and mud are already close, run to the nearest shelter and take cover, if possible under a strong table or other strong furniture.",
-        "ru": "Если вы на его пути, как можно быстрее уходите с этого пути в сторону, на ближайшее высокое место. Если камни и грязь уже близко, бегите в ближайшее укрытие и, если можно, спрячьтесь под прочным столом или другой прочной мебелью."
+        "en": "If rocks or debris approach, seek the nearest shelter and take sturdy cover immediately. If a safe path remains, move out of the flow path to nearby high ground. Never cross the flow.",
+        "ru": "Если приближаются камни или обломки, немедленно ищите ближайшее прочное укрытие. Если путь безопасен, уходите в сторону от потока на ближайшую возвышенность. Не пересекайте поток."
       },
       "support": [
         {
-          "source": "cdcls",
-          "passage": "Move to the nearest high ground in a direction away from the path."
+          "source": "slides",
+          "passage": "What to do if a landslide occurs"
         },
         {
           "source": "cdcls",
-          "passage": "If rocks and debris are approaching, run for the nearest shelter"
-        },
-        {
-          "source": "cdcls",
-          "passage": "run for the nearest shelter and take cover (if possible, under a desk, table, or other piece of sturdy furniture)"
+          "passage": "Quickly move away from the path"
         }
       ]
     },
@@ -108,8 +143,8 @@
     },
     {
       "text": {
-        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. A small flow of mud or debris can come before a much larger one. If you notice such signs, leave the dangerous place at once.",
-        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. За небольшим потоком грязи или обломков может прийти большой. Если заметили такие признаки, сразу уходите из опасного места."
+        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. A small flow of mud or debris can come before a much larger one. If you notice such signs, leave the dangerous place at once if the route is safe.",
+        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. За небольшим потоком грязи или обломков может прийти большой. Если заметили такие признаки, сразу уходите из опасного места, если путь безопасен."
       },
       "support": [
         {
@@ -139,6 +174,10 @@
         {
           "source": "usgsD",
           "passage": "Evacuate, if possible"
+        },
+        {
+          "source": "slides",
+          "passage": "Contact local authorities"
         }
       ]
     },

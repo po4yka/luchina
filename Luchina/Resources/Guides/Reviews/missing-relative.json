@@ -1,5 +1,5 @@
 {
-  "content": "4cae0de926bb3723",
+  "content": "9d561e8c4e89ee2e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -521,6 +521,93 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09aeaf5f857feb9e",
+      "findings": [
+        {
+          "text": "Urgency and step 1 (ncmec, avon): The 'soon' classification understates the immediate response required for missing children and people at risk of immediate harm.",
+          "resolution": "Kept soon for lost contact with an adult without signs of immediate danger. The scope now states this limit. The first step directs urgent cases to immediate help. Separate immediate guides cover missing children and vulnerable adults."
+        },
+        {
+          "text": "Step 1 (avon, vulnerable): Both languages make inability to stay safe independently an automatic emergency-call criterion. The UK passages specify immediate risk of harm for emergency calls and do not establish this separate criterion.",
+          "resolution": "Separated prompt police reporting from an emergency call for immediate danger."
+        },
+        {
+          "text": "Steps 1–2 (ut): English 'Do not wait for a reply' could be understood as permission to disconnect the emergency call. Russian specifies the relative's reply. The source requires staying on the line until the dispatcher permits disconnection.",
+          "resolution": "Removed the ambiguous reference to waiting for a reply. Added the dispatcher’s instruction to stay on the line."
+        },
+        {
+          "text": "Step 4 (ut): Russian substitutes a mutual acquaintance outside the area for the designated emergency contact who coordinates family updates.",
+          "resolution": "Both languages now specify the person outside the area who agreed to pass on family news."
+        },
+        {
+          "text": "Steps 3–5 (hours): The sequence can imply that concerned users must finish searching and contacting others before reporting. The source permits immediate reporting whenever safety or welfare is a concern.",
+          "resolution": "The first step now makes reporting independent of the search or any response from the person."
+        },
+        {
+          "text": "Step 6 (avon): English 'whether they have needed medicines' is ambiguous about past medication needs versus current possession. Russian correctly asks whether the person has the required medication with them.",
+          "resolution": "Specified current possession of required medicine in English."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "59e133a58c7d106d",
+      "findings": [
+        {
+          "text": "Step 1 and search terms (ncmec, avon): Both languages include missing-child search terms on an adult-only card marked ‘soon’. This could direct users away from immediate missing-child instructions despite the warning in step 1.",
+          "resolution": "Removed the child keywords from both languages. Kept the urgent warning in the first step in case a reader opens this card for a child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "885d00235f664070",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "885d00235f664070",
+      "findings": [
+        {
+          "text": "Interface title/urgency vs scope (ncmec, avon, hours): The generic title 'Missing relative' / 'Пропал близкий человек' paired with urgency 'soon' is broader than scope ('an adult after a disaster when there is no sign of immediate danger'); someone searching for a missing child or vulnerable adult in immediate danger may underestimate urgency before reading scope or Step 1.",
+          "resolution": "Kept the title used by the lost-outdoors guide. The scope limits this card to lost contact with an adult after a disaster without signs of immediate danger. Separate immediate guides cover children and vulnerable adults. The first step directs these cases to police immediately."
+        },
+        {
+          "text": "Step 2 (ut) and Step 1 (ge/avon): Step 2 tells callers to give 'where the person may be' but omits ut's primary instruction to give the caller's own location/address and landmarks first (plus the nature of the emergency and any injuries) in case the call drops. Step 2 should also clarify 'If you call emergency services' to fit the non-immediate-danger scope, and Step 1 Russian omits 'now' ('немедленно'/'сразу') compared with English 'call emergency services now'.",
+          "resolution": "Made the emergency call conditional and added location first, the event and injuries. The Russian first step now explicitly says to call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9d561e8c4e89ee2e",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9d561e8c4e89ee2e",
+      "findings": []
     }
   ],
   "decision": null
