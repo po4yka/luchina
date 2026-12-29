@@ -29,7 +29,7 @@ All regions have the same planning tools and general guides. The current country
 
 ## Build on a Mac with Apple silicon
 
-Install Xcode 27.3 with the iOS 27.3 SDK and simulator runtime, XcodeGen 2.49.1, and rustup. `rust-toolchain.toml` specifies the Rust version. `Core/Cargo.lock` pins UniFFI and its transitive dependencies. Cargo needs network access on the first run unless its cache contains all required dependencies. XcodeGen also downloads the pinned CoreKiwix library (62 MB) on the first run and checks its SHA-256. Xcode downloads the map and route libraries.
+Install Xcode 27.3 with the iOS 27.3 SDK and simulator runtime, the Metal Toolchain (`xcodebuild -downloadComponent MetalToolchain`), XcodeGen 2.49.1, and rustup. `rust-toolchain.toml` specifies the Rust version. `Core/Cargo.lock` pins UniFFI and its transitive dependencies. Cargo needs network access on the first run unless its cache contains all required dependencies. XcodeGen also downloads the pinned CoreKiwix library (62 MB) on the first run and checks its SHA-256. Xcode downloads the map and route libraries.
 
 Run these commands from the repository root. If your Mac has `build-gate`, use `build-gate -- ./scripts/build-core.sh` for the second command.
 

@@ -104,11 +104,13 @@ The outline is the `.poly` file of the [Geofabrik](https://download.geofabrik.de
 
 Select a quarter with few clouds and no snow: the third quarter in the north, the first in the south and the dry season near the equator.
 
-| Country | Mosaics | Tiles of zoom 13 |
-| --- | --- | --- |
-| Armenia | 11 | 2,422 |
-| Cyprus | 8 | 2,356 |
-| France | 116 | 70,307 |
+| Country | Mosaics | Download | Tiles of zoom 13 | Archive | Total time |
+| --- | --- | --- | --- | --- | --- |
+| Armenia | 11 | 5.5 GB | 2,422 | 58 MB | 15 minutes |
+| Cyprus | 8 | 3.1 GB | 2,356 | 35 MB | 12 minutes |
+| France | 116 | 53 GB | 70,307 | 1.6 GB | 3 hours 6 minutes |
+
+These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The colors of two adjacent mosaics can be different, because the script does not balance them. The difference is visible as a line on the sea, and on the land of Cyprus.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
 
