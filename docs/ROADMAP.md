@@ -279,7 +279,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **416 of the 417 studies on 411 steps in 105 guides**. `crashIgnition` stays hidden, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **425 of the 426 studies on 420 steps in 105 guides**. `crashIgnition` stays hidden, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -355,7 +355,7 @@ The 99 entries marked **Text first** need information that a model cannot establ
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People.** The [188 movement storyboards](guide-scenes/people/README.md) cover 78 guides. Of these, 185 have a model link and 102 have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
+4. **People.** The [197 movement storyboards](guide-scenes/people/README.md) cover 78 guides. Of these, 195 have a model link. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 

@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 186 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 197 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 195 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,8 +15,8 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 | 43 |
 | Body position and movement | 23 | 85 | 84 | 84 |
-| People together | 14 | 60 | 59 | 59 |
-| Total | 43 | 188 | 186 | 186 |
+| People together | 23 | 69 | 68 | 68 |
+| Total | 52 | 197 | 195 | 195 |
 
 Two storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The roll in `home-fire/8` still needs a separate check. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water.
 
