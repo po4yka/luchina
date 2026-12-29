@@ -53,6 +53,8 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    /// A guide-specific warning in each interface language. The first step cites its source.
+    let callWarning: [String: String]?
     let symbol: String
     let license: String
     let updated: String
@@ -78,6 +80,11 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+        if let callWarning {
+            guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
+                callWarning[language.rawValue]?.trimmed.isEmpty == false
+            }) else { return false }
+        }
         return steps.allSatisfy(valid)
     }
 

@@ -131,13 +131,19 @@ def check_references(guides, approved, withdrawn=frozenset()):
 
 def check_guide(guide, stem, resources=RESOURCES):
     name = guide.get("id")
-    fields = set(guide) - {"discreet"}
+    fields = set(guide) - {"discreet", "callWarning"}
     require(fields == FIELDS, f"{stem} has missing or unknown fields: {fields ^ FIELDS}")
     require(isinstance(guide.get("discreet", False), bool), f"{stem} needs true or false in discreet")
     require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
     require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
     require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")
     require(guide["medical"] is (name not in APP_GUIDES), f"{name} must use the reviewed format")
+    if "callWarning" in guide:
+        warning = guide["callWarning"]
+        require(guide.get("discreet") and guide["medical"] and isinstance(warning, dict)
+                and set(warning) == set(INTERFACE_LANGUAGES)
+                and all(isinstance(value, str) and value.strip() and not re.search(r"[\d{}]", value) for value in warning.values()),
+                f"{name} needs a discreet call warning in every interface language")
     require(guide["symbol"] and guide["license"], f"{name} needs a symbol and a license")
     date.fromisoformat(guide["updated"])
     for key, source in guide["sources"].items():

@@ -1,5 +1,5 @@
 {
-  "content": "ede7c68184a2ab9f",
+  "content": "e5e2f084c53ba6e8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -104,6 +104,61 @@
           "resolution": "Put protection during shaking before movement to higher ground, with a separate immediate action for signs without shaking."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ede7c68184a2ab9f",
+      "findings": [
+        {
+          "text": "Step 5 (nws): Waiting for water to rise can delay escape. During a flood, people in flood-prone areas should move to higher ground immediately.",
+          "resolution": "Step five now directs people in flood-prone areas to higher ground immediately during a flood, as in NWS Get to Higher Ground."
+        },
+        {
+          "text": "Step 8 (stay): Both languages put ventilation shutdown before moving to shelter. Move to the basement or building centre first to reduce radiation exposure.",
+          "resolution": "The indoor sequence now follows CDC Stay Inside. Move to shelter before any optional ventilation shutdown."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c1fc53506a18cf00",
+      "findings": [
+        {
+          "text": "Step 5 (nws): Both languages omit the instruction to evacuate immediately when water starts rising, even outside a known flood-prone area. Step 6 could lead someone to wait indoors instead.",
+          "resolution": "Step five now covers both NWS triggers. Move to higher ground during a flood in a flood-prone area or as soon as water starts rising anywhere."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1aff9c4fff77638",
+      "findings": [
+        {
+          "text": "Step 1 (highrise): If trapped, closing the door alone omits sealing gaps around the door and vents with wet towels or sheets to keep smoke out.",
+          "resolution": "Added gap sealing for trapped occupants after the call, as in the high-rise fire guidance."
+        },
+        {
+          "text": "Step 1 (ge, usfire): Calling only after getting outside follows US guidance but conflicts with Georgia’s instruction to call 112 immediately, potentially delaying emergency response in Georgia.",
+          "resolution": "Georgia requests an immediate call. USFA directs people who can escape to call from outside. The new text calls for immediate help from a safe place without delaying escape and an immediate location report if trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5e2f084c53ba6e8",
+      "findings": []
     }
   ],
   "decision": null

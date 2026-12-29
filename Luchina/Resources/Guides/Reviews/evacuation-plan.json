@@ -1,5 +1,5 @@
 {
-  "content": "e41535e3e8133bde",
+  "content": "a3ae90ceba9c0e22",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -266,6 +266,27 @@
           "resolution": "Both languages now specify the vehicle used for evacuation, filling its tank or charging early, and the flooded vehicle restriction. The US reserve target and Florida storage instructions for cars left behind are not universal. The driving guide prohibits entering floodwater."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e41535e3e8133bde",
+      "findings": [
+        {
+          "text": "Step 4 (sac, evacready): Both languages omit the half-tank minimum for unexpected evacuations. Keeping an unspecified amount of fuel could leave families stranded when pumps are unavailable.",
+          "resolution": "The US recommendation in Ready.gov is now explicit as a planning target. The card still requires a range check for the actual route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3ae90ceba9c0e22",
+      "findings": []
     }
   ],
   "decision": null

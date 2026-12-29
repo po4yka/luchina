@@ -30,7 +30,7 @@ class GuideTests(unittest.TestCase):
         guide = copy.deepcopy(self.guide)
         change(guide)
         with self.assertRaisesRegex(ValueError, message):
-            verifier["check_guide"](guide, "burns")
+            verifier["check_guide"](guide, self.guide["id"])
 
     def reject_review(self, message, change, code="code"):
         review = copy.deepcopy(self.review)
@@ -155,6 +155,12 @@ class GuideTests(unittest.TestCase):
         self.reject("reviewed format", lambda guide: guide.update(medical=False))
         self.reject("wrong timer", lambda guide: guide["steps"][0].update(timer="child"))
         self.reject("missing or unknown fields", lambda guide: guide.pop("license"))
+
+    def test_discreet_warning_needs_all_interface_languages(self):
+        self.guide = verifier["load"](GUIDES / "safe-location-sharing.json")
+        self.reject("discreet call warning", lambda guide: guide.update(discreet=False))
+        self.reject("discreet call warning", lambda guide: guide["callWarning"].pop("ka"))
+        self.reject("discreet call warning", lambda guide: guide["callWarning"].update(ru=" "))
 
     def test_a_new_image_needs_a_new_code(self):
         with tempfile.TemporaryDirectory() as folder:

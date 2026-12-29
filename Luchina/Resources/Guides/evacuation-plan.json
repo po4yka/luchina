@@ -90,7 +90,14 @@
       "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "reserve": {
+      "amount": 0.5,
+      "unit": "count",
+      "source": "evacready",
+      "quote": "Keep a half tank of gas in it at all times"
+    }
+  },
   "title": {
     "en": "Evacuation plan",
     "ru": "План эвакуации"
@@ -166,8 +173,8 @@
     },
     {
       "text": {
-        "en": "Keep fuel in the tank. If evacuation is likely and it is safe, prepare the car you plan to use. Fill the tank or charge it early. Check range without relying on pumps or chargers. Never drive or charge a flooded electric car.",
-        "ru": "Поддерживайте запас топлива в баке. При угрозе эвакуации подготовьте машину, на которой поедете. Если безопасно, заранее заполните бак или зарядите её. Проверьте запас хода без расчёта на заправки или зарядные станции. Затопленный электромобиль не водите и не заряжайте."
+        "en": "For an unexpected evacuation, US guidance recommends keeping at least {reserve} of a tank of fuel. If evacuation is likely and it is safe, prepare the car you plan to use. Fill the tank or charge it early. Check range without relying on pumps or chargers. Never drive or charge a flooded electric car.",
+        "ru": "На случай внезапной эвакуации в США рекомендуют держать в машине не менее {reserve} бака топлива. При угрозе эвакуации подготовьте машину, на которой поедете. Если безопасно, заранее заполните бак или зарядите её. Проверьте запас хода без расчёта на заправки или зарядные станции. Затопленный электромобиль не водите и не заряжайте."
       },
       "support": [
         {

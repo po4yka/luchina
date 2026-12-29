@@ -1,5 +1,5 @@
 {
-  "content": "708c5f2f526ef8fc",
+  "content": "b66c5fbaf79f3f5e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -76,6 +76,27 @@
           "resolution": "Replaced the training request with the actual assistance or equipment needed. Removed the workplace training source."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "708c5f2f526ef8fc",
+      "findings": [
+        {
+          "text": "Steps 1–2 (gas): The lift prohibition covers fire only. People who smell gas and cannot use stairs may try the lift, which the gas guidance explicitly prohibits.",
+          "resolution": "The gas utility prohibits lifts. The first step now gives this warning with the warning about phones."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b66c5fbaf79f3f5e",
+      "findings": []
     }
   ],
   "decision": null

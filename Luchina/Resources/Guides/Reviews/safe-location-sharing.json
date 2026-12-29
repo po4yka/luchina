@@ -1,5 +1,5 @@
 {
-  "content": "28156c4e59a57121",
+  "content": "7d65eaeee98fa5ef",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -84,6 +84,40 @@
           "resolution": "Added avoiding links to shared accounts and signing in on a monitored device."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28156c4e59a57121",
+      "findings": [
+        {
+          "text": "Step 2 (nnedvplan): Russian restricts the sign-in warning to monitored phones. Signing in from a monitored computer or tablet could also expose the separate account and location.",
+          "resolution": "The warning now covers any monitored device in both languages, as in the NNEDV technology safety plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc1ac5dbeb6ed16a",
+      "findings": [
+        {
+          "text": "Step 1, discreet call warning (nnedvphone): Both languages state that the call will remain in the phone’s history. The source supports possible access to call history, not guaranteed retention. This categorical warning could deter an emergency call.",
+          "resolution": "The first step cites NNEDV on surveillance. A warning in each interface language now describes the possibility of a call record on every step of this guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7d65eaeee98fa5ef",
+      "findings": []
     }
   ],
   "decision": null

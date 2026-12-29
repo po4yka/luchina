@@ -1,5 +1,5 @@
 {
-  "content": "34b5a6b79c26f7e4",
+  "content": "ad053a87b4942e78",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -112,6 +112,112 @@
           "resolution": "Step 9 now includes the NHS advice to ask for a driver or call an ambulance instead of driving."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "34b5a6b79c26f7e4",
+      "findings": [
+        {
+          "text": "Step 9 (chlorine, clean): Both languages suggest having someone drive to hospital without specifying that people sheltering during a release must wait for clearance to go outside. This could expose them again.",
+          "resolution": "Added the CDC chlorine condition on clearance before leaving shelter for hospital care. Emergency calls remain immediate."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62dfb51eb84c523f",
+      "findings": [
+        {
+          "text": "Steps 1–3 (clean, response): For eye irritation from fumes alone, requiring an uninterrupted 10–15-minute eye rinse before other tasks when alone can delay removal of contaminated clothing and skin washing beyond the recommended first 10 minutes. The CDC sequence puts those actions before flushing irritated eyes.",
+          "resolution": "Step one distinguishes a direct eye exposure from fumes alone. For irritation from fumes alone the CDC sequence puts clothing and skin cleanup first."
+        },
+        {
+          "text": "Steps 1 and 4 (clean, chlorine): Step 1 directs immediate undressing before warning against pulling off frozen clothing or pulling garments over the head. Someone following spoken instructions could injure skin or transfer chemicals to the face before hearing the warning.",
+          "resolution": "The initial warning about frozen and overhead clothing now comes before undressing in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf733afb0f088fda",
+      "findings": [
+        {
+          "text": "Step 1 (clean): The instruction to clean skin before flushing eyes irritated by fumes omits the exception for people who cannot undress. They should remove contact lenses and proceed directly to eye flushing.",
+          "resolution": "The action for fumes alone now includes the CDC exception for someone who cannot undress. Direct contact still requires immediate irrigation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "13fa1b2a87e5702b",
+      "findings": [
+        {
+          "text": "Steps 1 and 3–4 (acid): Both languages direct users to brush off dry chemicals before removing contaminated clothing, reversing the source's first-aid sequence.",
+          "resolution": "Followed the NHS order for dry chemicals. Remove clothing, carefully brush dry material off skin, then rinse."
+        },
+        {
+          "text": "Steps 1 and 3 (clean): Both languages instruct users to undress and shower immediately before introducing the initial liquid-blotting step. The source directs users to blot first.",
+          "resolution": "The CDC liquid blotting step now precedes undressing. It applies even if a shower is available."
+        },
+        {
+          "text": "Step 8 (clean, chlorine): Both languages tell users to double-bag contaminated wipes and towels before instructing them to protect their hands. Hand protection must come before handling contaminated items.",
+          "resolution": "Step eight puts hand protection before handling used wipes and towels, consistent with CDC disposal instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8202d1568ce5ee81",
+      "findings": [
+        {
+          "text": "Steps 1–3 (clean, chlorine): Both languages explicitly direct contact lens removal only when undressing is impossible. People who can undress also need to remove contaminated lenses before flushing eyes after fume exposure.",
+          "resolution": "The instruction to remove contact lenses with clean hands now applies whether or not the person can undress. Direct splashes still require immediate rinsing."
+        },
+        {
+          "text": "Step 3 (acid, response): Telling someone alone to postpone all other tasks unless eye rinsing can continue uninterrupted can leave contaminated clothing and chemicals on burning skin for 20 minutes or longer, delaying immediate skin decontamination.",
+          "resolution": "Removed the condition that could delay skin decontamination. Steps three to five call for immediate cleaning and concurrent rinsing when possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fd32585362660c77",
+      "findings": [
+        {
+          "text": "Step 1 (clean, chlorine): Both languages place contact lens removal after showering. The sources direct removal before washing the body, reducing continued eye exposure.",
+          "resolution": "Step one now puts contact lens removal before the shower."
+        },
+        {
+          "text": "Steps 3–4 (acid): Step 3 directs immediate simultaneous skin and eye rinsing before Step 4 instructs users to brush off dry chemicals. Explicitly exclude dry chemicals from skin rinsing until they have been brushed off.",
+          "resolution": "The skin instruction now makes brushing off dry chemicals a prerequisite for rinsing, including concurrent eye and skin rinsing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ad053a87b4942e78",
+      "findings": []
     }
   ],
   "decision": null

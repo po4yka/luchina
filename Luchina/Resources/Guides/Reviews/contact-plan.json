@@ -1,5 +1,5 @@
 {
-  "content": "45a0c26f6cac24d7",
+  "content": "2974ed74d65c5649",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -280,6 +280,40 @@
           "resolution": "Changed the Russian boundary to the area outside the neighborhood, as in the Utah and Red Cross plans."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "45a0c26f6cac24d7",
+      "findings": [
+        {
+          "text": "Step 1 (ut L164, ca): Both languages omit telling separated family members to report their location and safety status to the designated contact. Without this information, the contact may be unable to help the family reunite.",
+          "resolution": "Added status and location to the message in step one, with a safety condition on sharing the location. Utah, Out-of-area emergency contact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "40c7c1fb360d7fbe",
+      "findings": [
+        {
+          "text": "Step 5 (ut L37): Both languages omit the instruction to get to safety before calling emergency services if evacuation is necessary. The Russian instruction to call immediately could delay escape.",
+          "resolution": "The call step now includes the Utah instruction to reach safety first when evacuation is necessary."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2974ed74d65c5649",
+      "findings": []
     }
   ],
   "decision": null
