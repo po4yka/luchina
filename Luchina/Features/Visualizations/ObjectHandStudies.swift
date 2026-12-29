@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -527,4 +526,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif
