@@ -109,6 +109,72 @@ struct ProfileSurface {
         return result
     }
 
+    /// One closed surface for the skull, cheeks, chin and nose. Soft joins replace the seams between separate balls.
+    /// Each point lies on a ray from the center of the head. The mesh is finer at the front.
+    init(faceDetail detail: Int) {
+        let size = SceneProfile.faceSize, sides = 3 * detail, rings = 2 * detail
+        let outline = Self.rounded([[0, 0]] + SceneProfile.face.points + [[1, 0]], bend: 0.05)
+        func radius(_ height: Float) -> Float {
+            guard let next = outline.firstIndex(where: { $0.x >= height }), next > 0 else { return 0 }
+            let a = outline[next - 1], b = outline[next]
+            return b.x > a.x ? a.y + (b.y - a.y) * (height - a.x) / (b.x - a.x) : b.y
+        }
+        let level = simd_quatf(real: 1, imag: .zero), bridge = simd_quatf(angle: 0.32, axis: [1, 0, 0])
+        // Center, radii, turn and the width of the soft join.
+        let features: [(center: V3, radii: V3, turn: simd_quatf, join: Float)] = [
+            ([-0.062, -0.041, 0.112], [0.05, 0.043, 0.046], level, 0.045),
+            ([0.062, -0.041, 0.112], [0.05, 0.043, 0.046], level, 0.045),
+            ([0, -0.123, 0.101], [0.055, 0.037, 0.039], level, 0.045),
+            ([0, -0.004, 0.166], [0.015, 0.045, 0.024], bridge, 0.024),
+            ([0, -0.031, 0.18], [0.023, 0.018, 0.026], level, 0.016),
+            ([-0.019, -0.036, 0.171], [0.013, 0.012, 0.017], level, 0.01),
+            ([0.019, -0.036, 0.171], [0.013, 0.012, 0.017], level, 0.01),
+        ]
+        func depth(_ p: V3, skull: Float) -> Float {
+            var result = simd_length(p) - skull
+            for f in features {
+                let q = f.turn.act(p - f.center)
+                let scaled = simd_length(q / f.radii), slope = simd_length(q / (f.radii * f.radii))
+                let distance = slope > 0 ? scaled * (scaled - 1) / slope : -f.radii.min()
+                let blend = max(f.join - abs(result - distance), 0) / f.join
+                result = min(result, distance) - blend * blend * f.join / 4
+            }
+            return result
+        }
+        var grid: [V3] = []
+        for ring in 0 ... rings {
+            let height = (1 - cos(Float.pi * Float(ring) / Float(rings))) / 2
+            let width = ring == rings ? 0 : radius(height) / 2
+            for side in 0 ... sides {
+                let u = 2 * Float.pi * Float(side % sides) / Float(sides), angle = u - 0.5 * sin(u)
+                let skull = V3(sin(angle) * width, height - 0.5, cos(angle) * width) * size
+                let reach = simd_length(skull), ray = skull / reach
+                var inside = reach, outside = reach + 0.06
+                // The features are all on the front half.
+                for _ in 0 ..< (ray.z > 0 ? 10 : 0) {
+                    let middle = (inside + outside) / 2
+                    if depth(ray * middle, skull: reach) < 0 { inside = middle } else { outside = middle }
+                }
+                grid.append(ray * inside)
+                coordinates.append([Float(side) / Float(sides), height])
+            }
+        }
+        let row = sides + 1
+        for ring in 0 ... rings {
+            for side in 0 ... sides {
+                let across = grid[ring * row + (side + 1) % sides] - grid[ring * row + (side + sides - 1) % sides]
+                let up = grid[min(ring + 1, rings) * row + side] - grid[max(ring - 1, 0) * row + side]
+                let normal = ring == 0 ? V3(0, -1, 0) : ring == rings ? V3(0, 1, 0) : simd_normalize(simd_cross(across, up))
+                positions.append(grid[ring * row + side] / size)
+                normals.append(simd_normalize(normal * size))
+                guard ring < rings, side < sides else { continue }
+                let a = UInt32(ring * row + side), b = a + UInt32(row)
+                if ring > 0 { triangles.append(contentsOf: [a, a + 1, b]) }
+                if ring < rings - 1 { triangles.append(contentsOf: [a + 1, b + 1, b]) }
+            }
+        }
+    }
+
     /// A box with a bevel of `steps` flat strips on its half of each edge.
     /// The texture directions match `MeshResource.generateBox`.
     init(box size: V3, radius: Float, steps: Int) {
@@ -175,7 +241,7 @@ struct ProfileSurface {
         let detail: Int
         switch part.shape {
         case .ball: detail = Self.segments(radius: reach.max() / 2, atLeast: 16)
-        case .turned: detail = Self.segments(radius: max(reach.x, reach.z) / 2, atLeast: 16)
+        case .turned, .face: detail = Self.segments(radius: max(reach.x, reach.z) / 2, atLeast: 16)
         case .box(let radius) where radius > 0:
             size = part.size
             detail = Self.segments(radius: radius, atLeast: 8) / 8
@@ -191,6 +257,7 @@ struct ProfileSurface {
         case .box(let radius):
             mesh = radius > 0 ? try ProfileSurface(box: size, radius: radius, steps: detail).mesh() : .generateBox(size: size)
         case .turned(let profile): mesh = try ProfileSurface(profile, sides: detail).mesh()
+        case .face: mesh = try ProfileSurface(faceDetail: detail).mesh()
         }
         resources[key] = mesh
         return (mesh, size)

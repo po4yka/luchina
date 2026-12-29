@@ -83,6 +83,26 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
     #expect(try index(bad + #",{"id":"far","kind":"water","lat":42.6,"lon":1.5}"#).nearest(from: center)[.water]?.id == "far")
 }
 
+@Test func aTileOfTheMapHasItsPlaces() throws {
+    let places = try index(#"""
+    {"id":"shop","kind":"shop","lat":42.5,"lon":1.5},{"id":"hospital","kind":"hospital","lat":42.5001,"lon":1.5001},
+    {"id":"far","kind":"water","lat":42.9,"lon":1.9},{"id":"south","kind":"water","lat":-42.5,"lon":1.5},
+    {"id":"pole","kind":"water","lat":90,"lon":180}
+    """#)
+    func ids(_ x: Int, _ y: Int, _ zoom: Int) -> [String] { places.places(tileX: x, y: y, zoom: zoom).map(\.id).sorted() }
+    // One tile has the world. The hospital covers the shop and also the water 55 km away.
+    #expect(ids(0, 0, 0) == ["hospital", "pole", "south"])
+    #expect(ids(1, 0, 1) == ["hospital", "pole"] && ids(1, 1, 1) == ["south"] && ids(0, 0, 1).isEmpty)
+    #expect(ids(516, 378, 10) == ["hospital"])
+    // Near the ground, the two places have their own icons.
+    #expect(ids(8260, 6051, 14) == ["hospital", "shop"] && ids(8261, 6051, 14).isEmpty)
+    // Each place is in one tile of each level.
+    for zoom in [9, 11, 14] {
+        let near = (0 ..< 4 << (zoom - 9)).flatMap { x in (0 ..< 4 << (zoom - 9)).flatMap { ids((257 << (zoom - 9)) + x, (187 << (zoom - 9)) + $0, zoom) } }
+        #expect(near.sorted() == (zoom == 14 ? ["far", "hospital", "shop"] : ["far", "hospital"]), "\(zoom)")
+    }
+}
+
 @Test func directionsHaveEightSectors() {
     let targets = [(1.0, 0.0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
     let start = CLLocationCoordinate2D(latitude: 0, longitude: 0)
