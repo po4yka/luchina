@@ -132,6 +132,12 @@
       "unit": "hour",
       "source": "nwsheatill",
       "quote": "symptoms worsen or last longer than 1 hour"
+    },
+    "cool": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "continue cooling for 15 min or until neurological symptoms resolve"
     }
   },
   "title": {
@@ -165,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Call emergency services now if unresponsive or heatstroke is suspected. Check breathing. Gasping and panting are abnormal. If unresponsive without normal breathing start CPR now. If unresponsive but breathing normally keep the airway open and monitor breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower.\n\nCall immediately for confusion, slurred speech, poor coordination, seizures, collapse, rapid or difficult breathing, a rapid pulse, very high temperature or hot skin. Also call if still unwell after {rest} minutes of rest, cooling and fluids already given. Do not wait for these minutes if emergency signs appear.\n\nFor suspected heatstroke give nothing to drink. If CPR is not needed, move to a cool place if safe and immediately wet the skin with cool water. Keep cooling, monitor breathing and follow the dispatcher. See the card “Heatstroke”.",
-        "ru": "Нет реакции или возможен тепловой удар? Сразу вызовите экстренную помощь. Проверьте дыхание. Судорожные вдохи и прерывистое дыхание не норма. Нет реакции и нормального дыхания? Сразу начните СЛР. Если нет реакции, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела.\n\nНемедленно звоните при спутанности сознания, невнятной речи, нарушении координации, судорожном приступе, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже. Звоните и в том случае, если человек уже отдыхал, охлаждался и пил {rest} минут, но ему всё ещё плохо. При опасных признаках не ждите.\n\nПри подозрении на тепловой удар не давайте пить. Если СЛР не нужна, по возможности безопасно перенесите человека в прохладу и сразу смочите кожу прохладной водой. Продолжайте охлаждение, следите за дыханием и слушайте оператора. См. карточку «Тепловой удар»."
+        "en": "Call emergency services now if unresponsive or heatstroke is suspected. Check breathing. Gasping and panting are abnormal. If unresponsive without normal breathing start CPR now. Use an AED as soon as available and follow its instructions. If unresponsive but breathing normally keep the airway open and monitor breathing. Unless injury is suspected, turn them on their side or cradle an infant with the head supported slightly lower.\n\nCall immediately for confusion, agitation, disorientation, slurred speech, poor coordination, seizures, collapse, rapid or difficult breathing, a rapid pulse, very high temperature or hot skin. Also call if still unwell after {rest} minutes of rest, cooling and fluids already given. Do not wait for these minutes if emergency signs appear.\n\nFor suspected heatstroke give nothing to drink. If CPR is not needed, move to a cool place if safe, remove excess clothing and immediately wet the skin with cool water. Without a core temperature reading, stop active cooling after {cool} minutes or when neurological signs such as confusion resolve, whichever comes first. Stay with the person, monitor breathing and follow the dispatcher. See the card “Heatstroke”.",
+        "ru": "Нет реакции или возможен тепловой удар? Сразу вызовите экстренную помощь. Проверьте дыхание. Судорожные вдохи или частое поверхностное дыхание у человека без реакции не считайте нормальным дыханием. Нет реакции и нормального дыхания? Сразу начните СЛР. Как только появится автоматический дефибриллятор, используйте его и следуйте его командам. Если нет реакции, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела.\n\nНемедленно звоните при спутанности сознания, возбуждении, дезориентации, невнятной речи, нарушении координации, судорожном приступе, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже. Звоните и в том случае, если человек уже отдыхал, охлаждался и пил {rest} минут, но ему всё ещё плохо. При опасных признаках не ждите.\n\nПри подозрении на тепловой удар не давайте пить. Если СЛР не нужна, по возможности безопасно перенесите человека в прохладу, снимите лишнюю одежду и сразу смочите кожу прохладной водой. Если внутренняя температура тела неизвестна, прекратите активное охлаждение через {cool} минут или при исчезновении неврологических признаков, например спутанности сознания, если они прошли раньше. Оставайтесь рядом, следите за дыханием и слушайте оператора. См. карточку «Тепловой удар»."
       },
       "support": [
         {
@@ -200,6 +206,14 @@
         {
           "source": "abls",
           "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Use an AED as soon as available"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Heat stroke, end of active cooling without a core temperature"
         }
       ]
     },

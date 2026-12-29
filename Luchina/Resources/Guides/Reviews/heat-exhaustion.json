@@ -1,5 +1,5 @@
 {
-  "content": "e2067387d35d1bf1",
+  "content": "1e23a35a5183ecaa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,7 +10,28 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: Omits shortness of breath and slurred speech as emergency signs, potentially delaying heatstroke treatment. Medium, step 1, EN/RU: Treats hot skin alone as an emergency criterion. NHS specifies absent sweating, while NWS describes hot, red, dry or damp skin. High, step 1, EN/RU: The separate instruction to give nothing to drink can be mistaken for general heat-exhaustion advice, contradicting step 3. High, step 1, EN/RU: Evidence gap. The referenced Heatstroke card and navigation are absent, preventing verification of emergency cooling and unconsciousness instructions. Medium, step 2, EN/RU: Unqualified fanning omits the NWS warning that airflow can increase heating at very high heat indices. High, step 4, EN/RU: Immediate escalation for vomiting or worsening appears after routine treatment instructions, potentially delaying recognition of these urgent conditions. Medium, step 4, EN/RU: Omits urgent medical advice when symptoms are difficult to manage, even before the 30-minute threshold. High, step 4, EN/RU: Starting a full 30-minute timer at step 4 could extend the treatment interval beyond 30 minutes from initial cooling. Medium, step 4, EN/RU: Evidence gap. Interface strings do not establish whether the timer accounts for elapsed cooling time or displays the silent-timer warning.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1e23a35a5183ecaa",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6dc9ebd3bee4c86",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Agitation and disorientation are omitted as independent heatstroke warning signs, potentially directing affected people toward routine exhaustion treatment.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -22,16 +43,21 @@
       "content": "e2067387d35d1bf1",
       "findings": [
         {
-          "text": "High, step 1, EN/RU: Without core temperature measurement, stop active cooling after 15 minutes or when neurological symptoms resolve, whichever comes first.",
-          "resolution": null
-        },
+          "text": "High, step 1, EN/RU: Without core temperature measurement, stop active cooling after 15 minutes or when neurological symptoms resolve, whichever comes first. High, step 1, RU: 'Прерывистое дыхание' means interrupted breathing, missing the rapid panting pattern that can indicate cardiac arrest. High, step 1, EN/RU: CPR instructions omit using an AED as soon as available before the Heatstroke link.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "482e3ac0f92fd5ed",
+      "findings": [
         {
-          "text": "High, step 1, RU: 'Прерывистое дыхание' means interrupted breathing, missing the rapid panting pattern that can indicate cardiac arrest.",
-          "resolution": null
-        },
-        {
-          "text": "High, step 1, EN/RU: CPR instructions omit using an AED as soon as available before the Heatstroke link.",
-          "resolution": null
+          "text": "High, step 1, EN/RU: Suspected heatstroke instructions omit removing excess clothing. Step 2 restricts clothing removal to heat exhaustion alone. High, step 2, EN/RU: The 30-minute escalation assumes fluid intake. Explicitly seek urgent help if the person cannot drink, as in the heat guide.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -44,7 +70,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: Requiring redness alongside hot skin misses the NHS emergency sign of hot, non-sweating skin without visible redness. High, step 1, EN/RU: Suspected heatstroke directs users to a potentially unavailable card without explaining how to check breathing or respond to cardiac arrest. High, step 2, EN/RU: Missing NHS urgent-help instruction when treatment is difficult, including inability to drink safely. The 30-minute rule assumes fluids are possible. Medium, step 3, EN/RU: The scope includes heat cramps, but NWS says to stop water if nausea occurs, even before vomiting.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -57,7 +83,7 @@
       "findings": [
         {
           "text": "Medium, step 3, EN/RU: The nausea-based instruction to stop drinking comes from NWS guidance for heat cramps. Its application to heat exhaustion lacks supplied evidence.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -70,7 +96,7 @@
       "findings": [
         {
           "text": "High, step 2, EN/RU: Starting a fresh 30-minute cooling period can delay immediate medical attention when symptoms have already lasted over an hour. Medium, step 3, RU: The instruction stops drinking only when nausea develops, potentially allowing water despite pre-existing nausea with heat cramps.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -83,7 +109,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: CPR instructions follow an optional card referral. Assess responsiveness and breathing before directing users elsewhere. Medium, step 1, EN/RU: NWS requires immediate medical attention for vomiting, worsening or symptoms exceeding one hour, without universally requiring emergency services. Medium, step 4, EN/RU: Mandatory emergency calls for vomiting or worsening alone exceed the cited NWS recommendation for immediate medical attention.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -96,7 +122,7 @@
       "findings": [
         {
           "text": "High, step 1, RU: «Судороги» can mean muscle cramps or seizures, making ordinary heat cramps appear to require emergency services. High, step 4, EN/RU: Restricting the 30-minute emergency call to uncomplicated exhaustion can exclude persistent illness accompanied by vomiting or worsening.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -109,7 +135,7 @@
       "findings": [
         {
           "text": "High, step 2, EN/RU: The escalation rule mentions drinking before step 3 establishes safe swallowing, alertness and vomiting restrictions. State these conditions first.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -122,7 +148,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: Cooling precedes emergency assessment and CPR. Prioritize emergency calling and CPR for unresponsive people without normal breathing. High, steps 2–4, EN/RU: Persistent illness after 30 minutes warrants suspected heatstroke management. Explicitly stop oral fluids at that threshold.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -135,7 +161,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU, Call immediately for any unresponsive person, before assessing breathing. The current sequence delays calling and conditions it on abnormal breathing. High, step 1, EN/RU, Suspected heatstroke requires immediate cooling, but no cooling method precedes the link. Step 2 explicitly excludes suspected heatstroke.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -148,7 +174,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: Suspected heatstroke requires immediate removal from heat when safe. Step 2 restricts moving somewhere cool to heat exhaustion alone. High, step 1, EN/RU: For an unresponsive person breathing normally, airway protection and continued breathing checks are missing before the Heatstroke link.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -161,7 +187,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU, Unresponsive people breathing normally need recovery positioning unless trauma is suspected. Airway monitoring alone omits this protective action. High, step 1, EN/RU, The emergency instructions omit the 30-minute threshold before the Heatstroke link, potentially delaying escalation for someone already cooled.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     },
@@ -174,7 +200,7 @@
       "findings": [
         {
           "text": "High, step 1, EN/RU: Explain that gasping or panting is abnormal breathing, particularly after exertion. Otherwise rescuers may delay CPR. High, step 1, EN/RU: Wetting the skin once may be insufficient. Specify continued active cooling for suspected heatstroke while awaiting emergency help.",
-          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling."
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start. The call precedes the breathing check for an unresponsive person. Move out of heat if safe without delaying CPR. The fluid advice ends if heatstroke is suspected, including persistent symptoms after cooling. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
     }
