@@ -1,5 +1,5 @@
 {
-  "content": "d828295098465817",
+  "content": "2bd137a38e5e60ef",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -419,6 +419,69 @@
         {
           "text": "Step 2: The fallback instruction for someone unable to get out says only to float on their back. The cited Cheshire passage specifies keeping the airways clear, pushing the stomach up, extending the limbs, and moving hands and feet to stay afloat. Omitting those actions leaves the trapped-person branch materially underspecified.",
           "resolution": "Added the airway, stomach and limb cues from Cheshire Ice safety to both languages and to the spoken instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d828295098465817",
+      "findings": [
+        {
+          "text": "Step 2: The cited ice passages support controlling breathing, turning back, kicking onto solid ice and lying flat, but they do not support pushing broken ice aside or floating on the back with limbs spread and moving gently. The DNR passage also says to keep winter clothing on and use ice picks for traction; omitting both removes material cold-water survival guidance.",
+          "resolution": "Cheshire Ice safety explicitly supports moving broken ice aside and floating with the face clear, arms and legs spread. Added the Minnesota DNR clothing and ice pick cues."
+        },
+        {
+          "text": "Step 2: “If trapped” is ambiguous and can sound like the person is trapped under the ice; the following floating advice may not fit that situation. Clarify the condition before giving the action.",
+          "resolution": "Step 2 now specifies a person at the surface who cannot climb out."
+        },
+        {
+          "text": "Steps 3 and 5: “Wait for help before lifting them out” conflicts with the cited RCUK drowning passage, which says to retrieve the person to land or a rescue boat as soon as possible. This delay could prolong submersion; give the safe retrieval action for a shore rescuer instead.",
+          "resolution": "Cheshire instructs witnesses on the bank to wait for assistance before lifting. RCUK specifies rapid retrieval for trained rescuers. The witness pulls to safety immediately and avoids a solo lift."
+        },
+        {
+          "text": "Step 5 (Russian): “когда оба крепко держите верёвку” is unclear and grammatically awkward; it does not clearly state whose two grips must be secure.",
+          "resolution": "Step 5 now names both the helper and the person in the water."
+        },
+        {
+          "text": "Speech: Steps 2 and 4 have no speech field, so the app reads their full text. Step 2 becomes a long shouted script with several conditional actions; split or shorten the spoken instructions while retaining the immediate survival actions.",
+          "resolution": "The spoken fallback is now a separate sentence about the person at the surface. The throw instruction uses the full wording to preserve the rope warning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2dab77566590cb15",
+      "findings": [
+        {
+          "text": "Step 2: “Turn back” does not say to turn toward the direction the person came from, and “Arms on firm ice” is unclear as a shouted instruction. The cited ice guidance says to turn toward the direction of entry and place hands and arms on unbroken ice.",
+          "resolution": "The witness now tells the person to face the direction of entry and put both arms on unbroken ice."
+        },
+        {
+          "text": "Step 2: “Roll away and stay flat to shore” is awkward and can sound like rolling all the way to shore; the source says to lie flat and move toward the nearest bank after getting onto ice.",
+          "resolution": "The instruction separates rolling away from the hole and moving flat to the nearest bank."
+        },
+        {
+          "text": "Step 2 speech: it omits “stay flat” while moving to shore and shortens “firm ice” to “ice,” losing two useful safety details present in the text.",
+          "resolution": "The reader now speaks the full instruction in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bd137a38e5e60ef",
+      "findings": [
+        {
+          "text": "Step 1 says to call emergency services but gives no region-specific number or direct route to the app's regional emergency-call guide. In a time-critical rescue, this leaves the witness to find or recall the local number; link the regional call guide or include the verified local number.",
+          "resolution": "The app already shows CallItem on each step, with a direct call or service menu for the selected region. EmergencyCall also follows the instruction. A fixed number in the text could be wrong in another region. The interface test checks the regional call without making a call."
         }
       ]
     }

@@ -34,11 +34,15 @@ enum WaterSearch {
         }
         let ice = has("лед", "льд", "полынь") || tokens.contains("ice")
         let river = has("рек", "порог", "river", "rapid", "downstream")
-        let witness = has("друг", "ребен", "сына", "доч", "человек", "муж", "женщ", "friend", "someone", "child", "son", "daughter")
+        let witness = has("друг", "ребен", "детей", "сын", "доч", "человек", "муж", "жен", "мальчик", "девоч", "рыбак", "брат", "сестр",
+                          "friend", "someone", "somebody", "child", "daughter", "person", "brother", "sister", "husband", "wife", "fisherman")
+            || !Set(tokens).isDisjoint(with: ["he", "she", "him", "her", "kid", "boy", "girl", "son", "man", "woman", "он", "она", "его", "ее", "их"])
         let myself = tokens.contains("я") || tokens.contains("меня") || tokens.contains("i") || tokens.contains("me")
         let drowning = has("тонет", "тонут", "утон", "drown")
         let water = has("воду", "вода", "воде", "воды", "водой", "море", "рек", "бассейн", "озер", "water", "river", "pool", "lake") || tokens.contains("sea")
-        if !witness && has("собак", "пес", "кошк", "питом", "dog", "puppy", "cat", "pet")
+        let selfDrowning = tokens.contains("тону") || line.contains("i am drowning") || line.contains("i m drowning")
+        let fellThrough = (" " + line).contains(" я провалил") || (" " + line).contains(" i fell through")
+        if !witness && !selfDrowning && !fellThrough && has("собак", "пес", "кошк", "питом", "dog", "puppy", "cat", "pet")
             && (drowning || ((ice || water) && has("упал", "провал", "fell", "struggling"))) {
             return "pet-in-water"
         }
@@ -66,14 +70,14 @@ enum WaterSearch {
             return "submerged-person"
         }
         if ice && has("провал", "пролом", "полынь", "through", "broke") {
-            return myself && !witness ? "ice-self-rescue" : "fell-through-ice"
+            return fellThrough || (myself && !witness) ? "ice-self-rescue" : "fell-through-ice"
         }
         if river && has("унос", "унес", "снос", "несет", "тащ", "swept", "carried", "dragged") {
             return witness ? "river-rescue" : "swept-downstream"
         }
         if ice && has("трес", "трещ", "хруст", "crack", "creak") { return water && witness ? "fell-through-ice" : "cracking-ice" }
         if has("море", "океан", "sea", "ocean") && has("тянет", "течени", "унос", "тащит", "current") { return "rip-current" }
-        if tokens.contains("тону") || line.contains("i am drowning") || line.contains("i m drowning") { return "self-rescue-water" }
+        if selfDrowning { return "self-rescue-water" }
         if has("тонет", "тонут") || tokens.contains("drowning") { return "person-in-water" }
         return nil
     }
