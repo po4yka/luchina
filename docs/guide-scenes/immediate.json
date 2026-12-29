@@ -152,50 +152,57 @@
   },
   "cpr-adult": {
     "version": 1,
-    "content": "978d5764a7507362",
+    "content": "dea0d6b0d60e7ab1",
     "steps": [
       ["pair", "The camera checks the surroundings before it moves to the adult's response check.", "Replay the opening from above and identify the surroundings check before the helper reaches the adult."],
       ["decision", "No response starts a speakerphone call with a breathing check. A lone helper without service calls out. If nobody is expected, a trip to call ends with a fresh check of response and breathing.", "Remove phone service for a lone helper and compare the help and return paths before CPR."],
-      ["decision", "Absent, abnormal or uncertain breathing opens CPR. Normal breathing permits a side turn only without injury. The seizure view returns to the breathing check after shaking stops.", "Toggle injury with normal breathing. Verify that the side turn disappears while the breathing check remains."],
-      ["pair", "The heels of both hands stack over the lower half of the breastbone with fingers linked. Straight arms align below shoulders. The bed view separates mattress travel from chest travel.", "Rotate to the side and separate mattress movement from chest travel under the aligned shoulders."],
-      ["body", "A depth marker follows chest travel and full return against guide limits. The rhythm control stays separate from playback.", "Pause at full return and compare the chest position with its starting level independent of playback speed."],
+      ["decision", "The response and breathing checks lead to CPR or to the guide for normal breathing. A brief seizure leads back to the check.", "Trace the path for gasping and doubt. Only clearly normal breathing leads to the other card."],
+      ["pair", "The lower hand meets the chest marker before the other hand settles on top. The fingers then interlock.", "Inspect the palm heels from the side. Check that the fingers wait for contact. The model isolates the hands."],
+      ["body", "One movement of the insert ends at its original level. Both hands follow the insert.", "Pause at the lowest point and at full return. Read the limits and rhythm in the guide. Playback has no clinical scale."],
       ["decision", "The trained branch alternates compressions and breaths with initial chest rise. The untrained branch shows continuous compressions.", "Compare the trained and untrained sequences and find where compressions remain continuous."],
+      ["decision", "No chest rise after the attempts specified in the guide returns to CPR. A blind search stays blocked.", "Follow the branch from the second attempt. Check that a hand never enters the mouth."],
+      ["equipment", "A second person brings the AED. Only the device issues prompts.", "Identify the helper who brings the unit, then the power control."],
       ["equipment", "An opened AED reveals its own pad diagrams. With a helper, pad placement on the mannequin overlaps compressions.", "Freeze the helper's pad placement and check that chest movement continues through the same interval on replay."],
-      ["decision", "Hands clear during analysis and shock. Only an AED prompt reveals the shock control. Both outcomes return to compressions with stop conditions visible.", "Compare shock and no-shock paths. Find the contact-free interval and the first resumed compression."]
+      ["equipment", "All hands clear the person for analysis and shock. Only a manual prompt shows a button press.", "Compare automatic and manual devices. Check that contact has stopped before either shock."],
+      ["decision", "The shock and no-shock branches both return to compressions.", "Switch outcomes and compare the first action after each prompt."],
+      ["decision", "The sequence continues until one of the guide’s stop conditions occurs.", "Distinguish a handover, a stop instruction, signs of life and exhaustion from an ordinary AED prompt."]
     ]
   },
   "cpr-child": {
     "version": 1,
-    "content": "2b6a4f2a856e30fd",
+    "content": "442d438b56597008",
     "steps": [
       ["pair", "After a scene safety check, a voice marker and gentle touch move to the child. Painful contact stays blocked.", "Zoom in on the helper's hand and compare the touch with the start of the voice cue."],
       ["decision", "No response reveals an emergency speakerphone or helper. A lone rescuer without a connection sees the guide CPR interval before leaving for help.", "Leave one rescuer without a phone and check that the trip for help follows the guide CPR interval."],
-      ["body", "The timed check shows head tilt for a child and neutral alignment for an infant. Chest motion without felt airflow highlights head correction. Absent, abnormal or uncertain breathing highlights CPR.", "Compare the infant and child profiles. Toggle chest motion without airflow to locate the position correction."],
-      ["decision", "Clearly normal breathing highlights repeated checks and an emergency call. Injury blocks the side position. Doubt returns the child to the back for an airway check.", "Select an injury with normal breathing, then uncertainty. Check that neither preview rolls the child onto the side."],
+      ["body", "The school-age model shows contact at the chin and movement of the head.", "Follow the fingertips along the bone. Identify the age group before comparing with the text."],
+      ["decision", "Chest motion and felt air are separate observations. The branch for motion without air returns to head position.", "Check the guide time limit and compare normal, abnormal and uncertain breathing."],
       ["pair", "Initial breath views distinguish the child's closed nose and mouth seal from the infant's combined seal. Chest rise and fall mark each cycle.", "Rotate toward the face and compare the infant seal with the child's nose closure as the chest rises."],
       ["hand", "Without chest rise, only an easily accessible visible object reveals removal. Blind search stays blocked as focus returns to head and chin.", "Hide the object or make it inaccessible. Check that the view returns to head position without a blind search."],
       ["pair", "Initial breaths lead to lower breastbone contact. Hands encircle the infant chest for thumb contact. The older child or insufficient thumb strength branch shows hand alternatives.", "Compare the infant grip with the older child's hand contact at the same breastbone reference."],
-      ["body", "Child and adolescent views track compression and full chest return against separate depth limits. The guide rhythm stays independent.", "Switch from child to adolescent and compare the depth reference at full compression and release."],
+      ["body", "Two sections show chest travel and full return for a child and an adolescent.", "Compare each section with its own starting line. Use the guide for numerical limits."],
       ["decision", "Training selects the guide's breath and compression sequence. The branch without breaths keeps compression markers moving.", "Toggle training and the no-breath option separately. Locate the uninterrupted compression track."],
-      ["equipment", "A helper brings the AED while a lone rescuer stays. Weight and availability select the mode. Only a device prompt reveals the shock button.", "Remove the helper and watch who stays at the child. Compare device modes with child mode missing."],
-      ["pair", "Below the guide weight limit, the view rotates from the child's left beside the breastbone to the back between the shoulder blades. Compressions continue. Larger children use pad diagrams.", "Rotate from the child's front to the back and verify the first pad is on the child's own left."],
-      ["decision", "AED prompts clear contact for analysis or shock. Both paths resume compressions. Clear signs of life end CPR. After the guide CPR interval a lone helper without service leaves for help and returns to CPR.", "Trace both device outcomes to resumed contact. Compare the temporary trip for help with the stop condition."]
+      ["equipment", "A helper brings the AED. A lone helper stays with the child.", "Switch the helper count and check who can leave."],
+      ["equipment", "Weight group and available modes determine the setting. Pad contact requires bare skin.", "Compare the child and standard settings. Verify that the second helper can continue CPR."],
+      ["pair", "Adult-size pads in the lower weight group use two views of the same child. The chest and back marks are distinct.", "Check the child’s left from the front and the gap between the shoulder blades from behind. Keep other cases on the device pictures."],
+      ["decision", "Analysis and shock require a clear space. Both results return to compressions.", "Check that no contact occurs during analysis or shock. Compare both restart points."],
+      ["decision", "The sequence distinguishes takeover and signs of life from gasping or irregular breathing.", "Identify the condition that opens the normal breathing card."],
+      ["decision", "Signs of life without normal breathing have a separate branch. A lone helper without a connection returns to reassess.", "Compare the branches with and without signs of life. Check the return after seeking help."]
     ]
   },
   "earthquake": {
     "version": 1,
-    "content": "8d2d6e0ca5e3e7e6",
+    "content": "7fb6c7ab435773db",
     "steps": [
       ["body", "The building guidance remains in view. The figure drops to hands and knees in place or stays in bed if already there. Routes to other rooms and outdoors remain blocked.", "Switch the starting point from the floor to the bed. Verify that neither figure runs through the doorway."],
       ["home", "One arm covers the head and neck before the figure crawls under a nearby strong table or, without one, to an inner wall away from windows.", "Pause before the first crawl to inspect the covering arm. Remove the table and trace the alternate route relative to the windows."],
       ["body", "One hand grips the table and the figure moves with it until the shaking stops. Without a table both arms cover the head and neck.", "Track the hand and body against the moving table leg. Switch to the wall view and inspect both arms over the head and neck."],
       ["body", "The figure remains in bed, turns face down and covers the head and neck with a pillow until the shaking ends.", "Rotate beside the bed and keep the pillow and neck in view as the shaking continues. Check that the figure stays on the bed."],
       ["equipment", "Wheelchair or walker wheels lock first. With a walker the figure lowers as far as possible. Both figures bend forward and shield the head and neck with arms, a book or a pillow until shaking stops.", "Zoom in on the wheel locks, then compare the lowering motion with the seated branch. Check the cover throughout the tremor."],
-      ["body", "When the floor is out of reach, the figure sits on a chair or bed and covers the head and neck until shaking stops.", "Compare the chair and bed from the side. Verify that the seated posture and cover last through the final movement."],
+      ["body", "When the floor is out of reach the seated figure covers the head and neck. In a theatre or stadium the person stays in the seat.", "Keep the seat in view. Check that support and cover continue through the final movement."],
       ["home", "A room cutaway shows the doorway and the spaces near windows, cupboards and shelves as blocked standing areas. The lift route is closed.", "Remove the ceiling and trace the boundaries around the doorway, glass and furniture. Check the separate lift barrier."],
       ["terrain", "An outdoor route stays outside and reaches open ground clear of buildings, trees and wires. The figure stays low with the head and neck covered until the shaking ends.", "Inspect the route from above, then rotate to ground level to check the final covered posture throughout the remaining tremor."],
       ["terrain", "The car pulls over when safe, clear of buildings, bridges and wires. The parking brake engages and occupants stay inside through the shaking. A fallen wire keeps them inside until specialist removal.", "Compare the stopped car with and without a fallen wire. At the end of shaking check whether the specialist has cleared the wire."],
-      ["terrain", "Near the sea or in a tsunami zone, the route rises or leads away from water once shaking stops and movement is safe. No warning is required. The after-earthquake guide follows.", "End the shaking while movement remains unsafe. Reopen the route and check that both exits appear before the next guide without an alert delay."]
+      ["terrain", "The coastal route rises or leads inland once shaking stops and movement is safe. The next card is available after shaking stops.", "Trace both routes and check that neither waits for a warning."]
     ]
   },
   "electric-shock": {
@@ -272,14 +279,15 @@
   },
   "heart-attack": {
     "version": 1,
-    "content": "dc851777ccd633ce",
+    "content": "219cbe26e1ddb47f",
     "steps": [
       ["body", "Paths extend from the chest to the arms, neck or jaw. Chest pressure, spreading pain, severe breathing difficulty, listed colour changes or fainting with poor response each reveal the call.", "Trace spreading pain on the body model and compare the emergency path for severe breathing trouble alone."],
-      ["body", "Knees bend as the seated figure rests against support. A chair appears if needed. Driving stays blocked.", "Inspect the knees and back from the side. Switch to the chair and locate the unused driver seat."],
-      ["decision", "Only the adult branch with available aspirin and no aspirin allergy reveals the package. The operator marker replaces any dose display.", "Select an aspirin allergy and verify that the package disappears. Check that no branch displays a dose."],
+      ["decision", "Further emergency signs have a direct call path, including severe breathing difficulty.", "Compare these signs with the non-severe case in the last step."],
+      ["pair", "The helper stays and repeats the response and breathing checks.", "Compare each observation with the still model. Use the guide for the action that follows."],
+      ["decision", "Allergy blocks the medicine branch. The conscious adult branch keeps the operator and the person’s own action in view.", "Verify that the model gives no dose and does not place a tablet in someone’s mouth."],
+      ["body", "A seated person rests with knees bent and back supported. The chair and lying position are alternatives.", "Compare the points of support. No path leads to the driver’s seat."],
       ["supplies", "Only the angina branch with a personal prescription brings the person's own spray or tablets beside that prescription.", "Remove the personal prescription and check that neither spray nor tablets appear."],
-      ["pair", "A helper remains beside the person as response and breathing checks repeat. No response with abnormal breathing reveals adult CPR.", "Pause each response check and locate the transition requiring both no response and abnormal breathing."],
-      ["decision", "The view separates chest pain with nausea, vomiting or an unusual heartbeat from a sudden increase in breathing difficulty. Both lead to urgent advice.", "Compare chest pain with nausea against sudden breathing difficulty alone. Locate the urgent advice option in each."]
+      ["decision", "Only the isolated, less severe change in breathing leads to the urgent advice service.", "Add an emergency sign and check that the previous branch closes."]
     ]
   },
   "heatstroke": {
@@ -298,16 +306,17 @@
   },
   "home-fire": {
     "version": 1,
-    "content": "9e275051f5f5c4dd",
+    "content": "93db62defb4550af",
     "steps": [
       ["home", "Exit paths open immediately without collecting belongings or looking for fire. The alarm marks limited time. An unreachable person's location appears in the report from outside.", "Disable the alarm cue and trace the same immediate exit past belongings to the outside report."],
-      ["body", "The figure crawls below the smoke layer. An available cloth covers nose and mouth.", "Lower the camera to floor level and compare the head and cloth positions with the smoke layer."],
-      ["hand", "The back of a hand checks the door. Warmth or smoke redirects the path. The other branch shows a slow opening with room to close.", "Pause at door contact and identify which hand surface touches it. Add smoke and check the alternate route."],
+      ["decision", "The exit stays visible. The guide limits the small-fire exception and separates the pan and battery cases.", "Check that a blocked exit removes the exception and that water never appears on oil or electrical equipment."],
+      ["hand", "After the low route in smoke, the door detail shows two checks with the back of the hand. The smoke location changes the sequence.", "Compare the still latch with the brief opening and immediate closure. Check the hand before each change."],
       ["home", "Doors close behind the group. A passing hand activates an alarm if present. The route follows stairs past the blocked lift.", "Trace the stair route from above and locate an alarm button that needs no detour."],
-      ["decision", "A blocked exit reveals the trapped person guide. Burning clothes reveal the clothing fire guide.", "Block the exit and then select clothing ignition. Confirm that the two events open different guides."],
+      ["home", "A blocked exit moves the group into one room. The door closes, gaps are blocked and the call includes the location.", "Check the group, the closed door and the call before the link to the next card."],
       ["communication", "The cutaway keeps each remaining person or animal in view as the outside caller reports their locations.", "Rotate the cutaway to match a person or animal inside to the location reported from outside."],
       ["terrain", "A missing person's location passes to the firefighters while the group stays clear of the building. The return path stays closed.", "Follow a missing person's location to the firefighters and check that the group never reenters."],
-      ["decision", "An unresponsive person breathing normally follows the recovery branch. Abnormal breathing opens age-specific CPR. Every person exposed to smoke retains a path to care.", "Compare breathing branches after smoke exposure. Check that every exposed person retains a care path."]
+      ["body", "The clothing branch stops forward travel before the person drops, covers the face and rolls.", "Check the hand position through the roll and the link to the next card."],
+      ["decision", "The response and breathing branches lead to different cards. Smoke exposure retains the medical help message.", "Compare the two branches and check the message in both."]
     ]
   },
   "hypothermia": {
@@ -368,16 +377,18 @@
   },
   "recovery-position": {
     "version": 1,
-    "content": "60af45462ff33e41",
+    "content": "101afcf0362886aa",
     "steps": [
-      ["decision", "Only no response with normal breathing reveals the position. Absent or abnormal breathing, including gasps, highlights age-specific CPR.", "Compare gasping with normal breathing in the same unresponsive figure. Only one branch shows the turn."],
-      ["communication", "The emergency phone rotates to show speaker mode with the rescuer or another caller.", "Switch callers and verify that speaker mode remains visible beside the person."],
-      ["pair", "After serious injury, an open airway blocks turning. Otherwise an alignment line follows the side turn with head support if a helper is present.", "Toggle airway closure after serious injury and inspect the head, neck and back line during the permitted turn."],
+      ["decision", "The first check separates severe bleeding from the next response and breathing decisions.", "Trace the link to the bleeding card and the return to this guide."],
+      ["communication", "The speaker call stays available. Abnormal breathing blocks the side position.", "Check the path to the age-specific CPR card when the person also has no response."],
+      ["decision", "Possible injury with an open airway holds the current position and leads to the last three steps.", "Confirm that no routine roll or head tilt starts in this branch."],
       ["pair", "The infant branch ends with the head angled down in supported arms and repeated breathing checks. Older figures continue separately.", "Switch from infant to older child and locate where the supported hold replaces the floor sequence."],
       ["pair", "The kneeling helper removes glasses and bulky items as the legs straighten. The near arm forms a right angle to the torso with elbow bent and palm up.", "Orbit the kneeling helper and check the angle of the near arm, bent elbow and upward palm."],
       ["pair", "The back of the far hand stays against the near cheek while the far knee rises until the foot rests flat.", "Pause at full foot contact and inspect which side of the far hand touches the near cheek."],
       ["pair", "Cheek contact stays fixed as the far leg guides the roll toward the helper. The upper leg bends to a right angle before head tilt and chin lift.", "Rotate toward the helper during the roll. Check cheek contact and the final angle of the upper leg."],
-      ["decision", "The helper repeats response and breathing checks. Abnormal or absent breathing reveals CPR. Continued side positioning at the guide interval reveals the opposite side.", "Move the breathing change before the scheduled turn and verify that CPR replaces the opposite-side preview."]
+      ["decision", "If injury is possible, head support remains in view. A face-down person who needs an open airway has a separate turn onto the back.", "Check the starting orientation and distinguish this turn from the turn onto the side."],
+      ["pair", "For an injured person whose airway cannot stay open, the model shows a supported turn onto the side.", "Follow the head and the trunk together. Check that the head does not tilt back."],
+      ["decision", "Repeated observations continue until help arrives. Repositioning after the guide interval applies only without injury.", "Compare the branches for injury and for abnormal breathing with no response."]
     ]
   },
   "seizure": {
@@ -394,12 +405,12 @@
   },
   "severe-bleeding": {
     "version": 1,
-    "content": "30de055e5d298bcb",
+    "content": "b1c9058986c59319",
     "steps": [
-      ["hand", "A safety check and emergency call precede hand contact directly over the bleeding marker.", "Pause at first contact and compare the hand position with the bleeding site from above."],
+      ["hand", "After the safety check, the palm contacts the bleeding point on a forearm. Contact continues during the call.", "Compare the hand and marker from above and from the side. The model shows no outcome, force or chest wound."],
       ["decision", "The open chest branch blocks covering and isolates any necessary pressure to the bleeding site. Other sites reveal dressings or clean material and possible packing.", "Switch from a limb wound to an open chest wound. Check where the covering disappears."],
-      ["supplies", "Only the branch with bleeding under control reveals the pressure dressing moving into place.", "Compare continued bleeding with controlled bleeding and check when the pressure dressing appears."],
-      ["equipment", "Only life-threatening limb bleeding uncontrolled by pressure reveals the guide distance band above the wound. The band excludes joints.", "Rotate the limb to compare the band zone with the joint and the wound on all sides."],
+      ["supplies", "The pressure dressing appears only after control of the bleeding. The open chest case excludes it.", "Check both conditions before the dressing appears."],
+      ["equipment", "Only uncontrolled life-threatening limb bleeding reveals the tourniquet position. Without the device, pressure continues.", "Locate the distance band in the guide. Check that it excludes the joint and compare the branch without a device."],
       ["equipment", "The view follows the tightening mechanism with the guide stop condition and pain warning visible. The example record keeps the time of application.", "Freeze the mechanism at the guide stop condition and locate the application time in the record."],
       ["equipment", "Release stays blocked except for a healthcare professional. Continued bleeding reveals a possible additional band above the first.", "Select continued bleeding and compare the possible second band with the unchanged first band."]
     ]

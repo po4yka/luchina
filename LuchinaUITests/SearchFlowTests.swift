@@ -40,6 +40,64 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    func testTopicLabelsInAllInterfaceLanguages() {
+        let languages = [
+            ("en-GE", "Health and first aid"), ("ru-KZ", "Здоровье и первая помощь"),
+            ("de-DE", "Gesundheit und Erste Hilfe"), ("fr-FR", "Santé et premiers secours"),
+            ("es-ES", "Salud y primeros auxilios"), ("it-IT", "Salute e primo soccorso"),
+            ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
+            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            let health = any("browse.group.health")
+            XCTAssertTrue(health.appears() && health.isHittable, locale)
+            XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
+            capture("Topics \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testBrowseGuidesWithLockedPlan() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.browse"))
+        capture("Topics")
+        tap(any("browse.group.health"))
+        tap(any("guide.cpr-adult"))
+        XCTAssertTrue(any("guide.next").appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(any("guide.cpr-adult").appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(any("browse.grouping"))
+        any("browse.by.person").tap()
+        tap(any("browse.group.infant"))
+        tap(any("guide.cpr-child"))
+        XCTAssertTrue(any("guide.next").appears())
+        capture("Infant guide")
+    }
+
+    func testBrowseGroupsAndReturnToGlobalSearch() {
+        launch("en-001", ["-showHiddenGuides"])
+        app.openTab(4)
+        tap(any("guides.browse"))
+        for (choice, group) in [("place", "home"), ("stage", "prepare"), ("resources", "noPower")] {
+            tap(any("browse.grouping"))
+            any("browse.by." + choice).tap()
+            XCTAssertTrue(any("browse.group." + group).appears())
+        }
+        tap(any("browse.group.noPower"))
+        XCTAssertTrue(app.reach(any("guide.power-cut")))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(any("browse.group.noPower").appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        search("fire")
+        XCTAssertFalse(any("guides.browse").exists)
+        XCTAssertTrue(any("guide.home-fire").appears())
+    }
+
     /// The list keeps its position, so the best guide of a changed query was above the visible part.
     func testAChangedQueryShowsTheStartOfTheList() {
         launch("en-001", ["-showHiddenGuides"])

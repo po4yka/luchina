@@ -66,8 +66,14 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies)[:2], (188, 186))
-        for group, count in (("pair", 58), ("body", 85), ("hand", 43)):
+        # The home fire guide moved the crawl into the door step. The replacement
+        # clothing fire storyboard has no model. Keep the old crawl hidden.
+        total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
+        self.assertEqual((total, linked), (188, 185))
+        self.assertIsNone(boards["body"]["home-fire/8"]["scene"])
+        self.assertEqual(boards["hand"]["home-fire/3"]["scene"], "doorBackCheck")
+        self.assertIn("smokeCrawl", hidden)
+        for group, count in (("pair", 58), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 421)
         self.assertEqual(len(boards["objects"]), 233)

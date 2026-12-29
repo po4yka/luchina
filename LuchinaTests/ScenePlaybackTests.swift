@@ -235,7 +235,7 @@ import UIKit
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
         #expect(protection.filter { $0.comparison != nil }.count == 52)
         let hidden = GuideLibrary(files: files, withdrawals: list)
-        for scene in home + outdoor + protection {
+        for scene in all {
             #expect(scene.reviewSource(in: hidden, language: .english) == nil)
         }
         struct Source: Decodable { let guide: String, step: Int, version: Int, content: String }
@@ -243,8 +243,33 @@ import UIKit
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
         #expect(Set(sources.keys) == Set(all.map(\.id)))
         let codes = files.mapValues { GuideReview.content($0) }
-        let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
+        let current = all.filter { scene in
+            guard let source = sources[scene.id], let guide = review.guides.first(where: { $0.id == source.guide }) else {
+                return false
+            }
+            return codes[source.guide] == source.content && source.version == guide.version
+                && guide.steps.indices.contains(source.step - 1)
+        }
         #expect(studies == current)
+        let restored: [(String, [(VisualScene, Int)])] = [
+            ("cpr-adult", [(.adultResponse, 1), (.adultHeel, 4), (.adultRecoil, 5)]),
+            ("cpr-child", [(.childResponse, 1), (.childAirway, 3), (.breathingSeal, 5), (.visibleAtLip, 6),
+                           (.childPalm, 7), (.ribReturn, 8), (.childPads, 12)]),
+            ("recovery-position", [(.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),
+                                   (.recoveryRoll, 7), (.alignedRoll, 9)]),
+            ("severe-bleeding", [(.bleedContact, 1)]),
+            ("heart-attack", [(.responseWatch, 3)]),
+            ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
+            ("home-fire", [(.doorBackCheck, 3)])
+        ]
+        for (guide, steps) in restored {
+            for (scene, step) in steps {
+                let source = try #require(sources[scene.id])
+                #expect(source.guide == guide)
+                #expect(source.step == step)
+                #expect(studies.contains(scene) == !review.withdrawals.contains(guide, source.version))
+            }
+        }
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
@@ -254,9 +279,9 @@ import UIKit
         if !hiddenStudies.isEmpty {
             Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
         }
-        // All steps of another guide, after-sexual-assault, keep the text first.
+        // The nine power models add nine distinct sources to the grouped gallery.
         #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 53)
-        for scene in current.filter({ $0.homeStudy || $0.outdoorStudy || $0.protectionStudy }) {
+        for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
             #expect(scene.isDiscreetStudy(in: review) == (guide.discreet == true))

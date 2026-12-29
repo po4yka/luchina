@@ -388,7 +388,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     // A review model may isolate one condition. Keep the original scope and full step together.
     func reviewSource(in library: GuideLibrary, language: AppLanguage) -> String? {
-        guard homeStudy || outdoorStudy || protectionStudy, let source = Self.studySources[id],
+        guard let source = Self.studySources[id],
               let guide = library.guides.first(where: source.matches), let scope = guide.scope else { return nil }
         let step = guide.steps[source.step - 1]
         let heading = guide.render(guide.title, language) + " · \(source.step)/\(guide.steps.count)"
@@ -497,7 +497,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .petCarer: "Leave with the dog"
         case .supportedRest: "Rest on a chair"
         case .mealAtRest: "Not ready to eat"
-        case .doorBackCheck: "No heat or smoke"
+        case .doorBackCheck: "Smoke only after opening"
         case .linerChange: "Partly full at day’s end"
         case .storedWater: "Clean ladle if needed"
         case .wristDrops: "Reported too hot"
@@ -1650,7 +1650,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .childResponse: app.text("In a safe setting, the helper speaks, then gently touches the child’s shoulder.", table: "Visualizations")
         case .childAirway: app.text("School-age model. The forehead and chin move together. This is not the infant position.", table: "Visualizations")
         case .childPalm: app.text("One-hand CPR example on a child model. Only the contact point is shown.", table: "Visualizations")
-        case .childPads: app.text("The guide’s lower weight group only. Two views of the same child model show the pad locations.", table: "Visualizations")
+        case .childPads: app.text("This example uses adult-size pads on a child in the lower weight group in the guide. Both views show the same child.", table: "Visualizations")
         case .infantSupport: app.text("Ineffective or absent cough. The adult’s thigh supports the forearm. The hand supports the infant’s head.", table: "Visualizations")
         case .infantBack: app.text("Infant with no effective cough. The hand shows the contact point only. No blow is simulated.", table: "Visualizations")
         case .infantTurn: app.text("If back blows did not help the conscious infant. The model shows support and hand placement only.", table: "Visualizations")
@@ -1746,7 +1746,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .dressedHand: app.text("The towel lifts away. A light dressing stays on the hand as the forearm rises.", table: "Visualizations")
         case .feetAtRest: app.text("The seat supports the body. Neither foot starts a step.", table: "Visualizations")
         case .keyPass: app.text("The trusted person takes the key. The owner points to the supplies and the device.", table: "Visualizations")
-        case .doorBackCheck: app.text("The back of the hand touches the door. Heat or smoke keeps it closed.", table: "Visualizations")
+        case .doorBackCheck: app.text("The back of the hand touches the door and its handle. Compare smoke around the closed door with smoke behind it.", table: "Visualizations")
         case .linerChange: app.text("The inner bag is tied before it is lifted. A new one goes in its place.", table: "Visualizations")
         case .floodTin: app.text("For an intact all-metal factory can, the record comes first. Two more steps follow cleaning.", table: "Visualizations")
         case .tinBeforeHeat: app.text("The label comes off. Washing and disinfection precede opening. The heat stays off.", table: "Visualizations")

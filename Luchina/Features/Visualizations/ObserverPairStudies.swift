@@ -50,16 +50,21 @@ extension SceneDrawing {
     }
 
     mutating func responseWatch(_ t: Float, alternate: Bool) {
-        let check = phase(t, 0.18, 0.43) - phase(t, 0.51, 0.72) + phase(t, 0.81, 1)
-        let breath = alternate ? Float.zero : (1 - cos(t * 4 * .pi)) / 2
+        // End the comparison at the first absent response and chest movement.
+        // Only the responsive example continues with another exchange.
+        let time = alternate ? min(t, 0.5) : t
+        let check = phase(time, 0.28, 0.46) - phase(time, 0.54, 0.68) + phase(time, 0.81, 1)
+        let breath: Float = alternate ? 0 : phase(t, 0.18, 0.47) - phase(t, 0.5, 0.72) + phase(t, 0.8, 1)
+        let reply: Float = alternate ? 0 : syllable(t, 0.216) + syllable(t, 0.776)
         let person = Mannequin.seated(-0.76, 0.71, -0.08, 0.07)
         let watcher = Mannequin.seated(0.84, -1.17, 0.12 + 0.17 * check, 0.064 + 0.36 * check)
         observerFloor(3.68, 2.26)
         observerBody(person, turn: 0.34, closed: alternate, breath: breath)
         restingHands(person)
+        speech(person, turn: 0.34, amount: reply)
         observerBody(watcher, turn: -0.26 + 0.15 * check)
         restingHands(watcher)
-        speech(watcher, turn: -0.26, amount: syllable(t, 0.01) + syllable(t, 0.57))
+        speech(watcher, turn: -0.26 + 0.15 * check, amount: syllable(time, 0.01) + syllable(time, 0.57))
     }
 
     mutating func coolingWatch(_ t: Float) {
