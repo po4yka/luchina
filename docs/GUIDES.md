@@ -24,7 +24,7 @@ In a Debug build, start with `-showHiddenGuides` to review all 34 guides. Check 
 
 ### Maintain the collections
 
-- For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
+- For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. The shared guide `sinking-car` belongs to both natural disasters and water safety. Both topics open the same instructions. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
 - The catalog supplies **Immediate danger** for `immediate` and **Prepare in advance** for `plan`. Select at least one applicable stage for a `soon` guide. A stage helps people find a guide. It must not change the urgency or the order of the instructions.
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
 - Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the published subset and the full list separately. Use `-showHiddenGuides` only for the full list in Debug.

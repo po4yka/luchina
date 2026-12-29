@@ -1,6 +1,6 @@
 # Safety examples
 
-The [register](../ROADMAP.md#phase-4-guide-coverage) and the tables below describe the designs. The additional galleries have 279 studies. Use the comparison report to check which studies have a current source. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
+The [register](../ROADMAP.md#phase-4-guide-coverage) and the tables below describe the designs. The additional galleries have 284 studies. Use the comparison report to check which studies have a current source. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
 Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Two await a new comparison. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
 
@@ -85,7 +85,7 @@ Read the scope and full step below the player. Pause at a contact and turn the m
 
 ### Water and ice safety
 
-The 34 water and ice guides have 129 steps. The gallery has 49 studies for these guides. The other 80 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
+The 34 water and ice guides have 128 steps. The gallery has 49 studies for these guides. The other 79 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
 
 The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swift), [flotation studies](../../Luchina/Features/Visualizations/IceRescueStudies.swift) and [river studies](../../Luchina/Features/Visualizations/CurrentStudies.swift) add these checks. Each linked step contains the source and passage for review.
 
@@ -95,7 +95,7 @@ The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swif
 | [submerged-person/2](../../Luchina/Resources/Guides/submerged-person.json) and [man-overboard/1](../../Luchina/Resources/Guides/man-overboard.json) | Distinguish the fixed line to the last sighting from a witness pointing at a person who is still visible and moving. |
 | [swept-downstream/1](../../Luchina/Resources/Guides/swept-downstream.json) | Look across the bed. The feet stay high and downstream. Compare this view without a pack with the pack in river-crossing/8. |
 | [capsized-boat/2](../../Luchina/Resources/Guides/capsized-boat.json) and [life-jacket/2](../../Luchina/Resources/Guides/life-jacket.json) | Check the hands against the rail as the hull rises. On land, check that the jacket stays below the chin when the helper lifts it. |
-| [sinking-car/1](../../Luchina/Resources/Guides/sinking-car.json) | Pause at the belt buckle. Trace the front side glass into the door. The example shows an operable window. |
+| [sinking-car/1](../../Luchina/Resources/Guides/sinking-car.json) | Pause at the belt buckle. Trace the side glass into the door. The example shows a working window. Read the full first step for the order of exit and help for children. |
 | [ice-safety/1](../../Luchina/Resources/Guides/ice-safety.json) and [drifting-ice/3](../../Luchina/Resources/Guides/drifting-ice.json) | Inspect the thinner section below the snow. Follow the person who signals from the centre of the moving floe. |
 | [pet-in-water/2](../../Luchina/Resources/Guides/pet-in-water.json) and [cut-off-by-tide/2](../../Luchina/Resources/Guides/cut-off-by-tide.json) | The caller stays on shore while the dog is in the water. The person on high ground stays there as the path floods. |
 
