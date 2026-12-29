@@ -76,8 +76,20 @@ class GuideSceneTests(unittest.TestCase):
         self.assertCountEqual(hidden, withdrawn)
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 224)
+        self.assertEqual(len(studies), 417)
+        self.assertEqual(len(boards["objects"]), 229)
+
+    def test_water_studies_match_the_current_instructions(self):
+        boards, studies = verifier["read_people"]()
+        expected = {"heater-water/4": "waterCircuits", "water-supply/2": "separateWater",
+                    "handwashing-station/2": "washStation", "toilet-without-water/4": "linedBucket",
+                    "sewage-spill/12": "cleanBoundary"}
+        for key, scene in expected.items():
+            self.assertEqual(boards["objects"][key], scene)
+            source = studies[scene]
+            self.assertEqual(f"{source['guide']}/{source['step']}", key)
+            path = verifier["RESOURCES"] / "Guides" / (source["guide"] + ".json")
+            self.assertEqual(source["content"], verifier["GUIDES"]["content"](path.read_bytes()))
 
     def test_home_and_camp_studies_cover_each_visual_step(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
@@ -167,7 +179,7 @@ class GuideSceneTests(unittest.TestCase):
             (lambda b, s: b["body"].pop("earthquake/6"), "check storyboards"),
             (lambda b, s: b["hand"]["go-bag/4"].update(view=" "), "incomplete storyboard"),
             (lambda b, s: b["body"]["earthquake/6"].update(b["body"]["earthquake/4"]), "duplicate storyboard"),
-            (lambda b, s: b["pair"]["pets/1"].update(content="stale"), "stale storyboard"),
+            (lambda b, s: b["pair"]["pets/2"].update(content="stale"), "stale storyboard"),
             (lambda b, s: s["pillowCover"].update(step=6), "wrong step"),
             (lambda b, s: s["alarmPress"].update(step=True), "wrong step"),
             (lambda b, s: b["hand"]["go-bag/4"].update(scene=None), "without a storyboard"),

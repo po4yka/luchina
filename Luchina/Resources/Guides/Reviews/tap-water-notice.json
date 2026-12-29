@@ -1,5 +1,5 @@
 {
-  "content": "d5d5c930dd054af4",
+  "content": "5b8b7ae7143ed65f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -550,6 +550,39 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "29a839543d016a38",
+      "findings": [
+        {
+          "text": "Step 3, high: The boil-notice branch delegates boiling to a general guide that also offers chemical alternatives, without explicitly excluding those alternatives under this notice. CDC Boil water advisory specifies commercially bottled or boiled water.",
+          "resolution": "Step 3 restricts the linked guide to boiling and rules out chemical substitution during a boil notice (CDC, Boil water advisory)."
+        },
+        {
+          "text": "Step 4, medium: Cooling is limited to drinking, although the preceding step also directs users to give boiled water to pets. CDC Boiling water and Caring for pets require cooling before use.",
+          "resolution": "Step 4 includes cooling before use for pets (CDC, Caring for pets)."
+        },
+        {
+          "text": "Step 5, medium: The bathing warning omits avoiding eye exposure to unsafe water. CDC Guidelines for Personal Hygiene During an Emergency, Bathe in safe water.",
+          "resolution": "Step 5 covers eye exposure as well as swallowing (CDC, Bathe in safe water)."
+        },
+        {
+          "text": "Step 6, medium: No handwashing fallback is given when officials prohibit tap water. CDC Wash your hands recommends boiled or disinfected water when extra caution is required.",
+          "resolution": "Step 6 now gives bottled or cooled boiled water as a fallback for handwashing (CDC, Wash your hands)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5b8b7ae7143ed65f",
+      "findings": []
     }
   ],
   "decision": null

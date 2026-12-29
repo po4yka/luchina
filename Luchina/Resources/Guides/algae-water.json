@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "id": "algae-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "algae": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Algal bloom in water",
+    "ru": "Цветение воды и опасные водоросли"
+  },
+  "scope": {
+    "en": "For suspect lake, river, sea or reservoir water, or a warning about algal toxins in tap water.",
+    "ru": "При подозрении на цветение реки, озера, моря или водохранилища либо предупреждении о токсинах водорослей в водопроводе."
+  },
+  "terms": {
+    "en": "algae bloom cyanobacteria blue green scum foam pets lake toxins pond swim",
+    "ru": "цветёт вода цветение водоросли цианобактерии тина пена озеро водохранилище купаться собака токсин"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay out of the water and keep children and animals away. Avoid water with an unusual colour, surface scum, a bad smell or dead fish nearby.",
+        "ru": "Не заходите в воду и не подпускайте детей и животных. Избегайте воды с необычным цветом, плёнкой или пеной, дурным запахом или мёртвой рыбой у берега."
+      },
+      "support": [
+        {
+          "source": "algae",
+          "passage": "Stay out of water with signs of a harmful algal bloom"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you touched the water, rinse immediately with clean, safe water. If you feel ill, seek medical help promptly and mention the possible bloom.",
+        "ru": "При контакте сразу ополоснитесь чистой безопасной водой. Если стало плохо, срочно обратитесь за медицинской помощью и скажите о возможном цветении."
+      },
+      "support": [
+        {
+          "source": "algae",
+          "passage": "After contact with water"
+        },
+        {
+          "source": "algae",
+          "passage": "If you think you got sick"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep animals from eating algae or dead fish on shore. If they went in, prevent licking and rinse them immediately with safe water. If an animal seems ill after being in or near the water, call a vet at once.",
+        "ru": "Не давайте животным есть водоросли или мёртвую рыбу на берегу. Если животное зашло в воду, не давайте вылизываться, сразу ополосните безопасной водой. Если животному плохо после пребывания в воде или рядом с ней, немедленно вызовите ветеринара."
+      },
+      "support": [
+        {
+          "source": "algae",
+          "passage": "Protect your pets and livestock"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not drink or boil water that may contain algal toxins. Boiling can concentrate them. For tap water, follow the local warning and use another safe source.",
+        "ru": "Не пейте и не кипятите воду, где возможны токсины водорослей. Кипячение может повысить их концентрацию. Для водопровода соблюдайте местное предупреждение и берите воду из другого безопасного источника."
+      },
+      "support": [
+        {
+          "source": "algae",
+          "passage": "Do not boil water containing toxins"
+        },
+        {
+          "source": "algae",
+          "passage": "Follow drinking water advisories"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check local swimming, fishing and shellfish warnings. Avoid swimming, fishing and boating in a bloom. You cannot detect toxins in fish or shellfish by sight, smell or taste. Cooking does not remove them.",
+        "ru": "Проверьте местные запреты на купание, рыбалку и сбор моллюсков. При цветении не купайтесь, не рыбачьте, не выходите на лодке. По виду, запаху и вкусу рыбы или моллюсков токсины не определить. Приготовление их не уничтожает."
+      },
+      "support": [
+        {
+          "source": "algae",
+          "passage": "Overview"
+        },
+        {
+          "source": "algae",
+          "passage": "Check for swimming advisories"
+        },
+        {
+          "source": "algae",
+          "passage": "Fishing or harvesting shellfish"
+        }
+      ]
+    }
+  ]
+}

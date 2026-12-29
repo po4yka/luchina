@@ -163,6 +163,8 @@ P0. Allow 4–6 engineering weeks. Content production and the [medical content r
 
 Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
+On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review and approval rules](GUIDES.md#approval-gate) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |
@@ -277,7 +279,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **all 412 studies on 406 steps in 102 guides**. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **all 417 studies on 411 steps in 105 guides**. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -288,7 +290,7 @@ The public gallery has three tools and six steps in two app guides. Debug adds s
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. All 145 original studies and all 267 additional studies now have a current source. Count each model once. Six steps have two models each.
+We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. The comparison with `6ec9a7b` therefore shows 93 more available models (324 to 417). All 145 original studies, the next 267 and the five water studies have a current source. Count each model once. Six steps have two models each.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -313,20 +315,20 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The bundle contains **133 guides and 1,180 steps**. The design register contains 125 records with 1,025 rows. Only **49 complete records with 399 steps** match the current guides. Another 76 records with 685 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
+The bundle at `6ec9a7b` contains **193 guides and 1,534 steps**. The design register contains 147 records with 1,186 rows. **76 complete records with 608 steps** match the current guides. Another 71 records with 632 current steps need a new comparison. The other 46 guides with 294 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 55 | 445 | 0 | 403 | 42 |
-| [Soon](guide-scenes/soon.json) | 46 | 388 | 0 | 353 | 35 |
-| [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
-| Total | 125 | 1,025 | 6 | 920 | 99 |
+| [Immediate](guide-scenes/immediate.json) | 55 | 443 | 0 | 401 | 42 |
+| [Soon](guide-scenes/soon.json) | 67 | 548 | 0 | 318 | 230 |
+| [Plan](guide-scenes/plan.json) | 25 | 195 | 6 | 152 | 37 |
+| Total | 147 | 1,186 | 6 | 871 | 309 |
 
 #### The next 45 cards
 
-The 45 additional guides now contain 357 steps. The table counts linked designs and the models that the Debug gallery can load. Thirteen of these guide records still need a full comparison. The call from the shore now has a model on `fell-through-ice/2`.
+The 45 additional guides now contain 357 steps. The table counts linked designs and the models that the Debug gallery can load. Eighteen of these guide records still need a full comparison. The call from the shore now has a model on `fell-through-ice/2`.
 
 | Group | Cards | Steps | Linked models | Available in Debug | Open visual proposals | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "water-restored",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "spigot.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "epa": {
+      "title": "Emergency Disinfection of Drinking Water",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+      "region": "US",
+      "published": "2026-02-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "utility": {
+      "title": "ECUA Answers Frequently Asked Questions Following Lifting of Precautionary Boil Water Notices",
+      "publisher": "Emerald Coast Utilities Authority",
+      "url": "https://www.ecua.fl.gov/AlertCenter.aspx?AID=69",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nj": {
+      "title": "Guidance for Draining and Flushing Your Water Heater",
+      "publisher": "New Jersey Department of Health",
+      "url": "https://www.nj.gov/health/cd/documents/topics/legion/legionella_water_heater_guidance.pdf",
+      "region": "US",
+      "published": "2024-07-18",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Water is back on",
+    "ru": "Воду снова включили"
+  },
+  "scope": {
+    "en": "When the supply returns or a warning ends. Local instructions depend on what happened.",
+    "ru": "После возобновления подачи или отмены предупреждения. Местные указания зависят от причины аварии."
+  },
+  "terms": {
+    "en": "supply restored return water back on lift advisory flush pipes filter ice dispenser tap brown",
+    "ru": "дали воду включили снова водоснабжение восстановили отмена запрет промывка трубы фильтр ржавая лёд"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Water flowing again does not end a warning. Confirm with the supplier that restrictions have ended at your address. Until then follow the local warning.",
+        "ru": "Вода пошла — это ещё не отмена предупреждения. Уточните у водоканала, сняты ли ограничения именно для вашего адреса. Пока нет подтверждения, выполняйте прежние указания."
+      },
+      "support": [
+        {
+          "source": "utility",
+          "passage": "How do I know if my address is cleared from the precautionary boil water notice?"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "For possible chemical contamination, follow only the recovery instructions for that incident. Do not start flushing or use appliances until officials tell you it is safe.",
+        "ru": "Если возможна химическая примесь, нужны указания именно для этой аварии. Не промывайте трубы и не включайте приборы с подачей воды до разрешения властей."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ],
+      "links": [
+        "chemical-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "After a normal outage or boil notice, ask the supplier whether and how long to flush taps and hot water tanks. Follow local instructions. Do not drain a hot tank yourself.",
+        "ru": "После обычного отключения или отмены требования кипятить узнайте в водоканале, надо ли промывать краны и баки и как долго. Следуйте его указаниям. Не сливайте горячую воду из бака самостоятельно."
+      },
+      "support": [
+        {
+          "source": "utility",
+          "passage": "Do I need to flush the water lines in my home?"
+        },
+        {
+          "source": "nj",
+          "passage": "Guidance for Draining and Flushing Your Water Heater"
+        },
+        {
+          "source": "beready_water",
+          "passage": "Actions to take after a water outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the supplier permits it, run the cold tap nearest the main shutoff to clear discolouration. If colour persists or the water smells unusual, stop using it and call the supplier.",
+        "ru": "Если водоканал разрешил, дайте окрашенной воде стечь из холодного крана, ближайшего к вводу. Если цвет остался или запах необычный, не пользуйтесь водой и свяжитесь с водоканалом."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take after a water outage"
+        },
+        {
+          "source": "epa",
+          "passage": "Additional Water Guidance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When a boil notice ends, discard all ice made during it. Empty the ice bin and wash it. Discard drinks made with unsafe water. Clean and flush the ice maker and dispenser as instructed by the manufacturer.",
+        "ru": "После отмены требования кипятить выбросьте весь лёд, сделанный за время предупреждения. Опорожните и вымойте лоток для льда. Вылейте напитки из небезопасной воды. Очистите и промойте ледогенератор и диспенсер по инструкции."
+      },
+      "support": [
+        {
+          "source": "utility",
+          "passage": "What should I do with ice that was made during the precautionary boil water notice?"
+        },
+        {
+          "source": "utility",
+          "passage": "Do I need to flush the water lines in my home?"
+        },
+        {
+          "source": "epa",
+          "passage": "Only use water that has been properly disinfected"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before using filters again after a boil notice, follow local and manufacturer instructions on cleaning, flushing or replacing each one. Include filters in appliances.",
+        "ru": "Прежде чем снова пользоваться фильтрами после отмены требования кипятить, очистите, промойте или замените их по местным указаниям и инструкции изготовителя. Проверьте и встроенные фильтры."
+      },
+      "support": [
+        {
+          "source": "utility",
+          "passage": "Do I need to replace my water filter?"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "hands.and.sparkles.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "cdchandwash": {
       "title": "About Handwashing",
@@ -14,16 +14,7 @@
       "url": "https://www.cdc.gov/clean-hands/about/index.html",
       "region": "US",
       "published": "2024-02-16",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "cdchandemerg": {
-      "title": "Guidelines for Personal Hygiene During an Emergency",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
-      "region": "US",
-      "published": "2026-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "beready_water": {
@@ -32,8 +23,35 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "ინფორმაცია მომხმარებელს",
+      "publisher": "United Water Supply Company of Georgia",
+      "url": "https://water.gov.ge/customer-info",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "station": {
+      "title": "Building a Handwashing Station",
+      "publisher": "Alaska Department of Environmental Conservation",
+      "url": "https://dec.alaska.gov/eh/fss/resources/handwashing-station/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdcsanit": {
       "title": "Hand Sanitizer Guidelines and Recommendations",
@@ -41,7 +59,25 @@
       "url": "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html",
       "region": "US",
       "published": "2026-12-04",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "noro": {
+      "title": "How to Prevent Norovirus",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/norovirus/prevention/index.html",
+      "region": "US",
+      "published": "2025-01-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "notice": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -74,20 +110,31 @@
   "steps": [
     {
       "text": {
-        "en": "Keep enough clean water to drink. Wash your hands at least before you cook or eat, after the toilet or a nappy, and before and after you treat a wound or care for a sick person.",
-        "ru": "Оставьте достаточно чистой воды для питья. Руки мойте хотя бы перед готовкой и едой, после туалета и смены подгузника, а также до и после обработки раны или ухода за больным."
+        "en": "If told not to use tap water, do not touch it. Use bottled water. Save enough to drink. Wash hands before eating, before, during and after cooking, after toilet use or nappy changes and before and after wound care or care of a sick person.",
+        "ru": "При запрете на использование воды из крана не касайтесь её. Берите бутилированную. Оставьте запас для питья. Мойте руки перед едой, до, во время и после готовки, после туалета и смены подгузника, до и после обработки раны или ухода за больным."
       },
       "support": [
         {
           "source": "cdchandwash",
           "passage": "Key times to wash hands"
+        },
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "notice",
+          "passage": "Do not use water advisory"
         }
+      ],
+      "links": [
+        "diaper-change"
       ]
     },
     {
       "text": {
-        "en": "Rub your hands with soap for at least {wash} seconds: the backs, between the fingers and under the nails. Then rinse them.",
-        "ru": "Намыльте руки и трите не меньше {wash} секунд: тыльную сторону ладоней, между пальцами и под ногтями. Потом смойте мыло."
+        "en": "Wet your hands under clean running water. Turn it off. Lather with soap. Scrub for at least {wash} seconds, including the backs, between fingers and under nails. Rinse under clean running water. Dry with a clean towel.",
+        "ru": "Смочите руки под струёй чистой воды. Закройте кран. Намыльте руки и трите не меньше {wash} секунд. Потрите и тыльную сторону кистей, между пальцами и под ногтями. Смойте мыло под чистой струёй. Вытрите руки чистым полотенцем."
       },
       "support": [
         {
@@ -95,16 +142,17 @@
           "passage": "How it works"
         },
         {
-          "source": "cdchandemerg",
-          "passage": "Wash your hands"
+          "source": "ge",
+          "passage": "როგორ უნდა დავიბანო ხელები სწორად?"
         }
       ],
-      "timer": "wash"
+      "timer": "wash",
+      "anchor": "wash"
     },
     {
       "text": {
-        "en": "Make a place to wash hands: a large clean jug of water, or a clean bowl of water with soap.",
-        "ru": "Устройте место для мытья рук: большая чистая канистра с водой или чистый таз с водой и мылом."
+        "en": "Without running water, use a clean jug with a tap and drinking water. Catch used water in a separate bucket. Do not rinse hands in that bucket.",
+        "ru": "Если нет водопровода, возьмите чистую канистру с краном и питьевой водой. Собирайте использованную воду в отдельное ведро. Не ополаскивайте в нём руки."
       },
       "support": [
         {
@@ -112,15 +160,22 @@
           "passage": "Wash your hands"
         },
         {
-          "source": "beready_water",
-          "passage": "Actions to take during a water outage"
+          "source": "station",
+          "passage": "Setting Up the Handwashing Station"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
         }
+      ],
+      "links": [
+        "handwashing-station"
       ]
     },
     {
       "text": {
-        "en": "If there is no water or no soap, use a hand sanitizer with at least {alcohol}% alcohol. Cover the hands fully and rub until they are dry.",
-        "ru": "Если нет воды или мыла, возьмите антисептик, в котором не меньше {alcohol}% спирта. Нанесите его на всю поверхность рук и трите, пока руки не высохнут."
+        "en": "Supervise young children so they do not swallow hand sanitizer. If soap or water is unavailable and hands have no visible dirt or grease, use hand sanitizer with at least {alcohol}% alcohol. Rub all hand surfaces until dry.",
+        "ru": "Следите, чтобы дети не проглотили антисептик. Если нет мыла или воды, а на руках нет видимой грязи и жира, используйте антисептик для рук с содержанием спирта не менее {alcohol} процентов. Растирайте по всей поверхности рук до высыхания."
       },
       "support": [
         {
@@ -130,13 +185,21 @@
         {
           "source": "cdcsanit",
           "passage": "Dos"
+        },
+        {
+          "source": "cdcsanit",
+          "passage": "Don'ts"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Supervise young children so they do not swallow hand sanitizer. If soap or water is unavailable and hands have no visible dirt or grease, use hand sanitizer with at least {alcohol} percent alcohol. Rub all hand surfaces until dry.",
+        "ru": "Следите, чтобы дети не проглотили антисептик. Если нет мыла или воды, а на руках нет видимой грязи и жира, используйте антисептик для рук с содержанием спирта не менее {alcohol} процентов. Растирайте по всей поверхности рук до высыхания."
+      }
     },
     {
       "text": {
-        "en": "A sanitizer works badly on dirty or greasy hands and may not remove chemicals. Then use soap and water.",
-        "ru": "На грязных или жирных руках антисептик работает плохо и может не удалить химию. Тогда нужны вода и мыло."
+        "en": "Use soap and water on dirty or greasy hands. Hand sanitizer alone works poorly against norovirus and may leave chemicals on your hands.",
+        "ru": "Грязные или жирные руки мойте водой с мылом. Один антисептик плохо действует против норовируса и может оставить на руках химические вещества."
       },
       "support": [
         {
@@ -146,25 +209,36 @@
         {
           "source": "cdcsanit",
           "passage": "Don'ts"
+        },
+        {
+          "source": "noro",
+          "passage": "Wash your hands well"
         }
+      ],
+      "links": [
+        "household-diarrhoea"
       ]
     },
     {
       "text": {
-        "en": "Watch small children when they use a sanitizer, so that they do not swallow it.",
-        "ru": "Следите за маленькими детьми, когда они пользуются антисептиком, чтобы они его не проглотили."
+        "en": "Watch children as they rub in hand sanitizer. Keep the bottle and wet hands away from the mouth. Remember to wash hands after handling rubbish, coughing, sneezing or blowing your nose.",
+        "ru": "Следите, как ребёнок растирает антисептик. Не давайте подносить ко рту флакон и влажные руки. Не забывайте мыть руки после контакта с мусором, кашля, чихания и сморкания."
       },
       "support": [
         {
           "source": "cdcsanit",
           "passage": "Dos"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "Key times to wash hands"
         }
       ]
     },
     {
       "text": {
-        "en": "Brush your teeth only with safe water.",
-        "ru": "Для чистки зубов берите только безопасную воду."
+        "en": "Brush teeth only with water that is safe to drink.",
+        "ru": "Чистите зубы только водой, пригодной для питья."
       },
       "support": [
         {
@@ -175,8 +249,27 @@
     },
     {
       "text": {
-        "en": "Before you take a shower or a bath, ask officials if the water is suitable. Do not swallow it and keep it out of your eyes.",
-        "ru": "Прежде чем принять душ или ванну, узнайте у властей, годится ли для этого вода. Не глотайте её и следите, чтобы она не попала в глаза."
+        "en": "Check with local officials before you bathe or shower. Use only water allowed for washing. Keep it out of your eyes and do not swallow it.",
+        "ru": "Перед душем или ванной узнайте у местных властей, можно ли мыться этой водой. Используйте только разрешённую для мытья воду. Не глотайте её и берегите глаза."
+      },
+      "support": [
+        {
+          "source": "cdchandemerg",
+          "passage": "Bathe in safe water"
+        },
+        {
+          "source": "notice",
+          "passage": "Do not use water advisory"
+        }
+      ],
+      "links": [
+        "washing-without-shower"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not bathe in floodwater or water that may contain sewage, animal waste or toxic chemicals.",
+        "ru": "Не мойтесь в паводковой воде или в воде, куда могли попасть стоки, испражнения животных или токсичные вещества."
       },
       "support": [
         {
@@ -187,20 +280,20 @@
     },
     {
       "text": {
-        "en": "Do not wash in flood water, and not in a river or a lake that sewage or chemicals may have reached.",
-        "ru": "Не мойтесь в паводковой воде, а также в реке или озере, куда могли попасть стоки или химия."
+        "en": "Wash open wounds well with soap and clean water, especially after contact with dirty water. Cover the clean wound with a waterproof dressing.",
+        "ru": "Тщательно промойте открытую рану чистой водой с мылом, особенно после контакта с грязной водой. Закройте чистую рану непромокаемой повязкой."
       },
       "support": [
         {
           "source": "cdchandemerg",
-          "passage": "Bathe in safe water"
+          "passage": "Protect wounds"
         }
       ]
     },
     {
       "text": {
-        "en": "Wash a wound with soap and clean water and cover it with a waterproof plaster. If it becomes red or swollen, or fluid comes out of it, get medical help at once. Keep the wound out of flood water and sea water.",
-        "ru": "Промойте рану чистой водой с мылом и закройте непромокаемым пластырем. Если она покраснела, опухла или из неё выделяется жидкость, сразу обратитесь к врачу. Берегите рану от паводковой и морской воды."
+        "en": "Get medical help at once if the wound becomes red, swells or leaks fluid. Keep open wounds out of floodwater, salt water and brackish water, including at river mouths.",
+        "ru": "Если рана покраснела, опухла или из неё выделяется жидкость, сразу обратитесь за медицинской помощью. Берегите открытые раны от паводковой, солёной и солоноватой воды, в том числе в устьях рек."
       },
       "support": [
         {

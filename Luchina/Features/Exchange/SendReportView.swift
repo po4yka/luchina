@@ -106,7 +106,7 @@ private struct SMSSection: View {
         } footer: {
             Text(MFMessageComposeViewController.canSendText()
                 ? app.text("The SMS includes your status, location and time in plain text. Choose the recipient and confirm before sending. The app cannot verify delivery.")
-                : app.text("SMS is unavailable on this device. You can send a status to a trusted iPhone.", table: "Exchange"))
+                : app.text("SMS is unavailable. You can select the text and copy it. Check who can see it before you share it.", table: "Exchange"))
         }
         .sheet(isPresented: $composing) { MessageComposer(text: text, recipients: recipient.map { [$0.phone] } ?? []) }
     }

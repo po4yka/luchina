@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "id": "field-toilet",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "tent.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "park": {
+      "title": "Sanitation & Water Treatment",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/olym/planyourvisit/wilderness-sanitation.htm",
+      "region": "US",
+      "published": "2017-03-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "pack": {
+      "title": "Much Ado About Number Two: How to Poop in the Woods",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/blri/planyourvisit/number-2.htm",
+      "region": "US",
+      "published": "2020-05-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "kctoilet": {
+      "title": "How to create an emergency toilet",
+      "publisher": "King County, Washington",
+      "url": "https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dohtoilet": {
+      "title": "Toilet Use During an Emergency",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/community-and-environment/wastewater-management/toilet-use-during-emergencies",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "workers": {
+      "title": "Protecting Workers Handling Human Waste",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/workers_handlingwaste.html",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
+    },
+    "distance": {
+      "amount": 200,
+      "unit": "foot",
+      "source": "park",
+      "quote": "a minimum of 200 feet from any campsite or water source"
+    }
+  },
+  "title": {
+    "en": "Toilet and hygiene outdoors",
+    "ru": "Туалет и гигиена в походе"
+  },
+  "scope": {
+    "en": "For travel or an outdoor shelter. This method takes waste out with you. Check local rules before you leave.",
+    "ru": "Для похода или временной стоянки. В этом варианте отходы уносят с собой. Заранее узнайте местные правила."
+  },
+  "terms": {
+    "en": "field toilet camping hiking outdoors waste bag toilet paper backcountry campsite",
+    "ru": "поход полевой туалет палатка лагерь стоянка лес нужда бумага отходы пакет"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Find out where the toilets are and where to take waste. Use a working toilet if possible. Check local rules for taking waste out.",
+        "ru": "Узнайте, где есть туалеты и куда сдавать отходы. По возможности используйте работающий туалет. Уточните правила выноса отходов."
+      },
+      "support": [
+        {
+          "source": "park",
+          "passage": "Human Waste"
+        },
+        {
+          "source": "pack",
+          "passage": "Pick A Site"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no toilet, take sealable waste bags and a leakproof container. Pack waterproof gloves, clean dressings, toilet paper, soap and safe water for handwashing.",
+        "ru": "Если туалета нет, возьмите закрывающиеся пакеты для отходов и герметичный контейнер. Запаситесь непромокаемыми перчатками, чистыми повязками, туалетной бумагой, мылом и безопасной водой для рук."
+      },
+      "support": [
+        {
+          "source": "pack",
+          "passage": "Tips For Packing It Out"
+        },
+        {
+          "source": "park",
+          "passage": "Human Waste"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose a site away from food, tents, paths and water. Follow local rules. Before toilet use, set up a place to wash and dispose of soapy water at least {distance} feet from camp and water sources. Keep soap out of streams and lakes.",
+        "ru": "Выберите место вдали от еды, палаток, троп и водоёмов. Соблюдайте местные правила. Заранее подготовьте место для мытья рук и слива мыльной воды не ближе {distance} футов от лагеря и источников воды. Не допускайте попадания мыла в водоёмы."
+      },
+      "support": [
+        {
+          "source": "kctoilet",
+          "passage": "When creating an emergency toilet"
+        },
+        {
+          "source": "pack",
+          "passage": "Pick A Site"
+        },
+        {
+          "source": "park",
+          "passage": "Human Waste"
+        },
+        {
+          "source": "park",
+          "passage": "Washing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cover cuts with clean, dry dressings. Wear waterproof gloves. Seal the waste in a bag and put it in the transport container. Take used paper, wipes, nappies and period products with you. Do not burn the paper.",
+        "ru": "Закройте порезы чистыми сухими повязками. Наденьте водонепроницаемые перчатки. Плотно завяжите пакет с отходами и уберите в контейнер. Заберите бумагу, салфетки, подгузники и средства для менструации. Не сжигайте бумагу."
+      },
+      "support": [
+        {
+          "source": "pack",
+          "passage": "Tips For Packing It Out"
+        },
+        {
+          "source": "park",
+          "passage": "Human Waste"
+        },
+        {
+          "source": "dohtoilet",
+          "passage": "Single-use holes, wet wipes and sanitary products"
+        },
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After toilet use or waste handling, remove gloves and immediately scrub hands with soap for at least {wash} seconds at the prepared washing area. Rinse with clean running water.",
+        "ru": "После туалета или контакта с отходами снимите перчатки и сразу вымойте руки в подготовленном месте. Трите их с мылом не меньше {wash} секунд. Смойте под струёй чистой воды."
+      },
+      "support": [
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        },
+        {
+          "source": "park",
+          "passage": "Washing"
+        },
+        {
+          "source": "workers",
+          "passage": "Personal Protective Equipment"
+        }
+      ],
+      "links": [
+        "handwashing-station"
+      ],
+      "timer": "wash",
+      "timerEnd": {
+        "en": "Rinse your hands with safe running water.",
+        "ru": "Смойте мыло под струёй безопасной воды."
+      }
+    },
+    {
+      "text": {
+        "en": "Keep waste sealed and away from animals. Take it to the approved disposal point.",
+        "ru": "Храните отходы в закрытом контейнере вдали от животных. Сдайте их в разрешённом месте."
+      },
+      "support": [
+        {
+          "source": "kctoilet",
+          "passage": "Secure storage"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "Disposal"
+        },
+        {
+          "source": "pack",
+          "passage": "Tips For Packing It Out"
+        }
+      ]
+    }
+  ]
+}

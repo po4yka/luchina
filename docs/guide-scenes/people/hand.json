@@ -168,7 +168,7 @@
     "scene": "waterCheck"
   },
   "hygiene-without-water/1": {
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "view": "Overhead sequence of work areas with the wash point and drinking supply both visible.",
     "start": "Set aside drinking water. Choose preparation of food, eating, the toilet, a nappy change, wound care or care of a sick person.",
     "motion": "Follow the hands to the wash point before food tasks, after the toilet or nappy change, and on both sides of each care task.",
@@ -176,7 +176,7 @@
     "scene": "careWash"
   },
   "hygiene-without-water/2": {
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "view": "Rotating close view of both hands, with a magnified view under the nail edges.",
     "start": "Start with soap on the hands. Keep the rinse outlet visible but separate from the rubbing motion.",
     "motion": "Turn each wrist to expose the back of the hand. Spread and interlace the fingers, then show contact under the nail edges before rinsing.",
@@ -184,7 +184,7 @@
     "scene": "soapBetweenFingers"
   },
   "hygiene-without-water/4": {
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "view": "Three-quarter view of the bottle label, then both sides of the hands.",
     "start": "Select the branch without water. Compare the label with the alcohol minimum from the guide.",
     "motion": "Track the product from the palms to the backs, fingers and tips as the hands rub. Reduce the visible wet sheen toward the dry endpoint.",
@@ -192,7 +192,7 @@
     "scene": "gelCoverage"
   },
   "hygiene-without-water/5": {
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "view": "Side-by-side view of the affected hands, sanitizer bottle and wash point.",
     "start": "Select dirt, grease or reported chemical exposure independently. Do not rely on visible residue to identify a chemical.",
     "motion": "Move the hands from the bottle toward soap and water. Keep the selected exposure visible while the wrist turns for washing.",
@@ -200,28 +200,12 @@
     "scene": "soapInstead"
   },
   "hygiene-without-water/10": {
-    "content": "77e61e2d443eb4ed",
+    "content": "bce6a3e312bbef6e",
     "view": "Close view along the skin and plaster edge with a separate water boundary.",
     "start": "Mark the wound, soap and clean water. Keep floodwater and sea water outside the wash area.",
     "motion": "Track washing before the fingers lower a waterproof plaster over the wound. Turn the view along its edges.",
     "check": "Select redness, swelling or fluid. Each opens the urgent care path even with the plaster in place. Show no water exposure test.",
     "scene": "waterproofPatch"
-  },
-  "infant-feeding/6": {
-    "content": "c93ce44ee5f1e5d0",
-    "view": "Profile of the caregiver’s wrist, bottle tip and space between them.",
-    "start": "Keep the bottle above the wrist and away from the infant. Leave the temperature result unknown.",
-    "motion": "Tilt the bottle until drops touch the wrist. Return it upright and compare the reported warm and hot results.",
-    "check": "The hot branch blocks feeding. No colour, drop count or animation speed determines the temperature.",
-    "scene": "wristDrops"
-  },
-  "sewage-spill/10": {
-    "content": "c2cac1d10bad2afd",
-    "view": "Wide view of the wash area, then a close view of the hands and work clothes.",
-    "start": "Mark the clothes worn during cleanup and keep the other laundry in a separate area.",
-    "motion": "Show the hands turning with soap. Follow the work clothes into their own hot wash while the other clothes remain in place.",
-    "check": "Trace the work clothes to the hot wash. Keep the water condition for clothing separate from the handwashing view.",
-    "scene": "workClothes"
   },
   "stuck-in-lift/1": {
     "content": "e03bab799cb4328f",
@@ -231,16 +215,8 @@
     "check": "Pause before contact and on release. Only the cap moves in its socket. The waiting state gives no indication of an answer.",
     "scene": "alarmPress"
   },
-  "tap-water-notice/8": {
-    "content": "cf7051a09d122002",
-    "view": "Profile of the hands beneath the tap with the notice and the official decision beside it.",
-    "start": "Keep the valve closed while the notice type is unknown. Separate the boil, drinking restriction and all-use restriction branches.",
-    "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
-    "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
-    "scene": "tapDecision"
-  },
   "toilet-without-water/7": {
-    "content": "aa2f4057ea12063a",
+    "content": "b5f925ef0ba3f0bc",
     "view": "Top view into the container with a side view of the liner and storage area.",
     "start": "Show the inner bag separately from its support. Compare a full bag with a partly filled bag at the end of the day.",
     "motion": "The fingers gather and tie the inner bag, lift it clear and seat a new liner inside. Move the tied bag to the separate storage area.",
@@ -248,7 +224,7 @@
     "scene": "linerChange"
   },
   "toilet-without-water/8": {
-    "content": "aa2f4057ea12063a",
+    "content": "b5f925ef0ba3f0bc",
     "view": "Overhead view of the hands, soap, water supply, wet wipes and sanitizer.",
     "start": "Begin after each use. Separate the normal handwashing area from the two alternative items.",
     "motion": "With water, show soap and the rinse. Without water, follow contact with a wet wipe and the separate application of sanitizer.",
@@ -256,7 +232,7 @@
     "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
-    "content": "c3afdbe2b5f61277",
+    "content": "a937a5379818c3bd",
     "view": "View from the trusted helper’s side, with a close view of the key and a wider view of the supplies.",
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
@@ -280,7 +256,7 @@
     "scene": "canOpener"
   },
   "go-bag/4": {
-    "content": "ec04042e2ef6b986",
+    "content": "886d3b52037e11c9",
     "view": "Three-quarter view through the pouch front with the opening and slider in profile.",
     "start": "Hold the pouch upright with the tracks apart. Keep anonymous document copies and cash visible above the opening.",
     "motion": "The copies and then the cash enter through the opening. After both clear the tracks, the thumb and index finger draw the slider across.",
@@ -288,7 +264,7 @@
     "scene": "sealPouch"
   },
   "water-containers/10": {
-    "content": "cd987d783f62d6c7",
+    "content": "d2c82c2de58e2439",
     "view": "Low side view across the water surface, with the rim and hand in the same frame.",
     "start": "Show the preferred pouring branch first. Keep a separate clean ladle or cup available for the alternative.",
     "motion": "Tilt the container and follow the stream from the rim. In the scoop branch, lower only the clean vessel into the water and lift it out again.",
@@ -342,5 +318,29 @@
     "motion": "The forearm reaches across the curved surface and fingers flex to maintain contact as the water carries both along.",
     "check": "Inspect thumb and fingertip contact. No gap, grip through the wood or unsupported claim of rescue appears.",
     "scene": "coastTimber"
+  },
+  "infant-feeding/9": {
+    "content": "d55a1726e321025e",
+    "view": "Profile of the caregiver’s wrist, bottle tip and space between them.",
+    "start": "Keep the bottle above the wrist and away from the infant. Leave the temperature result unknown.",
+    "motion": "Tilt the bottle until drops touch the wrist. Return it upright and compare the reported warm and hot results.",
+    "check": "The hot branch blocks feeding. No colour, drop count or animation speed determines the temperature.",
+    "scene": "wristDrops"
+  },
+  "sewage-spill/13": {
+    "content": "43a08e507b4be4f7",
+    "view": "Wide view of the wash area, then a close view of the hands and work clothes.",
+    "start": "Mark the clothes worn during cleanup and keep the other laundry in a separate area.",
+    "motion": "Show the hands turning with soap. Follow the work clothes into their own hot wash while the other clothes remain in place.",
+    "check": "Trace the work clothes to the hot wash. Keep the water condition for clothing separate from the handwashing view.",
+    "scene": "workClothes"
+  },
+  "tap-water-notice/6": {
+    "content": "5b8b7ae7143ed65f",
+    "view": "Profile of the hands beneath the tap with the notice and the official decision beside it.",
+    "start": "Keep the valve closed while the notice type is unknown. Separate the boil, drinking restriction and all-use restriction branches.",
+    "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
+    "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
+    "scene": "tapDecision"
   }
 }

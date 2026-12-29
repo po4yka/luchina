@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "volcanic-eruption",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "mountain.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "volcano": {
+      "title": "What do you do when a volcano erupts?",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/observatories/cvo/what-do-you-do-when-volcano-erupts-actions-take",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Volcanic eruption",
+    "ru": "Извержение вулкана"
+  },
+  "scope": {
+    "en": "Near an active volcano or downstream in a river valley.",
+    "ru": "Рядом с действующим вулканом или ниже по течению реки."
+  },
+  "terms": {
+    "en": "volcano eruption lava volcanic gas lahar mudflow",
+    "ru": "извержение вулкан лава вулканический газ лахар грязевой поток"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "On the volcano, move out of the danger zone immediately. Follow evacuation orders and marked routes. If a volcanic mudflow approaches, go to high ground immediately and then take shelter.",
+        "ru": "На вулкане немедленно покиньте опасную зону. Следуйте распоряжениям об эвакуации и указателям. При приближении вулканического грязевого потока сразу поднимитесь на возвышенность и затем укройтесь."
+      },
+      "support": [
+        {
+          "source": "volcano",
+          "passage": "During volcanic unrest and eruption"
+        }
+      ],
+      "links": [
+        "evacuation"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from low areas and valley floors in the path of mudflows. Do not enter closed areas. Volcanic gases can collect in caves and hollows.",
+        "ru": "Держитесь подальше от низин и дна долин на пути потока. Не заходите в закрытые зоны. В пещерах и впадинах могут скапливаться вулканические газы."
+      },
+      "support": [
+        {
+          "source": "volcano",
+          "passage": "On a volcano during an eruption"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outside danger zones, if ash is falling and officials have not told you to leave, shelter indoors. Monitor local warnings.",
+        "ru": "Если вы вне опасных зон, выпадает пепел и власти не велели уходить, укройтесь в помещении. Следите за местными предупреждениями."
+      },
+      "support": [
+        {
+          "source": "volcano",
+          "passage": "During volcanic unrest and eruption"
+        }
+      ],
+      "links": [
+        "volcanic-ash"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "dishwashing",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "fork.knife",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "phila": {
+      "title": "Boil Water Advisory FAQs",
+      "publisher": "Philadelphia Water Department",
+      "url": "https://water.phila.gov/boil-water-advisory-faqs/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "store": {
+      "title": "WAC 246-215-04920, Storing equipment and utensils",
+      "publisher": "Washington State Legislature",
+      "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=246-215-04920",
+      "region": "US",
+      "published": "2020-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcheight": {
+      "title": "Preventing Crypto",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/prevention/",
+      "region": "US",
+      "published": "2026-11-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "rinse": {
+      "amount": 66,
+      "unit": "celsius",
+      "source": "cdcadvisory",
+      "quote": "final rinse temperature of at least 150°F (66°C)"
+    },
+    "altitude": {
+      "amount": 1981,
+      "unit": "metre",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
+    },
+    "altitude-feet": {
+      "amount": 6500,
+      "unit": "foot",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
+    },
+    "boil": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "cdcadvisory",
+      "quote": "bring water to a full rolling boil for 1 minute"
+    },
+    "boil-high": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "cdcadvisory",
+      "quote": "At elevations above 6,500 feet, boil for 3 minutes"
+    }
+  },
+  "title": {
+    "en": "Wash dishes without safe tap water",
+    "ru": "Как мыть посуду без безопасной воды из крана"
+  },
+  "scope": {
+    "en": "For everyday dishes during a water outage or advisory. Separate any items touched by sewage or floodwater. They need special handling.",
+    "ru": "Для обычной посуды при отключении воды или предупреждении о её качестве. Посуду, на которую попали стоки или паводковая вода, отложите отдельно. Для неё нужна особая обработка."
+  },
+  "terms": {
+    "en": "wash dishes plates cups utensils dishwasher soap rinse sanitizing boil water warning",
+    "ru": "как помыть посуду тарелки чашки вилки приборы кипятить вода посудомойка посудомоечная машина ополаскивание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check the local water notice. If water use is banned or the warning is unclear, do not touch tap water or run the dishwasher. Use disposable dishes or bottled water.",
+        "ru": "Уточните местное предупреждение. Если пользоваться водой запрещено или тип предупреждения неизвестен, не касайтесь воды из крана и не включайте посудомойку. Возьмите одноразовую посуду или бутилированную воду."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Washing dishes"
+        }
+      ],
+      "links": [
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "For a “do not drink” notice, follow the specific rules for dishes. Unless the authorities permit tap water for washing dishes, use bottled water. Boiling cannot remove harmful chemicals.",
+        "ru": "При запрете пить воду уточните правила мытья посуды. Пока власти не разрешат мыть её водой из крана, берите бутилированную воду. Кипячение не удалит опасные химикаты."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With a boil notice, prefer disposable dishes or bottled water. Even filtered tap water needs a rolling boil for {boil} minute, or {boil-high} minutes above {altitude} metres ({altitude-feet} feet). Let it cool to a safe temperature. Do not add freezer ice.",
+        "ru": "При указании кипятить воду лучше взять одноразовую посуду или воду из бутылки. Даже после фильтра кипятите воду из крана при бурном кипении {boil} минуту, выше {altitude} метра ({altitude-feet} футов) — {boil-high} минуты. Дайте остыть до безопасной температуры. Не добавляйте лёд из морозилки."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Washing dishes"
+        },
+        {
+          "source": "phila",
+          "passage": "Boil water advisory, washing dishes"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Boiling water"
+        },
+        {
+          "source": "phila",
+          "passage": "What actions do I need to take?"
+        },
+        {
+          "source": "cdcheight",
+          "passage": "Avoid water that might be contaminated"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To wash by hand, use safe hot water and dish detergent. Rinse with safe water. Follow any extra sanitizing instructions in the notice. Always sanitize baby bottles.",
+        "ru": "При ручном мытье используйте горячую безопасную воду и средство для посуды. Ополосните безопасной водой. Выполните дополнительные указания по обеззараживанию из предупреждения. Детские бутылочки обеззараживайте всегда."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Washing dishes"
+        },
+        {
+          "source": "phila",
+          "passage": "Boil water advisory, washing dishes"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ],
+      "links": [
+        "infant-feeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a boil notice, and only if officials allow it, use a dishwasher with a sanitizing cycle or a final rinse of at least {rinse} °C. Check the manual. If unsure, wash by hand with safe water.",
+        "ru": "Только при указании кипятить воду и с разрешения властей используйте посудомойку с режимом дезинфекции или последним ополаскиванием при {rinse} °C или выше. Проверьте инструкцию. Если сомневаетесь, мойте вручную безопасной водой."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Washing dishes"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ],
+      "speech": {
+        "en": "Only for a boil notice, and only if officials allow it, use a dishwasher with a sanitizing cycle or a final rinse of at least {rinse} degrees Celsius. Check the manual. If unsure, wash by hand with safe water.",
+        "ru": "Только при указании кипятить воду и с разрешения властей используйте посудомойку с режимом дезинфекции или последним ополаскиванием при температуре не ниже {rinse} градусов Цельсия. Проверьте инструкцию. Если сомневаетесь, мойте вручную безопасной водой."
+      }
+    },
+    {
+      "text": {
+        "en": "Let the dishes air dry completely. Store them covered or upside down in a clean, dry place away from splashes and dust.",
+        "ru": "Дайте посуде полностью высохнуть на воздухе. Храните её накрытой или перевёрнутой в чистом сухом месте, защищённом от брызг и пыли."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Boil water advisory, Washing dishes"
+        },
+        {
+          "source": "store",
+          "passage": "Sections (1) and (2)"
+        }
+      ]
+    }
+  ]
+}
