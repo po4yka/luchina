@@ -1,15 +1,23 @@
 {
+ "chestPress": {
+  "center": [
+   0.0,
+   1.24305,
+   0.05093
+  ],
+  "depth": 0.055
+ },
  "source": "https://github.com/naver/anny/tree/8f35dc2df1c4062fd2fae86734f9705de50c0c2b/src/anny/data/mpfb2",
  "license": "CC0-1.0",
  "height": 1.6875,
- "triangles": 28432,
+ "triangles": 29418,
  "shapes": {
   "KneeFlexL": {
    "joint": "lowerleg01_L",
    "axis": [
-    1,
-    0,
-    0
+    1.0,
+    0.0,
+    0.0
    ],
    "zeroDegrees": 0,
    "oneDegrees": 120,
@@ -31,17 +39,113 @@
      0.659
     ],
     [
-     120,
-     1
+     120.0,
+     1.0
+    ]
+   ]
+  },
+  "ElbowFlexL": {
+   "joint": "lowerarm01_L",
+   "axis": [
+    -0.74025,
+    -0.67018,
+    0.05371
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 100,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.223
+    ],
+    [
+     50.0,
+     0.461
+    ],
+    [
+     75.0,
+     0.719
+    ],
+    [
+     100.0,
+     1.0
+    ]
+   ]
+  },
+  "HipFlexL": {
+   "joint": "upperleg01_L",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 100,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.178
+    ],
+    [
+     50.0,
+     0.386
+    ],
+    [
+     75.0,
+     0.647
+    ],
+    [
+     100.0,
+     1.0
+    ]
+   ]
+  },
+  "ShoulderRaiseL": {
+   "joint": "upperarm01_L",
+   "axis": [
+    -0.73986,
+    -0.67276,
+    0.0
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 80,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.214
+    ],
+    [
+     40.0,
+     0.447
+    ],
+    [
+     60.0,
+     0.706
+    ],
+    [
+     80.0,
+     1.0
     ]
    ]
   },
   "KneeFlexR": {
    "joint": "lowerleg01_R",
    "axis": [
-    1,
-    0,
-    0
+    1.0,
+    0.0,
+    0.0
    ],
    "zeroDegrees": 0,
    "oneDegrees": 120,
@@ -63,8 +167,104 @@
      0.659
     ],
     [
-     120,
-     1
+     120.0,
+     1.0
+    ]
+   ]
+  },
+  "ElbowFlexR": {
+   "joint": "lowerarm01_R",
+   "axis": [
+    -0.74025,
+    0.67018,
+    -0.05371
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 100,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.223
+    ],
+    [
+     50.0,
+     0.461
+    ],
+    [
+     75.0,
+     0.719
+    ],
+    [
+     100.0,
+     1.0
+    ]
+   ]
+  },
+  "HipFlexR": {
+   "joint": "upperleg01_R",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 100,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.179
+    ],
+    [
+     50.0,
+     0.387
+    ],
+    [
+     75.0,
+     0.648
+    ],
+    [
+     100.0,
+     1.0
+    ]
+   ]
+  },
+  "ShoulderRaiseR": {
+   "joint": "upperarm01_R",
+   "axis": [
+    -0.73986,
+    0.67276,
+    0.0
+   ],
+   "zeroDegrees": 0,
+   "oneDegrees": 80,
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.214
+    ],
+    [
+     40.0,
+     0.447
+    ],
+    [
+     60.0,
+     0.706
+    ],
+    [
+     80.0,
+     1.0
     ]
    ]
   }
