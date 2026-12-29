@@ -446,7 +446,7 @@
    "terms": "სროლა ისვრიან იარაღი დანა ტერორისტი ტერაქტი გაქცევა დამალვა დაჭრილი"
   },
   "pl": {
-   "names": "strzelanina zamach terrorysta nożownik nóż nożem",
+   "names": "strzelanina zamach terrorysta nożownik nóż nożem ranakłuta",
    "terms": "strzelanina strzały broń nóż terrorysta zamach uciekać ukryć się kłuta dźgnięty"
   },
   "ru": {
@@ -1446,7 +1446,10 @@
   },
   "es": {
    "names": "monóxido carbono",
-   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases"
+   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases",
+   "exact": [
+    "monoxido de carvono"
+   ]
   },
   "fr": {
    "names": "monoxyde carbone",
@@ -1465,7 +1468,11 @@
    "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny"
   },
   "ru": {
-   "names": "угарный угорел"
+   "names": "угарный угорел",
+   "exact": [
+    "угарный газ",
+    "ugarny gaz"
+   ]
   },
   "uk": {
    "names": "чадний чадом",
@@ -4927,31 +4934,65 @@
  },
  "lost-child-outdoors": {
   "de": {
-   "names": "Kind im Wald verirrt"
+   "names": "imWaldverirrt",
+   "exact": [
+    "Kind im Wald verirrt"
+   ],
+   "terms": "Kind Wald verirrt"
   },
   "en": {
-   "names": "child lost in woods"
+   "names": "lostinwoods",
+   "exact": [
+    "child lost in woods"
+   ]
   },
   "es": {
-   "names": "niño perdido bosque"
+   "names": "niñoperdidobosque",
+   "exact": [
+    "niño perdido bosque"
+   ],
+   "terms": "niño perdido bosque"
   },
   "fr": {
-   "names": "enfant perdu forêt"
+   "names": "enfantperduforêt",
+   "exact": [
+    "enfant perdu forêt"
+   ],
+   "terms": "enfant perdu forêt"
   },
   "it": {
-   "names": "bambino perso bosco"
+   "names": "bambinopersobosco",
+   "exact": [
+    "bambino perso bosco"
+   ],
+   "terms": "bambino perso bosco"
   },
   "ka": {
-   "names": "ბავშვი ტყეში დაიკარგა"
+   "names": "ბავშვიტყეშიდაიკარგა",
+   "exact": [
+    "ბავშვი ტყეში დაიკარგა"
+   ],
+   "terms": "ბავშვი ტყეში დაიკარგა"
   },
   "pl": {
-   "names": "dziecko zgubiło się w lesie"
+   "names": "lesiezgubiłem",
+   "exact": [
+    "dziecko zgubiło się w lesie"
+   ],
+   "terms": "dziecko zgubiło lesie"
   },
   "ru": {
-   "names": "отстал от взрослых ребёнок потерялся в лесу"
+   "names": "лесупотерялся",
+   "exact": [
+    "отстал от взрослых ребёнок потерялся в лесу"
+   ]
   },
   "uk": {
-   "names": "дитина загубилася в лісі"
+   "names": "лісізагубився",
+   "exact": [
+    "дитина загубилася в лісі"
+   ],
+   "terms": "дитина загубилася лісі"
   }
  },
  "lost-outdoors": {
@@ -5443,31 +5484,65 @@
  },
  "out-of-water": {
   "de": {
-   "names": "Wasser aufgebraucht"
+   "names": "Wasseraufgebraucht",
+   "exact": [
+    "Wasser aufgebraucht"
+   ],
+   "terms": "Wasser aufgebraucht"
   },
   "en": {
-   "names": "ran out of water"
+   "names": "outofwater",
+   "exact": [
+    "ran out of water"
+   ]
   },
   "es": {
-   "names": "sin agua en ruta"
+   "names": "cantimploravacía",
+   "exact": [
+    "sin agua en ruta"
+   ],
+   "terms": "sin agua ruta"
   },
   "fr": {
-   "names": "plus d’eau en randonnée"
+   "names": "gourdevide",
+   "exact": [
+    "plus d’eau en randonnée"
+   ],
+   "terms": "plus d’eau randonnée"
   },
   "it": {
-   "names": "finita acqua escursione"
+   "names": "finitaacquaescursione",
+   "exact": [
+    "finita acqua escursione"
+   ],
+   "terms": "finita acqua escursione"
   },
   "ka": {
-   "names": "წყალი გამითავდა"
+   "names": "წყალიგამითავდა",
+   "exact": [
+    "წყალი გამითავდა"
+   ],
+   "terms": "წყალი გამითავდა"
   },
   "pl": {
-   "names": "zabrakło wody"
+   "names": "zabrakłowody",
+   "exact": [
+    "zabrakło wody"
+   ],
+   "terms": "zabrakło wody"
   },
   "ru": {
-   "names": "закончилась вода в походе"
+   "names": "закончиласьвода",
+   "exact": [
+    "закончилась вода в походе"
+   ]
   },
   "uk": {
-   "names": "закінчилася вода"
+   "names": "закінчиласявода",
+   "exact": [
+    "закінчилася вода"
+   ],
+   "terms": "закінчилася вода"
   }
  },
  "overloaded-networks": {
@@ -5535,7 +5610,10 @@
    "terms": "tonie topi woda koło ratunkowe rzeka jezioro morze lina"
   },
   "ru": {
-   "names": "тонет тонущий"
+   "names": "тонет тонущий",
+   "exact": [
+    "человек тонет"
+   ]
   },
   "uk": {
    "names": "тоне потопає",
@@ -6178,7 +6256,10 @@
   },
   "es": {
    "names": "resaca",
-   "terms": "resaca arrastra mar adentro mar playa"
+   "terms": "resaca arrastra mar adentro mar playa",
+   "exact": [
+    "corriente de resaca"
+   ]
   },
   "fr": {
    "names": "courant d’arrachement baïne",
@@ -6197,7 +6278,10 @@
    "terms": "prąd wsteczny rozrywający morze plaża znosi"
   },
   "ru": {
-   "names": "отбойное течение уносит в море"
+   "names": "отбойное течение уносит в море",
+   "exact": [
+    "уносит в море течение"
+   ]
   },
   "uk": {
    "names": "відбійна течія",
@@ -6257,13 +6341,20 @@
    "names": "persona trascinata soccorso fiume"
   },
   "ka": {
-   "names": "ადამიანი მდინარემ წაიღო"
+   "names": "მდინარემწაიღო",
+   "exact": [
+    "ადამიანი მდინარემ წაიღო"
+   ],
+   "terms": "ადამიანი მდინარემ წაიღო"
   },
   "pl": {
    "names": "ratowanie porwanego przez rzekę"
   },
   "ru": {
-   "names": "человека уносит рекой спасение на реке"
+   "names": "спасениенареке",
+   "exact": [
+    "человека уносит рекой спасение на реке"
+   ]
   },
   "uk": {
    "names": "людину несе річкою"
@@ -6600,7 +6691,10 @@
    "names": "zaginiony turysta grupa"
   },
   "ru": {
-   "names": "отстал пропал участник похода"
+   "names": "отсталотгруппы пропалтурист",
+   "exact": [
+    "отстал пропал участник похода"
+   ]
   },
   "uk": {
    "names": "зник учасник походу"
@@ -6668,12 +6762,15 @@
    "terms": "სისხლდენა სისხლი ჭრილობა ლახტი ტურნიკეტი ნახვევი ბინტი დაწოლა დანით დანა დაარტყეს"
   },
   "pl": {
-   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana",
+   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana ranakłuta",
    "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
   },
   "ru": {
-   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули",
-   "terms": "удар ударили ножом"
+   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение",
+   "terms": "удар ударили ножом",
+   "exact": [
+    "упал сильное кровотечение"
+   ]
   },
   "uk": {
    "names": "кровотеча кров джгут ножове ножова рана поранення",
@@ -7059,7 +7156,10 @@
    "names": "ranny turysta nie chodzi"
   },
   "ru": {
-   "names": "травма поход не может идти"
+   "names": "неможетидти",
+   "exact": [
+    "травма поход не может идти"
+   ]
   },
   "uk": {
    "names": "травма в поході не може йти"
@@ -7284,13 +7384,14 @@
  },
  "swept-downstream": {
   "de": {
-   "names": "Fluss reißt mich mit",
+   "names": "Flussreißtmich",
    "exact": [
     "Fluss reißt mich mit"
-   ]
+   ],
+   "terms": "Fluss reißt"
   },
   "en": {
-   "names": "swept downstream rapids",
+   "names": "sweptdownstreamrapids",
    "exact": [
     "swept downstream",
     "swept away by a river",
@@ -7301,41 +7402,47 @@
     "i fell into rapids",
     "fast river dragging me",
     "lost my footing fording a river",
-    "how to float down a fast river"
+    "how to float down a fast river",
+    "swept downstream rapids"
    ]
   },
   "es": {
-   "names": "me arrastra el río",
+   "names": "mearrastra",
    "exact": [
     "me arrastra el río"
-   ]
+   ],
+   "terms": "arrastra río"
   },
   "fr": {
-   "names": "emporté par la rivière",
+   "names": "larivièreemporte",
    "exact": [
     "emporté par la rivière"
-   ]
+   ],
+   "terms": "emporté rivière"
   },
   "it": {
-   "names": "mi trascina il fiume",
+   "names": "mitrascina",
    "exact": [
     "mi trascina il fiume"
-   ]
+   ],
+   "terms": "trascina fiume"
   },
   "ka": {
-   "names": "მდინარემ წამიღო",
+   "names": "მდინარემწამიღო",
    "exact": [
     "მდინარემ წამიღო"
-   ]
+   ],
+   "terms": "მდინარემ წამიღო"
   },
   "pl": {
-   "names": "porwał mnie nurt rzeki",
+   "names": "porwałmnienurt",
    "exact": [
     "porwał mnie nurt rzeki"
-   ]
+   ],
+   "terms": "porwał nurt rzeki"
   },
   "ru": {
-   "names": "меня уносит река поток",
+   "names": "уноситрекой уноситрека сноситтечением",
    "exact": [
     "меня уносит река",
     "меня унесло течением реки",
@@ -7346,14 +7453,16 @@
     "я упал в пороги",
     "сильное течение реки тащит меня",
     "сбило с ног на переправе",
-    "как держаться на воде в бурной реке"
+    "как держаться на воде в бурной реке",
+    "меня уносит река поток"
    ]
   },
   "uk": {
-   "names": "мене несе річкою",
+   "names": "мененесерічкою",
    "exact": [
     "мене несе річкою"
-   ]
+   ],
+   "terms": "несе річкою"
   }
  },
  "tap-water-notice": {
@@ -7588,7 +7697,10 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал"
+   "names": "пожар отрезал",
+   "exact": [
+    "дом горит не выйти"
+   ]
   },
   "uk": {
    "names": "пожежа відрізала",
