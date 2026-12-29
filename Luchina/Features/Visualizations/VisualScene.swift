@@ -1583,11 +1583,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             }
         }
         return switch self {
-        case .height: app.text("This example takes no measurements. The phone points first at the base of the tower, then at the top.", table: "Visualizations")
+        case .height: app.text("This example takes no measurements.", table: "Visualizations")
         case .flashlight: app.text("The lens, reflector, battery and cap move apart.", table: "Visualizations")
-        case .compass: app.text("This example does not use the compass sensor. The housing turns while the needle stays still.", table: "Visualizations")
-        case .meeting: app.text("The main meeting point is at the clock tower. The backup is at the fountain.", table: "Visualizations")
-        case .checkInTime: app.text("The clock shows when to check in. The globe marks the time zone. The card identifies a contact in another region.", table: "Visualizations")
+        case .compass: app.text("This example does not use the compass sensor.", table: "Visualizations")
+        case .meeting: app.text("This square is an example, not a real place.", table: "Visualizations")
+        case .checkInTime: app.text("The plan has three entries: a time, a time zone and a contact.", table: "Visualizations")
         case .planCopies: app.text("Each copy shows how long to wait and what to do next. The hourglass and the fork mark these decisions.", table: "Visualizations")
         case .localStatus: app.text("Saving the status on this phone does not send a message.", table: "Visualizations")
         case .messageDraft: app.text("Check the text and recipient. The draft stays here until you confirm.", table: "Visualizations")
@@ -2026,8 +2026,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     func drawing(at progress: Float, alternate: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
-        // These studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy || protectionStudy ? p : p * p * (3 - 2 * p)
+        // These scenes ease each reach, hold and release on its own interval.
+        let t = keyPoses() != nil || interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy || protectionStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
