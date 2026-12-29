@@ -1,5 +1,5 @@
 {
-  "content": "f626c7946f1aec4c",
+  "content": "714e38a6a33170d0",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -419,6 +419,40 @@
           "resolution": "Moved the injector check and first dose before the recovery link."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f626c7946f1aec4c",
+      "findings": [
+        {
+          "text": "Step 1: Direct any unresponsive person to step 6 immediately, since RCUK says “Initiate the call first, then assess breathing”.",
+          "resolution": "Matched the written trigger to the no-response link."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c4531860bb678ed",
+      "findings": [
+        {
+          "text": "Step 7 omits immediate side positioning for an unresponsive person breathing normally without trauma, as required by RCUK Recovery position.",
+          "resolution": "Included immediate positioning before consulting the other card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "714e38a6a33170d0",
+      "findings": []
     }
   ],
   "decision": null

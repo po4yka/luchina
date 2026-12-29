@@ -1,5 +1,5 @@
 {
-  "content": "e9ecc099da6048ee",
+  "content": "ddba3f02731ba783",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -479,6 +479,40 @@
           "resolution": "Placed CPR before decontamination when safe."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e9ecc099da6048ee",
+      "findings": [
+        {
+          "text": "Step 1: Specify brushing dry chemicals off skin only, as NHS warns not to touch or rub the eye.",
+          "resolution": "Restricted brushing to skin and excluded eye rubbing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "440db5d76c19c584",
+      "findings": [
+        {
+          "text": "Step 2: Give the recovery-position instruction directly to protect the airway if the other card is unavailable (NHS: “put the person in the recovery position if they're unconscious and still breathing”; RCUK excludes trauma).",
+          "resolution": "Added side positioning with a trauma exception and monitoring."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ddba3f02731ba783",
+      "findings": []
     }
   ],
   "decision": null

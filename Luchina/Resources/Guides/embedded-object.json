@@ -88,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not pull it out or push it in. Call emergency services for a deep wound or heavy bleeding. Do not press on an injured eye or exposed organs. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
-        "ru": "Не вытаскивайте и не проталкивайте предмет. При глубокой ране или сильном кровотечении сразу вызывайте помощь. Не давите на повреждённый глаз или выпавшие органы. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
+        "en": "Do not pull it out or push it in. Call emergency services for a deep wound or heavy bleeding. Do not press on an injured eye or open abdominal wounds or exposed organs. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
+        "ru": "Не вытаскивайте и не проталкивайте предмет. При глубокой ране или сильном кровотечении сразу вызывайте помощь. Не давите на повреждённый глаз или открытые раны живота и выпавшие органы. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
       },
       "support": [
         {
@@ -111,13 +111,17 @@
         {
           "source": "adult",
           "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep an open chest wound clear. Away from the eye, chest opening and exposed organs, press on either side of the object. Pad around it with bulky dressings to keep it still.",
-        "ru": "Не закрывайте открытую рану груди. Вдали от глаза, такой раны и выпавших органов прижимайте ткани по обе стороны предмета. Зафиксируйте его объёмными повязками вокруг."
+        "en": "Keep an open chest wound clear. Away from the eye, chest opening and open abdominal wounds or exposed organs, press on either side of the object. Pad around it with bulky dressings to keep it still.",
+        "ru": "Не закрывайте открытую рану груди. Вдали от глаза, такой раны и открытых ран живота и выпавших органов прижимайте ткани по обе стороны предмета. Зафиксируйте его объёмными повязками вокруг."
       },
       "support": [
         {
@@ -131,6 +135,10 @@
         {
           "source": "bleed",
           "passage": "Embedded object"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ],
       "links": [

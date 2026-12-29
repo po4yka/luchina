@@ -1,5 +1,5 @@
 {
-  "content": "f5596912c263c0d7",
+  "content": "3fa087e96066e8a2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -32,6 +32,91 @@
         {
           "text": "Step 1: Add emergency calls for blue, grey or pale skin, tongue or lips and a limp or poorly responsive child, explicitly listed by NHS as anaphylaxis warning signs.",
           "resolution": "Added skin, mouth and child emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f5596912c263c0d7",
+      "findings": [
+        {
+          "text": "Step 1: Include very fast breathing as an independent ambulance trigger, as NHS specifies “breathing very fast or struggling to breathe”.",
+          "resolution": "Added very fast breathing."
+        },
+        {
+          "text": "Step 1: Include throat tightness without visible swelling as an ambulance trigger, as NHS specifies “your throat feels tight or you're struggling to swallow”.",
+          "resolution": "Added throat tightness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c51841a966da87b8",
+      "findings": [
+        {
+          "text": "Step 1 separates throat tightness and difficulty swallowing from immediate adrenaline use, although NHS Anaphylaxis advises using the injector whenever anaphylaxis is suspected.",
+          "resolution": "Grouped the signs of anaphylaxis before immediate adrenaline use."
+        },
+        {
+          "text": "Step 1 omits checking breathing after collapse and starting CPR for unresponsiveness with abnormal breathing, as required by RCUK 2025.",
+          "resolution": "Added a response and breathing check and immediate CPR for cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6dd1a37d54e8beb9",
+      "findings": [
+        {
+          "text": "Step 1: Move the unresponsive branch before injection and positioning to avoid delaying the emergency call and CPR required by RCUK.",
+          "resolution": "Moved the collapse branch before positioning."
+        },
+        {
+          "text": "Step 1: Replace the combined child warning signs with alternatives, as NHS specifies “limp, floppy or not responding like they normally do”.",
+          "resolution": "Made either child sign sufficient."
+        },
+        {
+          "text": "Step 3: Distinguish mild dizziness from severe dizziness to prevent emergency care being downgraded, as NHS lists “very confused, drowsy or dizzy” under immediate action.",
+          "resolution": "Separated emergency and milder symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5901b62779999c6",
+      "findings": [
+        {
+          "text": "Step 1: Add the missing second auto-injector instruction if symptoms persist after five minutes, as required by RCUK and NHS.",
+          "resolution": "Added the repeat injector rule for persistent symptoms."
+        },
+        {
+          "text": "Step 3: Flag abdominal pain with vomiting after a sting as possible anaphylaxis requiring emergency help, since RCUK lists both among its warning signs.",
+          "resolution": "Included abdominal pain with vomiting as possible anaphylaxis."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7092964866fb6ec0",
+      "findings": [
+        {
+          "text": "Step 3: Do not require abdominal pain and vomiting together to suspect anaphylaxis after a sting because RCUK lists “Abdominal pain, vomiting, or diarrhoea.”",
+          "resolution": "Separated the gastrointestinal warning signs."
         }
       ]
     }

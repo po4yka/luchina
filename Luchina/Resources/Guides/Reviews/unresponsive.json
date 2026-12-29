@@ -1,5 +1,5 @@
 {
-  "content": "92f2cefd58a270de",
+  "content": "a6d80c20936b367b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -40,6 +40,83 @@
         {
           "text": "Step 2: The CPR links bypass emergency instructions for lone rescuers without phone access, including RCUK's requirement to seek help after one minute of paediatric CPR.",
           "resolution": "Added instructions for a lone rescuer before the CPR links."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92f2cefd58a270de",
+      "findings": [
+        {
+          "text": "Step 2: Tell a lone rescuer without a connection to seek help immediately for a normally breathing child if nobody responds, since the one-minute delay applies only to CPR (RCUK PBLS, NHS 5a).",
+          "resolution": "Distinguished the child who breathes normally from a child who needs CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ffad43ee0d337040",
+      "findings": [
+        {
+          "text": "Step 2: Put the no-phone instructions before starting CPR to prevent delaying the emergency call, as RCUK directs lone adult rescuers to seek help first and lone child rescuers to give one minute of CPR first.",
+          "resolution": "Moved the no-connection branch before the CPR instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3ab5d6bc9f5bcf41",
+      "findings": [
+        {
+          "text": "Step 2: Put the child exception before 'go to call now' and replace Russian 'проводите её' with 'проводите СЛР' to prevent premature departure, as RCUK requires 'CPR for 1 min before going to seek help'.",
+          "resolution": "Placed the child exception first and named CPR in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bca89c68ed79cf36",
+      "findings": [
+        {
+          "text": "Step 2: Unconditionally turning a child onto their back risks worsening spinal injury; RCUK advises checking the airway first and rolling only if needed with the neck aligned.",
+          "resolution": "Added an injury exception with airway priority."
+        },
+        {
+          "text": "Step 2: Add five initial rescue breaths for children when possible, especially without telephone guidance, as RCUK PBLS requires before compressions.",
+          "resolution": "The child shortcut opens the initial breaths step. Added the count and a warning against repeating them."
+        },
+        {
+          "text": "Step 2: Tell rescuers to attach the defibrillator immediately and follow its prompts, as RCUK requires once it is available.",
+          "resolution": "Added the AED prompt and no-touch interval."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe795f488e011e66",
+      "findings": [
+        {
+          "text": "Step 2: Exempt suspected neck injuries from routine head tilt because RCUK advises maintaining neutral alignment and prioritising airway opening when needed.",
+          "resolution": "Restricted head tilt when a neck injury is possible."
+        },
+        {
+          "text": "Step 2: Explicitly start compressions immediately after the five child rescue breaths or if breaths are impossible, as RCUK requires.",
+          "resolution": "Added immediate compressions after initial breaths or if breaths are impossible."
         }
       ]
     }

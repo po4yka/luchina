@@ -215,7 +215,9 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("meningitis", ["age": 5, "young": 3, "older": 6, "fever": 38, "high": 39, "low": 36]),
     ("minor-wound", ["length": 5]),
     ("frostbite", ["minimum": 15, "maximum": 30]),
-    ("unresponsive", ["check": 10, "alone": 1]),
+    ("unresponsive", ["check": 10, "alone": 1, "first-breaths": 5]),
+    ("difficulty-breathing", ["second": 5]),
+    ("insect-sting", ["second": 5]),
     ("amputation", ["above-min": 5, "above-max": 7]),
     ("cpr-adult", ["check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
@@ -242,7 +244,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("animal-bite", ["wash": 15, "tetanus": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
     ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
-    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
+    ("child-fever", ["check": 10, "fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
                       "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
     ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
                          "altitude": 1000, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
@@ -559,6 +561,18 @@ private final class ClickRecorder: @unchecked Sendable {
             object("recovery-position").merging(["version": 3]) { _, new in new })], withdrawals: noWithdrawals, showHidden: true)
         #expect(reader.destinations(in: stale, language: .russian).isEmpty)
     }
+
+    #if DEBUG
+    @Test func studiesMatchOnlyTheReviewedGuideAndStep() throws {
+        let document = try #require(library.guides.first { $0.id == "cpr-adult" })
+        let guide = Guide(document, .english)
+        #expect(VisualScene.reviewScene(for: guide, step: 3, in: library) == .adultHeel)
+        #expect(VisualScene.reviewScene(for: guide, step: document.steps.count, in: library) == nil)
+        let missing = GuideLibrary(files: [:], withdrawals: noWithdrawals)
+        #expect(VisualScene.reviewScene(for: guide, step: 3, in: missing) == nil)
+        #expect(VisualScene.guideScene(for: guide, step: 3, in: library) == nil)
+    }
+    #endif
 
     @Test func rhythmStopsDuringAEDAnalysisAndBreathsAlone() throws {
         for (id, steps) in [("cpr-adult", [10]), ("cpr-child", [13, 15])] {

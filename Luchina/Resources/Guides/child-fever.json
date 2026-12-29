@@ -34,6 +34,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "seizure": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -120,6 +129,12 @@
       "unit": "hour",
       "source": "febrile",
       "quote": "for more than 1 hour after the seizure stops"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -199,8 +214,8 @@
     },
     {
       "text": {
-        "en": "For a seizure (the body goes stiff or jerks), call the emergency number if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times.",
-        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, если они первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания."
+        "en": "For a seizure (the body goes stiff or jerks), call the emergency number if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times. Call immediately for a serious injury or if a seizure lasts longer than usual.",
+        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, если они первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания. При серьёзной травме или если приступ длится дольше обычного, немедленно вызывайте скорую."
       },
       "support": [
         {
@@ -218,13 +233,17 @@
         {
           "source": "febrile",
           "passage": "Treatment for febrile seizures"
+        },
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
         }
       ]
     },
     {
       "text": {
-        "en": "Protect the head. Do not move or restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. Always check breathing. If unresponsive and not breathing normally, start child CPR. If unresponsive but breathing normally, keep the airway open, use the recovery position unless injured and monitor breathing.",
-        "ru": "Защищайте голову. Не перемещайте и не удерживайте ребёнка, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. Всегда проверяйте дыхание. Нет реакции и нормального дыхания — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми, при отсутствии травмы придайте безопасное положение и следите за дыханием."
+        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open, use the recovery position unless injured and monitor breathing.",
+        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми, при отсутствии травмы придайте безопасное положение и следите за дыханием."
       },
       "support": [
         {
@@ -238,6 +257,10 @@
         {
           "source": "child",
           "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "seizure",
+          "passage": "Keep the person safe"
         }
       ],
       "links": [
@@ -287,13 +310,17 @@
     },
     {
       "text": {
-        "en": "Give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
-        "ru": "Давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
+        "en": "After a seizure wait for full recovery before giving any food or drink. Give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
+        "ru": "После судорог не давайте еду или питьё до полного восстановления. Давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
       },
       "support": [
         {
           "source": "fever",
           "passage": "What to do if your child has a high temperature: Do"
+        },
+        {
+          "source": "seizure",
+          "passage": "After the seizure"
         }
       ]
     },

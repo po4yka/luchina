@@ -1,5 +1,5 @@
 {
-  "content": "80d54b581b61807a",
+  "content": "b219b5b2b85a4098",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -415,6 +415,75 @@
         {
           "text": "Step 2: Explicitly exclude open fractures without visible bone and long-bone fractures from private transport advice, as St John requires immediate ambulance transfer for both.",
           "resolution": "Excluded open and long bone fractures from transport by car."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "80d54b581b61807a",
+      "findings": [
+        {
+          "text": "Step 6: Exclude embedded objects from “Otherwise press on the wound” to prevent driving them deeper, as NHS Cuts and grazes says “Press firmly either side of it”.",
+          "resolution": "Excluded embedded objects from direct pressure in the second instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8c7ad63d5b0372be",
+      "findings": [
+        {
+          "text": "Step 6: Add immediate escalation for uncontrolled life-threatening limb bleeding, as RCUK requires a tourniquet as soon as direct pressure fails if trained or directed.",
+          "resolution": "Added urgent escalation to the bleeding guide after failed pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3636d4d66705165",
+      "findings": [
+        {
+          "text": "Step 2: Remove the option of private transport for heavy bleeding, which contradicts the next instruction and RCUK's “Call 999” for life-threatening bleeding.",
+          "resolution": "Removed heavy bleeding from transport choices."
+        },
+        {
+          "text": "Step 6: Explicitly exclude tourniquets from bandage tightness checks to prevent fatal rebleeding, as RCUK states “Do not release the tourniquet.”",
+          "resolution": "Separated dressing checks from the tourniquet and prohibited loosening it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0fe6a69396b95e2c",
+      "findings": [
+        {
+          "text": "Step 6: Explain how to correct an excessively tight ordinary bandage to prevent impaired circulation; NHS advises loosening it slightly if colour fails to return within two seconds.",
+          "resolution": "Added the correction for an ordinary tight dressing separately from the tourniquet prohibition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "75f40a90ab4a0273",
+      "findings": [
+        {
+          "text": "Step 1: Include uncertain breathing as a CPR trigger in an unresponsive person because RCUK says “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Included uncertain breathing in the CPR trigger."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "9cf6a4d433767087",
+  "content": "184dd6f8c126bd96",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -400,6 +400,75 @@
         {
           "text": "Step 2: Require immediate emergency care for an embedded object even without severe bleeding; NHS Cuts and grazes specifies emergency care for anything stuck in a cut.",
           "resolution": "Included an embedded object as a reason for immediate help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9cf6a4d433767087",
+      "findings": [
+        {
+          "text": "Step 2: Give an alternative for severe bleeding near a fracture, since Healthdirect requires “Stop any bleeding” and the pressure exclusion leaves no immediate control instruction.",
+          "resolution": "Added bleeding control around a fracture."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7981d9d18b908b9c",
+      "findings": [
+        {
+          "text": "Step 2 omits an immediate emergency call for an open abdominal wound without exposed organs or severe bleeding, although Red Cross lists “Open wound*” independently.",
+          "resolution": "Added the emergency call for an open abdominal wound."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a144ebbf2625fd2d",
+      "findings": [
+        {
+          "text": "Step 1: Identify gasping as abnormal breathing to prevent missed cardiac arrest, as RCUK explicitly includes “agonal gasping or panting”.",
+          "resolution": "Named gasping and panting as abnormal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9cda2984e2ef078b",
+      "findings": [
+        {
+          "text": "Step 2: Restrict “otherwise press firmly” to ordinary wounds because it can override the preceding exclusions, whereas the Red Cross prohibits direct pressure on open abdominal injuries.",
+          "resolution": "Restricted direct pressure to an ordinary wound."
+        },
+        {
+          "text": "Step 4: Explicitly permit necessary movement for CPR or bleeding control despite suspected spinal injury, as the Red Cross specifies.",
+          "resolution": "Included movement for essential CPR or bleeding control."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bbd7e603e49ca7ba",
+      "findings": [
+        {
+          "text": "Step 1: Include uncertain breathing as a CPR trigger in an unresponsive person because RCUK says “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Added doubtful breathing as a CPR trigger."
         }
       ]
     }

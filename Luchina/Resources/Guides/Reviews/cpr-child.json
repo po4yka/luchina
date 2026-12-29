@@ -1,5 +1,5 @@
 {
-  "content": "106d01265f10a01c",
+  "content": "a3ee1c46ee3b9cdc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -824,6 +824,44 @@
           "resolution": "Added the pad separation rule."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "106d01265f10a01c",
+      "findings": [
+        {
+          "text": "Step 2: Limit staying with the child to a working phone connection, since the conflicting no-signal instructions could prevent summoning help after one minute of CPR (RCUK PBLS).",
+          "resolution": "Specified a working connection when staying with the child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f47b4e53bb3ad983",
+      "findings": [
+        {
+          "text": "Step 1: Move the emergency call before bleeding control to avoid delaying help, as RCUK requires calling immediately when the child does not respond.",
+          "resolution": "Added the immediate call at the response check."
+        },
+        {
+          "text": "Step 14: Require clear signs of life before stopping compressions, as RCUK specifies purposeful movement rather than any movement.",
+          "resolution": "Specified intentional movement or other clear signs of life."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a3ee1c46ee3b9cdc",
+      "findings": []
     }
   ],
   "decision": null

@@ -61,6 +61,24 @@
       "published": "2026-04-02",
       "checked": "2026-12-29",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -86,8 +104,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check that helping is safe. If the person does not respond, call the emergency number. If they also do not breathe normally, start CPR: use the card “CPR for an adult”. If they breathe normally, do not turn them while the airway stays open: use the card “Unconscious but breathing”.",
-        "ru": "Убедитесь, что помогать безопасно. Если человек не реагирует, звоните в экстренную службу. Если он при этом не дышит нормально, начинайте СЛР по карточке «СЛР взрослому». Если дышит нормально, не поворачивайте его, пока дыхательные пути свободны: карточка «Без сознания, но дышит»."
+        "en": "Check that helping is safe. If the person does not respond, call the emergency number. Gasping or panting is abnormal. If unresponsive and breathing is abnormal or uncertain, start CPR: use the card “CPR for an adult”. If they breathe normally, do not turn them while the airway stays open: use the card “Unconscious but breathing”.",
+        "ru": "Убедитесь, что помогать безопасно. Если человек не реагирует, звоните в экстренную службу. Судорожные вздохи и частое прерывистое дыхание ненормальны. Если реакции нет, а дыхание ненормальное или под сомнением, начинайте СЛР по карточке «СЛР взрослому». Если дышит нормально, не поворачивайте его, пока дыхательные пути свободны: карточка «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -109,13 +127,17 @@
         {
           "source": "rcuk",
           "passage": "Key points: Expectations of a first aid provider"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
         }
       ]
     },
     {
       "text": {
-        "en": "Call emergency services for severe bleeding. Avoid pressure on a fracture, embedded object, eye or exposed organs. Keep chest openings clear. Otherwise press firmly on the bleeding site. Use the card “Severe bleeding”. Call immediately for an embedded object, a chest opening or exposed organs. Leave stuck objects in place. Press only beside them.",
-        "ru": "При сильном кровотечении вызывайте экстренную службу. Не давите на перелом, застрявший предмет, глаз или выпавшие органы. Открытую рану груди не закрывайте. В остальных случаях сильно прижмите источник кровотечения. Карточка «Сильное кровотечение». При застрявшем предмете, открытой ране груди или выпавших органах сразу звоните. Застрявшие предметы не вынимайте, прижимайте только рядом."
+        "en": "Call emergency services for severe bleeding. Avoid pressure on a fracture, embedded object, eye or open abdominal wounds or exposed organs. Keep chest openings clear. For a fracture press around the wound, avoiding the break. Press directly only on an ordinary bleeding wound. Use the card “Severe bleeding”. Call immediately for an embedded object, an open wound of the chest or abdomen or exposed organs. Leave stuck objects in place. Press only beside them.",
+        "ru": "При сильном кровотечении вызывайте экстренную службу. Не давите на перелом, застрявший предмет, глаз или открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. При переломе давите вокруг раны, избегая места перелома. Прямо на источник крови давите только при обычной ране. Карточка «Сильное кровотечение». При застрявшем предмете, открытой ране груди или живота либо выпавших органах сразу звоните. Застрявшие предметы не вынимайте, прижимайте только рядом."
       },
       "support": [
         {
@@ -133,6 +155,10 @@
         {
           "source": "cuts-and-grazes",
           "passage": "Emergency precautions for wounds"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ]
     },
@@ -200,8 +226,8 @@
     },
     {
       "text": {
-        "en": "If the neck or back may be injured, do not move the person unless they are in danger. Ask them to keep the neck still, without force. An open airway comes first. If a bone may be broken, never push it back: use the card “Broken bone”.",
-        "ru": "Если могли пострадать шея или спина, перемещайте человека только при опасности. Попросите его не двигать шеей, но не удерживайте силой. Свободные дыхательные пути важнее всего. Если возможен перелом, не вправляйте кость: действуйте по карточке «Перелом»."
+        "en": "If the neck or back may be injured, do not move the person unless necessary for safety, the airway, CPR or bleeding control. Ask them to keep the neck still, without force. An open airway comes first. If a bone may be broken, never push it back: use the card “Broken bone”.",
+        "ru": "Если могли пострадать шея или спина, перемещайте человека только для безопасности, открытия дыхательных путей, СЛР или остановки кровотечения. Попросите его не двигать шеей, но не удерживайте силой. Свободные дыхательные пути важнее всего. Если возможен перелом, не вправляйте кость: действуйте по карточке «Перелом»."
       },
       "support": [
         {
@@ -215,6 +241,10 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "shock",
+          "passage": "Movement for safety, CPR or bleeding control"
         }
       ]
     },

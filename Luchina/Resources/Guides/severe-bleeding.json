@@ -110,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check for danger. Call an ambulance on speaker. Do not press on an embedded object, a broken bone, an injured eye or exposed organs. Otherwise press firmly where blood escapes. Keep an open chest wound uncovered. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Вызовите скорую по громкой связи. Не давите на застрявший предмет, место перелома, повреждённый глаз или выпавшие органы. В остальных случаях сильно прижмите место кровотечения. Открытую рану груди не закрывайте. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
+        "en": "Check for danger. Call an ambulance on speaker. Do not press on an embedded object, a broken bone, an injured eye or open abdominal wounds or exposed organs. Otherwise press firmly where blood escapes. Keep an open chest wound uncovered. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Вызовите скорую по громкой связи. Не давите на застрявший предмет, место перелома, повреждённый глаз или открытые раны живота и выпавшие органы. В остальных случаях сильно прижмите место кровотечения. Открытую рану груди не закрывайте. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
       },
       "support": [
         {
@@ -145,6 +145,10 @@
         {
           "source": "adult",
           "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ],
       "links": [
@@ -161,8 +165,8 @@
     },
     {
       "text": {
-        "en": "Never press on an injured eye or exposed organs. Cover protruding abdominal organs loosely with a clean dressing moistened with warm clean water. Never push them in. Elsewhere press around an embedded object or fracture. Leave the object in place. For a chest opening press only on the bleeding point. Keep the opening clear.",
-        "ru": "Не давите на травмированный глаз или выпавшие органы. Выпавшие органы живота свободно прикройте чистой повязкой, смоченной чистой тёплой водой. Не вправляйте их. В других местах давите вокруг застрявшего предмета или перелома. Предмет не вынимайте. Открытую рану груди не закрывайте, прижимайте только источник кровотечения."
+        "en": "Never press on an injured eye or open abdominal wounds or exposed organs. Cover protruding abdominal organs loosely with a clean dressing moistened with warm clean water. Never push them in. Elsewhere press around an embedded object or fracture. Leave the object in place. For a chest opening press only on the bleeding point. Keep the opening clear.",
+        "ru": "Не давите на травмированный глаз или открытые раны живота и выпавшие органы. Выпавшие органы живота свободно прикройте чистой повязкой, смоченной чистой тёплой водой. Не вправляйте их. В других местах давите вокруг застрявшего предмета или перелома. Предмет не вынимайте. Открытую рану груди не закрывайте, прижимайте только источник кровотечения."
       },
       "support": [
         {
@@ -180,6 +184,10 @@
         {
           "source": "abdomen",
           "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ],
       "links": [

@@ -222,6 +222,9 @@ struct EmergencyCall: View {
         if contacts.isEmpty {
             DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary).id(Self.noNumber)
         }
+        if textSize.isAccessibilitySize && !contacts.isEmpty {
+            Text(app.regionName(app.region)).font(.subheadline).foregroundStyle(.secondary)
+        }
         ForEach(contacts) { contact in
             if let url = URL(string: "tel:\(contact.number)") {
                 Link(destination: url) {
@@ -652,8 +655,8 @@ private struct StepTimer: View {
         let action = place.guide.steps[place.step].timerAction
         VStack(alignment: .leading, spacing: 8) {
             if let action { Text(action) }
-            if action != nil, place.timers[id] == nil {
-                Stepper(value: $elapsed, in: 0 ... Int(length), step: length >= 60 ? 60 : 1) {
+            if action != nil, place.timers[id] == nil, let total = Int(exactly: length) {
+                Stepper(value: $elapsed, in: 0 ... total, step: length >= 60 ? 60 : 1) {
                     Text(app.text("Elapsed time", table: "GuideBrowser"))
                     Text(Duration.seconds(elapsed).formatted(.time(pattern: .minuteSecond))).monospacedDigit()
                 }

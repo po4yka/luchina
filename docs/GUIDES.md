@@ -10,6 +10,14 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+### First aid
+
+Open **First aid** from the guide list, also when the plan is locked. The first group contains urgent situations. The other groups include related guides from family, outdoor safety and other topics. The list only shows groups with available guides. Add each first aid ID once to `FirstAidSection` in [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift). Keep its main topic in `GuideTopics`.
+
+A shortcut opens a step. **Back** returns to the step that had the shortcut. The reader keeps up to 64 previous steps in memory. It does not link to or from discreet guides. A timer belongs to one guide version and step. Select the time that has already passed before starting it. Select the countdown to see active timers and their instructions. Timers have no sound.
+
+In a Debug build with `-showHiddenGuides`, a step can show a study with the same content code and step number. Check the scope, the text and the image together. Keep studies separate from public scenes. See [the review records](../Luchina/Resources/Guides/Reviews) for the exact text that each model checked.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.

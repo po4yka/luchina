@@ -1,5 +1,5 @@
 {
-  "content": "810696fcdd1ab93b",
+  "content": "a4ef65f7d2656509",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -28,6 +28,91 @@
         {
           "text": "Step 2: Do not delay adult choking manoeuvres for the emergency call; RCUK specifies back blows and abdominal thrusts before calling if obstruction persists.",
           "resolution": "Moved the immediate choking action before the phone call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "810696fcdd1ab93b",
+      "findings": [
+        {
+          "text": "Step 2: Add immediate help with the person's own asthma reliever inhaler, as RCUK recommends for asthma with breathing difficulties.",
+          "resolution": "Added help with the person’s own asthma reliever."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6e661587f9ce8caa",
+      "findings": [
+        {
+          "text": "Step 2 assumes an emergency call is underway, but sudden throat swelling alone requires an immediate ambulance call under NHS Anaphylaxis.",
+          "resolution": "Added sudden throat swelling to immediate ambulance criteria."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "df3f08c038ca6b3f",
+      "findings": [
+        {
+          "text": "Step 1: Check responsiveness before cause-specific treatment to avoid delaying CPR, as RCUK requires immediate attention to responsiveness.",
+          "resolution": "Added initial response and breathing checks."
+        },
+        {
+          "text": "Step 1: Explicitly require an emergency call for suspected anaphylaxis even without throat swelling or other listed emergency signs, as NHS directs.",
+          "resolution": "Included a call for suspected anaphylaxis."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a2d0c36bb11b4bd7",
+      "findings": [
+        {
+          "text": "Step 1: Include sudden lip, mouth or tongue swelling and difficulty swallowing as immediate ambulance triggers, as specified by NHS anaphylaxis guidance.",
+          "resolution": "Expanded the emergency swelling and swallowing criteria."
+        },
+        {
+          "text": "Step 2: Add the NHS anaphylaxis warning against standing or walking even after improvement to prevent collapse.",
+          "resolution": "Added the no-standing precaution even after improvement."
+        },
+        {
+          "text": "Step 2: Include the NHS instruction to use a second available auto-injector if symptoms have not improved after five minutes.",
+          "resolution": "Included a second injector after the NHS interval for persistent symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "115a7f4d115cf8e9",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly call an ambulance for any severe breathing difficulty because the NHS lists gasping, choking and inability to speak as examples of this emergency.",
+          "resolution": "Included severe breathing difficulty as an independent emergency."
+        },
+        {
+          "text": "Step 1: Include blue, grey or very pale lips explicitly, especially in Russian, because the NHS emergency criterion is “your lips or skin are turning very pale, blue or grey”.",
+          "resolution": "Made the lip colour warning explicit."
+        },
+        {
+          "text": "Step 2: Add anaphylaxis positioning because RCUK advises lying down unless breathing difficulties require sitting with legs extended.",
+          "resolution": "Included lying down and the breathing exception."
         }
       ]
     }

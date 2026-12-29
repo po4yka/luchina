@@ -128,8 +128,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check for danger, then check response. No response? Call emergency services now on speaker. Gently tilt the head and lift the chin. For an infant keep the head neutral. Check breathing. Control life-threatening bleeding at once. Press firmly where blood escapes, avoiding embedded objects, fractures, injured eyes and exposed organs. Leave chest openings clear.",
-        "ru": "Убедитесь в безопасности, затем проверьте реакцию. Нет реакции? Сразу звоните в экстренную службу по громкой связи. Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Проверьте дыхание. Опасное кровотечение останавливайте сразу. Сильно прижмите источник крови, избегайте давления на предметы в ране, переломы, травмированные глаза и выпавшие органы. Открытую рану груди не закрывайте."
+        "en": "Check for danger, then check response. No response? Call emergency services now on speaker. Control life-threatening bleeding at once. Press firmly where blood escapes, avoiding embedded objects, fractures, injured eyes and open abdominal wounds or exposed organs. Leave chest openings clear. If a neck injury is possible, minimise neck movement. Opening the airway comes first. Lift the chin and gently tilt the head only as needed. For an infant keep the head neutral. Check breathing.",
+        "ru": "Убедитесь в безопасности, затем проверьте реакцию. Нет реакции? Сразу звоните в экстренную службу по громкой связи. Опасное кровотечение останавливайте сразу. Сильно прижмите источник крови, избегайте давления на предметы в ране, переломы, травмированные глаза и открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. При возможной травме шеи сведите движения шеи к минимуму. Открыть дыхательные пути важнее. Поднимите подбородок, осторожно запрокидывая голову только по необходимости. У младенца держите голову ровно. Проверьте дыхание."
       },
       "support": [
         {
@@ -179,6 +179,14 @@
         {
           "source": "child",
           "passage": "Head tilt and chin lift in an infant"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ],
       "links": [
@@ -195,8 +203,8 @@
     },
     {
       "text": {
-        "en": "If not already done, call the emergency number at once or have somebody call, with the speaker on. If the person does not breathe normally (gasping is not normal), do not use this position and follow the operator. If the person also does not respond, start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Если ещё не звонили, сразу звоните в экстренную службу или попросите кого-нибудь позвонить, включите громкую связь. Если человек не дышит нормально (судорожные вздохи не норма), не укладывайте его, как описано здесь, и слушайте оператора. Если он к тому же не реагирует, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "If not already done, call the emergency number at once or have somebody call, with the speaker on. If the person does not breathe normally (gasping is not normal) or you are unsure, do not use this position and follow the operator. If the person also does not respond, start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Если ещё не звонили, сразу звоните в экстренную службу или попросите кого-нибудь позвонить, включите громкую связь. Если человек не дышит нормально (судорожные вздохи не норма) или вы сомневаетесь, не укладывайте его, как описано здесь, и слушайте оператора. Если он к тому же не реагирует, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -375,6 +383,17 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Alone and airway blocked · turn an adult or child over",
+            "ru": "Вы одни, дыхательные пути закрыты · поворот взрослого или ребёнка от года"
+          }
         }
       ]
     },

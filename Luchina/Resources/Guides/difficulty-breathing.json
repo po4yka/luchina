@@ -54,7 +54,14 @@
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "second": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "allergy",
+      "quote": "symptoms have not improved after 5 minutes"
+    }
+  },
   "title": {
     "en": "Severe difficulty breathing",
     "ru": "Человеку трудно дышать"
@@ -70,8 +77,8 @@
   "steps": [
     {
       "text": {
-        "en": "If choking, start choking first aid at once. Have a helper call. Call an ambulance now if the person gasps, cannot get words out, has a heavy or tight chest, becomes confused, or looks very pale, blue or grey. Do not drive yourself. Also call for pain spreading to an arm, back, neck or jaw, or a child grunting or sucking in below the ribs. For other new breathlessness seek urgent medical advice. Call immediately for any child struggling to breathe, going floppy or responding poorly.",
-        "ru": "Человек подавился? Немедленно начните помощь при удушье. Попросите помощника позвонить. Сразу вызывайте скорую, если человек хватает воздух, не может говорить, чувствует тяжесть или сжатие в груди, сознание спутано, кожа резко побледнела, посинела или посерела. Не садитесь за руль сами. Также вызывайте скорую, если боль отдаёт в руку, спину, шею или челюсть либо ребёнок стонет при дыхании или втягивает живот под рёбрами. При иной новой одышке срочно обратитесь к врачу. Если ребёнок с трудом дышит, обмяк или слабо реагирует, сразу вызывайте скорую."
+        "en": "Check response. No response? Call now on speaker. Check breathing and start CPR immediately if unresponsive with abnormal or uncertain breathing. Call an ambulance for suspected anaphylaxis. If choking, start choking first aid at once. Have a helper call.\n\nCall an ambulance now for any severe breathing difficulty, very pale, blue or grey lips, trouble swallowing, sudden swelling of the lips, mouth, tongue or throat or if the person gasps, cannot get words out, has a heavy or tight chest, becomes confused, or looks very pale, blue or grey. Do not drive yourself. Also call for pain spreading to an arm, back, neck or jaw, or a child grunting or sucking in below the ribs. For other new breathlessness seek urgent medical advice. Call immediately for any child struggling to breathe, going floppy or responding poorly.",
+        "ru": "Проверьте реакцию. Нет реакции? Сразу звоните по громкой связи. Проверьте дыхание. Если реакции нет, а дыхание ненормальное или под сомнением, сразу начинайте СЛР. При подозрении на анафилаксию вызывайте скорую. Человек подавился? Немедленно начните помощь при удушье. Попросите помощника позвонить.\n\nСразу вызывайте скорую при любом тяжёлом нарушении дыхания, если губы резко побледнели, посинели или посерели, при трудностях с глотанием, внезапном отёке губ, рта, языка или горла или если человек хватает воздух, не может говорить, чувствует тяжесть или сжатие в груди, сознание спутано, кожа резко побледнела, посинела или посерела. Не садитесь за руль сами. Также вызывайте скорую, если боль отдаёт в руку, спину, шею или челюсть либо ребёнок стонет при дыхании или втягивает живот под рёбрами. При иной новой одышке срочно обратитесь к врачу. Если ребёнок с трудом дышит, обмяк или слабо реагирует, сразу вызывайте скорую."
       },
       "support": [
         {
@@ -81,6 +88,14 @@
         {
           "source": "aid",
           "passage": "Adult choking"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
         }
       ],
       "links": [
@@ -106,8 +121,8 @@
     },
     {
       "text": {
-        "en": "Tell the dispatcher about sudden throat swelling, asthma or food stuck in the airway. Follow the instructions for that emergency immediately. For suspected anaphylaxis immediately use the person’s own adrenaline auto-injector if available.",
-        "ru": "Скажите оператору, если внезапно отекло горло, у человека астма или он подавился едой. Сразу действуйте по инструкции для этого случая. При подозрении на анафилаксию сразу примените собственный автоинъектор с адреналином пострадавшего, если есть."
+        "en": "Tell the dispatcher about sudden throat swelling, asthma or food stuck in the airway. Follow the instructions for that emergency immediately. For suspected anaphylaxis immediately use the person’s own adrenaline auto-injector if available. In anaphylaxis lie down. If breathing is difficult sit with legs extended. Do not stand or walk even if better. For asthma help them use their own reliever inhaler now. If anaphylaxis signs persist {second} minutes after the first injection, use a second auto-injector if available.",
+        "ru": "Скажите оператору, если внезапно отекло горло, у человека астма или он подавился едой. Сразу действуйте по инструкции для этого случая. При подозрении на анафилаксию сразу примените собственный автоинъектор с адреналином пострадавшего, если есть. При анафилаксии лягте. Если трудно дышать, сядьте, вытянув ноги. Не вставайте и не ходите даже при улучшении. При астме сразу помогите применить собственный ингалятор для снятия приступа. Если через {second} минут после первого укола признаки анафилаксии сохраняются, используйте второй автоинъектор, если он есть."
       },
       "support": [
         {
@@ -117,6 +132,18 @@
         {
           "source": "allergy",
           "passage": "What to do"
+        },
+        {
+          "source": "aid",
+          "passage": "Asthma"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "aid",
+          "passage": "Anaphylaxis"
         }
       ],
       "links": [

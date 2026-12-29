@@ -102,6 +102,12 @@
       "unit": "minute",
       "source": "child",
       "quote": "CPR for 1 min"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "child",
+      "quote": "CPR instructions with 5 initial rescue breaths"
     }
   },
   "title": {
@@ -119,8 +125,8 @@
   "steps": [
     {
       "text": {
-        "en": "Speak to the person and gently touch their shoulder. No response? Call emergency services immediately on speaker. Ask a helper to bring a defibrillator. Check for dangerous bleeding and control it immediately. Press firmly on an ordinary bleeding wound. Avoid pressing on objects, broken bones, injured eyes or exposed organs. Leave chest openings clear.",
-        "ru": "Окликните человека и осторожно коснитесь плеча. Не реагирует? Сразу звоните в экстренную службу по громкой связи. Попросите помощника принести дефибриллятор. Сразу проверьте и остановите опасное кровотечение. Сильно прижмите обычную кровоточащую рану. Не давите на застрявшие предметы, переломы, повреждённые глаза и выпавшие органы. Открытую рану груди не закрывайте."
+        "en": "Speak to the person and gently touch their shoulder. No response? Call emergency services immediately on speaker. Ask a helper to bring a defibrillator. Check for dangerous bleeding and control it immediately. Press firmly on an ordinary bleeding wound. Avoid pressing on objects, broken bones, injured eyes or open abdominal wounds or exposed organs. Leave chest openings clear.",
+        "ru": "Окликните человека и осторожно коснитесь плеча. Не реагирует? Сразу звоните в экстренную службу по громкой связи. Попросите помощника принести дефибриллятор. Сразу проверьте и остановите опасное кровотечение. Сильно прижмите обычную кровоточащую рану. Не давите на застрявшие предметы, переломы, повреждённые глаза и открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте."
       },
       "support": [
         {
@@ -150,6 +156,10 @@
         {
           "source": "fracture",
           "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ],
       "links": [
@@ -166,8 +176,8 @@
     },
     {
       "text": {
-        "en": "Gently turn a child onto their back. While calling, gently tilt the head and lift the chin. For an infant keep the head neutral. Look for chest movement, listen and feel for air on your cheek for up to {check} seconds. Slow, laboured breathing or gasping or panting is abnormal. If breathing is abnormal or in doubt, start CPR immediately. Follow the dispatcher. Alone without a phone or signal? Shout for help. If nobody can come, go to call for an adult now or for a child after {alone} minute of CPR. Return immediately and reassess.",
-        "ru": "Ребёнка осторожно поверните на спину. Пока идёт вызов, осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Не дольше {check} секунд следите за грудью, слушайте дыхание и ощущайте воздух щекой. Медленное, натужное дыхание, частое прерывистое дыхание и редкие судорожные вздохи ненормальны. При ненормальном дыхании или сомнении сразу начинайте СЛР. Слушайте оператора. Одни без телефона или связи? Зовите на помощь. Если некому прийти, идите вызывать помощь взрослому сразу, ребёнку — после {alone} минуты СЛР. Немедленно вернитесь и снова проверьте реакцию и дыхание."
+        "en": "If a neck injury is possible, check the airway first. Roll onto the back only for airway care or CPR, keeping the neck aligned. Minimise neck movement. An open airway comes first. Otherwise turn a child onto their back and gently tilt the head. Lift the chin. Keep an infant’s head neutral.\n\nLook, listen and feel for normal breathing for up to {check} seconds. Gasping, panting or slow laboured breathing is abnormal. If breathing is abnormal or uncertain, start CPR now. Alone without a phone or signal? Follow the next step immediately.",
+        "ru": "При возможной травме шеи сначала проверьте дыхательные пути. Поворачивайте на спину только для их открытия или СЛР, сохраняя шею на одной линии с туловищем. Берегите шею, но дыхательные пути важнее. Если травмы нет, ребёнка поверните на спину и осторожно запрокиньте голову. Поднимите подбородок. У младенца держите голову ровно.\n\nНе дольше {check} секунд смотрите на грудь, слушайте и ощущайте дыхание щекой. Судорожные вздохи, частое прерывистое или медленное натужное дыхание ненормальны. Если дыхание ненормальное или под сомнением, сразу начинайте СЛР. Одни без телефона или связи? Сразу к следующему шагу."
       },
       "support": [
         {
@@ -181,6 +191,79 @@
         {
           "source": "assessment",
           "passage": "Airway and breathing"
+        },
+        {
+          "source": "aid",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "child",
+          "passage": "Initial rescue breaths and compressions"
+        },
+        {
+          "source": "adult",
+          "passage": "AED use"
+        }
+      ],
+      "links": [
+        {
+          "guide": "unresponsive",
+          "version": 1,
+          "step": 3,
+          "label": {
+            "en": "Alone without a phone or signal",
+            "ru": "Одни без телефона или связи"
+          }
+        },
+        {
+          "guide": "unresponsive",
+          "version": 1,
+          "step": 4,
+          "label": {
+            "en": "No normal breathing or unsure",
+            "ru": "Дыхание ненормальное или под сомнением"
+          }
+        },
+        {
+          "guide": "unresponsive",
+          "version": 1,
+          "step": 5,
+          "label": {
+            "en": "Normal breathing",
+            "ru": "Нормальное дыхание"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Alone without a connection? Shout for help. If nobody can come and a child is unresponsive with abnormal or uncertain breathing, do CPR for {alone} minute before going for help. Start with {first-breaths} breaths if able, then compressions. If unable to give breaths start compressions immediately. In other cases if nobody can come, go to call now. Return immediately and reassess response and breathing.",
+        "ru": "Одни без связи? Зовите на помощь. Если некому прийти и ребёнок не реагирует, а дыхание ненормальное или под сомнением, проводите СЛР {alone} минуту и только затем идите за помощью. Сначала {first-breaths} вдохов, если можете, затем нажатия. Если не можете делать вдохи, сразу начинайте нажатия. В остальных случаях, если некому прийти, идите вызывать помощь сразу. Немедленно вернитесь и снова проверьте реакцию и дыхание."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
+        },
+        {
+          "source": "aid",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "child",
+          "passage": "Initial rescue breaths and compressions"
+        },
+        {
+          "source": "adult",
+          "passage": "AED use"
         }
       ],
       "links": [
@@ -198,17 +281,87 @@
           "version": 2,
           "step": 5,
           "label": {
-            "en": "CPR for a child or an infant",
-            "ru": "СЛР ребёнку или младенцу"
+            "en": "Child CPR · initial breaths if not yet given",
+            "ru": "СЛР ребёнку · начальные вдохи, если ещё не сделаны"
           }
         },
         {
-          "guide": "recovery-position",
+          "guide": "cpr-child",
           "version": 2,
-          "step": 1,
+          "step": 7,
           "label": {
-            "en": "Normal breathing only",
-            "ru": "Только при нормальном дыхании"
+            "en": "Child · breaths given or impossible, start compressions",
+            "ru": "Ребёнок · вдохи сделаны или невозможны, начать нажатия"
+          }
+        },
+        {
+          "guide": "unresponsive",
+          "version": 1,
+          "step": 5,
+          "label": {
+            "en": "Normal breathing",
+            "ru": "Нормальное дыхание"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response and breathing abnormal or uncertain? Start CPR at once. Follow the dispatcher. For a child start with {first-breaths} rescue breaths if possible. Do not repeat this initial set. Immediately start compressions after the breaths or if breaths are impossible. Attach an AED as soon as available and follow its prompts. Stand clear during analysis or shock.",
+        "ru": "Нет реакции, а дыхание ненормальное или под сомнением? Сразу начинайте СЛР. Слушайте оператора. У ребёнка начните с {first-breaths} искусственных вдохов, если можете. Начальные вдохи не повторяйте. После вдохов или если вдохи невозможны сразу начинайте нажатия. Как только появится дефибриллятор, подключите его и следуйте подсказкам. Не касайтесь человека при анализе и разряде."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
+        },
+        {
+          "source": "aid",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "child",
+          "passage": "Initial rescue breaths and compressions"
+        },
+        {
+          "source": "adult",
+          "passage": "AED use"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 4,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Child CPR · initial breaths if not yet given",
+            "ru": "СЛР ребёнку · начальные вдохи, если ещё не сделаны"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child · breaths given or impossible, start compressions",
+            "ru": "Ребёнок · вдохи сделаны или невозможны, начать нажатия"
           }
         }
       ]
@@ -226,6 +379,17 @@
         {
           "source": "baby",
           "passage": "Recovery position for a baby"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
         }
       ]
     }

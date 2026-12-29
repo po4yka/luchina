@@ -719,7 +719,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     #if DEBUG
     static func reviewScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
-        guard guide.medical, let code = guide.bundledContent,
+        guard guide.medical, FirstAidSection.identifiers.contains(guide.id), let code = guide.bundledContent,
               let current = library.guides.first(where: { $0.id == guide.id && $0.version == guide.version }),
               current.bundledContent == code else { return nil }
         return allCases.first { scene in

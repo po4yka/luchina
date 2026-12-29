@@ -1,5 +1,5 @@
 {
-  "content": "96c345524ee00f70",
+  "content": "e778dcaaf81dcebd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -337,6 +337,65 @@
           "resolution": "Check breathing after every seizure and require both CPR criteria."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "96c345524ee00f70",
+      "findings": [
+        {
+          "text": "Step 7: Withhold food and fluids after a seizure until full recovery to prevent choking, as NHS states “They should not have any food or drink until they have fully recovered.”",
+          "resolution": "Added full recovery after a seizure as a condition for oral intake."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b54a108a09392774",
+      "findings": [
+        {
+          "text": "Step 3: Add an emergency call for serious injury during a seizure, as NHS explicitly lists “the person is seriously injured during the seizure.”",
+          "resolution": "Included serious injury during a seizure."
+        },
+        {
+          "text": "Step 4: Allow movement when the child is in immediate danger, as NHS says “only move them if they're in danger.”",
+          "resolution": "Allowed movement out of danger."
+        },
+        {
+          "text": "Step 4: Limit the breathing check to 10 seconds and treat uncertain breathing as abnormal to avoid delaying CPR, as RCUK specifies “no longer than 10 s” and “If you have any doubt whether breathing is normal, act as if it were not normal.”",
+          "resolution": "Added the time limit and uncertainty rule for checking breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b631e08b1f54a9f0",
+      "findings": [
+        {
+          "text": "Step 3: Call immediately if a seizure exceeds its usual duration, even before five minutes, per NHS: “the seizure lasts longer than is usual for them”.",
+          "resolution": "Added the usual duration as a separate emergency criterion."
+        },
+        {
+          "text": "Step 4: Open the airway before assessing breathing to avoid mistaking obstruction for respiratory arrest, as RCUK specifies: “Use the head tilt chin lift manoeuvre to open the airway, assess breathing”.",
+          "resolution": "Added airway opening before the breathing check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e778dcaaf81dcebd",
+      "findings": []
     }
   ],
   "decision": null

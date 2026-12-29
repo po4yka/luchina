@@ -1,5 +1,5 @@
 {
-  "content": "6162f5204f6cc751",
+  "content": "a8034c5c51a8684e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -454,6 +454,82 @@
           "resolution": "Added the vehicle evacuation technique for immediate danger."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6162f5204f6cc751",
+      "findings": [
+        {
+          "text": "Step 3: Tell anyone near a fallen line to remain still, as Healthdirect says “Ask the person not to move.”",
+          "resolution": "Added a warning to stay still near fallen lines."
+        },
+        {
+          "text": "Step 8: Remove nearby jewellery unless firmly stuck, as QVH warns that swelling can cause jewellery to block blood flow.",
+          "resolution": "Added jewellery removal with the stuck-item exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be30f42226c027b1",
+      "findings": [
+        {
+          "text": "Step 4: Tell rescuers to apply immediate pressure for life-threatening bleeding instead of relying solely on another card (RCUK: “Apply firm, direct manual pressure to any bleeding injury site”).",
+          "resolution": "Included immediate pressure for ordinary wounds with exceptions."
+        },
+        {
+          "text": "Step 5: Specify side-lying recovery positioning for an unresponsive person breathing normally without suspected trauma to protect the airway (RCUK: “lateral (side-lying) recovery position”).",
+          "resolution": "Added side positioning with a trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ce118ad14fd7877d",
+      "findings": [
+        {
+          "text": "Step 4: Call emergency services immediately for life-threatening bleeding even if the person responds, as RCUK specifies “Call 999.”",
+          "resolution": "Added an emergency call for severe bleeding regardless of responsiveness."
+        },
+        {
+          "text": "Step 4: Explain how to control severe bleeding around embedded objects and fractures, as NHS and St John Ambulance advise pressure beside the object or around the wound.",
+          "resolution": "Added pressure beside an object or around a fracture."
+        },
+        {
+          "text": "Step 7: Allow necessary movement for CPR or bleeding control, as the American Red Cross specifies “unless you must move for safety, to perform CPR or to control bleeding.”",
+          "resolution": "Included movement if CPR or bleeding control requires it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "396b833419c158ea",
+      "findings": [
+        {
+          "text": "Step 4: Include uncertain breathing in the CPR trigger to prevent delay, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Added uncertain breathing to the CPR criterion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a8034c5c51a8684e",
+      "findings": []
     }
   ],
   "decision": null

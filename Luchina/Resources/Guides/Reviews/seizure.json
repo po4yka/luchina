@@ -1,5 +1,5 @@
 {
-  "content": "558f6e9040fb28b5",
+  "content": "14e186308a2e1499",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -530,6 +530,40 @@
           "resolution": "Added airway opening before rescue breaths."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "558f6e9040fb28b5",
+      "findings": [
+        {
+          "text": "Step 5: Open the airway before checking breathing after a seizure to avoid mistaking airway obstruction for cardiac arrest (St John Primary Survey: “Keep the airway held open”).",
+          "resolution": "Added airway opening before the breathing check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0d3d672bd468d38c",
+      "findings": [
+        {
+          "text": "Step 5: Explicitly start CPR if the unresponsive person's breathing is uncertain, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Included uncertain breathing in the CPR criterion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "14e186308a2e1499",
+      "findings": []
     }
   ],
   "decision": null

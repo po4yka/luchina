@@ -1,5 +1,5 @@
 {
-  "content": "b7fd5a22d24dce79",
+  "content": "4494f0fb2aaa5226",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -153,6 +153,27 @@
           "resolution": "Specified when to apply the pressure bandage."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b7fd5a22d24dce79",
+      "findings": [
+        {
+          "text": "Step 1: Exclude open abdominal wounds from direct pressure even when organs are not visible, as Red Cross Open Abdominal Injury L145 says “do not apply direct pressure”.",
+          "resolution": "Applied the Red Cross pressure exclusion to all open abdominal wounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4494f0fb2aaa5226",
+      "findings": []
     }
   ],
   "decision": null

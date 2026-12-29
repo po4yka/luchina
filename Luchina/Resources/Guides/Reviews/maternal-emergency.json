@@ -1,5 +1,5 @@
 {
-  "content": "d35b78d12bea55e0",
+  "content": "c0370ff85b166217",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,6 +50,70 @@
           "resolution": "Added sudden exhaustion and weakness."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d35b78d12bea55e0",
+      "findings": [
+        {
+          "text": "Step 2: Extend urgent care for heavy bleeding or foul-smelling discharge to all pregnancy endings, as CDC specifies “after pregnancy,” not only after birth.",
+          "resolution": "Applied both warnings after any end of pregnancy."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5c3ade32f4acf3c",
+      "findings": [
+        {
+          "text": "Step 1: Include chest pressure or tightness even without pain, as CDC lists “a feeling of tightness or pressure in the center of your chest.”",
+          "resolution": "Added chest tightness and pressure."
+        },
+        {
+          "text": "Step 3: Include severe limb redness without pain or swelling, as CDC lists “Severe swelling, redness, or pain of your leg or arm.”",
+          "resolution": "Included severe redness of an arm or leg."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c56c97ca7559db65",
+      "findings": [
+        {
+          "text": "Step 3: Include unexplained memory gaps as an immediate warning sign per CDC: “You experience a gap in time of which you have no memory.”",
+          "resolution": "Added unexplained gaps in memory."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "725d7b192461fa86",
+      "findings": [
+        {
+          "text": "Step 3: Include intermittent dizziness requiring immediate care, since CDC explicitly includes dizziness that “comes and goes over many days”.",
+          "resolution": "Included dizziness that recurs over several days."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c0370ff85b166217",
+      "findings": []
     }
   ],
   "decision": null
