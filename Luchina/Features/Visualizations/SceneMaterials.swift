@@ -62,7 +62,7 @@ import UIKit
 }
 
 extension SceneTint {
-    private func rgb(dark: Bool) -> Int {
+    func rgb(dark: Bool) -> Int {
         switch self {
         case .porcelain: dark ? 0xDBE4EF : 0xE5EBF2
         case .silver: 0xC6D4E4
@@ -81,6 +81,8 @@ extension SceneTint {
         case .wood: 0xC68B58
         case .skin: 0xD99F7B
         case .nail: 0xE9B599
+        case .helperSkin: 0x7C4C33
+        case .helperNail: 0xC08E74
         case .grayHair: 0xA4A2A0
         case .bone: 0xF5E6CE
         case .fabric: 0x37658C
@@ -130,10 +132,10 @@ extension SceneTint {
         case .graphite, .ink, .slate:
             surface.metallic = 0.23
             surface.roughness = 0.46
-        case .bone, .skin, .grayHair:
+        case .bone, .skin, .helperSkin, .grayHair:
             surface.roughness = 0.72
             surface.specular = 0.24
-        case .nail:
+        case .nail, .helperNail:
             surface.roughness = 0.39
             surface.clearcoat = 0.18
             surface.clearcoatRoughness = 0.36
