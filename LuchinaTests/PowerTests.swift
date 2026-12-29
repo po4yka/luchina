@@ -59,7 +59,7 @@ import Testing
         let catalog = Guide.catalog(app, library: limited)
         let main = try #require(catalog.first { $0.id == "power-cut" })
         let step = try #require(main.steps.firstIndex { $0.links.contains("insulin-outage") })
-        let available = main.related(at: step, catalog: catalog).map(\.id)
+        let available = main.steps[step].links.compactMap { Guide.destination($0, in: catalog)?.id }
         #expect(available.contains("cold-medicines"))
         #expect(!available.contains("insulin-outage"))
         #expect(!GuideTopics(catalog)[.noPower].contains { $0.id == "insulin-outage" })
@@ -83,11 +83,18 @@ import Testing
         #expect(medical.urgency == .immediate)
         let wire = try #require(ordered.first { $0.id == "power-line-down" })
         #expect(wire.steps.compactMap(\.choice).count == 4)
+        let start = OpenGuide(guide: wire)
+        #expect(start.selecting && start.next == nil && start.choices == [1, 3, 5, 7])
+        for index in start.choices {
+            let branch = OpenGuide(guide: wire, step: index)
+            #expect(branch.previous == 0)
+            #expect(OpenGuide(guide: wire, step: branch.path.upperBound - 1).next == nil)
+        }
         for guide in ordered {
             for (i, step) in guide.steps.enumerated() where !step.links.isEmpty {
-                #expect(guide.related(at: i, catalog: catalog).map(\.id) == step.links)
-                #expect(guide.related(at: i, catalog: []).isEmpty)
-                #expect(guide.reading(at: i).contains(step.speech ?? step.text))
+                #expect(step.links.compactMap { Guide.destination($0, in: catalog)?.id } == step.links)
+                #expect(step.links.allSatisfy { Guide.destination($0, in: []) == nil })
+                #expect(OpenGuide(guide: guide, step: i).spoken.contains(step.speech ?? step.text))
             }
         }
     }

@@ -6,24 +6,33 @@
   "medical": true,
   "symbol": "pipe.and.drop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "seattle": {
+      "title": "Side Sewer Backups",
+      "publisher": "Seattle Public Utilities",
+      "url": "https://seattle.gov/utilities/your-services/sewer-and-drainage/side-sewers/backups",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "portland": {
+      "title": "What to Do After a Sewer Backup",
+      "publisher": "City of Portland",
+      "url": "https://www.portland.gov/bes/sewer-backups",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "epaseptic": {
       "title": "Resolving Septic System Malfunctions",
       "publisher": "US EPA",
       "url": "https://www.epa.gov/septic/resolving-septic-system-malfunctions",
       "region": "US",
       "published": "2026-03-11",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "cdccleansafe": {
-      "title": "Guidelines for Cleaning Safely After a Disaster",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
-      "region": "US",
-      "published": "2026-08-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdcreenter": {
@@ -32,7 +41,88 @@
       "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "workers": {
+      "title": "Protecting Workers Handling Human Waste",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/workers_handlingwaste.html",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "sanj": {
+      "title": "Flood Safety",
+      "publisher": "San Joaquin County Public Health Services",
+      "url": "https://sjcphs.org/health-disease-education/flood-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "epaclean": {
+      "title": "Mold Cleanup in Your Home",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/mold/mold-cleanup-your-home",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "debris": {
+      "title": "Dealing with Debris and Damaged Buildings",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/natural-disasters/dealing-debris-and-damaged-buildings",
+      "region": "US",
+      "published": "2026-03-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "disinfect": {
+      "title": "When and How to Clean and Disinfect Your Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcmould": {
+      "title": "Mold Clean Up Guidelines and Recommendations",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/mold-health/about/clean-up.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -42,6 +132,36 @@
       "unit": "hour",
       "source": "epaseptic",
       "quote": "completely dry for at least 24 hours"
+    },
+    "air": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "cdcreenter",
+      "quote": "at least 30 minutes"
+    },
+    "dry-low": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    },
+    "dry-high": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    },
+    "wall": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "seattle",
+      "quote": "wallboard or wall coverings within 24 hours"
+    },
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
     }
   },
   "title": {
@@ -49,62 +169,184 @@
     "ru": "Канализация затопила дом"
   },
   "scope": {
-    "en": "For sewage that came out of a toilet, a drain or a broken pipe into the home.",
-    "ru": "Когда канализационные стоки из унитаза, слива или лопнувшей трубы попали в дом."
+    "en": "For sewage from a toilet, drain or broken pipe. Do not enter while the flow continues or if the building is unsafe.",
+    "ru": "Если стоки пошли из унитаза, слива или лопнувшей трубы. Не входите, пока стоки поступают или в здании опасно."
   },
   "terms": {
-    "en": "sewage toilet overflow drain backup dirty water cleaning",
+    "en": "sewage toilet overflow drain backup dirty water cleaning contamination",
     "ru": "канализация засор стоки фекалии прорвало унитаз переполнился сток затопило уборка"
   },
   "steps": [
     {
       "text": {
-        "en": "Keep children and pets out until the cleaning is finished. Do not touch the sewage.",
-        "ru": "Не пускайте детей и животных в загрязнённые комнаты, пока всё не уберёте. Не прикасайтесь к стокам."
+        "en": "Leave the danger area immediately. Stay away from water, wet wiring and appliances. Keep others and pets out. If you suspect a gas leak, avoid switches and sparks. Call emergency services from outside. Do not return until cleared. Keep heating, ventilation and air conditioning off until specialists check and clean them.",
+        "ru": "Сразу выйдите из опасной зоны. Держитесь подальше от воды, мокрой проводки и приборов. Не подпускайте людей и животных. Если возможна утечка газа, избегайте искр, не трогайте выключатели. Снаружи вызовите экстренные службы. Не возвращайтесь без разрешения. Не включайте отопление, вентиляцию и кондиционер до проверки и очистки специалистами."
       },
       "support": [
         {
-          "source": "epaseptic",
-          "passage": "What to do if your home floods"
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
         },
         {
           "source": "cdccleansafe",
-          "passage": "Be careful when entering damaged buildings."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If sockets or appliances are wet or near water, turn off the electricity at the main switch, but only from a dry place. Never touch the fuse box or a switch while you stand in water: call an electrician. Before you turn the power on again, ask an electrician to check it.",
-        "ru": "Если розетки или приборы намокли или вода рядом с ними, отключите электричество на щитке, но только с сухого места. Никогда не трогайте щиток и выключатели, стоя в воде: вызовите электрика. Прежде чем снова включать электричество, попросите электрика проверить проводку."
-      },
-      "support": [
+          "passage": "Be mindful of potential hazards"
+        },
         {
           "source": "cdccleansafe",
-          "passage": "Be aware of any electrical hazards."
+          "passage": "Be aware of any electrical hazards"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect your family"
         },
         {
           "source": "cdcreenter",
-          "passage": "Take these steps when you first reenter your flooded home."
+          "passage": "Dry out your home to prevent mold"
+        }
+      ],
+      "links": [
+        "sewer-backup"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, spit out any sewage. Rinse your mouth with bottled water and spit again. Gently rinse splashed eyes with safe water. Immediately wash exposed skin and wounds with soap and safe water. Remove wet or contaminated clothing. Wash hands with soap and safe water before and after applying waterproof dressings.",
+        "ru": "В безопасном месте сразу выплюньте стоки, если они попали в рот. Прополощите рот бутилированной водой и снова выплюньте. Осторожно промойте глаза безопасной водой, если в них попали брызги. Сразу вымойте загрязнённую кожу и раны безопасной водой с мылом. Снимите мокрую или грязную одежду. Вымойте руки безопасной водой с мылом до и после наложения водостойких повязок."
+      },
+      "support": [
+        {
+          "source": "sanj",
+          "passage": "Preventing Skin & Wound Infection"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Protect wounds"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Wash up with soap and water"
+        },
+        {
+          "source": "sanj",
+          "passage": "Avoiding Gastrointestinal Illness"
+        },
+        {
+          "source": "portland",
+          "passage": "Step 2: Clean Up, Protect your health"
+        },
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "Key times to wash hands"
         }
       ]
     },
     {
       "text": {
-        "en": "Ask the local health service what to do.",
-        "ru": "Спросите в местной санитарно-эпидемиологической службе, что делать."
+        "en": "Do not induce vomiting unless a doctor or poison centre directs you to. Get immediate care for illness or injury. Ask about tetanus for punctures or dirty wounds. After exposure, babies, young children, pregnant or older people and those with weak immunity need early assessment even if well.",
+        "ru": "Не вызывайте рвоту без указания врача или токсикологического центра. При болезни или травме срочно к врачу. При проколе или загрязнении раны спросите о защите от столбняка. После контакта младенцам, маленьким детям, беременным, пожилым и людям со слабым иммунитетом нужен ранний осмотр даже без симптомов."
+      },
+      "support": [
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "sanj",
+          "passage": "Avoiding Gastrointestinal Illness"
+        },
+        {
+          "source": "sanj",
+          "passage": "Preventing Skin & Wound Infection"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Wash up with soap and water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Standing water or electrical equipment or wiring wet or near water? Stay out. Cut main power only from a safe, dry place. Otherwise call an electrician. Have specialists isolate fuel to flooded heaters, disconnect flooded appliances before power returns and remove, dry and check motors before reuse. Restore power only with electrical clearance.",
+        "ru": "Если стоит вода, намокли провода или приборы либо рядом с ними вода, не входите. Отключайте питание только с сухого безопасного места. Иначе вызовите электрика. Специалисты должны перекрыть топливо к затопленным нагревателям, отсоединить затопленные приборы до подачи питания, снять, высушить и проверить двигатели до использования. Включайте питание только с разрешения электрика."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be aware of any electrical hazards"
+        },
+        {
+          "source": "seattle",
+          "passage": "Avoid danger"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not use drains or flush toilets. Call a plumber to stop the flow. Ask the health service for advice. For major flooding or building damage, including floors, call professionals. Do not enter a damaged building until an inspector confirms it is safe.",
+        "ru": "Не пользуйтесь сливами и не смывайте унитаз. Вызовите сантехника, чтобы остановить течь. Обратитесь в санитарную службу. При сильном затоплении или повреждении здания, включая пол, вызовите специалистов. Не входите, пока специалист не подтвердит безопасность повреждённого здания."
+      },
+      "support": [
+        {
+          "source": "seattle",
+          "passage": "If you have a sewer backup, Protect your home"
+        },
+        {
+          "source": "portland",
+          "passage": "Step 1: Call a Plumber"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be mindful of potential hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After several days of closure following flooding, assume mould is present. If you see or suspect mould, stay out. Have professionals with respiratory, eye and skin protection open doors and windows once entry is safe. Allow at least {air} minutes of ventilation before anyone stays inside.",
+        "ru": "Если затопленный дом несколько дней стоял закрытым, считайте, что плесень есть. При плесени или подозрении на неё не входите. Когда вход безопасен, поручите специалистам с защитой дыхания, глаз и кожи открыть окна и двери. До длительного пребывания внутри проветривайте не меньше {air} минут."
       },
       "support": [
         {
           "source": "epaseptic",
           "passage": "What to do if your home floods"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdcmould",
+          "passage": "What to wear"
         }
+      ],
+      "links": [
+        "flood-mould"
       ]
     },
     {
       "text": {
-        "en": "Before you clean, put on rubber boots, rubber gloves and goggles. Open the windows and doors.",
-        "ru": "Перед уборкой наденьте резиновые сапоги, резиновые перчатки и защитные очки. Откройте окна и двери."
+        "en": "If standing sewage remains, stay out and have professionals remove it promptly. Only clean a small spill without mould once the flow stops and entry is safe. Cover cuts. Wear rubber boots and gloves, waterproof clothing, goggles and a face shield before entry. Open windows and doors. Avoid touching your face or wounds. Aim to clean and dry the home within {dry-low} to {dry-high} hours of flooding.",
+        "ru": "Если стоят сточные воды, не входите. Вызовите специалистов, чтобы они как можно скорее откачали стоки. Убирайте лишь небольшой разлив без плесени, когда стоки перестали поступать и вход безопасен. До входа закройте порезы. Наденьте резиновые сапоги и перчатки, непромокаемую одежду, очки и щиток. Откройте окна и двери. Не касайтесь лица и ран. Постарайтесь очистить и высушить дом за {dry-low}–{dry-high} часов после затопления."
       },
       "support": [
         {
@@ -112,72 +354,200 @@
           "passage": "Is sewage involved?"
         },
         {
+          "source": "workers",
+          "passage": "Personal Protective Equipment"
+        },
+        {
+          "source": "portland",
+          "passage": "Step 2: Clean Up, Protect your health"
+        },
+        {
           "source": "cdccleansafe",
-          "passage": "Prevent mold growth."
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "debris",
+          "passage": "Avoid problems from mold, bacteria, or insects"
         }
       ]
     },
     {
       "text": {
-        "en": "Throw away things that you cannot clean and dry quickly: mattresses, carpets, pillows, soft toys, books and paper.",
-        "ru": "Выбросьте то, что нельзя быстро отмыть и высушить: матрасы, ковры, подушки, мягкие игрушки, книги и бумагу."
+        "en": "Discard food that sewage may have touched. Leave heavy or bulky items to professional movers. Discard porous items you cannot clean, disinfect and dry promptly, including mattresses, carpets and upholstered furniture. Never mix cleaners, especially bleach with ammonia. Follow label precautions. Clean and disinfect all exposed items you keep.",
+        "ru": "Выбросьте продукты, на которые могли попасть стоки. Переносить тяжёлые и громоздкие вещи поручите специалистам. Выбросьте пористые вещи, которые нельзя быстро очистить, обеззаразить и высушить, включая матрасы, ковры и мягкую мебель. Не смешивайте средства, особенно отбеливатель с нашатырным спиртом. Соблюдайте меры защиты на этикетке. Вымойте и обеззаразьте все вещи, на которые попали стоки и которые вы оставляете."
       },
       "support": [
         {
           "source": "cdccleansafe",
-          "passage": "Prevent mold growth."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Throw away food that sewage may have touched.",
-        "ru": "Выбросьте еду, на которую могли попасть стоки."
-      },
-      "support": [
-        {
-          "source": "cdccleansafe",
-          "passage": "Be careful with floodwater."
+          "passage": "Prevent mold growth"
         },
         {
           "source": "cdcreenter",
-          "passage": "Throw away unsafe food."
+          "passage": "Throw away unsafe food"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Use teams to move heavy or bulky objects"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect yourself"
+        },
+        {
+          "source": "disinfect",
+          "passage": "How to disinfect safely"
+        }
+      ],
+      "links": [
+        "food-after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Within {wall} hours, have professionals treat or remove contaminated wall panels and coverings, and discard contaminated plasterboard. Have them discard contaminated insulation too. Do not disturb possible asbestos.",
+        "ru": "В течение {wall} часов поручите специалистам обеззаразить или удалить загрязнённые стеновые панели и покрытия, снять и выбросить загрязнённый гипсокартон. Загрязнённый утеплитель тоже должны убрать специалисты. Не трогайте материалы, в которых может быть асбест."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "epaclean",
+          "passage": "Mold Cleanup"
+        },
+        {
+          "source": "debris",
+          "passage": "General cautions when re-entering damaged homes and buildings"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect your home"
         }
       ]
     },
     {
       "text": {
-        "en": "Wash floors, furniture and sinks with hot water and detergent.",
-        "ru": "Вымойте пол, мебель и раковины горячей водой с моющим средством."
+        "en": "For a small spill, wash all affected hard surfaces and reusable tools with hot, safe water and detergent. Include floors, sinks and worktops. Rinse off the detergent.",
+        "ru": "При небольшом разливе вымойте все загрязнённые твёрдые поверхности и многоразовые инструменты горячей безопасной водой с моющим средством. Вымойте пол, раковины и столешницы. Смойте средство."
       },
       "support": [
         {
           "source": "cdccleansafe",
-          "passage": "Prevent mold growth."
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "portland",
+          "passage": "How to clean up"
         }
       ]
     },
     {
       "text": {
-        "en": "Then use a disinfectant exactly as its label says. Never mix bleach with ammonia or any other cleaner.",
-        "ru": "Потом обработайте всё дезинфицирующим средством строго по инструкции на этикетке. Никогда не смешивайте отбеливатель с нашатырным спиртом или другими средствами."
+        "en": "Disinfect clean surfaces and tools. Follow label safety and dilution instructions. Use room-temperature water unless directed otherwise. Never mix products, especially bleach with ammonia. Keep surfaces wet for the full contact time. Keep heating, ventilation and air conditioning off until professionally inspected and cleaned. Start drying immediately after the contact time. Do not wait for laundry.",
+        "ru": "Не включайте отопление, вентиляцию и кондиционер до проверки и очистки специалистом. Обеззаразьте чистые поверхности и инструменты. Соблюдайте меры защиты и пропорции на этикетке. Для разведения берите воду комнатной температуры, если не указано иное. Не смешивайте средства, особенно отбеливатель с нашатырным спиртом. Держите поверхности влажными всё указанное время. Затем сразу начинайте сушку. Не ждите стирки."
       },
       "support": [
         {
+          "source": "disinfect",
+          "passage": "How to disinfect safely"
+        },
+        {
           "source": "cdccleansafe",
-          "passage": "Follow safety guidelines when using bleach."
+          "passage": "Follow safety guidelines when using bleach"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Dry out your home to prevent mold"
         }
       ]
     },
     {
       "text": {
-        "en": "Dry the rooms as quickly as possible, so that mould does not grow. Do not use the rooms until they have been fully dry for at least {dry} hours.",
-        "ru": "Как можно быстрее просушите комнаты, чтобы не появилась плесень. Не пользуйтесь комнатами, пока они не простоят полностью сухими хотя бы {dry} часа."
+        "en": "Clean and disinfect all reusable protective equipment, including goggles, face shields, boots and gloves. Take off protective equipment and work clothes before entering a clean area. Wash hands immediately with soap and safe water. Scrub for at least {wash} seconds. Rinse and dry.",
+        "ru": "Вымойте и обеззаразьте все многоразовые средства защиты, включая очки, щиток, сапоги и перчатки. Снимите средства защиты и рабочую одежду до входа в чистую зону. Сразу вымойте руки с мылом безопасной водой. Трите не менее {wash} секунд. Смойте мыло и вытрите руки."
+      },
+      "support": [
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "workers",
+          "passage": "Personal Protective Equipment"
+        },
+        {
+          "source": "portland",
+          "passage": "How to clean up"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        }
+      ],
+      "timer": "wash"
+    },
+    {
+      "text": {
+        "en": "Use an unaffected laundry room. Wait for working drains, safe water and electrical clearance. Use a flooded septic system only after inspection and clearance. A specialist must remove, dry and check a flooded washer motor before reuse. Wash work clothes separately in hot water with detergent. Wash hands with soap and safe water.",
+        "ru": "Для стирки выберите незатопленное чистое помещение. Дождитесь исправной канализации, безопасной воды и разрешения электрика. Затопленный септик используйте лишь после осмотра и разрешения специалиста. До включения затопленной машины специалист должен снять, высушить и проверить двигатель. Рабочую одежду стирайте отдельно в горячей воде со средством для стирки. Вымойте руки безопасной водой с мылом."
       },
       "support": [
         {
           "source": "cdccleansafe",
-          "passage": "Prevent mold growth."
+          "passage": "Wash up with soap and water"
+        },
+        {
+          "source": "seattle",
+          "passage": "If you have a sewer backup, Protect your home"
+        },
+        {
+          "source": "workers",
+          "passage": "Basic hygiene practices for workers"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Use generators and other electrical equipment safely"
+        },
+        {
+          "source": "seattle",
+          "passage": "Avoid danger"
+        },
+        {
+          "source": "debris",
+          "passage": "General cautions when re-entering damaged homes and buildings"
         },
         {
           "source": "epaseptic",
@@ -187,25 +557,49 @@
     },
     {
       "text": {
-        "en": "Wash your hands with soap. Wash the work clothes in hot water, separately from other clothes.",
-        "ru": "Вымойте руки с мылом. Одежду, в которой убирали, постирайте в горячей воде отдельно от остальной."
+        "en": "Do not use rooms until they have been completely dry for at least {dry} hours. After flooding or possible contamination, leave heating, ventilation and air conditioning off until a specialist has checked and cleaned them.",
+        "ru": "Не пользуйтесь комнатами, пока они не простоят полностью сухими хотя бы {dry} часа. После затопления или возможного загрязнения не включайте отопление, вентиляцию и кондиционер до проверки и очистки специалистом."
       },
       "support": [
         {
           "source": "cdccleansafe",
-          "passage": "Wash up with soap and water."
+          "passage": "Prevent mold growth"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Dry out your home to prevent mold"
         }
       ]
     },
     {
       "text": {
-        "en": "If you become ill or get hurt, get medical help at once.",
-        "ru": "Если вы заболели или поранились, сразу обратитесь к врачу."
+        "en": "Before power is restored, have an electrician disconnect flooded appliances. Have a specialist remove, dry and inspect flooded motors before reuse. Only restore power after an electrician confirms it is safe. Use appliances only when fully dry and safe. Have a specialist remove, dry and inspect motors in flooded appliances before reuse.",
+        "ru": "До подачи питания электрик должен отсоединить затопленные приборы от сети. До повторного использования специалист должен снять, высушить и проверить затопленные двигатели. Включайте питание только после проверки и разрешения электрика. Пользуйтесь приборами, когда они полностью сухие и исправные. До включения затопленных приборов поручите специалисту снять, высушить и проверить их двигатели."
       },
       "support": [
         {
-          "source": "cdccleansafe",
-          "passage": "Wash up with soap and water."
+          "source": "cdcreenter",
+          "passage": "Use generators and other electrical equipment safely"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home"
+        },
+        {
+          "source": "seattle",
+          "passage": "Avoid danger"
+        },
+        {
+          "source": "seattle",
+          "passage": "Avoid danger"
         }
       ]
     }

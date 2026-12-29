@@ -215,7 +215,7 @@ struct ModeSection: View {
 
     private func guideRow(_ card: Guide) -> some View {
         NavigationLink { GuideView(guide: card) } label: {
-            DetailLabel(title: card.title, detail: app.text("Steps — \(card.steps.count)"), symbol: card.icon,
+            DetailLabel(title: card.title, detail: card.stepSummary(app), symbol: card.icon,
                         color: card.urgency == .immediate ? .red : .blue)
         }.accessibilityIdentifier("now.guide.\(card.id)")
     }
