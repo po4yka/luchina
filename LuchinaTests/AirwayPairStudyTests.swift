@@ -50,7 +50,7 @@ import Testing
             let parts = VisualScene.backSupport.drawing(at: t).parts
             let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == 0.631 })
             let palms = parts.filter { $0.shape == .turned(.palm) }
-            try #require(palms.count == 2)
+            try #require(palms.count == 2 && palms.allSatisfy { $0.tint == .helperSkin })
             let normal = torso.rotation.act(front)
             let chestGap = simd_dot(palms[0].center - torso.center, normal) - 0.236
             let backGap = simd_dot(torso.center - palms[1].center, normal) - 0.246
@@ -62,6 +62,26 @@ import Testing
         for i in 23 ... 100 {
             let gap = try gaps(Float(i) / 100)
             #expect(abs(gap.x) < tolerance && gap.y >= -tolerance)
+        }
+    }
+
+    @Test func bothPeopleStandOnThePlatformWhileThePersonLeans() throws {
+        func feet(_ t: Float) -> [Part] { VisualScene.backSupport.drawing(at: t).parts.filter { $0.tint == .rubber } }
+        let start = feet(0)
+        let platform = try #require(VisualScene.backSupport.drawing(at: 0).parts.first { $0.tint == .silver })
+        try #require(start.count == 4)
+        for foot in start {
+            #expect(abs(foot.center.y - foot.size.z / 2 - platform.center.y - platform.size.y / 2) < 0.002)
+            let reach = abs(foot.center - platform.center) + 0.2
+            #expect(reach.x < platform.size.x / 2 && reach.z < platform.size.z / 2)
+        }
+        for i in 1 ... 50 { #expect(feet(Float(i) / 50).map(\.center) == start.map(\.center)) }
+        // The feet of the two people do not overlap.
+        for person in start.prefix(2) {
+            for helper in start.suffix(2) {
+                let gap = abs(person.center - helper.center)
+                #expect(gap.x > 0.2895 || gap.z > 0.2895)
+            }
         }
     }
 
