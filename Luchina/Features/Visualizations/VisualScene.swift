@@ -1595,7 +1595,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: app.text("The two people stay together with a familiar blanket, away from the exit.", table: "Visualizations")
         case .petExit: app.text("The person and the pets cross the threshold together.", table: "Visualizations")
         case .waterOffer: app.text("The neighbours talk before one of them offers to bring water.", table: "Visualizations")
-        case .adultResponse: app.text("In a safe place, the helper touches the shoulders of the adult and speaks to them.", table: "Visualizations")
+        case .adultResponse: app.text("In a safe place, the helper gently shakes the shoulders of the adult and asks loudly.", table: "Visualizations")
         case .adultCall: app.text("The helper calls, turns on the speaker and checks the breathing.", table: "Visualizations")
         case .adultStart: app.text("The breathing is not normal. The helper starts CPR.", table: "Visualizations")
         case .adultBreaths: app.text("Two breaths between two sets of compressions.", table: "Visualizations")

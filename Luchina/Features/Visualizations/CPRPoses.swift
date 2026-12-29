@@ -11,16 +11,17 @@ enum CPRPoses {
     private static let relaxed = SIMD8<Float>(0.1, 0.25, 0.3, 0.33, 0.36, 0, 0, 0)
 
     /// `back` tilts the head and lifts the chin. The neck rises with it, so the back of the head stays on the floor.
-    static func patient(back: Float = 0) -> BodyPose {
+    /// With `apart`, the left arm is away from the side. A hand with a pad fits between the arm and the chest.
+    static func patient(back: Float = 0, apart: Bool = false) -> BodyPose {
         BodyPose(hips: [0.42, 0.088, 0], pelvis: lying, chest: lying, head: lying * tilt(-back), nod: 0.39 - 1.17 * back,
                  left: .init(wrist: [0.455, 0.084, -0.235], fingers: [1, -0.08, 0.02], palm: [0, -0.3, 1], elbow: [0, -0.2, -1], curl: relaxed),
-                 right: .init(wrist: [0.43, 0.081, 0.295], fingers: [1, -0.08, -0.05], palm: [0, -0.5, -1], elbow: [0, 0, 1], curl: relaxed),
+                 right: .init(wrist: apart ? [0.36, 0.081, 0.47] : [0.43, 0.081, 0.295], fingers: [1, -0.08, apart ? 0.5 : -0.05], palm: [0, -0.5, -1], elbow: [0, 0, 1], curl: relaxed),
                  leftFoot: .init(ankle: [1.232, 0.052, -0.15], turn: simd_quatf(angle: -0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, -0.4]),
                  rightFoot: .init(ankle: [1.232, 0.052, 0.15], turn: simd_quatf(angle: 0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, 0.4]))
     }
 
     /// Points on the skin in the rest pose of the model.
-    static let breastbone = V3(0, 1.233, 0.0595), mouth = V3(0, 1.513, 0.078), chin = V3(0, 1.48, 0.049)
+    static let breastbone = V3(0, 1.250, 0.0575), mouth = V3(0, 1.513, 0.078), chin = V3(0, 1.48, 0.049)
     static let forehead = V3(0, 1.643, 0.069), nose = V3(0, 1.553, 0.078)
     /// The depth of the chest shape in the model at full press.
     static let depth: Float = 0.055
@@ -53,15 +54,16 @@ enum CPRPoses {
     }
 
     static func lowerHand(_ point: V3, firm: Float = 0) -> BodyPose.Hand {
-        let fingers = V3(-0.3, 0.48, 1), palm = V3(0, -1, 0.48)
+        let fingers = V3(-0.14, 0.48, 1), palm = V3(0, -1, 0.48)
         return .init(wrist: heel(point, fingers, palm), fingers: fingers, palm: palm, elbow: [1, 0.2, 0.3],
                      curl: SIMD8(repeating: -0.1), spread: 0.09, thumb: 0.9, firm: firm)
     }
 
+    /// The fingers go down between the fingers of the lower hand. The hand is half a finger to the side for this.
     static func upperHand(_ point: V3, firm: Float = 0) -> BodyPose.Hand {
-        let fingers = V3(0.3, 0.43, 1), palm = V3(0, -1, 0.43)
-        return .init(wrist: heel(point + [0, 0.030, 0], fingers, palm), fingers: fingers, palm: palm, elbow: [-1, 0.2, 0.3],
-                     curl: SIMD8(0.2, 0.55, 0.55, 0.55, 0.55, 0, 0, 0), spread: 0.1, thumb: 0.6, firm: firm)
+        let fingers = V3(0.10, 0.43, 1), palm = V3(0, -1, 0.43)
+        return .init(wrist: heel(point + [0.010, 0.030, 0], fingers, palm), fingers: fingers, palm: palm, elbow: [-1, 0.2, 0.3],
+                     curl: SIMD8(0.2, 0.5, 0.5, 0.5, 0.5, 0, 0, 0), spread: 0.09, thumb: 0.6, firm: firm)
     }
 
     /// Straight arms with the shoulders over the hands. The trunk leans until the lower arm is straight.
@@ -139,13 +141,15 @@ enum CPRPoses {
     /// and on the left side below the armpit.
     enum Pad { case collarbone, side }
 
-    static func pad(_ pad: Pad) -> (center: V3, turn: simd_quatf, out: V3) {
+    /// The left pad is directly below the armpit, in the middle between the front and the back of the chest.
+    /// The numbers fit the skin of the model. The pad bends across and along by these curvatures.
+    static func pad(_ pad: Pad) -> (center: V3, turn: simd_quatf, out: V3, bend: SIMD2<Float>) {
         let high = pad == .collarbone, body = resting.turn("spine02")
-        let rest = high ? V3(0.085, 1.348, 0.022) : V3(-0.124, 1.172, 0.019)
-        let out = simd_normalize(high ? V3(0.05, 0.5, 0.86) : V3(-0.83, -0.06, 0.55)), up = V3(high ? -0.35 : 0, 1, 0)
+        let rest = high ? V3(0.079, 1.328, 0.0226) : V3(-0.1403, 1.1855, -0.050)
+        let out = simd_normalize(high ? V3(0.377, 0.274, 0.885) : V3(-0.988, -0.145, 0.060)), up = high ? V3(-0.35, 1, 0) : V3(0, 1, -0.2)
         let long = simd_normalize(up - out * simd_dot(up, out))
         let turn = simd_quatf(simd_float3x3(columns: (simd_cross(out, long), out, long)))
-        return (resting.point("spine02", rest + out * 0.002), body * turn, body.act(out))
+        return (resting.point("spine02", rest + out * 0.002), body * turn, body.act(out), high ? [6, 5.7] : [15.4, -2.4])
     }
 
     /// The end of a finger. The last joint is under the nail.
@@ -166,9 +170,10 @@ enum CPRPoses {
     /// The hands tilt the head: the right one is on the forehead, two fingers of the left one lift the chin.
     static func holdHead(_ pose: inout BodyPose, _ patient: BodyJoints, pinch: Bool) {
         let along = patient.turn("head").act([0, -1, 0]), out = patient.turn("head").act([0, 0, 1])
-        pose.right = .init(wrist: .zero, fingers: along + out * 0.1 + [0, 0, 0.25], palm: -out, elbow: [-1, 0.5, 0],
-                           curl: SIMD8(0, 0.1, 0.1, 0.1, 0.1, 0, 0, 0), thumb: 0.7)
-        pose.right.wrist = patient.point("head", forehead) - simd_normalize(pose.right.fingers) * 0.075 + out * 0.026
+        // The fingers go across the forehead. The eyes, the nose and the mouth stay free.
+        pose.right = .init(wrist: .zero, fingers: [0, 0, 1], palm: -out, elbow: [-1, 0.5, 0],
+                           curl: SIMD8(0, 0.35, 0.35, 0.35, 0.35, 0, 0, 0), thumb: 0.2)
+        pose.right.wrist = patient.point("head", forehead) - pose.right.fingers * 0.085 + out * 0.026 - along * 0.012
         if pinch { self.pinch(&pose, patient) }
         pose.left = .init(wrist: .zero, fingers: [-0.52, -0.38, 0.77], palm: [0.07, 0.88, 0.47], elbow: [1, 0.6, -0.3],
                           curl: SIMD8(0.4, 0.15, 0.2, 0.9, 1, 0, 0, 0))
@@ -230,24 +235,29 @@ enum CPRStories {
         for side in BodyPose.Side.allCases {
             // The right hand of the helper takes the near shoulder.
             let near = side == .right
-            let goal = P.resting.position(near ? "upperarm01_L" : "upperarm01_R") + V3(near ? -0.02 : 0.02, 0.075, 0)
+            let goal = P.resting.position(near ? "upperarm01_L" : "upperarm01_R") + V3(near ? -0.02 : -0.015, 0.075, near ? 0 : 0.03)
             shoulders[side] = .init(wrist: goal + V3(near ? -0.02 : 0.03, near ? 0.03 : 0.05, -0.09), fingers: [near ? 0.1 : -0.2, near ? 0 : -0.35, 1], palm: [0, -1, near ? 0 : -0.35],
                                     elbow: [side.sign, 0.3, -0.2], spread: 0.05)
         }
-        var story = SceneStory("The place is safe. Kneel beside the person.", hold: 2.8, stage(beside))
-        story.go(1.4, hold: 1.2, lift: 0.08, "Touch both shoulders and speak to the person.") {
+        var story = SceneStory("Make sure that the place is safe. Kneel beside the person.", hold: 2.8, stage(beside))
+        story.go(1.4, lift: 0.08) {
             $0.people[1].pose = shoulders
             $0.people[1].expression = .speech
             $0.point = near
             $0.focus = shot(.adultResponse, [-0.05, 0.38, -0.20], 0.56, yaw: 0.45, up: 0.38)
         }
-        story.go(1.6, hold: 0.8, "Watch for a reply or a movement.", cycle: .init { stage, part in
+        story.go(1.6, hold: 1.2, "Shake the shoulders gently and ask loudly: “Are you all right?”", cycle: .init { stage, part in
             let shake = 0.012 * sin(6 * .pi * part) * sin(.pi * part)
             stage.people[1].pose.left.wrist.z += shake
             stage.people[1].pose.right.wrist.z += shake
             stage.people[0].pose.chest = simd_quatf(angle: shake * 2, axis: [1, 0, 0]) * stage.people[0].pose.chest
-        }) { $0.people[1].expression = .attention }
+        })
+        story.go(1, hold: 3.3, "Watch for a reply or a movement. If there is none, shout for help.") {
+            // The helper looks up and shouts. The hands stay on the shoulders.
+            $0.people[1].pose.head = P.yaw(0.5) * P.tilt(0.35)
+        }
         story.go(1.4, lift: 0.05, "The person does not react. Go to the next step.") {
+            $0.people[1].expression = .attention
             $0.point = face
             $0.people[1].pose = beside
             $0.focus = .whole
@@ -264,7 +274,7 @@ enum CPRStories {
         phone.left = .init(wrist: .zero, fingers: [-0.75, 0.45, 0.35], palm: [-0.1, -0.5, 1], elbow: [1, -0.7, 0], curl: SIMD8(0.3, 0.05, 0.9, 1, 1, 0, 0, 0))
         let screen = SceneProp(kind: .phone, place: grip).transform([P.resting, BodyJoints(phone, rig: .adult)])
         P.touch(&phone, .left, "finger2-3", screen.center + screen.turn.act([0.01, 0.035, 0.02]))
-        let floor = V3(-0.34, 0.001, -0.33)
+        let floor = V3(-0.46, 0.001, -0.33)
         var put = P.kneel(-0.12, knees: -0.40, back: 0.26, lean: 1.25)
         put.right = .init(wrist: floor + [0.08, 0.076, -0.06], fingers: [-0.7, -0.1, 0.7], palm: [0, -1, 0], elbow: [-1, 0.4, -0.3], curl: SIMD8(0, 0.1, 0.1, 0.1, 0.1, 0, 0, 0))
         // The ear is over the mouth. The eyes look along the chest.
@@ -288,13 +298,13 @@ enum CPRStories {
             $0.point = floor + [0, 0.01, 0]
             $0.focus = shot(.adultCall, [-0.16, 0.34, -0.28], 0.58, yaw: 0.62, up: 0.44)
         }
-        story.go(1.5, hold: 1.2, lift: 0.08, "Tilt the head back and lift the chin.") {
+        story.go(1.5, hold: 1.9, lift: 0.08, "Gently tilt the head back and lift the chin.") {
             $0.people[1].pose = listen
             $0.point = mouth
             $0.people[0].pose = P.patient(back: 0.42)
             $0.focus = airway(.adultCall)
         }
-        story.go(4, "Listen for breath and look at the chest. It does not rise.")
+        story.go(4, "Look, listen and feel for normal breathing. The chest does not rise.")
         story.mirror = true
         return story
     }()
@@ -303,7 +313,7 @@ enum CPRStories {
         var watch = atHead
         watch.head = P.yaw(0.5) * P.tilt(0.6)
         var story = SceneStory("The person does not respond.", hold: 1.4, { var first = stage(watch, back: 0.2); first.point = face; first.focus = shot(.adultStart, [0.02, 0.50, -0.20], 0.74, yaw: -0.40, up: 0.38); return first }())
-        story.go(4, hold: 0.6, "Slow or gasping breaths are not normal breathing.", cycle: .init { stage, part in
+        story.go(4, hold: 1, "Slow, laboured, gasping or panting breathing is not normal.", cycle: .init { stage, part in
             // Two short gasps with a long pause between them.
             let gasp = max(0, 1 - abs(part - 0.12) * 14) + max(0, 1 - abs(part - 0.78) * 14)
             stage.people[0].breath = 0.6 * gasp
@@ -338,7 +348,7 @@ enum CPRStories {
             $0.people[1].pose = one
             $0.focus = shot(.adultHeel, P.chest + [0, 0.06, 0], 0.21, yaw: -0.55, up: 0.42)
         }
-        story.go(1.2, hold: 1.7, "Put the other hand on top and interlock the fingers.") { $0.people[1].pose = two }
+        story.go(1.2, hold: 3.5, "Put the heel of the other hand on top. Interlock the fingers and do not press on the ribs.") { $0.people[1].pose = two }
         story.go(1.4, "Keep the arms straight and the shoulders above the chest.") {
             $0.people[1].pose = P.released
             $0.focus = press(.adultHeel)
@@ -349,11 +359,11 @@ enum CPRStories {
 
     static let compressions: SceneStory = {
         var story = SceneStory("The arms are straight. The shoulders are above the chest.", hold: 3.2, stage(P.released))
-        story.go(1.2, hold: 2.8, "Slow demonstration. Press the chest straight down.") {
+        story.go(1.2, hold: 3.8, "Slow demonstration. Press straight down at least 5 cm, but not more than 6 cm.") {
             P.press(&$0, 1)
             $0.focus = shot(.adultRecoil, [0.0, 0.42, -0.16], 0.50, yaw: -0.85, up: 0.24)
         }
-        story.go(1.2, hold: 2, "Let the chest rise completely. Do not lean on it.") { P.press(&$0, 0) }
+        story.go(1.2, hold: 2.4, "Let the chest rise completely. Do not lean on it.") { P.press(&$0, 0) }
         story.go(6.6, "Press 100 to 120 times per minute, with as few pauses as possible.", cycle: P.compressions(12)) { $0.focus = press(.adultRecoil) }
         story.mirror = true
         return story
@@ -361,9 +371,9 @@ enum CPRStories {
 
     static let breath: (hold: BodyPose, blow: BodyPose, look: BodyPose) = {
         let mouth = P.tilted.point("head", P.mouth)
-        // The faces are at a right angle to each other.
-        let down = P.tilt(1.72)
-        var blow = P.bend(-0.18, knees: -0.36, point: P.mouth, to: mouth + [0, 0.004, 0], head: down)
+        // The faces are at a right angle to each other and almost parallel, so the lips meet around the whole mouth.
+        let down = P.tilt(1.42)
+        var blow = P.bend(-0.18, knees: -0.36, point: P.mouth, to: mouth - [0, 0.010, 0], head: down)
         var hold = P.bend(-0.18, knees: -0.36, point: P.mouth, to: mouth + [0, 0.16, -0.05], head: P.tilt(1.45))
         // Look at the chest between the breaths.
         var look = P.bend(-0.18, knees: -0.36, point: P.mouth, to: mouth + [0.05, 0.13, -0.03], head: P.yaw(0.75) * P.tilt(1.35))
@@ -376,14 +386,14 @@ enum CPRStories {
     static let breaths: SceneStory = {
         var story = SceneStory("These are the last of the 30 compressions.", hold: 0.3, { var first = stage(P.released); first.focus = press(.adultBreaths, yaw: 0.75); return first }())
         story.go(5.45, hold: 0.3, "Give rescue breaths only if you are trained. If not, continue compressions without pauses.", cycle: P.compressions(10))
-        story.go(1.5, hold: 2.8, lift: 0.1, "Slow demonstration. Tilt the head back and lift the chin.") {
+        story.go(1.5, hold: 3.5, lift: 0.1, "Slow demonstration. Gently tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
             $0.people[1].expression = .attention
             $0.point = mouth
             $0.focus = airway(.adultBreaths)
         }
-        story.go(1, hold: 3.4, "Pinch the nose of the person. Seal your lips around the mouth of the person.") {
+        story.go(1, hold: 4.7, "Pinch the soft part of the nose. Take a breath. Seal your lips around the mouth of the person.") {
             $0.people[1].pose = breath.blow
             $0.people[1].expression = .rescueBreath
             $0.focus = lips(.adultBreaths)
@@ -392,7 +402,7 @@ enum CPRStories {
             $0.people[0].breath = 1
             $0.focus = airway(.adultBreaths)
         }
-        story.go(1.2, hold: 2.6, "Take your mouth away. The chest goes down.") {
+        story.go(1.2, hold: 2.6, "Take your mouth away and watch the chest fall.") {
             $0.people[1].pose = breath.look
             $0.people[1].expression = .attention
             $0.people[0].breath = 0
@@ -404,6 +414,11 @@ enum CPRStories {
             $0.point = mouth
         }
         story.go(1.4, hold: 0.4, "Give the second breath.") { $0.people[0].breath = 1 }
+        story.go(0.9) {
+            $0.people[1].pose = breath.look
+            $0.people[1].expression = .attention
+            $0.people[0].breath = 0
+        }
         story.go(1.4, lift: 0.1) {
             $0.people[1].pose = P.released
             $0.people[1].expression = .effort
@@ -418,7 +433,7 @@ enum CPRStories {
     }()
 
     static let blocked: SceneStory = {
-        var story = SceneStory("Slow demonstration. The nose is closed and the head is tilted.", hold: 2.7, { var first = stage(breath.look, back: 0.42); first.focus = airway(.adultBlocked); return first }())
+        var story = SceneStory("Slow demonstration. The nose is pinched closed and the head is tilted back.", hold: 2.7, { var first = stage(breath.look, back: 0.42); first.focus = airway(.adultBlocked); return first }())
         story.go(0.8) {
             $0.people[1].pose = breath.blow
             $0.people[1].expression = .rescueBreath
@@ -436,11 +451,6 @@ enum CPRStories {
             $0.point = mouth
         }
         story.go(1.1, hold: 0.6, "The second breath does not raise the chest either.")
-        story.go(1, hold: 2.2, "Do not search the mouth blindly with a finger.") {
-            $0.people[1].pose = breath.hold
-            $0.people[1].expression = .attention
-            $0.point = mouth
-        }
         story.go(1.4, lift: 0.1) {
             $0.people[1].pose = P.released
             $0.people[1].expression = .effort
@@ -448,7 +458,8 @@ enum CPRStories {
             $0.point = P.chest
             $0.focus = press(.adultBlocked, yaw: 0.75)
         }
-        story.go(4.36, "Start compressions again at once.", cycle: P.compressions(8))
+        story.go(2.18, "Start compressions again at once.", cycle: P.compressions(4))
+        story.go(5.45, "An object may block the airway. Do not search the mouth blindly with a finger.", cycle: P.compressions(10))
         story.mirror = true
         return story
     }()
@@ -456,7 +467,7 @@ enum CPRStories {
     // The second helper works on the other side of the patient and faces the first one.
     private static let across = simd_quatf(angle: .pi, axis: [0, 1, 0])
     private static let secondPlace = V3(0.20, 0, 0)
-    private static let device = V3(-0.47, 0.001, 0.36)
+    private static let device = V3(-0.54, 0.001, 0.36)
     /// Both helpers from the side of the feet. The second one is not before the chest.
     private static func team(_ scene: VisualScene) -> SceneFocus { shot(scene, [-0.06, 0.42, 0.10], 0.74, yaw: -0.52, up: 0.36) }
     private static func device(_ scene: VisualScene, yaw: Float = 0.45) -> SceneFocus { shot(scene, device + [0.18, 0.38, -0.02], 0.72, yaw: yaw, up: 0.48) }
@@ -473,7 +484,7 @@ enum CPRStories {
     /// One index finger on a point of the device. The other hand is on the case.
     private static func pressButton(_ button: V3) -> BodyPose {
         var pose = P.kneel(atDevice, knees: -0.38, back: 0.24, lean: 1.1, head: P.yaw(0.35) * P.tilt(1.2))
-        pose.left = .init(wrist: .zero, fingers: [0.1, -0.85, 0.35], palm: [0, -0.35, -0.9], elbow: [1, 0.3, -0.5], curl: SIMD8(0.3, 0.02, 1, 1.1, 1.1, 0, 0, 0))
+        pose.left = .init(wrist: .zero, fingers: [0.1, -0.85, 0.35], palm: [0, -0.35, -0.9], elbow: [1, 0.3, -0.5], curl: SIMD8(0.6, 0.02, 1, 1.1, 1.1, 0, 0, 0))
         P.touch(&pose, .left, "finger2-3", local(button) + [0, 0.022, 0])
         return pose
     }
@@ -527,9 +538,9 @@ enum CPRStories {
         var first = crew(P.released, secondKneels, open: 0)
         first.focus = shot(.adultDefibrillator, [0.10, 0.62, 0.30], 1.02, yaw: -0.52, up: 0.36)
         bring(&first, -1.36, -1.36)
-        var story = SceneStory("Compressions continue. Another person brings a defibrillator.", hold: 0.4, first)
+        var story = SceneStory("Continue compressions. Ask somebody to bring a defibrillator.", hold: 0.4, first)
         story.go(1.09, cycle: P.compressions(2)) { bring(&$0, -0.90, -1.36) }
-        story.go(1.64, "The other person comes to the free side.", cycle: P.compressions(3)) { bring(&$0, -0.90, -0.90) }
+        story.go(1.64, hold: 0.2, "Another person brings the device to the free side.", cycle: P.compressions(3)) { bring(&$0, -0.90, -0.90) }
         story.go(2.18, hold: 0.3, "Put the device beside the person.", cycle: P.compressions(4)) {
             $0.people[2].pose = second(down)
             put(&$0, device)
@@ -541,25 +552,27 @@ enum CPRStories {
             put(&$0, device, open: 1)
             $0.point = power
         }
-        story.go(4.36, "Listen to the device and do what it says.", cycle: P.compressions(8)) {
+        story.go(4.36, "Do what the voice and the screen of the device tell you.", cycle: P.compressions(8)) {
             $0.people[2].pose = second(secondKneels)
         }
         story.mirror = true
         return story
     }()
 
-    /// A flat hand holds a pad above its place, or presses it on the skin.
-    private static func stick(_ place: P.Pad, above: Float, ready: Bool = false) -> BodyPose {
+    /// The way of a pad to its place. The left pad comes from above, between the arm and the chest.
+    private static func way(_ place: P.Pad, _ above: Float) -> V3 {
+        place == .collarbone ? P.pad(place).out * above : (P.pad(place).out * 0.25 + [0, 1, 0]) * above
+    }
+
+    /// A hand holds a pad by its edge above its place, so that the picture is visible, or presses it flat on the skin.
+    private static func stick(_ place: P.Pad, above: Float) -> BodyPose {
         let pad = P.pad(place), high = place == .collarbone
-        var pose = ready ? P.kneel(atDevice, knees: -0.36, back: 0.22, lean: 0.3)
-            : P.kneel(atDevice, knees: -0.36, back: high ? 0.10 : 0.25, lean: high ? 1.5 : 0.8)
+        // For the left pad, the trunk leans less, so that it stays away from the arms of the first helper.
+        var pose = P.kneel(atDevice, knees: -0.36, back: high ? 0.10 : 0.22, lean: high ? 1.5 : 1.06)
         let hand: BodyPose.Side = high ? .left : .right, palm = across.inverse.act(-pad.out)
-        let toward = across.inverse.act(high ? V3(0.4, -0.4, -1) : V3(0.9, -0.3, -0.2))
-        var fingers = simd_normalize(toward - palm * simd_dot(toward, palm))
-        // The side of the chest is round. The fingers go across it, away from the hands of the first helper.
-        if !high { fingers = simd_normalize(simd_quatf(angle: 1.2, axis: palm).act(fingers) + palm * 0.1) }
-        pose[hand] = .init(wrist: local(pad.center + pad.out * ((high ? 0.028 : 0.034) + above)) - fingers * 0.10, fingers: fingers, palm: palm,
-                           elbow: [hand.sign, high ? 0.5 : -0.3, -0.3], curl: SIMD8(0.1, 0.05, 0.05, 0.05, 0.05, 0, 0, 0), thumb: 0.7)
+        let toward = across.inverse.act(high ? V3(0.4, -0.4, -1) : V3(1, -0.35, 0)), fingers = simd_normalize(toward - palm * simd_dot(toward, palm))
+        pose[hand] = .init(wrist: local(pad.center + pad.out * 0.028 + way(place, above)) - fingers * (above > 0 ? 0.18 : 0.10), fingers: fingers, palm: palm,
+                           elbow: [hand.sign, 0.5, -0.3], curl: SIMD8(0.1, 0.05, 0.05, 0.05, 0.05, 0, 0, 0), thumb: 0.7)
         return pose
     }
 
@@ -567,41 +580,44 @@ enum CPRStories {
         for (index, place) in [(1, P.Pad.collarbone), (2, .side)] {
             let pad = P.pad(place)
             stage.props[index].place = .scene(pad.center, pad.turn)
+            stage.props[index].bend = pad.bend
         }
     }
 
     static let pads: SceneStory = {
         var first = crew(P.released, secondKneels)
         first.people[0].bareChest = true
+        first.people[0].pose = P.patient(apart: true)
         first.focus = shot(.adultPads, [-0.02, 0.38, 0.06], 0.74, yaw: 1.30, up: 0.45)
         /// The pad is between the hand and the skin during the whole way.
-        func hold(_ stage: inout SceneStage, _ index: Int, _ place: P.Pad, _ above: Float, ready: Bool = false) {
-            let pad = P.pad(place)
-            stage.people[2].pose = second(stick(place, above: above, ready: ready))
-            stage.props[index].place = .scene(pad.center + pad.out * above, pad.turn)
-            stage.point = pad.center + pad.out * above
+        func hold(_ stage: inout SceneStage, _ index: Int, _ place: P.Pad, _ above: Float) {
+            let pad = P.pad(place), center = pad.center + way(place, above)
+            stage.people[2].pose = second(stick(place, above: above))
+            stage.props[index].place = .scene(center, pad.turn)
+            stage.props[index].bend = above > 0 ? .zero : pad.bend
+            stage.point = center
         }
-        var story = SceneStory("The chest is bare. One helper continues CPR.", hold: 0.4, first)
+        var story = SceneStory("Bare the chest: remove or cut the clothes. Dry it if it is wet. One helper continues CPR.", hold: 0.4, first)
         story.go(1.09, cycle: P.compressions(2)) {
             $0.people[2].pose = second(take(1, .left))
             $0.point = $0.props[1].transform([]).center
             $0.focus = device(.adultPads, yaw: 1.25)
         }
-        story.go(2.18, hold: 0.5, "Take the first pad. Look at the picture on it.", cycle: P.compressions(4)) {
+        story.go(3.27, hold: 0.5, "Take the first pad and remove the backing. Look at the picture on it.", cycle: P.compressions(6)) {
             hold(&$0, 1, .collarbone, 0.13)
             $0.focus = shot(.adultPads, P.chest + [-0.12, 0.24, 0.02], 0.60, yaw: 1.55, up: 0.32)
         }
-        story.go(1.64, hold: 0.6, "Stick it below the right collarbone.", cycle: P.compressions(3)) { hold(&$0, 1, .collarbone, 0) }
+        story.go(1.64, hold: 1.1, "Stick it below the right collarbone of the person.", cycle: P.compressions(3)) { hold(&$0, 1, .collarbone, 0) }
         story.go(1.64, cycle: P.compressions(3)) {
             $0.people[2].pose = second(take(2, .right))
             $0.point = $0.props[2].transform([]).center
             $0.focus = device(.adultPads, yaw: 0.80)
         }
-        story.go(2.18, hold: 0.2, "Take the second pad.", cycle: P.compressions(4)) {
-            hold(&$0, 2, .side, 0.26, ready: true)
+        story.go(2.18, hold: 0.2, "Take the second pad and remove the backing.", cycle: P.compressions(4)) {
+            hold(&$0, 2, .side, 0.26)
             $0.focus = shot(.adultPads, P.chest + [-0.08, 0.26, 0.06], 0.62, yaw: -0.30, up: 0.42)
         }
-        story.go(2.18, hold: 0.6, "Stick it on the left side below the armpit.", cycle: P.compressions(4)) { hold(&$0, 2, .side, 0) }
+        story.go(2.18, hold: 1.5, "Stick it on the left side of the person, directly below the armpit.", cycle: P.compressions(4)) { hold(&$0, 2, .side, 0) }
         story.go(3.27, "Continue compressions until the device tells you not to touch the person.", cycle: P.compressions(6)) {
             $0.people[2].pose = second(secondKneels)
             $0.point = P.chest
@@ -638,6 +654,7 @@ enum CPRStories {
     private static func ready(_ helper: BodyPose, _ other: BodyPose) -> SceneStage {
         var stage = crew(helper, other)
         stage.people[0].bareChest = true
+        stage.people[0].pose = P.patient(apart: true)
         pads(&stage)
         return stage
     }
@@ -646,27 +663,29 @@ enum CPRStories {
         var looks = secondAway
         looks.head = P.yaw(-0.5) * P.tilt(0.3)
         var story = SceneStory("Continue compressions until the device tells you not to touch the person.", hold: 0.3, { var first = ready(P.released, secondKneels); first.focus = team(.adultClear); return first }())
-        story.go(0.9, hold: 2, "Take the hands away. Nobody touches the person.") {
+        story.go(0.9, hold: 4.2, "Take the hands away. Nobody touches the person while the device checks the heart rhythm.") {
             $0.people[1].pose = away
             $0.people[1].expression = .speech
             $0.people[2].pose = second(secondAway)
-            $0.focus = shot(.adultClear, [-0.06, 0.50, 0.06], 0.94, yaw: -0.52, up: 0.36)
+            // From above and from the feet, the reader sees the space between the patient and both helpers.
+            $0.focus = shot(.adultClear, [-0.14, 0.44, -0.08], 1.05, yaw: -1.2, up: 0.72)
         }
-        story.go(1, hold: 2, "Check again that nobody touches the person.") {
+        story.go(1, hold: 4.1, "If a shock is needed, tell everybody to stand back. Check that nobody touches the person.") {
             $0.people[2].pose = second(looks)
             $0.people[1].expression = .attention
             $0.people[2].expression = .speech
         }
-        story.go(1.4, hold: 1.2, "Press the button if the device tells you to.") {
-            $0.people[2].pose = second(shocks)
-            $0.people[2].expression = .attention
-            $0.point = shock
-            $0.focus = shot(.adultClear, device + [0.24, 0.55, -0.10], 0.98, yaw: 0.45, up: 0.42)
-        }
-        story.go(2.3, "Some devices give the shock without a button.") {
+        // The automatic device comes before the button, so that the scene does not look like two shocks in a row.
+        story.go(1.4, hold: 2.8, "Some devices have no shock button. They give the shock by themselves.") {
             $0.people[2].pose = second(secondAway)
-            $0.point = P.chest
-            $0.focus = shot(.adultClear, [-0.06, 0.50, 0.06], 0.94, yaw: -0.52, up: 0.36)
+            $0.people[2].expression = .attention
+            $0.point = device + [0, 0.075, 0]
+            $0.focus = shot(.adultClear, [-0.20, 0.44, -0.04], 1.03, yaw: -0.1, up: 0.70)
+        }
+        story.go(1.4, hold: 1.2, "Press the shock button if the device tells you to.") {
+            $0.people[2].pose = second(shocks)
+            $0.point = shock
+            $0.focus = shot(.adultClear, device + [0.34, 0.46, -0.36], 1.02, yaw: 1.0, up: 0.66)
         }
         story.mirror = true
         return story
@@ -681,7 +700,7 @@ enum CPRStories {
             $0.focus = team(.adultResume)
         }
         story.go(2.18, "Start compressions again at once.", cycle: P.compressions(4))
-        story.go(4.36, "Continue the compressions. The pads stay on.", cycle: P.compressions(8))
+        story.go(5.45, "Continue compressions until the next instruction of the device. The pads stay on.", cycle: P.compressions(10))
         story.mirror = true
         return story
     }()
@@ -689,14 +708,14 @@ enum CPRStories {
     static let until: SceneStory = {
         var watches = P.kneel(P.chest.x, knees: -0.50, back: 0.26, lean: 0.10)
         watches.head = P.yaw(-0.35) * P.tilt(0.6)
-        var moves = P.patient()
+        var moves = P.patient(apart: true)
         moves.right = .init(wrist: [0.18, 0.34, 0.20], fingers: [-0.4, 0.6, -0.7], palm: [-0.6, -0.3, 0.2], elbow: [0.6, -0.2, 0.7], curl: SIMD8(0.2, 0.4, 0.45, 0.5, 0.5, 0, 0, 0))
         moves.head = P.lying * P.yaw(0.35)
         moves.rightFoot = .init(ankle: [1.02, 0.09, 0.15], turn: simd_quatf(angle: 0.7, axis: [0, 0, -1]) * P.lying, knee: [0, 1, 0.1])
         var first = ready(P.released, secondKneels)
         first.focus = team(.adultUntil)
         var story = SceneStory("Follow the device and the operator.", hold: 0.4, first)
-        story.go(5.45, hold: 0.3, "Continue CPR until professionals take over.", cycle: P.compressions(10))
+        story.go(5.45, hold: 0.7, "Continue CPR until professionals take over or tell you to stop, or you are exhausted.", cycle: P.compressions(10))
         story.go(1.6, hold: 2.4, "Stop if the person moves on purpose, speaks or opens the eyes.") {
             $0.people[1].pose = watches
             $0.people[1].expression = .attention
@@ -705,7 +724,7 @@ enum CPRStories {
             $0.people[0].expression = .calm
             $0.focus = shot(.adultUntil, [0.0, 0.46, 0.0], 0.84, yaw: -0.80, up: 0.50)
         }
-        story.go(5, "Stop also if the breathing is normal.", cycle: .init { stage, part in
+        story.go(5, "Stop also if the breathing is normal. Leave the pads on and watch the breathing.", cycle: .init { stage, part in
             stage.people[0].breath = 0.5 - 0.5 * cos(2 * .pi * 1.5 * part)
         }) { $0.people[0].breath = 1 }
         story.mirror = true

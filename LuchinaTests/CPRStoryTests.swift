@@ -81,7 +81,8 @@ import Testing
         let poses = try #require(scene.keyPoses())
         for step in steps {
             let figures = people(scene, poses[step].position), patient = figures[0].joints, helper = figures[1].joints
-            #expect(simd_distance(patient.point("head", CPRPoses.mouth), helper.point("head", CPRPoses.mouth)) < 0.008, "\(step)")
+            // The lips of the helper go around the mouth, so its middle is about 10 mm lower.
+            #expect(simd_distance(patient.point("head", CPRPoses.mouth), helper.point("head", CPRPoses.mouth)) < 0.012, "\(step)")
             let nose = patient.point("head", CPRPoses.nose)
             // The story shows the mirror image, so the left hand is on the forehead.
             let thumb = CPRPoses.tip(helper, "finger1", .left) - nose, index = CPRPoses.tip(helper, "finger2", .left) - nose
@@ -226,6 +227,22 @@ import Testing
         #expect(simd_distance(pads[1], joints.position("upperarm01_L")) < simd_distance(pads[1], joints.position("upperarm01_R")))
         let head = joints.position("head")
         #expect(simd_distance(pads[0], head) < simd_distance(pads[1], head))
+        // The left pad is below the armpit and in the middle between the front and the back of the chest.
+        let armpit = joints.position("upperarm01_L")
+        #expect(abs(pads[1].y - armpit.y) < 0.03 && simd_distance(pads[1], armpit) < 0.22, "\(pads[1] - armpit)")
+    }
+
+    /// A caption can only repeat a number that the guide has with its source. A translation cannot change it.
+    @Test(arguments: scenes) func theNumbersInTheCaptionsComeFromTheGuide(_ scene: VisualScene) throws {
+        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles["cpr-adult"]), id: "cpr-adult")
+        let sourced = Set(guide.values.values.map { Int($0.amount) })
+        for caption in try #require(scene.keyPoses()).map(\.caption) {
+            func numbers(_ language: AppLanguage) -> [Int] {
+                AppLocale(language: language, region: "GE").text(caption, table: "Visualizations").split { !$0.isASCII || !$0.isNumber }.compactMap { Int($0) }.sorted()
+            }
+            #expect(sourced.isSuperset(of: numbers(.english)), "\(caption)")
+            for language in AppLanguage.allCases { #expect(numbers(language) == numbers(.english), "\(language) \(caption)") }
+        }
     }
 
     @Test func nobodyTouchesThePatientWhenTheDeviceGivesTheShock() throws {

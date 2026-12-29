@@ -66,6 +66,28 @@ extension SceneDrawing {
             let place = prop.transform(people.map(\.joints))
             placed(place.turn, at: place.center) { $0.prop(prop) }
         }
+        if let device = stage.props.first(where: { $0.kind == .defibrillator })?.transform([]).center, let patient = people.first?.joints.position("root") {
+            let side: Float = patient.x < device.x ? -1 : 1
+            for (index, pad) in stage.props.filter({ $0.kind == .pad }).enumerated() {
+                cable(from: pad.transform(people.map(\.joints)), to: device + [0.118 * side, 0.03, -0.05 + 0.03 * Float(index)],
+                      side: side, floor: stage.ground.center.y)
+            }
+        }
+    }
+
+    /// The cable of a pad goes up from its connector, over the shoulder of the patient and along the floor to the side of the device.
+    private mutating func cable(from pad: (center: V3, turn: simd_quatf), to end: V3, side: Float, floor: Float) {
+        let start = pad.center + pad.turn.act([0, 0.004, 0.045]), length = simd_distance(start, end)
+        let up = start + pad.turn.act([0, 0, 0.2 * length]) + [0, 0.32 * length, 0], low = end + [0.3 * length * side, 0, 0]
+        var last = start
+        for step in 1 ... 14 {
+            let t = Float(step) / 14, u = 1 - t
+            var next = start * (u * u * u) + up * (3 * u * u * t)
+            next += low * (3 * u * t * t) + end * (t * t * t)
+            next.y = max(next.y, floor + 0.004)
+            rod(last, next, radius: 0.0028, .graphite)
+            last = next
+        }
     }
 
     /// Soft footprints under the trunk and the legs. They fade when a part of the body leaves the floor.
@@ -86,7 +108,7 @@ extension SceneDrawing {
         switch prop.kind {
         case .phone: phoneProp(lit: prop.open)
         case .defibrillator: defibrillatorProp(open: prop.open)
-        case .pad: padProp()
+        case .pad: padProp(bend: prop.bend)
         }
     }
 
@@ -115,12 +137,32 @@ extension SceneDrawing {
 
     /// An electrode with its cable connector. The adhesive side faces negative Y.
     /// The picture shows a chest from the front with both places. The head is toward positive Z.
-    private mutating func padProp() {
-        box([0, 0.0015, 0], [0.082, 0.003, 0.112], .porcelain, radius: 0.0012)
-        cylinder([0, 0.0036, 0.036], radius: 0.009, height: 0.0014, .slate)
-        box([0, 0.0036, -0.006], [0.046, 0.0014, 0.062], .slate, radius: 0.0006)
-        box([0.012, 0.0050, 0.012], [0.013, 0.0014, 0.018], .amber, radius: 0.0006)
-        box([-0.018, 0.0050, -0.014], [0.013, 0.0014, 0.018], .amber, radius: 0.0006)
+    /// Small flat parts follow the skin, so a pad on the round side of the chest has no free edge.
+    private mutating func padProp(bend: SIMD2<Float>) {
+        /// The place of a point of the flat pad after the bend.
+        func place(_ x: Float, _ z: Float) -> (turn: simd_quatf, center: V3) {
+            func arc(_ along: Float, _ bend: Float) -> (Float, Float) {
+                abs(bend) < 0.01 ? (along, 0) : (sin(along * bend) / bend, (cos(along * bend) - 1) / bend)
+            }
+            let (across, low) = arc(x, bend.x), (along, down) = arc(z, bend.y)
+            return (simd_quatf(angle: z * bend.y, axis: [1, 0, 0]) * simd_quatf(angle: -x * bend.x, axis: [0, 0, 1]), [across, low + down, along])
+        }
+        func sheet(_ center: SIMD2<Float>, _ size: SIMD2<Float>, _ parts: SIMD2<Int>, height: Float, _ tint: SceneTint) {
+            let part = size / SIMD2<Float>(parts)
+            for column in 0 ..< parts.x {
+                for row in 0 ..< parts.y {
+                    let at = center - size / 2 + part * (SIMD2(Float(column), Float(row)) + 0.5), (turn, middle) = place(at.x, at.y)
+                    // The overlap closes the gaps between the parts on the outer side of the bend.
+                    placed(turn, at: middle) { $0.box([0, height, 0], [part.x + 0.0008, 0.0016, part.y + 0.0008], tint) }
+                }
+            }
+        }
+        sheet([0, 0], [0.082, 0.112], [6, 4], height: 0.0014, .porcelain)
+        sheet([0, -0.006], [0.046, 0.062], [3, 2], height: 0.0026, .slate)
+        let (turn, middle) = place(0, 0.036)
+        placed(turn, at: middle) { $0.cylinder([0, 0.0026, 0], radius: 0.009, height: 0.0016, .slate) }
+        sheet([0.012, 0.012], [0.013, 0.018], [1, 1], height: 0.0036, .amber)
+        sheet([-0.018, -0.014], [0.013, 0.018], [1, 1], height: 0.0036, .amber)
     }
 }
 
@@ -150,6 +192,8 @@ struct SceneProp {
 
     /// From 0 to 1. It opens the lid of the defibrillator or lights the screen of the phone.
     var open: Float = 0
+    /// The curvature of a pad across and along, in 1/m. A pad is flat before it is on the skin.
+    var bend: SIMD2<Float> = .zero
 
     func transform(_ joints: [BodyJoints]) -> (center: V3, turn: simd_quatf) {
         switch place {
@@ -206,6 +250,7 @@ struct SceneStage {
         }
         for index in a.props.indices {
             stage.props[index].open = simd_mix(a.props[index].open, b.props[index].open, t)
+            stage.props[index].bend = simd_mix(a.props[index].bend, b.props[index].bend, SIMD2(repeating: t))
             switch (a.props[index].place, b.props[index].place) {
             case let (.lid(from, across), .lid(to, _)):
                 stage.props[index].place = .lid(simd_mix(from, to, V3(repeating: t)), across)
