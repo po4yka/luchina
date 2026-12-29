@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 194 movement storyboards in 86 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 192 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 194 movement storyboards in 86 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 192 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). The studies are in the gallery and not in the guide player.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -11,7 +11,7 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 194 mo
 
 ### Additional storyboards
 
-| Family | New steps | All steps | Linked models | Available in Debug |
+| Family | New steps | All steps | Linked models | Available in the gallery |
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 | 43 |
 | Body position and movement | 27 | 89 | 88 | 88 |
@@ -39,11 +39,11 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 - **motion** gives the sequence of changes. Separate alternatives must stay separate.
 - **check** says what to inspect and which result the model must leave open.
 - **content** identifies the source. Review the whole sequence when it changes.
-- **scene** identifies the Debug model for that step. A null value means that the step has no model.
+- **scene** identifies the model for that step. A null value means that the step has no model.
 
 ## Inspect a model
 
-Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Care, search and personal safety**, **Snow, water and natural hazards**, **Home, camp and roadside**, **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
+Open **Now → Tools → 3D examples**. Select **Care, search and personal safety**, **Snow, water and natural hazards**, **Home, camp and roadside**, **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
 
 ### Movement studies
 
@@ -96,7 +96,7 @@ Comparison on 2026-12-27 for the UK only. These checks do not give medical appro
 On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury. The studies stay in Debug for review.
 
 - Compare the adult models with the Resuscitation Council UK (RCUK) guidance for [adult life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) and [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). See also the St John Ambulance examples for [an adult](https://www.sja.org.uk/first-aid-advice/recovery-position/) and [a baby](https://www.sja.org.uk/first-aid-advice/baby-recovery-position/). Check limb supports and loose items against NHS guidance for [a leg](https://www.nhs.uk/conditions/broken-leg/) and [an arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/).
-- The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details need a decision before release. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers. Keep both studies in Debug until the owner compares the sources, audience, region and model with the checks from two model vendors.
+- The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details differ between official sources, and the cards keep RCUK. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers.
 
 ### Working together
 
@@ -304,7 +304,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 
 #### Source checks for the hand studies
 
-Check the complete step, its sources and the applicable region before approval. The models show parts of actions. The video has a common playback time for comparison.
+Check the complete step, its sources and the applicable region before the merge. The models show parts of actions. The video has a common playback time for comparison.
 
 - **Objects.** Check the door contact against [Fire Kills](https://firekills.campaign.gov.uk/escape/). Check the closed can and the label against [FDA guidance for floods](https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods). Compare the drops with the [CDC example for infant formula](https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html). The model cannot tell if a bottle is safe.
 - **Skin and dressings.** Compare the examples with NHS guidance on [stings](https://www.nhs.uk/conditions/insect-bites-and-stings/), [bites](https://www.nhs.uk/conditions/animal-and-human-bites/), [burns](https://www.nhs.uk/conditions/burns-and-scalds/) and [chemical exposure](https://www.nhs.uk/conditions/acid-and-chemical-burns/). Review the complete response to a bite against [WHO guidance on rabies](https://www.who.int/news-room/fact-sheets/detail/rabies).
@@ -337,4 +337,4 @@ For the 29 hand studies, start with the [bone lengths, nail orientation, pinch g
 | [Contact and clearance](../../../Luchina/Features/Visualizations/ProtectionHandStudies.swift) | [Lip, eye, ring and the second hand](../../../LuchinaTests/WorkingHandTests.swift) |
 | [Washing, drying and laundry](../../../Luchina/Features/Visualizations/WashHandStudies.swift) | [Opposite palms, wrist, water, gel and separate loads](../../../LuchinaTests/WashHandStudyTests.swift) |
 
-Run `python3 scripts/verify-guide-scenes.py` to check coverage and source links. [StudyTests](../../../LuchinaTests/StudyTests.swift) checks geometry at contact and between poses. Inspect each contact from two angles, including still positions with Reduce Motion. Check the age group, support, direction, timing and alternatives against the source. Record the [guide decision](../../GUIDES.md#approval-gate) and a separate decision for the model. Apply the [medical review](../../SPECIFICATION.md#medical-content-review) where required.
+Run `python3 scripts/verify-guide-scenes.py` to check coverage and source links. [StudyTests](../../../LuchinaTests/StudyTests.swift) checks geometry at contact and between poses. Inspect each contact from two angles, including still positions with Reduce Motion. Check the age group, support, direction, timing and alternatives against the source. Record the [guide review](../../GUIDES.md#publication-check) and the review of the model. Apply the [medical review](../../SPECIFICATION.md#medical-content-review) where required.

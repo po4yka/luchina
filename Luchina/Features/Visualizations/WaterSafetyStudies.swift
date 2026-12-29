@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -199,4 +198,3 @@ extension SceneDrawing {
         box(guide, [0.166, 0.126, 0.149], .graphite, radius: 0.041)
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -20,7 +19,7 @@ import Testing
             let parts = scene.drawing(at: Float(i) / 64).parts
             #expect(feet(parts) == initial)
             let arms = parts.filter { $0.shape == .turned(.forearm) && $0.tint == .skin }
-            #expect(arms.count == 2 && arms.allSatisfy { abs($0.size.y - 0.411) < 0.0001 })
+            #expect(arms.count == 2 && arms.allSatisfy { abs($0.size.y - AdultFigure.forearm - 0.041) < 0.0001 })
         }
     }
 
@@ -169,4 +168,3 @@ import Testing
         }
     }
 }
-#endif

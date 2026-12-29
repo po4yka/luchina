@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -16,7 +15,7 @@ struct RiverBody {
     }
 
     func at(_ x: Float, _ y: Float, _ z: Float) -> V3 { hip + frame.act([x, y, z]) }
-    func shoulder(_ side: Float) -> V3 { at(side * 0.293, 0.64, 0) }
+    func shoulder(_ side: Float) -> V3 { at(side * AdultFigure.shoulder, 0.64, 0) }
 }
 
 extension SceneDrawing {
@@ -33,8 +32,7 @@ extension SceneDrawing {
         let shoulder = model.shoulder(side)
         let delta = target - shoulder
         let wrist = shoulder + simd_normalize(delta) * min(0.784, simd_length(delta))
-        let elbow = recoveryElbow(shoulder, wrist, bend ?? model.frame.act([side * 0.62, -0.52, -1]))
-        recoveryArmLinks(shoulder, elbow, wrist, model.shirt)
+        recoveryArm(shoulder, wrist, pole: bend ?? model.frame.act([side * 0.62, -0.52, -1]), model.shirt)
         let axis = simd_normalize(direction)
         let normal = simd_normalize(palm - axis * simd_dot(axis, palm))
         fingers(wrist: wrist, forward: axis, palm: normal, side: side, flex: flex)
@@ -152,4 +150,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif

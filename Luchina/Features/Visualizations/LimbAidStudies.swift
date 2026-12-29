@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -141,4 +140,3 @@ private extension SceneDrawing {
         contact([center.x, center.y, 0], width: 0.19, depth: 0.237, strength: press * 0.4)
     }
 }
-#endif

@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 @Suite struct WaterGuideTests {
-    private static let all = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    private static let all = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
     private static let publicOnly = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 
     @Test(arguments: [AppLanguage.russian, .english])

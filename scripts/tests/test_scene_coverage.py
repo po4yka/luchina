@@ -43,13 +43,13 @@ class SceneCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Lost 1"):
             self.report(after)
         report = self.output.getvalue()
-        self.assertIn("| Debug | 1 | 1 | 0 |", report)
+        self.assertIn("| Study | 1 | 1 | 0 |", report)
         self.assertIn("`paperBag` (removed)", report)
         self.assertIn("`secondModel` (available)", report)
 
     def test_a_split_preserves_the_same_debug_study_only_at_the_reviewed_destination(self):
-        old = ("Debug", "fell-through-ice", "iceLip")
-        new = ("Debug", "ice-self-rescue", "iceLip")
+        old = ("Study", "fell-through-ice", "iceLip")
+        new = ("Study", "ice-self-rescue", "iceLip")
         before = {old: (7, "available")}
         after = {new: (2, "available")}
         report = self.report(after, before)
@@ -57,8 +57,8 @@ class SceneCoverageTests(unittest.TestCase):
         self.assertIn("`fell-through-ice/7` → `ice-self-rescue/2` · `iceLip`", report)
         self.assertNotIn("New (", report)
         for invalid in [{}, {new: (1, "available")}, {new: (2, "source changed")},
-                        {("Debug", "other", "iceLip"): (2, "available")},
-                        {("Debug", "ice-self-rescue", "iceRoll"): (2, "available")},
+                        {("Study", "other", "iceLip"): (2, "available")},
+                        {("Study", "ice-self-rescue", "iceRoll"): (2, "available")},
                         {("Public", "ice-self-rescue", "iceLip"): (2, "available")}]:
             with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
                 self.report(invalid, before)
@@ -95,7 +95,7 @@ class SceneCoverageTests(unittest.TestCase):
         with (mock.patch.dict(verifier["main"].__globals__, read_people=lambda: (boards, studies)),
               mock.patch("sys.argv", ["verify-guide-scenes.py", "after-assault"]), redirect_stdout(self.output)):
             verifier["main"]()
-        self.assertNotIn("Debug study: paperBag", self.output.getvalue())
+        self.assertNotIn("gallery study: paperBag", self.output.getvalue())
         self.assertIn("paperBag", self.output.getvalue())
 
     def test_only_a_withdrawal_of_the_bundled_version_exempts_a_loss(self):
@@ -115,4 +115,4 @@ class SceneCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Lost 3"):
             self.report(coverage(self.root, {"paperBag": self.study}))
         self.assertIn("| Public | 6 | 3 | 3 |", self.output.getvalue())
-        self.assertIn("| Debug | 1 | 1 | 0 |", self.output.getvalue())
+        self.assertIn("| Study | 1 | 1 | 0 |", self.output.getvalue())

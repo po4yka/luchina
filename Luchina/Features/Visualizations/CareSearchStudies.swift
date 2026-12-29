@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -123,7 +122,7 @@ extension SceneDrawing {
         func point(_ p: V3) -> V3 { head + pitch.act(p) }
         face(at: head, look: pitch, tiedHair: false, customExpression: true, onePiece: true)
         rod([0, 0.009, -0.126], [0, 0.27, -0.031], radius: 0.081, .skin)
-        turned([0, -0.055, -0.13], [0.631, 0.39, 0.419], .jacket, .teal)
+        turned([0, -0.055, -0.13], [AdultFigure.jacket, 0.39, 0.419], .jacket, .teal)
         contact([0, -0.25, -0.13], width: 0.68, depth: 0.45)
         for f: Float in [-1, 1] {
             ball(point([0.055 * f, 0.008, 0.158]), [0.029, 0.019, 0.015], .ink, rotation: pitch)
@@ -143,12 +142,12 @@ extension SceneDrawing {
         let hand = HandAction.pinch(gap: 0.046, open: opening)
         workingHand(at: pads, hand, rotation: frame, side: -1, scale: 0.204, sleeve: false)
         let wrist = pads + frame.act(WorkingHand(hand, side: -1, scale: 0.204).base + [0.59 * 0.204, 0, 0])
-        let shoulder = V3(0.291, 0.02, -0.13)
-        recoveryArmLinks(shoulder, recoveryElbow(shoulder, wrist, [0, -1, 0.3]), wrist, .teal)
+        let shoulder = V3(AdultFigure.shoulder, 0.02, -0.13)
+        recoveryArmLinks(shoulder, recoveryElbow(shoulder, wrist, [0.2, -1, 0.2]), wrist, .teal)
         // Cover the end of the forearm where the wrist bends.
         ball(wrist, [0.114, 0.114, 0.114], .skin)
         // The other sleeve is cut, as on the trainers.
-        turned([-0.289, 0, -0.13], [0.147, 0.18, 0.211], .knuckle, .teal)
+        turned([-AdultFigure.shoulder, 0, -0.13], [0.147, 0.18, 0.211], .knuckle, .teal)
     }
 
     mutating func noseInterval(_ t: Float, alternate: Bool) {
@@ -307,7 +306,7 @@ extension SceneDrawing {
         face(at: head, look: pose * simd_quatf(angle: alternate ? -0.226 : 0, axis: careRight), tiedHair: false)
         rod(hip - careRight * 0.686, head, radius: 0.083, .skin)
         for f: Float in [-1, 1] {
-            let shoulder = hip - careRight * 0.636 + right * f * 0.293
+            let shoulder = hip - careRight * 0.636 + right * f * AdultFigure.shoulder
             let wrist: V3
             let pole: V3
             let hand: V3
@@ -320,8 +319,7 @@ extension SceneDrawing {
                 pole = [0, 0, -f]
                 hand = [1, 0, 0]
             }
-            let elbow = recoveryElbow(shoulder, wrist, pole)
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            recoveryArm(shoulder, wrist, pole: pole, .teal)
             recoveryHands(wrist, simd_normalize(hand), -careUp, f)
             let leg = hip + right * f * 0.146
             let bend = alternate && f > 0
@@ -609,8 +607,8 @@ extension SceneDrawing {
             let leg = adult + [f * 0.14, 0, 0]
             recoveryLeg(leg, leg - careUp * 0.562, leg - careUp * 1.099)
             box(leg + [0, -1.127, 0.051], [0.199, 0.158, 0.339], .rubber, radius: 0.061)
-            let shoulder = adult + [f * 0.293, 0.63, 0]
-            let elbow = shoulder + [f * 0.107, -0.401, 0]
+            let shoulder = adult + [f * AdultFigure.shoulder, 0.63, 0]
+            let elbow = shoulder + [f * 0.107, -0.344, 0]
             let hand = elbow + [0, -0.369, 0.021]
             recoveryArmLinks(shoulder, elbow, hand, .teal)
             recoveryHands(hand, -careUp, -careRight * f, f)
@@ -947,4 +945,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif
