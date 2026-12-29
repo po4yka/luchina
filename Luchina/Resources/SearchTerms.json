@@ -423,7 +423,7 @@
    "terms": "Amoklauf Schießerei Schüsse Schütze Waffe Messer Terror fliehen verstecken Messerstich Stichwunde niedergestochen"
   },
   "en": {
-   "names": "shooting shooter gunman stabbing terrorist knife",
+   "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
    "terms": "stab stabbed"
   },
   "es": {
@@ -1867,7 +1867,10 @@
  },
  "difficulty-breathing": {
   "en": {
-   "names": "shortness of breath"
+   "names": "shortnessofbreath",
+   "exact": [
+    "shortness of breath"
+   ]
   },
   "ru": {
    "names": "одышка"
@@ -1879,10 +1882,18 @@
    "names": "essoufflement"
   },
   "es": {
-   "names": "falta de aire"
+   "names": "faltadeaire",
+   "exact": [
+    "falta de aire"
+   ],
+   "terms": "falta aire"
   },
   "it": {
-   "names": "fiato corto"
+   "names": "fiatocorto",
+   "exact": [
+    "fiato corto"
+   ],
+   "terms": "fiato corto"
   },
   "pl": {
    "names": "duszność"
@@ -2149,7 +2160,11 @@
    "names": "objeto clavado"
   },
   "it": {
-   "names": "oggetto nella ferita"
+   "names": "oggettonellaferita",
+   "exact": [
+    "oggetto nella ferita"
+   ],
+   "terms": "oggetto nella ferita"
   },
   "pl": {
    "names": "ciało obce w ranie"
@@ -2395,19 +2410,33 @@
  },
  "fainting": {
   "en": {
-   "names": "feeling faint"
+   "names": "feelingfaint",
+   "exact": [
+    "feeling faint"
+   ]
   },
   "ru": {
-   "names": "предобморочное состояние"
+   "names": "предобморочноесостояние",
+   "exact": [
+    "предобморочное состояние"
+   ]
   },
   "de": {
    "names": "Kreislaufschwäche"
   },
   "fr": {
-   "names": "malaise vagal"
+   "names": "malaisevagal",
+   "exact": [
+    "malaise vagal"
+   ],
+   "terms": "malaise vagal"
   },
   "es": {
-   "names": "sensación de desmayo"
+   "names": "sensacióndedesmayo",
+   "exact": [
+    "sensación de desmayo"
+   ],
+   "terms": "sensación desmayo"
   },
   "it": {
    "names": "svenimento"
@@ -2416,10 +2445,18 @@
    "names": "zasłabnięcie"
   },
   "uk": {
-   "names": "переднепритомний стан"
+   "names": "переднепритомнийстан",
+   "exact": [
+    "переднепритомний стан"
+   ],
+   "terms": "переднепритомний стан"
   },
   "ka": {
-   "names": "გულის წასვლა"
+   "names": "გულისწასვლა",
+   "exact": [
+    "გულის წასვლა"
+   ],
+   "terms": "გულის წასვლა"
   }
  },
  "febrile-seizure": {
@@ -4049,7 +4086,11 @@
    "names": "meningite"
   },
   "pl": {
-   "names": "zapalenie opon mózgowych"
+   "names": "zapalenieoponmózgowych",
+   "exact": [
+    "zapalenie opon mózgowych"
+   ],
+   "terms": "zapalenie opon mózgowych"
   },
   "uk": {
    "names": "менінгіт"
@@ -4132,31 +4173,65 @@
  },
  "minor-wound": {
   "en": {
-   "names": "small cut"
+   "names": "smallcut",
+   "exact": [
+    "small cut"
+   ]
   },
   "ru": {
-   "names": "небольшой порез"
+   "names": "небольшойпорез",
+   "exact": [
+    "небольшой порез"
+   ]
   },
   "de": {
-   "names": "kleine Schnittwunde"
+   "names": "kleineSchnittwunde",
+   "exact": [
+    "kleine Schnittwunde"
+   ],
+   "terms": "kleine Schnittwunde"
   },
   "fr": {
-   "names": "petite coupure"
+   "names": "petitecoupure",
+   "exact": [
+    "petite coupure"
+   ],
+   "terms": "petite coupure"
   },
   "es": {
-   "names": "corte pequeño"
+   "names": "cortepequeño",
+   "exact": [
+    "corte pequeño"
+   ],
+   "terms": "corte pequeño"
   },
   "it": {
-   "names": "piccolo taglio"
+   "names": "piccolotaglio",
+   "exact": [
+    "piccolo taglio"
+   ],
+   "terms": "piccolo taglio"
   },
   "pl": {
-   "names": "małe skaleczenie"
+   "names": "małeskaleczenie",
+   "exact": [
+    "małe skaleczenie"
+   ],
+   "terms": "małe skaleczenie"
   },
   "uk": {
-   "names": "невеликий поріз"
+   "names": "невеликийпоріз",
+   "exact": [
+    "невеликий поріз"
+   ],
+   "terms": "невеликий поріз"
   },
   "ka": {
-   "names": "მცირე ჭრილობა"
+   "names": "მცირეჭრილობა",
+   "exact": [
+    "მცირე ჭრილობა"
+   ],
+   "terms": "მცირე ჭრილობა"
   }
  },
  "missing-child": {
@@ -4309,8 +4384,11 @@
    "names": "gestürzt gefallen hingefallen aufstehen heruntergefallen Treppe Leiter"
   },
   "en": {
+   "names": "fall fell fallen down stairs ladder floor",
    "terms": "grandma grandpa granny fell down",
-   "names": "fall fell fallen down stairs ladder"
+   "exact": [
+    "fell"
+   ]
   },
   "es": {
    "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído",
@@ -4342,60 +4420,124 @@
  },
  "open-chest": {
   "en": {
-   "names": "open chest wound"
+   "names": "openchestwound",
+   "exact": [
+    "open chest wound"
+   ]
   },
   "ru": {
-   "names": "открытая рана груди"
+   "names": "открытаяранагруди",
+   "exact": [
+    "открытая рана груди"
+   ]
   },
   "de": {
-   "names": "offene Brustwunde"
+   "names": "offeneBrustwunde",
+   "exact": [
+    "offene Brustwunde"
+   ],
+   "terms": "offene Brustwunde"
   },
   "fr": {
-   "names": "plaie du thorax"
+   "names": "plaieduthorax",
+   "exact": [
+    "plaie du thorax"
+   ],
+   "terms": "plaie thorax"
   },
   "es": {
-   "names": "herida torácica abierta"
+   "names": "heridatorácicaabierta",
+   "exact": [
+    "herida torácica abierta"
+   ],
+   "terms": "herida torácica abierta"
   },
   "it": {
-   "names": "ferita al torace"
+   "names": "feritaaltorace",
+   "exact": [
+    "ferita al torace"
+   ],
+   "terms": "ferita torace"
   },
   "pl": {
-   "names": "otwarta rana klatki piersiowej"
+   "names": "ranaklatkipiersiowej",
+   "exact": [
+    "otwarta rana klatki piersiowej"
+   ],
+   "terms": "otwarta rana klatki piersiowej"
   },
   "uk": {
-   "names": "відкрита рана грудей"
+   "names": "відкритаранагрудей",
+   "exact": [
+    "відкрита рана грудей"
+   ],
+   "terms": "відкрита рана грудей"
   },
   "ka": {
-   "names": "გულმკერდის ღია ჭრილობა"
+   "names": "გულმკერდისღიაჭრილობა",
+   "exact": [
+    "გულმკერდის ღია ჭრილობა"
+   ],
+   "terms": "გულმკერდის ღია ჭრილობა"
   }
  },
  "opioid-overdose": {
   "en": {
-   "names": "opioid overdose"
+   "names": "opioidoverdose",
+   "exact": [
+    "opioid overdose"
+   ]
   },
   "ru": {
-   "names": "передозировка опиоидов"
+   "names": "опиоиды героин",
+   "exact": [
+    "передозировка опиоидов"
+   ]
   },
   "de": {
-   "names": "Opioidüberdosis"
+   "names": "Opioide Heroin"
   },
   "fr": {
-   "names": "surdose opioïdes"
+   "names": "opioïdes héroïne",
+   "exact": [
+    "surdose opioïdes"
+   ],
+   "terms": "surdose"
   },
   "es": {
-   "names": "sobredosis opioides"
+   "names": "opioides heroína",
+   "exact": [
+    "sobredosis opioides"
+   ],
+   "terms": "sobredosis"
   },
   "it": {
-   "names": "overdose oppioidi"
+   "names": "oppioidi eroina",
+   "exact": [
+    "overdose oppioidi"
+   ],
+   "terms": "overdose"
   },
   "pl": {
-   "names": "przedawkowanie opioidów"
+   "names": "opioidy heroina",
+   "exact": [
+    "przedawkowanie opioidów"
+   ],
+   "terms": "przedawkowanie opioidów"
   },
   "uk": {
-   "names": "передозування опіоїдів"
+   "names": "опіоїди героїн",
+   "exact": [
+    "передозування опіоїдів"
+   ],
+   "terms": "передозування опіоїдів"
   },
   "ka": {
-   "names": "ოპიოიდების ზედოზირება"
+   "names": "ოპიოიდებისზედოზირება",
+   "exact": [
+    "ოპიოიდების ზედოზირება"
+   ],
+   "terms": "ოპიოიდების ზედოზირება"
   }
  },
  "overloaded-networks": {
@@ -4800,7 +4942,7 @@
    "terms": "drank ate drunk cleaner medicine tablets chemicals"
   },
   "es": {
-   "names": "envenenamiento intoxicación veneno",
+   "names": "envenenamiento intoxicación veneno sobredosis",
    "terms": "envenenamiento intoxicación veneno tragado sobredosis pastillas lejía setas planta pila botón alcohol bebió comió tragó detergente medicamentos limpiador"
   },
   "fr": {
@@ -4824,7 +4966,7 @@
    "terms": "напился съел проглотила выпила лекарства средство"
   },
   "uk": {
-   "names": "отруєння отруївся отрута",
+   "names": "отруєння отруївся отрута передозування",
    "terms": "отруєння отрута проковтнув випив передозування таблетки відбілювач гриби рослина батарейка алкоголь випила проковтнула з'їв ліки хлорка засіб"
   }
  },
@@ -5401,7 +5543,7 @@
    "terms": "Blutung starke Blutung blutet Blut Wunde Tourniquet Verband Druckverband verblutet Verletzung Messerstich"
   },
   "en": {
-   "names": "bleeding bleed blood tourniquet stab stabbed wound",
+   "names": "bleeding bleed blood tourniquet stab stabbed wound stabwound",
    "terms": "knife"
   },
   "es": {
@@ -5425,11 +5567,11 @@
    "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
   },
   "ru": {
-   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули",
+   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
    "terms": "удар ударили ножом"
   },
   "uk": {
-   "names": "кровотеча кров джгут ножове ножова рана поранення",
+   "names": "кровотеча кров джгут ножове ножова рана поранення течекров йдекров",
    "terms": "кровотеча кров рана джгут турнікет пов'язка бинт тиснення стікає удар вдарили ножем"
   }
  },
@@ -5945,31 +6087,65 @@
  },
  "swallowed-battery-magnet": {
   "en": {
-   "names": "swallowed battery or magnet"
+   "names": "swallowedbattery swallowedmagnet",
+   "exact": [
+    "swallowed battery or magnet"
+   ]
   },
   "ru": {
-   "names": "проглотил батарейку или магнит"
+   "names": "проглотилбатарейку проглотилмагнит",
+   "exact": [
+    "проглотил батарейку или магнит"
+   ]
   },
   "de": {
-   "names": "Batterie Magnet verschluckt"
+   "names": "BatterieMagnetverschluckt",
+   "exact": [
+    "Batterie Magnet verschluckt"
+   ],
+   "terms": "Batterie Magnet verschluckt"
   },
   "fr": {
-   "names": "pile aimant avalé"
+   "names": "pileaimantavalé",
+   "exact": [
+    "pile aimant avalé"
+   ],
+   "terms": "pile aimant avalé"
   },
   "es": {
-   "names": "tragó pila imán"
+   "names": "tragópilaimán",
+   "exact": [
+    "tragó pila imán"
+   ],
+   "terms": "tragó pila imán"
   },
   "it": {
-   "names": "pila magnete ingerito"
+   "names": "pilamagneteingerito",
+   "exact": [
+    "pila magnete ingerito"
+   ],
+   "terms": "pila magnete ingerito"
   },
   "pl": {
-   "names": "połknięta bateria magnes"
+   "names": "połkniętabateriamagnes",
+   "exact": [
+    "połknięta bateria magnes"
+   ],
+   "terms": "połknięta bateria magnes"
   },
   "uk": {
-   "names": "проковтнув батарейку магніт"
+   "names": "проковтнувбатарейкумагніт",
+   "exact": [
+    "проковтнув батарейку магніт"
+   ],
+   "terms": "проковтнув батарейку магніт"
   },
   "ka": {
-   "names": "გადაყლაპა ელემენტი მაგნიტი"
+   "names": "გადაყლაპაელემენტიმაგნიტი",
+   "exact": [
+    "გადაყლაპა ელემენტი მაგნიტი"
+   ],
+   "terms": "გადაყლაპა ელემენტი მაგნიტი"
   }
  },
  "tap-water-notice": {
@@ -6403,8 +6579,11 @@
    "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
-   "terms": "побиття погрожує"
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
+   "terms": "побиття погрожує",
+   "exact": [
+    "партнер погрожує мені"
+   ]
   }
  },
  "volcanic-ash": {
