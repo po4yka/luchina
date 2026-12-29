@@ -52,6 +52,9 @@ struct Guide: Identifiable {
     let steps: [Step]
     var format = 1
     var actionFirst: Bool { format == 2 && urgency == .immediate }
+    var hasSpeechControl: Bool {
+        !discreet && (actionFirst || GuideTopics.membership[id]?.contains(.waterSafety) == true)
+    }
     var scope: String?
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
@@ -637,7 +640,7 @@ struct GuideView: View {
                     .accessibilityIdentifier("guide.waterStocks")
                 }
                 Group {
-                    if !guide.actionFirst || guide.discreet {
+                    if !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                             if guide.discreet { asksToRead = true } else { readAloud() }
                         }
@@ -767,7 +770,7 @@ struct GuideView: View {
                             .labelStyle(.iconOnly).buttonStyle(.glass)
                             .accessibilityLabel(app.text("Previous step")).accessibilityIdentifier("guide.previous")
                     }
-                    if guide.actionFirst && !guide.discreet {
+                    if guide.hasSpeechControl {
                         Button(reader.active ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
                                systemImage: reader.active ? "stop.fill" : "speaker.wave.2.fill") {
                             if reader.active { reader.stop() } else { readAloud() }

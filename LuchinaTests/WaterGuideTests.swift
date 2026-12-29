@@ -14,6 +14,7 @@ import Testing
             let guide = Guide(document, language)
             let first = try #require(guide.steps.first)
             let scope = try #require(guide.scope)
+            #expect(guide.hasSpeechControl)
             let spoken = OpenGuide(guide: guide).spoken
             #expect(guide.actionFirst ? spoken.hasSuffix(scope) : spoken.hasPrefix(scope))
             #expect(spoken.contains(first.spoken))
