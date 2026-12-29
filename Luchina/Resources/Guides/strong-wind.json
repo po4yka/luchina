@@ -135,6 +135,48 @@
           "source": "fema",
           "passage": "Page two, get to higher ground"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Mobile home",
+            "ru": "Передвижной дом"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Outside",
+            "ru": "На улице"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Driving",
+            "ru": "В машине"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Flooding",
+            "ru": "Затопление"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Before the storm",
+            "ru": "До шторма"
+          }
+        }
+      ],
+      "links": [
+        "tornado",
+        "storm-surge",
+        "dust-storm"
       ]
     },
     {
@@ -167,6 +209,9 @@
           "source": "flood",
           "passage": "Avoid Flood Waters"
         }
+      ],
+      "links": [
+        "tornado"
       ]
     },
     {
@@ -183,6 +228,10 @@
           "source": "tornado",
           "passage": "In a vehicle"
         }
+      ],
+      "links": [
+        "dust-storm",
+        "tornado"
       ]
     },
     {
@@ -199,6 +248,9 @@
           "source": "line",
           "passage": "When your vehicle may be energized, escape in a fire"
         }
+      ],
+      "links": [
+        "power-line-down"
       ]
     },
     {
@@ -259,6 +311,9 @@
           "source": "cdcstranded",
           "passage": "Never use wet electrical devices"
         }
+      ],
+      "links": [
+        "generator-safety"
       ]
     }
   ]

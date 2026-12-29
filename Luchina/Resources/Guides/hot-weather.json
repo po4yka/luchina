@@ -14,7 +14,7 @@
       "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
       "region": "001",
       "published": "2026-07-31",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "heatready": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/",
       "region": "GB",
       "published": "2026-06-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cdcheatabout": {
@@ -41,7 +41,7 @@
       "url": "https://www.cdc.gov/heat-health/about/index.html",
       "region": "US",
       "published": "2026-07-20",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "clean": {
@@ -138,6 +138,24 @@
       "unit": "minute",
       "source": "rcuk",
       "quote": "continue cooling for 15 min or until neurological symptoms resolve"
+    },
+    "fan": {
+      "amount": 35,
+      "unit": "celsius",
+      "source": "nhshot",
+      "quote": "Electric fans can help if the temperature is below 35 degrees"
+    },
+    "hot-limit": {
+      "amount": 40,
+      "unit": "celsius",
+      "source": "whoheat",
+      "quote": "Use electric fans only when temperatures are below 40˚C"
+    },
+    "us-limit": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "cdcheatabout",
+      "quote": "Use fans, but only if indoor temperatures are less than 90°F"
     }
   },
   "title": {
@@ -167,6 +185,33 @@
           "source": "petheat",
           "passage": "Vehicles and shade and water for animals"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Water and cooling",
+            "ru": "Вода и охлаждение"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Heat at home",
+            "ru": "Жара в доме"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "Baby in a pram",
+            "ru": "Ребёнок в коляске"
+          }
+        }
+      ],
+      "links": [
+        "heatstroke",
+        "wildfire-smoke"
       ]
     },
     {
@@ -215,6 +260,9 @@
           "source": "rcuk",
           "passage": "Heat stroke, end of active cooling without a core temperature"
         }
+      ],
+      "links": [
+        "heatstroke"
       ]
     },
     {
@@ -271,6 +319,10 @@
           "source": "clean",
           "passage": "Leave if power fails, the room overheats or smoke enters"
         }
+      ],
+      "links": [
+        "wildfire-smoke",
+        "heat-and-smoke"
       ]
     },
     {
@@ -287,19 +339,41 @@
     },
     {
       "text": {
-        "en": "A fan alone cannot protect you and can increase overheating in very hot air. Wet your skin and move somewhere cooler.",
-        "ru": "Вентилятор сам по себе не защитит от жары, а при очень горячем воздухе может усилить перегрев. Смочите кожу и перейдите в более прохладное место."
+        "en": "Do not rely on a fan alone. The UK NHS says fans may help below {fan} °C indoors. WHO warns against use at {hot-limit} °C or above because fans can heat the body. Follow stricter local limits. Move somewhere cooler.",
+        "ru": "Не полагайтесь только на вентилятор. По данным британской NHS, он может помочь при температуре в помещении ниже {fan} °C. ВОЗ не рекомендует использовать его при {hot-limit} °C и выше из-за риска перегрева. Соблюдайте более строгие местные ограничения. Перейдите в прохладу."
       },
       "support": [
         {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        },
+        {
           "source": "whoheat",
-          "passage": "Keep your home cool, keep your body cool"
+          "passage": "Keep your home cool"
         },
         {
           "source": "cdcheatabout",
-          "passage": "Stay cool"
+          "passage": "Stay Cool"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Do not rely on a fan alone. The UK NHS says fans may help below {fan} degrees Celsius indoors. WHO warns against use at {hot-limit} degrees Celsius or above because fans can heat the body. Follow stricter local limits. Move somewhere cooler.",
+        "ru": "Не полагайтесь только на вентилятор. По данным британской NHS, он может помочь при температуре в помещении ниже {fan} градусов Цельсия. ВОЗ не рекомендует использовать его при {hot-limit} градусов Цельсия и выше из-за риска перегрева. Соблюдайте более строгие местные ограничения. Перейдите в прохладу."
+      },
+      "regional": {
+        "US": {
+          "text": {
+            "en": "In the US, CDC advises using a fan only below {us-limit} degrees Fahrenheit indoors. A fan can increase body temperature in hotter rooms. Do not rely on a fan alone. Move to a cooler place.",
+            "ru": "В США центры CDC советуют использовать вентилятор только при температуре в комнате ниже {us-limit} градусов Фаренгейта. В более жаркой комнате вентилятор может нагревать тело. Не полагайтесь на него одного. Перейдите в прохладное место."
+          },
+          "support": [
+            {
+              "source": "cdcheatabout",
+              "passage": "When you are indoors"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {

@@ -1,5 +1,5 @@
 {
-  "content": "be723e85a87f42e1",
+  "content": "686b1ad5b401e337",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -33,6 +33,48 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "be723e85a87f42e1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "efeb59af81f8c1a5",
+      "findings": [
+        {
+          "text": "Steps 1–3 (EN/RU, floodnow, floodout): Explicitly prohibit walking, swimming or driving through any floodwater, including away from streets and underpasses. Tell users to turn back and find a dry route to higher ground.",
+          "resolution": "The prohibition now applies to all crossings and modes."
+        },
+        {
+          "text": "Step 1 (EN/RU, flash): In a steep valley or canyon, tell users to abandon belongings and climb immediately rather than trying to outrun the flood.",
+          "resolution": "The opening now prioritises climbing over belongings and travelling along the valley floor."
+        },
+        {
+          "text": "Step 2 (EN/RU, flash): Explicitly avoid all flooded bridges, even when the current does not look fast. Russian 'не выходите на мост' should also explicitly prohibit driving onto the bridge.",
+          "resolution": "The step now covers flooded bridges and all travel over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "39485f3aff232fae",
+      "findings": [
+        {
+          "text": "Scope and step 1 (floodout): Do not limit the trigger to rapidly rising water. In both languages, tell people near streams or channels to seek high ground at even a slight rise.",
+          "resolution": "Removed the rapid rise restriction from the scope and included slight rises at streams and channels."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e875662c8b577024",
       "findings": []
     }
   ],

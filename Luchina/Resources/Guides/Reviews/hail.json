@@ -1,5 +1,5 @@
 {
-  "content": "b19758cc853539f5",
+  "content": "90b4f4abb307aa6d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,6 +46,31 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "b19758cc853539f5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a5cca4e4bcfb9af2",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, hailstorm): Explicitly move away from skylights as well as windows. Otherwise people may shelter directly beneath breakable overhead glass.",
+          "resolution": "Added skylights to the glass warning."
+        },
+        {
+          "text": "Step 3 (EN/RU, hailstorm): Give concrete protection instructions once safely stopped. Turn away from windows or cover yourself with a coat or blanket to protect against breaking glass.",
+          "resolution": "The stopped-car step now specifies turning away and covering the head."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6a78d4d532151d0e",
       "findings": []
     }
   ],

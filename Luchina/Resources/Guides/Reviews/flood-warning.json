@@ -1,5 +1,5 @@
 {
-  "content": "3aa5354a827a507d",
+  "content": "1043584692e5f91c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -368,6 +368,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "3aa5354a827a507d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "296d993ad0cdff45",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, floodnow): Remove the requirement that water rise quickly. Move to higher ground immediately when water starts rising, without waiting for an evacuation order, using a safe, dry route.",
+          "resolution": "The first step no longer requires a rapid rise. It specifies a safe dry route."
+        },
+        {
+          "text": "Step 1 (EN/RU, beforewater, floodnow): Add an immediate emergency call if anyone is in danger, including when trapped by moving water.",
+          "resolution": "Added the emergency call for anyone in danger."
+        },
+        {
+          "text": "Step 4 (EN/RU, floodnow): Warn against entering rooms or basements with submerged cords or outlets to shut off utilities, even if the switch itself is dry.",
+          "resolution": "The control step now explicitly excludes rooms with submerged cords or outlets."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4bb19e0114f05589",
       "findings": []
     }
   ],

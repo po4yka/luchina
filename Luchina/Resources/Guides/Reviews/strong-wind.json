@@ -1,5 +1,5 @@
 {
-  "content": "7da9764ea96ab137",
+  "content": "52816d2a5b9ccd57",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -523,6 +523,44 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "7da9764ea96ab137",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b942d6e4f23480bc",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, nwshur2): Specify a small interior room on the lowest safe level when sheltering from hurricane winds without a flood threat. The current wording permits sheltering on an exposed upper floor.",
+          "resolution": "The first step specifies a small inner room and the lowest safe level, with a flood exclusion."
+        },
+        {
+          "text": "Step 4 (EN/RU, nwswindduring): The instruction to stop clear of trees and power lines can leave drivers in a traffic lane. Specify pulling safely off the traveled roadway before stopping. For dust storms, explicitly prohibit stopping in a traffic lane and give the alternative when pulling off is impossible.",
+          "resolution": "The driving step specifies leaving the roadway safely before stopping."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3aa5d35f1d90eef1",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (nwsroof): Both languages defer moving upward until flooding traps occupants. Tell people in flood-prone areas to move to higher ground immediately when flooding threatens.",
+          "resolution": "Moved the high-ground instruction to the start for a flood threat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "752600c48fd819c3",
       "findings": []
     }
   ],

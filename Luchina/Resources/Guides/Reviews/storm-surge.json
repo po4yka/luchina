@@ -1,5 +1,5 @@
 {
-  "content": "960e9e6ef6c17721",
+  "content": "1c9bdbad9741ee83",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -124,6 +124,44 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "960e9e6ef6c17721",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "720db3f9873f0912",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, floodnow): Do not make rising water or an evacuation order the only triggers for leaving. Tell people in flood-prone or low-lying areas to move to higher ground immediately.",
+          "resolution": "Moved early evacuation from exposed low ground before cut-off to the opening."
+        },
+        {
+          "text": "Step 4 (EN/RU, stormend): Official clearance to return does not establish that a particular building is safe. Explicitly prohibit entry if gas is smelled, floodwater surrounds the building or fire has damaged it.",
+          "resolution": "Added the CDC building, electrical and suspected gas restrictions after clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2fb4d07702266cf3",
+      "findings": [
+        {
+          "text": "Step 4 (stormend): Explicitly prohibit entering buildings still surrounded by floodwater, even after general permission to return. Both languages omit this independent restriction.",
+          "resolution": "Added the restriction for buildings surrounded by floodwater after clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb572c6ad4f69b13",
       "findings": []
     }
   ],

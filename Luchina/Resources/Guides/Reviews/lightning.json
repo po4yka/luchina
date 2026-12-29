@@ -1,5 +1,5 @@
 {
-  "content": "e5520553a6f852e6",
+  "content": "2ef82708ddb58df7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -376,6 +376,211 @@
           "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions. The revised step calls for immediate compressions if signs of life cease. Start adult compressions immediately. Only the child instruction refers to clear signs of life. Trained rescuers add breaths for adults. Otherwise continue compressions."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "fbf9117ea63c72d0",
+      "findings": [
+        {
+          "text": "Card, both, 3 low: Pets, planning and the Russian scope wording.",
+          "resolution": "No change. These do not change an action during a storm."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Thunder is the only trigger for shelter.",
+          "resolution": "Corrected. The NWS coach example sends people to shelter when bright flashes are seen."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 5 low: Strikes outside rain, other vehicles, windows, sheds, canopies and dugouts.",
+          "resolution": "No change. The step already defines what is safe and says that no place outdoors is safe."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: The emergency call and the breathing condition are not in the passages, and no check is described.",
+          "resolution": "No change. They send the reader to the CPR cards, which give the assessment; removing them would harm the reader."
+        },
+        {
+          "text": "Step 2, both, 1 high: Moving and CPR have no clear priority.",
+          "resolution": "No change. The passage says to move 'as soon as it is possible' and not to fear CPR; it gives no other order and the card keeps both."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian says that there is no electricity in the body.",
+          "resolution": "Corrected. The source says that the body 'does not store electricity'."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian says 'open the card', the English 'use'.",
+          "resolution": "No change. This is the usual wording of the app."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 3 low: Safe building qualifier, crouching, leave or avoid, lying and camp sites.",
+          "resolution": "No change. Step 1 defines safe shelter, step 3 says to keep moving and not to lie down, and it has no room."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Cave entrances and small overhangs look like shelter and are dangerous.",
+          "resolution": "Corrected. NWS, Cavers, warns about both; the sentence goes to step 4, which has room."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The reader may lose time taking off metal.",
+          "resolution": "No change. The step has the actions that lower the risk. Metal that a person wears changes nothing in them. Source: US National Weather Service."
+        },
+        {
+          "text": "Step 4, both, 2 low: Conduction and the reason to spread out are not explained.",
+          "resolution": "No change. These are explanations."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Return to land does not say to reach safety, and the Russian can mean only to approach the shore.",
+          "resolution": "Corrected. NWS says to get back to 'land and safety'."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Anchoring and getting low apply only without a cabin, the metal warning is weak and the Russian verb is narrow.",
+          "resolution": "Corrected. NWS gives anchor and low position to all who cannot get back, and says to stay away from metal surfaces in the cabin."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Large boats and forecasts.",
+          "resolution": "No change. The card does not promise full safety in a cabin, and forecasts are preparation."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The radio warning is missing.",
+          "resolution": "Corrected. NWS says 'Stay off the radio unless it is an emergency'."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A cabin that cannot be entered has no instruction; the source for this case speaks of diving.",
+          "resolution": "The boat instruction distinguishes access to a cabin from open boats. The NWS diving exception does not apply to a passenger on deck."
+        },
+        {
+          "text": "Step 6, both, 1 medium: Porches and open garages may seem to be indoors.",
+          "resolution": "Corrected. NWS says 'Stay off balconies, porches and out of open garages or car ports'."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 6 low: Plumbing, water wording, doors, 'home', cordless phones, remotes and unplugging.",
+          "resolution": "No change. The prohibitions cover the dangers, and the permissions and finer limits are details."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "57d4fae78b5fc4c2",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: 'Move with the person to a safe place as soon as you can' comes before the breathing check and CPR, and 'do not delay CPR' then conflicts with it: the card does not say whether to start CPR first or move first.",
+          "resolution": "Move only for continued danger. Start CPR without a transfer when safe. See CDC first aid and the separate strike guide."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'переберитесь с ним' suggests the injured person moves too and is unclear for an unconscious person; 'переместите его и уйдите в безопасное место' is clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: 'Do not shelter under a tree' followed by 'stay near a group of lower trees' can be read as contradictory in a forest.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Left out: crouching does not make you safer, and a valley, ravine or other low area is preferable (the source says this for camping).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Left out: cordless phones and remote controls can be used, and car ports are unsafe like open garages.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: Scope 'Для грозы на улице и дома' is unnatural Russian; 'На случай грозы на улице и дома' is meant.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "57d4fae78b5fc4c2",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 2 high: The passages do not give the order of a move to a safe place and CPR.",
+          "resolution": "The step now starts with scene safety, response and normal breathing. It no longer orders a transfer before CPR."
+        },
+        {
+          "text": "Step 2, both, 1 high: The instructions of the call handler are not named.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 2, both, 5 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "10ecd01b4c0ed232",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU, hit, ltgmyth): Explain what to do if lightning exposure continues. Move yourself and the victim to safety as soon as safely possible, without delaying CPR when already safe.",
+          "resolution": "The step now distinguishes continuing danger and tells readers not to move a person with bleeding or possible fracture."
+        },
+        {
+          "text": "Step 2 (EN/RU, hit): Explicitly include immediate rescue breaths for trained rescuers when the victim is not breathing. A generic CPR instruction can leave this lightning-specific action unclear.",
+          "resolution": "Added rescue breaths for trained helpers per CDC."
+        },
+        {
+          "text": "Step 2 (EN/RU, hit): Add an instruction to check for other injuries if the victim is breathing normally.",
+          "resolution": "Added the injury check for normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58421957ba57c2c0",
+      "findings": [
+        {
+          "text": "Step 2 (ltgmyth, hit): Both languages prohibit moving anyone with bleeding or a possible fracture even under continued lightning threat. Direct rescuers to move themselves and the victim to safety when possible.",
+          "resolution": "The instruction limits movement to escaping danger and directs the reader to the detailed strike guide."
+        },
+        {
+          "text": "Step 2 (hit, bls): Russian «вызовите помощь» does not explicitly require an emergency call. Specify calling emergency services immediately.",
+          "resolution": "Both versions specify an immediate emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "107a99dff9225e94",
+      "findings": []
     }
   ],
   "decision": null

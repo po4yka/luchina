@@ -1,5 +1,5 @@
 {
-  "content": "d74c98ad401a51e0",
+  "content": "ccaafe9724b57888",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -453,6 +453,44 @@
           "resolution": "WHO and CDC give different fan limits. The text makes no universal temperature claim and warns against relying on a fan. WHO supplies the time in a cool place. NWS La Crosse covers parked cars, pet water and shade. NHS and NWS distinguish emergency signs from rest, cooling and conditional fluids. The new wording gives immediate cooling, airway protection and emergency actions before the links. EPA covers excessive smoke and power failure. The step now gives the RCUK stopping criteria for active cooling, the AED action and abnormal rapid breathing in Russian. The emergency signs include agitation and disorientation. Remove excess clothing before wetting the skin. Seek urgent help if the person cannot drink."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b91d2b15000bb1cb",
+      "findings": [
+        {
+          "text": "Step 7, including speech (EN/RU, whoheat, cdcheatabout, nhshot): Saying fans may help below 35°C and should not be used alone leaves continued use in extreme heat ambiguous. Explicitly warn that fans can heat the body above 40°C and that stricter local limits apply, including the CDC's below-90°F (about 32°C) limit.",
+          "resolution": "Added the WHO upper limit and a separate US variant with the CDC indoor limit. The UK figure remains labelled. The speech gives units in full."
+        },
+        {
+          "text": "Step 10 (EN/RU, whoheat): Rewetting the pram cover only after it dries creates periods under the dry fabric WHO explicitly warns against. Keep the cloth damp continuously or remove it before it dries.",
+          "resolution": "The cloth must remain damp or come off before it dries."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "072e29aaf035fa2c",
+      "findings": [
+        {
+          "text": "Step 9 (whoheat, nhshot): Both languages restrict hard work but omit strenuous exercise. Advise avoiding all strenuous activity during the hottest hours.",
+          "resolution": "The hottest hours now exclude strenuous exercise and work."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "34071a10f63d0146",
+      "findings": []
     }
   ],
   "decision": null

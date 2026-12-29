@@ -125,7 +125,7 @@ import Testing
         }
     }
 
-    @Test func theAnchorDropsWithOrWithoutACabinAndOnlyTheOpenBoatNeedsACrouch() throws {
+    @Test func onlyTheOpenBoatDropsAnchorAndNeedsACrouch() throws {
         let crouching = try #require(jackets(.thunderBoat, 1).first)
         let inside = try #require(jackets(.thunderBoat, 1, true).first)
         #expect(crouching.y < inside.y - 0.21)
@@ -137,7 +137,7 @@ import Testing
             #expect(hull.center.y - hull.size.y / 2 < surface.center.y)
             #expect(hull.center.y + hull.size.y / 2 >= surface.center.y)
             let anchors = end.filter { $0.tint == .graphite && $0.center.y < -0.67 }
-            #expect(!anchors.isEmpty)
+            #expect(anchors.isEmpty == alt)
             #expect(end.contains { $0.size.x == 1.675 } == alt)
         }
     }
