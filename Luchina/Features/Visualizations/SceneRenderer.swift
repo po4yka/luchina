@@ -707,6 +707,8 @@ extension VisualScene {
     private var bodies: [SceneBody] = []
     /// The time of the living details, and the updates that move it while the example is on screen.
     private var clock: Float = 0
+    /// The current frame already has its pose, so playback does not solve each body two times.
+    private var posed = false
     private var life: EventSubscription?
     private var shadows: [ModelEntity] = []
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
@@ -779,6 +781,8 @@ extension VisualScene {
         let still = UIAccessibility.isReduceMotionEnabled
         guard !still || clock != 0 else { return }
         clock = still ? 0 : clock + min(elapsed, 0.1)
+        defer { posed = false }
+        guard still || !posed else { return }
         for (body, person) in zip(bodies, story.stage(at: progress, clock: still ? nil : clock).people) {
             body.pose(SceneDrawing.Figure(person))
         }
@@ -848,7 +852,10 @@ extension VisualScene {
             if let clock { self.clock = clock }
             let alive = self.clock == 0 ? nil : scene.story?.stage(at: time, clock: self.clock).people.map { SceneDrawing.Figure($0) }
             for (index, (body, figure)) in zip(bodies, pose.people).enumerated() {
-                if moved || progress == nil { body.pose(alive?[index] ?? figure) }
+                if moved || progress == nil {
+                    body.pose(alive?[index] ?? figure)
+                    posed = true
+                }
                 if repaint {
                     let mark: SceneTint? = highlight ? (layout.actingPeople.contains(index) ? .amber : .porcelain) : nil
                     body.paint(figure.person, mark: mark) { tint in
