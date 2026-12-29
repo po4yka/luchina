@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -285,4 +284,3 @@ extension SceneDrawing {
         ball(marker + [0, 0.213, 0], V3(repeating: 0.225), .gold)
     }
 }
-#endif

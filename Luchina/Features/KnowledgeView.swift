@@ -220,7 +220,7 @@ struct KnowledgeView: View {
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
             EmergencyCall().id(Self.start)
-            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
+            if session?.urgent == false {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")

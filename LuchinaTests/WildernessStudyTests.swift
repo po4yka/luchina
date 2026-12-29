@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -101,4 +100,3 @@ import Testing
         #expect(try height(1, alternate: false) > height(0, alternate: false) + 0.4)
     }
 }
-#endif

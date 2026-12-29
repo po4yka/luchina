@@ -108,11 +108,6 @@ struct PhrasebookView: View {
                 }
                 .accessibilityIdentifier("phrases.language")
                 if let language {
-                    if book.hidesUrgent(language) {
-                        Label(app.text("Urgent phrases in this language are hidden. Their check is not complete. For urgent help, use the Urgent button.", table: "Phrasebook"),
-                              systemImage: "eye.slash")
-                            .accessibilityIdentifier("phrases.hidden")
-                    }
                     if book.isTranslation(language, for: app.language) { UncheckedNote() }
                 }
             }

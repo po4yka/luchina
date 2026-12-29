@@ -1,352 +1,80 @@
 {
-  "content": "f3a7f46f73eb52e3",
+  "content": "fe59f7d7d8e8f46a",
   "checks": [
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "b17a866a5526bb72",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b44a5ac48c21ff02",
       "findings": [
         {
-          "text": "Step 1, both, high: In immediate danger, the card directs the reader to another card without telling them to call the emergency number and ask for the police. Reading another card or finding another device first could delay emergency help.",
-          "resolution": "Corrected. The step now says to call the emergency number in immediate danger."
+          "text": "Medium — Step 1 (EN/RU): The monitoring precaution is conditional on actual monitoring, whereas the technology safety passage advises acting on suspicion. Say to use a device the person cannot access and has never accessed, physically or remotely, if monitoring is suspected.",
+          "resolution": "Step 1 now covers suspected monitoring and rules out devices with past or present access, including remote access."
         },
         {
-          "text": "Step 1, both, medium: The warning mentions only phone searches. It omits monitoring of websites visited on phones and computers and the warning that internet history cannot be cleared completely.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 1, both, low: The source says that someone with access to the device can check visited websites. The card omits the access condition and could suggest that anyone can see the reader's searches.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 1, both, low: The source says that a friend's phone or a public computer may be safer. The unconditional instruction to use either device loses this qualification and could imply that these alternatives are always safe.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 1, ru, low: «Возьмите телефон друга или компьютер в библиотеке» can sound like an instruction to take a library computer away. «Воспользуйтесь телефоном друга или компьютером в библиотеке» expresses the intended action more clearly.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 2, both, medium: The card removes the persistent monitoring condition from checking where someone is and who they are with. An ordinary occasional check could therefore be mistaken for the controlling behaviour described in the source.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 2, both, low: The card mentions demands for immediate replies to messages but omits demands to answer calls immediately.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 2, both, medium: Important forms of digital control are missing, including reading private communications, monitoring social media, tracking location with GPS and sharing photos or videos without consent.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 3, en, low: The pronoun in 'talks you out of it' has no clear antecedent. A reader may miss that discouraging contact with friends or family and discouraging attendance at work or school are all warning signs.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 3, both, medium: The card omits being prevented from leaving the home, an important form of isolation that can occur independently of restrictions on work, study or social contact.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 4, ru, medium: «Не даёт денег» suggests that the person gives no money. The English version and the source also cover giving some money but too little to buy essentials.",
-          "resolution": "Corrected. The Russian step now says “not enough money”, as in English."
-        },
-        {
-          "text": "Step 4, ru, low: «Какие лекарства принимать и какой контрацепцией пользоваться» focuses on choosing medicines and contraception. It can obscure control over whether the reader can use them at all.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 4, ru, low: The list of decisions ends with «и», whereas the English version uses 'or'. A reader could understand that the person must control all these decisions for this to be a warning sign.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 5, both, medium: The card omits denying or minimising abuse and telling the person that they are overreacting. These behaviours can make it harder for someone to recognise abuse.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 5, ru, low: «Портит ваши вещи» means damaging or spoiling belongings, while the English version and the cited passages specifically describe destroying them.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, ru, medium: «Угрожает избить» narrows a threat to hurt someone to a threat to beat them. Threats of other forms of physical harm are covered by the English version and the source.",
-          "resolution": "Corrected. The Russian step now speaks about harm in general and about pets, as in English."
-        },
-        {
-          "text": "Step 6, both, low: The wording extends explicit threats to kill to other people and pets. The passages explicitly mention threats to kill the reader or children and threats to hurt other people or household pets.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, ru, low: «Животных» covers animals generally, whereas the English version says pets and the source specifies household pets.",
-          "resolution": "Corrected. The Russian step now speaks about harm in general and about pets, as in English."
-        },
-        {
-          "text": "Step 6, both, low: The card omits the context of threatening self-harm when upset with the reader. The source separately identifies threats of suicide, but does not describe every threat of self-harm as a sign of abuse.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, en, low: 'Follows you' can describe ordinary accompanying behaviour. The source specifies stalking or harassment, which the Russian «преследует вас» conveys more clearly.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, both, medium: The card omits threats to report the reader to authorities if they disclose physical abuse. This is a specific intimidation tactic that can deter someone from seeking help.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, high: The card directs the reader to another card without saying to get medical help as soon as possible after pressure on the neck, even if they are unsure about reporting the attack to the police. The source warns that death can occur very quickly.",
-          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
-        },
-        {
-          "text": "Step 7, both, high: The card omits that every episode of neck compression carries a risk to life and that serious or fatal injuries can occur without visible marks. A reader with no visible injury could underestimate the danger.",
-          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that complications can appear or worsen later. Worsening difficulty breathing or swallowing, weakness or confusion requires immediate medical help even after a doctor has already examined the person.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the increased risk of another attack and future killing by an abuser who has strangled the reader. This warning is particularly relevant to recognising danger in a relationship.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The description of sexual violence is limited to forced sex. It omits unwanted sexual touching, sexual pressure, coercion into unsafe sex and the warning that previous consent does not imply consent on another occasion or to another activity.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, medium: The card does not explicitly say that sex against someone's wishes is rape even when the other person is their partner. 'Forced sex' and «принуждение к сексу» could be understood as requiring overt force or threats.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, en, low: The repeated 'also' in 'Violence is also ... or forced sex, also when a partner does it' makes the sentence awkward and leaves the scope of 'it' unclear.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 9, ru, low: «Поговорить ... с линией помощи» is an unnatural combination in Russian because a person speaks to someone on the helpline. «Позвонить на линию помощи» or «поговорить со специалистом линии помощи» is clearer.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 9, ru, low: «Пока станет совсем опасно» refers to a situation becoming extremely dangerous, while the English version and source refer to an emergency. The wording makes the threshold less precise.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Medium — Step 10 (EN/RU): Speaking privately does not ensure that the trusted person will keep plans confidential. Add the source's precaution to choose someone who will not disclose plans to the abuser, especially when considering leaving.",
+          "resolution": "Step 10 now specifies a trusted person who can keep the plan secret."
         }
       ]
     },
     {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "6076024e5bd0513d",
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b44a5ac48c21ff02",
       "findings": [
         {
-          "text": "Step 1, both, low: The instruction for immediate danger comes only at the end of step 1, after advice about the search history. A reader in danger now must read three sentences first.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "high Step 2. Card says if someone squeezed your neck or blocked your breathing, get medical help as soon as possible even if you feel well and see no marks; sources IFAS and MEDSAC emphasize internal injuries can appear days/weeks later and strangulation can be fatal without visible injury; card is consistent but does not mention delayed stroke risk, which is important but not immediately hazardous. Add: internal injuries may not show for days or weeks; get checked even if you feel fine.",
+          "resolution": "Step 2 now includes delayed symptoms and stroke, FAST signs and emergency action."
         },
         {
-          "text": "Step 1, both, low: The card does not say that deleting the history does not fully remove the traces. A reader can think that clearing the history is enough and use the same phone.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "text": "medium Step 1. Card says call emergency services as soon as you safely can; source NHS says call 999 in an emergency but do not have to wait for an emergency to get help; card does not provide specific numbers, which may delay help in regions where emergency controls unavailable. Add local emergency numbers (e.g., UK 999) and non-emergency helpline options.",
+          "resolution": "No change needed. The app supplies emergency numbers by region. A fixed UK number in the common guide can misdirect callers elsewhere. Step 10 includes non-emergency options."
         },
         {
-          "text": "Step 2, both, low: Secret or direct reading of messages, and monitoring by GPS or social media, are not named. The step mentions only checking where the person is and demands for passwords.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "text": "medium Step 9. Card says abuse can start or get worse during pregnancy; source NHS says domestic violence against women often starts during pregnancy and can get worse; card is accurate but does not say to seek help specifically during pregnancy, which is a vulnerable group. Add: if you are pregnant and experiencing abuse, seek help from a doctor or domestic abuse service as soon as safe.",
+          "resolution": "Step 9 now directs a pregnant reader experiencing abuse to a doctor as soon as it is safe."
         },
         {
-          "text": "Step 6, ru, low: The Russian sentence puts 'либо убить' after a list in the dative and gives the verb no object, so it is hard to read and does not clearly say who is threatened with death. The English says 'hurt or kill you, your children, other people or pets'.",
-          "resolution": "Corrected. The Russian sentence now names the threat to kill separately."
-        },
-        {
-          "text": "Step 7, both, low: Only forced sex is named as a sign. The sources also list pressure to have sex, so a reader who is pressured without force may not recognise it; the Russian 'принуждение' is somewhat wider than the English 'forced'.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, low: The step gives the medical danger of pressure on the neck but not that it is a sign of a high risk of being killed later by the same person. On a card about warning signs this is a relevant omission.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, low: The cited section 'What is strangulation?' does not contain the advice to get medical help as soon as possible or the fact about no visible marks. Other sections of the same leaflet support both, so the citation is incomplete, not the claim.",
-          "resolution": "Corrected. The step now also cites the section “When to seek help?”."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "f3a7f46f73eb52e3",
-      "findings": [
-        {
-          "text": "Step 1, both, low: The call to the emergency number comes only after two sentences about phone history. A reader in immediate danger meets the privacy advice first.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 1, both, low: The card does not say that the history cannot be cleared completely. A reader may delete the history on the same phone and think that this is sufficient.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 2, both, low: The control signs omit reading of messages, monitoring of social media and location tracking with GPS, although the sources list them and they also affect the safe use of the phone.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 5, both, low: The English says that the person 'destroys' things, but the Russian 'портит' means 'damages' or 'spoils'. The Russian sign is wider than the English one and the source.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, en, low: The English applies 'hurt or kill' to other people and pets. The passages mention threats to kill only for the reader, the children and the abuser; for other people and pets they mention threats to hurt. The Russian separates the threat to kill and does not say who is threatened, so the versions differ slightly.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, en, low: The English 'forced sex' is narrower than the Russian 'принуждение к сексу', which also covers coercion. The source also lists pressure to have sex, so an English reader who was pressured without physical force may not recognise the sign.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, low: The step does not say that difficulty breathing or swallowing, weakness or confusion after pressure on the neck needs immediate help, also some days later. The reader must open the other card to learn this.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 8, both, low: The words 'existing violence can become worse' do not clearly refer to pregnancy. The source says this about a relationship that is already abusive when the woman is pregnant.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "low Step 10. Card says even one concern is enough to ask for help; source NHS says if what you're experiencing is not covered, it does not mean it's not abuse; card is consistent but no specific service contact is provided. Add: contact a doctor, trusted person, or domestic abuse service; you do not have to wait for an emergency.",
+          "resolution": "No change needed. Step 10 already lists a doctor, a trusted person and a domestic abuse service. It says not to wait for an emergency."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "f3a7f46f73eb52e3",
-      "findings": [
-        {
-          "text": "Step 1, both, high: The instruction to change devices comes before the instruction to call for emergency help. A reader in immediate danger could delay calling while trying to find another device.",
-          "resolution": "No change. The step gives the emergency call for immediate danger. The other phone is for a search."
-        },
-        {
-          "text": "Step 1, both, medium: The privacy warning covers phone searches only. The source warns that anyone with access to a phone or computer can check which websites were visited and that browsing history cannot be cleared completely.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 1, both, medium: The source says that using a friend's phone or a public computer may be safer. The unconditional instruction to use one of these devices loses that qualification and could give the impression that either device is safe.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 1, ru, low: «Возьмите телефон друга или компьютер в библиотеке» can mean taking the devices away. «Воспользуйтесь телефоном друга или компьютером в библиотеке» expresses the intended action more clearly.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 1, both, medium: The immediate-danger instruction omits the source's direction to ask for the police when calling the emergency number.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 2, both, low: The card presents checking where someone is and who is with them as a warning sign without the source's qualification that the monitoring or questioning is constant. An occasional ordinary check could be misunderstood as a sign of abuse.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 2, both, low: The demand for passwords is broader than the source's examples of social media and email passwords. The demand for immediate replies omits telephone calls and adds the condition that it applies to every message.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 2, both, medium: The card omits important forms of digital control, including monitoring or restricting internet use, reading private messages, tracking location with GPS and sharing photos or videos without consent.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 3, en, low: The pronoun in “talks you out of it” has no clear singular reference. Readers may miss that discouraging contact with family or friends, work or study can itself be a warning sign.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 3, both, medium: The card omits being prevented from leaving the house, a form of isolation that can occur even when the person is not trying to visit someone, work or study.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 4, ru, low: «Какие лекарства принимать и какой контрацепцией пользоваться» focuses on the choice of medicine or contraceptive method. The source and English text also cover control over whether the person can use them at all.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 4, ru, low: The list of decisions ends with «и», where the English version uses “or”. This could suggest that the person must control several areas of life for this to count as a sign.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 5, both, medium: The card omits denying or downplaying abuse and telling the person that they are overreacting. These signs are particularly relevant to someone who is unsure whether they are being abused.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 5, ru, low: «Портит ваши вещи» means damaging belongings, whereas the English version and the cited passages specify destroying them.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, both, low: The card extends explicit threats to kill to other people and pets. The passages explicitly mention threats to kill the reader or children and threats to hurt other people or pets in the household.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 6, ru, low: «Угрожает убийством» leaves the target of the death threat unclear, and «детям» omits the English qualification “your children”.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, both, low: The card lists any threat of self-harm without the source's condition that the person threatens self-harm when upset with you. The NHS passage separately identifies threats of suicide without that condition.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 6, en, low: “Follows you” can describe ordinary movement. The source specifies stalking or harassment, which the Russian «преследует вас» conveys more clearly.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, medium: The sexual abuse example is limited to forced sex. The passages also identify unwanted touching, sexual pressure, unwanted sexual demands and being pressured or tricked into unsafe sex.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the warning that consent to a previous sexual act or to one kind of intimacy does not imply consent to future acts or further intimacy.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, medium: The source explicitly identifies sex that a person does not want as rape, including within a partnership. The card calls forced sex violence but leaves out this clarification, which could matter to readers who associate force only with physical restraint.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, en, low: The repeated “also” in “Violence is also ... also when a partner does it” makes the sentence awkward and obscures which examples the final qualification covers.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, medium: The card describes neck pressure as very dangerous but omits that it can cause death very quickly and that every episode carries a risk to life.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that dangerous effects can appear or worsen later. Worsening difficulty breathing or swallowing, weakness or confusion requires immediate medical help even after a doctor has already examined the person.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that strangulation can cause a stroke and that facial weakness, arm weakness or speech problems require an immediate call to the emergency number.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The instruction to seek medical help omits the warning not to drive for the first 24 hours after strangulation. This matters when the reader decides how to get medical help.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the clarification that a person should seek medical help even if they are unsure about reporting the attack to the police. Uncertainty about reporting could delay care.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the warning that someone who has strangled a person is very likely to do it again and that the next attack could be fatal. This is an important warning about continuing danger from the attacker.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 8, both, low: The pregnancy statement refers to violence against women generally. The source limits the claim to domestic violence and abuse against women and specifies that an already abusive relationship can get worse.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 9, ru, low: «Поговорить ... с линией помощи» is unnatural Russian because the line is a service, not a person. «Позвонить на линию помощи» or «поговорить с консультантом линии помощи» would make the action clear.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 9, ru, low: «Пока станет совсем опасно» means until things become very dangerous. The source and English version say that there is no need to wait for an emergency, which is a clearer threshold.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        }
-      ]
+      "content": "193339a3d1c76362",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "193339a3d1c76362",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fe59f7d7d8e8f46a",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fe59f7d7d8e8f46a",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "f3a7f46f73eb52e3"
-  }
+  "decision": null
 }

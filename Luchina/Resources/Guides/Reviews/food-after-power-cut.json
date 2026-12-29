@@ -1,5 +1,5 @@
 {
-  "content": "b2eecd52be0c2883",
+  "content": "1cd56136efb2f422",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, low: The card includes exactly four hours in the discard rule. FDA says refrigerated food should be safe after an outage of no more than four hours if the doors stayed closed, while CDC and FoodSafety.gov advise discarding perishables after four hours. FDA: safe after no more than 4 hours with doors closed. CDC: throw out after 4 hours without power. The card keeps 4 hours or more, the stricter limit.",
-          "resolution": null
+          "resolution": "No change. \"4 hours or more\" follows the CDC instruction to discard after 4 hours without power or cooling. It differs from the FDA wording only at exactly four hours and errs toward discarding."
         },
         {
           "text": "Step 2, both, 1 high, 1 medium, 2 low: The food list was incomplete, soft cheese unexplained, and cooked food too broad.",
@@ -46,11 +46,11 @@
         },
         {
           "text": "Step 3, both, low: The card includes exactly two hours. Ready.gov supports this limit, but both FoodSafety.gov charts specify more than two hours. Ready.gov: two hours or more. FoodSafety.gov: more than 2 hours. The card keeps the stricter Ready.gov limit.",
-          "resolution": null
+          "resolution": "No change. \"2 hours or more\" follows Ready.gov. FoodSafety.gov \"more than 2 hours\" differs only at the exact boundary, and the card takes the stricter one."
         },
         {
           "text": "Step 3, both, medium: The card applies a single two-hour rule to refrigerated food above 40 °F without acknowledging the different FDA rule of four hours at refrigerator temperatures above 40 °F. FDA also gives separate advice for perishables measured at 45 °F or below. FDA: discard refrigerated perishables above 40 °F for 4 hours; 45 °F or below can be cooked soon. Ready.gov and FoodSafety.gov: 2 hours. The card keeps 2 hours. The owner decides.",
-          "resolution": null
+          "resolution": "No change. Step 3 applies two hours, as Ready.gov and FoodSafety.gov do. The FDA four-hour and 45 °F allowances would keep more food, so the card does not use them."
         },
         {
           "text": "Step 3, both, high: For coolers and refrigerators with an added cold source, CDC directs readers to discard food that has thawed or is above 40 °F. The card instead permits a waiting period and omits thawing as a discard condition in this setting.",
@@ -143,7 +143,7 @@
         },
         {
           "text": "Step 3, both, low: The card requires disposal at exactly four hours without power or additional cooling. The FDA says refrigerated food should be safe for up to and including four hours if the doors stayed closed, although the CDC and FoodSafety.gov support disposal after four hours. Same decision as before: 4 hours or more.",
-          "resolution": null
+          "resolution": "No change. Step 2 keeps \"4 hours or more\", which follows CDC. The FDA wording differs only at exactly four hours; discarding is the safer side."
         },
         {
           "text": "Step 3, both, medium: The long list may appear exhaustive and omits several foods explicitly marked for disposal, including soy meat substitutes, soy milk, sour cream, fresh pasta, refrigerated dough, cheesecake, cream-filled pastries, opened creamy dressings, opened spaghetti sauce, opened vegetable juice, packaged pre-washed greens and commercial garlic in oil. An untrained reader may not recognize these as perishable.",
@@ -159,15 +159,15 @@
         },
         {
           "text": "Step 4, both, high: The two-hour allowance for food in a cool box or refrigerator with added ice conflicts with the CDC instruction to discard food in those locations if it is above 40 °F. The CDC gives no two-hour allowance for that check. CDC: discard cooled food above 40 °F. FoodSafety.gov and Ready.gov: 2 hours. The card keeps 2 hours and now says to discard food when the warm time is not known. Owner decides.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now says to discard food from a cool box, or from a fridge with added ice, that is warmer than 4 °C at the check, with no two-hour allowance. This follows the CDC instruction for exactly this case (\"Throw out food that has thawed or is above 40°\")."
         },
         {
           "text": "Step 4, both, high: For food in a cool box or refrigerator with added cooling, the card limits the thawing rule to food without ice crystals and exempts frozen fruit and vegetables. The CDC says to discard food in those locations that has thawed or is above 40 °F, without specifying these exceptions. CDC names no exception for thawed fruit and vegetables; the FoodSafety.gov chart does. The card keeps the chart.",
-          "resolution": null
+          "resolution": "No change. The exception for frozen fruit and vegetables follows the FoodSafety.gov frozen food chart, which names these foods: fruit can be refrozen if it has no mould, slime or yeasty smell, and vegetables are discarded after 6 hours above 4 °C (step 4). CDC gives a general line that does not address them. Other thawed food without ice crystals is discarded."
         },
         {
           "text": "Step 4, 6, both, 2 medium, 2 low: Thresholds differ between sources. Same decisions as before: Ready.gov, FoodSafety.gov and FDA give different thresholds; the card keeps 4 °C for 2 hours or more.",
-          "resolution": null
+          "resolution": "No change. The card keeps 4 °C as the limit. FoodSafety.gov, Ready.gov, CDC and FDA word the exact boundary differently; it takes the stricter two hours of Ready.gov and FoodSafety.gov and, for cooled food, now the CDC rule in step 3."
         },
         {
           "text": "Step 4, 5, both, 3 medium: The fruit exception was circular and the keep list contradicted step 1 and the low-fat rule.",
@@ -236,7 +236,7 @@
         },
         {
           "text": "Step 3, both, 2 high: CDC and the FoodSafety.gov charts differ for cooled and thawed food. Same decision as before; open owner point.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now applies the CDC rule to cooled food: warmer than 4 °C at the check, discard. For thawed frozen fruit and vegetables the card keeps the more specific FoodSafety.gov chart (steps 3 and 4)."
         },
         {
           "text": "Step 3, both, medium: The discard threshold includes exactly 4 °C (40 °F), while step 4 permits refreezing at that temperature. Ready.gov supports the inclusive discard threshold, but CDC and FDA describe 40 °F or below as safe for refreezing, leaving conflicting instructions for food held at the boundary.",
@@ -248,7 +248,7 @@
         },
         {
           "text": "Step 3, both, low: The sources disagree on the exact two-hour boundary. The card follows Ready.gov's 'two hours or more', while both FoodSafety.gov charts specify 'more than 2 hours'. Ready.gov and FoodSafety.gov differ at the exact boundary; the stricter one is kept.",
-          "resolution": null
+          "resolution": "No change. \"2 hours or more\" follows Ready.gov and is the stricter side of the boundary."
         },
         {
           "text": "Step 3, both, low: The one-hour rule does not explicitly identify 32 °C (90 °F) as the surrounding or outdoor temperature. Because the preceding instruction concerns food temperatures, a reader could apply the higher threshold to the food itself.",
@@ -335,6 +335,67 @@
         {
           "text": "Step 4, both, low: Step 3 sends frozen fruit and vegetables to step 4, but step 4 gives no clear keep or discard action for thawed fruit warmer than 4 °C, or for vegetables warm for less than 6 hours; the chart allows refreezing both.",
           "resolution": "No change, left out on purpose. The step before throws away doubtful food; the table of the source is long."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c36091414f8f6001",
+      "findings": [
+        {
+          "text": "Step 2, high: There is no separate warning about formula that the baby has already fed from.",
+          "resolution": "No change. Nothing on this card allows keeping it. The feeding limits are on the card \"Feed an infant without safe water\"."
+        },
+        {
+          "text": "Step 2, medium: All opened sauces and dressings are thrown away although the chart keeps some, and mustard is kept.",
+          "resolution": "No change. The stricter rule wastes some food and shows no danger."
+        },
+        {
+          "text": "Step 2, medium: Soy products, vegetable juice and shredded cheese are too broad.",
+          "resolution": "No change. The stricter rule wastes some food and shows no danger."
+        },
+        {
+          "text": "Step 2, medium: It is unclear whether \"cut\" also applies to vegetables and greens.",
+          "resolution": "No change. Step 5 keeps whole fresh fruit and vegetables, so the rest of the list refers to cut food."
+        },
+        {
+          "text": "Step 3, medium: One time limit joins different storage conditions and is stricter than some sources.",
+          "resolution": "No change. The stricter rule is safer for the person."
+        },
+        {
+          "text": "Step 3, medium: Without a freezer thermometer each package must be checked, not one measurement of the air or of one package.",
+          "resolution": "Corrected. Step 3 now says to check the temperature of each food, as the FDA says for a freezer without a thermometer."
+        },
+        {
+          "text": "Step 3, medium: The exception for frozen fruit and vegetables also covers cool boxes, where CDC says to discard thawed food.",
+          "resolution": "No change. Step 3 sends these foods to step 4, which limits how long frozen vegetables may be warm and says to throw away spoiled fruit. Thawed vegetables in a cool box are not named separately."
+        },
+        {
+          "text": "Step 4, high: Food touched by the juice of raw meat, poultry or fish is not thrown away.",
+          "resolution": "Corrected. Step 4 now says to throw away any such food, as the card \"Food in the fridge without power\" does."
+        },
+        {
+          "text": "Step 4, medium: Fruit with mould, slime or yeast smell is only not refrozen, so cooking it seems allowed.",
+          "resolution": "Corrected. Step 4 now says to throw such fruit away, in line with step 1."
+        },
+        {
+          "text": "Step 4, medium: Separate rules for frozen juices and for thawed vegetables are missing.",
+          "resolution": "No change. Left out on purpose, as before: these are rare cases and step 1 says to throw food away if in doubt."
+        },
+        {
+          "text": "Step 4, medium: \"Cook completely\" does not give safe internal temperatures.",
+          "resolution": "No change. The card is about keeping or discarding food; cooking temperatures are not needed here."
+        },
+        {
+          "text": "Step 5, medium: \"Look and smell normal\" can seem to cancel the warnings of step 1.",
+          "resolution": "No change. Step 1 comes first and applies to all food, and step 4 now adds the raw juice rule for all food."
+        },
+        {
+          "text": "Step 6, medium: Some signs of botulism are missing, such as dry mouth, constipation and changed cry or activity in babies.",
+          "resolution": "No change. Step 6 names the urgent signs, a weak cry, a quiet or sleepy baby and any suspected botulism, and names the card on botulism."
         }
       ]
     }

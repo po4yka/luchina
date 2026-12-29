@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -760,4 +759,3 @@ extension SceneDrawing {
         for sign: Float in [-1, 1] { venuePawn(p + venueX * (sign * 0.157), .amber, 0.803) }
     }
 }
-#endif

@@ -1,441 +1,224 @@
 {
-  "content": "dc133ef620b573e2",
+  "content": "c52d0bb80e825898",
   "checks": [
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "a2c8b2b74072b9c2",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "646eb4103a0d41d4",
       "findings": [
         {
-          "text": "Step 0, ru, medium: «Бьёт вас» means hits or beats you and is narrower than “hurts you.” A person subjected to neck compression or another form of physical violence without hitting may think the card does not apply.",
-          "resolution": "Corrected. The Russian scope now says that the person causes harm or threatens, as in English."
+          "text": "High | Steps 1–4, EN/RU | Instructions for callers who cannot speak appear three screens after the emergency-call instruction. Move the advice to listen, follow prompts when safe and avoid relying on silence to the first screen. Do not generalize the UK-specific keypad procedure.",
+          "resolution": "Step 1 now gives safe listening and prompt guidance. It warns that silence alone may fail and omits the UK keypad code."
         },
         {
-          "text": "Step 1, both, medium: The card omits the warning that an abuser may retaliate when they believe the person is leaving the relationship. This risk matters when deciding whether it is safe to leave.",
-          "resolution": "No change. Another step of this card already gives this instruction."
+          "text": "High | Step 3, EN/RU | The standalone strangulation instruction omits delayed stroke risk and emergency stroke signs. IFAS identifies strokes even months later. Include the FAST warning signs and immediate emergency action, or provide a direct route to the strangulation card alongside the warning.",
+          "resolution": "Step 3 now states the delayed stroke risk, lists FAST signs and calls for emergency help for any of them."
         },
         {
-          "text": "Step 1, both, low: The passages support leaving without belongings in immediate danger, but do not explicitly instruct the reader to leave together with the children. The wording could make someone think they must gather the children before escaping, even when doing so would expose them to danger.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Medium | Steps 1 and 8, EN/RU | The traceability warning arrives after the emergency-call instruction and omits home phones explicitly covered by the source. Mention home and shared phones early and suggest a safer phone when readily available, without delaying an emergency call.",
+          "resolution": "Step 1 now warns about home and shared phones. A safer phone is an option only if it does not delay help."
         },
         {
-          "text": "Step 2, both, low: The ground-floor qualification for a window is an added condition. The passages mention windows as possible exits without specifying a floor.",
-          "resolution": "No change. The ground floor is a limit for safety: a higher window is not a safe way out."
-        },
-        {
-          "text": "Step 2, both, medium: “Keep your phone with you” omits the source's “if possible” and the alternative of reaching a room with a phone. A reader could interpret this as a reason to retrieve a phone despite the danger.",
-          "resolution": "Corrected. The step now says to keep the phone if possible."
-        },
-        {
-          "text": "Step 2, ru, low: «Мест, где есть оружие» means places where weapons are present. The English text and source also warn against being near weapons.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 3, both, medium: The emergency call appears after instructions to leave or find a safer room. Despite “as soon as you can,” the numbered order could suggest that someone who can already call should first complete those steps.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 3, both, medium: The instruction to ask for the police when calling the emergency number is missing.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 3, both, medium: The card limits use of the agreed code to situations where the reader cannot call. The sources also describe using it to alert others without the abuser finding out, which may matter when making a call is possible but dangerous.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 3, both, medium: The card does not explicitly say to use the code with the trusted person who knows its meaning and to avoid alerting the abuser. “A person who can call for you” could include someone who does not know the code.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 3, ru, low: «Кодовое слово или сигнал у вас оговорены, подайте их» uses plural agreement and a plural pronoun for alternatives joined by «или». It also awkwardly applies «подайте» to a code word as well as a signal, making the intended action less clear.",
-          "resolution": "Corrected. The Russian sentence about the code word and the signal is now reworded."
-        },
-        {
-          "text": "Step 4, both, medium: The source qualifies responding with “if you can.” The card makes answering the operator sound mandatory, even if making a sound could expose the caller to the abuser.",
-          "resolution": "Corrected. The step now names a cough or a tap on the phone as an example."
-        },
-        {
-          "text": "Step 4, both, medium: The card omits the concrete examples of coughing or tapping on the handset when possible. Someone unable to speak may not understand how they can respond without words.",
-          "resolution": "Corrected. The step now names a cough or a tap on the phone as an example."
-        },
-        {
-          "text": "Step 4, both, low: The passage describes one country's procedure. It does not establish that every country has its own rules or give a general warning about the reliability of silent calls worldwide.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 4, ru, low: «Говорить нельзя» can mean speaking is forbidden. The English text and source also cover someone who is physically unable to speak.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 5, both, high: A room with a lock is presented as a safe destination for children without requiring a safe exit or excluding rooms such as bathrooms. This could send children into a room that the incident guidance specifically advises avoiding.",
-          "resolution": "No change. The page of the Pennsylvania Office of Victim Services names a room with a lock or the house of a neighbour as places for the children. The check material did not contain that section."
-        },
-        {
-          "text": "Step 5, both, medium: The card suggests going to a neighbour without specifying a trusted neighbour or a place previously identified as safe. The passages refer to trusted neighbours and safe contacts.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 5, both, medium: The supplied Pennsylvania passage contains only a general definition of a safety plan. It does not support the specific instruction that children should go elsewhere or the statement that their task is to stay safe and not protect the adult.",
-          "resolution": "The full source page supports this. The step now cites the correct section, “Plan with your children and identify a safe place for them”."
-        },
-        {
-          "text": "Step 5, both, medium: The card omits teaching children how to use a phone and whom to call for help. The passages explicitly include this as part of safety during a violent incident.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 5, en, low: “A safe place, such as a neighbour” identifies a person as a place. “A trusted neighbour’s home” would make the destination clearer.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, both, low: The source presents giving the partner what they want as an option when the situation is very serious. The card replaces that condition with a judgement that agreeing would make the reader safer, and agreeing to a demand can mean something different from complying with it.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 6, ru, low: «Доверяйте своему чутью» refers to intuition, while the English card refers to judgement. The sources explicitly include both judgement and intuition.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, high: After neck compression, the card directs the reader to another card without saying to get medical help as soon as possible, even without visible marks or a decision to report the attack. The preceding condition “If you are injured” could lead someone with no apparent injury to delay care despite potentially fatal internal injuries.",
-          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that neck injuries can worsen later and that worsening difficulty breathing or swallowing, weakness or confusion requires immediate medical help, even after a doctor has already examined the person.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card does not warn that stroke can follow neck compression or that facial weakness, arm weakness or speech problems require an emergency call.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The instruction to go to a hospital or doctor omits the warning against driving during the first 24 hours after strangulation.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: “Someone squeezed your neck” and «вам сдавили шею» may be understood as a direct squeeze only. The source covers any pressure on the neck, including a headlock or something wrapped tightly around the neck.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, low: The supplied passages do not explicitly give the general instruction to go to a hospital or doctor for any injury after violence. The medical guidance provided concerns strangulation, and the Pennsylvania excerpt contains no injury guidance.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 7, both, low: The source recommends keeping a personal record of symptoms and injuries whether or not a doctor has been seen. The card substitutes asking a doctor to document injuries, which the supplied passages do not explicitly recommend, and omits recording symptoms.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 7, en, low: “Also if you see no marks” is awkward and less explicit than “even if you see no marks,” which matches the Russian wording and the source's warning.",
-          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
-        },
-        {
-          "text": "Step 8, both, medium: The warning about phone monitoring comes after the emergency calling instructions and is framed as advice for later. The source specifically advises avoiding a home phone or shared mobile phone for help calls when possible because the abuser may trace the numbers.",
-          "resolution": "No change. A warning about the phone bill must not delay an emergency call. Step 8 is about later calls."
-        },
-        {
-          "text": "Step 8, both, medium: The card omits the warning that anyone with access to a phone or computer can check visited websites, that browsing history cannot be completely cleared and that the abuser may track safety planning. The reference to a shared phone alone understates this risk.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 8, both, low: The card refers to a generic support service without identifying a domestic violence service or advocate. The source identifies advocates who can help develop a safety plan, and the Russian «служба поддержки» could be mistaken for the app's technical support.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 8, ru, low: «Там помогут» promises that the service will help. The English card asks the reader to request help, and the source says advocates can help.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 8, ru, low: «Звонки могут остаться в счёте» is imprecise. The source says that the bill can reveal the numbers called, which is the specific information the abuser may obtain.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "55907adde4d01394",
-      "findings": [
-        {
-          "text": "Step 4, both, medium: The card leaves out the concrete way to answer without speech: cough or tap on the handset. 'Answer in the way that the operator asks' together with 'Do not rely on a silent call' can leave a person who cannot speak without a method, or make the person decide not to call.",
-          "resolution": "Corrected. The step now names a cough or a tap on the phone as an example."
-        },
-        {
-          "text": "Step 4, both, low: 'Each country has its own rules' and 'Do not rely on a silent call' are not stated in the passages. They are cautious inferences from one national rule.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 5, both, low: Step 1 says to leave with the children, but this step sends them to a neighbour or a locked room without saying when. The source gives this as advance planning, so the card should say that it applies if you cannot leave together.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, low: The advice to ask the doctor to write down the injuries has no direct support in the sections cited for this step. The nearest text is in another section, which only names medical reports as evidence to take.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 8, both, low: The card does not warn that the abuser can become more dangerous when the victim leaves. The reader is told to leave in step 1 and gets only a general reference to a safety plan here.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 3, ru, low: 'Кодовое слово или сигнал ... подайте их' is awkward: 'подать' fits a signal but not a word. 'Сообщите' or a reworded sentence would be easier to read under stress.",
-          "resolution": "Corrected. The Russian sentence about the code word and the signal is now reworded."
-        },
-        {
-          "text": "Step 6, ru, low: English says 'Trust your own judgement', Russian says 'чутью' (instinct). The sources name both, so each version gives only half and the two differ in meaning.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "602193a4bbab593e",
-      "findings": [
-        {
-          "text": "Step 8, both, medium: The card does not warn that an abuser often becomes more violent when the victim leaves or is about to leave. The source gives this as the reason for a careful plan, but step 8 only says to make a plan later.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 7, both, low: The advice about pressure on the neck is the last sentence of a long step near the end. The source says 'Immediately' and also tells the reader to get immediate help for trouble with breathing or swallowing, weakness or confusion; the card leaves these signs to another card.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, ru, low: English says 'get medical help as soon as possible' after pressure on the neck, but Russian says 'обратитесь к врачу', which can be understood as an ordinary visit to a doctor. 'Обратитесь за медицинской помощью' is closer.",
-          "resolution": "Corrected. The Russian step now says to get medical help."
-        },
-        {
-          "text": "Step 7, both, low: The advice to ask the doctor to write down the injuries is not directly in the passages. The source tells the victim to keep a record of symptoms and injuries, also without a doctor.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 6, both, low: The source limits agreement to demands to a very serious situation and gives the aim of calming the partner. The card uses the wider condition 'if this makes you safer'.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 4, both, low: 'Do not rely on a silent call' and 'Each country has its own rules' are not stated in the passage, which only describes the procedure in one country. The caution is reasonable, but it is an inference.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 2, both, low: 'On the ground floor' is an added condition: the source says only a window or a door that leads outside. It is a cautious change, but it is not in the passage.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 5, both, low: The card does not say that children can call for help from the safe place, although two sources advise to teach them how to phone and whom to call.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 8, both, low: The step warns about phone bills and shared phones, but not that a person with access to the phone can see visited websites and that the history cannot be cleared completely.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "dc133ef620b573e2",
-      "findings": [
-        {
-          "text": "Step 7, both, medium: The step gives no emergency number for a serious injury or for danger signs after pressure on the neck, such as difficulty breathing or swallowing, weakness or confusion. The source says to call in an emergency and to seek immediate help if symptoms get worse; here this depends on opening another card.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 8, both, medium: The card recommends a safety plan but does not give the reason: an abuser often strikes back when they believe that the victim is leaving. Without this warning a reader may announce or show the plan to leave.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 8, both, low: The step warns about phone bills and a shared phone, but not that a person with access to the phone or computer can see the visited websites and that the history cannot be cleared completely.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 3, both, low: \"Call as soon as you can\" does not say to call when it is safe or out of the other person's hearing. A stressed reader can call in front of the abuser, although step 4 partly covers this.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 5, both, low: The source gives the safe place for children as something to plan in advance. As an instruction during the incident it has no condition such as \"if they can get there safely\", and its relation to step 1 (leave with the children) is not stated.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, low: The advice to ask the doctor to write down the injuries is not in the cited passages; the text of the cited safety plan section is cut. The nearest support is the advice to keep a record of injuries and copies of medical reports.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 4, both, low: \"Each country has its own rules\" and \"Do not rely on a silent call\" are not stated in the passage, which describes only the British procedure. The caution is safe but has no direct support.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 2, both, low: The limit to a window on the ground floor is an addition; the source says a window or a door that leads outside. It is a safe restriction but not in the passages.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 3, ru, low: \"Сообщите так тому, кто вызовет помощь за вас\" is unclear: \"так\" has no clear reference and the object is missing. \"Подайте его тому, кто сможет вызвать помощь\" would match the English.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 8, ru, low: \"Общий телефон может проверить другой человек\" reads as any other person, while the English \"the other person\" points to the abuser. The warning is weaker in Russian.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Medium | Step 7, EN/RU | The sexual-assault guidance omits the time-sensitive option of a forensic medical examination for someone who wants an investigation. Add that it is best obtained as soon as possible, while keeping medical care independent of reporting.",
+          "resolution": "Step 7 now separates prompt care from the reporting decision and includes early optional forensic examination for an investigation."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "dc133ef620b573e2",
+      "content": "4c8414eda20cea92",
       "findings": [
         {
-          "text": "Step 1, both, medium: The card omits the warning that an abuser may retaliate if they think the person is leaving the relationship. This matters when judging whether leaving is safe.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "High — Steps 1 and 4 (EN/RU): The instruction to leave belongings behind appears three screens after the instruction to escape. Move it to step 1 so users in immediate danger do not delay leaving to collect possessions.",
+          "resolution": "Step 1 now says to leave without belongings."
         },
         {
-          "text": "Step 1, both, medium: The instruction to leave with the children does not explain what to do if reaching them would be dangerous. A reader might delay escape or approach the abuser to collect them.",
-          "resolution": "No change. Another step of this card already gives this instruction."
+          "text": "High — Steps 1, 4 and 5 (EN/RU): Children are first told not to intervene on screen 4. Put this warning alongside the initial escape instruction and give the safe-place alternative on the screen for users who cannot leave.",
+          "resolution": "Step 1 tells children not to intervene. Step 2 includes a trusted neighbour as a safe destination if the reader is trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4c8414eda20cea92",
+      "findings": [
+        {
+          "text": "Step 1 English: 'Call emergency services as soon as you safely can' lacks a region-specific number and is unsupported by the cited passages, which do not state a number; severity: high; step: 1; reason: actionable emergency instruction missing the number; proposed correction: add the region-specific emergency number or state that it is region-specific and must be inserted before display.",
+          "resolution": "No change needed. The app provides emergency numbers by region. Pennsylvania specifically directs people in immediate danger to call emergency services. Its US number is not a global instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "02f6e3be08df8621",
+      "findings": [
+        {
+          "text": "Medium — Step 7 (EN/RU): Linking forensic examination to wanting an investigation may lead undecided survivors to delay evidence collection. Explain that they can request an examination promptly even before deciding whether to report.",
+          "resolution": "Step 7 now offers a prompt forensic examination even before a reporting decision. It explains the advantage of early evidence collection and cites the NHS section on referral centres."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "02f6e3be08df8621",
+      "findings": [
+        {
+          "text": "Step 1: Unsupported claim - text states 'If you cannot speak, listen and follow prompts if safe. Silence may not work.' but source passage 'govuk' only describes how to call police when you can't speak via coughing/tapping or text-to-999, not that silence alone may not bring help.",
+          "resolution": "Added the Surrey Police and Crime Commissioner source to step 1. It explicitly warns that silence may not bring police. The guide keeps the operator prompts and omits country-specific keypad instructions."
         },
         {
-          "text": "Step 2, both, low: The passages recommend a window as a possible exit without specifying a floor. The ground-floor qualification is an added detail.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+          "text": "Step 2: Unsupported claim - text states 'Calls from home or shared phones may be traced' but source passage 'govuk' only describes how to call police when you can't speak, not that calls are traced.",
+          "resolution": "No change needed. The warning is in step 1. The cited Office on Women’s Health safety plan expressly warns that a partner may trace numbers called from home or shared phones."
         },
         {
-          "text": "Step 2, both, low: The card omits the alternative of moving to a room that has a phone if the person cannot keep a mobile phone with them.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "text": "Step 3: Unsupported claim - text states 'Use a safer phone only if this won't delay help' but no source passage provides guidance on when a safer phone would delay help.",
+          "resolution": "No change needed. Step 1 combines immediate emergency help from Pennsylvania with the safer-phone precaution from the Office on Women’s Health. The precaution must not delay emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "988957a6460cc52f",
+      "findings": [
+        {
+          "text": "Moderate — Step 3 (EN/RU): The delayed stroke warning appears to cover both neck compression and suffocation. The supplied IFAS passage links stroke specifically to strangulation. Qualify the warning as applying after neck compression while retaining urgent assessment for both.",
+          "resolution": "Step 3 now limits the delayed stroke warning to pressure on the neck, as IFAS specifies. Urgent assessment still applies to both neck compression and blocked breathing under MEDSAC guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "988957a6460cc52f",
+      "findings": [
+        {
+          "text": "Step 1 English: 'If you cannot speak, listen and follow prompts if safe' is unsupported by the cited UK passage, which instructs coughing or tapping and pressing 55 on mobiles; correct to 'If you cannot speak, cough or tap on the handset if prompted, and on a mobile press 55 if asked.'",
+          "resolution": "EN. No change needed. GOV.UK says to listen and respond to prompts. Its keypad code only applies to UK mobile calls. The shared guide must work across regions."
         },
         {
-          "text": "Step 3, both, high: The emergency call appears after the instructions to leave or find a safer room. Despite the wording about calling as soon as possible, readers may think they must complete those steps before calling, even when they can call immediately.",
-          "resolution": "No change. Step 3 says to call as soon as you can, so it does not wait for the other steps."
+          "text": "Step 1 Russian: 'Если говорить нельзя, слушайте и следуйте указаниям, если нет риска' is unsupported by the cited UK passage; correct to 'Если говорить нельзя, кашляйте или постукивайте в трубку, если предложено, и на мобильном нажмите 55, если попросят.'",
+          "resolution": "RU. No change needed. GOV.UK says to listen and respond to prompts. Its keypad code only applies to UK mobile calls. The shared guide must work across regions."
         },
         {
-          "text": "Step 3, both, medium: The card omits the instruction to ask for the police when calling about immediate danger. Replacing the national emergency number does not convey which service to request.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "text": "Step 1 English: 'Calls from home or shared phones may be traced' broadens the source beyond home phone or shared cellphone; qualify to 'home or shared cellphone'.",
+          "resolution": "EN. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
         },
         {
-          "text": "Step 3, both, high: The warning about phone monitoring comes only in step 8, after instructions to call for help. The source advises avoiding home phones and shared mobile phones when possible because the abuser may trace the numbers called.",
-          "resolution": "No change. In danger the call comes first. Step 8 gives the advice about the phone for later calls."
+          "text": "Step 1 Russian: 'Звонки с домашнего или общего телефона могут отследить' broadens the source; qualify to 'домашнего или общего мобильного телефона'.",
+          "resolution": "RU. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6209c3505ff7f84b",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU): A silent emergency call may trigger a callback that alerts the aggressor. Add a brief warning that emergency services may call back, without implying this happens everywhere.",
+          "resolution": "Step 1 now warns that a callback is possible. Surrey describes this risk. The text does not assume the same response in all countries."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6209c3505ff7f84b",
+      "findings": [
+        {
+          "text": "Step 1: 'Silence may not work' contradicts source guidance that silent 999 calls can be answered by listening to operator questions and pressing 55; remove or qualify this claim.",
+          "resolution": "The Surrey source says silence alone does not guarantee dispatch. The updated step also warns about a callback. A UK keypad code cannot apply worldwide."
         },
         {
-          "text": "Step 3, both, medium: The card does not explicitly say to give the code to someone who knows its meaning or to use it without alerting the abuser. Giving a code to someone who does not recognise it may fail to bring help.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Step 1: 'Calls from home or shared phones may be traced' is unsupported by the cited sources; remove or attribute to leaving source only.",
+          "resolution": "The leaving guidance covers calls from home and shared phones. Keep the warning."
         },
         {
-          "text": "Step 3, ru, low: «Сообщите так тому» is vague and unnatural. It does not clearly instruct the reader to say the agreed code word or give the agreed signal.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Step 1: 'Use a safer phone only if this won’t delay help' adds a condition not in sources; remove condition.",
+          "resolution": "Getting urgent help takes priority. The privacy precaution must not delay it."
         },
         {
-          "text": "Step 4, both, high: The source qualifies coughing or tapping with “if you can”. The card omits that qualification and directs the reader to respond as instructed, which could lead them to make a sound when doing so would expose them to the abuser.",
-          "resolution": "No change. A cough and a tap are examples of an answer. Step 6 says to trust your own judgement."
+          "text": "Step 2: 'Direct children to safety, such as a trusted neighbour' omits source caution to inform school and safeguarding lead if children are at school; add school notification when applicable.",
+          "resolution": "School arrangements are in the safety planning guides. This step addresses immediate escape with children at home."
         },
         {
-          "text": "Step 4, both, medium: The card does not explicitly tell someone who cannot speak that they can still make an emergency call. The preceding instruction to use a code if they cannot call may lead them to miss this option.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "Step 3: 'After neck compression, a stroke can happen later' overstates source wording 'can lead to strokes'; revise to 'a stroke is possible later'.",
+          "resolution": "The IFAS passage links delayed stroke to neck pressure. The English and Russian statements describe a possibility."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c52d0bb80e825898",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c52d0bb80e825898",
+      "findings": [
+        {
+          "text": "high Step 1. Step says silence may not bring help and you may get a call back, but the source only states police may not be dispatched if a silent 999 caller remains silent and Surrey Police will phone back; it does not establish that silence generally fails to bring help or that call backs are a general expectation. Remove the general claim that silence may not bring help and that you may get a call back; state only that if you cannot speak, stay on the line, listen to the operator, and respond by coughing or tapping if possible, following local silent-call procedure.",
+          "resolution": "No change. Both outcomes use 'may'. The Surrey guidance shows why there is no guarantee of dispatch or silence."
         },
         {
-          "text": "Step 4, both, low: The claim that each country has its own rules is not established by the supplied passage, which describes one national procedure.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+          "text": "high Step 1. Step says calls from home or shared phones may be traced, but the source only says a partner might be able to trace numbers; it does not state that calls themselves are traced by the phone system or provider. Change to: an abuser may be able to see or trace numbers called from a home or shared phone; use a safer phone only if it will not delay help.",
+          "resolution": "The leaving guidance warns that a partner can trace the numbers on a home or shared phone. The step makes no claim about a provider."
         },
         {
-          "text": "Step 4, both, low: The warning against relying on a silent call is a precaution inferred from the procedure. The passage does not explicitly explain what happens if the caller remains silent.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+          "text": "high Step 1. Step instructs to call emergency services as soon as safe but provides no number and does not reference the country-specific call button behavior described for the UI. Add: use the emergency call button for your country, which shows the country-specific number when available.",
+          "resolution": "The regional call button displays the local number if confirmed. A fixed number in a general guide could send readers to the wrong service."
         },
         {
-          "text": "Step 4, ru, low: «Говорить нельзя» can mean that speaking is forbidden or unsafe. The English wording also clearly covers someone who is physically unable to speak.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "medium Step 2. Step says use an agreed signal for someone to call for you, but the source example is a porch light signal arranged with a neighbor, not a general agreed signal; the wording overgeneralizes the evidence. Change to: arrange an agreed signal with a neighbor, such as a porch light, so they can call for you.",
+          "resolution": "Pennsylvania explicitly advises an agreed signal. The porch light is one example."
         },
         {
-          "text": "Step 5, both, medium: The source calls for planning with children and identifying a safe place in advance. The card turns this into an instruction during the incident without mentioning an agreed destination or whether the children can reach it safely.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "medium Step 3. Step says after neck compression a stroke can happen later, but the source says strokes can occur days, weeks, or even months after strangulation; the card omits this delayed timeframe and says only later. Change to: after pressure on the neck or blocked breathing, a stroke can happen days, weeks, or even months later; get urgent medical help even without marks or symptoms.",
+          "resolution": "IFAS lists delayed stroke after neck pressure. The word later covers the different intervals. The linked neck guide gives more detail."
         },
         {
-          "text": "Step 5, both, medium: A room with a lock could be a bathroom or another room without a safe exit. The card does not reconcile this example with the warning in step 2 to avoid such rooms.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "medium Step 3. Step lists facial droop, arm weakness, and trouble speaking or understanding speech as immediate emergency signs, but the source frames these as FAST test signs and says time to call 999 if any are seen; the card presents them without the FAST context and without noting that medical help should be sought urgently even without symptoms. Change to: get urgent medical help even without marks or symptoms; call emergency services immediately for difficulty breathing or FAST signs such as facial droop, arm weakness, or speech or understanding problems.",
+          "resolution": "The signs and immediate response are the actions in FAST. The guide states them directly in both languages."
         },
         {
-          "text": "Step 5, en, low: “A neighbour” names a person rather than the safe destination specified in the source. The Russian version more clearly directs children to go to the neighbours.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "low Step 4. Step says trust your judgement about how to stay safe, but the source says use your own instincts and judgment with the main concern to protect yourself until out of danger; the card omits the primary safety objective. Change to: trust your judgement; the main concern is to protect yourself until you are out of danger.",
+          "resolution": "The sentence expressly names staying safe as the goal. This is the priority in the Oregon advice."
         },
         {
-          "text": "Step 5, both, low: The card omits teaching children how to use a phone and whom to call for help. The passages include this as part of preparing children for an incident.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 6, both, medium: The source presents giving the abuser what they want as an option when the situation is very serious. The card drops that condition and permits agreement whenever the reader thinks it will make them safer.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 6, ru, low: «Доверяйте своему чутью» refers to intuition, while the English version refers to judgement. The sources explicitly include both.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, medium: The supplied passages do not establish the general instruction to go to a hospital or doctor for every injury. The medical guidance provided concerns strangulation, and the supplied safety-planning passage contains no general injury-care instructions.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 7, both, medium: The instruction to ask a doctor to document injuries is not stated in the supplied passages. The strangulation leaflet recommends keeping a personal record of symptoms and injuries, including when no doctor has been seen.",
-          "resolution": "No change. The full source page supports this. The check material did not contain that section."
-        },
-        {
-          "text": "Step 7, ru, low: «Записать травмы» is an awkward and imprecise expression. It does not clearly convey documenting the injuries in a medical record.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, high: The urgent instruction about neck pressure follows routine injury care and documentation. The source warns that strangulation can cause death very quickly, so readers should encounter the urgent instruction before documentation advice.",
-          "resolution": "No change. The step says to get medical help as soon as possible after pressure on the neck."
-        },
-        {
-          "text": "Step 7, both, medium: The wording about someone squeezing the neck may not clearly cover a headlock or a tight object around the neck. The source defines strangulation as pressure on the neck and explicitly includes these mechanisms.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that dangerous internal injuries can worsen after strangulation. Worsening difficulty breathing or swallowing, weakness or confusion requires immediate medical help even after a doctor has examined the person.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, high: The card omits the warning that strangulation can cause a stroke and that facial weakness, arm weakness or speech problems require an emergency call. The contents of the linked card are unavailable for verification.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The source says not to drive for the first 24 hours after strangulation. The card directs the reader to obtain medical care without this warning.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the reassurance that urgent medical help is appropriate even if the person is unsure about reporting the strangulation to the police. This distinction matters because the preceding steps concern emergency calls.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 7, both, medium: The card omits the warning that a person who has strangled someone is very likely to do so again and that a subsequent attack may be deadly. This is relevant to the immediate safety assessment and later safety planning.",
-          "resolution": "No change. The linked card gives this information."
-        },
-        {
-          "text": "Step 8, both, low: The source specifically describes numbers appearing on a bill when a telephone credit card is used. The card generalises this to phone bills without explaining that the numbers called may be visible.",
-          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
-        },
-        {
-          "text": "Step 8, both, medium: The card limits its device-monitoring warning to a shared phone. The source warns that anyone with access to a phone or computer may see visited websites and that browsing history cannot be completely cleared.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
-        },
-        {
-          "text": "Step 8, both, low: “Support service” and «служба поддержки» do not identify a domestic violence support service. In an app, the Russian wording in particular could be mistaken for technical support.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 8, ru, medium: «Там помогут составить план безопасности» promises that the service will help. The English version tells the reader to ask for help, and the source says advocates can help.",
-          "resolution": "No change. The wording is clear in the context of the step."
-        },
-        {
-          "text": "Step 8, ru, low: «Другой человек» can mean any other person and does not clearly identify the abuser as the person who may check the phone. The source explicitly identifies the partner as the monitoring risk.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "text": "low Step 6. Step says silence or saying yes under pressure is not consent to sex, but the source lists saying nothing and feeling like you have to say yes as examples of non-consent, not silence alone; the card overstates by categorically labeling silence as non-consent. Change to: saying nothing or saying yes because you feel you have to is not consent to sex.",
+          "resolution": "The NHS requires active agreement and lists silence and feeling forced to agree among the examples. Silence cannot establish consent."
         }
       ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "dc133ef620b573e2"
-  }
+  "decision": null
 }

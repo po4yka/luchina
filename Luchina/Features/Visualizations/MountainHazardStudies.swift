@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -978,4 +977,3 @@ extension SceneDrawing {
         ridgePine([-1.651, 0, -1.171], 0.968)
     }
 }
-#endif

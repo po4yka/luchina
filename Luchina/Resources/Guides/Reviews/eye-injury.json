@@ -1,5 +1,5 @@
 {
-  "content": "c57cbe8a95237b68",
+  "content": "c3fb30c1623a00f9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -43,7 +43,7 @@
         },
         {
           "text": "Step 1, both, high: The 20-minute minimum matches the general eye-washing passage, but the chemical burns passage specifies about one hour of rinsing for an affected area. The card does not explain this difference, and the timer may suggest that 20 minutes is sufficient for a chemical burn. NHS eye injuries: rinse at least 20 minutes. NHS acid burns: about 1 hour for the affected area (not eye-specific). Kept the eye rule with \"at least\" and \"continue until medical help takes over\".",
-          "resolution": null
+          "resolution": "Corrected. The NHS acid and chemical burns page names the eyes and asks for about 1 hour of water; the eye page asks for at least 20 minutes. Step 1 now uses the longer time, about 1 hour, and continues until medical help takes over; when the 20-minute timer ends, its message says not to stop."
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: Water temperature and flow",
@@ -104,7 +104,7 @@
       "findings": [
         {
           "text": "Step 1, both, high: The card gives a minimum rinse time of 20 minutes for chemical exposure. The chemical-burn passage specifies about 1 hour, while the eye-injury passage gives at least 20 minutes for general eye washing. The card does not explain this difference, and the timer could suggest that 20 minutes is sufficient. NHS eye injuries: at least 20 minutes. NHS acid burns: about 1 hour, not eye-specific. Kept as before: at least, and continue until medical help takes over.",
-          "resolution": null
+          "resolution": "Corrected. The NHS acid and chemical burns page names the eyes and asks for about 1 hour of water; the eye page asks for at least 20 minutes. Step 1 now uses the longer time, about 1 hour, and continues until medical help takes over; when the 20-minute timer ends, its message says not to stop."
         },
         {
           "text": "Step 1, both, medium: The card starts rinsing before or during the emergency call and puts gloves and contaminated clothing removal in step 2, after the full rinsing instructions. The chemical-burn passage puts the call, gloves and clothing removal before rinsing, so readers could delay protective measures for at least 20 minutes.",
@@ -189,7 +189,7 @@
       "findings": [
         {
           "text": "Step 1, both, high: The chemical burn passage specifies rinsing for about 1 hour. The card gives a minimum of 20 minutes and a different stopping condition, so rinsing could end substantially earlier than the burn guidance specifies. NHS eye injuries gives 20 minutes, NHS chemical burns about 1 hour; open owner point.",
-          "resolution": null
+          "resolution": "Corrected. The NHS acid and chemical burns page names the eyes and asks for about 1 hour of water; the eye page asks for at least 20 minutes. Step 1 now uses the longer time, about 1 hour, and continues until medical help takes over; when the 20-minute timer ends, its message says not to stop."
         },
         {
           "text": "Step 1, both, medium: The card directs readers to call the emergency number for every chemical except shampoo. The eye injury passage specifies strong chemicals for emergency care, while the burn passage uses broader wording in the context of harmful chemicals. The card does not resolve this distinction for other mild products.",
@@ -262,7 +262,7 @@
       "findings": [
         {
           "text": "Step 1, both, high: The chemical burn passage specifies rinsing for about 1 hour. The card uses the general eye-washing minimum of 20 minutes and says to continue until medical help takes over, which can result in a shorter rinse. NHS gives about 1 hour for a chemical burn and at least 20 minutes for the eye; the card says to continue until medical help takes over.",
-          "resolution": null
+          "resolution": "Corrected. The NHS acid and chemical burns page names the eyes and asks for about 1 hour of water; the eye page asks for at least 20 minutes. Step 1 now uses the longer time, about 1 hour, and continues until medical help takes over; when the 20-minute timer ends, its message says not to stop."
         },
         {
           "text": "Step 2, ru, low: The Russian text says to take the packaging, while the English text and source specify the container. A reader could take only the outer packaging and leave the container behind.",
@@ -332,6 +332,43 @@
       "date": "2026-12-28",
       "content": "c57cbe8a95237b68",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6ea128f9ffb197c6",
+      "findings": [
+        {
+          "text": "Step 1, medium: Protection of the helper comes after the start of rinsing.",
+          "resolution": "No change. Gloves are named in the same step as the rinse, and rinsing must not wait."
+        },
+        {
+          "text": "Step 1, medium: Every chemical except shampoo gets a call and about one hour of rinsing; no signs of a dangerous substance.",
+          "resolution": "No change. The reader cannot always judge the strength of a chemical, so the wider rule is the safer one."
+        },
+        {
+          "text": "Step 2, high: For chemical on the skin, removal of dry chemical before rinsing is missing.",
+          "resolution": "No change. Step 2 sends the reader to the card Burns and scalds, and its chemical burn step says to brush dry chemical off the skin."
+        },
+        {
+          "text": "Step 2, medium: Removal of clothing has no carefully and must not interrupt the eye rinse.",
+          "resolution": "No change. The step starts with while you rinse, so the rinse is not interrupted."
+        },
+        {
+          "text": "Step 5, high: The home rinse can be chosen for a high-speed or chemical injury.",
+          "resolution": "Corrected. Step 5 now applies only when there is no sign from the steps above."
+        },
+        {
+          "text": "Step 5, low: Following the packaging for shampoo and cosmetics is missing.",
+          "resolution": "No change. Water rinsing is the main action for these products and step 5 gives it; step 6 gives when to get advice."
+        },
+        {
+          "text": "Step 6, medium: A very painful eye and the telephone line for children under 5 are not listed for urgent advice.",
+          "resolution": "No change. Step 4 already makes severe pain an emergency, and step 6 names a child specially."
+        }
+      ]
     }
   ],
   "decision": null
