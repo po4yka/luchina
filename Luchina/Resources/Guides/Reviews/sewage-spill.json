@@ -1,5 +1,5 @@
 {
-  "content": "922364b979a529ab",
+  "content": "dd3fed8195ec219b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -454,6 +454,27 @@
         {
           "text": "Step 14, medium: Placing drying after the wait for laundry facilities and electrical clearance can delay drying and promote mold growth. CDC, Prevent mold growth, calls for cleanup and drying within 24 to 48 hours if possible.",
           "resolution": "Step 7 now sets the CDC target of cleaning and drying within 24 to 48 hours if possible. Step 11 starts drying after the required disinfectant contact time, before laundry. Step 14 separately gives the EPA minimum dry period before room use."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "922364b979a529ab",
+      "findings": [
+        {
+          "text": "Step 9, medium: The general 24–48-hour drying target permits delaying contaminated wallboard removal beyond 24 hours, increasing mould risk. Seattle, Protect your home, specifies treatment or removal within 24 hours.",
+          "resolution": "Added the Seattle wallboard deadline to step 9 separately from the CDC drying target."
+        },
+        {
+          "text": "Step 11, high: Immediate drying is instructed before the warning against using potentially contaminated HVAC in step 14. Users could spread mould throughout the home. CDC, Dry out your home to prevent mold, requires professional inspection and cleaning before activation.",
+          "resolution": "The CDC warning to leave heating, ventilation and air conditioning off now precedes drying in step 11."
+        },
+        {
+          "text": "Step 13, medium: The referral to emergency-laundry explicitly excludes sewage-contaminated clothing. Following its ordinary laundry routine could omit separate hot washing. CDC, Wash up with soap and water, requires separate washing with hot water and detergent.",
+          "resolution": "Removed the link to ordinary laundry. Step 13 keeps the CDC separate hot wash instruction."
         }
       ]
     }

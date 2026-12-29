@@ -253,7 +253,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("water-supply", ["litres": 3, "days": 3, "months": 6, "weeks": 2]),
     ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
     ("hygiene-without-water", ["wash": 20, "alcohol": 60]),
-    ("sewage-spill", ["dry": 24, "air": 30, "dry-low": 24, "dry-high": 48]),
+    ("sewage-spill", ["wall": 24, "dry": 24, "air": 30, "dry-low": 24, "dry-high": 48]),
     ("toilet-without-water", ["wash": 20, "alcohol": 60]),
     ("field-toilet", ["wash": 20, "distance": 200]),
     ("waste-storage", ["wash": 20]),

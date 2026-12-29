@@ -141,6 +141,12 @@
       "unit": "hour",
       "source": "cdccleansafe",
       "quote": "within 24 to 48 hours if possible"
+    },
+    "wall": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "seattle",
+      "quote": "wallboard or wall coverings within 24 hours"
     }
   },
   "title": {
@@ -371,8 +377,8 @@
     },
     {
       "text": {
-        "en": "Have professionals remove and discard contaminated plasterboard and insulation. Do not disturb material that might contain asbestos.",
-        "ru": "Поручите специалистам убрать и выбросить загрязнённый гипсокартон и утеплитель. Не трогайте материалы, в которых может быть асбест."
+        "en": "Have professionals remove and discard contaminated plasterboard within {wall} hours. Have them remove and discard contaminated insulation too. Do not disturb material that might contain asbestos.",
+        "ru": "Поручите специалистам в течение {wall} часов снять и выбросить загрязнённый гипсокартон. Удаление и вывоз загрязнённого утеплителя тоже поручите специалистам. Не трогайте материалы, в которых может быть асбест."
       },
       "support": [
         {
@@ -386,6 +392,10 @@
         {
           "source": "debris",
           "passage": "General cautions when re-entering damaged homes and buildings"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect your home"
         }
       ]
     },
@@ -411,8 +421,8 @@
     },
     {
       "text": {
-        "en": "Disinfect clean surfaces and tools. Follow label safety and dilution instructions. Use room-temperature water unless directed otherwise. Never mix products, especially bleach with ammonia. Keep surfaces wet for the full contact time. Then start drying immediately. Do not wait for laundry.",
-        "ru": "Обеззаразьте чистые поверхности и инструменты. Соблюдайте меры защиты и пропорции на этикетке. Для разведения берите воду комнатной температуры, если не указано иное. Не смешивайте средства, особенно отбеливатель с нашатырным спиртом. Держите поверхности влажными всё указанное время. Затем сразу начинайте сушку. Не ждите стирки."
+        "en": "Disinfect clean surfaces and tools. Follow label safety and dilution instructions. Use room-temperature water unless directed otherwise. Never mix products, especially bleach with ammonia. Keep surfaces wet for the full contact time. Keep heating, ventilation and air conditioning off until professionally inspected and cleaned. Start drying immediately after the contact time. Do not wait for laundry.",
+        "ru": "Не включайте отопление, вентиляцию и кондиционер до проверки и очистки специалистом. Обеззаразьте чистые поверхности и инструменты. Соблюдайте меры защиты и пропорции на этикетке. Для разведения берите воду комнатной температуры, если не указано иное. Не смешивайте средства, особенно отбеливатель с нашатырным спиртом. Держите поверхности влажными всё указанное время. Затем сразу начинайте сушку. Не ждите стирки."
       },
       "support": [
         {
@@ -430,6 +440,10 @@
         {
           "source": "cdccleansafe",
           "passage": "Prevent mold growth"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Dry out your home to prevent mold"
         }
       ]
     },
@@ -487,9 +501,6 @@
           "source": "debris",
           "passage": "General cautions when re-entering damaged homes and buildings"
         }
-      ],
-      "links": [
-        "emergency-laundry"
       ]
     },
     {

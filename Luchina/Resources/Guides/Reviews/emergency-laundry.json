@@ -1,5 +1,5 @@
 {
-  "content": "03f7a542392541a6",
+  "content": "975c83a24ceaad51",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -99,6 +99,23 @@
         {
           "text": "Step 6, medium: Handwashing after disinfection is deferred until handling clean laundry, allowing chemical residue to remain on hands. CDC clean, How to disinfect safely, requires immediate handwashing after use for 20 seconds.",
           "resolution": "Step 7 includes immediate handwashing after glove removal and a scrub timer, per CDC How to disinfect safely."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "03f7a542392541a6",
+      "findings": [
+        {
+          "text": "Step 1, high: Inspection alone omits the required removal, drying and damage check of a saturated appliance motor before reconnection, risking electric shock. Livonia, Clean-Up Tips, specifies these actions by a qualified technician.",
+          "resolution": "Step 1 now requires professional removal, drying and inspection of wet electrical components before reconnection, per Livonia."
+        },
+        {
+          "text": "Step 7, medium: The sequence ends disinfection without cleaning the contaminated area again, potentially leaving contamination on laundry surfaces. CDC, How to Prevent Norovirus, Clean and disinfect surfaces, specifies a subsequent wash with soap and hot water.",
+          "resolution": "Step 7 now includes full contact time and the subsequent hot soapy wash required by CDC Clean and disinfect surfaces."
         }
       ]
     }
