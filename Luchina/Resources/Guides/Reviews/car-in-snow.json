@@ -102,6 +102,203 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eebdc2f0c0242882",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The scope includes people who cannot continue driving because of poor visibility, although the title describes a car stuck in snow. The card omits the separate instructions to pull over, stop until visibility improves, turn off the lights and apply the parking brake.",
+          "resolution": "No change. The scope is for people who cannot drive on, and the title says that the car is stuck. Advice for how to drive or park in bad visibility is a different situation."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to stay in the car omits the advice to keep the seat belt fastened. Other vehicles may slide out of control and hit the stranded vehicle.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not warn that getting out and walking near a highway is dangerous. This matters because several later steps require access to the outside of the car.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The unconditional instruction to stay inside is difficult to reconcile with later instructions to clear the exhaust pipe, attach a cloth and raise the hood. The card gives no guidance on limiting these trips outside.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The card tells callers to report their location but omits the instruction to describe their situation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: «Если есть связь» makes network availability the condition for calling, whereas the English version refers to whether the phone works. The source uses the broader condition of whether a call is possible.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: Clearing snow from the exhaust pipe is only part of the precaution. The card omits the instruction to make sure the exhaust system is working properly before running the engine.",
+          "resolution": "No change. Step 3 tells the reader to clear the exhaust pipe before each engine start. A stranded reader cannot inspect the other parts of the exhaust system, and steps 4 and 5 keep a window open and stop the engine at the first signs of poisoning."
+        },
+        {
+          "text": "Step 3, both, low: The card specifies clearing the pipe before every engine start. The sources require an unobstructed exhaust but do not explicitly prescribe this frequency or sequence.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The warning calls the gas poisonous without identifying it as carbon monoxide or explaining that it has no smell or colour. Readers may not connect this warning with the symptoms in step 5 or may expect to detect the gas themselves.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The card presents hourly engine use as an unconditional instruction. Wisconsin DOT qualifies engine use as necessary for warmth, although the NWS and CDC give the hourly schedule directly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not explain that the window must admit fresh air to reduce the risk of carbon monoxide poisoning. Readers may treat opening it as optional when the car is cold.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, ru, low: «Приоткройте одно окно» describes the action of opening the window but does not clearly say to keep it slightly open throughout engine operation. «Держите одно окно приоткрытым» would express the duration more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the warning that portable heaters can be dangerous inside a vehicle or another enclosed space. The English word “heater” could also be misunderstood as including a portable heater.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: Letting fresh air into the car does not convey the NHS instruction to go outside if carbon monoxide poisoning is suspected. The card leaves the reader with the unconditional instruction to stay in the car from step 1 and does not resolve the conflict between the two hazards.",
+          "resolution": "No change. Step 5 stops the source of the gas, lets in fresh air and sends the reader to the card \"Carbon monoxide\". Step 1 of that card says to get into fresh air at once and take others along."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the instruction to get medical advice as soon as possible for suspected carbon monoxide poisoning. Referring to another card does not establish that this urgent action will be taken.",
+          "resolution": "No change. Step 5 sends the reader to the card \"Carbon monoxide\". Step 5 of that card says that anyone who may be poisoned needs a hospital check as soon as possible."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the instruction to call the emergency number or obtain emergency care for suspected exposure with difficulty breathing, sudden confusion, loss of consciousness, weakness, or chest or muscle pain. None of these emergency signs appears in the trigger for step 5.",
+          "resolution": "No change. Step 5 sends the reader to the card \"Carbon monoxide\". Step 2 of that card says to call the emergency number and lists trouble breathing, sudden confusion, weakness, chest or muscle pain and passing out."
+        },
+        {
+          "text": "Step 5, both, medium: The symptom list also omits vomiting, tiredness, facial flushing and loss of vision. The wording may lead readers to wait for one of the three listed symptoms before acting.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card does not warn that carbon monoxide symptoms can come and go or improve after leaving the affected area. Readers could interpret temporary improvement as evidence that the danger has passed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: Turning off the engine is stated without the NHS qualification that the suspected source should be stopped if possible. The wording may make this appear to be a prerequisite for getting away from exposure.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the NHS warning against driving yourself to emergency care after suspected carbon monoxide poisoning.",
+          "resolution": "No change. Step 5 sends the reader to the card \"Carbon monoxide\", and step 5 of that card says not to drive yourself."
+        },
+        {
+          "text": "Step 5, en, low: “Feels sick” can mean generally unwell or nauseated. The Russian «тошнит» specifically means nausea, which more clearly conveys the symptom in the NHS passage.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to tie the cloth to the car without specifying the antenna or a door. A reader could attach it somewhere rescuers cannot easily see it.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The preference for a red cloth is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card does not explicitly explain that the cloth and interior light help rescuers find the vehicle.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The card limits the lighting instruction to nighttime while the engine runs, following the NWS. Wisconsin DOT also recommends the dome light in low-light conditions, which can occur during the day.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The CDC puts the rescue signal before the heating instructions. The card moves it after engine operation and the carbon monoxide response, although the NWS also discusses heating first.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 7, both, low: “When the snow stops” and «Когда снег прекратится» may suggest waiting for a change in conditions even if snow is already no longer falling. The CDC condition is simply that it is not snowing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, en, low: “Bonnet” is a regional term that some international readers may not recognize. The source uses “hood”.",
+          "resolution": "No change. \"Bonnet\" is the British English term, and the sentence also says what the action shows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction to move needed supplies from the trunk into the passenger area. Readers may leave blankets, clothing or other supplies out of reach.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to put on all available warm clothing is stronger than the sources support. They recommend loose-fitting layers and removing extra layers when too warm to prevent sweating and subsequent chilling.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning to stay dry and that wet clothing chills the body quickly. This qualification matters when telling readers to use all available clothing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The CDC specifies wrapping the entire body, including the head. The card mentions the body and head without explicitly saying to cover the entire body.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: Sitting close together is less specific than huddling together for warmth. The card also omits the reason for doing so.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card places wrapping up after engine operation and rescue signaling. The CDC places wrapping up and staying awake before engine operation.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 9, both, medium: “Try to stay awake” and «Старайтесь не спать» weaken the direct CDC instruction to stay awake. The card also omits the explanation that staying awake reduces vulnerability to cold-related health problems.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: The card changes the CDC instruction to keep moving the arms and legs while seated to moving them often. It omits the purpose of improving circulation and staying warmer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: The NWS also recommends periodically moving fingers and toes vigorously. These details are absent, although the CDC vehicle-specific advice mentions only arms and legs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not identify drowsiness, confusion, shivering, exhaustion, fumbling hands, memory loss or slurred speech as possible signs of hypothermia. A reader may treat difficulty staying awake as something to overcome without recognizing a medical problem.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card gives no instructions for suspected hypothermia. The CDC says to check body temperature, get immediate medical attention below 95°F and begin warming the person if medical help is delayed.",
+          "resolution": "No change. The card is about the stranded car. The card \"Hypothermia\" gives the signs, the emergency call and the warming actions."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the distinct warning signs of hypothermia in babies, including bright red, cold skin and very low energy.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the warning signs of frostbite, including white or grayish-yellow skin, unusually firm or waxy skin and numbness, and the instruction to seek medical care.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: “Melt it first” may imply that melting alone makes snow safe to drink. The CDC describes melted snow as an emergency water source when no other water is available and says a rolling boil for one minute kills most germs but does not remove chemicals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The restriction on digging heavy snow is narrower than Wisconsin DOT's advice to resist getting out and shoveling the vehicle free. Readers may assume that shoveling lighter snow to free the car is recommended or safe.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, en, low: “Dig heavy snow” is unclear English and may be understood as digging into snow rather than shoveling it away. The Russian wording more clearly describes clearing snow.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The card omits walking in deep snow from the examples of strenuous activity to avoid when in poor health.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The card says that sweat cools the body but omits the explicit warning that sweating can lead to chills and hypothermia.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The warning against pushing or shoveling comes after the instructions that may require going outside. Wisconsin DOT gives this warning before discussing engine use, which makes the distinction between clearing the exhaust and trying to free the vehicle easier to see.",
+          "resolution": "No change. The order puts the most urgent action first."
+        }
+      ]
     }
   ],
   "decision": null

@@ -17,6 +17,119 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a4ebb47899f3e32f",
+      "findings": [
+        {
+          "text": "Scope, both, low: The restriction to the first hours has no stated basis in the passages. Readers may think the advice no longer applies if network problems continue.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, ru, low: «Связь перегружена или повреждена» is imprecise and unnatural, particularly «связь повреждена». The English text and FEMA refer specifically to overloaded or damaged phone networks.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card tells readers to call the emergency number whenever somebody is in danger. The general guidance reserves calls for emergencies, while the passages that explicitly direct readers to call the emergency number specify a medical emergency.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, en, low: “Keep phone calls for this” has an unclear reference. Readers could interpret it as reserving calls exclusively for the emergency number, although FEMA permits calls in emergencies generally.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the reason for restricting calls, which is to keep the network available for emergency responders.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card extends the higher likelihood of message delivery to damaged networks without qualification. FEMA specifically makes this comparison during network congestion, and the earthquake passage says texts may be more reliable.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: «Сообщение» does not specify a text message and could include a voice message. The English version and the sources specify text messages.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, en, low: “Send your family a text message, do not call” joins two independent commands with a comma. The punctuation makes the instructions harder to parse.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, en, medium: “If you are safe” can mean that readers should write only when safe. The Russian «в безопасности ли вы» clearly asks readers to report whether they are safe.",
+          "resolution": "No change. The colon introduces three items to report, so \"if you are safe\" means whether you are safe. A reader in danger calls the emergency number first under step 1."
+        },
+        {
+          "text": "Step 3, both, low: The passages do not specify that the message must be brief.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card asks everyone to report a destination, even when staying in place. The passages specify a destination when evacuating and a current location when sheltering.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The referenced “Share your status” card and the claim that it helps cannot be verified from the supplied passages.",
+          "resolution": "No change. The card \"Share your status\" is in the app. The sentence gives no safety claim that needs a source."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction that every family member should contact the same designated person. Without this detail, relatives may send their updates to different people.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: “Another city” is less precise than the out-of-state contact specified for evacuations, earthquakes and tsunamis. A different city may still be within the affected area, and the general planning guidance also allows an out-of-town contact who does not live in a city.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, ru, low: «Близкому человеку» means someone personally close to the reader. The English “your contact” more clearly suggests the person designated in the communication plan.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The contact's role in relaying news is a reasonable inference, but the passages do not explicitly assign this role. They explain that an out-of-town contact may be easier to reach, which the card omits.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the condition “if time allows” for contacting the designated person during an evacuation. The sequence could lead readers to delay an urgent departure to complete communication steps.",
+          "resolution": "No change. Step 4 is about messages during overloaded networks and does not put them before a departure. The evacuation guide says to leave at once if the danger is close."
+        },
+        {
+          "text": "Step 4, both, low: The card omits email as an option for contacting the designated person during an evacuation. The evacuation passage explicitly allows calling or emailing if time permits.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The only explicit condition for posting that the reader is safe is internet availability. Readers who are still in danger could report that they are safe, contrary to the actual status requested in step 3.",
+          "resolution": "No change. The step tells the reader to post that they are safe, so it applies only to a safe person. Step 3 also asks to say if the person is safe."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the use of social media to receive situation updates and the instruction to monitor local emergency information. The earthquake guidance places checking official information before posting a safety update.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The note instruction applies to leaving any place, while the source gives it in the context of evacuating a home. The card does not distinguish an urgent departure in which stopping to write could conflict with instructions to leave immediately.",
+          "resolution": "No change. A short note takes a few seconds and helps the family and rescuers. The evacuation and tsunami guides say to leave at once when danger is close."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the instruction to notify friends and family before departure and again on arrival when traveling after an evacuation. A departure note alone does not confirm arrival.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The card makes loss of communication a trigger to go to the meeting place. The passages describe meeting when separated and do not direct people to travel simply because communications fail, even with the card's route and permission conditions.",
+          "resolution": "No change. The step is for people who cannot reach each other, and it permits travel only if the way is safe and officials allow it. These two conditions stop an unsafe journey."
+        },
+        {
+          "text": "Step 7, both, high: The card requires a safe route but does not explicitly require the meeting place itself to remain safe and accessible or tell readers to change it as conditions change.",
+          "resolution": "No change. The reader goes only if the way is safe and officials allow it, and officials do not permit travel to a closed area. The contact plan guide tells the family to agree on several places."
+        },
+        {
+          "text": "Step 7, both, high: “Only if ... officials allow it” could be read as requiring affirmative permission before moving, even when immediate evacuation is necessary. The tsunami guidance explicitly says not to wait for official warnings or evacuation orders when natural signs are present.",
+          "resolution": "No change. The condition applies to travel to a meeting place, not to an escape from danger. The tsunami and evacuation guides tell the reader to leave at once without an order."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not explain how to check official instructions when phone service is unavailable. The passages identify radio as an alternative and explain that authorities may instruct people to remain sheltered until an all-clear.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

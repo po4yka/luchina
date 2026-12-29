@@ -1,5 +1,5 @@
 {
-  "content": "3e6366614b448686",
+  "content": "c739697db2039c95",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -120,6 +120,449 @@
         {
           "text": "Step 10, both, low: The step does not mention asking the power supplier for priority restoration or a doctor about keeping equipment running, unless the linked card does.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3e6366614b448686",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The title and scope do not distinguish advance preparation from actions during an evacuation. A reader facing an immediate evacuation could mistake the numbered preparation tasks for steps to complete before leaving.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, high: The card omits the need to know which local emergencies require evacuation, when to shelter in place and how to receive emergency warnings.",
+          "resolution": "No change. This guide is about the help that a person needs to leave. The evacuation guides say when to leave and when to stay inside."
+        },
+        {
+          "text": "Scope, both, low: The scope addresses both the person needing assistance and the helpers, but the instructions switch between these audiences without identifying who should act. This is particularly noticeable when step 8 switches to instructions for a caregiver.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits keeping a contact list for the support network in a watertight container in the emergency kit or on electronic devices.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: Practising the way out covers only part of the source instruction to make and practise the emergency plan with the support network. The card also omits assessing and planning for the person's specific assistance needs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card specifies several nearby helpers. The passages recommend a support network and communication with neighbors but do not specify a minimum number or require all helpers to be nearby.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, ru, low: The construction «Договоритесь с несколькими людьми поблизости, кто поможет» is awkward and leaves unclear whether those people have agreed to help or will decide who helps. The abbreviation «ЧС» is also unexplained.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to give someone a key does not specify an extra key to the home or require the recipient to belong to the support network. The disability passage makes giving a key optional, while the older-adult passage calls for at least one network member to have a spare.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The wording suggests showing only the key holder where supplies are kept. The disability passage says to inform the support network.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, high: The card omits making sure a helper knows how to administer medicine when needed. Showing someone how to use medical equipment does not cover this separate need.",
+          "resolution": "Corrected. Step 2 now also says to show how to give the medicines."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not explain that the registry is voluntary, that people can identify themselves to receive targeted assistance, or that they should ask how to participate. Asking whether a list exists may leave the reader unaware of its purpose.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, high: The card stops at asking officials which transport is suitable. It omits planning accessible transportation in advance and checking options with local transport providers as well as emergency management officials.",
+          "resolution": "No change. Step 3 asks local officials in advance which transport is suitable, which is the planning that the source asks for. Other providers are extra detail."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits keeping a list of the nearest accessible transportation, medical facilities and hospitals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The source specifies several days of prescription medicines and a list of all medications. The card substitutes regular medicines for prescription medicines and does not explicitly say to list every medication.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, high: The medication list omits how often each medicine is taken, the person's diagnosis and medical supply needs. A dose alone does not convey the dosing schedule.",
+          "resolution": "No change. Step 4 asks for the doses, allergies and doctors. A doctor can get the schedule and diagnosis from these contacts, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The card asks for a list of doctors without specifying contact details. It also omits contact information for relatives or friends who should be notified if the person is injured.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits discussing an emergency medicine supply with a doctor or pharmacist and organizing and protecting medicines, including nonprescription drugs and vitamins.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, high: There is no instruction to prepare a cooler and chemical ice packs for medicines that require refrigeration.",
+          "resolution": "No change. The guide \"Medical devices and medicines without power\", which step 10 names, says to keep medicines that need cold in a cooler with ice."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits medical alert tags or bracelets, relevant medical information on electronic devices and copies of insurance cards.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, en, low: The phrase 'a list of medicines with their doses, allergies and doctors' can be read as attributing the allergies and doctors to the medicines. The Russian wording more clearly separates the three categories.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, ru, low: «Постоянные лекарства» is imprecise Russian and may be unclear to a stressed reader. «Лекарства, которые вы принимаете регулярно» would express the English wording more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly say to put these items in an emergency kit or take them during evacuation. It also omits basic supplies such as food and water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The source calls for extra eyeglasses, contact lenses, hearing aids and batteries, and a spare cane or walker if used. The card omits contact lenses and hearing aids themselves and does not specify that the listed items should be spares.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The card omits planning how to evacuate with assistive devices or replace them if they are lost or destroyed.",
+          "resolution": "No change. Step 5 lists the mobility aids to prepare and step 6 covers the wheelchair and its backup. Plans for lost equipment are extra detail."
+        },
+        {
+          "text": "Step 5, both, high: The card omits a backup oxygen supply for people who need oxygen.",
+          "resolution": "No change. A person who uses oxygen takes the supply as medical equipment. The guide stays short and gives no instruction that leads to leaving it."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits recording medical device types, model or serial numbers, equipment sources and any special operating instructions needed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: For people with low vision, the card omits keeping an accessible audio or electronic inventory of supplies and where they were purchased, and packing specialized communication devices if needed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits specific preparations for people with intellectual or developmental disabilities, including charged devices, spare chargers, familiar activities and ways to reduce visual or auditory stimulation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits planning for service or support animals and pets, including food, water, identification, medical records and other supplies. It also omits checking shelter restrictions and arranging alternatives for animals that cannot enter.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The spare-battery instruction covers only power wheelchairs. The source also covers other battery-operated medical and assistive devices, says to keep spare batteries charged at all times and suggests finding assistance if a spare is unaffordable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The wheelchair training instruction follows the power-wheelchair condition and may be read as applying only to power wheelchairs. The source gives the instruction to show others how to assemble, disassemble and operate a wheelchair without that restriction.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits a portable tire pump, possible repair supplies for puncture-prone tires and a spare seat cushion for people who need one to protect their skin or maintain balance.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: «Если можно» can suggest that permission is required, while the English and the source refer to practical availability. «Если возможно» would be clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card says to prepare communication cards but does not say to carry them or make the information available to first responders. It also omits the option of storing communication instructions on a device.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits planning how to communicate if assistive equipment fails, including using laminated cards with phrases or pictograms. Cards that explain how to communicate with the person may not provide a way for them to express their needs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: For people who are deaf or hard of hearing, the card omits a weather radio with text and flashing alerts and a battery-powered lantern for sign language or lip reading in the dark.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, ru, low: «Карточки с надписью, как с вами общаться» is an awkward construction that could suggest writing the question itself. «Карточки с инструкциями о том, как с вами общаться» would make the intended content clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning that even a person who does not usually wander may wander away in unfamiliar surroundings. This explains why the supervision instruction applies even without a history of wandering.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The source suggests a pillow and blanket or other comforting items the person can hold. The card changes this to a familiar blanket or pillow and omits other comforting objects.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The source says to try to stay away from shelter exits. The card removes that qualification and presents the location as an unconditional instruction.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits how to respond if the person becomes agitated, including acknowledging their feelings and reassuring them that the helper is present.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, high: The card does not explicitly require confirming the location and availability of more than one facility for dialysis or other life-sustaining treatment. Knowing where else treatment is offered does not establish that the facility will be available.",
+          "resolution": "No change. Step 9 says to find out in advance where else to get the treatment. The reader cannot confirm availability before the emergency happens."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits finding out the usual clinic's or hospital's emergency plans and working with it to identify backup providers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The wording 'another regular treatment' combines two different source conditions, life-sustaining treatment and routine treatment administered by a clinic or hospital. It may exclude life-sustaining treatment that the reader does not consider regular and include routine treatment that needs no facility.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The condition covers any device at home that needs electricity. The source limits this advice to electrically powered medical equipment used at home.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, high: The card replaces the instruction to discuss keeping medical equipment running during an outage with a reference to another card. The referenced card is absent from the supplied passages, so its availability and coverage of this essential advice cannot be verified.",
+          "resolution": "No change. The card \"Medical devices and medicines without power\" exists. It says to tell the electricity company, to check battery or generator use with the supplier and to call if life depends on the device."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the option of asking the electricity provider for priority power restoration. The supplied passages do not establish whether the referenced card covers this option.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c739697db2039c95",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The title and scope promise help to leave, but almost every step is advance preparation. A reader who opens the card during an evacuation finds no first action and no statement that the card is for preparation.",
+          "resolution": "No change. The guide has the urgency \"plan\" and is in the group for preparation. The guide \"Evacuation\" gives the actions at the time to leave."
+        },
+        {
+          "text": "Step 3, both, medium: The card only tells the reader to ask which transport is suitable. The source tells people to plan and arrange accessible transport in advance.",
+          "resolution": "No change. The question to local officials in advance is the start of this plan. Other providers are extra detail."
+        },
+        {
+          "text": "Step 4, both, low: The list wording is ambiguous: 'medicines with their doses, allergies and doctors' can read as if allergies and doctors belong to the medicines. The Russian 'список лекарств с дозами, аллергий и врачей' has the same problem.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The step does not say to ask a doctor or pharmacist how to build the reserve, and omits cooling for medicines that need refrigeration.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The source asks for extra glasses, hearing aid batteries and a spare cane or walker. The card lists the everyday items without saying that they should be spares.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, low: Backup oxygen is omitted, which is important for a person who depends on it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: Medical alert tags or bracelets, and medical information on the phone, are omitted.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: Service animals and pets are omitted, including the need to check whether the shelter accepts them.",
+          "resolution": "No change. The guide \"Evacuation\", step 2, covers pets and shelters."
+        },
+        {
+          "text": "Step 8, both, low: The step omits how to respond to agitation: respond to the emotion, reassure the person and stay with them.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The step only refers to another card and omits the advance actions: talk to the doctor and ask the power company for priority restoration.",
+          "resolution": "No change. The guide \"Medical devices and medicines without power\", which step 10 names, gives these actions."
+        },
+        {
+          "text": "Step 8, both, low: The addressee changes without a signal: steps 4-7 and 9 speak to the person who needs help, step 8 speaks to the helper. A stressed reader can be unsure who must act.",
+          "resolution": "No change. Each step names its action clearly, and step 8 names the person with dementia."
+        },
+        {
+          "text": "Step 6, ru, low: 'Ручную коляску' is unusual for a manual wheelchair, and 'коляска' alone can mean a pram. 'Механическое кресло-коляска' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, ru, low: The abbreviation 'ЧС' is not explained, while English says 'an emergency'. A reader in another country may not know it.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c739697db2039c95",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The title and scope do not distinguish advance preparation from action during an evacuation. A reader could interpret the numbered preparation tasks as steps to complete before leaving during an emergency.",
+          "resolution": "No change. The scope is about a person who needs help and the helpers, and the steps say to agree, prepare and find out. The app shows the guide as planning."
+        },
+        {
+          "text": "Scope, both, medium: The card omits the initial assessment of local hazards, when to evacuate, when to shelter in place and what assistance the person needs in each case.",
+          "resolution": "No change. The guides \"Evacuation plan\" and \"Evacuation\" give the local dangers, the routes and the order to stay inside."
+        },
+        {
+          "text": "Scope, both, medium: The card omits monitoring emergency warnings and the option of a weather radio with a text display and flashing alert for people who cannot hear warnings.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card specifies several nearby helpers. The passages recommend a support network and mention neighbors, but do not require a particular number of nearby helpers.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, medium: Practising the way out covers only part of the recommendation to make and practise the emergency plan with the support network.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits keeping a contact list for the support network in a watertight container in the emergency kit or on an electronic device.",
+          "resolution": "No change. The guide \"Family contact plan\" gives the list of contacts."
+        },
+        {
+          "text": "Step 1, ru, low: «Договоритесь с несколькими людьми поблизости, кто поможет в ЧС» can mean deciding which of those people will help. The English more clearly suggests securing the agreement of several helpers, and the abbreviation «ЧС» adds a possible comprehension barrier.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction says to give someone a key without specifying that it is a spare key to the person's home. It also does not explicitly identify the recipient as a member of the support network.",
+          "resolution": "No change. The step is about the supplies in the home, so the key is the key of the home. Step 1 names the helpers."
+        },
+        {
+          "text": "Step 2, both, low: The card requires instruction in both medical equipment use and medicine administration. The passage specifies lifesaving equipment or medicine administration, according to the person's needs.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 3, both, low: The card does not explain that the assistance registry is voluntary or that people can register themselves to receive targeted help. Asking whether a list exists does not explain how to obtain that help.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: Asking officials which transport is suitable omits planning accessible transportation in advance and checking options with local transport providers as well as emergency management officials.",
+          "resolution": "No change. The step asks about suitable transport before an emergency. The local officials name the carriers."
+        },
+        {
+          "text": "Step 3, both, low: The card omits keeping a list of nearby accessible transport, medical facilities and hospitals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The several-day supply is described as regular medicines. The source specifies prescription medicines, which can include medicines the person does not take regularly.",
+          "resolution": "No change. The list in the same step contains all medicines with their doses. Regular medicines are the ones that must not stop."
+        },
+        {
+          "text": "Step 4, both, medium: The medicine list omits how often each medicine is taken, the person's diagnosis and medical supply needs. A dose alone does not specify the dosing schedule.",
+          "resolution": "No change. A dose in a list of medicines includes how much and how often. The wording leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card asks for a list of doctors without specifying their contact details. It also omits contact information for relatives or friends who should be notified if the person is hurt.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits discussing an emergency medicine supply with a doctor or pharmacist.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the cooler and chemical ice packs for medicines that require refrigeration.",
+          "resolution": "No change. The guide \"Medical devices and medicines without power\" gives the cooler with ice for medicines that need cold."
+        },
+        {
+          "text": "Step 4, both, low: The card omits protecting medicines and preparing extra nonprescription medicines.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, ru, low: «Постоянные лекарства» is imprecise, and the sequence «список лекарств с дозами, аллергий и врачей» is hard to parse. A reader may miss that allergies and doctors are separate entries.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The wording does not specify spare glasses, hearing aids, hearing-aid batteries or a spare cane or walker. The source recommends backups and also includes contact lenses.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits planning how to take assistive devices during evacuation or replace them if they are lost or destroyed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits medical supplies and a backup oxygen supply for people who need them.",
+          "resolution": "No change. Step 2 covers the medical equipment, and step 10 names the guide for devices."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits recording medical device types, serial numbers and any special operating instructions. These details are particularly relevant when helpers must operate or replace equipment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The advice for people with low vision omits an accessible inventory of emergency supplies and where they were purchased, as well as specialized communication devices.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explain that the listed personal items supplement basic survival supplies, including food and water. A reader could mistake the list for a complete evacuation kit.",
+          "resolution": "No change. The step says what this person needs in addition. The guide \"Emergency bag\" has the full list with food and water."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits planning for pets and service or support animals, their supplies, shelter admission rules and alternative arrangements if a shelter does not accept pets.",
+          "resolution": "No change. The guide \"Pets in an emergency\" covers animals."
+        },
+        {
+          "text": "Step 5, both, low: The card omits medical alert identification, relevant medical information on electronic devices and copies of insurance cards.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The spare battery instruction covers only power wheelchairs. The source also specifies other battery-operated medical and assistive devices and says to keep spare batteries charged at all times.",
+          "resolution": "No change. Step 5 names batteries for the hearing aid, and step 10 names the guide for medical devices."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the option of seeking help from agencies or charitable organizations if the person cannot buy a spare battery.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card omits a portable tire pump, conditional advice about tire repair supplies and a spare seat cushion for people who use one for skin protection or balance.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: «Если можно» can suggest that permission is needed, while the English refers to practical feasibility. «Лёгкая ручная коляска» also leaves the manual propulsion mechanism less clear than «лёгкая коляска с ручным приводом».",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card says to prepare communication cards but does not say to carry them or make them available to first responders. It also omits planning how to communicate if an assistive device fails, including cards with phrases or pictures.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits a battery-operated lantern for sign language or lip reading when it is dark and the power is out.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card makes cards and writing materials a combined instruction for anyone who has difficulty speaking or hearing. The passages present communication cards as an option and specifically recommend pen and paper for communication with someone who does not know sign language.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, ru, low: «Карточки с надписью, как с вами общаться» is awkward Russian and can obscure what to write. «Карточки с инструкциями о том, как с вами общаться» expresses the intended meaning more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the warning that even a person who does not usually wander may do so in an unfamiliar environment.",
+          "resolution": "No change. The step says not to leave the person alone, which prevents this."
+        },
+        {
+          "text": "Step 8, both, low: The source suggests a pillow and blanket or other comforting objects the person can hold. The card changes this to a familiar blanket or pillow and omits the broader choice of comforting objects.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The source says to try to stay away from exits. The card removes that qualification and makes finding a quiet corner away from exits an unconditional instruction.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits what helpers should do if the person becomes agitated, including acknowledging the person's feelings and offering reassurance.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: Finding out where else treatment is available omits checking the usual clinic's or hospital's emergency plan and working with it to identify backup providers. The source also specifies checking the availability of more than one facility for life-sustaining treatment.",
+          "resolution": "No change. The question where else to get the treatment goes to the usual clinic first, and the step says to ask in advance."
+        },
+        {
+          "text": "Step 9, both, low: The card extends the recommendation to any regular treatment. The passages refer to life-sustaining treatment or routine treatment administered by a clinic or hospital.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, high: The card replaces the instruction to discuss continued operation of electrically powered home medical equipment during an outage with a reference to another card. The supplied passages do not establish whether that card contains this essential advice.",
+          "resolution": "No change. The guide \"Medical devices and medicines without power\" exists. It says to check with the supplier if the device can run on a battery or a generator."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the option of asking the electricity provider for priority power restoration.",
+          "resolution": "No change. The guide \"Medical devices and medicines without power\" says to tell the electricity company about the device."
+        },
+        {
+          "text": "Step 10, both, low: The condition refers to any device at home that needs electricity. The source limits this advice to medical equipment used at home that requires electricity.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
     }

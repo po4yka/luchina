@@ -1,5 +1,5 @@
 {
-  "content": "45cf53143a9d5954",
+  "content": "8f5face49bea53c6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -94,7 +94,7 @@
         },
         {
           "text": "Step 6, both, medium: The card does not specifically warn that swelling around the windpipe can worsen over time or that a stroke can occur months later. The general statement about delayed symptoms loses the connection to these emergencies.",
-          "resolution": "No change. Another step of this card already gives this instruction."
+          "resolution": "Partly corrected. Step 6 now names a stroke and difficult breathing among the late signs and says to call the emergency number at once. It does not explain the swelling."
         },
         {
           "text": "Step 6, both, medium: The card omits delayed collapse and memory changes from the symptoms a reader should watch for. It also omits neck pain, vision or hearing changes, nausea and vomiting.",
@@ -324,7 +324,7 @@
         },
         {
           "text": "Step 6, both, medium: The card does not explicitly warn that swelling around the windpipe can worsen over time or that a stroke can occur days, weeks or months after the attack. The general warning about delayed symptoms loses these specific dangers.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "resolution": "Partly corrected. Step 6 now names a stroke and difficult breathing among the late signs and says to call the emergency number at once. It does not explain the swelling."
         },
         {
           "text": "Step 6, both, medium: The card omits possible psychological and cognitive effects, including flashbacks, sleep problems, anxiety, memory problems and difficulty concentrating. It also omits the advice to seek help if psychological symptoms are severe or do not start to settle after several weeks.",
@@ -518,11 +518,11 @@
         },
         {
           "text": "Step 6, both, high: The general instruction to get medical help at once does not repeat or refer back to the emergency-call criteria. A reader who develops delayed stroke signs or breathing difficulty could seek ordinary medical care instead of calling the emergency number.",
-          "resolution": "No change. Step 2 has no time limit: it says to call the emergency number at once for these signs."
+          "resolution": "Corrected. Step 6 now says to call the emergency number at once for signs of a stroke or difficult breathing."
         },
         {
           "text": "Step 6, both, medium: The card does not explicitly warn that swelling around the windpipe can worsen over time or that a stroke can occur days, weeks or months later. The general statement about delayed symptoms leaves these particular dangers unclear.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "resolution": "Partly corrected. Step 6 now names a stroke and difficult breathing among the late signs and says to call the emergency number at once. It does not explain the swelling."
         },
         {
           "text": "Step 6, both, low: The card omits several possible symptoms that readers may otherwise fail to associate with the assault, including neck pain, vision or hearing changes, nausea, vomiting and agitation.",
@@ -561,7 +561,922 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0133163b0d6c73a4",
+      "findings": [
+        {
+          "text": "Title, both, minor: Neither title names strangulation. A person who describes the attack as strangling or choking may not recognise the card immediately.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Title, both, minor: The English title describes pressure without specifying when it occurred. The Russian title describes a completed action by someone.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The scope addresses only the person whose neck was squeezed. A witness helping an unconscious person could conclude that the card does not apply, although step 1 is for witnesses.",
+          "resolution": "No change. Step 1 speaks about the person who does not respond, and the search finds the guide for a witness too."
+        },
+        {
+          "text": "Scope, both, minor: The examples omit an explicit reference to a single hand, a headlock and something wrapped tightly around the neck. The plural wording for hands and the verb meaning squeeze could make some victims exclude these attacks.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, ru, minor: «Предплечьем» means the forearm and is narrower than the English “an arm”. A headlock can involve other parts of the arm.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The scope does not explicitly say that even one episode can threaten life and that no amount of neck compression is safe. A reader could dismiss a brief or apparently mild attack.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to call and check breathing does not specify that the call must start immediately and breathing must be assessed while waiting for an answer. A witness could wait for the call to finish before checking breathing.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The mobile-phone instruction omits activating the speaker. This can make it harder to assess breathing and provide CPR while receiving instructions.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: There is no procedure for a witness who is alone without a working phone connection. The source gives a sequence of shouting for help, assessing breathing, going to summon help if necessary, and starting CPR immediately on return if indicated.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card does not tell a witness to summon nearby help or have an AED located and brought as early as possible. The supplied text of the linked CPR cards is unavailable, so coverage there cannot be verified.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card does not identify agonal breathing as an exception to the recovery-position pathway. A frightened witness could mistake gasping for normal breathing and delay CPR.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The referral to the unconscious-but-breathing card omits the explicit prohibition on moving a person with trauma into the recovery position. Neck compression is an injury mechanism, and the linked card's handling of trauma cannot be verified.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The first branch covers complete unresponsiveness only. It gives no explicit direction for a person who responds poorly or is becoming less responsive, although the cited guidance also addresses reduced responsiveness.",
+          "resolution": "No change. Step 3 names confusion and weakness as a reason to go to a hospital at once."
+        },
+        {
+          "text": "Step 1, both, minor: The cited passage 'Recognising cardiac arrest' is absent from the supplied source text. The exact recognition criteria attributed to that passage cannot be checked.",
+          "resolution": "No change. The section was missing from the packet. This was an error of the packet, not of the guide. The next packet contains the section."
+        },
+        {
+          "text": "Step 1, both, major: The cited basic life support guideline is for adults. The supplied sources do not establish the complete emergency-call and CPR sequence for children or infants, particularly the infant pathway.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The wording can suggest that the witness must find and open another card before starting CPR. It does not explicitly say to start immediately without delaying for navigation.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 2, both, major: The stroke warning omits inability to understand speech. Someone who speaks clearly but cannot understand another person could miss the instruction to call immediately.",
+          "resolution": "Corrected. Step 2 now gives difficulty to understand other people as a reason for the emergency call."
+        },
+        {
+          "text": "Step 2, both, major: The card removes the practical FAST checks of asking the person to smile and raise both arms. It also omits the specific signs of a drooping mouth or eye, which can help a witness recognise subtle weakness.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, ru, minor: «Перекосило лицо» describes facial distortion without specifying weakness or drooping on one side. The English text is more specific, and the Russian wording could suggest that only obvious distortion counts.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The immediate-call instruction for breathing difficulty is more specific than the cited passages, which require urgent medical care and reserve emergency calls for emergencies. MEDSAC explicitly includes an ambulance as one option, but that passage is not cited here.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, major: The current-danger instruction follows the hands-on assessment in step 1. A witness could approach the victim while the attacker still poses a danger, and the wording only mentions danger to the reader.",
+          "resolution": "No change. The guide is for the time after the attack. Step 2 tells to call if the attacker is still a danger."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages do not specifically define continuing danger from the attacker as an emergency-call trigger. The source's safeguarding discussion supports the underlying risk but is not cited for this step.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The card turns several recommendations to seek urgent care into a universal instruction to go directly to hospital. MEDSAC also permits a doctor, an urgent medical centre or an ambulance, including for pregnancy and swelling.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The instruction to go to hospital for changed breathing or weakness overlaps with the emergency-call instructions for breathing difficulty and arm weakness. It does not say that the emergency-call instruction takes priority, so a reader could attempt to travel instead.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, major: The instruction to go to hospital appears before the warning against driving. A person who stops reading after this step could drive during the first 24 hours.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, minor: The card removes the qualification that a change in breathing is significant. The other cited source supports any voice change but does not establish the same threshold for every breathing change.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, en, major: “Fainted” is narrower than any loss of consciousness and can suggest a particular cause of unconsciousness. The Russian wording covers loss of consciousness more generally.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, major: The list presents selected neurological symptoms without indicating that other neurological changes also require urgent assessment. Memory changes, vision problems and hearing problems are especially easy to overlook after an attack.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The wording does not explain how long a headache or dizziness must last to count as persistent. A reader may wait for an undefined period despite worsening symptoms.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: IFAS identifies loss of bladder or bowel control as a serious sign and recommends prompt medical help. The cited text does not specifically require immediate hospital attendance for this sign alone.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The scope includes attacks from years ago, but this step does not distinguish recent events from remote, resolved symptoms. It could direct someone to hospital immediately for a past blackout or incontinence, or for a pregnancy unrelated in time to the attack.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 3, both, minor: The long sentence combines many independent warning signs and several different thresholds. A frightened or confused reader could miss that a single sign is sufficient.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The instruction to obtain help as soon as possible is supported elsewhere, but the cited MEDSAC section establishes the need for a check even when feeling well without specifying that timing. The more precise timing passages are missing from this step's citations.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The driving restriction does not explicitly say that the 24 hours begin at the time of strangulation. The broad historical scope makes the starting point less clear.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits the recommendation to avoid contact sports for several weeks. It also omits the advice to rest and resume gentle exercise only when ready.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, en, minor: “Fainted” again narrows loss of consciousness. Someone who was knocked unconscious or cannot explain a blackout may not realise they should report it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The cited passages identify serious symptoms and the need for care, but do not explicitly instruct the patient to tell the doctor these particular details. This is a reasonable inference that is presented as directly sourced advice.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The explanation about insufficient oxygen applies grammatically to both loss of consciousness and incontinence. The cited IFAS passage directly links incontinence to oxygen deprivation, while the cited Gloucestershire passage does not explain the cause of fainting.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits the warning that confusion and incomplete memory can follow oxygen deprivation. Someone unable to remember the attack clearly may hesitate to seek care or report what happened.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The specific support for symptoms first appearing days or weeks later is in the MEDSAC side-effects section, which is not cited here. The cited section only recommends a health check.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The wording generalises delayed onset over months to symptoms as a whole. IFAS specifically identifies delayed strokes and discusses ongoing problems, without establishing that every type of symptom can first appear months later.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, major: The instruction to get medical help immediately for any new or worsening symptom has no time limit or distinction between physical and psychological symptoms. IFAS specifies immediate help for worsening symptoms in the first few days and gives different advice for later problems.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 6, both, major: The card does not explicitly connect delayed symptoms to stroke or swelling around the windpipe. A reader may interpret the general instruction to get medical help as sufficient even when a delayed stroke or breathing emergency requires an immediate call.",
+          "resolution": "Partly corrected. Step 6 now names a stroke and difficult breathing among the late signs and says to call the emergency number at once. It does not explain the swelling."
+        },
+        {
+          "text": "Step 6, both, major: There is no explicit instruction to seek help for persistent symptoms that began earlier and have neither newly appeared nor worsened. The later follow-up guidance specifically includes ongoing voice changes, dizziness and psychological difficulties.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits guidance about severe emotional symptoms, symptoms that do not begin to settle after several weeks, and continuing memory or concentration problems. Readers may not recognise these as reasons to seek help.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits the explicit advice to seek medical help when uncertain. This matters when symptoms are subtle or the person cannot remember the attack clearly.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, major: The unconditional instruction to write down injuries comes before the safety qualification. A person whose attacker monitors their device or belongings could create a discoverable record before considering whether it is safe.",
+          "resolution": "No change. The warning about a phone that another person can see is in the same step."
+        },
+        {
+          "text": "Step 7, both, minor: The cited warning concerns browsing history and access to phones or computers. It does not establish how to hide notes safely or guarantee that a particular storage location is inaccessible.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, major: The privacy warning is limited to someone looking at the phone. It omits the source's warning about computer access, incomplete removal of browsing history and the option of using a friend's phone or a public computer when seeking help online.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The statement that the victim is not to blame is supported by IFAS, but the explicit reassurance is outside the passages cited for this step.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The cited MEDSAC reporting passage describes New Zealand police support and makes reporting optional. The card changes this into a general recommendation to contact police or a support service without identifying the regional limits of the cited example.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The generic term for a support service does not tell the reader what kind of service to seek. In Russian, «служба поддержки» can also mean ordinary customer or technical support.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The advice to seek support omits the source's urgency when an attacker uses strangulation to control the victim. The reader may postpone obtaining protection despite the stated risk of another fatal attack.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, en, minor: “Not sure about the police” is ambiguous. The Russian text and IFAS specifically refer to uncertainty about whether to report the attack.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: The statement that a call stays in the phone's call history is categorical. None of the supplied sources establishes this behaviour across phones or regions, and the cited privacy warning concerns Internet history.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: “Checked on” and «Проверено» do not identify what was checked or by whom. Alongside the two professional-review disclaimers, this could be mistaken for confirmation that the medical or safeguarding advice was professionally verified.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The quick-close label does not explain whether closing removes any traces of activity. A person facing device monitoring could assume that closing the card also conceals related activity.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c72739bb72135bae",
+      "findings": [
+        {
+          "text": "Step 1, both, major: The step sends a breathing but unresponsive person to the card \"Unconscious but breathing\" with no caution about a neck injury. The cited passage excludes trauma from the recovery position, and pressure on the neck can be trauma; the linked card is not shown, so it is unknown if it covers this.",
+          "resolution": "No change. The card on a person who is unconscious but breathes has the separate steps for a possible injury: do not turn the person while the airway stays open, and hold the head and neck."
+        },
+        {
+          "text": "Step 1, both, minor: The step does not say what breathing is not normal, or that CPR must start in case of doubt. A frightened helper can take slow, laboured breaths or gasps for normal breathing and open the wrong card.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, minor: The support entry cites \"Recognising cardiac arrest\" from abls, but in the given text this passage is only under rcuk. The given abls text does not contain it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The scope speaks to the injured reader (\"your neck\"), but step 1 speaks to a helper about \"the person\", and step 2 goes back to \"you\" without a signal. In step 2 \"the person who did this\" follows \"the person\" of step 1, so roles can be confused.",
+          "resolution": "No change. Step 1 speaks about the person who does not respond, and the search finds the guide for a witness too."
+        },
+        {
+          "text": "Step 2, both, minor: The speech sign is only unclear speech. The source also checks if the person understands what is said, so this stroke sign is missing.",
+          "resolution": "Corrected. Step 2 now gives difficulty to understand other people as a reason for the emergency call."
+        },
+        {
+          "text": "Step 3, both, minor: Step 2 says to call the emergency number if it is difficult to breathe, but step 3 says to go to a hospital if breathing changed. A frightened reader with breathing trouble can choose to travel instead of calling.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, minor: The step sends a confused, weak or recently unconscious reader to a hospital at once, but the driving warning comes only in step 4. The step also does not say to call for an ambulance if the reader cannot travel safely, so the reader can drive.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, minor: Vision and hearing problems, memory changes and nausea or vomiting are in the sources as symptoms, but the card never names them. The reader may not connect them with the pressure on the neck.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: No cited passage lists wetting or soiling as a reason to go to a hospital at once. ifas calls it a serious sign and asks for medical help as soon as possible, so the urgency is an inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, ru, minor: \"Обратитесь в больницу\" can mean to contact a hospital, while the English says \"Go to a hospital\". The Russian is less direct for an urgent instruction.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: \"The first 24 hours\" has no start point. The scope includes events from weeks ago, so a reader can count from now, from the first symptom or from the doctor's visit.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: No given passage tells the reader to tell the doctor about the pressure on the neck. The advice is reasonable, but the cited passages support only the meaning of the signs.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: \"This can mean\" and \"It is no reason for shame\" refer to both loss of consciousness and wetting or soiling. The source says this only about wetting or soiling, and it states more strongly that the sign is serious.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The cited passages do not directly support a start of symptoms months later: the cited ifas section is about ongoing symptoms. The support is in the section on physical signs, which this step does not cite.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The time \"days or weeks\" is cited to the medsac passage \"Getting medical attention\", but the statement is in \"Common side effects of NFSS\".",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: For late symptoms the step says only \"get medical help at once\". It does not repeat that late stroke signs or difficult breathing need an emergency call, so a reader who starts here can choose a slower route.",
+          "resolution": "Corrected. Step 6 now says to call the emergency number at once for signs of a stroke or difficult breathing."
+        },
+        {
+          "text": "Step 7, both, minor: The cited warning is about visited websites on a phone or computer, not about notes. The advice to hide notes is an extension that the passage does not state.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The advice to hide the notes depends only on access to the phone. An attacker in the same home can also find paper notes, but the reader gets no caution if the phone is private.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The repeat risk is stated for any person who did this. The evidence on future violence and murder is about partners and domestic abuse, while the card scope also covers other situations.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, en, minor: English says \"likely\", but the source says \"very likely\". Russian \"скорее всего\" is stronger than the English and nearer to the source, so the languages differ slightly.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The step gives no urgency for getting help with safety, and it is the last step. The source asks a controlled victim to get help as soon as possible because the next attack may be deadly.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The safety of children in the home is not mentioned, although the source includes it with the danger from the attacker.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The card omits recovery advice from the source: rest, no contact sports for several weeks, and help if severe emotional symptoms continue.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, ru, minor: \"Предплечьем\" means only the forearm, while English says \"an arm\". The Russian is narrower and more technical, and a reader held in a headlock may not recognise the case.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: \"Squeezed\" with hands, an arm or an object leaves out pressure with a leg, knee or body, and does not say that agreed pressure, for example during sex, also counts. The sources speak of any pressure to the neck.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, both, minor: The medsac source gives the same advice for suffocation, but the card does not say whether it applies when the nose or mouth was covered.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Title, both, minor: The English title is neutral and can include an accident or a medical feeling of pressure. The Russian title says that somebody squeezed the neck, so the meanings differ.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, ru, minor: \"Следите за ударами на экране\" can be read as physical blows, which is a poor word on a card about violence. English \"beat\" clearly means the rhythm.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: \"Checked on\" / \"Проверено\" with a date can be read as a check of the medical content. This conflicts with the notice that no medical professional reviewed the card.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c72739bb72135bae",
+      "findings": [
+        {
+          "text": "Title, both, minor: The English title describes pressure on the neck generally. The Russian title describes an event in which someone squeezed the neck. The Russian wording may be less recognisable to someone who experienced a headlock or tightening around the neck.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The scope omits explicit examples of a single hand, a headlock and something wrapped tightly around the neck. A reader may not recognise these as covered, particularly if they do not remember a squeezing action.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, ru, minor: «Предплечьем» means a forearm. It is narrower than the English «an arm» and can exclude other ways of applying pressure with an arm.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The scope expressly includes events long ago, but the card does not distinguish recent injury from a remote event with no current symptoms. Steps 3 and 4 can therefore direct someone to seek immediate hospital care for a resolved event years ago.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Scope, both, minor: The scope addresses only the person whose neck was squeezed. Step 1 requires someone else to act, and a bystander may not realise that this card applies to them.",
+          "resolution": "No change. Step 1 speaks about the person who does not respond, and the search finds the guide for a witness too."
+        },
+        {
+          "text": "Step 1, both, major: The instruction does not explicitly say to call without delay, use the speaker and assess breathing while waiting for an answer. A reader may wait until the call is answered or finished before checking breathing.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card does not explain that slow, laboured breathing, gasping or panting are abnormal. A bystander may mistake these for normal breathing and select the wrong card.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: There is no instruction for uncertainty about breathing. The source says to assume cardiac arrest and start CPR if in doubt, and explains that the emergency call handler can help.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card omits the warning that brief seizure-like activity can occur at the start of cardiac arrest and that breathing must be assessed when it stops.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The referral to the unconscious-but-breathing card has no trauma exception. Neck injury is possible here, and the source specifically prohibits moving a person with trauma into the recovery position. The destination card was not supplied, so its safeguards cannot be verified.",
+          "resolution": "No change. The card on a person who is unconscious but breathes has the separate steps for a possible injury: do not turn the person while the airway stays open, and hold the head and neck."
+        },
+        {
+          "text": "Step 1, both, major: There is no fallback when the phone cannot connect. The source describes shouting for help, continuing to assess breathing, leaving briefly to call if nobody will come, and starting CPR immediately on return if indicated.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card does not tell a bystander to summon nearby help or arrange early retrieval and use of an AED. These actions may be covered by the linked CPR cards, but their contents are unavailable.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to start CPR with another card can suggest that the reader must find and open that card before acting. The source requires immediate CPR when the criteria are met.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, ru, minor: The abbreviation «СЛР» is unexplained. A frightened reader unfamiliar with it may not understand which life-saving action to start.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The citation for Recognising cardiac arrest points to abls, but the supplied passage appears under rcuk. The cited source and passage cannot be matched as supplied.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The cited adult basic life support guidance does not establish the specific child and infant CPR instructions or the choice between the linked cards. The supplied general guidance supports recognising cardiac arrest in any person, but the age-specific referrals cannot be verified.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 2, both, major: The stroke warning omits difficulty understanding speech. Someone who speaks clearly but cannot understand what others say may miss the instruction to call immediately.",
+          "resolution": "Corrected. Step 2 now gives difficulty to understand other people as a reason for the emergency call."
+        },
+        {
+          "text": "Step 2, both, major: The stroke warning omits the practical checks of smiling and raising both arms. Requiring a visibly drooping side of the face may also miss weakness apparent only in the mouth, eye or smile.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, ru, minor: «Одна сторона лица опустилась» is an awkward description of facial weakness. A reader may expect the entire side of the face to move down and overlook a drooping mouth or eye.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The immediate danger from the attacker appears only after the resuscitation and stroke instructions. A person still under threat may start checking or treating someone before seeking emergency help. The supplied sources establish the danger but give no complete scene-safety procedure.",
+          "resolution": "No change. The guide is for the time after the attack. Step 2 tells to call if the attacker is still a danger."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages support urgent care for breathing difficulty and emergency calls in emergencies. They do not expressly classify every breathing difficulty or continuing threat as requiring an emergency call. MEDSAC separately lists an ambulance among the options for breathing difficulty.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The instruction makes immediate hospital attendance the sole stated route for every listed condition. The sources distinguish urgent care from emergency care and permit a doctor, urgent medical centre, hospital or ambulance. A reader may delay care while trying to reach a hospital.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: A change in breathing overlaps with the breathing difficulty in step 2, and weakness overlaps with the stroke signs. The card does not say that the emergency-call instruction takes priority. A reader may attempt to travel to hospital instead of calling.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, minor: The card removes the significance threshold for a change in breathing. MEDSAC specifies a significant change. The separate Gloucestershire guidance supports any voice change but does not extend that wording to every breathing change.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The source explicitly calls for immediate help when weakness worsens. The card makes any weakness an indication for immediate hospital attendance, without distinguishing general weakness from a new or worsening neurological symptom.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: The urgent list reduces neurological symptoms to selected examples. It omits memory changes and visual or hearing disturbances, which the supplied sources associate with strangulation. A reader with such symptoms may not recognise the need for urgent assessment.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The source describes loss of bladder or bowel control as a serious sign and recommends prompt medical help. It does not specifically require immediate hospital attendance for this sign alone.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: Loss of consciousness, loss of bladder or bowel control and pregnancy have no time reference. Given the broad scope, a reader may interpret a remote episode or a pregnancy that began long after the event as a reason to go to hospital immediately.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 3, ru, minor: «Непроизвольно вышла моча или кал» is awkward and does not clearly describe losing control of the bladder or bowel. The same wording recurs in step 5.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, major: The driving restriction appears after the instruction to go to hospital immediately. A reader who acts on step 3 before reading step 4 may drive during the prohibited period.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 4, both, minor: The driving restriction does not explicitly say that the 24 hours begin when the neck was compressed. The broad time range in the scope makes the starting point less clear.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The cited MEDSAC passage supports getting checked even when feeling well, but the explicit instruction to do so as soon as possible appears in a different passage. The other cited passages do not establish that timing for all readers.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The card gives the driving restriction but omits the related recovery precautions, particularly avoiding contact sports for several weeks and resuming gentle exercise only when ready.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: Telling the doctor about neck compression, unconsciousness and loss of bladder or bowel control is a reasonable inference. Neither cited passage explicitly gives that disclosure instruction.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The explanation about insufficient oxygen appears to apply equally to unconsciousness and loss of bladder or bowel control. The cited IFAS passage explicitly makes that connection only for the latter, and the cited Gloucestershire passage does not explain the cause of unconsciousness.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card weakens the source's description of loss of bladder or bowel control as a serious sign of oxygen deprivation to a possible indication. It also omits the warning that confusion and incomplete memory can make it difficult to describe the event.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, major: The instruction gives the same generic response for all new or worsening symptoms. It does not repeat that delayed stroke signs, breathing difficulty or unresponsiveness require the emergency actions in steps 1 and 2.",
+          "resolution": "Corrected. Step 6 now says to call the emergency number at once for signs of a stroke or difficult breathing."
+        },
+        {
+          "text": "Step 6, both, major: The card does not explicitly identify delayed airway swelling, stroke or collapse as possible complications. The generic warning about later symptoms may leave readers unaware that a serious emergency can develop after they initially feel well.",
+          "resolution": "Partly corrected. Step 6 now names a stroke and difficult breathing among the late signs and says to call the emergency number at once. It does not explain the swelling."
+        },
+        {
+          "text": "Step 6, both, minor: The claim about symptoms starting months later is broader than the cited passages. The clearest explicit support concerns delayed strokes and appears in a different IFAS passage. MEDSAC's days-or-weeks statement is also outside its cited passage.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The card extends the immediate-help instruction to every new symptom, even months later. IFAS specifies immediate help for worsening symptoms in the first few days and gives more general advice for later concerns.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 6, both, major: The follow-up instruction covers symptoms that start or worsen but does not explicitly cover persistent, unchanged symptoms or uncertainty about their connection to the event. Someone already examined may think no further help is needed.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The card does not identify psychological symptoms, memory problems or difficulty concentrating as possible consequences. It omits the advice to seek help for severe psychological symptoms or those that do not begin to settle after several weeks.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, major: The unconditional instruction to write things down comes before the privacy warning. A person whose phone is monitored may create a discoverable record before considering whether it is safe. The card gives no explicit option to postpone recording when no safe place is available.",
+          "resolution": "No change. The warning about a phone that another person can see is in the same step."
+        },
+        {
+          "text": "Step 7, both, minor: The cited privacy warning concerns website visits and Internet history. It does not establish how to conceal notes safely. The card applies that warning to a different type of information without identifying the advice as an inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The privacy condition mentions only access to the phone. It omits computer access, the limits of clearing browsing history and the suggestion to use a safer device when seeking help online.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The prediction of repetition is weaker than the IFAS wording. The card also omits the explicit warning that every strangulation event can be fatal, which matters even after a first incident.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The reassurance that the victim is not to blame is supported by the supplied IFAS leaflet, but the explicit statement appears outside the passages cited for this step.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The card omits the source's urgency for seeking protection when the attacker uses strangulation to control the victim. The general instruction to ask for help gives no indication of how soon to act.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, ru, minor: «Служба поддержки» can mean an ordinary customer or technical support service. The wording does not identify a service that helps people experiencing violence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The unconditional statement that a call remains in the phone's call history is not established by any supplied source. The privacy source addresses Internet history, which is different from call history.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The quick-close label does not explain its privacy limits. A reader may assume that closing the card also removes evidence of activity. The separate call-history warning addresses only one possible trace, and the actual quick-close behaviour is unavailable for verification.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The dated checked label does not say what was checked or by whom. Alongside the two specialist-review disclaimers, it could be mistaken for confirmation that the medical and victim-safety advice was professionally reviewed.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8f5face49bea53c6",
+      "findings": [
+        {
+          "text": "Step 3, both, minor: The step sends a person with serious signs to hospital at once, but the warning not to drive comes only in step 4. A confused or dizzy reader who acts on step 3 can drive there alone.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 1, both, minor: The step says only 'If the breathing is normal'. It does not say that slow, laboured or gasping breathing counts as not normal, so a frightened helper can take gasps for breathing and delay CPR.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, minor: A person with normal breathing is sent to the card for an unconscious person without a warning about a possible neck injury. The cited source excludes trauma from the recovery position.",
+          "resolution": "No change. The card on a person who is unconscious but breathes has the separate steps for a possible injury: do not turn the person while the airway stays open, and hold the head and neck."
+        },
+        {
+          "text": "Step 1, both, minor: The support names the passage 'Recognising cardiac arrest' under abls, but in the given text that passage is under rcuk. The claim itself is supported.",
+          "resolution": "No change. The section is on the page of the source that the step cites. The packet for the check gave it under the other guideline of the same publisher."
+        },
+        {
+          "text": "Step 1, both, minor: The scope speaks to the victim ('your neck'), but step 1 speaks about 'the person' without saying that it is for a helper. A victim alone can lose time on a step that is not for them.",
+          "resolution": "No change. Step 1 speaks about the person who does not respond, and the search finds the guide for a witness too."
+        },
+        {
+          "text": "Step 3, both, minor: A changed breathing sends the reader to hospital, while difficult breathing in step 2 means a call to the emergency number. A frightened person cannot easily tell the two apart and can choose the slower route.",
+          "resolution": "No change. Step 2 gives the emergency call for difficult breathing, and step 3 is for a change that is less serious. The order of the steps keeps the call first."
+        },
+        {
+          "text": "Step 3, both, minor: No cited passage says to go to hospital at once because of loss of bladder or bowel control. ifas calls it a serious sign and gives general advice to get medical help as soon as possible; the card is more cautious than its source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: Memory changes, vision or hearing problems and vomiting are listed in the sources but are in no step. A reader who has only these signs does not learn that they can come from the pressure on the neck.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, both, minor: 'The first 24 hours' has no starting point, although the scope includes events weeks ago. The reader can count from the event, from now or from the medical visit.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 6, both, minor: The medsac passage 'Getting medical attention' does not support late symptoms. The statement about days or weeks is in the medsac passage 'Common side effects of NFSS'.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The step says 'Symptoms' without examples and does not point back to steps 2 and 3. A person who reads it weeks later may not know which symptoms count.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, minor: The cited warning is about visited websites on a phone or computer, not about notes. The advice to hide the notes is a reasonable inference, but the passage does not state it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: 'You are not to blame' is not in the cited passages. The source states it under 'Forensic medical examination' and in the section on psychological symptoms.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Title, en, minor: The English title names a sensation or a force and does not say that a person did it; it can be read as a feeling of pressure in the neck. The Russian title 'Сдавили шею' clearly describes an act by someone.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, ru, minor: English says 'an arm', Russian says 'предплечьем' (forearm). The Russian is narrower and fits a headlock with the bend of the elbow less well.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8f5face49bea53c6",
+      "findings": [
+        {
+          "text": "Title, both, minor: Neither title explicitly names strangulation. The English title could describe a sensation or an ongoing condition, while the Russian title describes something that someone has already done.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The scope requires someone to have squeezed the neck. A person who experienced pressure from one hand, a headlock or a tight object might not recognise this description and could dismiss the need for medical attention.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, ru, minor: «Предплечьем» specifically means the forearm. The English word “arm” is broader, and the source includes headlocks without specifying which part of the arm applies pressure.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The scope includes events arbitrarily far in the past, but the subsequent immediate hospital instructions have no corresponding time limit. Someone who briefly lost consciousness years ago and has recovered could understand that they must go to hospital immediately.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Scope, both, minor: The scope addresses only the person whose neck was squeezed. Step 1 requires a conscious bystander, and the source explicitly includes people helping someone else.",
+          "resolution": "No change. Step 1 speaks about the person who does not respond, and the search finds the guide for a witness too."
+        },
+        {
+          "text": "Scope, both, minor: The card never explicitly states that every episode can threaten life, including the first one. The warning about a fatal next attack could leave the immediate danger less clear.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The instruction does not specify that the emergency call must start without delay and that breathing must be assessed while waiting for an answer. A reader could wait until the call ends before checking breathing.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, minor: The instruction omits speaker mode, which the source recommends so that the caller can assess breathing and receive instructions while using the phone. The possibility that an attacker can hear the call also needs consideration.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The card does not explain that slow, laboured breathing, gasping or panting are abnormal and can indicate cardiac arrest. A frightened bystander could mistake gasps for normal breathing and withhold CPR.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: There is no instruction for a bystander who cannot decide whether breathing is normal. The source directs them to assume cardiac arrest and start CPR if doubt remains, with help from the emergency call handler.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The card omits the possibility of brief seizure-like activity at the onset of cardiac arrest and the instruction to assess breathing as soon as it stops.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The referral to the unconscious-but-breathing card omits the explicit prohibition on moving someone into the recovery position after trauma or with agonal breathing. Neck compression can involve injury, and the destination card is unavailable for verification.",
+          "resolution": "No change. The card on a person who is unconscious but breathes has the separate steps for a possible injury: do not turn the person while the airway stays open, and hold the head and neck."
+        },
+        {
+          "text": "Step 1, both, major: The normal-breathing branch gives no immediate action beyond opening another card. The cited guidance also covers reduced responsiveness, and the supplied text does not establish that the destination card handles this condition or its exceptions correctly.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: There is no fallback when a mobile call is impossible because there is no connection or usable phone. The source gives a sequence for shouting for help, assessing breathing, leaving briefly to summon help if necessary and starting CPR on return when indicated.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to start CPR using another card could make a bystander search for and read that card before starting. The source requires immediate CPR when indicated.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, major: The supplied card does not instruct bystanders to obtain and use an AED as early as possible. The linked CPR cards might contain this instruction, but their contents are unavailable.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, both, minor: The support list attributes “Recognising cardiac arrest” to abls. In the supplied source text, that passage appears under rcuk, so the citation cannot be verified as written.",
+          "resolution": "No change. The section is on the page of the source that the step cites. The packet for the check gave it under the other guideline of the same publisher."
+        },
+        {
+          "text": "Step 1, both, minor: The cited basic life support document is for adults. The supplied passages do not establish the child- or infant-specific CPR instructions or verify the destination card.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 1, ru, minor: «Если нет» has an implicit reference to normal breathing. A reader could interpret it as requiring completely absent breathing before starting CPR.",
+          "resolution": "No change. The step opens the cards on CPR and on a person who is unconscious but breathes. They give this procedure."
+        },
+        {
+          "text": "Step 2, both, major: The stroke instructions omit the practical checks for smiling and raising both arms. Describing facial drooping alone can miss facial weakness that becomes apparent only when the person tries to smile.",
+          "resolution": "No change. A sentence that is longer would delay the call. The step names what a person can see or hear without a test."
+        },
+        {
+          "text": "Step 2, both, major: The speech criterion focuses on unclear speech. A person who cannot speak at all might not recognise that this also fails the source's speech check.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, ru, minor: «Одна сторона лица опустилась» is an awkward description of facial weakness. The source identifies a drooping mouth or eye, which is easier to recognise.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The warning about continuing danger from the attacker comes after the instructions to approach an unresponsive person and make a call. There is no qualification about avoiding exposure to the attacker while obtaining help.",
+          "resolution": "No change. The guide is for the time after the attack. Step 2 tells to call if the attacker is still a danger."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages require urgent care for breathing difficulty but do not explicitly require an emergency call in every such case. Another supplied source lists an ambulance alongside other medical options. The card makes the response more categorical.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages do not explicitly identify continuing danger from the attacker as a separate emergency-call criterion. The more relevant discussion of immediate safety appears in an uncited passage.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The card requires immediate hospital attendance for every listed condition. The sources specify urgent medical care or offer several medical destinations, including a doctor, an urgent medical centre, a hospital or an ambulance. Requiring hospital travel could delay accessible urgent care.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 3, both, major: The instruction to go to hospital appears before the driving prohibition. A reader acting immediately could drive themselves during the first 24 hours without seeing the restriction.",
+          "resolution": "No change. The step on the emergency call comes first, and the next step gives the rule about driving."
+        },
+        {
+          "text": "Step 3, both, major: The categories overlap with step 2. Changed breathing can include difficulty breathing, and weakness can include arm weakness. Someone with emergency-call signs could follow the hospital travel instruction instead.",
+          "resolution": "No change. Step 2 gives the emergency call for difficult breathing, and step 3 is for a change that is less serious. The order of the steps keeps the call first."
+        },
+        {
+          "text": "Step 3, both, minor: The card removes the significance threshold for a change in breathing. The separate source supporting any voice change does not extend that rule to every breathing change.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, major: The source gives neurological symptoms as an open category, with confusion and fainting as examples. The card substitutes a finite list and omits memory changes, which another passage specifically identifies as a possible symptom.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, major: The card does not mention vision loss, blurred vision or hearing problems. Someone experiencing these symptoms may not recognise them as effects of neck compression or disclose them when seeking care.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The source identifies loss of bladder or bowel control as a serious sign and recommends prompt medical help. It does not specifically prescribe immediate hospital attendance for this sign alone.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The wording does not connect loss of consciousness or bladder or bowel control explicitly to the incident or its aftermath. Combined with the unrestricted historical scope, unrelated past events could appear to qualify.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 3, ru, minor: «Непроизвольно вышла моча или кал» is awkward and may be difficult to process under stress. The source describes loss of control, which communicates the relevant event more directly.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The recommendation to seek medical help as soon as possible is supported by the supplied sources, but the cited passages do not explicitly establish that timing. The precise instruction appears elsewhere.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The driving restriction does not explicitly say that the 24 hours start at the time of neck compression. The historical scope makes the starting point worth specifying.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits the source's advice to avoid contact sports for several weeks. This is a concrete restriction relevant to avoiding further injury during recovery.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, both, minor: The remaining recovery advice is absent, including physical and emotional rest, time away from work or school when needed and resuming gentle exercise only when ready.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The instruction to tell the doctor about neck compression, unconsciousness and incontinence is a reasonable inference. Neither cited passage explicitly gives this reporting instruction.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: “This” and «Это» can refer to either unconsciousness or incontinence. The cited IFAS passage specifically identifies incontinence as a serious sign of oxygen deprivation, while the cited Gloucestershire passage does not make that causal statement about unconsciousness.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The card weakens the source's description of incontinence as a serious sign to a possible indication and omits the explicit statement of seriousness.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The card asks the person to recount events without warning that oxygen deprivation can cause confusion and incomplete memory. A person who cannot remember whether they lost consciousness may think they cannot give a useful account.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, ru, minor: The repeated wording «непроизвольно вышла моча или кал» is awkward and may make an embarrassing symptom harder to recognise or report.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, major: The instruction requires immediate medical help for any new or worsening symptom at any later time. IFAS distinguishes worsening symptoms in the first few days from later concerns, for which it recommends seeking help without imposing the same universal urgency.",
+          "resolution": "No change. The guide has no time limit on purpose. A visit to a doctor that was not necessary is the smaller risk."
+        },
+        {
+          "text": "Step 6, both, minor: The statement about symptoms first appearing weeks later cites the MEDSAC health-check introduction instead of the passage that explicitly establishes this delay.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The card generalises the possibility of onset months later to symptoms as a whole. The clearest supplied evidence for that interval concerns stroke and appears in an uncited passage.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, major: The card does not explicitly warn about delayed collapse or swelling around the windpipe. These examples explain why apparent recovery does not rule out later breathing or consciousness emergencies.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits several symptoms that the reader should recognise and monitor, including neck pain, painful breathing, nausea, vomiting and agitation. The generic instruction to act if symptoms appear does not identify them.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits guidance on persistent psychological or cognitive problems. The source recommends seeking help for severe psychological symptoms, symptoms that do not begin to settle after several weeks, and concerning memory or concentration problems.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The explicit instruction to call emergency services for breathing difficulty is stronger than the cited passages, which establish immediate medical help without expressly requiring an ambulance in every case.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, major: The card instructs the reader to create a record before considering whether doing so is safe. It gives no alternative when the attacker can discover the record or when no secure storage is available.",
+          "resolution": "No change. The step says to keep the notes where the person cannot see them, and this includes the case where the phone is not safe."
+        },
+        {
+          "text": "Step 7, both, major: The cited privacy warning concerns website history and recommends a safer device. It does not establish that hiding notes on an accessible phone protects them from discovery. The card could create false confidence in concealed storage.",
+          "resolution": "No change. The step says to keep the notes where the person cannot see them, and this includes the case where the phone is not safe."
+        },
+        {
+          "text": "Step 7, both, minor: The privacy condition mentions only access to the phone. It omits computer access and the source's warning that browsing history cannot be completely cleared, which matters if the reader follows external support links.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, en, minor: “Write down” can suggest a single entry. The Russian «Записывайте» and the source's reference to keeping a record or diary more clearly indicate ongoing documentation as symptoms change.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The card reduces “very likely” to “likely” and «скорее всего». This weakens the source's warning about repeated strangulation.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The instruction to seek help from police or a support service omits the source's explicit urgency when the attacker uses fear and strangulation to control the victim.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The instruction to ask a support service for help has clearer support in an uncited passage. The cited MEDSAC reporting passage describes New Zealand police services and does not establish what specialist support is available in every region.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The reassurance that the victim is not to blame is supported by IFAS, but its clearest explicit support is outside the named passages in the supplied text.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, major: The recommendation to contact police or support services does not mention the risk of using a monitored device or the option of using a friend's phone. The interface warning about call history addresses only part of this risk.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The safeguarding advice does not mention the safety of any children involved. The source explicitly identifies their safety as a concern alongside the victim's own safety.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Interface, both, minor: The unconditional statement that a call will remain in the phone's call history is not established by any supplied source. The cited device-privacy material concerns Internet history, which is different from call history.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, major: “Quick close” and «Быстро закрыть» do not explain what traces remain after closing. A frightened reader could assume that closing removes evidence of activity, particularly after opening external resources.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: “Checked on” and «Проверено» do not specify that the date concerns checking the source. Readers could interpret the label as professional verification of the medical or violence-support advice despite the separate disclaimers.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-29",
+    "version": 1,
+    "content": "8f5face49bea53c6"
+  }
 }

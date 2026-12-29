@@ -1,5 +1,5 @@
 {
-  "content": "b37551e209d88ddb",
+  "content": "2daf527676282a3b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2469,7 +2469,524 @@
           "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b37551e209d88ddb",
+      "findings": [
+        {
+          "text": "Scope, both, minor: The card presents national rules in the present tense without identifying material gaps in verification. The supplied sources do not establish that every quoted edition was in force on the review date.",
+          "resolution": "No change. The scope says that the laws can change and that no lawyer checked the card. The gaps in the sources are open and go to the owner with the card."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked as medical and displays a medical-review warning despite giving legal advice. This can confuse readers about which professional qualifications matter for checking the advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        },
+        {
+          "text": "Interface, both, minor: The unqualified checked date can suggest that the current law was verified. Some sources explicitly describe incomplete checks of amendments or reliance on unofficial copies.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: If the rhythm and timer controls appear on this card, they have no explained purpose. A reader could mistake the beat or countdown for instructions about when to strike or stop.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Step 1, both, minor: The general permission uses unlawfulness as the threshold without explaining that several cited laws require a socially dangerous act. In Russia, conduct known to be insignificant and harmless does not qualify even when it formally resembles an offence.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The opening permission does not state that force must be necessary where the law requires it. A reader who stops here could understand any force used to stop an unlawful attack to be permitted.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, major: The Russian rule about an attacker being ready to act is presented without the cited passage's restriction to attacks that do not involve life-threatening violence. The separate rule for life-threatening violence requires an immediate threat.",
+          "resolution": "No change. Step 4 and step 6 give the separate rule for violence that is a danger to life."
+        },
+        {
+          "text": "Step 2, both, major: The Armenian rule omits that the threatened act must be an unlawful encroachment covered by the Criminal Code. A real threat of conduct outside that category is insufficient under the supplied provision.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, en, major: For Kazakhstan, Kyrgyzstan and Turkmenistan, direct threat can mean an explicit threat without indicating that violence is imminent. The Russian text and supplied provisions use wording that conveys immediacy, which matters when deciding whether to act first.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The UK statement about honest belief leaves the conclusion vague. The source specifically says that this is evidence of acting within the law, and the separate requirement of reasonable force still applies.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The UK passage concerns intruders in the home. Omitting that context can make the advice about acting before an attack appear applicable to every crime inside a home, irrespective of who is involved.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The warning about continuing to hit is narrower than the source. Continuing any attack on the intruder after the danger ends can expose the defender to prosecution, including actions other than hitting.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The Russian disarmament example omits other objects used as weapons and the circumstances used to judge whether a real threat remains. The number of attackers, their physical capabilities and the intensity of the attack can matter.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The Russian passage about mistaken continuation requires that the circumstances made the moment when the attack ended unclear. Merely failing to understand that it ended can sound like a sufficient personal excuse.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The statement that using only necessary force is legally safest is a general recommendation rather than a conclusion established across the cited jurisdictions. Necessity alone does not establish legality where proportionality or other conditions also apply.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The cited Russian point does not itself establish the distinction between life-threatening attacks and other attacks. The claim depends on additional passages that are not cited for this step.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The Russian test is compressed into whether the defence fit the attack. The source specifically asks whether the methods and means were clearly unwarranted by the nature and danger of the attack, and greater resulting harm alone does not establish excess.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, both, minor: The French property rule says only that the standard is stricter. It omits the explicit requirement of strict proportionality, which applies even when nobody is killed.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The opening sentence presents the mismatch test as sufficient for Kazakhstan and Azerbaijan before supplying additional requirements in later sentences. A reader who stops after the first sentence misses the excessive-harm requirement in Kazakhstan and the intent requirement in Azerbaijan.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The Ukrainian summary gives the definition of excess but omits the underlying requirement that harm be necessary and sufficient in the circumstances to avert or stop the encroachment immediately. Readers could mistake the threshold for excess for a complete permission to cause lesser harm.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The Ukrainian provision limits criminal liability for excess to the cases specifically covered by Articles 118 and 124. The card omits that qualification while discussing criminal liability for neighbouring jurisdictions.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, major: The Kyrgyz summary presents two definitions of excess as independent alternatives. This can suggest that any intentional mismatch suffices regardless of harm, or that excessive grave harm suffices regardless of intent, although the supplied paragraphs do not explain their relationship that way.",
+          "resolution": "No change. The article gives both definitions, one in part 2 and one in part 3, and the step gives both."
+        },
+        {
+          "text": "Step 5, both, major: The Kyrgyz property rule is stated without addressing an attack that both seeks property and involves violence dangerous to life and health. The card gives apparently conflicting rules for that situation without establishing which applies.",
+          "resolution": "No change. Part 2 of the article names both situations, and the article does not say which rule comes first. The step repeats the article."
+        },
+        {
+          "text": "Step 5, ru, minor: The Russian wording describes an attacker merely wanting to take property. The English wording and source require an encroachment directed at taking someone else's property, which is more specific than a desire.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The Armenian proportionality test omits the two characteristics to assess, the nature and the danger of the unlawful encroachment. The generic reference to the attack gives less guidance about what must be proportionate.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The Armenian summary omits that an act exceeding the limits is a crime only when the Special Part of the Code provides for it. This distinction also matters for the prosecution warning in step 8.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The long sequence of country-specific rules repeatedly uses there and там. A distressed reader can easily assign a rule about intent, grave harm or property to the wrong country.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The opening advice about the safety of fighting and escaping is not supported by this step's cited legal passages. The supplied police guidance supports escaping when possible and should be cited here.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, major: The Russian example of showing a weapon does not clearly say that there must be grounds to fear that the attacker will actually carry out an immediate threat of life-threatening violence. Fear of the weapon itself could be mistaken for enough to justify unlimited harm.",
+          "resolution": "No change. The step has the condition that the situation gives grounds to fear the threat."
+        },
+        {
+          "text": "Step 6, both, minor: The Russian threat examples omit immediate threats to kill another person or cause life-threatening injury to the defender or someone else. The source also includes objects used as weapons and explosive devices.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, en, minor: The expression violent break-in can suggest that an attacker must physically break a lock, door or window. The cited provisions refer to violent intrusion and do not expressly require damage to a barrier.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, major: The unqualified statement that Turkmen law permits unlimited harm relies on a 2022 text whose later amendments were explicitly not checked. This is a material uncertainty for a statement that could influence a decision to use lethal force.",
+          "resolution": "No change. The scope says that the laws can change. The gap in the Turkmen text after April 2022 is open and goes to the owner with the card."
+        },
+        {
+          "text": "Step 6, en, major: Direct threat in the Turkmen and Kyrgyz exceptions can be read as an explicit but future threat. The supplied Russian provisions require an immediate threat, and the English wording should make that timing clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: The Kyrgyz home-intrusion exception is expressed as a blanket absence of excess. The cited paragraph specifically describes bodily injuries to the attacker, including injuries resulting in death, and does not expressly extend this exception to every kind of harm.",
+          "resolution": "No change. Part 5 says that these acts do not go beyond the limit, also if the attacker dies. The step does not promise more than defence of a home."
+        },
+        {
+          "text": "Step 6, both, minor: The Kyrgyz and Ukrainian exceptions are narrowed to using a weapon or another object. Both provisions also expressly cover other means of defence, which need not be described as objects.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: The Kyrgyz group exception does not explain how to count a mixed group containing adults and pregnant women or children under fourteen. The supplied passage does not clearly settle that question, so the two-person rule can be unsafe to apply to such a group.",
+          "resolution": "No change. The step repeats the article. The article does not say how to count a mixed group."
+        },
+        {
+          "text": "Step 6, both, major: The step discusses weapons, armed attackers and potentially fatal force without the police source's warning that there is no fixed response to an armed attack. Readers need to consider their physical abilities, location and chances of success before attempting resistance.",
+          "resolution": "No change. This guide gives the law. The guides on how to fight back and how to break free tell what to do during an attack."
+        },
+        {
+          "text": "Step 6, both, major: The unusually long paragraph puts several different exceptions involving lethal harm, weapons, groups and homes together. A reader can easily transfer the broad Russian or Turkmen rule to Armenia, where the cited provision imposes a specific lesser-harm test.",
+          "resolution": "No change. Each sentence names its country, and the exceptions stay with their conditions."
+        },
+        {
+          "text": "Step 7, both, major: The escape advice gives no alternative when immediate escape is impossible. The police source advises waiting for another opportunity and warns that an incomplete attempt can make the situation worse.",
+          "resolution": "No change. This guide gives the law. The guides on how to fight back and how to break free tell what to do during an attack."
+        },
+        {
+          "text": "Step 7, both, minor: The card omits the police source's practical escape options, including moving toward an open business or a group of people and hiding when possible. These give a frightened reader a destination or alternative to confrontation.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, minor: The card omits the source's options for avoiding a fight or attracting help, including talking, gaining time, distracting the attacker before fleeing and calling out for help.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, minor: The Belarusian provision expressly introduces the right as belonging to every citizen, while the card addresses all readers without qualification. The remainder of the provision uses broader language, so the supplied text alone leaves its precise application to non-citizens uncertain.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, minor: The contrast between escaping and having a legal right to resist may encourage a reader to stay when leaving is safe. The legal absence of a duty to retreat does not establish that resistance is the safer choice.",
+          "resolution": "No change. The step starts with the advice to get away if it is safe."
+        },
+        {
+          "text": "Step 8, both, minor: The combined surprise rule reduces the assessment to the attack's nature and danger. Several provisions expressly require inability to assess the degree and character of the danger, a distinction that can matter when the type of attack is apparent but its seriousness is unclear.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, en, minor: The Ukrainian phrase upset you so strongly can suggest ordinary distress or anger. The Russian wording and source specify strong emotional agitation caused by the encroachment that prevents the required assessment.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: The Armenian warning merges two distinct grounds for criminal liability. Recognising that no attack existed concerns negligent harm, while exceeding permissible defence concerns a separate offence subject to the Special Part of the Code.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, major: The card explains mistaken self-defence in Armenia but omits the materially different Russian rule. In Russia, the circumstances must give grounds to believe an attack is real, and a mistake without such grounds can lead to ordinary liability.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 9, both, minor: The Armenian provocation rule loses the connection between the person whom the defender intends to harm and the person induced to attack. The supplied provision explicitly links them.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: Preparing or setting a trap can imply that physical preparations must already have occurred. The UK source warns about pre-planning a trap, which can begin earlier.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: The advice to check the legality of carrying any protective object in every country is broader than the cited guidance, which concerns UK knives and weapons. It is a sensible precaution but lacks direct support for its full geographical and material scope.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, major: The statement about good reasons does not explicitly restrict that defence to items that are not banned. A reader could think that a good reason alone permits carrying a banned weapon.",
+          "resolution": "No change. The step says separately that it is illegal even to have a banned weapon."
+        },
+        {
+          "text": "Step 10, both, minor: The card says most knives without explaining the stated exception. The source specifies a folding pocketknife with a cutting edge of at most three inches that does not lock, and both conditions matter.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: The reference to official examples can sound like a complete list of officially recognised reasons. The source gives only some examples, so the absence of self-protection from that list does not independently establish its legal status.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, ru, minor: The Russian wording prohibits threatening someone with a knife or weapon. The English wording and source cover using it in any threatening manner, which can include threatening conduct without an explicit threat.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, ru, minor: The Russian wording says the court decides if the reader is accused, which can include an informal accusation. The source conditions the court's decision on a formal charge of illegal carrying.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: Neither cited passage recommends obtaining legal advice as soon as possible after using force. The supplied UK advice about a lawyer concerns carrying knives or weapons and does not establish this broader recommendation.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 11, both, minor: The reporting instruction gives only the example of saying that an attack occurred. The police source asks the victim to report all known facts, including apparently minor details.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 11, both, minor: The French nighttime presumption is described using a person who is entering. The source describes a person who has entered, so the card can incorrectly suggest that the presumption ends as soon as entry is complete.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, ru, minor: The Russian expression жилое помещение can imply a formally residential premise. The French source and English wording refer to an inhabited place, which does not expressly impose that classification.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, major: The French presumptions could be mistaken for automatic permission to use force in those situations. The card should make clear that these are rules about proof and that the courts still assess the defence.",
+          "resolution": "No change. The step says that the law starts from this view. It gives a rule on proof and no permission."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2daf527676282a3b",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: The opening rule says that defence is possible while the attack continues, and only some countries are then named as also covering a threat. A reader in Ukraine, Belarus, Uzbekistan, Georgia or Azerbaijan can conclude that it is necessary to wait for the first blow, although the card does not say this and the Ukrainian text also covers averting an attack.",
+          "resolution": "No change. The laws of these countries permit defence against an unlawful attack. The step gives a rule about a threat only where a source states it."
+        },
+        {
+          "text": "Step 3, both, minor: The first sentence tells the reader to stop when the danger is over, but the cited UK page also permits a person to stop an intruder who runs away. The card omits this, so the rule is stricter than the source for the United Kingdom.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: For Russia, the card omits that intentional light or medium harm, and any harm caused by negligence, during the defence has no criminal responsibility. The reader gets the limit but not this clear statement from the same cited point.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: For Ukraine, the card gives only the test for going beyond the limit. It omits that the harm must be necessary and sufficient to stop the attack at once, and that liability for excess exists only in the cases of two specific articles.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, ru, minor: The last Russian sentence \"В Армении — когда вы умышленно причинили вред\" has no subject; the word \"превышение\" must be taken from the Kyrgyzstan text before it. The English sentence is complete (\"you go beyond it if\"), so the Russian is harder to understand, mainly when it is read aloud.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The advice to get away safely and the statement that the rules do not make a fight safer have no support in the sources cited for this step, which are only laws and a court ruling. The lmpd source, which supports escape, is cited only in steps 7 and 11; step 7 also repeats the same advice.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The step is one very long paragraph with the exceptions of seven countries. A reader can easily apply the exception of a different country, for example the Kazakhstan or Ukraine break-in rule, to their own country.",
+          "resolution": "No change. Each sentence names its country, and the exceptions stay with their conditions."
+        },
+        {
+          "text": "Step 6, both, minor: The card says that some countries have exceptions but does not say that the given articles of Belarus, Uzbekistan, Georgia and Azerbaijan contain no such exception for violence that is a danger to life. A reader there can wrongly assume that the harm is not limited.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The rule on a mistaken belief in an attack is given only for Armenia, but the Russian ruling has almost the same rule. Its absence can suggest that such a mistake is not covered in Russia.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 9, both, minor: The warning about a trap is given only for the United Kingdom. The Russian ruling in the sources has a different rule for automatic devices that the law does not ban, with a limit on the harm, and the card does not mention it.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: The statement that it is illegal to use any knife or weapon in a threatening way has no link to the UK rule in step 2, and the card omits that an object can be used as a weapon for protection at home. The reader can think that all defensive use of an object is illegal.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The advice to ask a lawyer as soon as possible after the use of force is not in either cited source. It is sensible, but the citations do not support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 11, ru, minor: The Russian \"жилое помещение\" (residential premises) is narrower than the English \"inhabited place\" and the French source. The Russian reader can think that the presumption covers only the rooms of a home.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The scope says that laws can change, but not that some texts can already be out of date. The Turkmenistan text is from 2022 with later amendments not checked, and an amendment to the Kyrgyzstan code takes effect after the check date.",
+          "resolution": "No change. The scope says that the laws can change and that no lawyer checked the card. The gaps in the sources are open and go to the owner with the card."
+        },
+        {
+          "text": "Interface, both, minor: The card has \"medical\": true, so the app can show \"Not reviewed by a medical professional\" on a card about law with no medical content. This label is not relevant and can distract from the important warning that no lawyer checked the card.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2daf527676282a3b",
+      "findings": [
+        {
+          "text": "Scope, both, minor: The scope does not disclose that the current legal position could not be fully verified for several countries. The supplied material identifies an unofficial Azerbaijani consolidation, unchecked amendments in Turkmenistan and uncertainty about the effective date of Kyrgyz amendments.",
+          "resolution": "No change. The scope says that the laws can change and that no lawyer checked the card. The gaps in the sources are open and go to the owner with the card."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked as medical and displays a medical-review warning, although its subject is criminal law. This can confuse readers about the expertise needed to verify the advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        },
+        {
+          "text": "Interface, both, minor: The checked date can be mistaken for confirmation that the law was current on that date. Some source notes explicitly distinguish the date of reading from verification of later amendments or their effective dates.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Step 1, both, major: The general rule can suggest that any unlawful attack permits force. Several cited laws require a socially dangerous act, and the Russian guidance expressly excludes acts that the defender knows are too insignificant to pose such a danger.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, major: The Russian rule about an attacker being ready to act is presented without the qualification in Point 3 that the passage concerns attacks without life-threatening violence. Readers could confuse this threshold with the immediate threat required for the broader permission to cause harm.",
+          "resolution": "No change. Step 4 and step 6 give the separate rule for violence that is a danger to life."
+        },
+        {
+          "text": "Step 2, both, minor: The Armenian rule omits that the threatened unlawful act must be one provided for in the Criminal Code. A real threat of conduct that is merely unlawful does not necessarily meet the cited definition.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, en, minor: The phrase “if a crime takes place” is less precise about timing than the source and the Russian wording. The source requires a crime in progress inside the home.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The statement about strong evidence does not say what the evidence supports. The source specifically means evidence that the person acted within the law, which is not a guarantee of legality.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The supplied home-intruder guidance does not establish that its rule applies throughout every jurisdiction of the United Kingdom. The card makes an unqualified UK-wide claim.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The warning about continuing to hit is narrower than the source's warning about continuing to attack. A reader could think other forms of force remain permissible after the danger ends.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The Russian weapon-transfer exception omits objects used as weapons and the circumstances used to establish a continuing threat. Taking possession of a weapon alone gives no reliable indication that further force is necessary.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, both, minor: The claim that using only necessary force is legally safest is an editorial recommendation that the cited passages do not establish across all countries. Necessary force can still fail a separate proportionality requirement.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The Russian explanation reduces the test to whether the defence clearly fitted the attack. The source specifically assesses whether the methods and means used were clearly unwarranted by the nature and danger of the attack.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, both, minor: The French property rule is described only as stricter, without stating the actual requirement of strict proportionality. The prohibition on intentional killing is only one consequence of that requirement.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The opening sentence presents a clear mismatch as sufficient to exceed the limit in all four countries. Kazakhstan and Azerbaijan have additional conditions stated only in later sentences, so a reader who stops at the first sentence gets an incomplete rule.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: The Turkmen rule changes the wording of the ordinary defence provision by adding an immediacy requirement to the threat. Paragraph 2 refers to a threat without that qualifier, while paragraph 1 expressly requires an immediate threat for unrestricted harm.",
+          "resolution": "No change. Part 1 of the article has the immediate threat, and part 2 has only the word threat. The step uses the stricter reading, so the reader does not get a wider right than the law gives."
+        },
+        {
+          "text": "Step 5, both, minor: The Ukrainian summary omits that exceeding the limits entails criminal liability only in the cases specifically provided for in Articles 118 and 124. Readers may assume that every instance of exceeding the limit automatically results in criminal liability.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, major: The Kyrgyz property rule can be read as applying the ordinary limit to every attempt to take property, even during an armed or life-threatening attack. The card does not explain how that provision interacts with the exceptions in Article 46.",
+          "resolution": "No change. Part 2 of the article names both situations, and the article does not say which rule comes first. The step repeats the article."
+        },
+        {
+          "text": "Step 5, both, major: The two Kyrgyz definitions are presented as independent ways to exceed the limit. The supplied statute gives overlapping formulations, and does not explicitly establish that any intentional mismatch alone is sufficient regardless of the resulting harm.",
+          "resolution": "No change. The article gives both definitions, one in part 2 and one in part 3, and the step gives both."
+        },
+        {
+          "text": "Step 5, both, minor: The Armenian summary omits the specific measures of proportionality, which are the nature and danger of the unlawful act. The shorter wording leaves the reader without the statutory basis for comparison.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The Armenian summary omits the requirement that an act exceeding the limits must be covered by the Special Part of the Criminal Code to constitute a crime.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The advice to escape safely is supported elsewhere in the supplied material, but none of this step's cited passages gives that safety recommendation. The relevant police guidance is missing from this step's citations.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, major: The extensive discussion of weapons and potentially lethal force omits the police guidance that there is no universal response to an armed attack. Readers need to consider their physical ability, surroundings and chances of success before attempting resistance.",
+          "resolution": "No change. This guide gives the law. The guides on how to fight back and how to break free tell what to do during an attack."
+        },
+        {
+          "text": "Step 6, both, major: The Russian example of displaying a weapon can be misunderstood as permission to cause unrestricted harm whenever a weapon causes fear. The source requires grounds to fear that the immediate threat of life-threatening violence will actually be carried out.",
+          "resolution": "No change. The step has the condition that the situation gives grounds to fear the threat."
+        },
+        {
+          "text": "Step 6, both, minor: The Kyrgyz home-entry exception omits that the provision specifically concerns bodily injuries inflicted on the attacker, including injuries resulting in death. The card presents the exception without identifying whose injury or what type of harm it covers.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The Kyrgyz and Ukrainian weapon exceptions are narrowed to weapons and other things. Both sources also cover other means, which need not be physical objects.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The Kyrgyz and Ukrainian summaries omit the express statements that the specified exceptions apply regardless of the severity of harm to the attacker and entail no criminal liability. These are material qualifications of the legal effect.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The Kyrgyz group-attack exception leaves mixed groups ambiguous. Neither the card nor the supplied passage clearly explains how to count a group containing both ordinary attackers and people in the excluded categories.",
+          "resolution": "No change. The step repeats the article. The article does not say how to count a mixed group."
+        },
+        {
+          "text": "Step 6, both, major: Several jurisdictions' exceptions for severe or lethal harm appear in one long paragraph with references such as “there” and “там”. A frightened reader could apply another country's exception, especially the Kyrgyz, Ukrainian or Armenian rules, to their own situation.",
+          "resolution": "No change. Each sentence names its country, and the exceptions stay with their conditions."
+        },
+        {
+          "text": "Step 7, both, major: The card tells readers to leave safely but gives no alternative when immediate escape is impossible. The police guidance advises waiting for another opportunity and warns that an ineffective escape attempt can make the situation worse.",
+          "resolution": "No change. This guide gives the law. The guides on how to fight back and how to break free tell what to do during an attack."
+        },
+        {
+          "text": "Step 7, both, major: The card omits practical ways to reach safety or attract help, including moving toward people or an open business, hiding when possible and calling out loudly for help.",
+          "resolution": "No change. This guide gives the law. The guides on how to fight back and how to break free tell what to do during an attack."
+        },
+        {
+          "text": "Step 7, both, minor: The police guidance includes verbal de-escalation, gaining time and creating an opportunity to escape. The card moves directly from escape to the legal right to resist, leaving out these possible alternatives to physical confrontation.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: The Armenian warning combines two distinct grounds for liability. The source distinguishes negligent harm when the defender could have recognised the absence of an attack from an offence involving excessive defence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The Armenian warning about exceeding the limit omits the additional statutory condition that the offence must be provided for in the Special Part of the Criminal Code.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 9, both, minor: The UK warning describes preparing or setting a trap. The source warns about planning a trap in advance, so the card may suggest that the warning applies only after physical preparation has begun.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The supplied intruder guidance does not establish that the prosecution warning applies uniformly throughout the United Kingdom.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The opening advice refers to the reader's country, which could mean their home country while travelling. The cited rules concern the place where the item is carried.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The summary says that most knives require a good reason but omits the precise folding-pocketknife exception. The cited exception requires both a cutting edge no longer than three inches and a non-locking mechanism.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, major: The description of good reasons does not explicitly say that this assessment concerns items that are not banned. A reader might believe that a personal justification can allow them to carry an otherwise prohibited weapon.",
+          "resolution": "No change. The step says separately that it is illegal even to have a banned weapon."
+        },
+        {
+          "text": "Step 10, ru, minor: The Russian phrase “Угрожать любым ножом или оружием” can suggest an explicit threat directed at someone. The English source covers any use of a knife or weapon in a threatening manner, including conduct without an explicit threat.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The categorical statement about threatening use is not reconciled with the earlier UK guidance allowing reasonable defensive use of an object as a weapon. The supplied passages do not explain how these rules interact, which can leave readers uncertain during an attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The instruction to obtain legal advice as soon as possible after using force is not supported by either cited passage. The separate weapons source recommends legal advice only about specific weapons-law questions.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 11, both, minor: The police reporting instruction omits the source's request to report all known facts, including details that seem insignificant. The short example could be mistaken for a sufficient account.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 11, both, minor: The French nighttime presumption is described as applying when someone is entering. The supplied passage describes repelling someone who has entered, so the card changes the timing and can exclude an intruder already inside.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, ru, minor: The Russian “жилое помещение” suggests premises classified as residential. The French source and English card refer to an inhabited place, which may not have exactly the same scope.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The two French presumptions could be mistaken for automatic permission to use force. The source also explains that the justice system determines whether the response qualifies as self-defence, and the card does not repeat that distinction here.",
+          "resolution": "No change. The step says that the law starts from this view. It gives a rule on proof and no permission."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-29",
+    "version": 1,
+    "content": "2daf527676282a3b"
+  }
 }

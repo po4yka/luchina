@@ -1,5 +1,5 @@
 {
-  "content": "ad49ffd2eeefe397",
+  "content": "8cd11fcffc2cc3e1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -104,6 +104,521 @@
         {
           "text": "Scope, ru, low: The Russian scope names 'пальцы, нос или уши' and does not name toes explicitly as the English does; a reader may think only of fingers.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ad49ffd2eeefe397",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card directs readers to another card without stating that suspected hypothermia requires immediate emergency medical care. The emergency criteria in step 4 also omit hypothermia.",
+          "resolution": "No change. Step 1 sends the reader to the card \"Hypothermia\". Step 1 of that card says to call the emergency number if the person has even one of its signs."
+        },
+        {
+          "text": "Step 1, both, medium: The hypothermia check omits important warning signs, including slurred speech, slow breathing, exhaustion, fumbling hands and memory loss. Readers may miss hypothermia when none of the three listed signs is present.",
+          "resolution": "No change. Step 1 names the signs that a person sees first. Step 1 of the card \"Hypothermia\" also lists unclear speech, slow breathing and great tiredness."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the distinct signs of hypothermia in infants, namely bright red, cold skin and very low energy.",
+          "resolution": "No change. The signs of a baby are in step 3 of the card \"Hypothermia\"."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the measured body temperature threshold below 95 degrees at which the CDC calls for immediate medical attention.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, en, medium: “Cannot stay awake” sets a higher threshold than the NHS warning about struggling to stay awake or the CDC warning about drowsiness. The Russian wording describes overwhelming sleepiness and may prompt action earlier.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to keep a person with suspected hypothermia warm and awake by talking to them until medical help is available. The contents of the referenced card are unavailable for verification.",
+          "resolution": "No change. Step 1 sends the reader to the card \"Hypothermia\", which says to wrap the person (step 5) and to talk to them so that they stay awake (step 9)."
+        },
+        {
+          "text": "Step 1, both, medium: “Start with” the hypothermia card does not explicitly tell readers to treat hypothermia first or to check again after removing wet clothing. The CDC limits its detailed frostbite first aid to people without signs of hypothermia.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, medium: The scope may exclude frostbite on other body parts, particularly the cheeks and chin. The passages describe the listed locations as common sites and also discuss frostbite on the arms and legs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The scope requires freezing or numbness and omits early warning signs such as redness, pain, stinging, unusually firm or waxy skin, and white or grayish-yellow skin. Readers may fail to recognize developing frostbite or take protective action early.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the warning that people may be unaware of their own frostbite because the affected skin is numb.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the warning that redness and blackened skin may be harder to see on black or brown skin.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, ru, low: “Пальцы” does not explicitly distinguish fingers from toes as the English scope does. “Пальцы рук или ног” would remove the ambiguity.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, ru, low: “Сильно замёрзли” can describe feeling very cold without the skin having frozen. The English wording and the source definition refer to actual freezing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to seek medical help comes after moving to shelter and potentially travelling to a place where the person can stay. This can delay an emergency call, whereas the CDC places seeking medical attention first and the NHS requires immediate action for severe symptoms.",
+          "resolution": "No change. Steps 2 and 3 are short and protect the skin from more cold and from a second freeze. Step 1 already sends a person with hypothermia signs to the card that starts with the emergency call."
+        },
+        {
+          "text": "Step 2, both, medium: A place without wind can still leave the person exposed to extreme cold. The sources call for shelter from the cold or a warm room.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card explains when to delay warming but does not explicitly instruct readers to warm the affected skin as soon as possible once refreezing can be prevented.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, high: The card omits the explicit instruction to prevent refreezing after thawing by wrapping the thawed areas and keeping the person warm. The later instructions do not make continued protection from refreezing clear.",
+          "resolution": "No change. Step 3 permits warming only if the part cannot freeze again, and it says that a second freeze makes the damage worse. Steps 6 and 8 keep the person warm and cover the skin."
+        },
+        {
+          "text": "Step 4, both, medium: “Go to a hospital” and “поезжайте в больницу” omit the specific destination of an emergency department. Readers could seek a routine hospital service instead.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to show other frostbite to a doctor gives no timeframe and can sound like routine follow-up. The CDC calls for medical attention as soon as possible for suspected frostbite.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The card makes any blister an emergency criterion. The NHS specifies blisters filled with blood or clear or milky fluid after exposure to very cold temperatures.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the descriptions of white, blue or blotchy frozen skin and black, hard skin associated with tissue death. These descriptions could help readers recognize severe frostbite.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the separate procedure for when medical help is quickly available. MedlinePlus advises applying sterile dressings, separating affected fingers and toes with bandage material, and transporting the person to an emergency department.",
+          "resolution": "No change. Step 4 sends severe frostbite to the emergency service or a hospital. Step 7 is only for the case that help is not near, and the dressing details for a fast transfer do not change what the reader must do."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to remove gloves, boots, rings and other tight items may leave other clothing or jewellery on the affected area. The NHS advises removing clothing and jewellery from that area without limiting removal to tight items.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to wrap the person in something warm without specifying dry layers. The CDC specifies dry blankets and clothing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the NHS instruction for a helper to place the affected part in their lap and gently warm it with their hands.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The wording switches between helping another person and treating oneself. “Your armpits” and the Russian “Укутайтесь” can leave a helper unsure whose body to wrap or whose armpits to use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to warm cold hands under the armpits is unconditional. A reader could follow it even when step 3 requires delaying thawing because refreezing cannot be prevented.",
+          "resolution": "No change. Step 3 says not to warm a part that can freeze again, and step 5 puts the next actions in a warm place."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the recommended soaking duration of 15 to 30 minutes. Readers receive no instruction on how long to continue warming.",
+          "resolution": "No change. The NHS and CDC passages give no soaking time. The step uses warm, not hot, water, so a different time does not cause a burn."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the recommended water temperature of 104°F to 108°F (40°C to 42.2°C). The qualitative instruction is supported by the NHS and CDC, but the numerical guidance is lost.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to keep the water circulating during warming.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The instruction to check the water appears after the instruction to put the affected part into it. A reader following the sentences in order could expose numb skin to excessively hot water before checking it.",
+          "resolution": "Corrected. Step 7 now says to check the water first and then to put the frozen part into it."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not explicitly say that the water must feel comfortable to unaffected skin. It also limits testing to a hand, leaving no clear testing method when both hands are affected.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, en, low: “A hand that is not frozen” could include a hand with reduced sensation or suspected frostbite. The CDC specifies unaffected body parts, and the Russian “здоровой рукой” is closer to that condition.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The statement that numb skin does not feel a burn is absolute. The CDC says the skin may be numb and can easily burn, without asserting complete absence of sensation in every case.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, both, medium: The cloth instruction does not clearly require repeated applications. MedlinePlus specifies applying a warm cloth repeatedly to the ears, nose and cheeks.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, en, low: “A cloth with warm water” is ambiguous about how to prepare the cloth. The Russian version explicitly says to use a cloth moistened with warm water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: “Medical help is not near” describes distance and may be misunderstood when nearby care is unavailable or delayed. The CDC uses availability of immediate care, and MedlinePlus also distinguishes whether help can be obtained quickly.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the instruction to move thawed areas as little as possible. The later walking warning refers only to frozen or frostbitten feet and does not clearly protect all thawed areas.",
+          "resolution": "No change. Step 8 covers the thawed skin, and step 10 limits walking on the feet. The correction of step 10 (finding 50) includes feet that are no longer frozen."
+        },
+        {
+          "text": "Step 8, both, low: The card makes applying a light bandage unconditional. The NHS says to apply a light dressing if one is available.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The elevation instruction names only a hand or foot and omits the purpose of reducing swelling. The NHS refers to the affected body part.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, low: “Руку или ногу” can mean the entire arm or leg, whereas the English instruction specifies the hand or foot. This changes the anatomical wording.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the explicit warning against taking a hot bath to warm the person. The instruction about water for the affected part does not clearly prohibit a hot bath for the whole body.",
+          "resolution": "No change. Step 7 permits only warm, not hot, water and says that numb skin does not feel a burn. A person with hypothermia goes to the card \"Hypothermia\", where step 8 forbids a hot bath."
+        },
+        {
+          "text": "Step 9, both, high: The card omits heat lamps, electric blankets and hair dryers from the prohibited warming methods. It also lacks the general prohibition on direct dry heat that would cover unlisted devices.",
+          "resolution": "No change. Step 9 forbids fire, stove, radiator, heater, hot-water bottle and heating pad. A reader understands a heat lamp as a heater, and step 7 says that numb skin does not feel a burn."
+        },
+        {
+          "text": "Step 9, both, medium: The card prohibits rubbing but does not explicitly prohibit massage. Readers may consider gentle massage different from rubbing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The blister warning is narrower than the source instruction not to disturb blisters. Breaking or puncturing them is only one way of disturbing them.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: “Не прокалывайте пузыри” prohibits puncturing blisters, while the English wording prohibits breaking them by any means.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The warnings against rubbing and unsafe heating appear after the warming and drying instructions. Readers acting one step at a time may encounter these warnings only after attempting to warm or dry the skin.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 10, both, high: The warning against walking comes after instructions to move to shelter, travel to a warm place and seek hospital care. Readers may already have walked on affected feet before seeing the warning.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 10, both, medium: The card does not explicitly include affected toes or explain that walking increases damage. The CDC warns against walking on either feet or toes showing signs of frostbite unless absolutely necessary.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, en, low: “Frozen feet” may be understood to exclude feet that have thawed or show signs of frostbite without obvious freezing. The Russian wording refers more broadly to frostbitten feet.",
+          "resolution": "Corrected. Step 10 says not to walk on frostbitten feet, the same as the Russian text, so thawed feet are included."
+        },
+        {
+          "text": "Step 11, both, low: The card omits plain water as an alternative when a warm drink is unavailable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: Specifying a warm drink without alcohol does not explicitly prohibit drinking alcohol separately. The NHS gives a general instruction not to drink alcohol.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The card omits the NHS pain-relief advice to take paracetamol and the associated warning not to give aspirin to children under 16.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8cd11fcffc2cc3e1",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: The duration of rewarming is missing: 15 to 30 minutes in warm water. The reader does not know when to stop and can take the part out too early.",
+          "resolution": "No change. The NHS and the CDC give no time. The water is warm and not hot, so a different time does not cause a burn."
+        },
+        {
+          "text": "Step 7, both, low: The recommended water temperature (40 to 42.2 °C) and the advice to keep the water moving are missing. The card has only the hand test.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The NHS lists constant shivering, slurred speech, slow breathing, and tiredness with confusion as reasons to call the emergency number. Step 1 only sends the reader to another card and step 4 does not list these signs as a reason to call.",
+          "resolution": "No change. The guide \"Hypothermia\", which step 1 names, starts with the emergency call for one of its signs."
+        },
+        {
+          "text": "Step 1, both, low: Slurred speech and slow breathing are missing from the signs that point to hypothermia.",
+          "resolution": "No change. The guide \"Hypothermia\", which step 1 names, has the full list of signs."
+        },
+        {
+          "text": "Step 4, both, low: Skin that turns black and hard, a sign that the skin dies, is not named among the serious signs.",
+          "resolution": "No change. Step 4 sends severe frostbite to the emergency service or a hospital and any other frostbite to a doctor."
+        },
+        {
+          "text": "Scope, both, low: The card does not describe the early or typical signs: redness or pain, white or grayish-yellow skin, firm or waxy skin. A reader without numbness can fail to recognize frostbite.",
+          "resolution": "No change. The guide opens from the search and from the guide \"Extreme cold\", which names white or numb skin."
+        },
+        {
+          "text": "Scope, both, low: The scope omits the cheeks and the chin, which the source lists as usual places.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, ru, low: 'Сильно замёрзли' means 'got very cold', which is weaker than the English 'frozen'. The Russian scope can cover simply cold fingers.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say what to do when medical help is near: wrap the damaged areas in dressings, separate the fingers and toes, and go to the emergency department without rewarming in water.",
+          "resolution": "No change. Step 4 comes first and sends severe frostbite to help. Step 7 is only for the case that help is not near."
+        },
+        {
+          "text": "Step 7, both, low: The condition 'if medical help is not near' is stricter than the NHS, which gives warm water as an action while the reader waits for help. The sources differ and the card does not cover a long wait nearby.",
+          "resolution": "No change. The careful limit prevents a second freeze and delay when help is near."
+        },
+        {
+          "text": "Step 7, both, low: The warm cloth is given only for the nose and ears. The source also names the cheeks and says to apply the cloth repeatedly.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, ru, low: 'Согревайте теплом тела' has no object after the sentence about the nose and ears. The English names 'the part'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The card omits that thawed areas must be moved as little as possible and that affected fingers and toes must be separated with bandage material.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The ban on rubbing and on direct heat comes after the warming steps 6 and 7. A stressed reader who acts step by step can rub the skin or use a heater before reaching it.",
+          "resolution": "No change. Step 7 permits only warm water or body heat, so a reader who acts step by step does not use a heater."
+        },
+        {
+          "text": "Step 9, both, low: The list of forbidden heat sources omits the heat lamp, the hair dryer and the electric blanket, and the card does not forbid a hot bath.",
+          "resolution": "No change. Step 9 forbids direct heat with common examples, step 7 permits only warm water, and the guide \"Hypothermia\" forbids a hot bath."
+        },
+        {
+          "text": "Step 9, ru, low: 'Не прокалывайте пузыри' forbids only piercing, while the English says 'do not break' and the source says not to disturb the blisters.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: In 'Не грейте её у огня' the pronoun 'её' refers to the skin named two sentences earlier, after a sentence about blisters. Repeating the noun is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: 'Укутайтесь' and 'спрячьте под мышки' speak to the injured person, while steps 1 and 7 speak to a helper. A helper can be unsure who must be wrapped.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The card omits pain relief with paracetamol and the warning not to give aspirin to children under 16.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8cd11fcffc2cc3e1",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The scope limits frostbite to fingers, toes, the nose and ears. The passages also identify the cheeks, chin, arms and legs, and describe frostbite in other skin areas.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The scope may lead readers to wait for freezing or numbness. Redness or pain alone can indicate beginning frostbite and calls for getting out of the cold or protecting exposed skin.",
+          "resolution": "No change. The step to a place without cold is also right for red or painful skin. The guide \"Extreme cold\" protects the skin before the frostbite."
+        },
+        {
+          "text": "Scope, both, medium: The card omits other recognition signs, including white or grayish-yellow skin, unusually firm or waxy skin, and stinging or burning. It also omits the warning that numbness can prevent people from recognizing their own frostbite.",
+          "resolution": "No change. The scope and step 4 give the signs that a person without training sees."
+        },
+        {
+          "text": "Scope, ru, low: «Пальцы» does not explicitly distinguish fingers from toes as the English scope does. Readers may understand it as referring only to fingers.",
+          "resolution": "No change. The Russian word covers fingers and toes, and step 10 names the feet."
+        },
+        {
+          "text": "Scope, ru, low: «Сильно замёрзли» can mean that the body parts feel very cold, whereas English «frozen» describes freezing. The Russian wording also leaves the cause of the loss of sensation less explicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: The card directs readers to another card without explicitly telling them to obtain emergency medical care immediately for suspected hypothermia. The emergency instructions in step 4 cover only skin symptoms.",
+          "resolution": "No change. The card \"Hypothermia\", which step 1 names, starts with the call to the emergency number."
+        },
+        {
+          "text": "Step 1, both, high: The hypothermia check omits important warning signs, including slurred speech, slow breathing, exhaustion, fumbling hands and memory loss. It also omits the distinct signs in infants, namely bright red, cold skin and very low energy.",
+          "resolution": "No change. The card \"Hypothermia\", which step 1 names, has the full list of signs, also for a baby."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the CDC instruction to get immediate medical attention when body temperature is below 95°F.",
+          "resolution": "No change. The card \"Hypothermia\" asks for the emergency call at one sign, which is earlier than a temperature measurement."
+        },
+        {
+          "text": "Step 1, en, medium: «Cannot stay awake» sets a higher threshold than struggling to stay awake or being drowsy. The Russian wording describes overwhelming sleepiness and is closer to the source.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to keep the person warm and keep them awake by talking to them until medical help is available. The referenced hypothermia card is unavailable for verification.",
+          "resolution": "No change. The card \"Hypothermia\" says to keep the person warm and to talk to them so that they stay awake."
+        },
+        {
+          "text": "Step 2, both, medium: A place without wind can still be very cold and exposed. The passages call for shelter from the cold and movement to a warmer place as soon as possible.",
+          "resolution": "No change. The step gives the shelter that is possible at once, and step 3 leads to a warm place where the person can stay."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to reach a warm place where the person can stay comes before the instruction to seek medical help. Readers may delay calling even when emergency symptoms are present.",
+          "resolution": "No change. The step is about the warming. Step 4 gives the call, and no step tells the reader to wait with it."
+        },
+        {
+          "text": "Step 3, both, low: The card states that refreezing makes damage worse as a certainty. MedlinePlus says that it can cause more severe damage.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card warns against starting rewarming when refreezing is possible but does not explicitly instruct readers to prevent refreezing after thawing by wrapping the thawed areas and keeping the person warm.",
+          "resolution": "No change. The reader warms the part only in a place where it cannot freeze again, so the new freezing is prevented."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to show other frostbite to a doctor gives no time frame and may suggest a routine appointment. The passages call for medical attention as soon as possible for suspected frostbite.",
+          "resolution": "No change. Step 4 sends the serious signs to emergency help at once, and all other cases to a doctor. No sentence allows a delay."
+        },
+        {
+          "text": "Step 4, both, medium: «Hospital» and «больница» do not specify the emergency department. The passages direct people with emergency signs to emergency care.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The card makes any blister an emergency criterion. The NHS specifies blisters containing blood or clear or milky fluid.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits black, hard skin as a sign of worsening frostbite and tissue death. Readers may fail to recognize advanced damage, especially if they cannot tell whether the skin is still frozen.",
+          "resolution": "No change. Hard skin is already a sign for the emergency call in step 4."
+        },
+        {
+          "text": "Step 5, both, medium: The wording makes reaching a warm place a prerequisite for removing wet clothing. MedlinePlus gives this instruction after sheltering the person and moving them somewhere warmer, and the CDC allows a shelter.",
+          "resolution": "No change. Wet clothes stay on only until the reader is out of the cold, because bare skin in the cold loses more heat."
+        },
+        {
+          "text": "Step 5, both, low: The removal instruction lists specific items and other tight things, which can leave loose clothing or jewellery on the affected area. The NHS directs readers to remove clothing and jewellery from that area.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to wrap the body in something warm without specifying dry material. The CDC calls for dry layers of blankets and clothing.",
+          "resolution": "No change. Step 5 takes off the wet clothes before this step."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to put cold hands under the armpits does not repeat the restriction against thawing when refreezing is possible. Readers following the numbered steps may start warming their hands despite the warning in step 3.",
+          "resolution": "No change. Step 3 gives the condition before this step, and step 5 is already in a warm place."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the NHS instruction for a helper to place the affected body part in their lap and gently warm it with their hands.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: «Укутайтесь» and «спрячьте» address the injured person directly after step 1 describes helping another person. A helper may be unsure whose body to wrap and whose armpits to use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the alternative procedure when medical help is quickly available. MedlinePlus advises sterile dressings, separating affected fingers and toes with bandage material, and transport to an emergency department.",
+          "resolution": "No change. Near medical help, the reader goes there as step 4 says. Steps 5, 6 and 8 protect the skin on the way."
+        },
+        {
+          "text": "Step 7, both, high: The rewarming instructions do not explicitly require the absence of hypothermia signs. Starting with another card in step 1 leaves it unclear whether readers should return to these instructions while hypothermia symptoms persist.",
+          "resolution": "No change. The reader starts with the card \"Hypothermia\" and stays with it while the signs are present, because the emergency service gives the next steps."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the recommended soaking time of 15 to 30 minutes and gives no indication of how long to continue soaking.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the recommended water temperature of 104–108°F (40–42.2°C). The touch test is supported by the CDC, but readers with a thermometer lose the numerical guidance.",
+          "resolution": "No change. The check by touch needs no thermometer and prevents a burn. The sources allow it."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the instruction to keep the water circulating during rewarming.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, en, medium: A hand that is «not frozen» may still be numb or otherwise affected. The CDC specifies an unaffected body part, and the Russian «здоровой рукой» more clearly conveys that requirement.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card requires a hand for testing the water and gives no alternative when both hands are affected. The CDC permits testing with unaffected parts of the body.",
+          "resolution": "No change. Another person or another part of the body can do the check. The reason in the step, numb skin, makes this clear."
+        },
+        {
+          "text": "Step 7, both, low: The statement that numb skin does not feel a burn is absolute. The CDC says affected areas can easily burn and sensation may be impaired.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, both, medium: The general instruction to immerse the frozen part comes before the separate instruction for the nose and ears. Readers may attempt immersion before realizing that a warm cloth is intended for these areas.",
+          "resolution": "No change. The sentence about the nose and the ears follows directly, and nobody puts the face into the water for this."
+        },
+        {
+          "text": "Step 7, en, medium: «Put a cloth with warm water» is unclear about wetting the cloth and omits repeated application. The Russian wording specifies a cloth moistened with warm water and better suggests continued application.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The warm-cloth instruction omits the cheeks, which MedlinePlus includes alongside the ears and nose.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card makes applying a bandage unconditional. The NHS says to apply a light dressing if one is available.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to move thawed areas as little as possible is missing. The later walking restriction covers only one type of movement.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card limits elevation to a hand or foot, whereas the NHS advises raising the affected body part to reduce swelling.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, low: «Руку или ногу» can mean the whole arm or leg, while the English version specifies the hand or foot.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the explicit warning against taking a hot bath to warm up. The earlier instruction about water temperature addresses only the affected part.",
+          "resolution": "No change. The guide \"Hypothermia\" prohibits a hot bath. Step 7 asks for warm water that is not hot, and only for the frozen part."
+        },
+        {
+          "text": "Step 9, both, high: The list of prohibited heat sources omits heat lamps, electric blankets and hair dryers. It also omits the general prohibition on direct dry heat, so readers may assume unlisted devices are safe.",
+          "resolution": "No change. The step names the usual sources of dry heat in a home, and step 7 gives the safe method, warm water or body heat."
+        },
+        {
+          "text": "Step 9, both, medium: The card prohibits rubbing but does not explicitly prohibit massage. The passages warn against both, and readers may consider gentle massage acceptable.",
+          "resolution": "No change. A massage of the skin is rubbing, which the step prohibits."
+        },
+        {
+          "text": "Step 9, both, medium: The blister warning is narrower than the source instruction to leave blisters undisturbed. Readers may manipulate blisters without deliberately breaking them.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: «Не прокалывайте пузыри» prohibits puncturing only, while the English instruction prohibits breaking them by any means.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The warnings against rubbing and unsafe heat sources appear after the rewarming and dressing instructions. A reader acting one step at a time may already have used these methods.",
+          "resolution": "No change. Steps 7 and 8 give the safe method before the list of prohibited methods, so the reader does not start with a wrong one."
+        },
+        {
+          "text": "Step 10, both, high: The walking restriction appears after instructions to move indoors, reach a warm place and travel to hospital. Readers with frostbitten feet may already have walked unnecessarily before seeing the warning.",
+          "resolution": "No change. The way out of the cold comes first, and the step allows walking if there is no other way."
+        },
+        {
+          "text": "Step 10, both, low: The card does not explicitly include frostbitten toes or explain that walking increases damage. Readers may think walking is acceptable when only their toes are affected.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The card omits water as an alternative when a warm drink is unavailable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The wording specifies a warm drink without alcohol but does not explicitly prohibit drinking alcohol separately. The NHS gives an independent prohibition.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The card omits the NHS advice on paracetamol for pain and the associated warning against giving aspirin to children under 16.",
+          "resolution": "No change. The app gives no medicines and no doses. A doctor or a pharmacist decides."
         }
       ]
     }

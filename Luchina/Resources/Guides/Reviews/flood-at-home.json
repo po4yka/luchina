@@ -1,5 +1,5 @@
 {
-  "content": "6516e3478305bb24",
+  "content": "8c7959cde7a74f85",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -204,6 +204,381 @@
         {
           "text": "Step 1, ru, low: 'Не поезжайте через воду' is awkward; use 'не пытайтесь проехать через воду' or 'не ездите по воде'.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6516e3478305bb24",
+      "findings": [
+        {
+          "text": "Scope, ru, low: The Russian title and scope suggest that water is actively flooding the building. The English scope also covers a building that floodwater has already reached.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card says to call if in danger, while the London Fire Brigade specifies immediate danger. This broadens the condition for an emergency call.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to leave immediately comes before the qualification that evacuation must be safe, which appears in step 7. A reader may be unsure what to do if officials order evacuation but the exit is unsafe.",
+          "resolution": "No change. Step 2, the next step, tells a reader who cannot leave safely to go to the highest floor. So an order to leave does not send the reader out through an unsafe exit."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to take a prepared grab bag when evacuating. This may include essential medication and other emergency supplies.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the warning that delaying or refusing an evacuation can endanger both the occupants and their rescuers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not tell readers to monitor local emergency information and instructions. Readers may miss evacuation orders or changes in the recommended action.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card gives no destination for people who can safely leave. The passages identify higher ground and safe shelter as options and say to find shelter immediately.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The instruction names children and pets but omits other family members who may need help moving to safety.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The passages do not explicitly instruct people trapped in a building to take a phone upstairs. The unconditional wording could suggest that they should retrieve it even if it is elsewhere.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card interprets a closed attic as one with no other exit. The passage does not explicitly define a closed attic this way or establish that any alternative exit makes an attic safe.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, en, low: “Only if there is no other way” is more restrictive than the source's “only if necessary” and leaves unclear what the reader needs another way to do. The Russian wording describes a last resort.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, high: The prohibition covers switches and appliances, while the source covers all electrical equipment. Readers could conclude that other wet electrical equipment is safe to touch.",
+          "resolution": "No change. Switches and appliances are the electrical equipment that a reader touches at home. Step 7 also warns about a fallen wire in water."
+        },
+        {
+          "text": "Step 6, both, medium: The utility shutoff instruction comes after evacuation and movement upstairs or onto the roof. The CDC places it before evacuation, and Be Ready lists it before moving the family to safety, subject to safe conditions.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 6, both, low: The card adds a dry-location requirement for all three utilities and an explicit instruction not to go back down to the water. The passages require safe shutoff and specifically prohibit touching electrical switches while standing in water, but do not state these additional conditions for all utilities.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the CDC instruction to unplug appliances to prevent electric shock when power returns. The separate restrictions on touching wet electrical equipment or standing in water remain important.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: A safe route is presented as the only condition for going out. The London Fire Brigade also says to travel only when really necessary, and Be Ready says to obey notices prohibiting travel.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to turn around and find another route when a road is flooded, and the warning never to drive around barricades.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, ru, high: “Не идите по мостам” can be understood as prohibiting walking only. The English instruction and the source say to stay off bridges over fast-moving water, regardless of how the person is travelling.",
+          "resolution": "Corrected. Step 7 in Russian says not to walk and not to drive on bridges over fast water."
+        },
+        {
+          "text": "Step 7, ru, low: “Над быстрой водой” is less clear than “над водой с быстрым течением”. The latter makes the hazardous condition explicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the reason for avoiding bridges. Fast-moving water can wash them away without warning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: “Shallow fast water” replaces the specific warning that six inches of moving water can knock a person down. Ready.gov does not limit this warning to fast-moving water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning that floodwater can be much deeper than it appears.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card prohibits driving through water but omits the warning that moving water can stall or sweep away vehicles. Ready.gov specifies that one foot of moving water can sweep a vehicle away.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the explicit warning that floodwater can sweep swimmers away and that drowning is a risk regardless of swimming ability.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The electrical warning mentions only a fallen wire. Underground power lines can also electrify floodwater, so the absence of a visible fallen wire does not remove this hazard.",
+          "resolution": "No change. Step 7 tells the reader not to go through flood water at all. So an underground or unseen line adds no different action."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the direct warning never to touch a fallen power line and the instruction to report it to the power company.",
+          "resolution": "No change. Step 7 forbids the water that a fallen wire can electrify, and tells the reader to go out only if the way is safe. A report to the power company does not protect the reader in the first minutes."
+        },
+        {
+          "text": "Step 7, ru, low: “Упавший провод может пустить по ней ток” is awkward and uses an indirect reference to the water. “Из-за оборванного провода вода может оказаться под напряжением” states the danger more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card gives no precautions for unavoidable entry into floodwater. The CDC specifies rubber boots, rubber gloves and goggles, and Be Ready advises moving slowly and carefully and avoiding fast-moving water when entry is absolutely necessary after a flood.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card states that rescuers always go first to people in the greatest danger. The London Fire Brigade describes this priority when widespread flooding causes multiple rescue calls.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to wait for rescuers does not say what to do if the location becomes unsafe or officials issue a new evacuation order. A reader could interpret waiting as overriding the earlier evacuation instruction.",
+          "resolution": "No change. Steps 2 and 4 say what to do when the water rises: go to the highest floor, and to the roof if there is no other way. Step 1 covers an order to leave and a new emergency call."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the warning that floodwater may contain sewage, harmful chemicals and germs that can cause illness or wound infections. The hazard explanation in step 7 covers only physical and electrical dangers.",
+          "resolution": "No change. Steps 1 and 7 keep the reader out of the water, and step 9 tells the reader to wash skin that touched it. The reason about germs adds no action."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not specify that exposed skin should be washed as soon as possible.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the alternative of alcohol-based wipes or sanitizer when soap or water is unavailable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The washing instruction is conditional on direct skin contact with floodwater. The passages also call for handwashing after contact with sewage or contaminated items, and frequent washing of children's hands, always before meals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card omits Be Ready's instructions to use warm soapy water for handwashing, then rinse and dry thoroughly.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, high: The card omits wound care after exposure, including covering clean open wounds with waterproof bandages and seeking immediate medical attention for redness, swelling or discharge.",
+          "resolution": "No change. This card is for the time of the danger, and step 9 tells the reader to wash the skin. I opened the card 'Home after a flood': its step 12 gives the signs of an infected wound and the need for medical help."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the advice to seek prompt medical assessment for embedded objects or high-risk wounds and to have a professional assess the need for a tetanus booster after specified puncture or contaminated wounds.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the instruction to wash clothes contaminated with floodwater or sewage in hot water with detergent before reuse.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the specific warning that even shallow standing water can be dangerous for small children. The earlier explanation focuses on fast-moving water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card does not warn against letting children play with flood-contaminated toys that have not been disinfected.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, ru, low: “Паводковую воду” may suggest a narrower type of flooding than the English “flood water”. The source also covers flooding from rain, coastal storms and failures of water systems.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8c7959cde7a74f85",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: Turning off gas, electricity and water comes only after the steps about going to the highest floor and the roof. The passages give it as an action when water is in the home or before evacuation, so a reader may reach it after leaving the level where the shut-offs are.",
+          "resolution": "No change. The first steps protect life. Step 6 applies only from a dry place, and it says not to go back down to the water."
+        },
+        {
+          "text": "Step 6, both, low: The conditions 'from a dry place' and 'do not go back down to the water' are not stated in the passages. They are a cautious inference from 'if it is safe to do so' and the ban on touching switches while standing in water.",
+          "resolution": "No change. These conditions make the action safer than the source asks, and they follow from its ban on switches in water."
+        },
+        {
+          "text": "Step 1, both, low: The step says 'leave at once' and then 'do not walk, swim or drive through the water' without saying what to do if water blocks the exit. That answer comes only in step 2, and a stressed reader can see a contradiction.",
+          "resolution": "No change. Step 2, the next step, gives the action for a person who cannot leave safely."
+        },
+        {
+          "text": "Step 9, both, low: The step omits 'as soon as possible' for washing the skin and does not give the fallback of alcohol-based wipes or sanitizer when there is no soap or clean water, which is likely in a flooded home.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: There is no advice on open wounds: keep them out of flood water, wash and cover them, and get medical help for signs of infection or a dirty puncture wound.",
+          "resolution": "No change. The guide \"Home after a flood\", step 12, gives the care for a wound."
+        },
+        {
+          "text": "Step 9, both, low: The card does not say why children, pets and skin must be kept away from the water. The passages say that it can contain sewage and chemicals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card does not tell people who evacuate to take their grab bag.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The bridge warning gives no reason. The passage explains that fast water can wash a bridge away without warning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, ru, low: The Russian scope says a building that is being flooded ('которое затапливает'), while the English scope says a building that flood water has reached. The Russian can seem to exclude a building where the water has already risen and stopped.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8c7959cde7a74f85",
+      "findings": [
+        {
+          "text": "Scope, ru, low: The Russian scope describes a building that is actively flooding. The English scope also covers a building that floodwater has already reached, even if the water is no longer rising.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to call the emergency number changes the condition from immediate danger to any danger.",
+          "resolution": "No change. Water that enters the home can become an immediate danger, and an early call is the safer choice."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to monitor local emergency alerts for current information and instructions. Readers may miss new evacuation or shelter instructions.",
+          "resolution": "No change. The guide \"Flood warning\" says to follow official messages. Step 1 follows the officials."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to evacuate omits taking a prepared grab bag. The passages identify medication and other essential supplies as possible contents.",
+          "resolution": "No change. In this situation the reader leaves at once. The guides \"Flood warning\" and \"Emergency bag\" prepare the bag before the flood."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the warning that delaying or refusing an ordered evacuation can endanger both occupants and rescuers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card names children and pets but omits the instruction to move the rest of the family to safety.",
+          "resolution": "No change. The step names those who cannot go alone. The guide speaks to all the people in the building."
+        },
+        {
+          "text": "Step 2, both, low: The passages recommend moving important items to safety but do not specifically instruct trapped occupants to take a phone upstairs. The unconditional wording could encourage someone to delay moving to safety to retrieve it.",
+          "resolution": "No change. The phone is the way to call for help from the upper floor. The step puts the way up first."
+        },
+        {
+          "text": "Step 3, both, medium: The source warns against entering a closed attic. The card substitutes an attic with no other exit, which could be read as permission to enter a closed attic with another apparent exit.",
+          "resolution": "No change. A closed attic is an attic without another way out. The step explains the danger, so the reader knows which attic is safe."
+        },
+        {
+          "text": "Step 4, both, low: The source permits going onto the roof when necessary. The card makes this a last resort, which could make a reader hesitate until every other option has been exhausted.",
+          "resolution": "No change. The order is deliberate: the highest floor is safer than a roof in wind and rain, and the step still allows the roof."
+        },
+        {
+          "text": "Step 5, both, high: The prohibition covers only switches and appliances, while the source covers all electrical equipment. Readers could think they may touch other wet electrical equipment or touch it while standing in water.",
+          "resolution": "No change. In a home, electrical equipment means switches and appliances. The second sentence covers all of them for a person who stands in water."
+        },
+        {
+          "text": "Step 5, ru, low: The word «приборы» does not explicitly identify electrical appliances. «Электроприборы» would make the hazard clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The utility shutoff instruction appears after evacuation, moving upstairs and seeking refuge on the roof. The CDC specifies shutting off utilities before evacuation, and Be Ready lists safe shutoff before moving the family to safety.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 6, both, low: The requirement to operate all three utilities from a dry place and the prohibition on going back downstairs are additional conditions. The passages require safe shutoff and specifically prohibit touching electrical switches while standing in water.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to go out only if the route is safe omits the separate restriction to travel only when necessary and to obey notices prohibiting travel. A safe-looking route alone may appear sufficient reason to leave.",
+          "resolution": "No change. Step 1 follows the officials, and step 8 keeps a person in a safe dry place."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to turn around and find another route when a road is flooded, and the warning never to drive around barricades.",
+          "resolution": "No change. The guide \"Flood warning\" gives the other way and the barriers. The step prohibits any way through the water."
+        },
+        {
+          "text": "Step 7, both, medium: The card replaces the specific warning that six inches of moving water can knock someone down with the less precise description of shallow fast water. Ready.gov does not require the water to be fast-moving for this warning.",
+          "resolution": "No change. The step prohibits any way through the water, so the depth does not change the action."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the warning that floodwater can be much deeper than it appears. Mentioning hidden holes does not convey this separate risk.",
+          "resolution": "No change. The step prohibits any way through the water, also if it looks shallow."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the reason to avoid bridges over fast-moving water. The source warns that the water can wash a bridge away without warning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The warning about electrified water mentions only fallen wires. Underground power lines can also electrify floodwater, so the absence of a visible fallen wire does not rule out this hazard.",
+          "resolution": "No change. The step prohibits any way through the water, which also prevents this danger."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the explicit warning never to touch a fallen power line and the instruction to report it to the power company.",
+          "resolution": "No change. The guide \"Fallen power line\" gives the distance and the call to the electricity company."
+        },
+        {
+          "text": "Step 7, ru, low: The phrase «упавший провод может пустить по ней ток» is awkward and does not clearly identify a power line or state that the water itself can become electrically dangerous.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: «Не идите через воду» can be understood as a prohibition on walking only. The English instruction at this step covers all ways of passing through the water, although step 1 lists all three modes in both languages.",
+          "resolution": "No change. Step 1 names walking, swimming and driving in both languages."
+        },
+        {
+          "text": "Step 7, both, medium: The card prohibits driving through floodwater but omits the warning that moving water can sweep a vehicle away. Ready.gov gives a depth of just one foot for this risk.",
+          "resolution": "No change. Step 1 prohibits driving through the water."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning that people can drown regardless of swimming ability and that even shallow standing water can endanger small children.",
+          "resolution": "No change. Steps 1, 7 and 9 keep adults and children out of the water."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to stay and wait does not explain what to do if an evacuation order arrives while the reader is waiting. It can appear to override the earlier instruction to evacuate immediately when told.",
+          "resolution": "No change. Step 1 has priority: if officials tell the reader to leave, the reader leaves at once."
+        },
+        {
+          "text": "Step 8, both, low: The card presents rescue prioritization as unconditional. The source describes it in the context of widespread flooding and multiple rescue calls.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the warning that floodwater can contain sewage, hazardous chemicals and germs that can cause illness. The earlier list of hazards mentions only physical and electrical dangers.",
+          "resolution": "No change. Step 9 keeps children and pets out of the water and asks for a wash with soap, which is the action against this danger."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to wash exposed skin omits the requirement to do so as soon as possible. Its placement after the instruction to wait for rescuers could encourage delay.",
+          "resolution": "No change. The wash does not depend on the rescuers, and the step gives no reason to wait. The danger of the water itself comes first."
+        },
+        {
+          "text": "Step 9, both, medium: The card gives no alternative when soap or clean water is unavailable. The CDC recommends alcohol-based wipes or sanitizer.",
+          "resolution": "No change. The guide \"Hygiene with little water\" gives the hand sanitizer."
+        },
+        {
+          "text": "Step 9, both, medium: The handwashing instruction is conditional on direct skin contact with floodwater. It omits washing after contact with sewage or objects that have been in floodwater.",
+          "resolution": "No change. The guides \"Sewage in the home\" and \"Home after a flood\" ask for clean hands after the work."
+        },
+        {
+          "text": "Step 9, both, low: The card omits regular handwashing and the specific instruction to wash children's hands often and always before meals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the UK guidance to use warm soapy water, then rinse and dry hands thoroughly. The CDC also supports washing with soap and clean water without specifying temperature.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits wound care after exposure, including protecting clean open wounds with waterproof bandages and seeking immediate medical attention for redness, swelling or oozing.",
+          "resolution": "No change. The guide \"Home after a flood\" gives the medical help for a wound."
+        },
+        {
+          "text": "Step 9, both, low: The card omits washing clothes contaminated by floodwater or sewage in hot water and detergent before reuse.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the warning to keep children away from toys contaminated by floodwater until the toys have been disinfected.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, en, low: In “wash it and your hands,” the pronoun “it” can refer to either the water or the skin. The Russian version identifies the exposed area more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: «Паводковую воду» can suggest water from a river flood specifically. The English term and the sources cover flooding from other causes, including rain and coastal storms.",
+          "resolution": "No change. The title and the scope are about water in the home, so the word covers each cause."
         }
       ]
     }

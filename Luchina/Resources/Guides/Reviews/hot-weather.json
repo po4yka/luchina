@@ -49,6 +49,207 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "028e6200683de9b5",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card does not state that suspected heatstroke is a medical emergency. It directs readers to another card without telling them to call the emergency number or get the person to a hospital immediately.",
+          "resolution": "No change. Step 2 sends the reader to the card \"Heatstroke and heat exhaustion\", and step 1 of that card says to call the emergency number at once for even one sign of heatstroke."
+        },
+        {
+          "text": "Step 2, both, high: No warning signs are given to help readers recognize heatstroke, including confusion, unconsciousness, very high body temperature and hot, dry skin. The contents and availability of the referenced card cannot be verified from the passages.",
+          "resolution": "No change. I checked the card \"Heatstroke and heat exhaustion\", which step 2 names. Step 1 lists confusion, loss of consciousness, a very high temperature, hot skin and other signs."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits immediate cooling measures for suspected heatstroke, including moving the person into cool shade if possible, removing outer clothing and applying cold, wet cloths or soaking clothing with cool water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card gives no signs or immediate response for heat cramps and heat exhaustion. It also omits the instruction to contact a healthcare provider if symptoms worsen or last more than an hour.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: «Перегрев» means overheating in general and is less specific than the English term “heat exhaustion”. The Russian title does not clearly identify the distinct condition described in the passages.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: “Often” gives no indication of how much water to drink. WHO specifies one cup per hour and at least 2–3 litres per day.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card omits advice to avoid caffeine and hot drinks. CDC also suggests limiting drinks high in sugar or sodium.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: «Не пейте алкоголь» is an absolute prohibition, while the English card and NHS say to avoid alcohol and CDC suggests considering limits.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to wet skin or clothes does not specify cool water or lightweight clothing. These details appear in the source cooling instructions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, ru, low: The comma before «принимайте прохладный душ» makes a shower sound like an additional instruction. The English card and NHS present showering and wetting the skin or clothes as alternatives.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The card omits light-colored clothing and light, loose bed linens. “Light” and «лёгкую» can refer only to the weight of the clothing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The second sentence does not explicitly say that the outdoor temperature must be lower than the indoor temperature. Readers could understand “cooler outside” to mean cooler than earlier in the day.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card makes nighttime an example and permits opening windows whenever it is cooler outside. WHO specifies opening windows after dark, and NHS specifies opening them at night.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card tells readers to close curtains but does not say to reopen them at night when the temperature drops. NHS includes curtains and blinds in the reopening instruction.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card limits the shutdown instruction to lights and appliances that give off heat. WHO advises turning off as many electrical devices as possible.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: «Приборы, которые греются» describes appliances that get hot themselves. The English instruction refers to appliances that give off heat.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, high: The fan limits conflict across the sources. CDC permits fans only below 90°F (about 32.2°C), so the card leaves a range up to 35°C in which readers may use a fan despite CDC's warning that it can raise body temperature.",
+          "resolution": "No change. The official sources give 32, 35 and 40 °C. The guide uses the NHS limit of 35 °C, which is between the other two."
+        },
+        {
+          "text": "Step 7, both, medium: NHS says fans can help below 35°C but does not establish 35°C as the point at which a fan can heat the body. WHO permits fans below 40°C and warns of body heating above 40°C, while CDC uses a lower threshold.",
+          "resolution": "No change. The NHS passage says that fans can help below 35 °C. CDC warns that a fan can raise body temperature above about 32 °C, so the warning at 35 °C is safe."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the warning against relying on a fan as the primary cooling method. Readers may assume that a fan alone protects them from heat-related illness below the stated limit.",
+          "resolution": "No change. The card does not offer the fan as a way to cool: step 4 gives water and showers and step 8 gives a cool place. Step 7 only limits the use of a fan."
+        },
+        {
+          "text": "Step 7, ru, medium: «Не включайте вентилятор» tells readers not to switch a fan on. It does not clearly tell them to stop using a fan that is already running when the temperature reaches the limit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: «Может усилить перегрев» suggests worsening existing overheating. The English warning and CDC describe a possible increase in body temperature, even without established overheating.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card makes spending 2–3 hours in a cool place conditional on being unable to cool the home. WHO gives this advice without that condition and specifies spending the time there during the day.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, medium: «Если дома не удаётся охладиться» refers to being unable to cool yourself at home. The English condition refers to being unable to cool the home itself.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the specific advice to use air conditioning or find an air-conditioned location or cooling center when home air conditioning is unavailable. It also omits the advice to identify such places in advance.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits WHO's advice that an outdoor place in the shade may be cooler. This is particularly relevant to the stated scope without electricity.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: Avoiding the sun is narrower than avoiding going outside during the hottest part of the day. Readers may assume that outdoor activity is unrestricted if they stay out of direct sunlight.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: “Hard work” and «тяжёлую работу» may be understood as manual labor only. The passages also advise avoiding strenuous exercise and other high-energy activities, taking breaks and moving outdoor activities to cooler hours.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, en, low: The placement of “in the hottest part of the day” makes it unclear whether the time limit applies to both instructions or only to hard work. The Russian version explicitly applies it to both.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: The card gives no example of peak hours. NHS identifies 11 am to 3 pm as a period when seeking shade is especially important, although the passage is UK-specific.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits advice for people who must go outside to seek shade and wear sunscreen and a hat wide enough to protect the face.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The card says to re-wet the pram cloth when it dries. WHO says to re-wet it as necessary, which does not require waiting until the cloth is dry and the warning against dry coverings applies.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, ru, low: «Возьмите тонкую влажную ткань» says to take a thin damp cloth but does not explicitly say to use it as the pram covering. The English version says to use a wet cloth.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The card omits WHO's suggestion to combine the wet pram cloth with a portable fan for greater cooling. The passages give different temperature limits for fan use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The child clothing instruction omits the need to cover the skin and use a wide-brimmed hat, sunglasses and sunscreen.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits checking room temperatures, especially where people at higher risk live and sleep. This also leaves readers without an explicit instruction to measure the temperature needed for the fan decision.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The list does not clearly identify people with disabilities, chronic heart, lung or kidney conditions, or medicines that increase heat risk. “People who are ill” may be understood to mean only people who are currently unwell.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The card omits specific age guidance for vulnerable groups. NHS highlights people aged 65 and over and children aged 5 and under, including babies.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not identify people who are homeless, work outdoors, do manual labor or exercise outside as groups at increased risk.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The check-in instruction is limited to the listed vulnerable groups. Ready.gov and CDC also advise checking on family, friends and neighbors more generally.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, high: Despite explicitly covering power outages, the card omits the instruction to plan for refrigerated medicines and electronic medical devices when electricity fails.",
+          "resolution": "No change. Step 12 sends questions about medicines to a doctor. The card \"Medical devices and medicines without power\" covers a power cut."
+        },
+        {
+          "text": "Step 12, both, medium: The card does not explain that some medicines can increase dehydration or overheating and that some must be kept out of hot places. Asking a doctor about storage leaves readers without this immediate warning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, low: The card omits the recommendation to make a heat action plan with a doctor. Its instruction to consult a doctor covers medicines only.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits the instruction to provide plenty of cool water and access to comfortable shade for pets outdoors. It also omits the warning that hot asphalt and dark pavement can harm their feet.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 13, ru, low: «Животным» refers to animals generally, while the English instruction and the source refer specifically to pets.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, medium: The card omits the instruction to stay informed about official heat warnings. WHO emphasizes that action must be rapid when a heat alert is issued.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The card omits WHO's drowning warning and instruction never to swim alone.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the warning that humidity increases perceived heat and that direct sunlight can make temperatures feel 10–15°C higher.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the advice to check local air quality alongside the heat forecast. WHO also notes that heatwaves can coincide with hazardous air pollution.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "b58ede071aae81cd",
+  "content": "4cae0de926bb3723",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -95,6 +95,429 @@
         },
         {
           "text": "Scope, both, low: The title says 'Missing relative' in English and 'missing close person' (not necessarily a relative) in Russian.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b58ede071aae81cd",
+      "findings": [
+        {
+          "text": "Scope, both, low: The English title restricts the card to relatives, whereas the Russian title includes any loved one. The English scope also includes any child or adult, whereas the Russian scope requires a close personal relationship.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: The card offers the police as an alternative to the emergency number even for a missing child or someone at serious risk. Missing People says always to dial the emergency number in these cases.",
+          "resolution": "No change. Step 1 says to call at once, and the police answer an emergency call. \"The emergency number or the police\" gets the same urgent response in countries that have different police numbers."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the explicit instruction to call the emergency number quickly if the missing person cannot care for themselves or the reader is seriously worried. Readers may not recognize these as reasons to act immediately.",
+          "resolution": "No change. An adult who cannot care for themselves and is missing may be in danger, and step 1 covers this case. A reader who is seriously worried will read it the same way."
+        },
+        {
+          "text": "Step 1, both, medium: The condition 'may be in danger' is broader than the serious risk of harm or immediate harm specified in the reporting guidance. It may lead readers to use the emergency number for less urgent cases.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to call immediately precedes any instruction to get to safety. After an explosion, the source explicitly says to evacuate if safe and not to stop to make phone calls.",
+          "resolution": "No change. The card is for a search after an emergency, not for the reader's escape. The escape is the subject of the hazard guides, for example the armed attack guide says to run and leave things."
+        },
+        {
+          "text": "Step 2, both, high: The warning against entering a dangerous area omits the explicit instruction not to attempt to rescue trapped people because moving debris could cause further harm. A reader already at the scene could still attempt a rescue.",
+          "resolution": "No change. Step 2 says not to go into a dangerous area and to tell the rescuers where the person can be. This stops a rescue attempt and gives the same report as the source."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to notify emergency personnel immediately when they arrive if someone is known to be trapped. It also replaces a known location of trapped people with a possible location of any missing person.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, en, low: 'Where the person can be' is ambiguous and may suggest where the person is able or permitted to be. The Russian wording more clearly expresses a possible location.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to search the home does not explicitly prohibit entering a damaged building until local authorities declare it safe. Readers may assume that the instruction to search overrides the general warning in step 2.",
+          "resolution": "No change. Step 2 comes first and says not to go into a dangerous area, and a damaged building is one. The after-earthquake guide also says not to go into damaged buildings."
+        },
+        {
+          "text": "Step 3, both, medium: The card presents personal searches as mandatory. Missing People makes them conditional on the reader feeling able to search and having time to do so.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card changes searching the home or the last known location to searching both. It also fails to specify that the home is the missing person's home.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits checking other places where the person would be expected to be. Preparing a list of frequently visited places in step 6 does not cover this search.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits looking for notes, clues, incoming messages, voicemail and emails that could indicate where the person went.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card omits checking when the person was last active on social media or messaging apps.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the reason for checking small spaces and the specific warning that children can hide in very small spaces. It also omits the possibility that the person has fallen and is injured.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: 'Тесные места' suggests cramped places and does not clearly convey very small hiding spaces where a child might be concealed.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to send a message omits the source's advice to explain how worried the sender is.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card assumes a single agreed meeting place and omits the requirement that meeting places be safe and accessible. The source recommends planning several possible locations for different situations.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits contacting the person's workplace. It adds the school as a specific contact, although the passages mention school as a possible location and do not explicitly instruct readers to contact it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The card narrows the designated contact to someone in another city. The source says someone out of town and specifies that all family members should use the same contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to reserve phone calls for emergencies after a disaster. Readers may call everyone on the list instead of using text messages or social media.",
+          "resolution": "No change. Step 3 says to send a text message, and the guide on overloaded networks says to text and not call. Calls to find a missing person are a proper use of the phone."
+        },
+        {
+          "text": "Step 4, both, low: The card asks contacts only whether they know the person's location. It omits asking them to help search or checking whether they have heard from the person without realizing there is cause for concern.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, ru, low: 'Спросите человека в другом городе, которого вы выбрали для связи' has an awkward relative clause whose nearest possible antecedent is 'городе'. The long list ending in 'и школу' also makes it unclear whom at the school to ask.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits recording the search actions and their times so that the reader can give this information to the police.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The card makes continued lack of information the condition for contacting police. The sources allow reporting as soon as the person cannot be found and there is concern for their welfare, even before all the listed searches are complete.",
+          "resolution": "No change. Step 1 calls the police at once if a child is missing or a person may be in danger. Step 5 comes after quick checks, and it says that no wait is necessary."
+        },
+        {
+          "text": "Step 5, ru, high: 'Если ничего не узнали' means that the reader learned nothing at all. Unlike the English wording, it can discourage reporting when the reader has obtained some information but still cannot locate the person.",
+          "resolution": "Corrected. In Russian, step 5 now says \"Если так и не узнали, где человек\", which agrees with \"If you still do not know\"."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly tell readers to report the person missing and share all their safety and welfare concerns with police. Simply contacting police may leave the purpose and urgency of the contact unclear.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The passages establish the absence of a 24-hour waiting requirement in UK guidance. They do not establish that this reporting rule applies in every country where the card will be used.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 6, both, medium: The card places preparation of information after contacting police and presents it as mandatory. The sources recommend gathering available information before a non-emergency report if time permits.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the missing person's full name, date of birth, physical description, clothing, jewellery and mobile number. It also fails to specify a recent photograph.",
+          "resolution": "No change. The police ask for these details when the reader reports. The step names what takes time to find."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits when the person was last seen, who last saw them and where they planned to go that day.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits whether the person has their medication with them and other circumstances that could increase risk, such as unusual changes in behaviour or problems at home, school or work.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card asks only for names of friends and relatives, omitting their addresses and contact numbers. It also omits information about the missing person's online accounts.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, en, low: 'Prepare ... any illness and medicines of the person' is grammatically awkward and may be read as an instruction to collect medicines. The Russian version more clearly asks for information about illnesses and medicines.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: 'Подготовьте ... места, где человек часто бывает' literally asks readers to prepare the places themselves. The sentence needs a noun such as 'список' or 'сведения' to express the intended action.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card limits the tracing advice to disaster or war. The ICRC also describes assistance after other armed conflicts, situations of violence and migration, including cases where families have lost contact without confirmed physical separation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The claim that national societies operate or exist in almost all countries is an inference. The passage gives a count of 192 National Societies and describes a worldwide network without stating country coverage.",
+          "resolution": "No change. The ICRC gives 192 National Societies, so \"almost all countries\" is correct."
+        },
+        {
+          "text": "Step 7, both, low: The card mentions searching but omits the network's services for restoring communication, including free calls and Red Cross messages when ordinary calls are impossible. These services are relevant to readers who cannot reach a relative.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, en, low: 'If the family lost each other' is awkward and can suggest that every family member must have lost contact with every other member. The source also covers a single missing family member.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: 'Если семью разлучили бедствие или война' has awkward plural verb agreement with two singular alternatives joined by 'или'. Rephrasing it as 'Если семья оказалась разлучена из-за бедствия или войны' removes the ambiguity.",
+          "resolution": "No change. A plural verb with two subjects joined by \"или\" is acceptable Russian, and the sense is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4cae0de926bb3723",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The step tells the reader to look in the home without the condition that the building is safe. After an earthquake or explosion the source says not to enter a damaged building until the authorities permit it, and step 2 names only a 'dangerous area'.",
+          "resolution": "No change. Step 2 comes first and says not to go into a dangerous area. A damaged building is one."
+        },
+        {
+          "text": "Step 6, both, medium: Important data for the police is missing: full name and date of birth, a physical description with clothes, and when, where and by whom the person was last seen.",
+          "resolution": "No change. The step gives what takes time to find. The police ask for the name, the description and the last place during the report."
+        },
+        {
+          "text": "Step 6, both, low: The step asks for the names of friends and relatives but not their phone numbers and addresses, and does not ask for the missing person's mobile number.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card omits whether the person has the medicines with them.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The preparation step comes after the step to contact the police and does not say what the data is for. The reader can be unsure if it is for the police or must be ready before the call.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card omits a check for notes, voicemail, messages and recent activity on social media or messaging apps.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The reason to look in small spaces is missing: children can hide there, or the person can have fallen and been injured.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: 'В том числе тесные места' is unnatural for 'small spaces' where a child can hide. The reader can fail to think of cupboards and similar places.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The place of work is missing from the list of contacts. The card names only the school, although the scope includes adults.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The step does not say to use text messages or social media for these contacts and to keep calls for emergencies when networks are overloaded.",
+          "resolution": "No change. Step 3 already uses a text message, and the guide \"Reach your family after a disaster\" gives the rules for calls."
+        },
+        {
+          "text": "Step 4, ru, low: The sentence is hard to read: after 'которого вы выбрали для связи, родных, друзей' the list can seem to continue 'для связи'. The English 'your contact in another city' is much clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: 'If you still do not know' makes the police the step after the search and the calls. One source permits a report as soon as the reader cannot find the person and is worried, and says that an earlier report starts the search sooner.",
+          "resolution": "No change. Step 1 calls at once if a child is missing or a person may be in danger. Step 5 says that no wait is necessary."
+        },
+        {
+          "text": "Step 5, both, low: The statement that there is no 24-hour wait comes only from UK sources, but the card gives it as a fact for every country.",
+          "resolution": "No change. The sentence prevents a dangerous delay. The police of a country can still ask for more details."
+        },
+        {
+          "text": "Scope, both, low: The card does not tell the reader to write down where and when they searched, so that they can tell the police.",
+          "resolution": "No change. The police ask for this during the report. The search of the home is short."
+        },
+        {
+          "text": "Scope, both, low: There is no advice for a person missing abroad: contact the local police and the foreign ministry.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, en, low: 'Ask the national Red Cross or Red Crescent society ... They work in almost all countries' changes from singular to plural, so 'they' is unclear. The Russian text names the societies again.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The step limits the tracing service to a disaster or a war. The source also names other violence and migration.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, ru, low: The Russian title and scope say 'близкий человек' (a loved one), which is wider than the English title 'Missing relative'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4cae0de926bb3723",
+      "findings": [
+        {
+          "text": "Scope, both, low: The English title limits the card to relatives, while the Russian title and scope include any loved one. The English scope also extends beyond relatives.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: Offering the police as an alternative to the emergency number could lead readers to use a non-emergency police channel for a missing child or someone at serious risk. The source explicitly requires an emergency call in these cases.",
+          "resolution": "No change. The step gives the emergency number first. In several regions the police number is an emergency number too."
+        },
+        {
+          "text": "Step 1, both, medium: The card changes the emergency threshold from serious concern, serious risk of harm or immediate harm to any possible danger. This could direct non-emergency cases to the emergency number.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, high: The explicit instruction to call immediately if the person cannot care for themselves is missing. Readers may not recognize this as sufficient reason for an emergency call.",
+          "resolution": "No change. A person who cannot care for themselves may be in danger, and the step covers this."
+        },
+        {
+          "text": "Step 1, ru, medium: The Russian danger condition applies only to adults, whereas the English condition applies to anyone. A child whose location is known but who cannot be reached and may be in danger is not clearly covered by the Russian instruction.",
+          "resolution": "No change. In Russian the call is for each missing child, without the condition of a danger. This is not weaker than the English text."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the explicit warning against attempting to rescue trapped people or moving debris, which could cause further harm. Avoiding entry into a dangerous area does not cover someone already at the scene.",
+          "resolution": "No change. The step sends the reader to the rescuers. The guide \"After an earthquake\" is about the danger in and near buildings."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to notify rescuers omits the urgency and circumstances given in the source. If you know where people are trapped, notify emergency services immediately when they arrive.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, en, low: “Where the person can be” is ambiguous and less natural than “where the person might be.” The Russian wording conveys a possible location more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to search the home does not explicitly exclude damaged buildings or require clearance from local authorities after an earthquake. Readers may consider a damaged home safe enough to enter despite the general warning in step 2.",
+          "resolution": "No change. Step 2 comes first and prohibits a search in a dangerous area, which includes a damaged building."
+        },
+        {
+          "text": "Step 3, both, high: The card does not explicitly put evacuation and instructions from local officials before searching or contacting people. After an explosion, the source directs readers to leave as quickly as safely possible and make contact once safe.",
+          "resolution": "No change. Steps 1 and 2 come first. The guide \"Evacuation\" gives the order to leave."
+        },
+        {
+          "text": "Step 3, both, medium: The card presents personal searches as a required sequence. Missing People makes them conditional on the reader feeling able to search and having time to do so.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card changes searching the home or the last known location to searching both. It also omits other places where the person would normally be expected.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: “The home” and «дом» do not specify that readers should check the missing person's home. This matters if the reader lives elsewhere.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card loses the warning that children may hide in very small spaces and that someone may have fallen and been injured. The Russian «тесные места» suggests cramped places and may not clearly convey very small hiding spaces.",
+          "resolution": "No change. The step says to look also in small spaces. The guide \"Missing child\" gives the places where a child can hide."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits checking for notes, clues, incoming messages, voicemail, emails and recent activity on social media or messaging apps. These may indicate where the person is.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card says to send a text but omits the source's advice to explain that you are worried.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The meeting place is described only as agreed. The source specifies safe, familiar and accessible places and allows for different locations depending on the situation.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not tell readers to reserve phone calls for emergencies when contacting other people after a disaster. The instruction to text in step 3 applies only to the missing person.",
+          "resolution": "No change. The guide \"Reach your family after a disaster\" keeps phone calls for emergencies."
+        },
+        {
+          "text": "Step 4, both, low: “Another city” and «в другом городе» narrow the source's recommendation of someone outside the town. The card also does not clearly identify this person as the shared contact for all family members.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The person's workplace is omitted from the contacts to check. Both versions instead include the school without specifying when it is relevant.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The supplied passages mention school as a possible location or source of problems but do not specifically instruct readers to contact the school. GOV.UK gives the broader advice to contact anyone likely to know the person's whereabouts.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, ru, low: «Спросите … школу» is awkward and leaves unclear whom to contact. «Свяжитесь с сотрудниками школы» would identify the intended recipients more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The card asks only whether contacts know the person's location. It omits asking them to help search and checking whether they have heard from the person, even if they do not know the current location.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to record search actions and their times for the police is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The reporting condition changes from continued concern about the person's safety or welfare to continued ignorance of their location. This could discourage reporting when someone provides a possible location but concerns remain.",
+          "resolution": "No change. Step 1 covers each person who may be in danger, also if somebody names a possible place."
+        },
+        {
+          "text": "Step 5, both, medium: Placing the no-wait advice after the search and contact checklist may imply that readers must complete those steps before reporting. The source allows reporting as soon as the person cannot be found and there is concern for their welfare.",
+          "resolution": "No change. The step says that no wait is necessary, and step 1 gives the immediate call for a child or a danger."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly tell readers to report a missing person and share all safety concerns with the police. The police use this information to assess risk and determine their response.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card does not distinguish a non-emergency report to local police from an emergency call or mention visiting a police station as an option.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: Information gathering comes after contacting police. The sources recommend preparing available information before the report if time permits, without delaying an urgent call.",
+          "resolution": "No change. The order prevents a delay of the call. The police ask for the data during the report."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the missing person's full name, date of birth, physical description, clothing and jewellery. It also omits the requirement that the photograph be recent.",
+          "resolution": "No change. The police ask for the name, the birth date and the description. The guide \"Missing child\" lists them for a child."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits when the person was last seen, who last saw them and where they intended to go that day. Frequently visited places do not provide the same information.",
+          "resolution": "No change. The police ask for this during the report, and step 3 already uses the last place."
+        },
+        {
+          "text": "Step 6, both, medium: The missing person's mobile number and the addresses and contact numbers of family members and close friends are omitted. Names alone may be insufficient for police to contact them.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits whether the person has their medication with them and other circumstances that may increase risk, including unusual changes in behaviour or recent problems at home, school or work.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card omits information about online sites the missing person uses, which the police source lists as helpful.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, en, low: “Prepare … any illness and medicines of the person” is grammatically awkward and could suggest gathering physical medicines. The Russian version more clearly asks for information about illnesses and medication.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: «Подготовьте … места, где человек часто бывает» literally asks readers to prepare the places. «Список мест, где человек часто бывает» would make the intended action clear.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card limits family tracing to disasters and war. The ICRC also covers other armed conflicts, situations of violence and migration, so eligible readers may overlook this service.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The wording suggests that family members must have been separated physically. The source also covers loss of contact and offers ways to restore communication.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The claim about almost all countries is not stated explicitly in the passage, which identifies 192 National Societies and a worldwide network. English describes where they work, while Russian describes where societies exist.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, en, low: “If the family lost each other” is awkward and may obscure that one missing family member is enough to seek help. “Ask … to search” is also less precise than the Russian request for help with tracing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: «Если семью разлучили бедствие или война» has awkward plural verb agreement with two singular alternatives joined by «или». «Если из-за бедствия или войны члены семьи потеряли связь друг с другом» avoids the agreement problem.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
