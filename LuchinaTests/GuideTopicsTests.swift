@@ -68,3 +68,17 @@ import UIKit
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
     }
 }
+
+@Test(arguments: AppLanguage.allCases)
+func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
+    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    let app = AppLocale(language: language, region: "001")
+    let catalog = Guide.catalog(app, library: library)
+    let index = GuideTopics(catalog)
+    let ids = index.incidents.flatMap { $0.guides.map(\.id) }
+    #expect(index.incidents.count == 7)
+    #expect(ids.count == 34 && Set(ids).count == ids.count)
+    #expect(GuideTopics([]).incidents.isEmpty)
+    let subset = GuideTopics(catalog.filter { $0.id == "sinking-car" })
+    #expect(subset.incidents.flatMap { $0.guides.map(\.id) } == ["sinking-car"])
+}

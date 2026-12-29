@@ -1,0 +1,119 @@
+{
+  "format": 2,
+  "id": "hazardous-spill",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "roadcode": {
+      "title": "The Highway Code. Breakdowns and incidents",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdcact": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "highway": {
+      "title": "The Highway Code, Annex 7: First aid on the road",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcwash": {
+      "title": "About Getting Chemicals Off Your Body",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Fuel spill or dangerous cargo",
+    "ru": "Разлив топлива или авария с опасным грузом"
+  },
+  "scope": {
+    "en": "A leaking tanker, fumes, a spill or a vehicle marked for dangerous goods.",
+    "ru": "Течь из цистерны, пары, разлив или транспорт со знаками опасного груза."
+  },
+  "terms": {
+    "en": "hazmat tanker leaking fuel petrol spill toxic vapour placard",
+    "ru": "цистерна течь топливо бензин разлив опасный груз фура утечка пары"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay well away. Do not approach the vehicle or try to rescue people in the spill. Move away from fumes, upwind if possible. Do not smoke. Warn other people from safety.",
+        "ru": "Держитесь подальше. Не подходите к машине и не пытайтесь спасать людей в зоне разлива. Уходите от паров, по возможности против ветра. Не курите. Предупредите других из безопасного места."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 284 and 285"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe distance call emergency services. Give the location, injuries and any markings you can see from there. Do not move closer to read a label.",
+        "ru": "С безопасного расстояния вызовите экстренные службы. Назовите место, травмы и знаки, которые видны оттуда. Не приближайтесь, чтобы прочитать табличку."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 284 and 285"
+        },
+        {
+          "source": "highway",
+          "passage": "Deal with danger and get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If contaminated, remove the chemical from your body as soon as you are safe. Get medical help. Follow official instructions to shelter or evacuate.",
+        "ru": "Если вещество попало на вас, удалите его с тела сразу, как окажетесь в безопасности. Обратитесь за медицинской помощью. Следуйте командам об укрытии или эвакуации."
+      },
+      "support": [
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        },
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        }
+      ],
+      "links": [
+        "chemical-decontamination",
+        "chemical-release"
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "Use your phone only away from flammable cargo or vapours.",
+    "ru": "Пользуйтесь телефоном только вдали от горючего груза и паров."
+  }
+}

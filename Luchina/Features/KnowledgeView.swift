@@ -3,12 +3,24 @@ import SwiftUI
 
 /// A guide in one language, ready to show, search and read aloud.
 struct Guide: Identifiable {
+    struct Choice {
+        let label: String
+        let step: Int?
+        let guide: String?
+    }
+
     struct Step {
         let text: String
         var speech: String?
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
+        var choices: [Choice] = []
+        var links: [String] = []
+        var end = false
+
+        var spoken: String { speech ?? text }
+        var hasNext: Bool { !end && choices.isEmpty }
     }
 
     struct Source: Identifiable {
@@ -26,6 +38,8 @@ struct Guide: Identifiable {
     let keywords: String
     let steps: [Step]
     var scope: String?
+    var callWarning: String?
+    var actionFirst = false
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
@@ -72,6 +86,8 @@ extension Guide {
         title = guide.render(guide.title, language)
         icon = guide.symbol
         keywords = guide.render(guide.terms, language)
+        actionFirst = guide.format == 2
+        callWarning = guide.callWarning.map { guide.render($0, language) }
         scope = guide.scope.map { guide.render($0, language) }
         urgency = guide.urgency
         medical = guide.medical
@@ -83,12 +99,20 @@ extension Guide {
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
-        steps = guide.steps.map { step in
-            Step(text: guide.render(step.text, language),
-                 speech: step.speech.map { guide.render($0, language) },
+        let firstScope = guide.format == 2 ? scope : nil
+        steps = guide.steps.enumerated().map { index, step in
+            let text = guide.render(step.text, language)
+            var speech = step.speech.map { guide.render($0, language) }
+            if index == 0, let firstScope { speech = (speech ?? text) + " " + firstScope }
+            if let warning = guide.callWarning { speech = guide.render(warning, language) + " " + (speech ?? text) }
+            return Step(text: text,
+                 speech: speech,
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
+                 choices: (step.choices ?? []).map {
+                     Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
+                 }, links: step.links ?? [], end: step.end == true)
         }
     }
 }
@@ -250,9 +274,25 @@ struct OpenGuide: Identifiable, Equatable {
     let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
+    var history: [Int] = []
+
+    var canAdvance: Bool { guide.steps[step].hasNext && step + 1 < guide.steps.count }
+
+    mutating func advance(to target: Int) {
+        let current = guide.steps[step]
+        guard guide.steps.indices.contains(target),
+              (canAdvance && target == step + 1) || current.choices.contains(where: { $0.step == target }) else { return }
+        history.append(step)
+        step = target
+    }
+
+    mutating func back() {
+        // A search result can open a step without a previous choice.
+        step = history.popLast() ?? (guide.steps.contains(where: { !$0.choices.isEmpty }) ? 0 : max(0, step - 1))
+    }
     var id: String { guide.id }
 
-    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
+    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers && one.history == other.history }
 }
 
 extension Notification.Name {
@@ -293,6 +333,13 @@ struct GuideView: View {
                     .padding(.horizontal).padding(.vertical, 4)
                     .accessibilityIdentifier("guide.callNote")
             }
+            if !isWithdrawn, let warning = guide.callWarning {
+                Text(warning).font(.footnote.bold()).foregroundStyle(.red)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal).padding(.vertical, 4)
+                    .accessibilityIdentifier("guide.callWarning")
+            }
             if isWithdrawn {
                 List {
                     EmergencyCall()
@@ -324,15 +371,19 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onChange(of: place, initial: true) { session?.guide = place }
+        .onAppear { session?.guide = place }
+        .onChange(of: place) { session?.guide = place }
         .onDisappear {
             stopReading()
             rhythm.stop()
-            session?.guide = nil
-            session?.leaveGuide()
+            if session?.guide?.id == guide.id || session?.guide == nil || guide.discreet {
+                session?.guide = nil
+                session?.leaveGuide()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
+            stopReading()
             // The lock keeps Settings and the tour open, and the setup has no lock.
             if guide.discreet { closeQuickly() }
         }
@@ -360,7 +411,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = guide.steps[step].spoken
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -385,21 +436,22 @@ struct GuideView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    // Format 2 puts the action first on screen and in speech.
+                    if step == 0 && !guide.actionFirst { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].spoken)"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || guide.actionFirst { scope }
                 }
                 .padding(.vertical, 8)
+                destinations
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
@@ -457,6 +509,37 @@ struct GuideView: View {
         if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
     }
 
+    /// Links have no independent content. A withdrawal removes the related button.
+    @ViewBuilder private var destinations: some View {
+        let current = guide.steps[step]
+        ForEach(current.choices.indices, id: \.self) { index in
+            let choice = current.choices[index]
+            if let target = choice.step {
+                Button { place.advance(to: target) } label: {
+                    Label(choice.label, systemImage: "arrow.turn.down.right")
+                        .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guide.choice.\(target + 1)")
+            } else if let id = choice.guide {
+                related(id, label: choice.label)
+            }
+        }
+        ForEach(current.links, id: \.self) { id in related(id) }
+    }
+
+    @ViewBuilder private func related(_ id: String, label: String? = nil) -> some View {
+        if !guide.discreet, let document = GuideLibrary.bundled.guides.first(where: { $0.id == id && $0.discreet != true }) {
+            let target = Guide(document, app.guides.language)
+            NavigationLink {
+                GuideView(guide: target)
+            } label: {
+                Label(label ?? target.title, systemImage: target.icon)
+                    .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("guide.link.\(id)")
+        }
+    }
+
     private var stepControls: some View {
         // A landscape screen is too short for two rows.
         let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
@@ -465,14 +548,16 @@ struct GuideView: View {
                 if guide.discreet { quickClose }
                 HStack {
                     if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.back() }
                             .labelStyle(.iconOnly).buttonStyle(.glass)
-                            .accessibilityLabel(app.text("Previous step"))
+                            .accessibilityLabel(app.text("Previous step")).accessibilityIdentifier("guide.previous")
                     }
                     Spacer()
-                    Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                        if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
-                    }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
+                    if guide.steps[step].choices.isEmpty {
+                        Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
+                            if place.canAdvance { place.advance(to: step + 1) } else { dismiss() }
+                        }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
+                    }
                 }
             }
         }

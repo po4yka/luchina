@@ -1,30 +1,48 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "car-in-flood",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "car.rear.waves.up.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "canal": {
+      "title": "Car canal escape",
+      "publisher": "Drowning Prevention Coalition of Palm Beach County",
+      "url": "https://discover.pbc.gov/drowningprevention/PDF/Car_Canal_Brochure.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ri": {
+      "title": "Vehicle in Water",
+      "publisher": "Rhode Island Division of Motor Vehicles",
+      "url": "https://dmv.ri.gov/node/1301",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
     "cdcfloodwater": {
       "title": "Safety Guidelines: Floodwater",
       "publisher": "US CDC",
       "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
-    },
-    "beflood": {
-      "title": "Flooding",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
-      "region": "GB",
-      "published": "2026-10-12",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "lfbflood": {
       "title": "Flood water is coming into my home",
@@ -32,73 +50,64 @@
       "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
       "region": "GB",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "floodready": {
-      "title": "Floods",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/floods",
-      "region": "US",
-      "published": "2026-12-14",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     }
   },
   "values": {},
   "title": {
-    "en": "Car in flood water",
-    "ru": "Машина попала в наводнение"
+    "en": "Car trapped in floodwater",
+    "ru": "Машина в паводковом потоке"
   },
   "scope": {
     "en": "For people in a car when flood water is on the road or around the car.",
     "ru": "Для тех, кто в машине, когда вода от наводнения на дороге или вокруг машины."
   },
   "terms": {
-    "en": "car flood water road stuck vehicle driving",
-    "ru": "машина автомобиль наводнение вода на дороге заглох тонет поток затопило дорогу"
+    "en": "flood floodwater car stranded fast current flooded road engine stalled",
+    "ru": "машина автомобиль наводнение вода на дороге заглох поток затопило дорогу"
   },
   "steps": [
     {
       "text": {
-        "en": "If water covers the road ahead, turn around and find another route. Never drive into it or around a barrier: even shallow fast water can carry a car away.",
-        "ru": "Если дорога впереди под водой, развернитесь и найдите другой путь. Никогда не въезжайте в воду и не объезжайте ограждения: даже неглубокий быстрый поток может унести машину."
+        "en": "Flooded road? Turn back. If trapped in a fast current, stay in the car and climb onto the roof if water rises inside. If the car plunged into deep water and is sinking, unbuckle now, open a side window, free children and escape through the window immediately.",
+        "ru": "Дорога затоплена? Развернитесь. Если машина застряла в быстром потоке, оставайтесь внутри. Вода поднимается в салоне — выбирайтесь на крышу. Если машина упала в глубокую воду и тонет, сразу отстегнитесь, откройте боковое окно, освободите детей и немедленно выбирайтесь через окно."
       },
       "support": [
+        {
+          "source": "floodready",
+          "passage": "During a flood"
+        },
+        {
+          "source": "canal",
+          "passage": "Escape and laminated versus tempered window glass"
+        },
+        {
+          "source": "ri",
+          "passage": "Power windows and child restraints"
+        },
         {
           "source": "cdcfloodwater",
-          "passage": "Don't drive in flooded areas."
-        },
-        {
-          "source": "beflood",
-          "passage": "Actions you can take if you are about to be flooded or during a flood"
-        },
-        {
-          "source": "lfbflood",
-          "passage": "Driving in flood waters"
-        },
-        {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "passage": "Do not drive through floodwater"
         }
+      ],
+      "links": [
+        "sinking-car"
       ]
     },
     {
       "text": {
-        "en": "If the car stops in water, unfasten all the seat belts.",
-        "ru": "Если машина остановилась в воде, отстегните все ремни безопасности."
-      },
-      "support": [
-        {
-          "source": "lfbflood",
-          "passage": "If your vehicle gets caught in flood waters"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If that water does not flow fast and you can reach dry ground safely, get everybody out at once. Never swim. Never walk through fast water.",
-        "ru": "Если эта вода не течёт быстро и до сухого места можно безопасно добраться, сразу выведите всех. Никогда не плывите. Никогда не идите через быстрый поток."
+        "en": "If the car stops in floodwater, unbuckle the seat belts. Call emergency services now if this does not delay escape. Give your location and say how fast water is rising.",
+        "ru": "Если машина остановилась в паводковой воде, отстегните ремни. Если это не задержит спасение, сразу вызовите экстренные службы. Назовите место и скажите, как быстро прибывает вода."
       },
       "support": [
         {
@@ -107,7 +116,27 @@
         },
         {
           "source": "floodready",
-          "passage": "During a Flood"
+          "passage": "During a flood"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if you have a safe route directly to dry ground, unbuckle and help everyone out. Do not wade or swim through floodwater.",
+        "ru": "Только если можно безопасно выйти прямо на сухое место, отстегните ремни и помогите всем выбраться. Не идите вброд и не плывите через паводковую воду."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a flood"
         }
       ]
     },
@@ -125,6 +154,9 @@
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
         }
+      ],
+      "links": [
+        "sinking-car"
       ]
     },
     {
@@ -149,6 +181,9 @@
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
         }
+      ],
+      "links": [
+        "cold-water"
       ]
     }
   ]

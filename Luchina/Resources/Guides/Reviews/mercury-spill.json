@@ -1,5 +1,5 @@
 {
-  "content": "2ea66876030733d9",
+  "content": "71561921c53a3a68",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,7 +50,7 @@
         },
         {
           "text": "Step 6, both, 1 medium: CDC and EPA do not agree on disposal with household rubbish.",
-          "resolution": null
+          "resolution": "Steps 6 and 7 defer to local waste authorities, as EPA directs. They give no general permission for disposal with household waste."
         },
         {
           "text": "Step 7, both, 1 medium, 3 low: Wording on furniture, bag thickness, labels and authority is general.",
@@ -151,6 +151,14 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "71561921c53a3a68",
+      "findings": []
     }
   ],
   "decision": null

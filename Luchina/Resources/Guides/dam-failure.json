@@ -1,0 +1,109 @@
+{
+  "format": 2,
+  "id": "dam-failure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dam": {
+      "title": "Dam Failures",
+      "publisher": "Missouri State Emergency Management Agency",
+      "url": "https://sema.dps.mo.gov/plan_and_prepare/dam_failure.php",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "damcity": {
+      "title": "Dam Failure Preparedness",
+      "publisher": "City of Oxnard",
+      "url": "https://www.oxnard.gov/fire-department/emergency-management/dam-failure-preparedness",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dam or levee failure",
+    "ru": "Прорыв дамбы или плотины"
+  },
+  "scope": {
+    "en": "For a warning or sudden flooding downstream.",
+    "ru": "При предупреждении о прорыве или внезапном затоплении ниже по течению."
+  },
+  "terms": {
+    "en": "dam burst levee breach reservoir flood wave",
+    "ru": "прорвало дамбу плотину волна затопление водохранилище"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move to high ground immediately if flash flooding threatens. Do not wait for instructions or stop to collect things.",
+        "ru": "При угрозе внезапного затопления немедленно уходите на возвышенность. Не ждите указаний и не задерживайтесь ради вещей."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "During a dam failure"
+        },
+        {
+          "source": "damcity",
+          "passage": "During and after a dam failure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay out of floodwater on foot and in a car. Turn back if the road is flooded. Follow safe local evacuation routes.",
+        "ru": "Не входите в поток и не въезжайте в него. Если дорогу затопило, поверните назад. Следуйте безопасным местным маршрутам эвакуации."
+      },
+      "support": [
+        {
+          "source": "dam",
+          "passage": "During a dam failure"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a flood"
+        }
+      ],
+      "links": [
+        "car-in-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "If trapped in a building, get to the highest accessible level. Avoid a closed attic. Go onto the roof only if necessary and signal for help. Wait for official clearance before returning.",
+        "ru": "Если вы отрезаны в здании, поднимитесь как можно выше. Избегайте закрытого чердака. Выходите на крышу лишь при необходимости и подавайте сигналы о помощи. Возвращайтесь только с разрешения служб."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a flood"
+        },
+        {
+          "source": "damcity",
+          "passage": "During and after a dam failure"
+        }
+      ],
+      "links": [
+        "flood-at-home",
+        "after-flood"
+      ]
+    }
+  ]
+}

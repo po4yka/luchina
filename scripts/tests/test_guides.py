@@ -90,6 +90,36 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_paths_are_forward_reachable_and_localized(self):
+        original = verifier["load"](GUIDES / "power-line-down.json")
+        for target in (0, 1, True, len(original["steps"]) + 1, 6):
+            guide = copy.deepcopy(original)
+            guide["steps"][0]["choices"][0]["step"] = target
+            with self.assertRaisesRegex(ValueError, "invalid step destination|unreachable step"):
+                verifier["check_guide"](guide, guide["id"])
+        choices = original["steps"][0]["choices"]
+        choices[1]["label"]["ru"] = choices[0]["label"]["ru"]
+        with self.assertRaisesRegex(ValueError, "duplicate choice labels"):
+            verifier["check_guide"](original, original["id"])
+
+    def test_links_are_optional_and_never_point_to_discreet_guides(self):
+        guide = verifier["load"](GUIDES / "suspicious-item.json")
+        target = verifier["load"](GUIDES / "unexploded-device.json")
+        guides = {item["id"]: item for item in (guide, target)}
+        verifier["check_references"](guides, {guide["id"]})
+        target["discreet"] = True
+        with self.assertRaisesRegex(ValueError, "invalid guide link"):
+            verifier["check_references"](guides, set())
+
+    def test_both_titles_in_a_spoken_reference_need_approval(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json")
+                  for name in ("suspicious-item", "unexploded-device")}
+        item = guides["suspicious-item"]
+        one, two = [g["title"]["ru"] for g in guides.values()]
+        item["steps"][0]["speech"] = {"ru": f"Карточки «{one}» или «{two}»"}
+        with self.assertRaisesRegex(ValueError, "hidden card"):
+            verifier["check_references"](guides, {item["id"]})
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))

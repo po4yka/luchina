@@ -1,20 +1,38 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "radiation-emergency",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "atom",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "blast": {
+      "title": "Be prepared for a nuclear explosion",
+      "publisher": "FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2024-03/ready.gov_nuclear-explosion-hazard-info-sheet.pdf#page=2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "radfaq": {
+      "title": "Frequently Asked Questions about Radiation Emergencies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/faq/",
+      "region": "US",
+      "published": "2024-04-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
     "readyrad": {
       "title": "Radiation Emergencies",
       "publisher": "US Ready.gov",
       "url": "https://www.ready.gov/radiation",
       "region": "US",
       "published": "2025-01-07",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "damper": {
@@ -23,8 +41,35 @@
       "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
       "region": "US",
       "published": "2026-12-26",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "radwash": {
+      "title": "How to Self-Decontaminate after a Radiation Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/prevention/self-decontaminate.html",
+      "region": "US",
+      "published": "2024-04-15",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "radpet": {
+      "title": "How to Decontaminate Pets After a Radiation Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/prevention/decontaminate-pets.html",
+      "region": "US",
+      "published": "2024-04-15",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "water": {
+      "title": "Food, Drinking Water, and Medicine Safety in a Radiation Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/safety/food-drinking-water-medicine-safety.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "cdcki": {
       "title": "Potassium Iodide (KI)",
@@ -32,31 +77,25 @@
       "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html",
       "region": "US",
       "published": "2025-01-30",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "whoki": {
-      "title": "Use of potassium iodide for thyroid protection during nuclear or radiological emergencies",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodide-for-thyroid-protection-during-nuclear-or-radiological-emergencies",
-      "region": "001",
-      "published": "2025-07-08",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
+    "infantcare": {
+      "title": "Clinical Care for Women Who Are Pregnant or Breastfeeding",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/hcp/clinical-care/breastfeeding.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     }
   },
   "values": {
-    "arrive": {
-      "amount": 10,
-      "unit": "minute",
-      "source": "readyrad",
-      "quote": "you will have 10 minutes or more to find an adequate shelter"
-    },
     "stay": {
       "amount": 24,
       "unit": "hour",
-      "source": "readyrad",
-      "quote": "for the first 24 hours unless threatened by an immediate hazard"
+      "source": "radfaq",
+      "quote": "staying inside for at least 24 hours"
     }
   },
   "title": {
@@ -68,20 +107,27 @@
     "ru": "Для ядерного взрыва, аварии на атомной станции и другого выброса радиации."
   },
   "terms": {
-    "en": "radiation nuclear explosion bomb fallout nuclear power station accident shelter",
-    "ru": "радиация ядерный взрыв атомная бомба радиоактивные осадки АЭС авария на станции реактор укрытие"
+    "en": "radiation emergency nuclear power plant accident radioactive fallout reactor nuclear alert shelter iodine",
+    "ru": "радиация радиоактивные осадки АЭС авария на атомной станции реактор укрытие йодид калия"
   },
   "steps": [
     {
       "text": {
-        "en": "Go into the nearest building immediately and take pets with you. Go to the basement or to the centre of the building, away from windows. The more walls between you and the outside, the better. Brick and concrete protect best.",
-        "ru": "Немедленно зайдите в ближайшее здание и возьмите с собой животных. Спуститесь в подвал или уйдите в середину здания, подальше от окон. Чем больше стен между вами и улицей, тем лучше. Лучше всего защищают кирпич и бетон."
+        "en": "Blast wave coming? Take cover now and lie face down outside. Once it passes, or for a radiation alert without a blast, get into the nearest safe building immediately. Go to a basement or the centre, away from windows, outside walls and roof. Follow alerts now. Bring pets already with you.",
+        "ru": "Приближается ударная волна? Немедленно укройтесь, на улице лягте лицом вниз за преградой. После волны или при радиационной тревоге без взрыва сразу войдите в ближайшее безопасное здание. Идите в подвал или центр здания, дальше от окон, наружных стен и крыши. Сразу следите за оповещениями. Заведите с собой животных, которые рядом."
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "Stay Safe DURING"
+          "source": "blast",
+          "passage": "Survive during and be safe after"
+        },
+        {
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         }
+      ],
+      "links": [
+        "nuclear-blast"
       ]
     },
     {
@@ -101,22 +147,29 @@
         {
           "source": "readyrad",
           "passage": "take cover from the blast behind anything that might offer protection"
+        },
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
         }
+      ],
+      "links": [
+        "nuclear-blast"
       ]
     },
     {
       "text": {
-        "en": "After a nuclear explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors within a few minutes of the explosion, go there at once. Underground car parks and metro stations are also good.",
-        "ru": "После ядерного взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут после взрыва можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
+        "en": "Do not count on a delay before fallout. A car offers little protection. Shelter promptly. Brick or concrete provides better protection if immediately accessible.",
+        "ru": "Не рассчитывайте на запас времени до выпадения осадков. Машина плохо защищает. Укройтесь без промедления. Если рядом есть доступное кирпичное или бетонное здание, оно защитит лучше."
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "GET INSIDE: After a detonation"
+          "source": "blast",
+          "passage": "Survive during and be safe after"
         },
         {
-          "source": "readyrad",
-          "passage": "can be safely reached within a few minutes of the explosion, go there immediately"
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         }
       ]
     },
@@ -137,6 +190,10 @@
         {
           "source": "damper",
           "passage": "Don't close the damper until the fire is out and the embers are cold"
+        },
+        {
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         }
       ]
     },
@@ -157,23 +214,37 @@
         {
           "source": "readyrad",
           "passage": "or if you think you have radioactive material on your body"
+        },
+        {
+          "source": "radwash",
+          "passage": "Remove clothes, wash and protect wounds"
         }
+      ],
+      "links": [
+        "radioactive-dust"
       ]
     },
     {
       "text": {
-        "en": "Wash with soap and water, also your hair. If you cannot wash, use a clean wet cloth to wipe the skin and hair that were not covered. Do not use household cleaning wipes on the skin. Hand sanitizer does not protect you from radioactive dust. Gently brush pets that were outside and wash them with soap and water.",
-        "ru": "Вымойтесь с мылом, в том числе вымойте волосы. Если помыться нельзя, протрите чистой влажной тканью кожу и волосы, которые на улице не были закрыты. Не протирайте кожу салфетками для уборки. Антисептик для рук не защищает от радиоактивной пыли. Животных, которые были на улице, осторожно расчешите щёткой и вымойте с мылом."
+        "en": "Cover wounds. Wash skin and hair gently with warm water and soap. Do not scrub. Without a shower, wipe exposed skin with a clean damp cloth. For an exposed pet, use gloves if available. Gently brush the coat and wash with soap and water if possible. Wash yourself afterwards.",
+        "ru": "Закройте раны. Осторожно вымойте кожу и волосы тёплой водой с мылом. Не трите кожу. Без душа протрите открытые участки чистой влажной тканью. Для ухода за животным с улицы по возможности наденьте перчатки. Осторожно вычешите шерсть и, если можете, вымойте животное водой с мылом. Затем вымойтесь сами."
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "Be Safe AFTER"
+          "source": "radwash",
+          "passage": "Remove clothes, wash and protect wounds"
         },
         {
-          "source": "readyrad",
-          "passage": "use a wipe or clean wet cloth to wipe any skin or hair that was not covered"
+          "source": "radpet",
+          "passage": "Wash your pet"
+        },
+        {
+          "source": "blast",
+          "passage": "Pets and fallout"
         }
+      ],
+      "links": [
+        "radioactive-dust"
       ]
     },
     {
@@ -197,54 +268,54 @@
         {
           "source": "readyrad",
           "passage": "unless threatened by an immediate hazard"
+        },
+        {
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         }
       ]
     },
     {
       "text": {
-        "en": "Eat and drink only what was inside the building or in sealed containers. Wipe containers that were outside with a damp cloth first, and seal the cloth in a plastic bag, away from people and pets. Do not eat or drink food or liquids that were outside uncovered, or food from the garden, until the authorities allow it.",
-        "ru": "Ешьте и пейте только то, что было в здании или в невскрытой упаковке. Упаковку, которая была на улице, сначала протрите влажной тканью, а ткань закройте в пакете подальше от людей и животных. Не употребляйте еду и напитки, которые стояли открытыми на улице, и продукты с огорода, пока власти не разрешат."
+        "en": "Prefer sealed bottled water until authorities clear tap water. Boiling does not remove radioactive material. If no other water is available, drink tap water to stay hydrated. Tap water is suitable for washing. Use food stored indoors or sealed. Wipe exposed containers with a damp cloth and bag the cloth.",
+        "ru": "До разрешения служб выбирайте воду в закрытых бутылках. Кипячение не удаляет радиоактивные вещества. Если другой воды нет, пейте водопроводную, чтобы избежать обезвоживания. Для мытья она подходит. Берите еду из помещения или герметичной упаковки. Протрите упаковку с улицы влажной тканью, ткань уберите в пакет."
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "Be Safe AFTER"
+          "source": "water",
+          "passage": "Drinking water and sealed containers"
         },
         {
-          "source": "readyrad",
-          "passage": "Seal these towels or cleaning cloths in a plastic bag and place them away from people and pets"
-        },
-        {
-          "source": "readyrad",
-          "passage": "Do not consume food from your garden, or food or liquids that were outdoors and uncovered, until authorities tell you it is safe"
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         }
       ]
     },
     {
       "text": {
-        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number. Take iodine tablets only if the authorities tell you to. Iodised salt and supplements with iodine do not replace them.",
-        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу. Таблетки йода принимайте, только если велят власти. Йодированная соль и добавки с йодом их не заменяют."
+        "en": "Take potassium iodide only on instructions from health authorities or a medical professional. It protects only the thyroid against radioactive iodine. Salt and supplements cannot replace it. Do not leave shelter to find it. Follow official instructions for feeding infants and for evacuation. Return only after official clearance.",
+        "ru": "Принимайте йодид калия только по указанию органов здравоохранения или медработника. Он защищает только щитовидную железу от радиоактивного йода. Соль и добавки его не заменяют. Не выходите из укрытия за ним. Следуйте официальным рекомендациям по кормлению младенцев и эвакуации. Возвращайтесь только с разрешения служб."
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "STAY TUNED:"
-        },
-        {
-          "source": "readyrad",
-          "passage": "Be Safe AFTER"
-        },
-        {
           "source": "cdcki",
-          "passage": "Do not take KI unless instructed"
+          "passage": "Limits of KI and risks after a nuclear detonation"
         },
         {
-          "source": "whoki",
-          "passage": "KI tablets should be taken only when explicitly instructed"
+          "source": "radfaq",
+          "passage": "Get inside, stay inside and stay tuned"
         },
         {
-          "source": "cdcki",
-          "passage": "Do not use table salt or foods that contain iodine as a substitute for KI"
+          "source": "water",
+          "passage": "Drinking water and sealed containers"
+        },
+        {
+          "source": "infantcare",
+          "passage": "Radioactive iodine and infant feeding"
+        },
+        {
+          "source": "blast",
+          "passage": "Survive during and be safe after"
         }
       ]
     }

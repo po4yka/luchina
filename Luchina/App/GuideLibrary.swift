@@ -38,6 +38,15 @@ struct GuideDocument: Decodable {
             let label: [String: String]
         }
 
+        struct Choice: Decodable {
+            let label: [String: String]
+            let step: Int?
+            let guide: String?
+        }
+
+        let choices: [Choice]?
+        let links: [String]?
+        let end: Bool?
         let text: [String: String]
         let speech: [String: String]?
         let support: [Support]?
@@ -60,6 +69,7 @@ struct GuideDocument: Decodable {
     let values: [String: Value]
     let title: [String: String]
     let scope: [String: String]?
+    let callWarning: [String: String]?
     let terms: [String: String]
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
@@ -73,12 +83,39 @@ struct GuideDocument: Decodable {
     }
 
     private var valid: Bool {
-        guard format == 1, version > 0, !steps.isEmpty, !license.isEmpty,
+        guard (1...2).contains(format), version > 0, !steps.isEmpty, !license.isEmpty,
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        return steps.allSatisfy(valid)
+        if let callWarning, format != 2 || !readable(callWarning) { return false }
+        var reachable: Set = [0]
+        for (index, step) in steps.enumerated() {
+            guard reachable.contains(index), valid(step) else { return false }
+            if format == 1, step.choices != nil || step.links != nil || step.end != nil { return false }
+            if let end = step.end, !end || step.choices != nil { return false }
+            var links = step.links ?? []
+            if let choices = step.choices {
+                guard choices.count >= 2, choices.contains(where: { $0.step != nil }) else { return false }
+                for choice in choices {
+                    guard readable(choice.label), (choice.guide == nil) != (choice.step == nil) else { return false }
+                    if let target = choice.step {
+                        guard target > index + 1, target <= steps.count else { return false }
+                        reachable.insert(target - 1)
+                    }
+                    if let key = choice.guide { links.append(key) }
+                }
+                for language in AppLanguage.guideLanguages {
+                    let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
+                    guard Set(labels).count == choices.count else { return false }
+                }
+            } else if step.end != true {
+                reachable.insert(index + 1)
+            }
+            guard Set(links).count == links.count, links.allSatisfy({ $0 != id && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil }),
+                  links.isEmpty || discreet != true else { return false }
+        }
+        return true
     }
 
     private func valid(_ step: Step) -> Bool {
@@ -183,9 +220,13 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
+        "sinking-car", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
         "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
-        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
+        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "crash-occupant",
+        "hot-car", "dam-failure", "building-explosion", "chemical-release", "chemical-decontamination", "hazardous-spill",
+        "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
+        "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",

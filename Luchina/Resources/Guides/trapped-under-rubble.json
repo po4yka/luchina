@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "trapped-under-rubble",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "square.stack.3d.down.right.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "explosions": {
       "title": "Explosions",
@@ -14,7 +14,7 @@
       "url": "https://www.ready.gov/explosions",
       "region": "US",
       "published": "2025-07-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "eqready": {
@@ -23,7 +23,7 @@
       "url": "https://www.ready.gov/earthquakes",
       "region": "US",
       "published": "2026-09-09",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdceqafter": {
@@ -32,7 +32,52 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "debris": {
+      "title": "Earthquake Procedures",
+      "publisher": "FEMA",
+      "url": "https://emilms.fema.gov/is_0362a/media/156.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdceqduring": {
+      "title": "Safety Guidelines: During an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kzquakeb": {
@@ -41,17 +86,8 @@
       "url": "https://www.gov.kz/org/emer-zhambyl/press/news/details/690427?lang=ru",
       "region": "KZ",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "cdceqduring": {
-      "title": "Safety Guidelines: During an Earthquake",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
-      "region": "US",
-      "published": "2026-08-21",
-      "checked": "2026-12-26",
-      "license": "US public domain"
     },
     "kgbag": {
       "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
@@ -59,7 +95,7 @@
       "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
       "region": "KG",
       "published": "2024-01-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -94,94 +130,117 @@
         {
           "source": "cdceqafter",
           "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "debris",
+          "passage": "If trapped under debris"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not light matches, a lighter or any other flame, and do not touch switches or appliances: gas can explode.",
-        "ru": "Не зажигайте спички, зажигалку и любой другой огонь, не трогайте выключатели и приборы: газ может взорваться."
+        "en": "Do not light a flame or operate switches. If gas may be leaking, do not use a phone or flashlight. Tap on a pipe or wall or use a whistle instead.",
+        "ru": "Не зажигайте огонь и не трогайте выключатели. Если возможна утечка газа, не пользуйтесь телефоном и фонариком. Стучите по трубе или стене либо свистите в свисток."
       },
       "support": [
         {
           "source": "cdceqafter",
-          "passage": "Inside the home"
+          "passage": "Damaged buildings, trapped people and gas leaks"
         },
         {
-          "source": "kzquakeb",
-          "passage": "Как действовать после землетрясения"
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
+        },
+        {
+          "source": "debris",
+          "passage": "If trapped under debris"
         }
       ]
     },
     {
       "text": {
-        "en": "Check if you are hurt. If you bleed heavily, use the card “Severe bleeding”.",
-        "ru": "Проверьте, не ранены ли вы. Если сильно идёт кровь, действуйте по карточке «Сильное кровотечение»."
+        "en": "Check yourself for injuries. Press firmly on severe bleeding. Do not press on an embedded object. Leave an open chest wound uncovered and press only on the bleeding point.",
+        "ru": "Проверьте, нет ли травм. Сильно прижмите место обильного кровотечения. Не давите на застрявший предмет. Открытую рану груди не закрывайте, прижимайте только кровящий участок."
       },
       "support": [
         {
-          "source": "eqready",
-          "passage": "After an Earthquake"
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Life-threatening bleeding"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
       "text": {
-        "en": "If you have a phone, call the emergency number. Also send your family a text message that says where you are: it can get through when a call does not.",
-        "ru": "Если есть телефон, позвоните в экстренную службу. Отправьте близким текстовое сообщение о том, где вы: оно может дойти, когда не дозвониться."
+        "en": "If there is no suspected gas leak and it is safe, call emergency services. Give your location, injuries and any trapped limbs. If calls fail, text your location to someone who can summon help.",
+        "ru": "Если нет подозрения на утечку газа и это безопасно, вызовите спасателей. Сообщите место, травмы и какие конечности зажаты. Если звонок не проходит, отправьте своё местоположение сообщением тому, кто вызовет помощь."
       },
       "support": [
         {
-          "source": "eqready",
-          "passage": "After an Earthquake"
+          "source": "ge",
+          "passage": "When and how to call"
         },
         {
           "source": "cdceqafter",
-          "passage": "Immediately after an earthquake"
+          "passage": "Damaged buildings, trapped people and gas leaks"
         },
         {
-          "source": "kzquakeb",
-          "passage": "Как действовать после землетрясения"
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
         }
       ]
     },
     {
       "text": {
-        "en": "Tap on a pipe, a wall or another hard part of the building, so that rescuers can hear you.",
-        "ru": "Стучите по трубе, стене или другой твёрдой части здания, чтобы спасатели вас услышали."
+        "en": "Tap on a pipe, wall or another solid part of the building so rescuers can locate you.",
+        "ru": "Стучите по трубе, стене или другой твёрдой части здания, чтобы спасатели определили, где вы."
       },
       "support": [
         {
-          "source": "explosions",
-          "passage": "During or Immediately After an Explosion"
+          "source": "debris",
+          "passage": "If trapped under debris"
         },
         {
-          "source": "cdceqduring",
-          "passage": "If you are in a high-rise building, stay in the building."
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
         }
       ]
     },
     {
       "text": {
-        "en": "Give signals with a whistle or a flashlight if you have one.",
-        "ru": "Подавайте сигналы свистком или фонариком, если они есть."
+        "en": "Use a whistle if available. Avoid electrical devices if a gas leak is possible.",
+        "ru": "Если есть свисток, подавайте им сигналы. Если возможна утечка газа, не используйте электроприборы."
       },
       "support": [
         {
-          "source": "explosions",
-          "passage": "During or Immediately After an Explosion"
+          "source": "debris",
+          "passage": "If trapped under debris"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
         }
       ]
     },
     {
       "text": {
-        "en": "Shout only if you have no other way to give a signal: when you shout, you breathe in dust.",
-        "ru": "Кричите, только если других способов нет: при крике вы вдыхаете пыль."
+        "en": "Shout only as a last resort. Shouting makes you breathe in dust.",
+        "ru": "Кричите только в крайнем случае. При крике вы вдыхаете пыль."
       },
       "support": [
         {
-          "source": "explosions",
-          "passage": "During or Immediately After an Explosion"
+          "source": "debris",
+          "passage": "If trapped under debris"
         }
       ]
     },
@@ -209,5 +268,9 @@
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, do not use a phone nearby.",
+    "ru": "Если возможна утечка газа, не пользуйтесь телефоном рядом с ней."
+  }
 }

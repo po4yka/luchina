@@ -1,30 +1,30 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "unexploded-device",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "exclamationmark.octagon",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "3rs": {
-      "title": "3Rs Explosives Safety Education",
-      "publisher": "US Department of Defense, DENIX",
-      "url": "https://www.denix.osd.mil/uxo/",
-      "region": "US",
-      "published": "2022-10-26",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
     "unmas": {
       "title": "Landmines, Explosive Remnants of War and IED Safety Handbook",
       "publisher": "UN Mine Action Service",
       "url": "https://unmas.un.org/sites/default/files/handbook_english.pdf",
       "region": "001",
       "published": "2015-01-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "3rs": {
+      "title": "3Rs Explosives Safety Education",
+      "publisher": "US Department of Defense, DENIX",
+      "url": "https://www.denix.osd.mil/uxo/",
+      "region": "US",
+      "published": "2022-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "icrcalive": {
       "title": "Staying Alive",
@@ -32,7 +32,7 @@
       "url": "https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc_002_0717.pdf",
       "region": "001",
       "published": "2005-12-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -42,12 +42,6 @@
       "unit": "metre",
       "source": "icrcalive",
       "quote": "proximity (within 100 metres) to a mine"
-    },
-    "clear": {
-      "amount": 300,
-      "unit": "metre",
-      "source": "unmas",
-      "quote": "at minimum a distance of 300 metres"
     }
   },
   "title": {
@@ -55,12 +49,12 @@
     "ru": "Мина или снаряд"
   },
   "scope": {
-    "en": "For an object that can explode: a mine, a shell, a grenade, a bomb or another suspicious object, also an abandoned one.",
-    "ru": "Для предмета, который может взорваться: мины, снаряда, гранаты, бомбы или другого подозрительного предмета, в том числе брошенного."
+    "en": "Suspected mines, grenades, shells or unexploded ammunition. An unattended bag in a public place has separate guidance.",
+    "ru": "При подозрении на мины, гранаты, снаряды или неразорвавшиеся боеприпасы. Для бесхозной сумки в общественном месте есть отдельная инструкция."
   },
   "terms": {
-    "en": "mine shell grenade bomb unexploded ordnance UXO minefield drone suspicious object",
-    "ru": "мина снаряд граната бомба неразорвавшийся боеприпас минное поле растяжка беспилотник дрон подозрительный предмет"
+    "en": "mine shell grenade bomb unexploded ordnance UXO minefield fallen drone tripwire",
+    "ru": "мина снаряд граната бомба неразорвавшийся боеприпас минное поле растяжка упавший беспилотник дрон"
   },
   "steps": [
     {
@@ -88,30 +82,25 @@
         {
           "source": "unmas",
           "passage": "tripwires"
+        },
+        {
+          "source": "icrcalive",
+          "passage": "Dealing with the mine threat, page 46"
         }
+      ],
+      "links": [
+        "suspicious-item"
       ]
     },
     {
       "text": {
-        "en": "If there can be mines in this area and you are not sure that you are on a safe road or path, do not move your feet. If you are in a vehicle there, stop and stay in it. Get out only if it is on fire or staying is deadly, and then walk back only in its wheel tracks. Warn the people near you. Shout for help, but keep others away.",
-        "ru": "Если здесь могут быть мины и вы не уверены, что стоите на безопасной дороге или тропе, не двигайте ногами. Если вы там в машине, остановитесь и не выходите. Выходите только при пожаре или смертельной опасности, назад идите только по колее машины. Предупредите людей. Зовите на помощь, никого не подпускайте."
+        "en": "Possible minefield? Freeze. Warn others aloud. In a vehicle, stop. Do not reverse or move the steering wheel. Sound the horn for help. Stay in unless fire or another immediate threat forces you out. If forced out, use only the existing wheel tracks, which may still be dangerous.",
+        "ru": "Возможны мины? Замрите. Голосом предупредите окружающих. В машине остановитесь. Не сдавайте назад и не поворачивайте руль. Зовите на помощь гудком. Не выходите, кроме пожара или иной прямой угрозы жизни. При вынужденном выходе держитесь только колеи колёс, даже она может быть опасна."
       },
       "support": [
         {
           "source": "unmas",
-          "passage": "Movement stops immediately."
-        },
-        {
-          "source": "unmas",
-          "passage": "you should assume you are in"
-        },
-        {
-          "source": "unmas",
-          "passage": "unless the vehicle is on fire or has ended up in a life-threatening position, stay in the vehicle"
-        },
-        {
-          "source": "unmas",
-          "passage": "Walk in the tracks of the vehicle until you reach safe ground."
+          "passage": "Section 4.1, on foot and in a vehicle"
         }
       ]
     },
@@ -145,69 +134,53 @@
     },
     {
       "text": {
-        "en": "If you are surely on a safe road or path, or in a place without mines, for example in a station or a flat: go away from the object carefully. Do not step off a safe path. If it can be a homemade bomb, go at least {clear} metres away along the safe path. Tell other people to stay away.",
-        "ru": "Если вы точно на безопасной дороге или тропе либо там, где мин нет, например на вокзале или в квартире, осторожно уйдите от предмета. С дороги или тропы не сходите. Если это может быть самодельная бомба, отойдите по безопасному пути не меньше чем на {clear} метров. Скажите другим, чтобы не подходили."
+        "en": "Only if you are certain of a safe route, withdraw along it without touching anything. Do not leave a known safe road. Warn people to stay away. If the ground is uncertain, remain still and wait for specialists. Once far away in a safe place, report the location to emergency services. Observe the phone restriction even then.",
+        "ru": "Только если вы уверены в безопасном пути, удалитесь по нему, ничего не трогая. Не сходите с заведомо безопасной дороги. Предупредите других. Если в безопасности грунта сомневаетесь, не двигайтесь, ждите специалистов. Вдали от предмета в безопасном месте сообщите о нём спасателям с учётом ограничения на связь."
       },
       "support": [
         {
           "source": "3rs",
-          "passage": "do not approach, touch, move or disturb it"
+          "passage": "Retreat and report"
         },
         {
           "source": "unmas",
-          "passage": "Never leave the safe path to make or place a warning sign"
-        },
-        {
-          "source": "unmas",
-          "passage": "Clear the area: Use the evacuation distance guide (annex"
-        },
-        {
-          "source": "unmas",
-          "passage": "A5.1) or at minimum a distance of 300 metres"
+          "passage": "Section 4.1, procedures in a minefield"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not use a phone or a radio within {phone} metres of the object: the signal can set it off. When you are further away on a safe path, call the emergency number and say what you saw and where.",
-        "ru": "Ближе {phone} метров от предмета не пользуйтесь телефоном и рацией: сигнал может вызвать взрыв. Когда отойдёте дальше и будете на безопасной дороге или тропе, звоните в экстренную службу и скажите, что и где видели."
+        "en": "Do not use a phone or radio within {phone} metres of suspected ordnance or if unsure. Distance alone does not mean safety. Do not move to call. If trapped, keep calling out or using the horn. Ask someone already far away in safety to report your location. If nobody answers, stay still and keep signalling.",
+        "ru": "В пределах {phone} метров от боеприпаса или при сомнениях не используйте телефон и рацию. Одно расстояние не гарантирует безопасности. Не двигайтесь ради звонка. Если нельзя уйти, зовите голосом или гудком. Попросите того, кто уже далеко в безопасности, сообщить спасателям ваше место. Если нет ответа, оставайтесь на месте и продолжайте подавать сигналы."
       },
       "support": [
         {
           "source": "icrcalive",
-          "passage": "DEALING WITH THE MINE THREAT"
-        },
-        {
-          "source": "3rs",
-          "passage": "call 911 and advise the police"
+          "passage": "Dealing with the mine threat, page 46"
         },
         {
           "source": "unmas",
-          "passage": "Never leave the safe path"
+          "passage": "Safety advice for individuals and section 4.1"
+        },
+        {
+          "source": "3rs",
+          "passage": "Report"
         }
       ]
     },
     {
       "text": {
-        "en": "After an explosion, do not go to that place, even if somebody is hurt: there can be more mines or bombs. From a distance, tell a hurt person not to move. If there are surely no mines around you, go at least {clear} metres away. Shout for help. When it is safe to phone, ask for mine clearance and medical teams.",
-        "ru": "После взрыва не идите к этому месту, даже если там пострадавший: там могут быть ещё мины или бомбы. Издали скажите ему не двигаться. Если мин вокруг точно нет, отойдите не меньше чем на {clear} метров. Зовите на помощь. Когда звонить уже безопасно, просите и сапёров, и медиков."
+        "en": "After an explosion, do not approach even to rescue someone. There may be more mines. From where you are, tell them to stay still. Have someone in a safe place alert explosive ordnance specialists and medical responders.",
+        "ru": "После взрыва не приближайтесь даже для спасения человека. Рядом могут быть другие мины. Не сходя с места, скажите ему не двигаться. Попросите того, кто в безопасности, вызвать сапёров и медиков."
       },
       "support": [
         {
           "source": "unmas",
-          "passage": "you should not rush in to"
+          "passage": "Emergency procedures after an explosion"
         },
         {
-          "source": "unmas",
-          "passage": "Secondary IEDs as well as hazards from the exploded"
-        },
-        {
-          "source": "unmas",
-          "passage": "Talk to the victim; warn them not to move; advise how to self-administer first aid; advise that help is on its way"
-        },
-        {
-          "source": "unmas",
-          "passage": "Arrange for both clearance assistance and medical evacuation"
+          "source": "3rs",
+          "passage": "Recognize, retreat, report"
         }
       ]
     },
@@ -251,5 +224,9 @@
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "No phone or radio within {phone} metres of ordnance or if unsure. Do not move to call.",
+    "ru": "Не используйте телефон и рацию в пределах {phone} метров от боеприпаса или при сомнениях. Не двигайтесь ради звонка."
+  }
 }
