@@ -20,8 +20,8 @@ ANGLES = [0, 25, 45, 60, 75, 100, 130, 180]
 STYLES = {
     "grey": {"edge": [0.076, 0.082, 0.066, 0.050, 0.036, 0.030, 0.002, -0.034],
              "crop": [0.069, 0.075, 0.056, 0.016, 0.000, 0.022, -0.034, -0.060], "cap": 0.0055, "lock": 0.0035},
-    "bun": {"edge": [0.070, 0.069, 0.058, 0.036, 0.010, -0.006, -0.030, -0.046],
-            "crop": [0.063, 0.062, 0.050, 0.026, -0.004, -0.016, -0.040, -0.055], "cap": 0.0105, "lock": 0.0050},
+    "bun": {"edge": [0.079, 0.074, 0.058, 0.040, 0.020, 0.004, -0.028, -0.046],
+            "crop": [0.070, 0.065, 0.049, 0.029, 0.004, -0.010, -0.040, -0.055], "cap": 0.0075, "lock": 0.0042},
     "tousled": {"edge": [0.066, 0.068, 0.060, 0.046, 0.034, 0.028, 0.004, -0.030],
                 "crop": [0.060, 0.062, 0.050, 0.006, -0.010, 0.018, -0.032, -0.058], "cap": 0.0100, "lock": 0.0085},
     "child": {"edge": [0.056, 0.056, 0.050, 0.036, 0.022, 0.014, -0.010, -0.034],
@@ -320,7 +320,7 @@ def skin(body, layout, masks, folder, person):
     for side, eyeball in ((1, left), (-1, right)):
         across = side * p[..., 0] / k
         t = (across - 0.0125) / 0.038
-        rise = (p[..., 1] - left[1]) / k - (0.0204 + 0.0097 * np.sin(np.pi * (0.10 + 0.65 * t.clip(0, 1))) - 0.003 * t)
+        rise = (p[..., 1] - left[1]) / k - (0.0204 + 0.0097 * np.sin(np.pi * (0.10 + 0.65 * t.clip(0, 1))) - (-0.001 if old else 0.003) * t)
         half = (0.0030 if woman else 0.0048 if old else 0.0042) * (0.62 + 0.38 * np.sin(np.pi * (0.25 + 0.6 * t.clip(0, 1)))) * (1 - 0.72 * t.clip(0, 1) ** 2.5)
         stroke = strands(np.stack([(across * 0.75 - rise * 0.9) * 1150, (rise + across * 0.4) * 130, 0 * t + side], 2))
         shape = ramp(half - abs(rise) + 0.0009 * stroke, -0.0006, 0.0014) * ramp(t, -0.06, 0.10) * ramp(1.04 - t, 0, 0.12)
@@ -397,7 +397,7 @@ def skin(body, layout, masks, folder, person):
             a, b = np.array([0.020, -0.036]), np.array([0.033, -0.074])
             flat = np.stack([side * face[..., 0], face[..., 1]], 2)
             share = np.clip(((flat - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
-            lines += 1.2 * np.exp(-((np.linalg.norm(flat - a - share[..., None] * (b - a), axis=2) / 0.0018) ** 2))
+            lines += 0.6 * np.exp(-((np.linalg.norm(flat - a - share[..., None] * (b - a), axis=2) / 0.0018) ** 2))
             lines += 0.7 * np.exp(-(((face[..., 1] + 0.013 - 6 * (side * face[..., 0] - 0.033) ** 2) / 0.0013) ** 2)) * np.exp(-(((side * face[..., 0] - 0.033) / 0.013) ** 2))
         lines = lines.clip(0, 1) * front * (1 - lips)
         color = blend(color, color * [0.88, 0.78, 0.76], 0.36 * lines)
@@ -421,7 +421,7 @@ def skin(body, layout, masks, folder, person):
 
     place = np.where(canvas.filled[..., None], p, 0)
     color = canvas.spread(np.where(canvas.filled[..., None], color, 0.9))
-    eyes(color)
+    eyes(color, person["iris"])
     save(folder / "skin", color[::-1], jpeg=90)
     save(folder / "skin_bumps", canvas.bumps(height, place)[::-1], jpeg=92)
 
@@ -453,7 +453,10 @@ def eye_place(body, face):
     return np.array(EYE[:2]) + flat * size[:, None] * EYE[2]
 
 
-def eyes(picture):
+IRIS = {"brown": ([0.34, 0.23, 0.14], [0.62, 0.45, 0.27]), "green": ([0.25, 0.28, 0.17], [0.50, 0.53, 0.33]), "gray": ([0.30, 0.34, 0.37], [0.55, 0.60, 0.63])}
+
+
+def eyes(picture, tone):
     """A round iris with a dark ring, a pupil and small reflections of two lamps. The first row is at the bottom."""
     size = len(picture)
     y, x = np.mgrid[:size, :size]
@@ -466,7 +469,8 @@ def eyes(picture):
     color = np.full(way.shape, 1.0) * [0.965, 0.96, 0.955]
     color = blend(color, color * [0.95, 0.86, 0.84], ramp(angle, 42, 62))
     ray = 0.5 + 0.5 * np.sin(np.arctan2(way[:, 1], way[:, 0]) * 22)
-    iris = blend(np.full(way.shape, 1.0) * [0.34, 0.23, 0.14], [0.62, 0.45, 0.27], ramp(angle, 29, 14) * (0.7 + 0.3 * ray))
+    dark, light = IRIS[tone]
+    iris = blend(np.full(way.shape, 1.0) * dark, light, ramp(angle, 29, 14) * (0.7 + 0.3 * ray))
     # The lower half of an iris is lighter, because the light comes from above.
     iris = iris * (1.08 - 0.45 * way[:, 1:2])
     iris = blend(iris, [0.13, 0.09, 0.065], ramp(angle, 26, 31))
@@ -639,12 +643,12 @@ class Hair:
         front = ramp(way[..., 2], 0.1, 0.7) * ramp(way[..., 1], 0.2, 0.6)
         full = self.style["cap"] * (1 + {"tousled": 0.7, "child": 0.25}.get(self.name, 0.1) * front - 0.35 * ramp(-way[..., 2], 0.2, 0.9))
         # Thin at the edge, but always outside the skin.
-        return 0.0014 + full * (1 - share.clip(0, 1) ** 3)
+        return 0.0014 + full * (1 - share.clip(0, 1) ** (1.6 if self.name == "bun" else 3))
 
     def cap(self):
         around = np.linspace(0, 2 * np.pi, self.COLUMNS + 1)
         edge = self.edge(around)
-        a, t = np.meshgrid(around, np.linspace(0.02, 1, self.ROWS + 1) ** 0.9)
+        a, t = np.meshgrid(around, np.linspace(0.0005, 1, self.ROWS + 1) ** 0.9)
         way = self.ways(a, np.pi / 2 + t * (edge - np.pi / 2))
         lift = self.lift(way, t)
         lift[-1] = -0.002
@@ -658,7 +662,7 @@ class Hair:
         across = np.linspace(-1, 1, 6)
         side = unit(np.cross(np.gradient(path, axis=0), out))
         x = across[None, :, None] * wide[:, None, None]
-        rise = high[:, None] * np.sqrt(1 - across**2 * 0.98) - 0.0012 * self.k * across**6
+        rise = high[:, None] * np.sqrt(1 - across**2 * 0.98) - 0.0035 * self.k * across**6
         grid = path[:, None] + side[:, None] * x + out[:, None] * (rise - x[..., 0] ** 2 / (2 * bend))[..., None]
         cell = self.random.integers(self.CELLS - 1)
         u = (cell + 0.5 + 0.47 * across) / self.CELLS
@@ -685,8 +689,8 @@ class Hair:
         side = np.cos(turn)[..., None] * right + np.sin(turn)[..., None] * up
         return np.cos(angle)[..., None] * crown + np.sin(angle)[..., None] * side
 
-    def grow(self, crown, count, start, end, sweep, above, taper, high=1.0):
-        """A ring of locks from the crown toward the hairline. `start` and `end` are shares of that way."""
+    def grow(self, crown, count, start, end, sweep, above, taper, high=1.0, tuck=8):
+        """A ring of locks from the crown toward the hairline. Their ends go into the head, so no gap shows behind them. `start` and `end` are shares of that way."""
         draw, s = self.random.uniform, np.linspace(0, 1, 10)
         for i in range(count):
             turn = 2 * np.pi * (i + draw(-0.25, 0.25)) / count
@@ -703,7 +707,7 @@ class Hair:
             angle = np.arccos((way @ crown).clip(-1, 1))
             wide = 1.15 * np.pi / count * np.sin(angle) * 0.1 * self.k * np.sqrt((s / 0.12).clip(0, 1)) * (1 - s**taper) ** 0.7
             tall = self.style["lock"] * high * draw(0.75, 1.15) * self.k * np.sin(np.pi * (0.12 + 0.80 * s)) ** 0.8
-            self.lock(self.on_head(way, self.lift(way, self.share(way)) + above * np.sin(np.pi * s.clip(0, 0.8) / 1.0) - 0.001), way,
+            self.lock(self.on_head(way, self.lift(way, self.share(way)) + above * np.sin(np.pi * s) - 0.001 - 0.0045 * s**tuck), way,
                       wide.clip(0.0004), tall, 0.1 * self.k)
 
     def share(self, way):
@@ -721,7 +725,7 @@ class Hair:
             self.known[key] = turns, self.edge_from(crown, turns)
         return self.known[key]
 
-    def sweep_across(self, start, end, wide, drop, high=1.0):
+    def sweep_across(self, start, end, wide, drop, high=1.0, above=0.0025):
         """A single lock over the head between two directions, given as degrees around and above."""
         a, b = (self.ways(*np.radians(d)) for d in (start, end))
         s = np.linspace(0, 1, 14)
@@ -729,7 +733,7 @@ class Hair:
         way = (np.sin((1 - s) * full)[:, None] * a + np.sin(s * full)[:, None] * b) / np.sin(full)
         way = unit(way + np.sin(np.pi * s)[:, None] * np.array([0, drop, 0]))
         taper = np.sqrt((s / 0.15).clip(0, 1)) * (1 - s**4) ** 0.6
-        lift = self.lift(way, self.share(way)) + 0.0025 * np.sin(np.pi * s) + 0.0005
+        lift = self.lift(way, self.share(way)) + above * np.sin(np.pi * s) - 0.001
         self.lock(self.on_head(way, lift), way, (wide * self.k * taper).clip(0.0004), self.style["lock"] * high * self.k * np.sin(np.pi * (0.1 + 0.85 * s)), 0.1 * self.k)
 
     def mesh(self):
@@ -738,27 +742,32 @@ class Hair:
         if self.name == "tousled":
             self.grow(top, 26, 0.50, 1.0, 0.5, 0.001, 3, 0.7)
             self.grow(top, 19, 0.24, 0.82, 0.9, 0.003, 3)
-            self.grow(top, 11, 0.02, 0.55, 1.2, 0.005, 3)
+            self.crown(0.006, 0.017)
         elif self.name == "child":
             self.grow(top, 24, 0.40, 1.0, 0.35, 0.001, 4, 0.8)
-            self.grow(top, 15, 0.03, 0.70, 0.7, 0.002, 4)
+            self.grow(top, 15, 0.12, 0.70, 0.7, 0.002, 4)
+            self.crown(0.004, 0.015)
         elif self.name == "grey":
             self.grow(top, 30, 0.42, 0.99, 0.35, 0.0005, 5, 0.8)
-            self.grow(top, 17, 0.03, 0.68, 0.6, 0.001, 5)
+            self.grow(top, 17, 0.12, 0.68, 0.6, 0.001, 5)
+            self.crown(0.002, 0.014)
         else:
             self.bun()
         used = np.unique(np.concatenate(self.faces))
         renumber = {v: i for i, v in enumerate(used)}
         return np.concatenate(self.points)[used], [[renumber[v] for v in f] for f in self.faces], self.uvs
 
+    def crown(self, above, wide):
+        """Locks that lie over the crown to the front, so the rings below do not meet in a star."""
+        for i, (start, end) in enumerate((((-140, 46), (-34, 64)), ((146, 44), (38, 62)), ((-158, 43), (-16, 66)), ((162, 42), (18, 65)),
+                                          ((-176, 42), (-4, 64)), ((172, 48), (8, 58)), ((-150, 50), (-14, 58)))):
+            self.sweep_across(start, end, wide * (1 + 0.15 * (i % 3)), 0.0, 1.0, above * (0.6 + 0.12 * i))
+
     def bun(self):
-        """Hair that lies back to a low bun, with a side part and a fringe to both sides of the face."""
+        """Hair that lies back from a soft hairline to a low bun."""
         way = unit(np.array([0.0, 0.02, -1.0]))
-        self.grow(way, 22, 0.10, 0.985, 0.0, 0.0015, 9, 0.8)
-        for end, drop, wide in (((-62, 6), 0.10, 0.014), ((-50, 17), 0.14, 0.015), ((-74, -4), 0.08, 0.012)):
-            self.sweep_across((22, 62), end, wide, drop)
-        for end, drop, wide in (((64, 6), 0.02, 0.013), ((52, 18), 0.03, 0.012), ((76, -4), 0.01, 0.011)):
-            self.sweep_across((26, 62), end, wide, drop)
+        self.grow(way, 32, 0.10, 1.04, 0.0, 0.0010, 30, 1.0, 40)
+        self.grow(way, 23, 0.10, 1.02, 0.06, 0.0020, 5, 1.0, 40)
         middle = self.center + way * (self.radius(way[None])[0] + 0.026 * self.k)
         side = unit(np.cross([0, 1, 0], way))
         up, size = np.cross(way, side), np.array([0.040, 0.037, 0.028]) * self.k
@@ -788,7 +797,7 @@ class Hair:
         cell = np.minimum((u * cells).astype(int), cells - 1)
         x = (u * cells - cell) * 2 - 1
         locks = cell < cells - 1
-        tone = np.array([1.0, 0.94, 0.97, 0.90, 0.80])[cell]
+        tone = np.array([1.0, 0.94, 0.97, 0.90, 0.87])[cell]
         shade = tone * (1 - 0.26 * locks * ramp(abs(x), 0.45, 1.0)) * (1 + 0.075 * fine) * (0.93 + 0.07 * np.sin(np.pi * v))
         color = shade[..., None] * np.array([1.0, 0.985, 0.97])
         height = 0.0004 * fine

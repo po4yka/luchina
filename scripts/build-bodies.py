@@ -31,22 +31,30 @@ AGES = ["newborn", "baby", "child", "young", "old"]
 MERGED = ("breast", "jaw", "levator", "oculi", "orbicularis", "oris", "risorius", "special", "temporalis", "tongue")
 # People of one figure share its skeleton. Only the face, the hair, the soft shape of the body and the pictures differ.
 # `face` is the MakeHuman mix of the head, `units` are Face Units expressions and `shape` are detail targets of MakeHuman.
-CALM = {"mouthSmile": 0.55, "eyeWide": 0.20, "browOuterUp": 0.10}
-CLEAR = {"eyes/eye-scale-incr": 0.55, "eyes/eye-height2-incr": 0.35, "eyes/eye-bag-decr": 0.5, "mouth/mouth-angles-up": 0.5}
+CALM = {"mouthSmile": 0.60, "cheekSquint": 0.25, "browOuterUp": 0.15}
+CLEAR = {"eyes/eye-bag-decr": 0.5, "mouth/mouth-angles-up": 0.6}
 PEOPLE = {
-    "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin", "units": CALM | {"mouthSmile": 0.3},
-              "face": {"age": 0.95, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 1}},
-              "shape": CLEAR | {"head/head-rectangular": 0.5, "chin/chin-width-incr": 0.3, "eyes/eye-scale-incr": 0.35}},
-    "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin", "units": CALM,
-               "face": {"age": 0.667, "sex": {"male": 0, "female": 1}, "race": {"caucasian": 0.7, "asian": 0.3}},
-               "shape": CLEAR | {"eyes/eye-scale-incr": 0.9, "head/head-oval": 0.7, "chin/chin-width-decr": 0.6, "chin/chin-triangle": 0.4,
-                                 "cheek/cheek-bones-incr": 0.3, "eyebrows/eyebrows-trans-up": 0.4, "mouth/mouth-scale-horiz-decr": 0.4,
-                                 "nose/nose-width3-decr": 0.5}},
-    "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin", "units": CALM | {"mouthSmile": 0.65},
-               "face": {"age": 0.667, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 0.6, "african": 0.2, "asian": 0.2}},
-               "shape": CLEAR | {"head/head-square": 0.35, "chin/chin-prominent-incr": 0.3, "chin/chin-width-incr": 0.2}},
-    "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin", "units": CALM, "face": {},
-              "shape": CLEAR | {"head/head-round": 0.3}},
+    "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin", "iris": "gray", "units": CALM,
+              "face": {"age": 0.92, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 1}},
+              "shape": CLEAR | {"head/head-square": 0.5, "head/head-fat-incr": 0.35, "chin/chin-width-incr": 0.6, "cheek/cheek-volume-incr": 0.4,
+                                "eyes/eye-scale-incr": 0.4, "eyes/eye-corner2-up": 1.0, "eyes/eye-eyefold-angle-up": 1.0,
+                                "nose/nose-width3-incr": 0.6, "nose/nose-point-width-incr": 0.5, "mouth/mouth-scale-horiz-incr": 0.35}},
+    "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin", "iris": "green", "units": CALM,
+               "face": {"age": 0.667, "sex": {"male": 0, "female": 1}, "race": {"caucasian": 0.9, "asian": 0.1}},
+               "shape": CLEAR | {"eyes/eye-scale-incr": 0.5, "eyes/eye-corner2-up": 0.3, "head/head-oval": 0.6, "chin/chin-width-decr": 0.5,
+                                 "chin/chin-triangle": 0.3, "cheek/cheek-bones-incr": 0.3, "cheek/cheek-volume-incr": 0.2,
+                                 "nose/nose-scale-vert-decr": 0.5, "nose/nose-scale-horiz-decr": 0.4, "nose/nose-point-up": 0.5,
+                                 "nose/nose-width3-decr": 0.4, "mouth/mouth-upperlip-volume-incr": 0.5, "mouth/mouth-lowerlip-volume-incr": 0.5,
+                                 "mouth/mouth-cupidsbow-incr": 0.4}},
+    "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin", "iris": "brown", "units": CALM,
+               "face": {"age": 0.667, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 0.9, "african": 0.1}},
+               "shape": CLEAR | {"eyes/eye-scale-incr": 0.35, "head/head-invertedtriangular": 0.5, "head/head-fat-decr": 0.5,
+                                 "chin/chin-height-incr": 0.5, "chin/chin-prominent-incr": 0.5, "cheek/cheek-bones-incr": 0.4,
+                                 "nose/nose-scale-vert-incr": 0.35, "nose/nose-width1-decr": 0.4, "nose/nose-width2-decr": 0.5,
+                                 "nose/nose-width3-decr": 0.5, "nose/nose-hump-incr": 0.35,
+                                 "mouth/mouth-scale-horiz-decr": 0.2, "mouth/mouth-lowerlip-height-incr": 0.4}},
+    "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin", "iris": "brown", "units": CALM, "face": {},
+              "shape": CLEAR | {"head/head-round": 0.3, "eyes/eye-scale-incr": 0.4}},
 }
 SOLE = 0.018
 # The color and the pictures of each material. The app sets its own tones on the pictures.
@@ -141,8 +149,8 @@ class Source:
             for name, weight in (units or {}).items():
                 shape = weight * unit_shape(name + side)
                 vertices += shape
-                lift += shape * (name == "eyeWide")
-        # Closed eyes must close from the widened lids.
+                lift += shape * (name == "cheekSquint")
+        # Closed eyes must close from the raised lower lids.
         blink -= lift
         rig = json.loads((data / "rigs/standard/rig.default.json").read_text())
         rig = rig.get("bones", rig)
@@ -252,7 +260,7 @@ class Body:
         if other is not None:
             self.reshape_head(other)
         if style == "bun":
-            self.soften_figure()
+            self.take_figure(other)
         self.normal = normals(self.points, self.tri)
         self.deltas, self.controls = {}, {}
 
@@ -278,9 +286,10 @@ class Body:
         self.points = x
 
     def reshape_head(self, other):
-        """Take the head of another mix. The mouth, nose and chin stay within 2 mm of the figure, because hands and rescue breaths
-        touch them in the scenes. The forehead of the patient stays too, for the hand that tilts the head."""
-        s, k = self.source, self.scale
+        """Take the head of another mix. Hands and rescue breaths touch the face of the patient, so the surface of the mouth, nose,
+        chin and forehead stays there within 2 mm. It can slide along itself, which moves the corners of the mouth. The mouth of a
+        helper keeps its depth, because it touches the mouth of the patient. The rest of the face of a helper is free."""
+        s, k, patient = self.source, self.scale, self.style in ("grey", "child")
         head = np.array([m in ("head", "neck03", "neck02") or m.startswith("eye") for m in self.main]) | s.is_eye
         eyes = (self.at("eye.L") + self.at("eye.R")) / 2
         front = head & (self.points[:, 2] > eyes[2])
@@ -290,42 +299,77 @@ class Body:
         shift = self.points[touched].mean(0) - size * other.points[touched].mean(0)
         amount = ramp(self.points[:, 1], self.at("head")[1] - 0.06 * k, self.at("head")[1] + 0.01 * k) * head
         delta = (size * other.points + shift - self.points) * amount[:, None]
-        limit = np.where(front, 0.0019 + 0.03 * ramp(away, 0.040 * k, 0.066 * k), 1)
-        if self.style == "grey":
+        slide = 0.006
+        if patient:
+            # Only the corners of the mouth can slide far. The nose is narrow, so a slide there moves its surface.
+            lips = np.linalg.norm((self.points - eyes - [0, -0.072 * k, 0.03 * k]) / [1.6, 0.7, 2.0], axis=1)
+            slide = 0.0016 + 0.0044 * (1 - ramp(lips, 0.018 * k, 0.030 * k))
             brow = np.linalg.norm((self.points - eyes - [0, 0.078 * k, 0.03 * k]) / [1.4, 1.5, 1.6], axis=1)
-            limit = np.minimum(limit, np.where(head, 0.0019 + 0.03 * ramp(brow, 0.040 * k, 0.065 * k), 1))
+            free = np.minimum(np.where(front, ramp(away, 0.040 * k, 0.066 * k), 1), ramp(brow, 0.040 * k, 0.065 * k))
         else:
-            # The corners of the mouth of a helper are free, so there is room for a smile.
-            limit = limit + 0.002 * ramp(abs(self.points[:, 0]), 0.012 * k, 0.022 * k)
+            mouth = np.linalg.norm((self.points - eyes - [0, -0.072 * k, 0.03 * k]) / [1.4, 0.8, 1.6], axis=1)
+            free = np.where(front, ramp(mouth, 0.012 * k, 0.034 * k), 1)
+        normal = normals(self.points, self.tri)
+
+        def limited(d):
+            out = (d * normal).sum(1, keepdims=True) * normal
+            along = d - out
+            for part, limit in ((out, 0.0014 + 0.03 * free), (along, slide + 0.03 * free)):
+                part *= np.minimum(1, limit / np.maximum(np.linalg.norm(part, axis=1), 1e-9))[:, None]
+            return out + along
         # Near the limit the change must fade out. A sudden end there makes a step in the profile.
-        near = (head & (limit < 0.0315))[:, None]
-        for _ in range(40):
-            delta = delta * np.minimum(1, limit / np.maximum(np.linalg.norm(delta, axis=1), 1e-9))[:, None]
-            delta = np.where(near & ~s.is_eye[:, None], 0.5 * delta + 0.5 * self.smooth(delta), delta)
-        delta *= np.minimum(1, limit / np.maximum(np.linalg.norm(delta, axis=1), 1e-9))[:, None]
-        self.moved = np.linalg.norm(delta[touched], axis=1).max()
+        near = (head & (free < 1) & ~s.is_eye)[:, None]
+        for _ in range(6):
+            delta = limited(delta)
+            delta = np.where(near, 0.6 * delta + 0.4 * self.smooth(delta), delta)
+        delta = limited(delta)
         self.eyes = {f"eye.{side}": size * other.at(f"eye.{side}") + shift for side in "LR"}
         self.blink = size * other.source.blink * head[:, None]
         self.points = self.points + delta
 
-    def soften_figure(self):
-        """A woman's trunk under loose clothes: narrower shoulders and waist, wider hips and a modest bust. The hands, arms
-        below the shoulder, knees and face keep the shared shape."""
-        x, k = self.points, self.scale
-        # The change fades out over the shoulder. A sudden end there tears the shirt when the arm rises.
-        trunk = (~self.arm & ~self.source.is_eye).astype(float)
-        for _ in range(25):
-            trunk = self.smooth(trunk[:, None])[:, 0]
-        trunk = ramp(trunk, 0.5, 1.0)
-        waist, hip, chest = self.at("spine04")[1], self.at("upperleg01.L")[1], self.at("spine02")[1]
-        wide = 1 - 0.10 * np.exp(-(((x[:, 1] - waist) / (0.11 * k)) ** 2)) + 0.05 * np.exp(-(((x[:, 1] - hip) / (0.09 * k)) ** 2))
-        out = x.copy()
-        shoulders = 0.055 * ramp(x[:, 1], chest, chest + 0.12 * k) * (1 - ramp(x[:, 1], self.at("neck01")[1] - 0.01, self.at("neck01")[1] + 0.03))
-        out[:, 0] *= 1 + trunk * (wide - shoulders - 1)
-        front = ramp(x[:, 2], 0, 0.05 * k) * trunk
+    def take_figure(self, other):
+        """The trunk and arms of a woman on the shared joints, under loose clothes, with a modest bust. The hands, knees, feet and
+        head keep the shared shape."""
+        s, k = self.source, self.scale
+        x = self.points
+        free = np.array([m.startswith(("root", "pelvis", "spine", "clavicle", "shoulder", "upperarm", "lowerarm", "upperleg")) for m in self.main])
+        free = (free & ~s.is_eye).astype(float)
+        for side in "LR":
+            hip, knee, elbow, wrist = (self.at(f"{n}.{side}") for n in ("upperleg01", "lowerleg01", "lowerarm01", "wrist"))
+            mine = x[:, 0] * hip[0] > 0
+            leg = mine & np.array([m.startswith("upperleg") for m in self.main])
+            free[leg] *= 1 - ramp(((x[leg] - hip) @ (knee - hip)) / ((knee - hip) @ (knee - hip)), 0.0, 0.28)
+            arm = mine & np.array([m.startswith("lowerarm") for m in self.main])
+            free[arm] *= 1 - ramp(((x[arm] - elbow) @ (wrist - elbow)) / ((wrist - elbow) @ (wrist - elbow)), 0.4, 0.85)
+        # The hands rest on the thighs, so only the hips change. A sudden end of the change tears the shirt when the arm rises.
+        for _ in range(12):
+            free = np.minimum(free, self.smooth(free[:, None])[:, 0])
+        free *= 1 - ramp(x[:, 1], self.at("neck01")[1] - 0.07 * k, self.at("neck01")[1] - 0.02 * k) * (abs(x[:, 0]) < 0.11 * k)
+        for _ in range(4):
+            free = self.smooth(free[:, None])[:, 0]
+        # The height of each point stays, because the hems of the clothes depend on it.
+        rest = other.points + s.weights @ (self.joints - other.joints)
+        rest[:, 1] = x[:, 1]
+        out = x + free[:, None] * (rest - x)
+        # Slimmer arms and shoulders. The joints are the ones of the shared figure, which are wide for a woman.
+        for side in "LR":
+            shoulder, elbow, wrist = (self.at(f"{n}.{side}") for n in ("upperarm01", "lowerarm01", "wrist"))
+            for a, b, bones in ((shoulder, elbow, ("upperarm", "shoulder", "clavicle")), (elbow, wrist, ("lowerarm",))):
+                share = s.weights[:, [i for i, n in enumerate(s.names) if n.startswith(bones) and n.endswith(side)]].sum(1)
+                along = ((out - a) @ (b - a) / ((b - a) @ (b - a))).clip(0, 1)
+                pull = 0.17 * share * free
+                out[:, [0, 2]] += (pull[:, None] * (a + along[:, None] * (b - a) - out))[:, [0, 2]]
+        front, chest = ramp(x[:, 2], 0, 0.05 * k) * free, self.at("neck01")[1] - 0.225 * k
+        # A flat belly: the middle of the front goes in a slight curve from the ribs to the hips.
+        low, high = self.at("upperleg01.L")[1], chest - 0.075 * k
+        levels = np.linspace(low, high, 12)
+        middle = (abs(x[:, 0]) < 0.05 * k) & (x[:, 2] > 0) & (free > 0.5)
+        line = np.array([out[middle & (abs(x[:, 1] - y) < 0.02 * k), 2].max() for y in levels])
+        flat = np.linspace(line[0], line[-1], 12) - 0.010 * k * np.sin(np.linspace(0, np.pi, 12))
+        out[:, 2] -= front * np.interp(x[:, 1], levels, np.maximum(line - flat, 0), 0, 0)
         for side in (-1, 1):
-            bump = np.exp(-(((x[:, 0] - side * 0.075 * k) / (0.055 * k)) ** 2) - (((x[:, 1] - chest + 0.01 * k) / (0.055 * k)) ** 2))
-            out[:, 2] += 0.036 * k * bump * front
+            bump = np.exp(-(((x[:, 0] - side * 0.070 * k) / (0.050 * k)) ** 2) - (((x[:, 1] - chest) / (0.055 * k)) ** 2))
+            out[:, 2] += 0.030 * k * bump * front
         self.points = out
 
     def soften_shoulders(self):
@@ -557,7 +601,7 @@ class Wardrobe:
             x += normal * short.clip(0)[:, None]
         for _ in range(3):
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
-        if name == "Shirt":
+        if name == "Shirt" and b.style != "bun":
             self.hang(x, used)
         if name == "Shirt" and b.style != "bun":
             # Hands rest on the breastbone, so the cloth is close to the skin there.
@@ -578,7 +622,7 @@ class Wardrobe:
         return Part(name, np.r_[x, inner], faces, uvs, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
 
     def hang(self, x, used):
-        """Let the shirt fall straight from the chest. It does not follow the waist."""
+        """Let the shirt fall straight from the chest. It does not follow the waist. The shirt of a woman has a waist."""
         b, trunk = self.body, ~self.body.arm[used]
         chest = b.at("spine02")[1] - 0.01 * b.scale
         middle = x[trunk, 2].mean()
