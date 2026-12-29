@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "evacuation-shelter",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bed.double.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "shelter": {
+      "title": "Find an Open Shelter",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gecall": {
+      "title": "FAQ",
+      "publisher": "Public Safety Command Center of Georgia",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pets": {
+      "title": "Prepare Your Pets for Disasters",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/pets",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "register": {
+      "title": "Red Cross Providing Shelter, Support After Tornado Devastates Arkansas Community",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/about-us/news-and-events/news/2026/red-cross-helping-after-tornadoes-in-southern-plains.html",
+      "region": "US",
+      "published": "2026-12-08",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "disabready": {
+      "title": "People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/disability",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "access": {
+      "title": "Evacuation & Transportation",
+      "publisher": "California Governor’s Office of Emergency Services",
+      "url": "https://www.caloes.ca.gov/office-of-the-director/policy-administration/access-functional-needs/evacuation-transportation/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "home": {
+      "title": "Safety Guidelines: Returning Home After a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+      "region": "US",
+      "published": "2026-04-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "At an evacuation shelter",
+    "ru": "В пункте временного размещения"
+  },
+  "scope": {
+    "en": "If you need a place to stay after leaving home.",
+    "ru": "Если после эвакуации вам негде остановиться."
+  },
+  "terms": {
+    "en": "evacuation shelter registration temporary housing accommodation meals supplies cot pets help",
+    "ru": "пункт временного размещения пвр проживание регистрация ночлег жильё питание помощь приют"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For urgent rescue or medical help, call emergency services now. Check local alerts or radio for open shelters and safe routes. Take pets if safe. If possible, check where they can stay before you go.",
+        "ru": "Если срочно нужны спасатели или скорая, сразу вызовите экстренную службу. По оповещениям или радио уточните, какие пункты открыты и как туда безопасно добраться. Если безопасно, берите питомцев с собой. По возможности заранее узнайте, где их примут."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "shelter",
+          "passage": "Sheltering in your community"
+        },
+        {
+          "source": "gecall",
+          "passage": "WHEN TO CALL 112"
+        },
+        {
+          "source": "shelter",
+          "passage": "Can I bring my pets to a Red Cross shelter?"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On arrival, ask staff how to register. Tell them right away if you need accessible facilities, power for a medical device, medicines or special food.",
+        "ru": "На месте узнайте у сотрудников, как зарегистрироваться. Сразу скажите, если нужны безбарьерный доступ, питание для медприбора, лекарства или особая еда."
+      },
+      "support": [
+        {
+          "source": "register",
+          "passage": "SHELTERS OPEN"
+        },
+        {
+          "source": "shelter",
+          "passage": "Let us know if you have special needs"
+        },
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask how to stay with family, your helper and your assistance animal. Some shelters do not accept pets or house them separately. Ask staff where pets can stay.",
+        "ru": "Уточните, как разместиться вместе с семьёй, помощником и животным-помощником. Питомцев могут не принять или разместить отдельно. Спросите у сотрудников, где их можно оставить."
+      },
+      "support": [
+        {
+          "source": "access",
+          "passage": "Evacuation"
+        },
+        {
+          "source": "shelter",
+          "passage": "Who can stay at a Red Cross Shelter?"
+        },
+        {
+          "source": "shelter",
+          "passage": "Can I bring my pets to a Red Cross shelter?"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Find out where to sleep, when meals are served, what help is available and which rules apply here.",
+        "ru": "Узнайте, где спать, когда выдают еду, какую помощь можно получить и какие здесь правила."
+      },
+      "support": [
+        {
+          "source": "register",
+          "passage": "SHELTERS OPEN"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, tell a trusted contact outside the area where you are staying. If you are separated from family, ask staff for help getting in touch.",
+        "ru": "Когда это безопасно, сообщите доверенному человеку вне зоны бедствия, где вы остановились. Если потеряли связь с близкими, попросите сотрудников помочь их найти."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "Help reconnecting with loved ones"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask staff where else to stay if needed. Return only with official clearance. Stay out of damaged buildings until a specialist confirms they are safe.",
+        "ru": "При необходимости спросите у сотрудников, где ещё можно остановиться. Возвращайтесь только с разрешения властей. Не входите в повреждённое здание, пока специалист не подтвердит, что это безопасно."
+      },
+      "support": [
+        {
+          "source": "shelter",
+          "passage": "When you return home"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        }
+      ]
+    }
+  ]
+}

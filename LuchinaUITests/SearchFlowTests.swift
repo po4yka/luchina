@@ -88,7 +88,7 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.navigationBars.buttons.element(boundBy: 0).tap()
             tap(any("guide.severe-bleeding"))
-            tap(any("guide.link.tourniquet"))
+            tap(any("guide.related.tourniquet"))
             XCTAssertTrue(any("guide.instruction").appears())
             app.navigationBars.buttons.element(boundBy: 0).tap()
             XCTAssertTrue(app.reach(any("guide.jump.4")))
@@ -113,6 +113,26 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.cpr-child"))
         XCTAssertTrue(any("guide.next").appears())
         capture("Infant guide")
+    }
+
+    func testEvacuationLinksWithLockedPlan() {
+        for locale in ["ru-GE", "en-001"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.grouping"))
+            tap(any("browse.by.evacuationFamily"))
+            capture("Family tasks " + locale)
+            tap(any("browse.group.familyPreparation"))
+            tap(any("guide.contact-plan"))
+            tap(any("guide.next"))
+            tap(any("guide.related.meeting-point"))
+            XCTAssertTrue(any("guide.next").appears())
+            capture("Meeting point " + locale)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(app.reach(any("guide.related.meeting-point")))
+            app.terminate()
+        }
     }
 
     func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {

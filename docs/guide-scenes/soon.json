@@ -125,18 +125,18 @@
   },
   "evacuation": {
     "version": 1,
-    "content": "490c85024fd163e0",
+    "content": "da54aa6358d063d9",
     "steps": [
-      ["terrain", "An official order or visible threat starts the exit path. Near danger leaves belongings in place.", "Move the danger closer and compare the exit paths. Check that the near threat bypasses collection of the bag."],
-      ["terrain", "People and pets move together. A shelter that excludes pets reveals an alternative destination.", "Trace the pet and its owner from the doorway to a destination. Switch the shelter policy and check they remain together."],
+      ["decision", "A shelter order keeps the group inside. An evacuation order opens the official route.", "Switch orders. Check that packing never blocks a required exit."],
+      ["terrain", "People leave by the safe route. Pets already with them can leave too.", "Keep anyone still inside visible to rescuers. Nobody goes back into danger."],
       ["supplies", "The branch with time to spare gathers the bag, medicines, documents, phone and charger.", "Remove the time available for packing and check that the collection sequence disappears before the exit."],
-      ["body", "A figure turns as sturdy shoes, long trousers, long sleeves and a hat come into view.", "Turn the clothed figure and check coverage at the wrists, ankles and head as well as the footwear."],
-      ["home", "With time available, plugs separate. Flood risk changes the fridge branch and an official order controls the utility switches.", "Compare the fridge with the other plugs as flood risk changes. Check that the utility switches need the separate official order."],
+      ["body", "A figure in long sleeves, trousers and sturdy shoes turns in place.", "Check both shoes and the cuff. Dressing must not delay departure."],
+      ["home", "A suspected gas leak takes the person outside without touching switches or plugs.", "Inspect the exit path. No appliance or wet electrical equipment needs a touch."],
       ["pair", "If time permits, the departing person asks neighbours if they need help or a ride. Older neighbours and those with disabilities come into focus first.", "Replay the exchange from the neighbour's side. Identify who asks the question and who receives the offer first."],
-      ["home", "Windows and doors close and lock. A departure note opens to show the time and destination.", "Follow the figure past the last window and door. Check the locks, then find the departure time and destination on the note."],
+      ["communication", "An official alert changes the route or shelter on the map.", "Compare the radio and alert views. A superseded route stays closed."],
       ["terrain", "An official route passes clear of floodwater and fallen wires while a shortcut ends at a barrier.", "Trace the official road from above and identify where water, fallen wires and the shortcut prevent a crossing."],
-      ["communication", "A destination marker moves into a text draft addressed to a contact in another city.", "Follow the destination from the route into the draft and compare the recipient's city with the departure point."],
-      ["terrain", "A return route remains blocked until an official permission marker appears.", "Advance the timeline without official permission and verify that time alone never opens the return route."]
+      ["communication", "A private draft goes to the selected contact outside the area. Location is optional.", "Remove the destination. Verify that the status still makes sense and no public note appears."],
+      ["terrain", "Official clearance opens the area. Damage can still block the entrance to the house.", "Check that area clearance alone does not unlock the damaged house."]
     ]
   },
   "extreme-cold": {
@@ -326,13 +326,13 @@
   },
   "missing-relative": {
     "version": 1,
-    "content": "f8658241b94425bb",
+    "content": "9d561e8c4e89ee2e",
     "steps": [
-      ["communication", "A missing child or possible danger brings the emergency and police contacts forward immediately.", "Compare a missing child with possible danger to an adult. Both bring up emergency or police contacts without a delay."],
+      ["communication", "A missing child or a person at immediate risk brings emergency contacts forward.", "No search, clock or reply is required before the call."],
       ["terrain", "A search route stops at the danger boundary. A possible location marker moves to the rescuers' map.", "Trace the possible location to the rescuers' map. Check that the searching person's route stops before the danger area."],
       ["communication", "A text draft appears beside the missing person's contact before the view moves to the agreed meeting point.", "Follow the addressee from the draft to the agreed meeting point without showing delivery or finding the person there."],
-      ["communication", "The view follows questions to the out-of-town contact, relatives, friends, neighbours and school.", "Trace each enquiry from the family to contacts nearby and in another city. Check that no reply is assumed."],
-      ["communication", "When the location remains unknown, the police contact appears without a waiting period.", "Set the unknown location timeline to its start and find the police option before any time passes."],
+      ["communication", "The family checks with the agreed contact, relatives, friends, school or workplace.", "Track the time of each inquiry separately from the last confirmed contact."],
+      ["communication", "Concern for safety opens the police contact at once.", "Remove all person details. The call remains available without a waiting period."],
       ["supplies", "A sample photo, names, familiar places and medical information move into a private folder.", "Open the sample folder and match the photo, people, habitual places and illness fields without exposing household data."],
       ["communication", "The disaster and war cases refer to the national Red Cross or Red Crescent society for a search request.", "Text first. A simulated tracing route could imply that a request reached the service or that the person was found."]
     ]
@@ -374,15 +374,14 @@
   },
   "overloaded-networks": {
     "version": 1,
-    "content": "a4ebb47899f3e32f",
+    "content": "4968d80be13a5837",
     "steps": [
       ["communication", "The call path is reserved for danger. The family contact view switches to a message draft when there is no danger.", "Compare the danger and routine contact branches. Check that the example places no call and shows no call queue."],
-      ["communication", "A family text draft comes forward as the call control recedes. Delivery stays unknown.", "Trace the family contact to the message draft instead of the voice channel and verify that no receipt appears."],
-      ["communication", "Safety status, current location and destination fit into a short draft beside the status guide.", "Separate the current place from the destination and check that both join the status in the short draft."],
-      ["communication", "An out-of-town contact joins the diagram as a possible relay between family members.", "Trace a possible relay through another city. Remove that contact and locate the gap between family members."],
-      ["communication", "A social post draft appears only on the connected branch and stays unconfirmed.", "Switch connectivity off and on. Check when a draft is possible and that the model never shows a published post."],
-      ["communication", "On departure, a note unfolds to show the time and destination.", "Follow the departing figure away from the note and locate the time and destination that remain behind."],
-      ["terrain", "Without a connection, the meeting route opens only with a clear path and official permission.", "Toggle route safety and permission separately during an outage. The meeting path must stay closed with either condition missing."]
+      ["communication", "A monitored phone stays idle. A safer device can be used to ask for help.", "Switch to the unsafe branch. No automatic message or location leaves the phone."],
+      ["communication", "A short private draft shows status and the need for help. Location stays optional.", "Remove location and check the draft. Opening the status guide sends nothing."],
+      ["communication", "A text can pass through a busy network. A failed network can leave the message pending.", "Compare a busy connection with a lost connection. Neither proves delivery."],
+      ["communication", "The family checks the status and the audience before any update.", "Check that there is no default public post, destination or route."],
+      ["terrain", "The agreed route opens only when safe and consistent with official instructions.", "Keep the route closed during a shelter order even when the phone has no signal."]
     ]
   },
   "power-cut": {
