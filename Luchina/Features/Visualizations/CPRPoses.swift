@@ -37,8 +37,10 @@ enum CPRPoses {
             let hip = V3(x + 0.11 * side, height, z - back), knee = V3(x + 0.13 * side, 0.058, z), ankle = V3(x + 0.15 * side, 0.07, z - 0.432)
             return .init(ankle: ankle, turn: tilt(2.95), knee: knee - (hip + ankle) / 2)
         }
+        // The hands lie on the front of the thighs. Their distance goes along the normal, because the thigh is steep in a high kneel.
+        let down = simd_normalize(V3(0, 0.058 - height, back)), out = V3(0, down.z, -down.y)
         func thigh(_ side: Float) -> BodyPose.Hand {
-            .init(wrist: [x + 0.15 * side, 0.058 + (height - 0.058) * 0.55 + 0.108, z - back * 0.55 - 0.02], fingers: [-0.1 * side, -0.55, 1], palm: [0, -1, -0.55],
+            .init(wrist: V3(x + 0.13 * side, height, z - back) + 0.13 * down + 0.115 * out, fingers: down + [-0.1 * side, 0, 0], palm: -out,
                   elbow: [side, 0, -0.6], curl: SIMD8(0.1, 0.2, 0.2, 0.2, 0.2, 0, 0, 0), thumb: 0.5)
         }
         return BodyPose(hips: [x, height, z - back], pelvis: tilt(lean * 0.55), chest: chest ?? tilt(lean), head: head ?? tilt(lean + 0.1),

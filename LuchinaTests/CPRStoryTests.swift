@@ -334,5 +334,17 @@ import Testing
             }
         }
     }
+
+    @Test func restingHandsLieOnTheThighsInAHighAndALowKneel() {
+        for back: Float in [0.05, 0.15, 0.25] {
+            let joints = BodyJoints(CPRPoses.kneel(0, back: back, lean: 0.1), rig: .adult)
+            for side in ["_L", "_R"] {
+                let hip = joints.position("upperleg01" + side), knee = joints.position("lowerleg01" + side)
+                let along = simd_normalize(knee - hip), wrist = joints.position("wrist" + side) - hip
+                let away = wrist - simd_dot(wrist, along) * along
+                #expect((0.10 ... 0.14).contains(simd_length(away)) && away.z > 0 && away.y > 0)
+            }
+        }
+    }
 }
 #endif
