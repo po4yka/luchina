@@ -1,4 +1,5 @@
 import Foundation
+import MLXLibrary
 import FoundationModels
 @testable import Luchina
 import Synchronization
@@ -615,6 +616,27 @@ private final class SlowModel: AnswerModel {
         let real = try package("model.gemma", type: "model", files: [GemmaModel.file: Data("LITERTLM".utf8)], changes: ["memory": 6])
         await #expect(throws: (any Error).self) { try await host().write(prompt, with: real) }
         #expect(try FileManager.default.contentsOfDirectory(atPath: real.folder.appending(path: "Files").path) == [GemmaModel.file])
+    }
+
+    /// MLX stops the app in the simulator, so the app must refuse the model there. `Packages/MLXLibrary` tests real models on a Mac.
+    @Test func aModelForMLXGivesAnErrorInTheSimulator() async throws {
+        let model = try package("model.mlx", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        await #expect(throws: MLXModel.Failure.unsupportedDevice) { try await host().write(prompt, with: model) }
+    }
+
+    @Test func theUserSelectsTheModel() throws {
+        let gemma = try package("model.gemma", type: "model", files: [GemmaModel.file: Data("a".utf8)], changes: ["memory": 1])
+        let other = try package("model.bonsai", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        let large = try package("model.large", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 64])
+        let all = [large, other, gemma]
+        // A second model does not replace Gemma without a selection.
+        #expect(AnswerModels.installed(all, selected: nil)?.id == gemma.id)
+        #expect(AnswerModels.installed(all, selected: other.id)?.id == other.id)
+        #expect(AnswerModels.installed(all, selected: large.id)?.id == gemma.id)
+        #expect(AnswerModels.installed([other], selected: gemma.id)?.id == other.id)
+        #expect(AnswerModels.installed([large], selected: nil)?.id == large.id)
+        // Only Gemma translates.
+        #expect(Translator.installedModel(all)?.id == gemma.id && Translator.installedModel([other]) == nil)
     }
 
     /// Runs a real file. Set `TEST_RUNNER_LANGUAGE_MODEL` to its path. It checks the library, not the quality of a text.

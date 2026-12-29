@@ -1,4 +1,5 @@
 import Foundation
+import MLXLibrary
 import UIKit
 
 /// The complete input of a model. It never has a record of the plan.
@@ -175,15 +176,22 @@ enum AnswerModels {
         #if DEBUG
         if let url = package.url(StandInModel.file) { return try StandInModel(url) }
         #endif
+        if package.url(MLXModel.file) != nil { return try await MLXModel(package.folder.appending(path: "Files")) }
         guard let url = package.url(GemmaModel.file) else { throw AnswerModelError.unknownFormat }
         // Next to the signed files, so the removal of this version also removes the cache.
         return try await GemmaModel(url, cache: package.folder.appending(path: "Cache"))
     }
 
-    /// The installed model. A model that this iPhone can run comes first.
-    static func installed(_ packages: some Collection<InstalledPackage>) -> InstalledPackage? {
-        let models = packages.filter { $0.manifest.type == .model }.sorted { $0.id < $1.id }
-        return models.first { isSupported($0.manifest) } ?? models.first
+    /// The setting with the identifier of the model that the user selected for the answers.
+    static let selection = "languageModel"
+
+    /// The selected model, or the first one that this iPhone can run. A removed or unsupported selection has no effect.
+    /// Without a selection, Gemma comes first, so that the download of a second model does not change the texts.
+    static func installed(_ packages: some Collection<InstalledPackage>, selected: String? = UserDefaults.standard.string(forKey: selection)) -> InstalledPackage? {
+        func rank(_ model: InstalledPackage) -> (Int, String) { (model.url(GemmaModel.file) == nil ? 1 : 0, model.id) }
+        let models = packages.filter { $0.manifest.type == .model }.sorted { rank($0) < rank($1) }
+        let supported = models.filter { isSupported($0.manifest) }
+        return supported.first { $0.id == selected } ?? supported.first ?? models.first
     }
 
     static func canDownload(_ package: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {

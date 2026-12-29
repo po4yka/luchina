@@ -203,6 +203,7 @@ struct PackagesView: View {
 private struct PackageDetail: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(AnswerModels.selection) private var model = ""
     let store: PackageStore
     let manifest: PackageManifest
 
@@ -251,6 +252,13 @@ private struct PackageDetail: View {
                 }
                 if installed {
                     Label(app.text("Installed. Works offline.", table: "Packages"), systemImage: "checkmark.circle.fill")
+                    if manifest.type == .model, AnswerModels.isSupported(manifest), AnswerRelease.isAvailable(app.language) {
+                        if AnswerModels.installed(store.installed.values, selected: model)?.id == manifest.id {
+                            Label(app.text("The answers use this model.", table: "Answers"), systemImage: "checkmark").accessibilityIdentifier("package.selected")
+                        } else {
+                            Button(app.text("Use this model for answers", table: "Answers")) { model = manifest.id }.accessibilityIdentifier("package.select")
+                        }
+                    }
                     Button(app.text("Remove"), systemImage: "trash", role: .destructive) {
                         store.remove(manifest.id)
                         dismiss()

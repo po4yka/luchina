@@ -1,4 +1,5 @@
 import AVFoundation
+import MLXLibrary
 import SwiftUI
 // `TranslationSession` is not Sendable, but iOS gives it to the main actor.
 @preconcurrency import Translation
@@ -54,9 +55,9 @@ final class Translator {
         }
     }
 
-    /// The language model that this iPhone can run.
-    @MainActor static func installedModel() -> InstalledPackage? {
-        AnswerModels.installed(PackageStore.shared.installed.values).flatMap { AnswerModels.isSupported($0.manifest) ? $0 : nil }
+    /// The language model that this iPhone can run. The models for MLX translated "boil the water" incorrectly, see `docs/TRANSLATION.md`.
+    @MainActor static func installedModel(_ packages: some Collection<InstalledPackage> = PackageStore.shared.installed.values) -> InstalledPackage? {
+        AnswerModels.installed(packages.filter { $0.url(MLXModel.file) == nil }).flatMap { AnswerModels.isSupported($0.manifest) ? $0 : nil }
     }
 
     #if DEBUG
@@ -91,7 +92,7 @@ final class Translator {
     @ObservationIgnored private var number = 0
     @ObservationIgnored private var checks = 0
 
-    init(system: System? = nil, host: AnswerModelHost = AnswerModelHost(), model: @escaping @MainActor () -> InstalledPackage? = Translator.installedModel) {
+    init(system: System? = nil, host: AnswerModelHost = AnswerModelHost(), model: @escaping @MainActor () -> InstalledPackage? = { Translator.installedModel() }) {
         (self.host, self.model) = (host, model)
         #if DEBUG
         let isTest = ProcessInfo.processInfo.arguments.contains("-translationStandIn")
