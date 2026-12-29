@@ -185,6 +185,47 @@ import Testing
         }
     }
 
+    @Test func theFaceIsOneClosedSurfaceWithASymmetricNose() throws {
+        let face = ProfileSurface(faceDetail: 32)
+        let points = face.positions.map { $0 * SceneProfile.faceSize }
+        #expect(face.normals.allSatisfy { abs(simd_length($0) - 1) < 0.0001 })
+        // Copies of a point are at the poles and along the seam. Compare positions, so that a hole stays a hole.
+        var edges: [SIMD2<Int>: Int] = [:], known: [V3: Int] = [:]
+        let copies = points.map { point -> Int in
+            let place = known[point, default: known.count]
+            known[point] = place
+            return place
+        }
+        func key(_ index: UInt32) -> Int { copies[Int(index)] }
+        for i in stride(from: 0, to: face.triangles.count, by: 3) {
+            let corner = face.triangles[i ..< i + 3].map(\.self)
+            let p = corner.map { points[Int($0)] }
+            #expect(simd_dot(simd_cross(p[1] - p[0], p[2] - p[0]), (p[0] + p[1] + p[2])) > 0)
+            for side in 0 ..< 3 { edges[[key(corner[side]), key(corner[(side + 1) % 3])], default: 0] += 1 }
+        }
+        #expect(edges.allSatisfy { edge, count in count == 1 && edges[[edge.y, edge.x]] == 1 })
+        let nose = try #require(points.max { $0.z < $1.z })
+        #expect(abs(nose.x) < 0.02 && nose.y < 0 && nose.y > -0.05 && nose.z > 0.19)
+        for index in points.indices {
+            let mirror = index / 97 * 97 + 96 - index % 97
+            #expect(simd_distance(points[mirror], points[index] * [-1, 1, 1]) < 0.0001)
+        }
+    }
+
+    @Test func theHelperStaysDistinctFromTheOtherPerson() {
+        func light(_ tint: SceneTint, _ dark: Bool) -> Float {
+            let rgb = tint.rgb(dark: dark)
+            let linear = [rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255].map { value -> Float in
+                let v = Float(value) / 255
+                return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+        }
+        for dark in [false, true] {
+            #expect((light(.skin, dark) + 0.05) / (light(.helperSkin, dark) + 0.05) >= 3)
+        }
+    }
+
     @Test func aCurveIsRoundedButStraightWallsAndDrawnPointsStay() throws {
         // A coarse dome: each drawn bend is 45 degrees.
         let half = Float(0.5).squareRoot()
@@ -283,7 +324,7 @@ import Testing
         for alternate in scene.comparison == nil ? [false] : [false, true] {
             var last = scene.drawing(at: 0, alternate: alternate).parts
             let skin = last.indices.filter { index in
-                if case .turned = last[index].shape { last[index].tint == .skin } else { false }
+                if case .turned = last[index].shape { [.skin, .helperSkin].contains(last[index].tint) } else { false }
             }
             guard !skin.isEmpty else { return }
             for step in 1 ... 240 {
