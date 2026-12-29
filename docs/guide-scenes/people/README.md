@@ -66,9 +66,7 @@ These models are for design review only. They do not show a complete procedure. 
 
 | Guide and step | Model | What to inspect |
 | --- | --- | --- |
-| cpr-adult/1 | [Adult](../../../Luchina/Features/Visualizations/AdultAidStudies.swift) | The helper looks around before leaning towards the adult. The model gives no reply. |
-| cpr-adult/4 | Two hands | The lower hand reaches the marker on the training torso first. Check from above that the fingers interlock only after the hands meet. |
-| cpr-adult/5 | Chest return | Start in the last pose of step 4. The hands stay in contact with the insert. Follow the pointers down and back to the fixed lines. |
+| cpr-adult | [Adult CPR](../../../Luchina/Features/Visualizations/CPRPoses.swift) | Twelve scenes with complete people. Check each contact from the front, from the side and from above, also between two steps. The patient gives no reply. |
 | recovery-position/5 | [Two adults](../../../Luchina/Features/Visualizations/RecoveryStudies.swift) | The near elbow bends. Check the direction of the palm. The helper stays on both knees. |
 | recovery-position/6 | Cheek and knee | Follow the far hand across the body. Check the contact at the cheek while the far knee rises. |
 | recovery-position/7 | Turn | Both people start in the last pose of step 6. Check the hand at the cheek, the bent leg and the clearance between the two bodies. |
