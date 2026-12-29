@@ -1,0 +1,96 @@
+{
+  "content": "e5b87c0463fb1ac8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "13fe25b526770720",
+      "findings": [
+        {
+          "text": "Early steps did not protect family details from a ransom caller. The room, a suspected scam and independent identification needed more detail.",
+          "resolution": "Step 1 now includes the initial ransom precautions. Steps 2 to 4 identify police as the recipient. Step 5 protects the room and devices. Steps 6 and 7 use the FBI and IC3 precautions, including an independent check and a question for the child."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "13fe25b526770720",
+      "findings": [
+        {
+          "text": "The model requested an immediate home check, independent contact without delay and a warning about both parties on a call.",
+          "resolution": "The card now names hiding places if the child may be at home. It allows an immediate safe check through a trusted person or a known number. The extra playback warning includes both directions of a call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cf1b88fcb4a39355",
+      "findings": [
+        {
+          "text": "The first screen did not give an immediate safe check of a ransom claim. The later step did not distinguish a call to police from a ransom call.",
+          "resolution": "The first step now permits an immediate independent check when safe. Step 7 explicitly refers to the ransom caller."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "07802c69a1b39214",
+      "findings": [
+        {
+          "text": "The separate contact could interrupt emergency assistance. The search list omitted vehicle interiors. The model questioned overlapping criteria for ending the call.",
+          "resolution": "Step 1 asks another person to verify without interrupting the emergency call. Step 5 covers all accessible hiding places, vehicles and trunks. Step 7 treats an uncertain threat as real."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "07802c69a1b39214",
+      "findings": [
+        {
+          "text": "The first step did not identify the child and urgent home check. The distinction between a possible real threat and a scam was unclear.",
+          "resolution": "The first step now requests a description and a parallel check at home if relevant. Step 7 treats uncertainty as real and follows BKA for further contact. FBI precautions apply to a confirmed scam."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5b87c0463fb1ac8",
+      "findings": [
+        {
+          "text": "The model recommended disconnecting a suspected virtual kidnapping call sooner.",
+          "resolution": "The FBI discusses a likely phone scam. This guide is for a child believed to have been taken. The danger may be real. BKA advises taking the threat seriously and arranging contact. Step 1 alerts police and permits immediate independent verification without waiting for a second call. Step 7 ends contact once safety and fraud are confirmed."
+        },
+        {
+          "text": "Stanford also requests a count and a description of each captive.",
+          "resolution": "The case here is a particular child. Steps 1 to 3 request the child’s description, the people involved and how many there were. The witness guide covers multiple captives and reports the counts of captors and captives separately."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5b87c0463fb1ac8",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

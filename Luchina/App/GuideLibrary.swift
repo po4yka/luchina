@@ -190,7 +190,9 @@ struct GuideLibrary {
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
+        "missing-child", "child-abducted", "family-abduction", "relative-abducted", "ransom-demand", "virtual-kidnapping",
+        "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
     ]
 
     let guides: [GuideDocument]

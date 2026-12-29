@@ -1,5 +1,5 @@
 {
-  "content": "739b5bfb4e933a87",
+  "content": "5d37c74c4373b506",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1358,13 +1358,80 @@
           "resolution": "No change. This text belongs to the app interface and not to the card. It is reported separately."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "78f725ea4288274e",
+      "findings": [
+        {
+          "text": "The initial call needed identifying details and an emergency route. The evidence step did not include shared devices.",
+          "resolution": "Step 1 now includes immediate danger, name, clothing, description, time and location. Step 9 includes computers, consoles and storage the child used, as in OJJDP."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8525870fb04b9385",
+      "findings": [
+        {
+          "text": "A missing autistic child needs immediate emergency dispatch because of the risk of drowning.",
+          "resolution": "Step 1 now calls for emergency services immediately in this case. It keeps the NCMEC priority on nearby water without asking the reader to enter it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "462be8b3fb60465d",
+      "findings": [
+        {
+          "text": "The first step could suggest two calls and did not explicitly tell the dispatcher about autism.",
+          "resolution": "Step 1 gives mutually exclusive routes to police, identifies autism on the call and gives nearby water priority as in NCMEC guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "462be8b3fb60465d",
+      "findings": [
+        {
+          "text": "The instruction to alert store staff came after the list of details and did not name security or management.",
+          "resolution": "Step 1 now tells the reader to alert store security or management immediately, before the list of details for police."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5d37c74c4373b506",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5d37c74c4373b506",
+      "findings": [
+        {
+          "text": "The model recommended using an emergency number for every missing child and interpreted a direct police call as a nonurgent report.",
+          "resolution": "NCMEC directs families to call local law enforcement immediately. There is no instruction to use a nonurgent queue or to wait. Step 1 calls for emergency services whenever there is immediate danger, including the specific drowning risk in the NCMEC autism guidance. An emergency call can reach police directly in some regions."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "739b5bfb4e933a87"
-  }
+  "decision": null
 }

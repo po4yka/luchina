@@ -561,20 +561,20 @@
     ]
   },
   "kidnapped": {
-    "version": 1,
-    "content": "8a4066a328bc496c",
+    "version": 2,
+    "content": "9090474657792187",
     "steps": [
       ["decision", "Keep the guidance on calm conduct, instructions, movement, noise and gaze together at the start of the card.", "Text first. An acted encounter could imply a reliable response from a captor. Keep the initial risk visible without a countdown."],
-      ["decision", "Keep the uncertainty about escape and the possible consequences for the person and other hostages with the instruction against resistance.", "Text first. No route, probability gauge or successful escape animation can establish that escape is possible."],
+      ["decision", "Allow a call only if nobody can detect it.", "Text first. Check the warning about audible prompts and a silent line."],
       ["communication", "A quiet request appears before movement, including lifting a child. A separate prompt permits an early, short request for medical help.", "Check the child and medical prompts separately. No permission is implied. Keep the exception for a safer place for the child."],
+      ["decision", "Keep the uncertainty about escape and the possible consequences for the person and other hostages with the instruction against resistance.", "Text first. No route, probability gauge or successful escape animation can establish that escape is possible."],
       ["communication", "Use a neutral conversation outline with family or interests as optional topics. Leave disputed facts, recognition, politics and religion out of the example exchange.", "Text first. No script or expression can guarantee safety. Check the cautions about threats, accusations and claims the other person can disprove."],
       ["communication", "Separate a permitted brief family call from negotiation. Preserve the qualifications about compelled words, recording and promises.", "Text first. Do not stage a coerced call, reproduce a statement or suggest that the family can negotiate through the example."],
+      ["communication", "Recall only what was safe to observe. The optional receiver requires safe contact.", "Hide the safe contact option. Nothing is recorded, saved, transmitted or located by the phone."],
       ["supplies", "A repeating daylight cycle brings food, water, rest, movement and mental activity into view. A book and paper remain optional requests.", "Move through several days. The cycle returns without an end date, a prescribed schedule or an assumption that requested objects arrive."],
-      ["communication", "A private recall panel separates voices, names, clothing, vehicles, sounds and surroundings. An optional external contact has an independent safety condition.", "Hide the safe contact option. Nothing is recorded, saved, transmitted or located by the phone."],
       ["decision", "Keep the group guidance and the exception for individual release on the same screen.", "Text first. A group animation could make a person refuse release. Check both the instruction to avoid separation and the release exception."],
-      ["body", "Use a still outline on the floor, face down with hands visible. A second view separates possible prior positioning from the immediate response during release.", "Compare the overhead and side poses. Do not stage gunfire, darkness or tactical movement. The earlier choice of place remains conditional."],
-      ["decision", "Keep the instruction to follow directions beside the warning that responders may initially misidentify the person.", "Text first. Avoid a simulated search or restraint. Neither movement towards the team nor flight from it is offered."],
-      ["terrain", "After release, a marker reaches one of several example public destinations. Police, embassy and family contact options appear beyond that point.", "Change the destination between hospital, airport and hotel. No route begins in captivity or predicts permission to leave."],
+      ["body", "During rescue, the figure stays down with both hands in view.", "Check the still figure and both hands. Commands from officers take priority."],
+      ["terrain", "After release, a person moves to safety and contacts police. The destinations are examples.", "Change the destination between hospital, airport and hotel. No route begins in captivity or predicts permission to leave."],
       ["supplies", "After release, a case groups clothing and belongings for a police handover. Medical review, contact with journalists and later support occupy separate branches.", "Trace the belongings to the handover. The press branch stays dependent on police coordination. Later family support remains available."]
     ]
   },
@@ -606,18 +606,20 @@
     ]
   },
   "missing-child": {
-    "version": 1,
-    "content": "2e17db3b90c34583",
+    "version": 2,
+    "content": "5d37c74c4373b506",
     "steps": [
-      ["terrain", "A fast survey starts at nearby water, then vehicles, trunks and appliances before other nearby places and the child’s phone. The shop branch shows staff or security and immediate police contact.", "Switch to the shop. A search animation must never delay the call. No child is depicted inside a hazard."],
-      ["communication", "If the child is not located immediately, the reporting option remains in view while the local search ends.", "Pause at the first frame. There is no waiting period, search quota or prerequisite to reporting."],
+      ["communication", "The police call remains available from the start of the search.", "Follow the phone while the lens moves. No completed search is necessary."],
+      ["terrain", "After the call starts, a marker passes a pool, a vehicle and a large appliance. In a shop, alert staff and call at once.", "Check both branches. The pool is an example of a hazard. The order depends on the risks to this child."],
       ["communication", "An empty police report groups identity, date of birth, measurements, hair, eyes, clothing and distinguishing marks. Two timeline pins distinguish last seen from first noticed missing.", "Move one pin. The other time and last known place remain distinct. No fields accept real information."],
       ["decision", "Urgent flags separate medicine and medical needs, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
       ["home", "After the police call, a cutaway reveals the space under the bed and inside a cupboard. A wider review includes laundry, appliances, vehicles and trunks. Belongings stay in place.", "Rotate past the bed frame. Confirm the sight line under it and the unchanged position of possessions. No empty cutaway resolves the search."],
       ["home", "During police review a threshold limits visitors. Waste, clothes, bedding, toothbrush and electronics remain in their original positions.", "Toggle the inspection layer. No cleanup or device search starts, and the screen never exposes data from the child’s devices."],
       ["communication", "After police contact, a fictional search board distinguishes people asked from places checked. A dark or unfamiliar area reveals a companion or an itinerary notice.", "Hide the companion. Check the alternative notice and keep the inquiry log distinct from a record of the child’s location."],
       ["supplies", "A police folder groups a recent photo placeholder, friends, frequent places and belongings. Vehicle identifiers appear only for a missing vehicle.", "Remove the vehicle. Make, colour and registration disappear. The current photo slot stays empty of real images."],
-      ["communication", "A private checklist separates known facts, work already done, family risks, previous absences and missing items. An explicit none state differs from an unchecked field.", "Text first. Show no family incident or saved report. A negative answer about missing items must not mean that other concerns are absent."]
+      ["decision", "Keep devices intact for police.", "Text first. Check missing items and items left behind separately."],
+      ["communication", "A private checklist separates known facts, work already done, family risks, previous absences and missing items. An explicit none state differs from an unchecked field.", "Text first. Show no family incident or saved report. A negative answer about missing items must not mean that other concerns are absent."],
+      ["decision", "Contact a missing child line where available.", "Text first. Police contact must come first."]
     ]
   },
   "person-in-water": {
@@ -649,19 +651,18 @@
     ]
   },
   "ransom-demand": {
-    "version": 1,
-    "content": "e1c4e96e1876e531",
+    "version": 2,
+    "content": "f4ce2ea5ef942114",
     "steps": [
-      ["decision", "A demand stays separate from any commitment. Money, gift cards and cash delivery remain unavailable while the threat is treated seriously.", "Text first. No payment interface, accept button, timer or promise can appear in the review."],
-      ["communication", "Separate the incoming call from an independent check by a second phone, message or trusted person. If checking must wait, a callback time precedes the check. A confirmed safe person leads to ending contact and reporting the scam.", "Disable the second phone. Confirm the alternate checks remain distinct and an unanswered call never proves safety. The police option remains accessible."],
-      ["communication", "An independent police contact is available during the call on a second device or immediately afterwards. It never depends on finding the person.", "Toggle caller objections and uncertainty. Neither hides police contact or guarantees confidentiality in this example."],
-      ["communication", "A request to hear from the person leads to a private question or an agreed word. Voice alone remains inconclusive.", "Text first. The preview must never imitate a voice, reveal a family fact or ask the reader to enter the agreed word. A familiar voice must not confirm identity."],
+      ["communication", "Police contact starts on a separate phone or as soon as the only line becomes free.", "Check the single line and the second device. Neither waits for proof."],
+      ["communication", "Verify safety independently without delaying the police call. The second phone is optional.", "Disable the second phone. Confirm the alternate checks remain distinct and an unanswered call never proves safety. The police option remains accessible."],
       ["communication", "Keep the guidance about calm speech, repetition while noting the demand and clarifying questions together.", "Text first. No reenactment or example dialogue should make a promise or teach negotiation."],
+      ["communication", "A request to hear from the person leads to a private question or an agreed word. Voice alone remains inconclusive.", "Text first. The preview must never imitate a voice, reveal a family fact or ask the reader to enter the agreed word. A familiar voice must not confirm identity."],
+      ["decision", "Stop contact after independent confirmation of fraud.", "Text first. Do not assume that a correct answer proves safety."],
+      ["decision", "Ask about payment reversal for confirmed fraud.", "Text first. Do not promise a refund or act independently in an active kidnapping."],
       ["communication", "A blank evidence sheet groups caller information, time, duration, demand, payment details, voice and background. Adjacent message and photo placeholders distinguish retention from prompt capture.", "Remove the photo placeholder. Check that prior messages and notes stay separate. No real image, phone log or screenshot is collected."],
-      ["equipment", "A separate recorder and a phone recording option appear as distinct examples. The latter has a region condition and a notice to the caller.", "Switch the phone feature off. The separate device remains distinct. Nothing accesses the microphone or implies silent recording."],
-      ["decision", "Group urgency, isolation, alleged monitoring and blocked checks with the caution that voices, numbers and images can deceive. Police verification stays independent.", "Text first. No score or image match can establish fraud. A real abduction may share the same signs."],
-      ["communication", "A small circle contains police and people helping with verification. The wider contact list stays outside the example.", "Follow the next decision back to police. No general notification opens or implies automatic disclosure."],
-      ["communication", "Keep the family’s future spoken agreement apart from messages and all saved content.", "Text first. No sample word, text input, recording, clipboard or sharing control belongs on this step."]
+      ["equipment", "The phone can notify both parties when recording starts. The model also shows a separate device.", "Compare the unavailable option with the audible warning. Neither device implies that recording is safe or legal."],
+      ["communication", "A small circle contains police and people helping with verification. The wider contact list stays outside the example.", "Follow the next decision back to police. No general notification opens or implies automatic disclosure."]
     ]
   },
   "rip-current": {
