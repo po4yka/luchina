@@ -1,5 +1,84 @@
 {
-  "content": "1d71de3a7c5fead4",
-  "checks": [],
+  "content": "9294eba20e5c5795",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c56f2b2e784ed7b2",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check the valve advice, continuing danger and smoke damage.",
+          "resolution": "BCGA GN 30 covers a cylinder in a fire. Do not approach. The revised text includes smoke damage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1d71de3a7c5fead4",
+      "findings": [
+        {
+          "text": "Steps 1–2. Warn others, exclude smoking and vaping, and check the continuing risk from a heated cylinder.",
+          "resolution": "The guide now warns others on exit and names both ignition sources. The PERC pressure relief valve warning and BCGA fire procedure support continued withdrawal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b2c67c94d60f9007",
+      "findings": [
+        {
+          "text": "Step 1: firegas expressly requires raising the alarm. Warning nearby people may not alert everyone on the premises. Include raising the alarm during evacuation where this can be done safely. Step 2: The supplied passages do not establish the specific claim that heating causes gas release. Supply the supporting passage. Step 3: firegas covers all potentially affected gas equipment. Both versions limit the explicit prohibition on reuse to cylinders and fittings, leaving other affected equipment unaddressed.",
+          "resolution": "Warn others on exit and call the fire service from safety. PERC describes release from a pressure relief valve when a cylinder overheats. The last step includes all affected equipment as in BCGA GN 30."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "71c25757668cf137",
+      "findings": [
+        {
+          "text": "Step 2 — Missing evidence. The supplied passages do not establish the specific claim that heating causes the cylinder to release gas. Supply the relevant passage or omit the mechanism. Step 2 — The ignition precautions omit electrical appliances and outlets other than switches and phones. The propane guidance explicitly warns against manipulating them near a suspected leak.",
+          "resolution": "Added electrical equipment and plugs. The PERC transport warning explains that heat can open the pressure relief valve."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c86f609d9fa66455",
+      "findings": [
+        {
+          "text": "Step 2 — Missing evidence. The supplied excerpts do not explicitly establish heat-induced gas release. Obtain the supporting passage for this mechanism. Step 2 — The ignition precautions apply only near a leak, although a fire-exposed cylinder may release gas without an identifiable leak. Apply them throughout the suspected hazard area.",
+          "resolution": "The PERC cylinder transportation warning identifies pressure relief valve discharge under heat. The text now excludes ignition sources near a cylinder even without a confirmed leak."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9294eba20e5c5795",
+      "findings": [
+        {
+          "text": "Step 2: Missing evidence. The supplied passages do not explicitly establish that heating causes gas release or explain the continuing hazard after flames disappear. Provide supporting lines for these claims.",
+          "resolution": "PERC, Safety Guide for Portable Propane Cylinders, describes discharge through the relief valve when a parked vehicle becomes hot."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

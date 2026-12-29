@@ -1,5 +1,5 @@
 {
-  "content": "ad2bfdf2cf118e5b",
+  "content": "b94e1451268d86f4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -296,6 +296,84 @@
         {
           "text": "Step 3, both, low: 'In each room with a fuel appliance' is not supported by the passages, which say near sleeping areas and on every level (uncertain whether another source outside these passages backs it).",
           "resolution": "No change, left out on purpose. NHS gives the room with the appliance in the card for prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc3bba999e580cd0",
+      "findings": [
+        {
+          "text": "Steps 2 and 4–7. Check the two distances, wet equipment, ignition sources, cord load and timing of the electrical consultation.",
+          "resolution": "The clearances have different reference points. CPSC covers shock, fire and backfeed. Revised the Russian ignition and connection instructions, and made cord capacity and distance explicit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ad2bfdf2cf118e5b",
+      "findings": [
+        {
+          "text": "Steps 4–7. Check wet circuits, cord length and load, refuelling and backfeed against the full CPSC text.",
+          "resolution": "Added heavy-duty cords that maintain the clearance. CPSC covers refuelling and backfeed. The portable generator guide does not instruct the reader to operate a wet main panel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91c519570b0e5136",
+      "findings": [
+        {
+          "text": "Steps 1–2: Explicitly exclude partially enclosed locations and instruct users to move to fresh air immediately if they become dizzy, weak or ill during operation. CPSC identifies these hazards even without an alarm. Step 4: Add the CPSC requirement for a dry surface protected from runoff and pooling water, with an open canopy if rain protection is needed. Generic rain protection could be interpreted as enclosing the generator. Steps 6–7: Include the intact grounding contact check for applicable plugs. Make an approved automatic isolation device mandatory before connecting to house wiring. Consultation alone does not satisfy the CDC condition.",
+          "resolution": "Added partial enclosure, symptoms, runoff, open canopy and grounding contact checks from CPSC. Direct backfeed is prohibited. The guide requires consultation before a home connection and specifies an approved transfer system."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b26c8927313fa12e",
+      "findings": [
+        {
+          "text": "Step 4 — The wet-equipment procedure omits safe electrical isolation before drying. CDC requires disconnecting power without entering standing water and calling an electrician when the main switch cannot be reached safely. Step 6 — Checking the grounding pin only on grounded plugs can imply that an ungrounded extension cord is acceptable. The cited CPSC passage requires all three prongs for the plug configuration it describes. Specify the applicable grounding requirement. Step 7 — Consultation alone is insufficient. CDC explicitly prohibits connecting a generator to home circuits without approved automatic interruption equipment. State that installation is a prerequisite to connection.",
+          "resolution": "Revised the electrical precautions. They require isolation by an electrician, grounded cords and the approved automatic disconnect specified by CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "113799ad089f2955",
+      "findings": [
+        {
+          "text": "Step 2 — Health Canada explicitly requires keeping people and pets away from an operating generator. The placement instructions omit this exposure precaution. Step 5 — 'Outside living areas' can include storage elsewhere inside the home. CPSC expressly prohibits home storage and specifies labelled, non-glass safety containers. Clarify both requirements. Step 6 — FDA advises seeking emergency services immediately when life depends on powered equipment. Waiting until life support actually fails creates an unsafe delay. Correct both languages.",
+          "resolution": "The revised text includes people and pets, prohibits storage in the home, specifies labelled fuel containers and follows FDA on calling before life support fails."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2fbc15a59ec90e18",
+      "findings": [
+        {
+          "text": "Steps 2–3: Health Canada explicitly recommends automatic shutdown at high carbon monoxide levels. Include this safeguard and clarify that it does not replace household alarms or permit indoor operation. Step 5: The Russian translation omits the English requirement for approved fuel containers. Preserve the safety-container requirement in both languages. Step 6: Move the immediate emergency instruction for life-sustaining equipment ahead of extension-cord selection and compatibility checks. FDA also requires checking medical-device settings after power returns.",
+          "resolution": "The Russian requirement now includes approved containers. The immediate FDA instruction comes before cord selection. Health Canada recommends an automatic shutdown feature. The card applies to portable generators with or without the feature."
         }
       ]
     }

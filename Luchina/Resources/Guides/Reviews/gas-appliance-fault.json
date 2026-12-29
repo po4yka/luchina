@@ -1,5 +1,84 @@
 {
-  "content": "78710a0a4de24491",
-  "checks": [],
+  "content": "29731329b14043b7",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3fcbc62b6393130",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check the safe location, exceptions for flame colour and the qualification of the installer. The HSE passage was not visible in the extract.",
+          "resolution": "HSE lists the colour exceptions and signs of malfunction. The revised Russian text specifies a qualified gas professional. The call is from safety in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "78710a0a4de24491",
+      "findings": [
+        {
+          "text": "Steps 1–3. The HSE excerpt did not show colour exceptions. Check the distinction between a safe shutdown and immediate evacuation.",
+          "resolution": "The full HSE domestic FAQ names decorative and flueless appliances. Stop use when there is no immediate danger. Do not delay evacuation to operate equipment if a leak or exposure is possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "78710a0a4de24491",
+      "findings": [
+        {
+          "text": "Step 1: Add the immediate gas emergency service notification when a gas appliance is suspected of leaking carbon monoxide, as specified by the NHS. Step 2: The supplied HSE passage does not establish the listed warning signs or the decorative and flueless appliance exceptions. Supply the missing passage before relying on those exceptions. Step 3: For a fault without immediate danger, stopping use omits the HSE instructions to switch the appliance off and leave it untouched until a registered engineer checks it. Keep this separate from emergency evacuation.",
+          "resolution": "Added gas service notification and the safe shutdown condition. HSE Domestic gas FAQs lists flame colour exceptions, pilot failure, staining and condensation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d8827a5161fdd6c7",
+      "findings": [
+        {
+          "text": "Step 1 — The prohibition on returning applies only to switching off the appliance. For a CO alarm, Health Canada requires staying out until a professional fixes the problem. Step 2 — Missing evidence. The supplied HSE passage does not establish the listed warning signs or the decorative and flueless appliance exceptions. Obtain the relevant passage before retaining those exceptions. Step 3 — The HSE passage requires leaving the suspected unsafe appliance untouched after switching it off until a registered engineer checks it. Both versions omit the no-touch restriction and weaken the registration requirement.",
+          "resolution": "The revised text requires permission for return and says to leave the appliance untouched. HSE Domestic gas FAQs identifies stains, pilot failure, excessive condensation and the colour exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6dc14d9976a5dab8",
+      "findings": [
+        {
+          "text": "Step 1 — The gas emergency notification condition is ambiguous for suspected carbon monoxide release without a fuel-gas smell. NHS explicitly requires immediate notification when a gas appliance may release carbon monoxide. Step 2 — Missing evidence. The supplied HSE excerpt does not establish the listed warning signs or the decorative and flueless appliance exceptions. Verify the relevant passage before retaining these distinctions. Step 3 — The cited HSE guidance requires a registered engineer. Both languages specify qualification without registration. Preserve the applicable registration requirement.",
+          "resolution": "The call condition now covers carbon monoxide and fuel leaks. The text requires a registered specialist. The HSE domestic FAQ lists flame colour, staining, condensation and pilot failure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ac86568a34c68cea",
+      "findings": [
+        {
+          "text": "Step 1: For a carbon monoxide alarm, responder permission alone omits Health Canada's additional requirement that a professional correct the problem before re-entry. Step 2: Missing evidence. The supplied HSE passage does not establish the listed visual fault indicators or the decorative and flueless appliance exceptions. Supply the relevant passage.",
+          "resolution": "Added the requirement to correct the carbon monoxide source. HSE domestic gas FAQs lists signs and exclusions in the full page."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

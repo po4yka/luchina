@@ -1,5 +1,5 @@
 {
-  "content": "12a089f07e342099",
+  "content": "e5f23929375b4d97",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -285,6 +285,84 @@
       "date": "2026-12-28",
       "content": "d56eeed1f22c3edc",
       "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53585d4fcdc56cd4",
+      "findings": [
+        {
+          "text": "Steps 1–5. A stuck valve could imply permission to handle other valves. Drains and the conditions for re-entry need attention.",
+          "resolution": "Removed the qualifier on the valve and added drains. PERC and BCGA support withdrawal. The supplier or fire service must clear entry. Reuse also requires repair and inspection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "12a089f07e342099",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 5. Strong odour, ignition sources and damaged fittings need explicit coverage.",
+          "resolution": "Added the NSW strong odour threshold, the PERC smoking and vaping warning and the BCGA scope for damaged equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e8b88294a8f677e7",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: Step 3 omits a hot cylinder from the emergency-call triggers in step 1. Both lists omit an explosion or uncontrolled leak as explicit triggers from gassafe. Step 2: The blanket prohibition on approaching to close a valve differs from propane's conditional shutoff instruction when there are no flames or visible propane cloud. The fire-specific prohibition supports a different scenario. Resolve the distinction without directing anyone toward a hazardous cylinder. Step 5: The inspection requirement omits the entire propane system specified by odor. The English wording also leaves unclear who must inspect the equipment, while Russian assigns the inspection to the licensed fitter.",
+          "resolution": "Added the hot cylinder condition and the whole system check. PERC makes valve closure conditional. The guide does not ask a user to approach a leaking cylinder to test that condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5748695174f1752d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 — The portable-cylinder guidance directs callers to emergency services for signs of a cylinder leak. The card allows supplier-only reporting for a faint suspected leak. Distinguish this from the broader propane guidance, which permits alternative contacts. Step 2 — Source conflict. The portable-cylinder passage advises closing the valve when there are no flames or visible propane cloud. The fire guidance prohibits approaching or operating valves during a fire. Separate these conditions or cite the basis for the broader avoidance rule. Step 5 — The fire guidance requires notifying the supplier whenever equipment may have been affected. Both versions condition notification on damage, which could exclude exposure without visible damage.",
+          "resolution": "The emergency call now covers all signs in the portable PERC guide. Notify the supplier after possible exposure to fire. The reader is not asked to approach a suspected leak. PERC makes the valve instruction conditional. BCGA requires withdrawal from fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6e702699fc8b47ec",
+      "findings": [
+        {
+          "text": "Step 2 — Source conflict. The portable propane guide recommends closing the valve when neither flames nor a visible propane cloud is present. The card gives broader avoidance guidance. Reconcile the conditions without encouraging hazardous approaches. Step 5 — Supplier clearance alone is presented as sufficient after a fire. BCGA places fire-service release before supplier inspection or collection. Separate fire clearance from ordinary leak clearance.",
+          "resolution": "The revised text separates permission after a fire from clearance after a leak. The PERC valve action is conditional. This guide does not require an approach to a leaking cylinder. The owner must compare this choice with the local supply instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "19bcf3df00caa451",
+      "findings": [
+        {
+          "text": "Steps 1–3: Both languages omit a propane detector alarm as an explicit emergency trigger. The odor source requires immediate action even without a detectable smell and warns against approaching the alarm. Step 2: Conservative divergence. The portable propane guide advises closing the valve when neither flames nor a visible cloud is present. The card omits this conditional intervention. Distinguish this choice from the source's instructions.",
+          "resolution": "Added the detector warning. The conditional PERC valve action is omitted to avoid approaching a suspected leak. The choice of immediate departure remains for owner review."
+        }
+      ]
     }
   ],
   "decision": null

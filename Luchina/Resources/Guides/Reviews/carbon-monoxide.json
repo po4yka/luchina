@@ -1,5 +1,5 @@
 {
-  "content": "61a3e02dcfb9a14c",
+  "content": "0570fa5e769238de",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -231,6 +231,84 @@
         {
           "text": "Step 1, both, low: The card does not say to stop using the suspected appliance, engine or generator if possible before leaving, so it can keep producing gas, for example while someone is still inside. Uncertain: the Health Canada alarm steps say only to leave at once.",
           "resolution": "No change, left out on purpose. The step puts leaving first, as Health Canada does; the owner notes hold the difference with NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "724f598811e500f0",
+      "findings": [
+        {
+          "text": "Steps 1–6. Check symptom wording, the spoken titles, the call after suspected exposure and criteria for return. The excerpts were incomplete.",
+          "resolution": "The card keeps evacuation first. It distinguishes medical help from permission to return. The spoken titles expand CPR. NHS and CDC support the symptom list. The later text adds vomiting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61a3e02dcfb9a14c",
+      "findings": [
+        {
+          "text": "Steps 2, 3 and 5. Missing vomiting and incomplete excerpts for CPR and transport.",
+          "resolution": "Added vomiting from CDC. The Russian instruction specifies travel to hospital as in NHS. Resuscitation Council UK distinguishes abnormal breathing and normal breathing in an unresponsive person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ec8179bdb8fc0a1",
+      "findings": [
+        {
+          "text": "Steps 1 and 5: Russian narrows suspected exposure to suspected poisoning. Preserve the broader exposure criterion so people without symptoms are not excluded from seeking advice. Step 3, text and speech: Add the RCUK instruction to follow the dispatcher during CPR and preserve the trauma exception before directing users to recovery positioning. Step 5: The CDC risk-group list includes anaemia, which both versions omit. Add it to the conditions reported to the dispatcher.",
+          "resolution": "The text now names possible exposure, dispatcher instructions and anaemia. See CDC on groups at risk and Resuscitation Council UK on dispatcher assistance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a372f0dff3ac882",
+      "findings": [
+        {
+          "text": "Step 3 — The Russian scope describes suspected poisoning, while the English scope includes suspected exposure. Align the Russian wording with the broader exposure criterion used in step 5 so that absence of symptoms does not discourage action. Step 3 — The text and speech direct normally breathing, poorly responsive people to the recovery-position guide without mentioning suspected trauma. RCUK explicitly excludes trauma from routine recovery positioning. Ensure the referral preserves that exception.",
+          "resolution": "The Russian scope now says possible exposure. Both the text and speech include the trauma exception from Resuscitation Council UK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf6b166eb6ca454b",
+      "findings": [
+        {
+          "text": "Step 3 — English text and speech describe gasping as no breathing. Use 'gasping is not normal breathing' to distinguish agonal breathing accurately. Step 3 — The trauma restriction follows the recovery-position referral and introduces an airway exception absent from the supplied RCUK passage. State the trauma restriction before the referral and verify the exception.",
+          "resolution": "The English text and speech now say that gasping is not normal breathing. The injury condition precedes the recovery guide. See the RCUK spinal precautions in the recovery guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94d949aa7b5fe42b",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: Both languages omit RCUK's recovery-position instruction for reduced responsiveness with normal breathing and no trauma. The reference to another card leaves the immediate action unstated. Step 3, text and speech: The clear-airway qualification on the trauma restriction is absent from the supplied RCUK passage. Provide supporting evidence or clarify when movement is permitted. Steps 4–6: NHS requires medical advice before returning after suspected poisoning. Make that condition explicit alongside professional correction of the source, so repair alone cannot be interpreted as sufficient.",
+          "resolution": "The recovery guide gives the positioning procedure and airway precautions for injury. It must be available before approval. The new step 6 adds the NHS medical advice condition."
         }
       ]
     }

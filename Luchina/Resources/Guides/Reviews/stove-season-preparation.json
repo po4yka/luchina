@@ -1,5 +1,53 @@
 {
-  "content": "d6a874e95160ae2f",
-  "checks": [],
+  "content": "33212c81e2edcacf",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "089180e4036b38bc",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check inspection frequency, clearance and the opening of the flue. Some sources were missing.",
+          "resolution": "The seasonal guide covers the first use after a break. The wood stove guide gives the annual service and clearance. Massachusetts describes the flue damper. The Russian text now specifies the same flue channel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d6a874e95160ae2f",
+      "findings": [
+        {
+          "text": "Steps 1–3. Distinguish a flue from the chimney structure. Check the clearance and damper.",
+          "resolution": "Clarified the Russian term for a single flue. The detailed wood stove guide supplies the distance. The seasonal guide says to remove combustibles and open the damper."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c1fbe0190adeff6",
+      "findings": [
+        {
+          "text": "Step 1: The inspection requirement is limited to unfamiliar or long-unused stoves. Include the annual professional inspection and cleaning interval specified by EPA and damper. Step 2: Replace the unspecified combustible clearance with the supported minimum of three feet in every direction. Specify monthly smoke-alarm testing. Step 3: Add the damper closing condition. It must remain open until the fire is out and the embers are cold.",
+          "resolution": "Added the metre clearance for wood stoves from Lethbridge and the damper closing condition from Massachusetts. The guide covers checks before seasonal use. It does not prescribe a universal alarm schedule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ea80d37353d4bfd",
+      "findings": []
+    }
+  ],
   "decision": null
 }

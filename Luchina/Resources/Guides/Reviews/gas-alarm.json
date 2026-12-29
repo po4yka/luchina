@@ -1,5 +1,84 @@
 {
-  "content": "5785668935cf51ff",
-  "checks": [],
+  "content": "c04e60175224e756",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c307db3d2fa2e71a",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check how to identify an alarm, maintenance intervals and accessible alerts. Some detector passages were missing.",
+          "resolution": "Use the device manual only after clearance. A single sound pattern cannot cover all models. The DuPont and USFA sources distinguish alarms from service warnings. The later guide prohibits silencing a smoke alarm by removing the battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5785668935cf51ff",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check uncertain signals, battery removal, test intervals and accessible alerts. Several passages were incomplete.",
+          "resolution": "The card treats an unknown possible emergency as a reason to leave. Added the USFA battery warning. DuPont and USFA cover maintenance and accessible alerts. Follow the model instructions after danger is ruled out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18851304d7921229",
+      "findings": [
+        {
+          "text": "Step 1: For a possible combustible-gas alarm, explicitly prohibit smoking, vaping, operating appliances and using flashlights. The current list does not cover all ignition sources identified by natural and odor. Steps 1–2: Add the instruction not to approach the sounding propane detector or investigate the carbon monoxide source. State that return after a carbon monoxide alarm requires professional correction of the problem. Step 3: The supplied tones excerpt does not establish that a short chirp indicates end of service life, and the supplied smoke passage does not establish the visual or vibrating alert recommendation. Supply the missing passages.",
+          "resolution": "Added electrical equipment, smoking, vaping, no investigation and permission for return. The DuPont alarm page describes chirping after a battery change. USFA describes accessible alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "445f64e7bd44193c",
+      "findings": [
+        {
+          "text": "Step 1 — The natural-gas detector instructions explicitly prohibit starting a car near the leak. The card limits ignition precautions to indoor activities and omits this outdoor hazard. Step 3 — Missing evidence. The supplied excerpts do not establish that a short chirp indicates end of service life. The Con Edison manual describes LED patterns for that condition. Verify the audible indication separately. Step 3 — Missing evidence for the specific recommendation to use visual or vibrating alerts. The supplied smoke-alarm passage establishes the hearing-accessibility problem but does not specify those solutions.",
+          "resolution": "Added the vehicle warning from Connecticut PURA. The full USFA and DuPont pages describe accessible devices and end of service life. Device instructions take precedence for individual signal patterns."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f2c429d2a387f525",
+      "findings": [
+        {
+          "text": "Step 1 — For carbon monoxide alarms, responder permission alone omits Health Canada's requirement that a professional correct the problem before return. Distinguish carbon monoxide clearance from other alarm types. Step 1 — The vehicle restriction covers starting a car only. Connecticut guidance also prohibits operating or positioning vehicles and powered equipment wherever leaking gas may be present. Step 3 — Missing evidence. The supplied excerpts do not establish that a short chirp indicates end of service life or substantiate the visual and vibrating alert recommendations. Verify both claims.",
+          "resolution": "The first step now covers powered equipment and parking. Step 2 requires correction of a carbon monoxide source. USFA describes accessible warning devices. DuPont describes the replacement indication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7040b70e8c3ee16b",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly cover a gas smell without an alarm. Con Edison and the propane guidance warn against waiting for a detector or relying on automatic notification. Step 3: Missing evidence. The supplied excerpts establish low-battery warnings and model-specific end-of-life indicators, but do not establish that a short audible chirp can indicate end of service life. Step 3: Clarify that users must not disconnect or replace batteries in supplier-maintained gas detectors. The supplied Con Edison manual requires supplier replacement for its model.",
+          "resolution": "The first step now includes gas smell. The last step excludes supplier-maintained units from battery replacement. DuPont distinguishes continued chirping after a battery replacement. The user must confirm the pattern in the device manual."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

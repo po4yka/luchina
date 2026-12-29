@@ -61,12 +61,30 @@
       "published": "2024-09-23",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "papuc": {
+      "title": "Gas Emergencies",
+      "publisher": "Pennsylvania Public Utility Commission",
+      "url": "https://puc.beta.pa.gov/pipeline/gas-emergencies/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "vermont": {
+      "title": "Toolbox Talks: Gas Damage",
+      "publisher": "Vermont Department of Public Service",
+      "region": "US",
+      "url": "https://publicservice.vermont.gov/sites/dps/files/documents/Dig_Safe/Training/Toolbox_Talks-Gas_Damage.pdf#page=2",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {},
   "title": {
-    "en": "Gas in the stairwell or street",
-    "ru": "Пахнет газом в подъезде или на улице"
+    "en": "Suspected gas leak in the stairwell or street",
+    "ru": "Возможная утечка газа в подъезде или на улице"
   },
   "scope": {
     "en": "Outside a flat, near a cellar or a broken pipe.",
@@ -79,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move away now. If you smell gas before entering a flat, keep its door closed. If in the building, leave by the stairs. Warn others by voice. Do not use phones, switches, doorbells or flames near gas.",
-        "ru": "Сразу уходите. Если пахнет газом перед входом в квартиру, не открывайте её дверь. Если вы в здании, выходите по лестнице. Предупредите других голосом. Вблизи газа не пользуйтесь телефоном, выключателями, звонками и огнём."
+        "en": "Move away now. If you smell gas before entering a flat, keep its door closed. Leave by a safe route. Do not use a lift or enter an area with gas. Warn others by voice. Do not smoke or use phones, electrical equipment, switches, doorbells or flames near gas.",
+        "ru": "Сразу уходите. Если пахнет газом перед входом в квартиру, не открывайте её дверь. Выходите безопасным путём. Не пользуйтесь лифтом и не входите туда, где может быть газ. Предупредите других голосом. Вблизи газа не курите, не пользуйтесь телефоном, электроприборами, выключателями, звонками и огнём."
       },
       "support": [
         {
@@ -99,8 +117,8 @@
     },
     {
       "text": {
-        "en": "Outside, move well away from the leak. Do not investigate, enter a cellar, start an engine or drive into the area. Keep others away.",
-        "ru": "На улице отойдите подальше от утечки. Не ищите её источник, не входите в подвал, не заводите двигатель и не въезжайте в опасную зону. Не подпускайте других."
+        "en": "Outside, move well away from the leak, upwind if possible. Do not look for the leak, touch valves, approach or repair a damaged pipe, or enter a cellar. Do not drive, park, start or operate equipment near gas. Keep others away.",
+        "ru": "На улице отойдите подальше, по возможности против ветра. Не ищите утечку, не трогайте вентили. Не приближайтесь к повреждённой трубе и не пытайтесь её починить. Не входите в подвал. Там, где возможна утечка, не ездите, не паркуйтесь, не запускайте и не используйте технику. Не подпускайте других."
       },
       "support": [
         {
@@ -114,13 +132,17 @@
         {
           "source": "lpg",
           "passage": "Properties of LPG"
+        },
+        {
+          "source": "vermont",
+          "passage": "Damaged gas pipe, upwind and no repair"
         }
       ]
     },
     {
       "text": {
-        "en": "From safety call the gas emergency service immediately. For danger to people, an uncontrolled leak, fire or explosion, call emergency services first. Give the location and say who may be inside. Stay away until cleared.",
-        "ru": "Из безопасного места сразу звоните в аварийную газовую службу. При угрозе людям, неконтролируемой утечке, пожаре или взрыве сначала вызовите экстренную службу. Назовите адрес или ориентир и скажите, кто мог остаться внутри. Не возвращайтесь без разрешения."
+        "en": "Call from a safe place. For danger to people, fire, explosion or an uncontrolled leak, call emergency services first. Immediately report the leak to the gas emergency service. Give the location and say who may be inside. Stay away until emergency services or the gas utility allow entry.",
+        "ru": "Звоните из безопасного места. При угрозе людям, пожаре, взрыве или неконтролируемой утечке сначала вызовите экстренную службу. Сразу сообщите об утечке в аварийную газовую службу. Назовите адрес или ориентир и скажите, кто мог остаться внутри. Не возвращайтесь без разрешения спасателей или газовой службы."
       },
       "support": [
         {
@@ -138,6 +160,10 @@
         {
           "source": "escape",
           "passage": "Get out, stay out and call"
+        },
+        {
+          "source": "papuc",
+          "passage": "Wait for emergency services or the gas utility before return"
         }
       ]
     }

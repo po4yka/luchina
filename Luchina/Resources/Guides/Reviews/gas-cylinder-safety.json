@@ -1,5 +1,84 @@
 {
-  "content": "26ba8270b1994da2",
-  "checks": [],
+  "content": "8eb381a27d3f5eb3",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fcb4d26da7b35e74",
+      "findings": [
+        {
+          "text": "Steps 1–4. Check valve closure on empty cylinders, testing and limits for transport.",
+          "resolution": "PERC covers closed valves, ventilation and direct transport. A local vehicle limit does not apply worldwide. The guide directs routine work to the manufacturer instructions. It does not ask someone with a suspected leak to test a joint."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26ba8270b1994da2",
+      "findings": [
+        {
+          "text": "Steps 1–4. Name who to call, storage ventilation and any local transport limit.",
+          "resolution": "The text now covers strong smell, supplier contact and ventilation. A NSW transport limit is not a global rule. PERC supports upright, direct transport."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "620e40ec9ef2c517",
+      "findings": [
+        {
+          "text": "Step 2: Add the instruction to point pressure-relief valves away from buildings and combustible materials where possible. Russian also narrows ignition sources to fire, omitting sparks. Step 3: Specify closing the cylinder valve before disconnecting, avoiding force on a resistant valve, and checking the reconnected hose and fittings with soapy water for bubbles during routine setup. Step 4: The NSW excerpt limits transport to two cylinders at a time. Qualify that limit by jurisdiction. The supplied transport passages do not substantiate the direct-trip and immediate-unloading requirements.",
+          "resolution": "The guide specifies a closed cylinder valve and no force. Follow the manufacturer instructions for the specific valve. The NSW quantity limit is local. It is not a universal transport limit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8312d0c5c36bc806",
+      "findings": [
+        {
+          "text": "Step 2 — The Russian translation narrows ignition sources to flames. Include sparks and other ignition sources in the storage restriction. Step 3 — The routine change procedure omits the leak check before use. The supplied Queensland and NSW guidance supports checking connections with soapy water for bubbles under routine conditions, separately from an active leak emergency. Step 4 — Missing evidence for the direct journey and immediate unloading instructions. The supplied NSW passage also limits transport to two cylinders at a time. Verify the applicable regional transport rules before presenting a general transport procedure.",
+          "resolution": "Added sparks and other ignition sources in Russian. Added the routine check according to the manufacturer instructions. PERC directs immediate removal at the destination. A local NSW transport limit does not apply in all countries."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6ed98d0a9270d649",
+      "findings": [
+        {
+          "text": "Step 1 — The unconditional prohibition on touching the cylinder conflicts with the portable propane guide's conditional valve-closure instruction. Resolve the distinction between fires, visible vapour clouds and other suspected leaks. Step 4 — Missing evidence. The supplied transport excerpts do not establish vehicle ventilation, direct travel or immediate unloading requirements. Obtain the corresponding transport passage. Step 4 — The transport instructions omit the explicit prohibition on smoking, vaping and other ignition sources during transport specified by the portable propane guide.",
+          "resolution": "PERC specifies direct transport and immediate removal. The card names ignition sources during transport and local rules. In a suspected leak the emergency step does not ask a user to approach the cylinder to judge a valve condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "abca411cce2347f1",
+      "findings": [
+        {
+          "text": "Step 1: The emergency branch lacks a return restriction. Specify that people must remain away until responders or the supplier confirm safety, with fire-service clearance after a fire. Step 3: The routine leak check lacks a clear failed-test instruction. State that bubbles indicate a leak and that the system must remain unused until repaired. Step 4: Missing evidence. The supplied transport passages do not establish vehicle ventilation, direct travel or immediate unloading. Provide the relevant transport guidance.",
+          "resolution": "Added the restriction on return and the failed soapy water check. Fire and Rescue NSW and PERC cover ventilation, restraint and direct travel."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

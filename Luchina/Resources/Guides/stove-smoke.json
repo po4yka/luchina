@@ -79,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone outside now. Call emergency services from a safe place. Do not stay to find a blockage, open windows or adjust the stove.",
-        "ru": "Сразу выходите все на улицу. Из безопасного места вызовите экстренную службу. Не задерживайтесь, чтобы найти засор, открыть окна или отрегулировать печь."
+        "en": "Get everyone outside now. Stay low in smoke. Call emergency services from a safe place. Do not stay to find a blockage, open windows or adjust the stove. If carbon monoxide is suspected, get urgent medical help even if you feel better. Do not drive yourself to hospital.",
+        "ru": "Сразу выходите все на улицу. В дыму двигайтесь пригнувшись. Из безопасного места вызовите экстренную службу. Не задерживайтесь, чтобы найти засор, открыть окна или отрегулировать печь. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью, даже если стало легче. Не езжайте в больницу за рулём."
       },
       "support": [
         {
@@ -94,6 +94,14 @@
         {
           "source": "cohome",
           "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "escape",
+          "passage": "Stay low in smoke"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         }
       ]
     },
@@ -123,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Stay out until responders allow entry. Do not light the stove again until a professional has checked the stove, air supply and chimney and corrected the fault.",
-        "ru": "Не входите без разрешения спасателей. Не растапливайте печь снова, пока специалист не проверит печь, приток воздуха и дымоход и не устранит неисправность."
+        "en": "Stay out until responders allow entry. If carbon monoxide is suspected, wait until a specialist has found and corrected the cause. Do not light the stove again until a professional has checked the stove, air supply and chimney and corrected the fault.",
+        "ru": "Не входите без разрешения спасателей. При подозрении на угарный газ дождитесь, пока специалист найдёт и устранит причину. Не растапливайте печь снова, пока специалист не проверит печь, приток воздуха и дымоход и не устранит неисправность."
       },
       "support": [
         {
@@ -138,6 +146,10 @@
         {
           "source": "gas",
           "passage": "Signs of incomplete combustion and unsafe appliances"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         }
       ]
     }

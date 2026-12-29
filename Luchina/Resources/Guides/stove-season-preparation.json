@@ -79,9 +79,25 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No text reproduced."
+    },
+    "lethbridge": {
+      "title": "Winter heating safety reminders",
+      "publisher": "City of Lethbridge, Fire and Emergency Services",
+      "region": "CA",
+      "url": "https://www.lethbridge.ca/news/posts/winter-heating-safety-reminders/",
+      "published": "2025-02-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
-  "values": {},
+  "values": {
+    "clear": {
+      "amount": 1,
+      "unit": "metre",
+      "source": "lethbridge",
+      "quote": "at least one metre away from all heaters, fireplaces and wood stoves"
+    }
+  },
   "title": {
     "en": "Before the first fire of winter",
     "ru": "Как подготовить печь и дымоход к зиме"
@@ -98,7 +114,7 @@
     {
       "text": {
         "en": "Before lighting an unfamiliar or long unused stove, have a professional inspect and clean the stove and chimney. After damage or a chimney fire, wait for inspection and repairs. Do not share the flue with another appliance.",
-        "ru": "Перед растопкой незнакомой печи или после простоя поручите специалисту осмотр и чистку печи и дымохода. После повреждений или пожара в трубе дождитесь проверки и ремонта. Не подключайте к тому же дымоходу другой прибор."
+        "ru": "Перед растопкой незнакомой печи или после простоя поручите специалисту осмотр и чистку печи и дымохода. После повреждений или пожара в трубе дождитесь проверки и ремонта. Не подключайте к тому же дымовому каналу другой прибор."
       },
       "support": [
         {
@@ -121,8 +137,8 @@
     },
     {
       "text": {
-        "en": "Keep air inlets clear. Check smoke and carbon monoxide alarms, their batteries and expiry dates. Keep combustibles away. Prepare dry, untreated firewood.",
-        "ru": "Следите, чтобы приточные отверстия были свободны. Проверьте датчики дыма и угарного газа, батареи и сроки службы. Уберите горючие вещи от печи. Подготовьте сухие необработанные дрова."
+        "en": "Keep air inlets clear. Check smoke and carbon monoxide alarms, their batteries and expiry dates. Keep combustibles at least {clear} metre from the stove or fireplace. Prepare dry, untreated firewood.",
+        "ru": "Следите, чтобы приточные отверстия были свободны. Проверьте датчики дыма и угарного газа, батареи и сроки службы. Держите горючие вещи не ближе {clear} метра от печи или камина. Подготовьте сухие необработанные дрова."
       },
       "support": [
         {
@@ -140,13 +156,17 @@
         {
           "source": "epawood",
           "passage": "Best Wood-Burning Practices"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Clearance around heaters, fireplaces and wood stoves"
         }
       ]
     },
     {
       "text": {
-        "en": "Before lighting, follow the stove instructions and open the chimney damper. If smoke enters the room, the flue roars or an alarm sounds, get out immediately and call emergency services from outside. Stay out.",
-        "ru": "Перед растопкой следуйте инструкции к печи и откройте заслонку дымохода. Если дым идёт в комнату, гудит труба или сработал датчик, сразу выйдите и с улицы вызовите экстренную службу. Не возвращайтесь."
+        "en": "Before lighting, follow the stove instructions and open the chimney damper. If smoke enters the room, the flue roars, sparks or flames come from the chimney or an alarm sounds, get out immediately and call emergency services from outside. Stay out. In normal use, keep the damper open until the fire is out and the embers are cold.",
+        "ru": "Перед растопкой следуйте инструкции к печи и откройте заслонку дымохода. Если дым идёт в комнату, гудит труба, из неё летят искры или видно пламя либо сработал датчик, сразу выйдите и с улицы вызовите экстренную службу. Не возвращайтесь. При обычной топке не закрывайте заслонку, пока огонь не погаснет и угли не остынут."
       },
       "support": [
         {

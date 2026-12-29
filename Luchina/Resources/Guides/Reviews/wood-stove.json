@@ -1,5 +1,5 @@
 {
-  "content": "ad9c5541cb7be8ba",
+  "content": "7d3d49aff8e8f712",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -197,6 +197,84 @@
         {
           "text": "Step 5, ru, 1 low: 'натуральной растопкой' is unclear; 'натуральными средствами для розжига' is easier to understand.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a305f84ee45b373f",
+      "findings": [
+        {
+          "text": "Steps 1–7. Check the room smoke response, smoke alarms, clearance, damper position, fuel and the fire before sleep. Some sources were absent from the excerpt.",
+          "resolution": "Devon and Somerset gives the metre clearance. The stove guide uses dry untreated wood. Massachusetts covers the damper. The later guide adds smoke alarms and keeps the exit before investigation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ad9c5541cb7be8ba",
+      "findings": [
+        {
+          "text": "Steps 2, 3, 5, 7 and 8. Distinguish smoke from odour. Check smoke alarms, damper and ash guidance.",
+          "resolution": "The first hazard is smoke entering a room. The later text adds smoke alarms. Massachusetts and EPA cover the damper and cold ash in a closed metal container."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "131dca5a8155b865",
+      "findings": [
+        {
+          "text": "Step 2: Roaring or sparks are presented only as warning signs. Explicitly trigger immediate evacuation and a fire-service call even when no smoke has entered the room. Step 4: The cited one-metre passage concerns portable heaters. The wood-stove-specific sources specify at least three feet. Use an applicable source for one metre or identify it as a conservative rounding. Steps 5 and 7: Add the EPA precautions to remain present until the stove door is closed during ignition and to open it slowly when reloading to limit smoke entering the room.",
+          "resolution": "Step 2 now triggers exit for sparks and roaring without smoke. Lethbridge Fire and Emergency Services gives the metre clearance specifically for wood stoves. Door operation is limited to routine tending in step 7."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b8917b89ca6f416e",
+      "findings": [
+        {
+          "text": "Step 2 — Source conflict. The chimney-fire guidance permits closing air vents and flue dampers when safe. The card categorically prohibits touching the damper. Distinguish immediate evacuation from that conditional advice. Step 4 — The one-metre combustible clearance applies to fireplaces as well as stoves in the cited Lethbridge guidance. Both versions apply the numerical limit only to the stove. Step 7 — Missing evidence for requiring the wood fire to be extinguished before bed or departure. The supplied USFA shutdown instruction concerns space heaters. Obtain wood-stove-specific support.",
+          "resolution": "The clearance now explicitly covers fireplaces. Round Rock Fire Department specifies extinguishment before sleep or leaving. The response to a possible chimney fire does not require a reader to stay or approach the damper."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "adbaea10f728c945",
+      "findings": [
+        {
+          "text": "Step 2 — Source conflict. Northamptonshire permits closing vents and dampers during a chimney fire when safe. The unconditional prohibition on damper adjustment requires separate support or clarification that evacuation must never be delayed. Step 3 — The smoke alarm testing interval is vague, and carbon monoxide alarm testing is omitted. Lethbridge explicitly recommends monthly testing of both alarm types. Step 4 — Supervision alone does not convey Lethbridge's one-metre child exclusion zone around fireplaces. Distinguish this clearance from the combustible-material clearance.",
+          "resolution": "The guide does not ask someone without training to close dampers during a suspected chimney fire. The revision covers both alarm tests and the Lethbridge child clearance. The test schedule depends on the device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7d3d49aff8e8f712",
+      "findings": [
+        {
+          "text": "Step 2: The absolute prohibition on adjusting the damper conflicts with the chimney-fire source's conditional advice to close dampers when safe. Distinguish immediate evacuation from any optional intervention that must not delay escape. Step 3: Replace the vague alarm-testing frequency with monthly testing for both smoke and carbon monoxide alarms, as specified by Lethbridge. Step 7: The supplied EPA guidance qualifies the smouldering warning as applying to most appliances. Both languages present it as universal. Preserve the qualification or provide broader evidence.",
+          "resolution": "The guide prioritises exit when fire cannot be excluded. The conditional Northamptonshire advice is not a reason to delay escape. The card covers conventional wood stoves and specifies regular testing. The owner must check the limits for the intended appliances."
         }
       ]
     }

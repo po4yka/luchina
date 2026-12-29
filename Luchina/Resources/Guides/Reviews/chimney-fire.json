@@ -1,5 +1,53 @@
 {
-  "content": "efa2309ef0f804ef",
-  "checks": [],
+  "content": "6046bcfa1f18a399",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "efa2309ef0f804ef",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check the evacuation sequence and the inspection after a fire against the full fire service passage.",
+          "resolution": "Northamptonshire gives priority to evacuation. The guide does not ask the reader to assess a damper while escaping. The later text also requires repair."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "efa2309ef0f804ef",
+      "findings": [
+        {
+          "text": "Steps 1–3. A local source describes conditional damper closure. Cover a low exit in smoke and repair before reuse.",
+          "resolution": "Added the low exit and repair. Northamptonshire makes damper closure conditional on safety. The guide does not instruct a reader to delay exit or approach the fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "31a3f4b87a61a051",
+      "findings": [
+        {
+          "text": "Steps 1–2: The chimney source prioritizes calling and permits closing air vents and flue dampers only when safe. The card instead specifies calling outside and omits the conditional action. Clarify the evacuation-first choice and distinguish it from the source's conditional advice. Step 3: Extend the post-fire damage inspection to surrounding areas, which the chimney source explicitly includes alongside the stove and flue.",
+          "resolution": "Added inspection of surrounding areas. Northamptonshire makes closure conditional. The emergency guide prioritises getting out over a return to the stove to operate controls."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6046bcfa1f18a399",
+      "findings": []
+    }
+  ],
   "decision": null
 }

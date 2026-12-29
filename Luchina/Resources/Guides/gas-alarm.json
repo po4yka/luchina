@@ -52,6 +52,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No text reproduced."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "If an alarm sounds or you are unsure, get everyone outside now. Avoid switches, flames and phones indoors. From safety call emergency services. Do not go back if the sound stops.",
-        "ru": "При тревоге или сомнениях сразу выходите все на улицу. Внутри не трогайте выключатели, не пользуйтесь огнём и телефоном. Из безопасного места вызовите экстренную службу. Если сигнал стих, не возвращайтесь."
+        "en": "If you smell gas, hear an alarm or are unsure, get everyone outside now. Do not investigate. Do not smoke, vape or use switches, electrical equipment, flames or phones inside. From safety call emergency services. Stay out until responders allow entry, even if the alarm stops. Do not drive, park or operate equipment near a possible leak.",
+        "ru": "При запахе газа, тревоге или сомнениях сразу выходите все на улицу. Не ищите причину. Внутри не курите, не пользуйтесь вейпом, выключателями, электроприборами, огнём и телефоном. Из безопасного места вызовите экстренную службу. Не возвращайтесь без разрешения спасателей, даже если сигнал стих. Рядом с возможной утечкой не ездите, не паркуйтесь и не пользуйтесь техникой."
       },
       "support": [
         {
@@ -89,13 +98,17 @@
         {
           "source": "odor",
           "passage": "Odor loss and what to do if you suspect a leak"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Vehicles and powered equipment"
         }
       ]
     },
     {
       "text": {
-        "en": "From outside tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. Natural gas and propane need detectors rated for those gases. Check the label only after permission to return.",
-        "ru": "Снаружи скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. Читайте маркировку только после разрешения на вход."
+        "en": "From outside tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. Natural gas and propane need detectors rated for those gases. Check the label only after permission to return. For a carbon monoxide alarm, stay out until a professional has corrected the cause.",
+        "ru": "Снаружи скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. Читайте маркировку только после разрешения на вход. При тревоге датчика угарного газа не возвращайтесь, пока специалист не устранит причину."
       },
       "support": [
         {
@@ -118,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Only after danger is ruled out, check the manual. A short chirp can mean a low battery or end of service life. Patterns vary. Replace batteries or the unit as directed and test it. For hearing loss choose suitable visual or vibrating alerts.",
-        "ru": "Только когда опасность исключена, сверьтесь с инструкцией. Короткий писк может означать разряд батареи или конец срока службы. Сигналы различаются. По инструкции замените батарею или прибор и проверьте его. При снижении слуха подберите световое или вибрационное оповещение."
+        "en": "Only after danger is ruled out, check the manual. A short chirp can mean a low battery or end of service life. Patterns vary. Replace batteries or the unit as directed and test it. For hearing loss choose suitable visual or vibrating alerts. Do not remove a battery to silence a smoke alarm. For a supplier-maintained alarm, contact the supplier. Do not disconnect it or change its battery yourself.",
+        "ru": "Только когда опасность исключена, сверьтесь с инструкцией. Короткий писк может означать разряд батареи или конец срока службы. Сигналы различаются. По инструкции замените батарею или прибор и проверьте его. При снижении слуха подберите световое или вибрационное оповещение. Не вынимайте батарею, чтобы отключить сигнал датчика дыма. Если датчик обслуживает поставщик газа, обратитесь к нему. Не отключайте такой датчик и не меняйте его батарею сами."
       },
       "support": [
         {
@@ -133,6 +146,10 @@
         {
           "source": "cohome",
           "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "natural",
+          "passage": "Low battery and detector replacement"
         }
       ]
     }

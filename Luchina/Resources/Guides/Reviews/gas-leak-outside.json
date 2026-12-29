@@ -1,5 +1,66 @@
 {
-  "content": "d2a63cd6f7ea9a02",
-  "checks": [],
+  "content": "da4035a2d22fb826",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da77e49f2f6cecce",
+      "findings": [
+        {
+          "text": "Steps 1–3. The side of the door, hazards to traffic and a location without a street address need clarification.",
+          "resolution": "SOCAR specifies a smell before entry. The revision states that condition. Connecticut PURA also covers parking and powered equipment. The caller can give a landmark."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d2a63cd6f7ea9a02",
+      "findings": [
+        {
+          "text": "Steps 1–3. Cover smoking, electrical equipment and parking. State when the emergency call comes first.",
+          "resolution": "Reordered the call and included the missing hazards from Connecticut PURA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa31397a60619f7e",
+      "findings": [
+        {
+          "text": "Step 1: The unconditional instruction to use the stairs is ambiguous when the stairwell itself contains gas. Qualify the evacuation route by safety. The cited excerpts do not establish that the stairs are always safe. Step 3: Both languages leave the authority for permitting return unspecified. Identify whose clearance is required.",
+          "resolution": "The text specifies a safe exit and prohibits entry into a gas hazard. Pennsylvania PUC specifies who may clear the building."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c08436e3a5c409ce",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1606336d4184e46f",
+      "findings": [
+        {
+          "text": "Step 2: Both languages omit the explicit Vermont warning against operating gas valves at a damaged pipeline. The prohibition on repairing the pipe does not clearly cover valve operation. Step 2: Neither language explicitly prohibits searching for the leak source, as instructed by gasleak. Avoiding a visibly damaged pipe does not cover an unidentified outdoor leak.",
+          "resolution": "The revised second step includes the Vermont valve restriction and the prohibition on searching for a leak."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "cff1d539a6312c6b",
+  "content": "18e754c23aaed34f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -334,6 +334,84 @@
         {
           "text": "Step 5, ru, low: Uncertain: «Обогреватели и лампы на керосине, пропане и жидком топливе берите только комнатные» can be read as any room (space) heater. The English and the source require heaters and lamps made for indoor use (for example «предназначенные для помещений»).",
           "resolution": "No change, left out on purpose. The word means made for a room; the wording is in the list for the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "542c9cab0cee3e6f",
+      "findings": [
+        {
+          "text": "Steps 1–9. Check service intervals, smoke alarm functions, mixed units and the meaning of ventilation. The excerpts were incomplete.",
+          "resolution": "Keep installation and service separate. Use the device instructions for replacement, Health Canada for building clearance and CDC for openings. The revision identifies routine ventilation, smoke-only devices and indoor heater restrictions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cff1d539a6312c6b",
+      "findings": [
+        {
+          "text": "Steps 1–4. The alarm, service and damper excerpts were incomplete. Cover downwind windows and distinguish the grill limit.",
+          "resolution": "Added the downwind condition from Health Canada. FEMA gives the minimum for grills. CDC gives the stricter generator rule at openings. The Massachusetts source covers the damper."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "59d400fb0ff54aa7",
+      "findings": [
+        {
+          "text": "Step 2: Make annual chimney inspection and cleaning explicit in both languages. The annual interval currently attaches clearly only to appliance servicing. Step 4: The supplied FEMA fragment omits the subject of the 20-foot clearance. Verify that it covers grills and camping stoves before applying the generator-derived value to them. Step 7: The supplied HSE excerpt does not establish the listed fault indicators. For suspected unsafe appliances without immediate danger, it also requires switching off and avoiding further handling until inspection.",
+          "resolution": "Added annual chimney service. FEMA page 23 specifically names generators, camp stoves and charcoal grills. The HSE domestic FAQ lists indicators. The separate fault card describes safe shutdown."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "66f50c26237c8fe3",
+      "findings": [
+        {
+          "text": "Step 1 — Missing evidence for placing CO alarms on every level. The supplied FEMA sentence is truncated, and the explicit every-level instruction elsewhere concerns smoke alarms. Obtain the complete CO-specific passage. Step 4 — Missing evidence for applying the 20-foot clearance to all grills and camp stoves. The complete CDC passage covers generators, and the FEMA excerpts omit the necessary connection between appliance types and distance. Step 5 — The final English sentence prohibits outdoor use of heaters and lamps designed exclusively for outdoors. Restrict the prohibition to enclosed spaces, as Health Canada and the Russian version do.",
+          "resolution": "FEMA page 23 names generators, camp stoves and charcoal grills and alarms on every level. Added the indoor qualifier to the English restriction on heaters and lamps."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a96b79b52d40a0e5",
+      "findings": [
+        {
+          "text": "Step 4 — The charcoal prohibition is limited to enclosed balconies. CDC prohibits burning charcoal anywhere indoors, regardless of charcoal colour or apparent combustion state. State the general prohibition explicitly. Step 7 — Missing evidence. The supplied HSE passage does not establish soot, pilot failure or unusual flame colour as the specified fault indicators. Step 8 — The additional gas emergency call follows a referral to another card. NHS requires immediate notification for suspected appliance-related carbon monoxide release. Avoid implying that reading another card must precede notification.",
+          "resolution": "The revision covers charcoal indoors and puts the gas emergency call before the card reference. See HSE domestic gas FAQs for fault indicators."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "368e95291d0b0022",
+      "findings": [
+        {
+          "text": "Step 4: The 20-foot value cites CDC's strict generator limit but is reused for FEMA's inclusive cooking-equipment limit. Give the latter its own evidence mapping and retain the distinct inequalities. Step 7: Missing evidence. The supplied HSE passage does not substantiate soot, pilot failure or unusual flame colour as fault indicators. Provide the relevant source passage.",
+          "resolution": "FEMA now has a separate cooking clearance value. CDC retains the strict inequality for generators. The full HSE domestic FAQ lists the warning signs."
         }
       ]
     }

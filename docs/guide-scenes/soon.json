@@ -651,11 +651,11 @@
   },
   "gas-appliance-fault": {
     "version": 1,
-    "content": "78710a0a4de24491",
+    "content": "29731329b14043b7",
     "steps": [
       ["decision", "For a gas smell, an alarm or illness, leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["equipment", "The marker points to soot on the wall beside the flue. No control moves.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
-      ["decision", "For a suspected fault without signs of immediate danger, stop using the appliance.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "For a suspected fault without signs of immediate danger, switch the appliance off if safe.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   }
 }

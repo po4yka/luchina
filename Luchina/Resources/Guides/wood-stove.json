@@ -53,15 +53,6 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "dswarm": {
-      "title": "Stay warm safely this winter",
-      "publisher": "Devon and Somerset Fire and Rescue Service",
-      "url": "https://www.dsfire.gov.uk/safety/home/stay-warm-safely-winter",
-      "region": "GB",
-      "published": "2026-12-27",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "damper": {
       "title": "Fireplace, Wood Stove, and Chimney Safety",
       "publisher": "Massachusetts Department of Fire Services",
@@ -97,14 +88,41 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No text reproduced."
+    },
+    "smoke": {
+      "title": "Smoke Alarms",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "lethbridge": {
+      "title": "Winter heating safety reminders",
+      "publisher": "City of Lethbridge, Fire and Emergency Services",
+      "region": "CA",
+      "url": "https://www.lethbridge.ca/news/posts/winter-heating-safety-reminders/",
+      "published": "2025-02-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "roundrock": {
+      "title": "Fireplace Safety",
+      "publisher": "City of Round Rock Fire Department",
+      "region": "US",
+      "url": "https://www.roundrocktexas.gov/city-departments/fire/public-education/fireplace-safety/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {
     "clear": {
       "amount": 1,
       "unit": "metre",
-      "source": "dswarm",
-      "quote": "at least one metre (3.3 feet) away from anything flammable"
+      "source": "lethbridge",
+      "quote": "at least one metre away from all heaters, fireplaces and wood stoves"
     }
   },
   "title": {
@@ -162,8 +180,8 @@
     },
     {
       "text": {
-        "en": "If smoke enters the room, leave now. Call emergency services from outside. Do not wait by the stove or adjust the damper. Stay out. Roaring or sparks above the chimney may indicate a chimney fire.",
-        "ru": "Если дым идёт в комнату, сразу уходите. С улицы вызовите экстренную службу. Не стойте у печи и не трогайте заслонку. Не возвращайтесь. Гул или искры над трубой могут означать пожар в дымоходе."
+        "en": "If smoke enters the room, the chimney roars or sparks fly from it, leave now. Call the fire service from outside. Do not wait by the stove or adjust the damper. Stay out.",
+        "ru": "Если дым идёт в комнату, труба гудит или из неё летят искры, сразу уходите. С улицы вызовите пожарных. Не стойте у печи и не трогайте заслонку. Не возвращайтесь."
       },
       "support": [
         {
@@ -178,8 +196,8 @@
     },
     {
       "text": {
-        "en": "Put a carbon monoxide alarm with a loud sound in each room where something burns gas, oil, coal or wood, and in the hallway outside the places where people sleep. Ask a professional to clean and inspect the stove and chimney each year. A crack in the chimney can let in smoke or cause a fire.",
-        "ru": "Поставьте датчик угарного газа с громким сигналом в каждой комнате, где есть печь или другой прибор на газе, дровах, угле или жидком топливе, а также в коридоре рядом с местами, где спят. Каждый год зовите специалиста, чтобы он почистил и осмотрел печь и дымоход. Через трещину в дымоходе может пойти дым или начаться пожар."
+        "en": "Put a carbon monoxide alarm with a loud sound in each room where something burns gas, oil, coal or wood, and in the hallway outside the places where people sleep. Ask a professional to clean and inspect the stove and chimney each year. A crack in the chimney can let in smoke or cause a fire. Install smoke alarms on every level and test both types of alarms regularly.",
+        "ru": "Поставьте датчик угарного газа с громким сигналом в каждой комнате, где есть печь или другой прибор на газе, дровах, угле или жидком топливе, а также в коридоре рядом с местами, где спят. Каждый год зовите специалиста, чтобы он почистил и осмотрел печь и дымоход. Через трещину в дымоходе может пойти дым или начаться пожар. Установите датчики дыма на каждом этаже и регулярно проверяйте оба типа датчиков."
       },
       "support": [
         {
@@ -197,13 +215,17 @@
         {
           "source": "cohome",
           "passage": "The most important place to install a carbon monoxide alarm is in hallways, outside of sleeping areas"
+        },
+        {
+          "source": "smoke",
+          "passage": "Where to install smoke alarms and testing"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep everything that can burn at least {clear} metre from the stove: curtains, furniture, books, paper. Put a screen in front of an open fireplace to stop sparks and embers. Keep a fire extinguisher ready. Never leave children unattended near the stove.",
-        "ru": "Всё, что может гореть, держите не ближе {clear} метра от печи: шторы, мебель, книги, бумагу. Открытый камин закрывайте экраном от искр и углей. Держите наготове огнетушитель. Не оставляйте детей без присмотра у печи."
+        "en": "Keep everything that can burn at least {clear} metre from the stove or fireplace: curtains, furniture, books, paper. Put a screen in front of an open fireplace to stop sparks and embers. Keep a fire extinguisher ready. Keep children at least {clear} metre away and supervise them.",
+        "ru": "Всё, что может гореть, держите не ближе {clear} метра от печи или камина: шторы, мебель, книги, бумагу. Открытый камин закрывайте экраном от искр и углей. Держите наготове огнетушитель. Присматривайте за детьми и не подпускайте их ближе чем на {clear} метр."
       },
       "support": [
         {
@@ -215,16 +237,16 @@
           "passage": "Safe Wood-Burning Practices"
         },
         {
-          "source": "dswarm",
-          "passage": "at least one metre (3.3 feet) away from anything flammable"
-        },
-        {
           "source": "damper",
           "passage": "Never leave children unattended near the stove"
         },
         {
           "source": "damper",
           "passage": "Use a fireplace screen to prevent flying sparks and embers from falling out on to the floor"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Clearance around heaters, fireplaces and wood stoves"
         }
       ]
     },
@@ -289,6 +311,10 @@
         {
           "source": "damper",
           "passage": "Fireplace and wood stove safety"
+        },
+        {
+          "source": "roundrock",
+          "passage": "Extinguishing the fire before bed or leaving the house"
         }
       ]
     },
