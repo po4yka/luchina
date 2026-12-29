@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "location.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "threets": {
       "title": "The Three Ts",
@@ -94,8 +94,8 @@
     },
     {
       "text": {
-        "en": "If you have a signal, call the emergency number. Give your name and phone number first, because the call can stop. Then say where you are, or the last place that you knew, how many of you there are, the age of each one and all injuries, yours too. After that, stay in the same place until the rescuers contact you.",
-        "ru": "Если есть связь, звоните в экстренную службу. Сначала назовите имя и номер телефона: связь может прерваться. Затем скажите, где вы находитесь или какое последнее место вы точно узнали, сколько вас, кому сколько лет и какие у кого травмы, в том числе у вас. После этого оставайтесь на месте, пока спасатели с вами не свяжутся."
+        "en": "If you have a signal, call the emergency number. Give your name and phone number first, because the call can stop. Then say where you are, or the last place where you knew your position, how many of you there are, the age of each one and all injuries, yours too. After that, stay in the same place until the rescuers contact you.",
+        "ru": "Если есть связь, звоните в экстренную службу. Сначала назовите имя и номер телефона: связь может прерваться. Затем скажите, где вы находитесь или назовите последнее место, где вы точно знали, где находитесь, сколько вас, кому сколько лет и какие у кого травмы, в том числе у вас. После этого оставайтесь на месте, пока спасатели с вами не свяжутся."
       },
       "support": [
         {
@@ -146,8 +146,8 @@
     },
     {
       "text": {
-        "en": "Stay warm and dry. Protect yourself from strong sun. If you have no tent, use the card “Shelter without a tent”.",
-        "ru": "Берегите тепло и не промокайте. Защищайтесь от сильного солнца. Если нет палатки, откройте карточку «Укрытие без палатки»."
+        "en": "Stay warm and dry, out of the wind. Do not sit or lie directly on cold ground. Protect yourself from strong sun. If you have no tent, use the card “Shelter without a tent”.",
+        "ru": "Берегите тепло, не промокайте и укройтесь от ветра. Не сидите и не лежите прямо на холодной земле. Защищайтесь от сильного солнца. Если нет палатки, откройте карточку «Укрытие без палатки»."
       },
       "support": [
         {
@@ -198,8 +198,8 @@
     },
     {
       "text": {
-        "en": "Before each trip, tell somebody your route and the time when you plan to return. Ask them to call the emergency number if you do not come back in time.",
-        "ru": "Перед каждым выходом говорите кому-нибудь, каким маршрутом идёте и когда планируете вернуться. Попросите позвонить в экстренную службу, если вы не вернётесь вовремя."
+        "en": "Before each trip, tell somebody your route and the time when you plan to return. Ask them to call the emergency number if you do not come back in time. If you are already lost and nobody knows where you went, a search may not start: keep trying to call or text, and keep giving signals.",
+        "ru": "Перед каждым выходом говорите кому-нибудь, каким маршрутом идёте и когда планируете вернуться. Попросите позвонить в экстренную службу, если вы не вернётесь вовремя. Если вы уже заблудились и никто не знает, куда вы пошли, поиски могут не начаться: продолжайте звонить или отправлять СМС и подавать сигналы."
       },
       "support": [
         {
@@ -209,6 +209,10 @@
         {
           "source": "mrew",
           "passage": "Leave details of your route plan"
+        },
+        {
+          "source": "threets",
+          "passage": "If no one knows you are missing"
         }
       ]
     }

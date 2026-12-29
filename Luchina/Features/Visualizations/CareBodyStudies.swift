@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -48,7 +47,7 @@ extension SceneDrawing {
         washSponge(center, scale: 1)
         let adultWrist = center + V3(0, 0.066, 0.088)
         let adultElbow = adultWrist + simd_normalize(V3(0.66, 0.495, 1)) * 0.37
-        limb(adultElbow, adultWrist, width: 0.145, overlap: 0.039, profile: .forearm, tint: .skin)
+        limb(adultElbow, adultWrist, width: AdultFigure.forearmWidth, overlap: 0.039, profile: .forearm, tint: .skin)
         rod(adultElbow, adultElbow + simd_normalize(adultWrist - adultElbow) * 0.117,
             radius: 0.091, .blue)
         fingers(wrist: adultWrist, forward: -forward, palm: -up, side: 1, flex: 0.138)
@@ -193,13 +192,13 @@ private extension SceneDrawing {
         let direction = V3(0, -cos(angle), sin(angle))
         let normal = V3(0, sin(angle), cos(angle))
         let shoulder = person.shoulder(side: side, reach: 0.1)
-        let elbow = shoulder + upper * 0.415
-        let wrist = elbow + direction * 0.37
+        let elbow = shoulder + upper * AdultFigure.upperArm
+        let wrist = elbow + direction * AdultFigure.forearm
         let cuff = wrist - direction * 0.038
         ball(shoulder, V3(repeating: 0.214), person.shirt)
         limb(shoulder, elbow, width: 0.22, overlap: 0.144, profile: .sleeve, tint: person.shirt)
         ball(elbow, V3(repeating: 0.182), person.shirt)
-        limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
+        limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.041, profile: .forearm, tint: .skin)
         limb(elbow, cuff, width: 0.196, overlap: 0.075, profile: .sleeve, tint: person.shirt)
         rod(cuff - direction * 0.028, cuff + direction * 0.016, radius: 0.09, .fabric)
         rod(cuff, cuff + direction * 0.012, radius: 0.092, .amber)
@@ -225,4 +224,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["rasterio==1.5.2", "numpy==2.5.5"]
+# dependencies = ["rasterio==1.5.2", "numpy==2.5.5", "scipy==1.18.1"]
 # ///
 """Downloads the mosaics of a country and makes the files and the manifest of its image package. It signs and publishes nothing. See docs/MAPS.md."""
 

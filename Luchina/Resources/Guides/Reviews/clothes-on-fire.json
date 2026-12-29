@@ -1,5 +1,5 @@
 {
-  "content": "05df06769c203c96",
+  "content": "0c1347f0c4f65d26",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 6, both, high: The card gives no cooling duration. Ready.gov specifies three to five minutes for a clothing fire, while the NHS specifies 20 minutes for burns. The sources disagree, and the card leaves the reader without a stopping point before moving to the next card. Card keeps NHS: \"Hold the burn or scald under cool running water for 20 minutes\". Ready.gov: \"Use cool water to treat the burn immediately for three to five minutes\". Kept 20 minutes, the same as the card \"Burns and scalds\".",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now says to cool the burn for at least {cooling} minutes. The NHS burns page gives 20 minutes and Ready.gov gives three to five. The card takes the longer NHS time, the same as the card “Burns and scalds”, because too short cooling is the greater risk for the burn."
         },
         {
           "text": "Step 6, both, low: The cross-reference to another app card is not in the source passages. Its availability, contents and ability to supply the omitted burn-care instructions cannot be verified from the supplied material.",
@@ -71,7 +71,7 @@
         },
         {
           "text": "Step 7, both, medium: The sources give different cooling durations. The card adopts the NHS duration of 20 minutes without acknowledging that Ready.gov specifically recommends three to five minutes for burns from burning clothes. Same decision as before: NHS 20 minutes, Ready.gov 3 to 5 minutes. The card keeps NHS.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now says to cool the burn for at least {cooling} minutes. The NHS burns page gives 20 minutes and Ready.gov gives three to five. The card takes the longer NHS time, the same as the card “Burns and scalds”, because too short cooling is the greater risk for the burn."
         },
         {
           "text": "Step 1, 4, 6, 7, both, 2 medium, 3 low: Additions and order that do not change safety.",
@@ -116,7 +116,7 @@
         },
         {
           "text": "Step 5, both, high: The card gives no cooling duration and directs readers to the burns card only after cooling and calling. A reader could stop cooling too soon, and the supplied sources disagree on duration, with Ready.gov specifying 3–5 minutes and the NHS specifying 20 minutes. NHS 20 minutes against Ready.gov 3 to 5; the burns card holds 20, as before.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now says to cool the burn for at least {cooling} minutes. The NHS burns page gives 20 minutes and Ready.gov gives three to five. The card takes the longer NHS time, the same as the card “Burns and scalds”, because too short cooling is the greater risk for the burn."
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: Running water and stuck clothing.",
@@ -138,6 +138,35 @@
         {
           "text": "Step 4, both, low: A reader who cannot get out is sent to 'Fire at home' instead of 'Trapped by a fire', which the other fire cards use. The reader must go through the escape steps of that card before reaching the trapped advice.",
           "resolution": "No change, left out on purpose. The card for a fire at home holds the way out and names the card for a blocked way out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eedeaa41894177ab",
+      "findings": [
+        {
+          "text": "Step 1, low: The Russian shout says to roll on the ground, which is less clear indoors, and the shout does not remind to cover the face.",
+          "resolution": "No change. The shout is the short standard command; step 2 says ground or floor and to cover the face."
+        },
+        {
+          "text": "Step 3, medium: \"Cover the flames\" can mean only putting something over them; the aim of smothering is not stated.",
+          "resolution": "No change. Step 3 says to cover the flames with a heavy coat, a blanket or a towel, and the Russian text says to cover them tightly. This smothers the flames."
+        },
+        {
+          "text": "Step 4, high: Not being able to get out and not being able to reach someone share one link to another card.",
+          "resolution": "No change. Step 4 names the card \"Fire at home\", which has both actions: step 1 for a person you cannot reach and step 5 for a blocked way out."
+        },
+        {
+          "text": "Step 5, high: Cool running water, other ways to cool without it and the late start of cooling are missing.",
+          "resolution": "No change. Step 5 names the card \"Burns and scalds\", which gives running water, the replacements and the late start in its first step. Step 5 keeps the longer NHS time."
+        },
+        {
+          "text": "Step 5, high: Removing clothes and jewellery near the burn, not pulling off stuck clothing and covering the burn are missing.",
+          "resolution": "Corrected in part. Step 5 now says not to pull off clothing that is stuck to the skin. The other points stay on the card \"Burns and scalds\", which step 5 names."
         }
       ]
     }

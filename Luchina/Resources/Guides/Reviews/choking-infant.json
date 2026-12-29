@@ -1,5 +1,5 @@
 {
-  "content": "0fb888a83985d4c9",
+  "content": "9b02375f94e01aa1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -170,7 +170,7 @@
         },
         {
           "text": "Step 4, both, medium: For chest thrusts, RCUK uses two thumbs with the hands around the chest, on the lower half of the breastbone. NHS uses two fingers in the middle of the chest, just below the nipple line. The card follows RCUK. Sources: RCUK Paediatric, Foreign body airway obstruction; NHS, How to give back blows and chest thrusts.",
-          "resolution": null
+          "resolution": "No change to the technique. The card uses the two-thumb encircling technique of the RCUK 2025 paediatric guideline, the resuscitation authority, which is newer than the two-finger method on the NHS page. Step 4 now also keeps the head lower than the body, as NHS says."
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: The force was only compared with CPR, and the check after each thrust was missing.",
@@ -215,7 +215,7 @@
         },
         {
           "text": "Step 4, both, low: The sources disagree on the chest-thrust technique. The card follows RCUK's two-thumb encircling technique and lower-sternum placement, whereas the NHS specifies two fingers in the middle of the chest just below the nipple line. Same as the first check: two thumbs (RCUK) against two fingers (NHS). The card follows RCUK.",
-          "resolution": null
+          "resolution": "No change to the technique. The card uses the two-thumb encircling technique of the RCUK 2025 paediatric guideline, the resuscitation authority, which is newer than the two-finger method on the NHS page. Step 4 now also keeps the head lower than the body, as NHS says."
         },
         {
           "text": "Step 2, 3, 4, 5, both, 5 medium, 2 low: Loud cough and monitoring, visible object, effective cough as stop sign, repeated probing, stop in the cycle.",
@@ -272,7 +272,7 @@
         },
         {
           "text": "Step 4, both, low: The card follows RCUK's two-thumb technique and positioning on the knees. NHS gives a different technique using two fingers and specifies that the infant lies along the thighs with the head farther away and lower than the feet. Two thumbs (RCUK) against two fingers (NHS); owner note keeps RCUK.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now keeps the head lower than the body during the chest thrusts, as NHS says. The two-thumb technique on the knees stays, from the RCUK 2025 paediatric guideline."
         },
         {
           "text": "Step 5, both, medium: The first instruction to remove a visible, easily grasped object comes after the instructions for repeated blows and thrusts. A reader following the steps in order could delay removing an object that is already accessible.",
@@ -342,7 +342,7 @@
         },
         {
           "text": "Step 6, both, high: RCUK starts with the breaths after loss of consciousness The CPR card gives the check of breathing.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 opens the airway and then sends the reader to the CPR card to start with the rescue breaths, as RCUK says for a child who becomes unconscious."
         },
         {
           "text": "Step 1, 2, 3, 4, 5, 6, both, 9 medium, 7 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -359,7 +359,7 @@
       "findings": [
         {
           "text": "Step 4, both, low: The card follows RCUK’s two-thumb technique and positioning on the knees. The NHS instead specifies two fingers below the nipple line and positioning along the thighs with the head farther away and lower than the feet; the sources differ on technique and positioning detail. The step follows RCUK.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now keeps the head lower than the body, as NHS says. The two-thumb technique on the knees stays, from the RCUK 2025 paediatric guideline."
         },
         {
           "text": "Step 5, ru, low: «Младенцу нельзя толкать в живот» is grammatically awkward and can make the infant sound like the person doing the pushing. «Не делайте младенцу толчков в живот» states the prohibition clearly.",
@@ -402,6 +402,47 @@
         {
           "text": "Step 4, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "46cf078c4954167f",
+      "findings": [
+        {
+          "text": "Step 1, medium: Sudden coughing in a healthy infant while eating is missing as a sign.",
+          "resolution": "No change. Step 2 already covers a coughing infant: no blows while the cough is effective, and what to do if it is not."
+        },
+        {
+          "text": "Step 2, low: Not said to let the infant keep coughing and to watch.",
+          "resolution": "No change. Step 2 says not to give blows while the cough is effective, and step 1 says not to leave the infant."
+        },
+        {
+          "text": "Step 3, medium: Check after each blow does not say what to check.",
+          "resolution": "No change. Step 3 says to stop if the object is out or the infant coughs well, cries or breathes loudly; step 5 has the removal rule."
+        },
+        {
+          "text": "Step 4, medium: The NHS position of the infant along the thighs is missing.",
+          "resolution": "No change. The card keeps the RCUK 2025 two-thumb method with the infant on the knees and the head lower, as an earlier check decided."
+        },
+        {
+          "text": "Step 5, medium: Alternate until the airway is clear does not repeat the stop signs.",
+          "resolution": "No change. Steps 3 and 4 give the stop signs inside each series, and these are the series that step 5 repeats."
+        },
+        {
+          "text": "Step 6, high: The five first rescue breaths are not stated before the change of card.",
+          "resolution": "No change. Step 6 sends the reader to the CPR card to start with the rescue breaths; that card gives the number, five."
+        },
+        {
+          "text": "Step 6, high: No breathing check after removal; a breathing but unconscious infant would still get rescue breaths.",
+          "resolution": "Corrected. Step 6 now sends an unconscious infant who breathes normally to the card Unconscious but breathing, and only otherwise to CPR (RCUK paediatric guideline)."
+        },
+        {
+          "text": "Step 6, medium: Head level does not explain the neutral position; no operator instruction for breaths.",
+          "resolution": "No change. The CPR card named in this step explains the infant head position; step 1 turns on the speaker so that the operator can guide."
         }
       ]
     }

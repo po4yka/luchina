@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "window.casement",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "homefire": {
       "title": "Fire safety in the home",
@@ -128,8 +128,8 @@
     },
     {
       "text": {
-        "en": "If you are two or more floors above the ground floor, do not jump. Wait for the rescuers.",
-        "ru": "Считайте первым этаж на уровне земли. Если вы на третьем этаже или выше, не прыгайте и ждите спасателей."
+        "en": "Do not jump. If you are above the ground floor, wait for the rescuers. The only exception is in the next step.",
+        "ru": "Считайте первым этаж на уровне земли. Не прыгайте. Если вы выше первого этажа, ждите спасателей. Единственное исключение — в следующем шаге."
       },
       "support": [
         {
@@ -140,13 +140,17 @@
     },
     {
       "text": {
-        "en": "You can sometimes get out through the window, but only from the ground floor or one floor above. Throw down bedding, but not the bedding at the door. Lower yourself carefully, do not jump. If the window does not open, break the glass in a bottom corner and cover the edges with a towel.",
-        "ru": "Только с первого или второго этажа иногда можно выбраться через окно. Сбросьте вниз постельные вещи, но не те, что под дверью. Не прыгайте, а осторожно спуститесь. Если окно не открывается, разбейте нижний угол стекла и накройте края полотенцем."
+        "en": "You can sometimes get out through the window: from the ground floor, or from one floor above only if fire or smoke leaves you no time to wait. Throw down bedding, but not the bedding at the door. Lower yourself carefully, do not jump. If the window does not open, break the glass in a bottom corner and cover the edges with a towel.",
+        "ru": "Иногда можно выбраться через окно: с первого этажа, а со второго — только если из-за огня или дыма ждать больше нельзя. Сбросьте вниз постельные вещи, но не те, что под дверью. Не прыгайте, а осторожно спуститесь. Если окно не открывается, разбейте нижний угол стекла и накройте края полотенцем."
       },
       "support": [
         {
           "source": "homefire",
           "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape:"
         }
       ]
     },

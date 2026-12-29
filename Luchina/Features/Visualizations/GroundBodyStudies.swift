@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -29,7 +28,7 @@ private struct FloorBody {
     var older = false
 
     func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { hip + frame.act([x, y, z]) }
-    func shoulder(_ side: Float) -> V3 { point(0.293 * side, 0.64, 0) }
+    func shoulder(_ side: Float) -> V3 { point(AdultFigure.shoulder * side, 0.64, 0) }
 }
 
 private extension SceneDrawing {
@@ -50,8 +49,7 @@ private extension SceneDrawing {
         let reach = target - shoulder
         let ray = simd_normalize(reach)
         let wrist = shoulder + ray * min(0.7845, max(0.055, simd_length(reach)))
-        let elbow = recoveryElbow(shoulder, wrist, pole)
-        recoveryArmLinks(shoulder, elbow, wrist, body.tint)
+        recoveryArm(shoulder, wrist, pole: pole, body.tint)
         let direction = simd_normalize(axis)
         let normal = simd_normalize(palm - direction * simd_dot(direction, palm))
         fingers(wrist: wrist, forward: direction, palm: normal, side: side, flex: grip)
@@ -507,4 +505,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

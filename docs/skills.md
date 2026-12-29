@@ -31,7 +31,7 @@ These files support development. They do not belong in the application target.
 | `ios-ui-stress-test` | 1.0.1 | Luchina | [Stress layout, inputs and state transitions](../.agents/skills/ios-ui-stress-test/SKILL.md) |
 | `offline-first` | 1.0.1 | Luchina | [Check offline access and manual network probes](../.agents/skills/offline-first/SKILL.md) |
 | `emergency-ux` | 1.0.1 | Luchina | [Exercise the urgent path while locked](../.agents/skills/emergency-ux/SKILL.md) |
-| `safety-critical-content` | 1.1.2 | Luchina | [Verify the sources and wording of safety instructions](../.agents/skills/safety-critical-content/SKILL.md) |
+| `safety-critical-content` | 1.1.3 | Luchina | [Verify the sources and wording of safety instructions](../.agents/skills/safety-critical-content/SKILL.md) |
 | `secure-local-storage` | 1.0.1 | Luchina | [Review encrypted storage and recovery](../.agents/skills/secure-local-storage/SKILL.md) |
 | `readiness-domain` | 1.0.1 | Luchina | [Check units, expiry and coverage calculations](../.agents/skills/readiness-domain/SKILL.md) |
 
@@ -40,12 +40,12 @@ These files support development. They do not belong in the application target.
 | Skill | Version | Source | Task |
 | --- | --- | --- | --- |
 | `luchina-visual-style` | 1.0.0 | Luchina | [Set the materials, lighting and camera](../.agents/skills/luchina-visual-style/SKILL.md) |
-| `luchina-scene-authoring` | 1.0.0 | Luchina | [Build a scene for a guide or tool](../.agents/skills/luchina-scene-authoring/SKILL.md) |
+| `luchina-scene-authoring` | 1.0.1 | Luchina | [Build a scene for a guide or tool](../.agents/skills/luchina-scene-authoring/SKILL.md) |
 | `luchina-human-animation` | 1.0.0 | Luchina | [Check joints, poses and contact](../.agents/skills/luchina-human-animation/SKILL.md) |
 | `luchina-mechanisms` | 1.0.0 | Luchina | [Model equipment and moving parts](../.agents/skills/luchina-mechanisms/SKILL.md) |
 | `luchina-environments` | 1.0.0 | Luchina | [Build rooms, terrain and meeting points](../.agents/skills/luchina-environments/SKILL.md) |
 | `luchina-motion` | 1.0.0 | Luchina | [Control playback and test key positions](../.agents/skills/luchina-motion/SKILL.md) |
-| `luchina-visual-review` | 1.0.0 | Luchina | [Review scenes against their sources](../.agents/skills/luchina-visual-review/SKILL.md) |
+| `luchina-visual-review` | 1.0.1 | Luchina | [Review scenes against their sources](../.agents/skills/luchina-visual-review/SKILL.md) |
 | `luchina-asset-optimization` | 1.0.0 | Luchina | [Measure rendering cost and reduce resource use](../.agents/skills/luchina-asset-optimization/SKILL.md) |
 
 ## Rust, Cargo and UniFFI

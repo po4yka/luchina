@@ -1,5 +1,5 @@
 {
-  "content": "6824629ea240624e",
+  "content": "259d8f647a7860f5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 3, both, 1 high, 1 medium: Distance to tents and plants and the size of the cleared area differ between sources.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now gives at least {trees} feet, more than four metres, as Smokey Bear (US Forest Service) and the National Park Service do. British Columbia allows three metres; the card takes the longer distance. For the cleared ground, step 4 keeps the Alberta figure of one metre around the pit, which with the pit gives a circle of a size similar to the ten-foot circle of Smokey Bear."
         },
         {
           "text": "Step 3, both, 1 high, 2 medium, 1 low: The list of hazards near the site is shorter than in the sources, and 'no wind' is stricter.",
@@ -50,11 +50,11 @@
         },
         {
           "text": "Step 4, both, 1 high: No instruction when there is no pit and digging is not allowed.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says not to light a fire if the reader cannot dig to suitable ground where there is no pit."
         },
         {
           "text": "Step 4, both, 1 high: 'Bare soil' may still be organic ground.",
-          "resolution": null
+          "resolution": "Corrected. Step 4 now says mineral soil, as the Alberta page does, and names it: sand, gravel or clay without roots or rotting leaves. Step 3 already excludes peat moss."
         },
         {
           "text": "Step 5, both, 1 high: Step 5 does not say that the water must be enough to put the fire out.",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 6, both, 1 low: Sources disagree about lighter fluid.",
-          "resolution": null
+          "resolution": "No change. The National Park Service allows lighter fluid, but Smokey Bear says never to use flammable liquids. Step 6 keeps the stricter rule, which removes a burn risk."
         },
         {
           "text": "Step 7, both, 1 medium: Spare firewood should be upwind.",
@@ -94,7 +94,7 @@
         },
         {
           "text": "Step 7, both, 1 low: The maximum fire size differs between sources.",
-          "resolution": null
+          "resolution": "No change. Step 7 keeps the British Columbia limit of half a metre, the smallest maximum among the card sources; a smaller fire is the safer choice."
         },
         {
           "text": "Step 7, both, 1 medium, 1 low: Toxic fumes from plastics and Russian 'не бросайте' instead of 'never burn'.",
@@ -118,7 +118,7 @@
         },
         {
           "text": "Step 8, both, 1 medium: BC requires the responsible person to fight an escaped campfire, NPS says not to try alone.",
-          "resolution": null
+          "resolution": "Corrected. Step 8 now says to get everyone away, call, and not stay to fight the fire. British Columbia asks the person responsible to control an escaped campfire; the card takes the safer instruction for the person, and “alone” no longer suggests that a group should fight it."
         },
         {
           "text": "Step 9, both, 1 high: 'Do not leave a burning fire' seems to conflict with moving away in step 8.",
@@ -220,11 +220,11 @@
       "findings": [
         {
           "text": "Step 3, both, 1 medium: The card says to keep the fire at least 3 metres from trees, bushes, tents and buildings, while the US Forest Service and National Park Service passages say at least 15 feet (about 4.5 m). The card takes the weaker distance, which comes from the BC page.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now gives at least {trees} feet, more than four metres, as Smokey Bear (US Forest Service) and the National Park Service do. British Columbia allows three metres; the card takes the longer distance."
         },
         {
           "text": "Step 8, both, 1 medium: 'Do not try to put it out alone' right after 'get everyone away' can be read as 'fight the spreading fire together with others'. The source line about not doing it by yourself is about a fire one sees, and the BC pages require immediate fire control, so the card gives no clear action.",
-          "resolution": null
+          "resolution": "Corrected. Step 8 now says to get everyone away, call, and not stay to fight the fire. British Columbia asks the person responsible to control an escaped campfire; the card takes the safer instruction for the person, and “alone” no longer suggests that a group should fight it."
         },
         {
           "text": "Step 8, both, 1 low: The advice to note your location before calling is missing.",
@@ -261,7 +261,7 @@
       "findings": [
         {
           "text": "Step 3, both, 1 medium: The card gives 'at least 3 metres' from trees, bushes, tents and buildings (BC Wildfire Service), but two US sources require at least 15 feet (about 4.5 m) from tents, vegetation and low branches. The card took the less strict of conflicting limits.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now gives at least {trees} feet, more than four metres, as Smokey Bear (US Forest Service) and the National Park Service do. British Columbia allows three metres; the card takes the longer distance."
         },
         {
           "text": "Step 4, both, 1 low: Clearing 'within 1 metre of the pit' follows Alberta, while Smokey Bear asks for a cleared 10-foot (3 m) diameter, which can be wider than the card's distance.",
@@ -314,7 +314,7 @@
         },
         {
           "text": "Step 3, both, 2 high: The distance to trees and other things is the shortest of the sources.",
-          "resolution": null
+          "resolution": "Corrected. Step 3 now gives at least {trees} feet, more than four metres, as Smokey Bear (US Forest Service) and the National Park Service do. British Columbia allows three metres; the card takes the longer distance."
         },
         {
           "text": "Step 3, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -342,7 +342,7 @@
         },
         {
           "text": "Step 8, both, 1 high: The sources disagree about who puts out a fire that spreads.",
-          "resolution": null
+          "resolution": "Corrected. Step 8 now says to get everyone away, call, and not stay to fight the fire. British Columbia asks the person responsible to control an escaped campfire; the card takes the safer instruction for the person, and “alone” no longer suggests that a group should fight it."
         },
         {
           "text": "Step 8, both, 5 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -359,6 +359,59 @@
         {
           "text": "Step 9, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "085c4c4f87820e1f",
+      "findings": [
+        {
+          "text": "Step 2, medium: Smoke from a fire outside can get into an open shelter.",
+          "resolution": "No change. Step 3 keeps the fire almost five metres from tents, and step 2 forbids fire in any closed shelter."
+        },
+        {
+          "text": "Step 3, high: The distance applies only to trees, bushes, tents and buildings; other plants, low branches, gear and wind direction are missing. \"More than four metres\" can be rounded down.",
+          "resolution": "Corrected. Step 3 now says almost five metres and adds low branches and other plants, as Smokey Bear does. Gear near the pit is covered by step 4; step 3 already asks for a place with no wind."
+        },
+        {
+          "text": "Step 3, medium: The Russian text can be read as a ban on visible peat moss only, but organic soil can smoulder without it.",
+          "resolution": "Corrected. Step 3 now says peat or peat moss, in both languages. Alberta warns that a fire burns deep into organic matter."
+        },
+        {
+          "text": "Step 4, high: A clear strip of one metre does not give the ten-foot cleared circle of Smokey Bear, and BC asks three metres from debris.",
+          "resolution": "No change. Step 4 keeps the Alberta figure of one metre around the pit, as decided in earlier records. Step 3 also keeps the fire almost five metres from trees, plants, tents and buildings. Smokey Bear asks for a wider circle; this difference stays."
+        },
+        {
+          "text": "Step 4, medium: The depth of a new pit and clearing to bare soil are missing.",
+          "resolution": "No change. Step 4 says to dig down to mineral soil, which sets the depth that is needed, and to remove everything that can burn around the pit."
+        },
+        {
+          "text": "Step 5, low: A bucket and a phone ready to report a fire are missing.",
+          "resolution": "No change. Step 5 asks for enough water to put the fire out next to it, and step 8 says to call the emergency number."
+        },
+        {
+          "text": "Step 6, medium: Air gaps, adding fuel little by little and wood sizes are missing.",
+          "resolution": "No change. Step 6 gives the order from small to larger wood and step 7 keeps the fire small. The omitted points are lighting technique, not a safety action."
+        },
+        {
+          "text": "Step 6, low: Use local wood, avoid wood from under leaves and keep the wood pile upwind.",
+          "resolution": "No change. Step 6 asks for dry wood from the ground. These details are not needed on the card."
+        },
+        {
+          "text": "Step 7, low: The size limit of half a metre is one region's rule; other sources give a larger one and local rules may be stricter.",
+          "resolution": "No change. Half a metre is the stricter of the cited limits, and step 1 says to follow the rules of the place."
+        },
+        {
+          "text": "Step 8, medium: The card does not say to give the location of an uncontrolled fire.",
+          "resolution": "No change. Step 8 says to call the emergency number at once or report to a ranger; the person who takes the call asks where the fire is."
+        },
+        {
+          "text": "Step 8, medium: Telling people not to fight the fire follows NPS advice to visitors, while BC requires the person who lit the fire to act; the difference is not explained.",
+          "resolution": "No change. The card keeps the instruction that is safer for the person: leave and call."
         }
       ]
     }

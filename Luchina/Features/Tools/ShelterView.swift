@@ -7,7 +7,6 @@ extension Tool {
         symbol: "timer",
         title: { $0.text("Shelter timer", table: "Shelter") },
         detail: { $0.text("After a nuclear explosion", table: "Shelter") },
-        isAvailable: { ShelterReview.isVisible },
         screen: { AnyView(ShelterView()) }
     )
 }

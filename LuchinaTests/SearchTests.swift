@@ -26,10 +26,10 @@ private struct Queries: Decodable {
 
 private func app(_ language: AppLanguage, _ region: String = "GE") -> AppLocale { AppLocale(language: language, region: region) }
 
-/// All guides, as after an approval by the owner.
-private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
-/// The guides that need no approval.
-private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: false)
+/// All bundled guides.
+private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+/// Only the guides about the app, as after a withdrawal of all others.
+private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
@@ -74,7 +74,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test(arguments: [AppLanguage.english, .russian])
     func familyAndChemicalEmergenciesKeepTheirOwnActions(_ language: AppLanguage) throws {
         let full = GuideSearch(app(language), library: complete)
-        let pending = GuideSearch(app(language), library: reviewed)
+        let pending = GuideSearch(app(language), library: withdrawn)
         let examples = [
             ("chemical-release", "there is a yellow cloud coming from the factory", "на заводе взрыв и желтое облако идет на дома"),
             ("chemical-indoors", "a chemical drum is leaking in the warehouse", "внутри склада потекла бочка с химикатами"),
@@ -104,8 +104,8 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     }
 
     @Test(arguments: AppLanguage.allCases)
-    func theEmergencyCallIsFirstWithoutApprovedGuides(_ language: AppLanguage) throws {
-        let search = GuideSearch(app(language), library: reviewed), shown = Set(reviewed.guides.map(\.id) + ["emergency-call"])
+    func theEmergencyCallIsFirstWithoutSafetyGuides(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: withdrawn), shown = Set(withdrawn.guides.map(\.id) + ["emergency-call"])
         for query in try Queries.load(language).urgent {
             let found = search.find(query[0]).map(\.id)
             #expect(found.first == "emergency-call", "\(query)")
@@ -113,12 +113,12 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
-    /// The owner can approve only a part of the guides. A guide with a similar name must not replace a hidden one.
+    /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
     @Test(arguments: AppLanguage.allCases)
     func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) throws {
         for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
             let hidden = Set(answers.split(separator: "|").map(String.init))
-            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
             let search = GuideSearch(app(language), library: library)
             for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
         }
@@ -132,12 +132,12 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         #expect(found.count * 3 <= queries.count, "\(found)")
     }
 
-    /// The call is first with all guides and with no approved guide. Without a number to call, no guide is better than a similar one.
+    /// The call is first with all guides and with only the app guides. Without a number to call, no guide is better than a similar one.
     @Test(arguments: AppLanguage.allCases, ["birth", "suicide"])
     func aSubjectWithoutAGuideGivesTheCall(_ language: AppLanguage, _ subject: String) throws {
         let queries = try #require(Queries.load(language).call[subject])
         #expect(!queries.isEmpty)
-        for library in [complete, reviewed] {
+        for library in [complete, withdrawn] {
             let search = GuideSearch(app(language), library: library), noNumber = GuideSearch(app(language, "001"), library: library)
             for query in queries {
                 #expect(search.find(query).first?.id == "emergency-call", "\(query)")
@@ -169,8 +169,8 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test(arguments: AppLanguage.allCases)
     func foodTopicsRespectVisibilityAndRegionalCalls(_ language: AppLanguage) throws {
         let all = GuideSearch(app(language), library: complete)
-        let hidden = GuideSearch(app(language), library: reviewed)
-        let worldwide = GuideSearch(app(language, "001"), library: reviewed)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        let worldwide = GuideSearch(app(language, "001"), library: withdrawn)
         let ids = FoodGuideSection.allCases.flatMap(\.ids)
         #expect(ids.count == 20 && Set(ids).count == 20)
         for id in ids {
@@ -210,7 +210,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
             }
         }
         let data = Data(#"{"format":1,"withdrawn":[{"id":"botulism","versions":[1]},{"id":"leftovers","versions":[1]}]}"#.utf8)
-        let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data, showHidden: true)
+        let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data)
         let search = GuideSearch(app(.russian), library: withdrawn)
         #expect(search.find("ботулизм").map(\.id) == [SearchTerms.call])
         #expect(search.find("можно ли есть рис").isEmpty)
@@ -274,7 +274,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
         for query in try Queries.load(.english).urgent {
             let hidden = Set(query[1].split(separator: "|").map(String.init))
-            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
             #expect(GuideSearch(app(.english, "001"), library: library).find(query[0]).isEmpty, "\(query)")
         }
     }

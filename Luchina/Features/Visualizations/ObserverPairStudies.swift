@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 import Foundation
 
@@ -208,8 +207,7 @@ extension SceneDrawing {
         let shoulder = model.shoulder(side: side, reach: 0.22)
         let away = model.right * side
         let pole = away * 0.65 - model.forward * 0.75 - upAxis * 0.36
-        let elbow = recoveryElbow(shoulder, wrist, elbowPole ?? pole)
-        recoveryArmLinks(shoulder, elbow, wrist, model.shirt)
+        recoveryArm(shoulder, wrist, pole: elbowPole ?? pole, model.shirt)
         let palm = simd_normalize(normal - forward * simd_dot(forward, normal))
         fingers(wrist: wrist, forward: forward, palm: palm, side: side, flex: flex)
     }
@@ -238,4 +236,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif

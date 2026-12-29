@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -147,4 +146,3 @@ extension SceneDrawing {
         ball(stem + [-0.023, -0.148, 0.034], V3(repeating: 0.054), .clay)
     }
 }
-#endif
