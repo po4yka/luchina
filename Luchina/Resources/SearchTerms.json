@@ -395,7 +395,10 @@
   },
   "en": {
    "names": "shooting shooter gunman stabbing terrorist knife",
-   "terms": "stab stabbed"
+   "terms": "stab stabbed",
+   "exact": [
+    "shooting in the mall"
+   ]
   },
   "es": {
    "names": "tiroteo atentado terrorista apuñalamiento cuchillo",
@@ -419,7 +422,10 @@
   },
   "ru": {
    "names": "стрельба стреляют стрелок теракт террорист нож ножом",
-   "terms": "ножевое пырнули"
+   "terms": "ножевое пырнули",
+   "exact": [
+    "стреляют в торговом центре"
+   ]
   },
   "uk": {
    "names": "стрілянина стріляють теракт терорист ніж ножем",
@@ -1416,7 +1422,10 @@
   },
   "en": {
    "names": "choking choke",
-   "terms": "not breathing no pulse"
+   "terms": "not breathing no pulse",
+   "exact": [
+    "my friend is choking"
+   ]
   },
   "es": {
    "names": "atragantamiento atragantado",
@@ -1491,7 +1500,7 @@
    "terms": "Kleidung brennt Person brennt Flammen wälzen stehenbleiben hinlegen rollen"
   },
   "en": {
-   "names": "clothes caught fire burning jacket sleeve"
+   "names": "clothes fire clothescaughtfire"
   },
   "es": {
    "names": "ropa llamas",
@@ -5136,20 +5145,32 @@
  },
  "public-building-fire": {
   "de": {
-   "names": "Hotelbrand Feueralarm",
-   "terms": "Hotel Schule Büro"
+   "names": "HotelbrandFeueralarm",
+   "terms": "Hotel Schule Büro Hotelbrand Feueralarm",
+   "exact": [
+    "Hotelbrand Feueralarm"
+   ]
   },
   "en": {
-   "names": "fire alarm",
-   "terms": "hotel hostel school office shop public building"
+   "names": "firealarm",
+   "terms": "hotel hostel school office shop public building",
+   "exact": [
+    "fire alarm"
+   ]
   },
   "es": {
-   "names": "incendio alarma",
-   "terms": "hotel escuela oficina comercial"
+   "names": "incendioalarma",
+   "terms": "hotel escuela oficina comercial incendio alarma",
+   "exact": [
+    "incendio alarma"
+   ]
   },
   "fr": {
-   "names": "incendie alarme",
-   "terms": "hôtel école bureau"
+   "names": "incendiealarme",
+   "terms": "hôtel école bureau incendie alarme",
+   "exact": [
+    "incendie alarme"
+   ]
   },
   "it": {
    "names": "incendio",
@@ -6030,7 +6051,10 @@
    "names": "Rauch Treppenhaus Flur Nachbarwohnung"
   },
   "en": {
-   "names": "smoke stairwell stairway corridor hallway neighbour apartment block"
+   "names": "smoke stairwell stairway corridor hallway",
+   "exact": [
+    "smoke stairwell stairway corridor hallway neighbour apartment block"
+   ]
   },
   "es": {
    "names": "humo escalera pasillo vecinos edificio"
@@ -6559,40 +6583,31 @@
  },
  "vehicle-fire": {
   "de": {
-   "names": "Autobrand Fahrzeugbrand brennt Motorraum",
-   "terms": "Auto"
+   "names": "Autobrand Auto brennt"
   },
   "en": {
-   "names": "engine fire burning hood bonnet",
-   "terms": "car vehicle truck van"
+   "names": "car fire burning vehicle"
   },
   "es": {
-   "names": "ardiendo incendio motor",
-   "terms": "coche auto vehículo"
+   "names": "incendio coche"
   },
   "fr": {
-   "names": "feu incendie capot moteur",
-   "terms": "voiture véhicule"
+   "names": "voiture en feu"
   },
   "it": {
-   "names": "fiamme incendio motore",
-   "terms": "auto macchina veicolo"
+   "names": "auto in fiamme"
   },
   "ka": {
-   "names": "იწვის ხანძარი ძრავა",
-   "terms": "მანქანა ავტომობილის"
+   "names": "მანქანას ცეცხლი გაუჩნდა"
   },
   "pl": {
-   "names": "pożar płonie silnik",
-   "terms": "samochodu auto"
+   "names": "pożar samochodu"
   },
   "ru": {
-   "names": "горит загорелась двигатель капот капота автопожар",
-   "terms": "машина автомобиль авто"
+   "names": "горит машина пожар автомобиля"
   },
   "uk": {
-   "names": "горить капота",
-   "terms": "машина авто автомобіль"
+   "names": "горить автомобіль"
   }
  },
  "violence-at-home-now": {
@@ -7018,24 +7033,33 @@
  },
  "wildfire-outdoors": {
   "de": {
-   "names": "Wandern Wanderweg",
-   "terms": "Waldbrand beim"
+   "names": "Wanderwaldbrand",
+   "exact": [
+    "Waldbrand beim Wandern"
+   ]
   },
   "en": {
    "names": "outdoors hiking trail campsite",
    "terms": "wildfire forest fire camp flames trapped outside"
   },
   "es": {
-   "names": "senderismo sendero",
-   "terms": "incendio forestal"
+   "names": "senderismoincendio",
+   "exact": [
+    "incendio forestal senderismo"
+   ]
   },
   "fr": {
-   "names": "randonnée sentier",
-   "terms": "feu de forêt"
+   "names": "randonnéefeu",
+   "exact": [
+    "feu de forêt randonnée",
+    "feu de forêt en randonnée"
+   ]
   },
   "it": {
-   "names": "escursione sentiero",
-   "terms": "incendio boschivo"
+   "names": "escursioneincendio",
+   "exact": [
+    "incendio boschivo escursione"
+   ]
   },
   "ka": {
    "names": "ტყეში ლაშქრობა",
