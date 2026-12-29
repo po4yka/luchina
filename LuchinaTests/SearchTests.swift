@@ -51,7 +51,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         let search = GuideSearch(app(language), library: complete)
         for id in DigitalSection.sections.keys {
             let guide = try #require(complete.guides.first { $0.id == id })
-            let query = SearchTerms.bundled[id]?[language.rawValue]?.names ?? guide.title[language.rawValue]
+            let query = SearchTerms.bundled[id]?[language.rawValue]?.names ?? Guide(guide, language).title
             let text = try #require(query)
             let results = search.find(text).prefix(3).map(\.id)
             #expect(results.contains(id), "\(text) → \(results)")
@@ -210,7 +210,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 
     @Test func eachGuideHasWordsInEachLanguage() throws {
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
-        let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])
+        let terms = try JSONDecoder().decode([String: [String: SearchTerms.Words]].self, from: Data(contentsOf: url))
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
         // A subject without a guide has words, but it is not a guide.
         let subjects: Set = ["call.birth", "call.suicide"]
@@ -223,7 +223,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
             let isUrgent = GuideLibrary.urgentOrder.contains(id) || subjects.contains(id)
             for language in languages {
                 let fields = words[language]
-                #expect(fields?["names"]?.trimmed.isEmpty == false || !isUrgent && (fields?["terms"]?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
+                #expect(fields?.names?.trimmed.isEmpty == false || !isUrgent && (fields?.terms?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
             }
         }
     }

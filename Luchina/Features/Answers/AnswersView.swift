@@ -14,6 +14,11 @@ enum AnswerRelease {
 
     static func isAvailable(_ language: AppLanguage, isDebug: Bool = isDebug) -> Bool { isDebug || languages.contains(language) }
 
+    /// Only the answers use a language model, so a download without them has no use.
+    static func offers(_ package: PackageManifest, _ language: AppLanguage, isDebug: Bool = isDebug) -> Bool {
+        package.type != .model || isAvailable(language, isDebug: isDebug)
+    }
+
     /// Setup has no session, and the urgent screen shows only what helps at once.
     static func hasLink(_ language: AppLanguage, isUrgent: Bool?, isDebug: Bool = isDebug) -> Bool { isUrgent == false && isAvailable(language, isDebug: isDebug) }
 }

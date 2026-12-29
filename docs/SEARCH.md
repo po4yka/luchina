@@ -27,11 +27,15 @@ This rule does not change a first emergency result or an exact first title. It d
 The threshold is a ranking choice. It does not estimate the probability that an incident occurred.
 The tests for the content examples measure coverage of those examples. They do not measure independent search accuracy.
 
-[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
+[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The index reads each word of `names` alone. Thus `names` must contain only words that tell the subject, and not a sentence: with “i lost my parents”, the word “lost” also selected this guide for “lost consciousness”. Put a sentence in `exact`. If only two or three words together tell the subject, write them as one word, for example `caughtinavalanche`. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
 The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
+
+An optional `exact` array gives whole queries for one guide. The app ignores case, punctuation, extra spaces and the difference between Russian е and ё. Use a complete phrase when a shared word alone can suggest a different emergency. For `lightning-strike` and `swept-away`, the word index uses only hazard names. The app also compares complete entries from [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) for these two subjects. This keeps words such as “hit” and “current” out of the list of isolated triggers.
+
+An exact match selects the same guide in the list, in question suggestions and in subject detection. An unavailable urgent guide gives the regional call if there is one. An unavailable nonurgent guide or a missing call gives no guide for that exact query. A situation filter in Extreme weather has no effect on search.
 
 ## Ranking
 
@@ -51,7 +55,8 @@ The search uses the words in the language of the interface, in the language of t
 - Two words that together are a word of a title or a name count as this word. Thus "heat stroke" finds the guide for heatstroke, and "stroke" finds the guide for a stroke.
 - The last part of a compound word has the value of a spelling error. Thus "кровотечение" is stronger than "течение".
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
-- A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
+- A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them. If only the text of its steps has the words, the result must have more than half of all words. Thus “concert tickets” does not find a guide that tells about bus tickets.
+- In the text of a guide, two forms of a word must have more equal letters than in a name. Thus “recette” does not find “recede”.
 
 The index has no files. The app makes it when the list of guides opens, and again when the language or the set of guides changes. Thus the first letter does not wait for it.
 

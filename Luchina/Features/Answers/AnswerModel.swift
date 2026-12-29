@@ -1,14 +1,9 @@
 import Foundation
+import MLXLibrary
 import UIKit
 
-/// The complete input of a model. It never has a record of the plan.
-protocol ModelPrompt: Sendable {
-    var instructions: String { get }
-    var text: String { get }
-}
-
-/// It has the question and public passages only.
-struct AnswerPrompt: ModelPrompt {
+/// The complete input of a model: the question and public passages only. It never has a record of the plan.
+struct AnswerPrompt: Sendable {
     let question: String
     let passages: [String]
 
@@ -37,7 +32,7 @@ struct AnswerPrompt: ModelPrompt {
 /// The interface to a language model on the iPhone. `docs/ANSWERS.md` compares the libraries.
 /// The model must stop soon after the task is cancelled.
 protocol AnswerModel: Sendable {
-    func write(_ prompt: any ModelPrompt) async throws -> String
+    func write(_ prompt: AnswerPrompt) async throws -> String
     /// Frees the memory. Nobody calls `write` after it.
     func close() async
 }
@@ -141,7 +136,7 @@ final class AnswerModelHost {
         }
     }
 
-    func write(_ prompt: any ModelPrompt, with package: InstalledPackage) async throws -> String {
+    func write(_ prompt: AnswerPrompt, with package: InstalledPackage) async throws -> String {
         check()
         guard pause == nil else { throw AnswerModelError.paused }
         work?.cancel()
@@ -175,15 +170,22 @@ enum AnswerModels {
         #if DEBUG
         if let url = package.url(StandInModel.file) { return try StandInModel(url) }
         #endif
+        if package.url(MLXModel.file) != nil { return try await MLXModel(package.folder.appending(path: "Files")) }
         guard let url = package.url(GemmaModel.file) else { throw AnswerModelError.unknownFormat }
         // Next to the signed files, so the removal of this version also removes the cache.
         return try await GemmaModel(url, cache: package.folder.appending(path: "Cache"))
     }
 
-    /// The installed model. A model that this iPhone can run comes first.
-    static func installed(_ packages: some Collection<InstalledPackage>) -> InstalledPackage? {
-        let models = packages.filter { $0.manifest.type == .model }.sorted { $0.id < $1.id }
-        return models.first { isSupported($0.manifest) } ?? models.first
+    /// The setting with the identifier of the model that the user selected for the answers.
+    static let selection = "languageModel"
+
+    /// The selected model, or the first one that this iPhone can run. A removed or unsupported selection has no effect.
+    /// Without a selection, Gemma comes first, so that the download of a second model does not change the texts.
+    static func installed(_ packages: some Collection<InstalledPackage>, selected: String? = UserDefaults.standard.string(forKey: selection)) -> InstalledPackage? {
+        func rank(_ model: InstalledPackage) -> (Int, String) { (model.url(GemmaModel.file) == nil ? 1 : 0, model.id) }
+        let models = packages.filter { $0.manifest.type == .model }.sorted { rank($0) < rank($1) }
+        let supported = models.filter { isSupported($0.manifest) }
+        return supported.first { $0.id == selected } ?? supported.first ?? models.first
     }
 
     static func canDownload(_ package: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {
@@ -207,8 +209,7 @@ struct StandInModel: AnswerModel {
 
     func close() {}
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
-        guard let prompt = prompt as? AnswerPrompt else { return "[stand-in] " + prompt.text }
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         guard answer.isEmpty || answer == "STAND-IN" else { return answer }
         return prompt.passages.enumerated().map { index, text in
             (text.firstMatch(of: /^.+?[.!?…](?=\s|$)/).map { String($0.0) } ?? text) + " [\(index + 1)]"

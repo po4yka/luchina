@@ -11,6 +11,25 @@ const ORDINARY: f32 = 0.1;
 const DANGER: f32 = 0.3;
 /// A phrase as near as this one needs no person or place.
 const CLEAR: f32 = 0.5;
+/// A question about a price names a car or a ferry, but no danger. "Ticket" is not here: "They took my ticket home until I marry".
+const PRICE: [&str; 6] = [
+    " cost ",
+    " price ",
+    " for free ",
+    " сколько стоит ",
+    " цена ",
+    " бесплатно ",
+];
+
+fn is_price(text: &str) -> bool {
+    let text = text.to_lowercase();
+    let words: Vec<&str> = text
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .collect();
+    let text = format!(" {} ", words.join(" "));
+    PRICE.iter().any(|price| text.contains(price))
+}
 
 #[derive(Clone, uniffi::Record)]
 pub struct ExamplePhrase {
@@ -120,6 +139,7 @@ impl PhraseIndex {
     pub fn is_danger(&self, text: &str, ordinary: Vec<String>) -> bool {
         self.find(text, ordinary).first().is_some_and(|best| {
             best.danger
+                && !is_price(text)
                 && (best.score >= DANGER && is_here(text) || best.score >= CLEAR && !is_plan(text))
         })
     }
@@ -187,6 +207,18 @@ mod tests {
 
     fn ids(found: &[PhraseMatch]) -> Vec<&str> {
         found.iter().map(|item| item.id.as_str()).collect()
+    }
+
+    #[test]
+    fn a_question_about_a_price_is_not_danger() {
+        let index = PhraseIndex::new(vec![ExamplePhrase {
+            id: "sinking-car".into(),
+            text: "my car fell into the river".into(),
+            danger: true,
+        }]);
+        assert!(index.is_danger("my car is in the river", vec![]));
+        assert!(!index.is_danger("Can I park my car near the river for free?", vec![]));
+        assert!(!index.is_danger("What does a car at the river COST?", vec![]));
     }
 
     #[test]

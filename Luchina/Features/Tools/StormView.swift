@@ -22,6 +22,18 @@ struct StormView: View {
     var body: some View {
         Form {
             Section {
+                Label(app.text("No distance is safe. If you hear thunder, lightning can strike you. Go into a substantial building or a closed vehicle with a metal roof.", table: "Storm"),
+                      systemImage: "exclamationmark.triangle.fill")
+                    .accessibilityIdentifier("storm.warning")
+                let _ = PackageStore.shared.guideRevision
+                if let guide = Guide.catalog(app).first(where: { $0.id == "lightning" }) {
+                    NavigationLink { GuideView(guide: guide) } label: {
+                        Label(guide.title, systemImage: guide.icon)
+                    }
+                    .accessibilityIdentifier("storm.lightning")
+                }
+            }
+            Section {
                 Button {
                     if let flash {
                         let elapsed = (ContinuousClock.now - flash) / .seconds(1)
@@ -60,9 +72,6 @@ struct StormView: View {
                 if timedOut {
                     Text(app.text("No thunder was recorded in two minutes. This does not mean that the storm is far away.", table: "Storm"))
                 }
-                Label(app.text("No distance is safe. If you hear thunder, lightning can strike you. Go into a substantial building or a closed vehicle with a metal roof.", table: "Storm"),
-                      systemImage: "exclamationmark.triangle.fill")
-                    .accessibilityIdentifier("storm.warning")
             } footer: {
                 Text(app.text("Tap when you see the flash and again when you hear its thunder. The estimate uses a speed of sound of 343 m/s. Temperature, wind and your reaction time change the result.", table: "Storm"))
             }
