@@ -55,7 +55,7 @@ A missed emergency is worse than a false one, and the passages are below the urg
 The app uses this order in these places:
 
 - The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
-- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. The sets of questions gave these limits: a higher one missed more emergencies.
+- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. A question about a price never gets the mark from a phrase: “How much does it cost to take a car on the ferry?” The sets of questions gave these limits: a higher one missed more emergencies.
 - The first guide for an urgent question, if no guide is certainly about the text.
 - The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
 - The links below "No answer found". A guide needs a value of at least 0.35. The project's own small set gave this limit. A language without phrases has no links.
@@ -173,13 +173,13 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 28 December 2026 with all guides visible. The later weather revision moves the tornado question to urgent questions and adds a question about a double rainbow to the refusal set. These historical measurements do not cover that revision.
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 29 December 2026 with all guides visible. The new guides made the English useful answers worse: 33 of 59 before them.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
-| Urgent, marked as urgent | 13 of 13 | 13 of 13 |
-| Useful answer in the first three | 33 of 59 | 37 of 58 |
-| Correct refusal | 18 of 20 | 19 of 20 |
+| Urgent, marked as urgent | 14 of 14 | 14 of 14 |
+| Useful answer in the first three | 27 of 59 | 37 of 58 |
+| Correct refusal | 18 of 20 | 18 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
 The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. In the three errors, the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of a hotel room.
