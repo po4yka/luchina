@@ -1,5 +1,5 @@
 {
-  "content": "b1737a52e979f979",
+  "content": "a3451d1ca6d91fb4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -229,6 +229,27 @@
           "resolution": "No change, left out on purpose. One confused person has many causes; the call covers this case, as decided before."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "394f472322d2145a",
+      "findings": [
+        {
+          "text": "Steps 2 and 6: Explicitly call immediately on loss of responsiveness if emergency services have not already been called. RCUK requires calling before assessing breathing.",
+          "resolution": "Added the immediate call for no response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3451d1ca6d91fb4",
+      "findings": []
     }
   ],
   "decision": null

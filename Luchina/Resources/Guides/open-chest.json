@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "id": "open-chest",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Open chest wound",
+    "ru": "Проникающее ранение груди"
+  },
+  "scope": {
+    "en": "For a puncture, stab or gunshot wound to the chest.",
+    "ru": "При проколе, ножевом или огнестрельном ранении грудной клетки."
+  },
+  "terms": {
+    "en": "penetrating chest gunshot stab sucking air hole",
+    "ru": "рана груди прострел пуля нож дырка свист воздух грудная клетка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety and call an ambulance now. Leave the opening uncovered so air can pass. Do not seal it with plastic or a dressing. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
+        "ru": "Убедитесь в безопасности и сразу вызывайте скорую. Оставьте отверстие открытым для прохода воздуха. Не закрывайте его плёнкой или повязкой. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "chest",
+          "passage": "Emergency Steps"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave an embedded object in place. If necessary, press only where blood escapes, away from the object. Do not block the opening. Watch for blood blocking airflow and alert the dispatcher immediately.",
+        "ru": "Не вынимайте застрявший предмет. Если нужно, прижимайте только место кровотечения рядом с предметом. Не перекрывайте отверстие. Следите, не мешает ли кровь проходу воздуха. Сразу сообщите об этом оператору."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch for worsening breathing, uneven chest movement, blue or grey skin and blood when coughing. Tell the dispatcher at once. Avoid moving an injured neck or back. Report any deterioration.",
+        "ru": "При ухудшении дыхания, неравномерном движении груди, синей или серой коже и кашле с кровью сразу сообщите оператору. Не двигайте повреждённую шею или спину. Сообщайте о любом ухудшении."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "Emergency Steps and General Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Protect from cold and overheating. Give nothing by mouth. Monitor breathing and response.",
+        "ru": "Будьте рядом. Защитите от холода и перегрева. Не давайте ничего в рот. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    }
+  ]
+}

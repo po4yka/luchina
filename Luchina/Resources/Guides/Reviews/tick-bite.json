@@ -1,5 +1,5 @@
 {
-  "content": "4a19ed4fa566318b",
+  "content": "c496e3f534ad64c3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -203,6 +203,31 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee82df60f311c01e",
+      "findings": [
+        {
+          "text": "Step 4: Make the post-bite assessment advice region-specific. Moscow guidance calls for medical assessment after any attached tick and time-sensitive prevention for other infections too. NHS does not require assessment of every asymptomatic bite in a low-risk area.",
+          "resolution": "Named Moscow separately and directed readers to local prevention advice."
+        },
+        {
+          "text": "Steps 5–6: Distinguish the neurological emergency signs from the Lyme disease description. NHS and CDC identify the listed severe neurological signs as possible tick-borne encephalitis.",
+          "resolution": "Separated neurological emergencies from later Lyme disease information."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c496e3f534ad64c3",
+      "findings": []
     }
   ],
   "decision": null

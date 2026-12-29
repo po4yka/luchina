@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "id": "crush-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "crush": {
+      "title": "Guideline 9.1.7 - First Aid Management of Crush Injury",
+      "publisher": "ANZCOR",
+      "url": "https://www.anzcor.org/home/first-aid/guideline-9-1-7-first-aid-management-of-crush-injury",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Person trapped under a heavy object",
+    "ru": "Человека придавило"
+  },
+  "scope": {
+    "en": "For pressure from heavy equipment, a vehicle or debris.",
+    "ru": "Если человека придавило техникой, машиной или обломками."
+  },
+  "terms": {
+    "en": "crushed compression trapped heavy rubble machinery",
+    "ru": "придавило зажало сдавление завал плита станок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay clear of unstable debris and machinery. Call for rescue and an ambulance now. Even without a visible injury the person needs hospital care. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
+        "ru": "Не приближайтесь к неустойчивым обломкам и опасной технике. Сразу вызовите спасателей и скорую. Даже без видимой травмы нужна помощь в больнице. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Crushing alone does not require a tourniquet. If life-threatening limb bleeding is present or expected, use one if trained or directed by emergency services before or immediately after release. Never delay safe release.",
+        "ru": "Само сдавление не требует жгута. При имеющемся или ожидаемом опасном для жизни кровотечении из конечности примените его, если обучены или по указанию экстренной службы, до или сразу после освобождения. Не задерживайте безопасное освобождение."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "rcuk",
+          "passage": "First aid equipment"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe and physically possible, remove the pressure as soon as possible, regardless of how long the person was trapped. Otherwise wait for rescuers. Control any bleeding.",
+        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее независимо от его длительности. Иначе дождитесь спасателей. Остановите кровотечение."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        }
+      ],
+      "links": [
+        {
+          "guide": "severe-bleeding",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Protect from cold and overheating. Give nothing by mouth. Monitor breathing and response.",
+        "ru": "Будьте рядом. Защитите от холода и перегрева. Не давайте ничего в рот. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    }
+  ]
+}

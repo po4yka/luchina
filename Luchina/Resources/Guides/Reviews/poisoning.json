@@ -1,5 +1,5 @@
 {
-  "content": "41f820b5452a01b1",
+  "content": "e9ecc099da6048ee",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -445,6 +445,40 @@
       "date": "2026-12-28",
       "content": "41f820b5452a01b1",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a6a429cae59bc94e",
+      "findings": [
+        {
+          "text": "Step 1: Move scene safety and evacuation from fumes before decontamination. RCUK requires checking scene safety first.",
+          "resolution": "Moved scene safety and evacuation first."
+        },
+        {
+          "text": "Steps 1–2: Exclude unresponsive people from the private transport option. RCUK requires an immediate ambulance call on finding no response, before assessing breathing.",
+          "resolution": "Removed private transport and added immediate call for no response."
+        },
+        {
+          "text": "Step 5: Put the CPR decision before naloxone administration and repeat instructions. RCUK requires immediate CPR for unresponsiveness with abnormal breathing.",
+          "resolution": "Moved CPR before naloxone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "661b2367baf1ace3",
+      "findings": [
+        {
+          "text": "Step 1: Put immediate CPR before chemical decontamination when the person is unresponsive and breathing abnormally, as RCUK requires CPR immediately.",
+          "resolution": "Placed CPR before decontamination when safe."
+        }
+      ]
     }
   ],
   "decision": null

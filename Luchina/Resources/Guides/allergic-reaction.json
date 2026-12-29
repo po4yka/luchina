@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "allergens.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "anaph": {
       "title": "Anaphylaxis",
@@ -70,12 +70,23 @@
           "source": "anaph",
           "passage": "Things you can do to help prevent anaphylaxis"
         }
+      ],
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "No response",
+            "ru": "Нет реакции"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If the person has an adrenaline auto-injector, use it at once, even if the signs are mild; the person or you can inject. If you do not know how, first call the emergency number and follow them. Inject into the outer thigh as the injector instructions say. Start the timer. The person must not stand or walk: let them lie, or sit if breathing is hard.",
-        "ru": "Есть автоинъектор с адреналином — используйте сразу, даже при лёгких признаках. Укол может сделать сам человек или вы. Если не умеете, сначала позвоните в экстренную службу и слушайте указания. Колите в наружную часть бедра по инструкции на приборе. Включите таймер. Вставать и ходить нельзя: пусть лежит, при трудном дыхании — сидит."
+        "en": "Suspect anaphylaxis? Use the person’s adrenaline auto-injector immediately if available. Follow its instructions on the outer thigh. Call an ambulance now, even without an injector. Say “anaphylaxis”. Ask for guidance if unsure. Note the injection time. Do not let the person stand or walk.",
+        "ru": "Подозреваете анафилаксию? Если есть автоинъектор с адреналином пострадавшего, сразу примените его с наружной стороны бедра по инструкции. Немедленно вызывайте скорую, даже без автоинъектора. Скажите «анафилаксия». Если сомневаетесь, попросите оператора помочь. Отметьте время укола. Не позволяйте человеку вставать и ходить."
       },
       "support": [
         {
@@ -99,7 +110,22 @@
           "passage": "Things you can do to help prevent anaphylaxis"
         }
       ],
-      "timer": "second"
+      "timer": "second",
+      "timerAction": {
+        "en": "From the first injection. If signs persist, use a second auto-injector if available. If unsure, ask the dispatcher.",
+        "ru": "От первого укола. Если признаки сохраняются, примените второй автоинъектор, если он есть. При сомнениях спросите оператора."
+      },
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 1,
+          "step": 8,
+          "label": {
+            "en": "Signs persist after {second} minutes",
+            "ru": "Признаки сохраняются через {second} минут"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -147,8 +173,8 @@
     },
     {
       "text": {
-        "en": "If you know the cause, remove it if you can. For example, take a sting out of the skin.",
-        "ru": "Если знаете причину, по возможности уберите её. Например, удалите из кожи жало."
+        "en": "Remove a known trigger only if safe and possible, for example a visible insect sting.",
+        "ru": "Устраните известную причину, только если это безопасно и возможно. Например, удалите видимое жало."
       },
       "support": [
         {
@@ -163,8 +189,8 @@
     },
     {
       "text": {
-        "en": "If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator. Gasping is not breathing.",
-        "ru": "Если в любой момент человек не реагирует и не дышит нормально, позвоните, если ещё не звонили, начинайте СЛР и слушайте оператора. Судорожные вдохи — это не дыхание."
+        "en": "No response? Call an ambulance immediately even with normal breathing. If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator. Gasping is not breathing.",
+        "ru": "Нет реакции? Сразу вызывайте скорую даже при нормальном дыхании. Если в любой момент человек не реагирует и не дышит нормально, позвоните, если ещё не звонили, начинайте СЛР и слушайте оператора. Судорожные вдохи — это не дыхание."
       },
       "support": [
         {
@@ -179,8 +205,8 @@
     },
     {
       "text": {
-        "en": "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person does not respond but breathes normally, use the card “Unconscious but breathing”, then come back to the next step.",
-        "ru": "Для СЛР откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если человек не реагирует, но дышит нормально, откройте карточку «Без сознания, но дышит», затем вернитесь к следующему шагу."
+        "en": "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person does not respond but breathes normally, check if and when adrenaline was given. If none was given, use their adrenaline auto-injector immediately if available. Use the card “Unconscious but breathing”.",
+        "ru": "Для СЛР откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если человек не реагирует, но дышит нормально, проверьте, вводили ли адреналин и когда. Если ещё не вводили, сразу примените автоинъектор пострадавшего, если он есть. Откройте карточку «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -190,13 +216,17 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "If the signs are still there {second} minutes after the first injection, give a second dose with another auto-injector, if there is one, ideally in the other thigh.",
-        "ru": "Если через {second} минут после первого укола признаки не прошли, сделайте второй укол другим автоинъектором, если он есть, лучше в другое бедро."
+        "en": "If signs of anaphylaxis persist {second} minutes after the first injection, use another auto-injector if available, ideally in the opposite thigh. If unsure ask the dispatcher immediately.",
+        "ru": "Если через {second} минут после первого укола признаки анафилаксии сохраняются, примените другой автоинъектор, если он есть, лучше в другое бедро. При сомнениях сразу спросите оператора."
       },
       "support": [
         {

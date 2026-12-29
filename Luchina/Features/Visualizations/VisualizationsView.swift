@@ -215,7 +215,7 @@ private struct ReviewQuickClose: View {
 }
 #endif
 
-private struct PreviewNotice: View {
+struct PreviewNotice: View {
     @Environment(\.appLocale) private var app
     var firstAid = false
 

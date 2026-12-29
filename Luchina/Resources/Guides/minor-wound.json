@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "minor-wound",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cut": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {
+    "length": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "cut",
+      "quote": "5cm"
+    }
+  },
+  "title": {
+    "en": "Cuts and grazes",
+    "ru": "Порезы и ссадины"
+  },
+  "scope": {
+    "en": "For minor skin wounds only.",
+    "ru": "Только при небольших повреждениях кожи."
+  },
+  "terms": {
+    "en": "small cut dirty wound graze scratch",
+    "ru": "порез ссадина царапина грязная рана"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency help for severe or uncontrolled bleeding, a deep or large wound, numbness, difficulty moving or a stuck object. Do not remove an object or press on it. A bad cut on the face or palm needs emergency care too.",
+        "ru": "Нужна экстренная помощь при сильном или неостанавливающемся кровотечении, глубокой или большой ране, онемении, нарушении движений или застрявшем предмете. Не вынимайте предмет и не давите на него. Серьёзный порез лица или ладони тоже требует экстренной помощи."
+      },
+      "support": [
+        {
+          "source": "cut",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        {
+          "guide": "severe-bleeding",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
+        },
+        {
+          "guide": "embedded-object",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Object stuck in a wound",
+            "ru": "Предмет застрял в ране"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands. If nothing is stuck, press a clean cloth on the cut. When bleeding stops, rinse the wound with clean water, clean the surrounding skin, pat dry and cover with a sterile dressing. Keep the dressing clean and dry. Change it when needed.",
+        "ru": "Вымойте руки. Если ничего не застряло, прижмите порез чистой тканью. Когда кровь остановится, промойте рану чистой водой, очистите кожу вокруг, промокните и закройте стерильной повязкой. Держите повязку сухой и чистой. Меняйте по мере необходимости."
+      },
+      "support": [
+        {
+          "source": "cut",
+          "passage": "How to treat a cut or graze"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get prompt medical advice if dirt remains, the wound is from a bite, redness or pain increases, pus appears or you feel feverish. Ask about tetanus protection. Also seek advice for soil or body fluid contamination or swelling. Also get urgent advice for cuts longer than about {length} cm or feeling generally unwell.",
+        "ru": "Срочно обратитесь к врачу, если осталась грязь, рана от укуса, усиливаются краснота или боль, появился гной или жар. Уточните, нужна ли защита от столбняка. Обратитесь за помощью и при загрязнении землёй или биологическими жидкостями, отёке. Также срочно обратитесь за помощью при порезе длиннее примерно {length} см или общем недомогании."
+      },
+      "support": [
+        {
+          "source": "cut",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}

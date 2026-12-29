@@ -1,0 +1,44 @@
+{
+  "content": "4b0730bfff3e600d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6412a68cf1e54589",
+      "findings": [
+        {
+          "text": "Steps 1–3: Restore emergency escalation for people aged 5 or over with very high or low temperature, feeling hot or cold to touch, or shivering. NHS requires emergency assessment, not merely immediate advice for severe chills.",
+          "resolution": "Restored the older age group temperature and shivering criteria."
+        },
+        {
+          "text": "Step 1: Remove the requirement that confusion be new or sudden. NHS also lists confusion and incoherent speech without that restriction.",
+          "resolution": "Removed the onset qualifier for confusion."
+        },
+        {
+          "text": "Step 2: Replace ordinary sleepiness with increased sleepiness or difficulty waking. NHS specifies a change from normal or difficulty waking.",
+          "resolution": "Specified abnormal sleepiness and difficulty waking."
+        },
+        {
+          "text": "Step 3: Restore the NHS urine warning thresholds for older children and adults: no urine all day, or very little over 18 hours in adults. RU additionally requires a sharp decrease that NHS does not require.",
+          "resolution": "Added no urine all day and the adult low urine interval."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9b7a3fe3a5840431",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly include blue, grey, pale or blotchy lips or tongue as emergency triggers because NHS lists these independently of skin colour in children under five.",
+          "resolution": "Included lips and tongue in the colour check."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

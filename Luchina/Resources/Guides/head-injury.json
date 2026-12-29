@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "head": {
       "title": "Head injury and concussion",
@@ -92,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. Check if the person responds and if there is severe bleeding (card “Severe bleeding”). If the neck may be hurt (fall or dive from a height, road or sports accident, crush), call the emergency number and move the head and neck as little as possible. Ask them to keep the neck still; never force a position.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек и нет ли сильного кровотечения (карточка «Сильное кровотечение»). Если шея могла пострадать (падение с высоты, ныряние, ДТП, спортивная травма, сдавление), звоните в экстренную службу и как можно меньше двигайте голову и шею. Попросите не двигать шеей; не меняйте положение силой."
+        "en": "Call an ambulance now for loss of response, trouble staying awake, a seizure or new weakness. Make sure you are safe. Check if the person responds and if there is severe bleeding (card “Severe bleeding”). If the neck may be hurt (fall or dive from a height, road or sports accident, crush), call the emergency number and move the head and neck as little as possible. Ask them to keep the neck still; never force a position.",
+        "ru": "При потере сознания, сильной сонливости, судорогах или внезапной слабости сразу вызывайте скорую. Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек и нет ли сильного кровотечения (карточка «Сильное кровотечение»). Если шея могла пострадать (падение с высоты, ныряние, ДТП, спортивная травма, сдавление), звоните в экстренную службу и как можно меньше двигайте голову и шею. Попросите не двигать шеей; не меняйте положение силой."
       },
       "support": [
         {
@@ -107,6 +107,21 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "head",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        {
+          "guide": "spine-injury",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible spinal injury",
+            "ru": "Подозрение на травму позвоночника"
+          }
         }
       ]
     },
@@ -156,8 +171,8 @@
     },
     {
       "text": {
-        "en": "If the person does not respond but breathes normally, do not turn them while the airway stays open. Hold the head and neck in line with the body and watch the breathing. If it stops being normal, start CPR. If you are trained, open the airway with a jaw thrust and do not bend the neck.",
-        "ru": "Если человек не реагирует, но дышит нормально, не поворачивайте его, пока дыхательные пути открыты. Удерживайте голову и шею на одной линии с телом и следите за дыханием. Если оно перестало быть нормальным, начинайте СЛР. Если вы этому обучены, открывайте дыхательные пути выдвижением челюсти, не сгибая шею."
+        "en": "If the person does not respond but breathes normally, do not turn them while the airway stays open. Hold the head and neck in line with the body and watch the breathing. If it stops being normal, start CPR. If you are trained, open the airway with a jaw thrust and do not bend the neck. Do not force the head into position.",
+        "ru": "Если человек не реагирует, но дышит нормально, не поворачивайте его, пока дыхательные пути открыты. Удерживайте голову и шею на одной линии с телом и следите за дыханием. Если оно перестало быть нормальным, начинайте СЛР. Если вы этому обучены, открывайте дыхательные пути выдвижением челюсти, не сгибая шею. Не выравнивайте голову силой."
       },
       "support": [
         {
@@ -212,8 +227,8 @@
     },
     {
       "text": {
-        "en": "If the person is unconscious, call the emergency number, do not drive them. If they lost consciousness and woke up, call or go to an emergency department at once. Get medical help urgently if the person vomits or is dizzy, has a condition or medicine that thins the blood, had alcohol or drugs, or has other worrying symptoms. They must not drive.",
-        "ru": "Без сознания — звоните в экстренную службу, не везите сами. Терял сознание и очнулся — сразу звоните или везите в приёмное отделение. Срочно обратитесь к врачу, если его рвёт, кружится голова, из-за болезни или лекарств плохо свёртывается кровь, он пил алкоголь или принимал наркотики либо беспокоят другие симптомы. За руль ему нельзя."
+        "en": "Suspected neck or spine injury requires an ambulance, even after waking up. Call an ambulance now for repeated vomiting, a worsening headache, unequal pupils, or a child who cannot be consoled or refuses to feed. If the person is unconscious, call the emergency number, do not drive them. If they lost consciousness and woke up, call or go to an emergency department at once. Get medical help urgently if the person vomits or is dizzy, has a condition or medicine that thins the blood, had alcohol or drugs, or has other worrying symptoms. They must not drive.",
+        "ru": "При возможной травме шеи или позвоночника нужна скорая, даже если человек очнулся. Сразу вызывайте скорую при повторной рвоте, нарастающей головной боли, разных зрачках или если ребёнок безутешно плачет или отказывается от еды. Без сознания — звоните в экстренную службу, не везите сами. Терял сознание и очнулся — сразу звоните или везите в приёмное отделение. Срочно обратитесь к врачу, если его рвёт, кружится голова, из-за болезни или лекарств плохо свёртывается кровь, он пил алкоголь или принимал наркотики либо беспокоят другие симптомы. За руль ему нельзя."
       },
       "support": [
         {
@@ -223,6 +238,10 @@
         {
           "source": "cdctbi",
           "passage": "Seek immediate emergency medical care if you have danger signs"
+        },
+        {
+          "source": "cdctbi",
+          "passage": "Danger signs in adults and children"
         }
       ]
     },
@@ -240,8 +259,8 @@
     },
     {
       "text": {
-        "en": "If the injury is minor, an adult must stay with them for at least the first {watch} hours. They must rest and may sleep. Cold wrapped in cloth, for short periods, helps.",
-        "ru": "Если травма лёгкая, взрослый должен быть рядом хотя бы первые {watch} часа. Нужен покой, спать можно. Помогает холод через ткань, ненадолго."
+        "en": "Only after urgent warning signs have been ruled out: If the injury is minor, an adult must stay with them for at least the first {watch} hours. They must rest and may sleep. Cold wrapped in cloth, for short periods, helps.",
+        "ru": "Только если исключены опасные признаки. Если травма лёгкая, взрослый должен быть рядом хотя бы первые {watch} часа. Нужен покой, спать можно. Помогает холод через ткань, ненадолго."
       },
       "support": [
         {

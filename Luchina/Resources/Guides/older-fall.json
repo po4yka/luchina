@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.fall",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "falls": {
       "title": "Falls",
@@ -34,6 +34,33 @@
       "published": "2024-10-01",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -87,13 +114,25 @@
     },
     {
       "text": {
-        "en": "For heavy bleeding, call the emergency number, press firmly on the wound and use the card “Severe bleeding”. If a bone shows or may be broken under the wound, press only around the wound.",
-        "ru": "При сильном кровотечении звоните в экстренную службу, крепко прижмите рану и действуйте по карточке «Сильное кровотечение». Если видна кость или под раной может быть перелом, нажимайте только вокруг раны."
+        "en": "Call emergency services for severe bleeding. Avoid pressure on a fracture, embedded object, eye or exposed organs. Keep chest openings clear. Otherwise press firmly on the bleeding site. Use the card “Severe bleeding”. Call immediately for an embedded object, a chest opening or exposed organs. Leave stuck objects in place. Press only beside them.",
+        "ru": "При сильном кровотечении вызывайте экстренную службу. Не давите на перелом, застрявший предмет, глаз или выпавшие органы. Открытую рану груди не закрывайте. В остальных случаях сильно прижмите источник кровотечения. Карточка «Сильное кровотечение». При застрявшем предмете, открытой ране груди или выпавших органах сразу звоните. Застрявшие предметы не вынимайте, прижимайте только рядом."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "Emergency precautions for wounds"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Emergency precautions for wounds"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Emergency precautions for wounds"
         }
       ]
     },
@@ -118,6 +157,44 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "links": [
+        {
+          "guide": "head-injury",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Head or neck injury",
+            "ru": "Травма головы или шеи"
+          }
+        },
+        {
+          "guide": "broken-bone",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Broken bone",
+            "ru": "Перелом"
+          }
+        },
+        {
+          "guide": "stroke",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Stroke",
+            "ru": "Инсульт"
+          }
+        },
+        {
+          "guide": "fainting",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Fainting or feeling faint",
+            "ru": "Обморок или предобморочное состояние"
+          }
         }
       ]
     },
@@ -155,8 +232,8 @@
     },
     {
       "text": {
-        "en": "If you help, do not lift the person. Keep them warm. Help them up only if they can get up and there is no reason to call or to keep still.",
-        "ru": "Если помогаете вы, не поднимайте человека. Укройте его. Помогайте встать, только если он может и нет причин звонить или не двигаться."
+        "en": "If you help, do not lift the person. Keep them warm. Help them up only if they can get up and there is no reason to call or to keep still. With a suspected fracture or painful leg injury keep still and call for help.",
+        "ru": "Если помогаете вы, не поднимайте человека. Укройте его. Помогайте встать, только если он может и нет причин звонить или не двигаться. При возможном переломе или болезненной травме ноги сохраняйте неподвижность и зовите на помощь."
       },
       "support": [
         {
@@ -208,7 +285,11 @@
           "passage": "What should I do while waiting for the ambulance?"
         }
       ],
-      "timer": "move"
+      "timer": "move",
+      "timerAction": {
+        "en": "Only without suspected injuries. If safe, gently change position.",
+        "ru": "Только если нет подозрения на травмы. Осторожно смените положение, если безопасно."
+      }
     },
     {
       "text": {

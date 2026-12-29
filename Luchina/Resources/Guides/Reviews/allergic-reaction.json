@@ -1,5 +1,5 @@
 {
-  "content": "5956a9e9207910b1",
+  "content": "f626c7946f1aec4c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -389,6 +389,36 @@
       "date": "2026-12-28",
       "content": "5956a9e9207910b1",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c0dadc6df683b9f6",
+      "findings": [
+        {
+          "text": "Steps 1, 6 and 7: The no-response link bypasses the ambulance call for someone breathing normally. RCUK requires an immediate call for any unresponsive person before assessing breathing.",
+          "resolution": "Added an immediate call for any loss of response."
+        },
+        {
+          "text": "Step 2 timer, link and step 8: Restricting the second injector to no improvement can delay treatment after partial improvement. RCUK specifies a second injector if symptoms persist at five minutes.",
+          "resolution": "Use the RCUK persistent symptom criterion. NHS uses no improvement. Follow the dispatcher if unsure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e99457719a1c594",
+      "findings": [
+        {
+          "text": "Step 7: The no-response link bypasses immediate adrenaline for an unconscious person breathing normally; NHS instructs immediate injector use for suspected anaphylaxis.",
+          "resolution": "Moved the injector check and first dose before the recovery link."
+        }
+      ]
     }
   ],
   "decision": null

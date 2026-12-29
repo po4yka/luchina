@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.walk",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "arm": {
       "title": "Broken arm or wrist",
@@ -52,6 +52,33 @@
       "published": "2025-04-28",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cut": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -95,8 +122,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call for an ambulance after a major accident. Also call if the person is unconscious, or if the head, neck or back may be injured. After such an accident or injury, move the person only if they are in danger. If they do not respond and do not breathe normally, start CPR (cardiopulmonary resuscitation): use the CPR card for their age.",
-        "ru": "Вызывайте скорую после тяжёлого несчастного случая. Вызывайте также, если человек без сознания или могли пострадать голова, шея или спина. После такого случая или травмы перемещайте человека, только если ему угрожает опасность. Если он не реагирует и не дышит нормально, начинайте сердечно-лёгочную реанимацию (СЛР) по карточке СЛР для его возраста."
+        "en": "Call an ambulance for a serious accident, no response, an open or long bone fracture or possible head, neck, back, hip or pelvic injury. Move only for safety, airway care, CPR or bleeding control. No response and no normal breathing? Start CPR immediately and follow the dispatcher. Do not raise the legs with a suspected hip or pelvic injury.",
+        "ru": "Вызывайте скорую при тяжёлой аварии, отсутствии реакции, открытом переломе, переломе длинной кости или возможной травме головы, шеи, спины, бедра или таза. Перемещайте только для безопасности, обеспечения дыхания, СЛР или остановки крови. Нет реакции и нормального дыхания? Сразу начинайте СЛР и слушайте оператора. При подозрении на травму бедра или таза ноги не поднимайте."
       },
       "support": [
         {
@@ -106,13 +133,63 @@
         {
           "source": "fracture",
           "passage": "When should I call for an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fractures, long bones, pelvis"
+        },
+        {
+          "source": "aid",
+          "passage": "Airway and spinal injury"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "broken-bone",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Open fracture · control bleeding",
+            "ru": "Открытый перелом · остановить кровь"
+          }
+        },
+        {
+          "guide": "spine-injury",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible spinal injury",
+            "ru": "Подозрение на травму позвоночника"
+          }
+        },
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Call for an ambulance or go to a hospital emergency department at once if the pain is severe, the limb is twisted, bent, oddly shaped or has changed colour, the injured part is numb or tingles, a wound bleeds heavily, or an injured leg has a bad cut or wound. Do not go by car if a bone comes through the skin or the hip may be broken. For heavy bleeding, do the step about the wound now.",
-        "ru": "Сразу вызывайте скорую или отправляйтесь в приёмное отделение больницы, если боль сильная, конечность вывернута, искривлена, необычной формы или изменила цвет, повреждённое место онемело или покалывает, рана сильно кровоточит либо на повреждённой ноге есть серьёзная рана или порез. Не везите на машине, если кость вышла наружу или возможен перелом в области тазобедренного сустава. При сильном кровотечении сразу выполните шаг о ране."
+        "en": "Call for an ambulance or go to a hospital emergency department at once if the pain is severe, the limb is twisted, bent, oddly shaped or has changed colour, the injured part is numb or tingles, a wound bleeds heavily, or an injured leg has a bad cut or wound. Call an ambulance for heavy bleeding, a wound over the break or a possible hip or long bone fracture, such as the thigh. Do not go by car in these cases. For heavy bleeding, do the step about the wound now.",
+        "ru": "Сразу вызывайте скорую или отправляйтесь в приёмное отделение больницы, если боль сильная, конечность вывернута, искривлена, необычной формы или изменила цвет, повреждённое место онемело или покалывает, рана сильно кровоточит либо на повреждённой ноге есть серьёзная рана или порез. При сильном кровотечении, ране над переломом или возможном переломе в области тазобедренного сустава или длинной кости, например бедренной, вызывайте скорую. В этих случаях не везите на машине. При сильном кровотечении сразу выполните шаг о ране."
       },
       "support": [
         {
@@ -187,8 +264,8 @@
     },
     {
       "text": {
-        "en": "The injured person must keep as still as possible and must not eat or drink: surgery may be needed. Never push a bone back into place.",
-        "ru": "Пострадавший должен двигаться как можно меньше, ему нельзя есть и пить: может понадобиться операция. Никогда не вправляйте кость."
+        "en": "The injured person must keep as still as possible and must not eat or drink: surgery may be needed. Never push a bone back into place. Support above and below the injury. Watch for shock.",
+        "ru": "Пострадавший должен двигаться как можно меньше, ему нельзя есть и пить: может понадобиться операция. Никогда не вправляйте кость. Поддерживайте выше и ниже травмы. Следите за признаками шока."
       },
       "support": [
         {
@@ -206,13 +283,17 @@
         {
           "source": "sjabone",
           "passage": "What to do"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Support and monitor"
         }
       ]
     },
     {
       "text": {
-        "en": "Cover a wound with a clean cloth. If a bone comes through the skin or the break may be under the wound, press only around the wound, never on the bone or the break. Otherwise press on the wound to stop bleeding. Bandage it. Every {check} minutes, check that the bandage is not too tight: the hand or foot must not feel cold or change colour.",
-        "ru": "Накройте рану чистой тканью. Если кость вышла наружу или перелом может быть под раной, нажимайте только вокруг раны, но не на кость и не на место перелома. Иначе прижмите рану, чтобы остановить кровь. Забинтуйте. Каждые {check} минут проверяйте, не тугая ли повязка: кисть или стопа не должна холодеть и менять цвет."
+        "en": "If an object is stuck, leave it in place. Press on either side only. Do not press on a stuck object. If the hand or foot becomes cold or changes colour, call an ambulance immediately. Cover a wound with a clean cloth. If a bone comes through the skin or the break may be under the wound, press only around the wound, never on the bone or the break. Otherwise press on the wound to stop bleeding. Bandage it. Every {check} minutes, check that the bandage is not too tight: the hand or foot must not feel cold or change colour.",
+        "ru": "Застрявший предмет не вынимайте. Прижимайте только по обе стороны от него. Не давите на застрявший предмет. Если кисть или стопа холодеет или меняет цвет, срочно вызывайте скорую. Накройте рану чистой тканью. Если кость вышла наружу или перелом может быть под раной, нажимайте только вокруг раны, но не на кость и не на место перелома. Иначе прижмите рану, чтобы остановить кровь. Забинтуйте. Каждые {check} минут проверяйте, не тугая ли повязка: кисть или стопа не должна холодеть и менять цвет."
       },
       "support": [
         {
@@ -230,6 +311,21 @@
         {
           "source": "fracture",
           "passage": "What should I do while waiting for the ambulance?"
+        },
+        {
+          "source": "cut",
+          "passage": "Object in wound"
+        }
+      ],
+      "links": [
+        {
+          "guide": "embedded-object",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Object stuck in a wound",
+            "ru": "Предмет застрял в ране"
+          }
         }
       ]
     },

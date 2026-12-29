@@ -1,5 +1,5 @@
 {
-  "content": "442d438b56597008",
+  "content": "106d01265f10a01c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -794,13 +794,37 @@
           "resolution": "No change, the card already covers this. The step before names the signs and says that gasps are not normal breathing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "20599fa63fcb5291",
+      "findings": [
+        {
+          "text": "Step 15: The 110 bpm compression rhythm remains available during rescue breathing alone. Remove it from this branch to prevent confusion with the breathing rate. RCUK specifies 100–120/min for compressions.",
+          "resolution": "Removed the rhythm from the breaths-only step."
+        },
+        {
+          "text": "Step 15: After returning from seeking help, the instruction to resume CPR for absent response and abnormal breathing overlooks persistent definite signs of life. Preserve the NHS rescue-breathing-only branch while those signs remain.",
+          "resolution": "Preserved breaths alone for clear signs of life on reassessment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "ea1b6f55c5235323",
+      "findings": [
+        {
+          "text": "Step 12: Warn that AED pads must not touch, as RCUK states contact can cause charge arcing.",
+          "resolution": "Added the pad separation rule."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "442d438b56597008"
-  }
+  "decision": null
 }

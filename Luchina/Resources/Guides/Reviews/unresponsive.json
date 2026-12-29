@@ -1,0 +1,48 @@
+{
+  "content": "92f2cefd58a270de",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b432e3979b57a252",
+      "findings": [
+        {
+          "text": "Step 1: The optional bleeding link is the only mention of severe bleeding. Explicitly check for life-threatening bleeding and apply immediate direct pressure before airway management, as required by RCUK and St John Ambulance.",
+          "resolution": "Added immediate bleeding control and exceptions."
+        },
+        {
+          "text": "Step 2: The child CPR link jumps to rescue breaths without first instructing the rescuer to turn the child onto the back. NHS child CPR specifies this before opening the airway.",
+          "resolution": "Added the turn before airway assessment."
+        },
+        {
+          "text": "Step 2 RU: 'Редкие вздохи' describes infrequent breaths but omits the gasping quality in English. Explicitly identify agonal gasps as abnormal, as required by RCUK.",
+          "resolution": "Specified agonal gasps in Russian."
+        },
+        {
+          "text": "Step 3: Supporting an infant in the arms omits the downward head position needed to reduce inhalation of vomit. St John Ambulance specifies cradling with the head tilted downwards.",
+          "resolution": "Specified head support below the body."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b1e506566d5cd94f",
+      "findings": [
+        {
+          "text": "Step 2: Explicitly identify panting as abnormal to prevent missed cardiac arrest, as required by RCUK 2025.",
+          "resolution": "Named panting as abnormal breathing."
+        },
+        {
+          "text": "Step 2: The CPR links bypass emergency instructions for lone rescuers without phone access, including RCUK's requirement to seek help after one minute of paediatric CPR.",
+          "resolution": "Added instructions for a lone rescuer before the CPR links."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

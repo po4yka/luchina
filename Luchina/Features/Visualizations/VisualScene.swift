@@ -717,6 +717,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         #endif
     }
 
+    #if DEBUG
+    static func reviewScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
+        guard guide.medical, let code = guide.bundledContent,
+              let current = library.guides.first(where: { $0.id == guide.id && $0.version == guide.version }),
+              current.bundledContent == code else { return nil }
+        return allCases.first { scene in
+            guard let source = studySources[scene.id] else { return false }
+            return source.step == step + 1 && source.matches(current)
+        }
+    }
+    #endif
+
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
         guard let current = library.guides.first(where: { $0.id == guide.id }),

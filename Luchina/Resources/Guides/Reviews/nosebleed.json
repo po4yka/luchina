@@ -1,5 +1,5 @@
 {
-  "content": "be45da7dcb797a56",
+  "content": "c36a4ceae13bd4af",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -91,6 +91,27 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "14d952cefe5c6a41",
+      "findings": [
+        {
+          "text": "Steps 1–3: The timer starts at pinching and can delay emergency care when bleeding began earlier. NHS measures the emergency threshold from the start of the nosebleed. Check elapsed bleeding time before starting the timer.",
+          "resolution": "Start from the onset of bleeding and do not wait in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c36a4ceae13bd4af",
+      "findings": []
     }
   ],
   "decision": null

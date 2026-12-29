@@ -1,5 +1,5 @@
 {
-  "content": "101afcf0362886aa",
+  "content": "7d658bc4fb37a3b7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -330,13 +330,41 @@
           "resolution": "No change, left out on purpose. Severe bleeding comes first in the source, and the next steps hold the breathing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7e33196541064f4d",
+      "findings": [
+        {
+          "text": "Step 1: Check scene safety before approaching or assessing responsiveness. RCUK places safety first.",
+          "resolution": "Scene safety now comes first."
+        },
+        {
+          "text": "Step 1: The instruction to open the severe-bleeding card provides no immediate action if the reviewed target is unavailable. State firm direct pressure for life-threatening bleeding, as required by RCUK.",
+          "resolution": "Added pressure and exceptions at first contact."
+        },
+        {
+          "text": "Step 10: Missing instruction for uncertain breathing or an unstable recovery position in a child. RCUK PBLS requires turning the child onto the back and reopening the airway with head tilt and chin lift.",
+          "resolution": "Added the paediatric airway check for an unstable position or uncertain breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "449c194c3989d42d",
+      "findings": [
+        {
+          "text": "Step 1: Open the airway before assessing breathing to avoid mistaking obstruction for respiratory arrest, as required by the St John primary survey.",
+          "resolution": "Added airway opening before checking breathing."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "101afcf0362886aa"
-  }
+  "decision": null
 }

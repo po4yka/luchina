@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "ant.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhsinsect": {
       "title": "Insect bites and stings",
@@ -61,6 +61,15 @@
       "published": "2026-12-10",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "allergy": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -98,13 +107,28 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the lips, mouth, throat or tongue suddenly swell, the person breathes very fast or struggles to breathe or swallow, the skin, lips or tongue turn blue, grey or pale, the person is very confused, sleepy or dizzy, faints and does not wake up, or a child is limp or does not respond as usual. Use the card “Severe allergic reaction”.",
-        "ru": "Звоните в экстренную службу, если внезапно отекли губы, рот, горло или язык, человек очень часто дышит, ему трудно дышать или глотать, кожа, губы или язык посинели, посерели или побледнели, он плохо понимает, что происходит, очень сонный или у него сильно кружится голова, он потерял сознание и не приходит в себя либо ребёнок обмяк или реагирует не как обычно. Действуйте по карточке «Тяжёлая аллергическая реакция»."
+        "en": "Call the emergency number if the lips, mouth, throat or tongue suddenly swell, the person breathes very fast or struggles to breathe or swallow, the skin, lips or tongue turn blue, grey or pale, the person is very confused, sleepy or dizzy, faints and does not wake up, or a child is limp or does not respond as usual. Use the card “Severe allergic reaction”. If anaphylaxis is suspected, use the person’s adrenaline auto-injector immediately if available.",
+        "ru": "Звоните в экстренную службу, если внезапно отекли губы, рот, горло или язык, человек очень часто дышит, ему трудно дышать или глотать, кожа, губы или язык посинели, посерели или побледнели, он плохо понимает, что происходит, очень сонный или у него сильно кружится голова, он потерял сознание и не приходит в себя либо ребёнок обмяк или реагирует не как обычно. Действуйте по карточке «Тяжёлая аллергическая реакция». При подозрении на анафилаксию сразу примените автоинъектор с адреналином пострадавшего, если он есть."
       },
       "support": [
         {
           "source": "nhsinsect",
           "passage": "Immediate action required: Call 999 if:"
+        },
+        {
+          "source": "allergy",
+          "passage": "Suspected anaphylaxis"
+        }
+      ],
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Severe allergic reaction",
+            "ru": "Тяжёлая аллергическая реакция"
+          }
         }
       ]
     },
@@ -146,8 +170,8 @@
     },
     {
       "text": {
-        "en": "Clean the bite with an antiseptic or with soap and water. If ticks can carry encephalitis where the bite happened, contact a doctor as soon as possible. Do not wait for signs: the protection after a bite is given only in the first days.",
-        "ru": "Обработайте место укуса антисептиком или промойте водой с мылом. Если там, где укусил клещ, клещи могут переносить энцефалит, обратитесь к врачу как можно скорее. Не ждите признаков: средство для защиты от болезни вводят только в первые дни."
+        "en": "Clean the bite and hands with soap and water. If tick-borne encephalitis is a local risk, contact a clinician immediately. Ask about local prevention options without waiting for symptoms. They differ by region. In Moscow seek medical care promptly after any attached tick.",
+        "ru": "Промойте место укуса и руки водой с мылом. Если в этой местности возможен клещевой энцефалит, сразу обратитесь к врачу. Не ждите симптомов, уточните доступную профилактику. Она различается по регионам. В Москве после любого присасывания клеща как можно скорее обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -194,8 +218,8 @@
     },
     {
       "text": {
-        "en": "These signs can be Lyme disease: tell the doctor about the bite, or that you were recently in a forest or grass. The rash usually appears {early} to {early-end} weeks after the bite, but it can appear up to {late} months after it. On brown or black skin it can look like a bruise.",
-        "ru": "Это может быть болезнь Лайма: скажите врачу об укусе или о том, что недавно были в лесу или в траве. Сыпь обычно появляется через {early}–{early-end} недели после укуса, но может появиться и позже: до {late} месяцев после укуса. На тёмной коже она может быть похожа на синяк."
+        "en": "Neurological symptoms require emergency help now. These signs can be Lyme disease: tell the doctor about the bite, or that you were recently in a forest or grass. The rash usually appears {early} to {early-end} weeks after the bite, but it can appear up to {late} months after it. On brown or black skin it can look like a bruise.",
+        "ru": "При неврологических нарушениях нужна экстренная помощь немедленно. Это может быть болезнь Лайма: скажите врачу об укусе или о том, что недавно были в лесу или в траве. Сыпь обычно появляется через {early}–{early-end} недели после укуса, но может появиться и позже: до {late} месяцев после укуса. На тёмной коже она может быть похожа на синяк."
       },
       "support": [
         {
@@ -209,6 +233,26 @@
         {
           "source": "nhslyme",
           "passage": "3 months"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "cdctbe",
+          "passage": "Severe symptoms can include:"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "weakness or loss of movement in part of the body, including the face drooping on 1 side"
+        },
+        {
+          "source": "nhsinsect",
+          "passage": "Immediate action required: Call 999"
         }
       ]
     },

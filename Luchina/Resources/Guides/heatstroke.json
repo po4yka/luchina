@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sun.max.trianglebadge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "nhsheat": {
       "title": "Heat exhaustion and heatstroke",
@@ -43,6 +43,15 @@
       "published": "2026-06-12",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -57,6 +66,12 @@
       "unit": "celsius",
       "source": "nhshot",
       "quote": "Electric fans can help if the temperature is below 35 degrees"
+    },
+    "cool": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "aid",
+      "quote": "continue cooling for 15 min"
     }
   },
   "title": {
@@ -74,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number at once if there is even one sign of heatstroke: confusion, unclear speech, poor coordination, a seizure, loss of consciousness, fast breathing or shortness of breath, a fast heartbeat, a very high temperature, or hot skin, dry or damp.",
-        "ru": "Сразу звоните в экстренную службу, если есть хотя бы один признак теплового удара: спутанное сознание, невнятная речь, нарушение координации, судорожный припадок, потеря сознания, частое дыхание или одышка, частое сердцебиение, очень высокая температура, горячая кожа, сухая или влажная."
+        "en": "Call the emergency number at once if there is even one sign of heatstroke: agitation, confusion, unclear speech, poor coordination, a seizure, loss of consciousness, fast breathing or shortness of breath, a fast heartbeat, a very high temperature, or hot skin, dry or damp.",
+        "ru": "Сразу звоните в экстренную службу, если есть хотя бы один признак теплового удара: возбуждение, спутанное сознание, невнятная речь, нарушение координации, судорожный припадок, потеря сознания, частое дыхание или одышка, частое сердцебиение, очень высокая температура, горячая кожа, сухая или влажная."
       },
       "support": [
         {
@@ -89,13 +104,17 @@
         {
           "source": "nwsheatill",
           "passage": "Heat Stroke"
+        },
+        {
+          "source": "aid",
+          "passage": "Heat stroke"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person is unconscious but breathes normally, use the card “Unconscious but breathing”. If they are unconscious and do not breathe normally, start CPR: use the card “CPR for an adult” or the card “CPR for a child or an infant”. Tell the emergency service.",
-        "ru": "Если человек без сознания, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он без сознания и не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Сообщите об этом экстренной службе."
+        "en": "Check response and breathing now. Gasping is not normal. If the person is unconscious but breathes normally, use the card “Unconscious but breathing”. If they are unconscious and do not breathe normally, start CPR: use the card “CPR for an adult” or the card “CPR for a child or an infant”. Tell the emergency service.",
+        "ru": "Сразу проверьте реакцию и дыхание. Редкие судорожные вздохи ненормальны. Если человек без сознания, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он без сознания и не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Сообщите об этом экстренной службе."
       },
       "support": [
         {
@@ -150,8 +169,8 @@
     },
     {
       "text": {
-        "en": "With signs of heatstroke, give nothing to drink. Wrap the person in a cool wet sheet or continue to cool them until help comes.",
-        "ru": "При признаках теплового удара не давайте пить. До приезда помощи оберните человека прохладной мокрой простынёй или продолжайте охлаждать."
+        "en": "With heatstroke give nothing to drink. Cool immediately. If core temperature cannot be measured, actively cool for {cool} minutes or until neurological symptoms resolve, whichever comes first. Follow the dispatcher and keep checking breathing.",
+        "ru": "При тепловом ударе не давайте пить. Сразу охлаждайте. Если внутреннюю температуру тела измерить нельзя, активно охлаждайте {cool} минут или до исчезновения неврологических симптомов, если они прошли раньше. Слушайте оператора, следите за дыханием."
       },
       "support": [
         {
@@ -161,13 +180,17 @@
         {
           "source": "nhsheat",
           "passage": "What to do while waiting for help with heatstroke"
+        },
+        {
+          "source": "aid",
+          "passage": "Heat stroke"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is no sign of heatstroke, but the person is weak, dizzy or thirsty, sweats a lot, or has a headache, nausea or cramps, this can be heat exhaustion. Give plenty of water to drink, in small sips. A sports drink is suitable too.",
-        "ru": "Если признаков теплового удара нет, но есть слабость, головокружение, головная боль, тошнота, спазмы мышц, сильный пот или жажда, это может быть перегрев. Давайте много воды маленькими глотками. Подойдёт и спортивный напиток."
+        "en": "If there is no sign of heatstroke, but the person is weak, dizzy or thirsty, sweats a lot, or has a headache, nausea or cramps, this can be heat exhaustion. Give water in small sips only if fully awake and able to swallow safely. A sports drink is suitable too.",
+        "ru": "Если признаков теплового удара нет, но есть слабость, головокружение, головная боль, тошнота, спазмы мышц, сильный пот или жажда, это может быть перегрев. Давайте воду маленькими глотками только в ясном сознании, если человек может безопасно глотать. Подойдёт и спортивный напиток."
       },
       "support": [
         {
@@ -203,7 +226,11 @@
           "passage": "Heat Exhaustion"
         }
       ],
-      "timer": "rest"
+      "timer": "rest",
+      "timerAction": {
+        "en": "Heat exhaustion only. Count from rest and cooling. Call immediately for vomiting or worsening, or if still unwell at the end.",
+        "ru": "Только при перегреве без теплового удара. Считайте от начала отдыха и охлаждения. При рвоте или ухудшении звоните сразу. Если к концу всё ещё плохо, вызывайте скорую."
+      }
     }
   ]
 }

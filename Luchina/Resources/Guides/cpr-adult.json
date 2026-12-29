@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "cpr-adult",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "heart.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -25,6 +25,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
     }
   },
   "values": {
@@ -79,6 +88,12 @@
       "unit": "count",
       "source": "abls",
       "quote": "unable to ventilate the chest after two attempts"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "assessment",
+      "quote": "Do this for 10 seconds."
     }
   },
   "title": {
@@ -96,8 +111,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you, the person and people nearby. Check whether the person responds.",
-        "ru": "Убедитесь, что вам, пострадавшему и людям рядом ничего не угрожает. Проверьте, реагирует ли человек."
+        "en": "Check for danger. Speak loudly and gently tap the shoulder. Does the person respond? If there is life-threatening bleeding, control it immediately.",
+        "ru": "Убедитесь, что вокруг безопасно. Громко окликните человека, осторожно коснитесь плеча. Есть реакция? При угрожающем жизни кровотечении сразу начните его останавливать."
       },
       "support": [
         {
@@ -107,18 +122,46 @@
         {
           "source": "abls",
           "passage": "Safety"
+        },
+        {
+          "source": "assessment",
+          "passage": "Response"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "severe-bleeding",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number at once and turn on the speaker. Check the breathing while you wait for an answer. If you are alone with no phone or signal, shout for help and check the breathing. If you think nobody will come, go and call as quickly as possible, then return to the person.",
-        "ru": "Если человек не реагирует, сразу звоните в экстренную службу по громкой связи. Пока ждёте ответа, проверьте дыхание. Если вы одни и нет телефона или связи, зовите на помощь и проверьте дыхание. Если думаете, что никто не придёт, как можно быстрее сходите вызвать её и вернитесь к человеку."
+        "en": "No response? Call emergency services now on speaker or have someone call. Send a helper for an AED. While the call connects, gently tilt the head and lift the chin. Look for chest movement, listen and feel for air on your cheek for no more than {check} seconds. Alone without a phone or signal? Shout for help and check breathing. If nobody is likely to come, go to call and return immediately. On return, reassess response and breathing.",
+        "ru": "Нет реакции? Сразу звоните в экстренную службу по громкой связи или поручите вызов помощнику. Попросите принести дефибриллятор. Пока идёт вызов, осторожно запрокиньте голову и приподнимите подбородок. Не дольше {check} секунд следите за движением груди, слушайте дыхание и ощущайте воздух щекой. Вы одни без телефона или связи? Крикните о помощи и проверьте дыхание. Если вряд ли кто-то придёт, отойдите для вызова и сразу вернитесь. Вернувшись, снова проверьте реакцию и дыхание."
       },
       "support": [
         {
           "source": "abls",
           "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
         }
       ]
     },
@@ -136,19 +179,49 @@
           "source": "aid",
           "passage": "Recovery position"
         }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Clearly normal breathing",
+            "ru": "Дышит явно нормально"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Put the person on the back. Do not move them from a bed to the floor; on a soft surface press deeper, so that the chest itself goes down far enough. If clothing hides the centre of the chest, move it. Put the heel of one hand there, on the lower half of the breastbone. Put your other hand on top and interlock the fingers. Keep your arms straight and your shoulders above the chest.",
-        "ru": "Положите человека на спину. С кровати на пол не перекладывайте; на мягком нажимайте глубже, чтобы опускалась сама грудь. Если одежда мешает, откройте середину груди. Положите туда основание ладони, на нижнюю половину грудины. Сверху положите вторую руку и сцепите пальцы. Держите руки прямыми, а плечи прямо над грудью."
+        "en": "Put the person on the back. Do not move them from a bed to the floor; on a soft surface press deeper only if necessary, so that the chest itself goes down far enough. If clothing hides the centre of the chest, move it. Put the heel of one hand there, on the lower half of the breastbone. Put your other hand on top and interlock the fingers. Keep your arms straight and your shoulders above the chest.",
+        "ru": "Положите человека на спину. С кровати на пол не перекладывайте; на мягком нажимайте глубже только при необходимости, чтобы опускалась сама грудь. Если одежда мешает, откройте середину груди. Положите туда основание ладони, на нижнюю половину грудины. Сверху положите вторую руку и сцепите пальцы. Держите руки прямыми, а плечи прямо над грудью."
       },
       "support": [
         {
           "source": "abls",
           "passage": "High-quality chest compressions"
         }
-      ]
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "AED is here",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ],
+      "illustration": {
+        "name": "FirstAidSternum",
+        "label": {
+          "en": "Front view. Place the heel of the hand on the lower half of the breastbone.",
+          "ru": "Вид спереди. Основание ладони на нижней половине грудины."
+        },
+        "sha256": "110c2957e5d31997a1049e7710c623de8a8508666ae7555a3669069c55000de2"
+      }
     },
     {
       "text": {
@@ -161,7 +234,18 @@
           "passage": "High-quality chest compressions"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "AED is here",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -178,7 +262,18 @@
           "passage": "Choking in an adult"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "AED is here",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -195,7 +290,18 @@
           "passage": "Choking in an adult"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "AED is here",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -212,8 +318,8 @@
     },
     {
       "text": {
-        "en": "Stick the defibrillator pads on the bare chest as the pictures show. If a bra is in the way, move or remove it. If you have a helper, the helper continues CPR while you attach the pads.",
-        "ru": "Наклейте электроды дефибриллятора на голую грудь, как показано на рисунке. Если мешает бюстгальтер, сдвиньте или снимите его. Если есть помощник, пусть он продолжает СЛР, пока вы клеите электроды."
+        "en": "Stick the defibrillator pads on the bare chest as shown on the pads or the AED. If a bra is in the way, move or remove it. If you have a helper, the helper continues CPR while you attach the pads.",
+        "ru": "Наклейте электроды дефибриллятора на голую грудь, по рисункам на электродах или приборе. Если мешает бюстгальтер, сдвиньте или снимите его. Если есть помощник, пусть он продолжает СЛР, пока вы клеите электроды."
       },
       "support": [
         {
@@ -241,8 +347,7 @@
           "source": "aid",
           "passage": "Cardiac arrest"
         }
-      ],
-      "rhythm": "rhythm"
+      ]
     },
     {
       "text": {

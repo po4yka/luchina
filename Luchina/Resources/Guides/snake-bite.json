@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "staroflife.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhssnake": {
       "title": "Snake bites",
@@ -24,6 +24,15 @@
       "region": "AU",
       "published": "2025-01-23",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -43,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move away from the snake and get the bitten person away from it. Do not try to catch it or kill it.",
-        "ru": "Отойдите от змеи и помогите отойти укушенному. Не пытайтесь поймать или убить её."
+        "en": "Keep clear of the snake. Call an ambulance immediately. Keep the person still and bring help to them. Do not catch or kill the snake. Follow local advice as techniques differ by region. Immobilise the bitten limb.",
+        "ru": "Держитесь подальше от змеи. Сразу вызывайте скорую к месту укуса. Пострадавшему нужно не двигаться. Не ловите и не убивайте змею. Следуйте местным указаниям, способы помощи различаются по регионам. Обездвижьте укушенную конечность."
       },
       "support": [
         {
@@ -75,8 +84,8 @@
     },
     {
       "text": {
-        "en": "The bitten person must stay calm and move as little as possible, above all the bitten part of the body. If able, the person lies on one side in the recovery position. Stay with the person until the ambulance arrives.",
-        "ru": "Укушенному нужно успокоиться и как можно меньше двигаться, особенно укушенной частью тела. Если может, пусть ляжет на бок в устойчивое положение. Оставайтесь с ним, пока не приедет скорая."
+        "en": "Check response and breathing. No response and no normal breathing? Start CPR immediately. If unresponsive but breathing normally, keep the airway open and use the recovery position unless injured. Stay with the person.",
+        "ru": "Проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Если нет реакции, но дыхание нормальное, обеспечьте свободное дыхание и при отсутствии травмы используйте безопасное положение. Оставайтесь рядом."
       },
       "support": [
         {
@@ -90,6 +99,39 @@
         {
           "source": "hdsnake",
           "passage": "Stay with the person until the ambulance arrives"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position and resuscitation"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unconscious but breathing",
+            "ru": "Без сознания, но дышит"
+          }
         }
       ]
     },
@@ -107,8 +149,8 @@
     },
     {
       "text": {
-        "en": "Do not cut the bite and do not suck the venom out. Do not use a tourniquet and do not tie anything tightly around the bitten part. Put on a bandage only if the emergency service tells you to.",
-        "ru": "Не разрезайте место укуса и не отсасывайте яд. Не накладывайте жгут и ничем туго не перетягивайте укушенную часть тела. Повязку накладывайте, только если так велит экстренная служба."
+        "en": "Never cut or suck the bite or use a tourniquet. In Australia do not wash the bite. In Australia use a pressure immobilisation bandage only on a bitten arm or leg. Follow the dispatcher. For a UK adder bite do not apply a pressure dressing or use heat or ice. Elsewhere follow local emergency instructions.",
+        "ru": "Не разрезайте место укуса, не отсасывайте яд и не накладывайте жгут. В Австралии не промывайте укус. В Австралии давящую иммобилизационную повязку накладывайте только на укушенную руку или ногу. Слушайте оператора. При укусе гадюки в Великобритании не накладывайте давящую повязку, не применяйте тепло или лёд. В других местах следуйте указаниям местной экстренной службы."
       },
       "support": [
         {
@@ -126,13 +168,17 @@
         {
           "source": "hdsnake",
           "passage": "Do not apply a tourniquet"
+        },
+        {
+          "source": "aid",
+          "passage": "Adder bites"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not take aspirin or ibuprofen: they can make bleeding worse. If breathing is difficult or the tongue or throat swells, use the card “Severe allergic reaction”. If the person does not respond, check the breathing. If it is not normal, use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
-        "ru": "Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если трудно дышать или отекли язык или горло, откройте карточку «Тяжёлая аллергическая реакция». Если человек не реагирует, проверьте дыхание. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
+        "en": "For suspected anaphylaxis, use the person’s adrenaline auto-injector immediately if available. Do not take aspirin or ibuprofen: they can make bleeding worse. If breathing is difficult or the tongue or throat swells, use the card “Severe allergic reaction”. If the person does not respond, check the breathing. If it is not normal, use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
+        "ru": "При подозрении на анафилаксию сразу примените автоинъектор с адреналином пострадавшего, если он есть. Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если трудно дышать или отекли язык или горло, откройте карточку «Тяжёлая аллергическая реакция». Если человек не реагирует, проверьте дыхание. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
       },
       "support": [
         {

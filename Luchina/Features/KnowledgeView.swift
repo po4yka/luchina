@@ -7,6 +7,15 @@ struct Guide: Identifiable {
         let text: String
         var speech: String?
         var illustration: (name: String, label: String)?
+        struct Destination {
+            let label: String
+            let id: String
+            let version: Int
+            let index: Int
+        }
+
+        var links: [Destination] = []
+        var timerAction: String?
         var timer: TimeInterval?
         var rhythm: Double?
     }
@@ -87,6 +96,10 @@ extension Guide {
             Step(text: guide.render(step.text, language),
                  speech: step.speech.map { guide.render($0, language) },
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
+                 links: (step.links ?? []).map {
+                     Step.Destination(label: guide.render($0.label, language), id: $0.guide, version: $0.version, index: $0.step - 1)
+                 },
+                 timerAction: step.timerAction.map { guide.render($0, language) },
                  timer: step.timer.flatMap(guide.seconds),
                  rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
         }
@@ -150,17 +163,29 @@ struct KnowledgeView: View {
                     .accessibilityIdentifier("guides.browse")
                 }
             }
+            if words.isEmpty, FirstAidSection.hasGuides(in: cards) {
+                NavigationLink(value: GuideBrowser.Page.collection(.health)) {
+                    Label(app.text("First aid", table: "GuideBrowser"), systemImage: "cross.case.fill")
+                        .font(.headline).fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guides.firstAid")
+            }
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
                 if cards.isEmpty {
                     // One row, because the next sections can have results.
-                    DetailLabel(title: app.text("No results"),
-                                detail: Guide.catalog(app).contains(where: \.medical)
-                                    ? app.text("Try another word.", table: "Guides")
-                                    : app.text("Try another word. This set has no medical instructions."),
-                                symbol: "magnifyingglass", color: .secondary)
+                    if cache.search(app, revision: revision).isUnavailableEmergency(words) {
+                        Label(app.text("No matching guide available", table: "GuideBrowser"), systemImage: "exclamationmark.triangle")
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        DetailLabel(title: app.text("No results"),
+                                    detail: Guide.catalog(app).contains(where: \.medical)
+                                        ? app.text("Try another word.", table: "Guides")
+                                        : app.text("Try another word. This set has no medical instructions."),
+                                    symbol: "magnifyingglass", color: .secondary)
+                    }
                 }
                 ForEach(cards) { GuideLink(guide: $0) }
             } header: {
@@ -190,6 +215,7 @@ struct KnowledgeView: View {
 struct EmergencyCall: View {
     /// The identity of the row without a number, for a scroll. The other rows have the number.
     static let noNumber = "call.none"
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.appLocale) private var app
     var body: some View {
         let contacts = app.resources.contacts
@@ -203,7 +229,7 @@ struct EmergencyCall: View {
                         Image(systemName: "phone.fill").foregroundStyle(.red)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(app.text("Call \(contact.number)")).font(.headline).foregroundStyle(Color.primary)
-                            Text("\(contact.service.title(app)) · \(app.regionName(app.region))")
+                            Text(textSize.isAccessibilitySize ? contact.service.title(app) : "\(contact.service.title(app)) · \(app.regionName(app.region))")
                                 .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
                         }
                         .fixedSize(horizontal: false, vertical: true)
@@ -247,9 +273,65 @@ private struct CallItem: View {
 /// The place of the reader in a guide. A call sends the app to the background, which rebuilds all screens.
 /// It keeps the content, because a signed update can change the guide while it is open.
 struct OpenGuide: Identifiable, Equatable {
-    let guide: Guide
+    struct Countdown: Equatable, Identifiable {
+        let id: String
+        let guide: String
+        let version: Int
+        let title: String
+        let action: String?
+        let length: TimeInterval
+        let end: Date
+    }
+
+    var guide: Guide
     var step = 0
-    var timers: [Int: Date] = [:]
+    var timers: [String: Countdown] = [:]
+    var history: [(Guide, Int)] = []
+    var position: String { "\(guide.id).\(guide.version).\(step)" }
+
+    var spokenInstruction: String {
+        let instruction = guide.steps[step].speech ?? guide.steps[step].text
+        return [step == 0 ? guide.scope : nil, instruction].compactMap { $0 }.joined(separator: " ")
+    }
+
+    mutating func follow(_ destination: Guide, step index: Int) {
+        guard destination.steps.indices.contains(index) else { return }
+        history.append((guide, step))
+        if history.count > 64 { history.removeFirst() }
+        guide = destination
+        step = index
+    }
+
+    mutating func back() {
+        if let previous = history.popLast() {
+            (guide, step) = previous
+        } else if step > 0 {
+            step -= 1
+        }
+    }
+
+    func destinations(in library: GuideLibrary, language: AppLanguage) -> [(label: String, guide: Guide, index: Int)] {
+        guard !guide.discreet, !library.suspended.contains(guide.id),
+              !library.withdrawals.contains(guide.id, guide.version) else { return [] }
+        let current = guide.steps[step]
+        var results: [(label: String, guide: Guide, index: Int)] = []
+        for link in current.links {
+            guard let document = library.guides.first(where: { $0.id == link.id && $0.version == link.version }),
+                  document.steps.indices.contains(link.index), document.discreet != true else { continue }
+            results.append((link.label, Guide(document, language), link.index))
+        }
+        // Older cards name the target instead of storing a structured shortcut.
+        if current.text.contains("«") || current.text.contains("“") {
+            for document in library.guides where document.id != guide.id && document.discreet != true {
+                guard let name = document.title[language.rawValue],
+                      current.text.contains("«\(name)»") || current.text.contains("“\(name)”"),
+                      !results.contains(where: { $0.guide.id == document.id }) else { continue }
+                results.append((name, Guide(document, language), 0))
+            }
+        }
+        return results
+    }
+
     var id: String { guide.id }
 
     static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
@@ -273,10 +355,20 @@ struct GuideView: View {
     @State private var asksToRead = false
     @AccessibilityFocusState private var reading: Bool
     private var guide: Guide { place.guide }
+    @State private var showTimer = false
+    private var activeTimers: [OpenGuide.Countdown] {
+        let library = GuideLibrary.bundled
+        return place.timers.values.filter {
+            !library.withdrawals.contains($0.guide, $0.version) && !library.suspended.contains($0.guide)
+        }.sorted { $0.end < $1.end }
+    }
+    private var activeCountdown: OpenGuide.Countdown? { activeTimers.first }
+
     private var step: Int { place.step }
     private var isWithdrawn: Bool {
         _ = PackageStore.shared.guideRevision
-        return GuideLibrary.bundled.withdrawals.contains(guide.id, guide.version)
+        let library = GuideLibrary.bundled
+        return library.suspended.contains(guide.id) || library.withdrawals.contains(guide.id, guide.version)
     }
 
     init(guide: Guide) { self.init(place: OpenGuide(guide: guide)) }
@@ -303,16 +395,38 @@ struct GuideView: View {
                 }
                 if guide.discreet { quickClose.padding(.horizontal).padding(.vertical, 8) }
             } else {
+                if let countdown = activeCountdown {
+                    Button {
+                        showTimer = true
+                    } label: {
+                        CountdownLabel(countdown: countdown)
+                    }
+                    .accessibilityIdentifier("guide.countdown")
+                    .sheet(isPresented: $showTimer) {
+                        List {
+                            ForEach(activeTimers) { timer in
+                                Section(timer.title) {
+                                    CountdownLabel(countdown: timer)
+                                    if let action = timer.action { Text(action) }
+                                    Button(app.text("Stop the timer", table: "Guides")) {
+                                        place.timers[timer.id] = nil
+                                        if activeTimers.isEmpty { showTimer = false }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 instructions
                 stepControls
             }
         }
-        .id(step)
+        .id(place.position)
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn ? guide.title : app.text("Step \(step + 1) of \(guide.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
-        .onChange(of: step) {
+        .onChange(of: place.position) {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
@@ -360,7 +474,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = place.spokenInstruction
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -386,12 +500,14 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    if step == 0 {
+                        scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true)
+                    }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(place.spokenInstruction)"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
@@ -402,7 +518,18 @@ struct GuideView: View {
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
-                    StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
+                    StepTimer(length: length, place: $place)
+                }
+                let links = place.destinations(in: .bundled, language: app.guides.language)
+                ForEach(links.indices, id: \.self) { index in
+                    let link = links[index]
+                    Button {
+                        place.follow(link.guide, step: link.index)
+                    } label: {
+                        Label(link.label, systemImage: "arrow.turn.down.right")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.jump.\(link.guide.id).\(link.index + 1)")
                 }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                     if guide.discreet { asksToRead = true } else { readAloud() }
@@ -418,6 +545,12 @@ struct GuideView: View {
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
                 }
+                #if DEBUG
+                if let study = VisualScene.reviewScene(for: guide, step: step, in: .bundled) {
+                    PreviewNotice(firstAid: study.firstAidStudy)
+                    VisualizationDisclosure(scene: study, guideLanguage: true)
+                }
+                #endif
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     if guide.medical {
@@ -464,14 +597,15 @@ struct GuideView: View {
             layout {
                 if guide.discreet { quickClose }
                 HStack {
-                    if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
+                    if step > 0 || !place.history.isEmpty {
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.back() }
                             .labelStyle(.iconOnly).buttonStyle(.glass)
                             .accessibilityLabel(app.text("Previous step"))
+                            .accessibilityIdentifier("guide.back")
                     }
                     Spacer()
                     Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                        if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
+                        if step == guide.steps.count - 1 { dismiss() } else { place.follow(guide, step: step + 1) }
                     }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                 }
             }
@@ -482,29 +616,60 @@ struct GuideView: View {
 }
 
 /// Counts down by the clock, so the time stays correct if the screen turns off or the user makes a call.
+private struct CountdownLabel: View {
+    @Environment(\.appLocale) private var app
+    let countdown: OpenGuide.Countdown
+
+    var body: some View {
+        TimelineView(.explicit([.now, countdown.end])) { tick in
+            HStack {
+                Image(systemName: "timer")
+                if tick.date < countdown.end {
+                    Text(timerInterval: countdown.end.addingTimeInterval(-countdown.length) ... countdown.end)
+                        .monospacedDigit().fixedSize()
+                } else {
+                    Text(app.text("Time is up", table: "Guides")).bold()
+                        .onAppear {
+                            let message = countdown.action ?? app.text("Time is up", table: "Guides")
+                            AccessibilityNotification.Announcement(message).post()
+                        }
+                }
+            }
+            .frame(minHeight: 44)
+        }
+        .accessibilityHint(countdown.action ?? countdown.title)
+    }
+}
+
 private struct StepTimer: View {
     @Environment(\.appLocale) private var app
     let length: TimeInterval
-    @Binding var end: Date?
+    @Binding var place: OpenGuide
+    @State private var elapsed = 0
 
     var body: some View {
+        let id = place.position
+        let action = place.guide.steps[place.step].timerAction
         VStack(alignment: .leading, spacing: 8) {
-            if let end {
-                TimelineView(.explicit([.now, end])) { tick in
-                    if tick.date < end {
-                        Text(timerInterval: end.addingTimeInterval(-length) ... end).font(.largeTitle).monospacedDigit()
-                    } else {
-                        Label(app.text("Time is up", table: "Guides"), systemImage: "bell.fill").font(.title2.bold())
-                            .onAppear { AccessibilityNotification.Announcement(app.text("Time is up", table: "Guides")).post() }
-                    }
+            if let action { Text(action) }
+            if action != nil, place.timers[id] == nil {
+                Stepper(value: $elapsed, in: 0 ... Int(length), step: length >= 60 ? 60 : 1) {
+                    Text(app.text("Elapsed time", table: "GuideBrowser"))
+                    Text(Duration.seconds(elapsed).formatted(.time(pattern: .minuteSecond))).monospacedDigit()
                 }
-                Text(app.text("The timer has no sound.", table: "Guides")).font(.subheadline).foregroundStyle(.secondary)
             }
+            Text(app.text("The timer has no sound.", table: "Guides")).font(.subheadline).foregroundStyle(.secondary)
             Button {
-                end = end == nil ? Date(timeIntervalSinceNow: length) : nil
+                if place.timers[id] != nil {
+                    place.timers[id] = nil
+                    elapsed = 0
+                } else {
+                    place.timers[id] = OpenGuide.Countdown(id: id, guide: place.id, version: place.guide.version,
+                        title: place.guide.title, action: action, length: length, end: .now.addingTimeInterval(length - Double(elapsed)))
+                }
             } label: {
-                Label(end == nil ? app.text("Start the timer · \(Duration.seconds(length).formatted(.time(pattern: .minuteSecond)))", table: "Guides")
-                    : app.text("Stop the timer", table: "Guides"), systemImage: end == nil ? "timer" : "stop.fill")
+                Label(place.timers[id] == nil ? app.text("Start the timer · \(Duration.seconds(length - Double(elapsed)).formatted(.time(pattern: .minuteSecond)))", table: "Guides")
+                    : app.text("Stop the timer", table: "Guides"), systemImage: place.timers[id] == nil ? "timer" : "stop.fill")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.bordered)

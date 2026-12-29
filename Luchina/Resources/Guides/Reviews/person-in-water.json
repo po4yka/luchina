@@ -1,5 +1,5 @@
 {
-  "content": "3e1e6496cba82c71",
+  "content": "5d8cfc1d0f47ec30",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -461,6 +461,36 @@
         {
           "text": "Step 7, both, 8 medium, 5 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb29d9954bf56970",
+      "findings": [
+        {
+          "text": "Step 2 EN: 'Then shout for help or swim to safety' can direct the rescuer to swim. Explicitly tell the person in the water to do this, as the Russian text and Cheshire guidance do.",
+          "resolution": "Directed the instruction to the casualty."
+        },
+        {
+          "text": "Step 5: Directing a lay rescuer to lift the person out immediately whenever help is distant or the person is unresponsive overrides Cheshire's instruction to await assistance before lifting. RCUK's rapid retrieval instructions address trained rescuers. Remove the unsupported exception for lay rescuers.",
+          "resolution": "Removed the solo lift exception. Request help from shore."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6349c79a68109b25",
+      "findings": [
+        {
+          "text": "Step 6: Explain how to open the airway before the five rescue breaths because both CPR links bypass airway preparation, which RCUK requires for effective ventilation.",
+          "resolution": "Added airway opening before rescue breaths."
         }
       ]
     }

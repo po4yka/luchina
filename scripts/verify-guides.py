@@ -15,7 +15,7 @@ INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
-         "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+         "day", "week", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -37,13 +37,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
-def interface(resources=RESOURCES, table="Guides"):
+def interface(resources=RESOURCES, table="Guides", keys=None):
     """Return the text around the steps in the same order as GuideReview.interface in the app."""
     strings = load(resources / f"{table}.xcstrings")["strings"]
     lines = []
     for language in INTERFACE_LANGUAGES:
         lines.append(language)
-        for key in sorted(strings):
+        for key in sorted(strings if keys is None else keys):
             lines += [key, strings[key]["localizations"][language]["stringUnit"]["value"]]
     return "\n".join(lines).encode()
 
@@ -55,8 +55,11 @@ def digest(data, around):
 
 def content(data, resources=RESOURCES):
     """Only a discreet guide shows the text of the second catalog, so a change there does not affect the other guides."""
-    discreet = interface(resources, "DiscreetGuides") if json.loads(data).get("discreet") else b""
-    return digest(data, interface(resources) + discreet)
+    guide = json.loads(data)
+    discreet = interface(resources, "DiscreetGuides") if guide.get("discreet") else b""
+    timed = any("timerAction" in step for step in guide.get("steps", []))
+    clock = interface(resources, "GuideBrowser", ["Elapsed time"]) if timed else b""
+    return digest(data, interface(resources) + discreet + clock)
 
 
 def check_text(guide, text, used):
@@ -116,9 +119,29 @@ def check_review(review, guide, code):
     return True
 
 
+def suspended_references(guides, active, withdrawn_ids):
+    """Keep owner decisions. Hide mandatory references while a withdrawn guide has no replacement."""
+    missing = withdrawn_ids - active
+    suspended = set()
+    while missing:
+        titles = [(lang, f"«{title}»" if lang == "ru" else f"“{title}”")
+                  for key in missing if key in guides for lang, title in guides[key]["title"].items()]
+        missing = {name for name in active - suspended
+                   if any(title in text.get(lang, "") for lang, title in titles
+                          for text in [guides[name]["scope"] or {}] + [s["text"] for s in guides[name]["steps"]])}
+        suspended |= missing
+    return suspended
+
+
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
     for guide in guides.values():
+        for index, step in enumerate(guide["steps"], 1):
+            for link in step.get("links", []):
+                target = guides.get(link["guide"])
+                require(target and target["version"] == link["version"] and link["step"] <= len(target["steps"])
+                        and (link["guide"], link["step"]) != (guide["id"], index),
+                        f"{guide['id']}/{index} has a missing, stale or circular destination {link}")
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
@@ -154,10 +177,19 @@ def check_guide(guide, stem, resources=RESOURCES):
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
     for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "timerAction", "rhythm", "links"}, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
+        if "timerAction" in step:
+            require("timer" in step, f"{name} has an action without a timer")
+            check_text(guide, step["timerAction"], used)
+        for link in step.get("links", []):
+            require(set(link) == {"guide", "step", "version", "label"}
+                    and isinstance(link["guide"], str) and link["guide"]
+                    and all(type(link[key]) is int and link[key] > 0 for key in ("step", "version")),
+                    f"{name} has an invalid link")
+            check_text(guide, link["label"], used)
         support = step.get("support", [])
         require(support or not guide["medical"], f"{name} has a step without a source passage")
         for item in support:
@@ -207,7 +239,13 @@ def main():
             state = "approved" if name in approved else "hidden, no approval by the owner"
         print(f"{name} version {guide['version']}, content {code}: {state}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, approved - withdrawn)
+    active = (approved | APP_GUIDES) - withdrawn
+    replacements = {entry["id"] for entry in withdrawals["withdrawn"] if entry["id"] in guides
+                    and min(entry["versions"]) < guides[entry["id"]]["version"]}
+    suspended = suspended_references(guides, active, replacements)
+    for name in sorted(suspended):
+        print(f"{name}: suspended until a withdrawn reference has an approved replacement")
+    check_references(guides, active - suspended)
 
 
 if __name__ == "__main__":

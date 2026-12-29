@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "stroller.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "pls": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -62,8 +62,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect choking if the infant cannot cry aloud, particularly while feeding or playing. Call the emergency number at once or have somebody call. Turn on the speaker, keep helping and do not leave the infant.",
-        "ru": "Подозревайте, что младенец подавился, если он не может громко плакать, особенно во время кормления или игры. Сразу звоните в экстренную службу или попросите позвонить. Включите громкую связь, продолжайте помогать и не оставляйте младенца одного."
+        "en": "Suspect choking if the infant cannot cry aloud, particularly while feeding or playing. Call the emergency number at once or have somebody call. Turn on the speaker, keep helping and do not leave the infant. Never sweep blindly with a finger.",
+        "ru": "Подозревайте, что младенец подавился, если он не может громко плакать, особенно во время кормления или игры. Сразу звоните в экстренную службу или попросите позвонить. Включите громкую связь, продолжайте помогать и не оставляйте младенца одного. Не ищите предмет пальцем вслепую."
       },
       "support": [
         {
@@ -73,6 +73,25 @@
         {
           "source": "pls",
           "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "How to give back blows, chest thrusts and abdominal thrusts"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Infant stopped responding",
+            "ru": "Младенец перестал реагировать"
+          }
         }
       ]
     },
@@ -90,6 +109,17 @@
           "source": "nhs",
           "passage": "Tips on helping a choking child"
         }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Infant stopped responding",
+            "ru": "Младенец перестал реагировать"
+          }
+        }
       ]
     },
     {
@@ -106,12 +136,23 @@
           "source": "nhs",
           "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Infant stopped responding",
+            "ru": "Младенец перестал реагировать"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If blows do not help and the infant is still conscious, lay the infant face up on your knees. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} sharp thrusts. Check after each; stop if the object is out or the infant coughs well, cries or breathes loudly.",
-        "ru": "Если удары не помогли, а младенец в сознании, положите его к себе на колени лицом вверх. Обхватите грудную клетку и поставьте большие пальцы на нижнюю половину грудины. Резко надавите до {thrusts} раз. После каждого толчка проверяйте. Остановитесь, если предмет вышел или младенец хорошо кашляет, плачет или громко дышит."
+        "en": "If blows do not help and the infant is still conscious, lay the infant face up along your thighs with feet nearest you and the head lower than the feet. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} sharp thrusts. Check after each; stop if the object is out or the infant coughs well, cries or breathes loudly.",
+        "ru": "Если удары не помогли, а младенец в сознании, положите его вдоль бёдер лицом вверх, ногами к себе, голова ниже ног. Обхватите грудную клетку и поставьте большие пальцы на нижнюю половину грудины. Резко надавите до {thrusts} раз. После каждого толчка проверяйте. Остановитесь, если предмет вышел или младенец хорошо кашляет, плачет или громко дышит."
       },
       "support": [
         {
@@ -126,12 +167,23 @@
           "source": "nhs",
           "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Infant stopped responding",
+            "ru": "Младенец перестал реагировать"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the airway is clear. Do not give abdominal thrusts to an infant. Do not search the mouth blindly with a finger: remove the object with one movement, only if you clearly see it and can grasp it easily.",
-        "ru": "Пока младенец в сознании, чередуйте до {blows} ударов по спине и до {thrusts} толчков в грудь, пока дыхательные пути не освободятся. Младенцу нельзя толкать в живот. Не ищите предмет во рту пальцем вслепую. Уберите его одним движением, только если хорошо видите и легко можете захватить."
+        "en": "Stop as soon as effective coughing, loud breathing or crying returns. While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the airway is clear. Do not give abdominal thrusts to an infant. Do not search the mouth blindly with a finger: remove the object with one movement, only if you clearly see it and can grasp it easily.",
+        "ru": "Остановитесь, как только младенец начнёт хорошо кашлять, громко дышать или плакать. Пока младенец в сознании, чередуйте до {blows} ударов по спине и до {thrusts} толчков в грудь, пока дыхательные пути не освободятся. Младенцу нельзя толкать в живот. Не ищите предмет во рту пальцем вслепую. Уберите его одним движением, только если хорошо видите и легко можете захватить."
       },
       "support": [
         {
@@ -142,12 +194,23 @@
           "source": "nhs",
           "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Infant stopped responding",
+            "ru": "Младенец перестал реагировать"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If the infant is or becomes unconscious, shout for help, call with the speaker on if nobody has called yet, and lay the infant on a firm, flat surface. Remove an object from the mouth only if you clearly see it and can grasp it easily. Keep the head level and lift the chin. Then open the card “CPR for a child or an infant” and start there with the rescue breaths.",
-        "ru": "Если младенец без сознания, зовите на помощь, позвоните по громкой связи, если ещё не звонили, и положите его на твёрдую ровную поверхность. Уберите предмет изо рта, только если хорошо видите и легко достанете. Держите голову ровно, приподнимите подбородок. Откройте карточку «СЛР ребёнку или младенцу» и начните там с искусственных вдохов."
+        "en": "Only one attempt to remove a clearly visible object. Never sweep blindly. If the infant is or becomes unconscious, shout for help, call with the speaker on if nobody has called yet, and lay the infant on a firm, flat surface. Remove an object from the mouth only if you clearly see it and can grasp it easily. Keep the head level and lift the chin. Then open the card “CPR for a child or an infant” and start there with the rescue breaths.",
+        "ru": "Только одна попытка убрать хорошо видимый предмет. Не ищите вслепую. Если младенец без сознания, зовите на помощь, позвоните по громкой связи, если ещё не звонили, и положите его на твёрдую ровную поверхность. Уберите предмет изо рта, только если хорошо видите и легко достанете. Держите голову ровно, приподнимите подбородок. Откройте карточку «СЛР ребёнку или младенцу» и начните там с искусственных вдохов."
       },
       "support": [
         {
@@ -157,6 +220,17 @@
         {
           "source": "nhs",
           "passage": "Unconscious child with choking"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
         }
       ]
     },

@@ -49,7 +49,7 @@ final class SearchFlowTests: XCTestCase {
             ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
         ]
         for (locale, title) in languages {
-            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             let health = any("browse.group.health")
@@ -60,8 +60,52 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
-    func testBrowseGuidesWithLockedPlan() {
+    func testFirstAidBranches() {
+        launch("ru-GE", ["-showHiddenGuides"])
+        app.openTab(4)
+        tap(any("guides.firstAid"))
+        capture("First aid")
+        tap(any("guide.recovery-position"))
+        tap(any("guide.next"))
+        tap(any("guide.next"))
+        tap(any("guide.jump.recovery-position.8"))
+        XCTAssertTrue(any("guide.instruction").label.contains("8"))
+        tap(any("guide.back"))
+        XCTAssertTrue(any("guide.instruction").label.contains("3"))
+        tap(any("guide.back"))
+        tap(any("guide.jump.cpr-child.1"))
+        XCTAssertTrue(any("guide.instruction").label.contains("младен"))
+        capture("Child CPR")
+    }
+
+    func testFirstAidInAllLanguages() {
+        for locale in ["en-001", "ru-GE", "ru-KZ", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.firstAid"))
+            XCTAssertTrue(app.reach(any("guide.cpr-adult")), locale)
+            capture("First aid \(locale)")
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.next").appears(), locale)
+            capture("CPR \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testPublicGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guide.emergency-call"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(any("guides.browse"))
+        tap(any("browse.group.evacuation"))
+        tap(any("guide.meeting-point"))
+        XCTAssertTrue(any("guide.next").appears())
+    }
+
+    func testBrowseGuidesWithLockedPlan() {
+        launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
         tap(any("guides.browse"))
         capture("Topics")

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "waveform.path.ecg",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "heart": {
       "title": "Heart attack",
@@ -42,8 +42,8 @@
     "ru": "Боль в груди или инфаркт"
   },
   "scope": {
-    "en": "For chest pain or other signs that can be a heart attack.",
-    "ru": "Когда болит в груди или есть другие признаки, которые могут указывать на инфаркт."
+    "en": "For suspected heart attack in an adult. Symptoms can build gradually or come and go.",
+    "ru": "При подозрении на инфаркт у взрослого. Симптомы могут нарастать постепенно или то проходить, то возвращаться."
   },
   "terms": {
     "en": "heart attack chest pain pressure squeezing angina arm jaw infarction aspirin nausea breathless indigestion",
@@ -52,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number at once for any chest pain that can come from the heart, and also if a heart attack is possible without strong pain. The pain can squeeze, press or spread to the arm, neck or jaw. There can be nausea, sweating, breathlessness, dizziness, burning or fullness like indigestion, unusual tiredness, or a fast, slow or irregular heartbeat. Turn on the speaker.",
-        "ru": "Сразу звоните в экстренную службу при любой боли в груди, похожей на сердечную, и если возможен инфаркт без сильной боли. Боль может сжимать, давить, отдавать в руку, шею, челюсть. Бывают тошнота, пот, одышка, головокружение, жжение или вздутие, как при несварении, необычная усталость, частый, редкий, неровный пульс. Включите громкую связь."
+        "en": "Call an ambulance immediately for sudden chest pain, pressure or tightness, or a possible heart attack even without severe pain. Use speakerphone. Pain may spread to the arms, neck or jaw. Look for sweating, nausea, shortness of breath, dizziness, unusual fatigue, indigestion or a change in heartbeat. Help the person rest comfortably. Do not delay the call for medicines.",
+        "ru": "При внезапной боли, давлении или сжатии в груди и при подозрении на инфаркт даже без сильной боли сразу вызывайте скорую. Включите громкую связь. Боль может отдавать в руки, шею или челюсть. Возможны пот, тошнота, одышка, головокружение, необычная усталость, несварение или перебои в работе сердца. Помогите принять удобное положение и отдыхать. Не откладывайте вызов ради лекарств."
       },
       "support": [
         {
@@ -79,6 +79,18 @@
         {
           "source": "nhlbi",
           "passage": "Heart Attack Symptoms"
+        },
+        {
+          "source": "heart",
+          "passage": "While you're waiting for medical help"
+        },
+        {
+          "source": "heart",
+          "passage": "Call 999 if: Information"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Chest pain"
         }
       ]
     },
@@ -116,8 +128,8 @@
     },
     {
       "text": {
-        "en": "Do not give aspirin to a person with an aspirin allergy. Otherwise, if there is aspirin, ask the operator how much. Help a conscious adult with this pain take it themselves, as soon as possible, while you wait for the ambulance. A chewable or dissolvable tablet is best.",
-        "ru": "При аллергии на аспирин не давайте его. Если аллергии нет и аспирин есть, спросите у оператора, сколько принять. Пока ждёте скорую, помогите взрослому с такой болью самому поскорее принять аспирин (только в сознании). Лучше жевательный или растворимый."
+        "en": "Do not give aspirin if allergic or if the person is not fully alert. Ask the dispatcher whether to take it and how much. Only if instructed, help an alert adult with suspected heart-related chest pain take their own aspirin.",
+        "ru": "При аллергии на аспирин или нарушении сознания не давайте его. Спросите оператора, можно ли принять аспирин и сколько. Только по его указанию помогите взрослому в ясном сознании с возможной сердечной болью в груди самому принять аспирин."
       },
       "support": [
         {
@@ -156,8 +168,8 @@
     },
     {
       "text": {
-        "en": "If the person has angina, help the person use their own nitroglycerin spray or tablets as prescribed.",
-        "ru": "Если у человека стенокардия, помогите ему принять свой нитроглицерин (спрей или таблетки), как назначил врач."
+        "en": "For known angina, help the person use their own prescribed nitroglycerin for an attack as directed.",
+        "ru": "При установленной стенокардии помогите человеку применить свой нитроглицерин для снятия приступа по назначению врача."
       },
       "support": [
         {

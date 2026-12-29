@@ -174,7 +174,7 @@ private struct MainTabs: View {
             if Vault.usesTestStore { return }
             #endif
             guard let plan = session.household else {
-                if mode != .blackout { InventoryReminders.endOutage() }
+                if mode != .blackout { await InventoryReminders.endOutage() }
                 return
             }
             do {

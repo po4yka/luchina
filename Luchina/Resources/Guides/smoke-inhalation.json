@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "smoke-inhalation",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fire": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Breathed in smoke",
+    "ru": "Надышался дымом"
+  },
+  "scope": {
+    "en": "After exposure to smoke or fumes, even if there is no visible burn.",
+    "ru": "После вдыхания дыма или паров, даже без видимого ожога."
+  },
+  "terms": {
+    "en": "smoke inhalation fumes cough soot house fire",
+    "ru": "надышался дымом гарь копоть кашель после пожара"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get outside into fresh air if safe. Do not go back into danger. Call emergency services and report smoke inhalation. Tell them if anyone is still inside. Once safe check response and breathing. Gasping is abnormal. No response and no normal breathing? Start CPR now. No response but normal breathing? Unless injured, use the recovery position. Monitor breathing.",
+        "ru": "Если это безопасно, выйдите на свежий воздух. Не возвращайтесь в опасное место. Вызовите экстренную службу и скажите, что человек надышался дымом. Сообщите, если кто-то остался внутри. В безопасности проверьте реакцию и дыхание. Редкие судорожные вздохи ненормальны. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Нет реакции, но дыхание нормальное? Если нет травмы, придайте безопасное положение. Следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "Exposure and when to get medical help"
+        },
+        {
+          "source": "fire",
+          "passage": "Exposure and when to get medical help"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        }
+      ],
+      "links": [
+        {
+          "guide": "carbon-monoxide",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Carbon monoxide",
+            "ru": "Угарный газ"
+          }
+        },
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical care even if you feel well. A cough, sore throat or trouble breathing may start later. Tell the dispatcher immediately if breathing gets worse.",
+        "ru": "Обратитесь за медицинской помощью, даже если пока всё хорошо. Кашель, боль в горле или одышка могут появиться позже. Если дышать стало труднее, сразу сообщите оператору."
+      },
+      "support": [
+        {
+          "source": "fire",
+          "passage": "Smoke or fumes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, check response and breathing. If there is no response and breathing is not normal, start CPR now and follow the dispatcher.",
+        "ru": "В безопасном месте проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, немедленно начинайте СЛР и слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    }
+  ]
+}

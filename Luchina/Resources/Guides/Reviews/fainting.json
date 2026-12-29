@@ -1,0 +1,31 @@
+{
+  "content": "1f5e5d1b4ea7faac",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ddc5a0776471c320",
+      "findings": [
+        {
+          "text": "Step 1 RU: The injury exception also makes continued breathing checks conditional on absence of injury. Require monitoring regardless of injury, as RCUK limits the trauma exception to positioning.",
+          "resolution": "Added continued monitoring even after injury."
+        },
+        {
+          "text": "Step 2 RU: Repeating 'судороги' loses the explicit warning about shaking or jerking. NHS requires an ambulance for these movements even when a bystander cannot identify a seizure.",
+          "resolution": "Specified shaking and jerking in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f5e5d1b4ea7faac",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

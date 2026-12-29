@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "dog.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "who": {
       "title": "Rabies",
@@ -43,6 +43,15 @@
       "published": "2026-08-03",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cut": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -74,8 +83,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get away from the animal and do not touch it. If the wound bleeds heavily or is an open chest wound, call the emergency number. For heavy bleeding, press firmly on the bleeding place with a clean cloth and use the card “Severe bleeding”. Do not cover an open chest wound. If it bleeds, press only on the bleeding place.",
-        "ru": "Отойдите от животного и не трогайте его. Если рана сильно кровоточит или это открытая рана груди, звоните в экстренную службу. При сильном кровотечении крепко прижмите кровоточащее место чистой тканью и действуйте по карточке «Сильное кровотечение». Открытую рану груди не накрывайте. Если она кровоточит, прижимайте только кровоточащее место."
+        "en": "If a tooth or object is stuck, leave it in place and press only to either side for bleeding. After bat contact or animal saliva in the eyes or mouth, seek urgent medical care immediately, even without a visible bite. Get away from the animal and do not touch it. If the wound bleeds heavily or is an open chest wound, call the emergency number. For heavy bleeding, press firmly on the bleeding place with a clean cloth and use the card “Severe bleeding”. Do not cover an open chest wound. If it bleeds, press only on the bleeding place. Urgent care is also needed for saliva in a wound or the nose.",
+        "ru": "Застрявший зуб или предмет не вынимайте, при кровотечении прижимайте только по сторонам от него. После контакта с летучей мышью или попадания слюны животного в глаза или рот немедленно обратитесь за медицинской помощью, даже без видимого укуса. Отойдите от животного и не трогайте его. Если рана сильно кровоточит или это открытая рана груди, звоните в экстренную службу. При сильном кровотечении крепко прижмите кровоточащее место чистой тканью и действуйте по карточке «Сильное кровотечение». Открытую рану груди не накрывайте. Если она кровоточит, прижимайте только кровоточащее место. Срочная помощь нужна и при попадании слюны в рану или нос."
       },
       "support": [
         {
@@ -89,6 +98,25 @@
         {
           "source": "rcuk",
           "passage": "Open chest wounds"
+        },
+        {
+          "source": "who",
+          "passage": "Categories of exposure"
+        },
+        {
+          "source": "cut",
+          "passage": "Object in a wound"
+        }
+      ],
+      "links": [
+        {
+          "guide": "animal-bite",
+          "version": 1,
+          "step": 4,
+          "label": {
+            "en": "Only for a minor wound, no chest opening or tissue loss",
+            "ru": "Только небольшая рана без отрыва тканей и открытой раны груди"
+          }
         }
       ]
     },
@@ -126,8 +154,8 @@
     },
     {
       "text": {
-        "en": "If there is no heavy bleeding and no open chest wound, wash the wound or the licked or nibbled skin with soap and a lot of warm water for at least {wash} minutes, also a small scratch. If a bite broke the skin but does not bleed, gently squeeze it. Do not disturb a dressing or tourniquet that stops heavy bleeding.",
-        "ru": "Если нет ни сильного кровотечения, ни открытой раны груди, промывайте рану, а также облизанную или прихваченную зубами кожу большим количеством тёплой воды с мылом не меньше {wash} минут, даже маленькую царапину. Если укус повредил кожу, но не кровоточит, осторожно сожмите его. Не трогайте повязку или жгут, которые останавливают сильное кровотечение."
+        "en": "If a body part is torn off, do not delay emergency care to wash. If there is no heavy bleeding and no open chest wound, wash the wound or the licked or nibbled skin with soap and a lot of warm water for at least {wash} minutes, also a small scratch. If a bite broke the skin but does not bleed, squeeze gently only if nothing is stuck in it. Do not disturb a dressing or tourniquet that stops heavy bleeding.",
+        "ru": "При отрыве части тела не задерживайте экстренную помощь ради промывания. Если нет ни сильного кровотечения, ни открытой раны груди, промывайте рану, а также облизанную или прихваченную зубами кожу большим количеством тёплой воды с мылом не меньше {wash} минут, даже маленькую царапину. Если укус повредил кожу, но не кровоточит, осторожно сожмите рану, только если в ней ничего не застряло. Не трогайте повязку или жгут, которые останавливают сильное кровотечение."
       },
       "support": [
         {
@@ -137,14 +165,26 @@
         {
           "source": "who",
           "passage": "Post-exposure prophylaxis (PEP)"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Preservation of an amputated body part"
+        },
+        {
+          "source": "bites",
+          "passage": "Go to A&E if"
+        },
+        {
+          "source": "cut",
+          "passage": "If there is something stuck in the wound"
         }
       ],
       "timer": "wash"
     },
     {
       "text": {
-        "en": "Pat the washed wound dry and cover it with a clean dressing.",
-        "ru": "Промокните промытую рану и накройте чистой повязкой."
+        "en": "Pat the washed wound dry and cover it with a clean dressing. Never cover an open chest wound.",
+        "ru": "Промокните промытую рану и накройте чистой повязкой. Не закрывайте открытую рану груди."
       },
       "support": [
         {
@@ -154,6 +194,10 @@
         {
           "source": "bites",
           "passage": "Go to A&E if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
         }
       ]
     },

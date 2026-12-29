@@ -42,6 +42,15 @@ struct GuideDocument: Decodable {
         let speech: [String: String]?
         let support: [Support]?
         let illustration: Illustration?
+        struct Link: Decodable {
+            let guide: String
+            let version: Int
+            let step: Int
+            let label: [String: String]
+        }
+
+        let links: [Link]?
+        let timerAction: [String: String]?
         let timer: String?
         let rhythm: String?
     }
@@ -87,6 +96,10 @@ struct GuideDocument: Decodable {
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
+        if let action = step.timerAction, step.timer == nil || !readable(action) { return false }
+        for link in step.links ?? [] {
+            guard !link.guide.isEmpty, link.step > 0, link.version > 0, readable(link.label) else { return false }
+        }
         if let timer = step.timer, seconds(timer) == nil { return false }
         if let rhythm = step.rhythm, values[rhythm]?.unit != "per-minute" { return false }
         return true
@@ -156,20 +169,30 @@ struct GuideReview: Decodable {
 
     /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
-        struct Mark: Decodable { let discreet: Bool? }
-        let isDiscreet = (try? JSONDecoder().decode(Mark.self, from: guide))?.discreet == true
-        return SHA256.hash(data: guide + interface + (isDiscreet ? discreet : Data())).prefix(8).map { String(format: "%02x", $0) }.joined()
+        struct Mark: Decodable {
+            struct Step: Decodable { let timerAction: [String: String]? }
+            let discreet: Bool?
+            let steps: [Step]?
+        }
+        let mark = try? JSONDecoder().decode(Mark.self, from: guide)
+        var data = guide + interface
+        if mark?.discreet == true { data += discreet }
+        if mark?.steps?.contains(where: { $0.timerAction != nil }) == true { data += timerInterface }
+        return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
     static let interface = catalog("Guides")
     static let discreetInterface = catalog("DiscreetGuides")
 
-    private static func catalog(_ table: String) -> Data {
+    static let timerInterface = catalog("GuideBrowser", key: "Elapsed time")
+
+    private static func catalog(_ table: String, key: String? = nil) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
             let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
-            return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
+            let included = strings.filter { key == nil || $0.key == key }
+            return [language] + included.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
         }
         return Data(lines.joined(separator: "\n").utf8)
     }
@@ -182,19 +205,23 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "unresponsive", "difficulty-breathing",
+        "opioid-overdose", "open-chest", "amputation", "person-in-water", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
         "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "internal-bleeding", "embedded-object", "spine-injury", "crush-injury", "febrile-seizure", "swallowed-battery-magnet",
+        "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "smoke-inhalation", "abdominal-pain", "suicide-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]
     let withdrawals: GuideWithdrawals
+    private(set) var suspended = Set<String>()
 
     private static let current = Mutex<GuideLibrary?>(nil)
 
@@ -251,8 +278,9 @@ struct GuideLibrary {
     /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
     init(files: [String: Data], reviews: [String: Data] = [:], withdrawals: Data, packages: PackageFolder? = nil, showHidden: Bool = false) {
         let list: GuideWithdrawals
+        let bundled: GuideWithdrawals
         do {
-            let bundled = try GuideWithdrawals.read(withdrawals)
+            bundled = try GuideWithdrawals.read(withdrawals)
             list = try packages?.savedWithdrawals().map(bundled.adding) ?? bundled
         } catch {
             guides = []
@@ -278,6 +306,33 @@ struct GuideLibrary {
             guard let guide = visible(id, file.guide, file.review, bundled: false), guide.version > found[id]?.version ?? 0,
                   guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
             found[id] = guide
+        }
+        // A quoted instruction is mandatory. An optional shortcut can simply disappear.
+        // Keep the original decisions and restore dependent guides when the replacement is approved.
+        var unavailable = Set(bundled.withdrawn.compactMap { entry -> String? in
+            guard found[entry.id] == nil, let data = files[entry.id],
+                  let replacement = try? GuideDocument.load(data, id: entry.id),
+                  entry.versions.contains(where: { $0 < replacement.version }) else { return nil }
+            return entry.id
+        })
+        while !unavailable.isEmpty {
+            let titles = unavailable.compactMap { id in
+                files[id].flatMap { try? GuideDocument.load($0, id: id) }?.title
+            }
+            let blocked = found.values.filter { document in
+                let texts = [document.scope ?? [:]] + document.steps.map(\.text)
+                return texts.contains { text in
+                    titles.contains { title in
+                        title.contains { language, name in
+                            let quoted = language == "ru" ? "«\(name)»" : "“\(name)”"
+                            return text[language]?.contains(quoted) == true
+                        }
+                    }
+                }
+            }
+            unavailable = Set(blocked.map(\.id))
+            for id in unavailable { found.removeValue(forKey: id) }
+            suspended.formUnion(unavailable)
         }
         guides = Array(found.values)
         self.withdrawals = list

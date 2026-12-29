@@ -22,9 +22,11 @@ In a region with verified numbers, the terms of all urgent subjects also belong 
 
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
-The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
+The keys `call.birth` and `call.suicide` represent an immediate call. Keep that route separate from pregnancy warning signs and support for a person at risk of suicide. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
+
+For first aid, a unique exact name can select the guide before general ranking. A child or infant with an explicit report of absent breathing needs the child CPR guide even if the choking guide is hidden. Use the same route for search, related questions and urgent answers. If the CPR guide is unavailable, show the emergency call if the region has a verified number. Otherwise report that the guide is unavailable. Never substitute adult CPR.
 
 ## Ranking
 

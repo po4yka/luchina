@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "nose.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhsnose": {
       "title": "Nosebleed",
@@ -59,13 +59,24 @@
   "steps": [
     {
       "text": {
-        "en": "Sit down and lean forward. Hold your head forward, not back, and keep your mouth open.",
-        "ru": "Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым."
+        "en": "Get emergency care now for heavy bleeding, weakness, dizziness, trouble breathing, vomiting from swallowed blood or bleeding after a blow to the head. Sit down and lean forward. Hold your head forward, not back, and keep your mouth open.",
+        "ru": "Срочно нужна экстренная помощь при обильном кровотечении, слабости, головокружении, трудном дыхании, рвоте от проглоченной крови или кровотечении после удара по голове. Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым."
       },
       "support": [
         {
           "source": "nhsnose",
           "passage": "How to stop a nosebleed yourself"
+        }
+      ],
+      "links": [
+        {
+          "guide": "nosebleed",
+          "version": 1,
+          "step": 3,
+          "label": {
+            "en": "Emergency care",
+            "ru": "Экстренная помощь"
+          }
         }
       ]
     },
@@ -79,7 +90,12 @@
           "source": "nhsnose",
           "passage": "How to stop a nosebleed yourself"
         }
-      ]
+      ],
+      "timer": "hold-end",
+      "timerAction": {
+        "en": "Count from when bleeding began. If still bleeding seek emergency care. Do not wait for the timer for danger signs.",
+        "ru": "От начала кровотечения. Если кровь ещё идёт, нужна экстренная помощь. При опасных признаках таймера не ждите."
+      }
     },
     {
       "text": {

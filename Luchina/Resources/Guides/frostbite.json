@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "nhsfrost": {
       "title": "Frostbite",
@@ -36,7 +36,20 @@
       "license": "Copyright A.D.A.M. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "minimum": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "nlmfrost",
+      "quote": "15 to 30 minutes"
+    },
+    "maximum": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nlmfrost",
+      "quote": "15 to 30 minutes"
+    }
+  },
   "title": {
     "en": "Frostbite",
     "ru": "Обморожение"
@@ -52,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person shivers a lot, is confused or cannot stay awake, start with the card “Hypothermia”.",
-        "ru": "Если человек сильно дрожит, у него спутано сознание или его неудержимо клонит в сон, начните с карточки «Переохлаждение»."
+        "en": "Slurred speech or slow breathing in the cold? Suspect hypothermia and call immediately. If the person shivers a lot, is confused or cannot stay awake, start with the card “Hypothermia”.",
+        "ru": "На холоде речь стала невнятной или дыхание замедлилось? Возможно переохлаждение, сразу вызывайте скорую. Если человек сильно дрожит, у него спутано сознание или его неудержимо клонит в сон, начните с карточки «Переохлаждение»."
       },
       "support": [
         {
@@ -64,17 +77,32 @@
           "source": "nhsfrost",
           "passage": "Immediate action required: Call 999 or go to A&E if:"
         }
+      ],
+      "links": [
+        {
+          "guide": "hypothermia",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Hypothermia",
+            "ru": "Переохлаждение"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Go indoors or to a place without wind as soon as possible.",
-        "ru": "Как можно быстрее зайдите в помещение или туда, где нет ветра."
+        "en": "Seek medical help now. Do not walk on frozen feet unless essential for safety. Go indoors or to a place without wind as soon as possible.",
+        "ru": "Сразу обратитесь за медицинской помощью. Не ходите на обмороженных ногах, кроме как для спасения от опасности. Как можно быстрее зайдите в помещение или туда, где нет ветра."
       },
       "support": [
         {
           "source": "nhsfrost",
           "passage": "What to do while waiting for help with frostbite"
+        },
+        {
+          "source": "cdcfrost",
+          "passage": "Treat"
         }
       ]
     },
@@ -124,20 +152,24 @@
     },
     {
       "text": {
-        "en": "Wrap the whole body in something warm. Put cold hands under your armpits.",
-        "ru": "Укутайтесь целиком во что-нибудь тёплое. Замёрзшие руки спрячьте под мышки."
+        "en": "Do not thaw tissue if it may freeze again. Wrap the whole body in something warm. Warm hands under your arms only if they cannot freeze again.",
+        "ru": "Не отогревайте ткани, если возможно повторное замерзание. Укутайтесь целиком во что-нибудь тёплое. Согревайте руки под мышками только если повторное замерзание исключено."
       },
       "support": [
         {
           "source": "nhsfrost",
           "passage": "What to do while waiting for help with frostbite"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "First aid and refreezing"
         }
       ]
     },
     {
       "text": {
-        "en": "If medical help is not near, first check with a hand that is not frozen that the water is warm, not hot: numb skin does not feel a burn. Then put the frozen part into the water. On the nose and ears, put a cloth with warm water. If there is no warm water, warm the part with body heat, for example under an armpit.",
-        "ru": "Если медицинская помощь далеко, сначала проверьте здоровой рукой, что вода тёплая, но не горячая: онемевшая кожа не чувствует ожога. Потом опустите в воду обмороженное место. К носу и ушам прикладывайте ткань, смоченную тёплой водой. Если тёплой воды нет, согревайте теплом тела, например под мышкой."
+        "en": "If medical help is not near, first check with a hand that is not frozen that the water is warm, not hot: numb skin does not feel a burn. Then put the frozen part into the water. On the nose and ears, put a cloth with warm water. If there is no warm water, warm the part with body heat, for example under an armpit. Soak for {minimum}–{maximum} minutes. Reapply a warm cloth to the face. Look for soft skin and return of colour and sensation.",
+        "ru": "Если медицинская помощь далеко, сначала проверьте здоровой рукой, что вода тёплая, но не горячая: онемевшая кожа не чувствует ожога. Потом опустите в воду обмороженное место. К носу и ушам прикладывайте ткань, смоченную тёплой водой. Если тёплой воды нет, согревайте теплом тела, например под мышкой. Держите в тёплой воде {minimum}–{maximum} минут. Снова прикладывайте тёплую ткань к лицу. Кожа должна стать мягкой, должны вернуться цвет и чувствительность."
       },
       "support": [
         {
@@ -156,8 +188,8 @@
     },
     {
       "text": {
-        "en": "Dry the skin gently and cover it with a light bandage. Raise the hand or foot.",
-        "ru": "Осторожно обсушите кожу и наложите лёгкую повязку. Приподнимите руку или ногу."
+        "en": "Dry the skin gently and cover it with a light bandage. Raise the hand or foot. Use dry sterile dressings. Separate injured fingers or toes with gauze.",
+        "ru": "Осторожно обсушите кожу и наложите лёгкую повязку. Приподнимите руку или ногу. Используйте сухие стерильные повязки. Разделите поражённые пальцы марлей."
       },
       "support": [
         {
@@ -200,8 +232,8 @@
     },
     {
       "text": {
-        "en": "Drink something warm without alcohol.",
-        "ru": "Выпейте что-нибудь тёплое без алкоголя."
+        "en": "Only if fully awake and able to swallow safely, have a warm non-alcoholic drink.",
+        "ru": "Только в ясном сознании, если можете безопасно глотать, выпейте тёплый безалкогольный напиток."
       },
       "support": [
         {

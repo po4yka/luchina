@@ -1,5 +1,5 @@
 {
-  "content": "0fb888a83985d4c9",
+  "content": "afbc7295afd00bc3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -404,6 +404,27 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7c294401940e210c",
+      "findings": [
+        {
+          "text": "Step 6: The direct unconscious-infant links bypass step 5's single-attempt limit. Repeat that limit before object removal to prevent repeated attempts and delayed rescue breaths, as required by RCUK.",
+          "resolution": "Repeated the single attempt limit in the unresponsive infant branch."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "afbc7295afd00bc3",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "internal-bleeding",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Internal bleeding and shock",
+    "ru": "Внутреннее кровотечение и шок"
+  },
+  "scope": {
+    "en": "After a blow, crash or blood loss, even without a visible wound.",
+    "ru": "После удара, аварии или потери крови, даже без видимой раны."
+  },
+  "terms": {
+    "en": "internal haemorrhage pale clammy faint weak pulse",
+    "ru": "внутреннее кровотечение шок холодный пот бледность слабый пульс"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance now for suspected internal bleeding or shock. Signs include cold damp skin, rapid breathing, a fast weak pulse, confusion or faintness. As soon as safe, check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher.",
+        "ru": "При подозрении на внутреннее кровотечение или шок немедленно вызывайте скорую. Признаки — холодная влажная кожа, частое дыхание, слабый частый пульс, спутанность сознания или предобморочное состояние. Как только безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начинайте СЛР и слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Signs and Symptoms of Abdominal Injuries"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Warning signs include chest or belly pain, difficulty breathing, bruising, a hard or swollen belly, blood in cough or vomit. Control external bleeding. Avoid pressure on exposed organs or objects. Leave chest openings clear.",
+        "ru": "Опасны боль в груди или животе, одышка, синяки, твёрдый или вздутый живот, кровь при кашле или рвоте. Остановите наружное кровотечение. Не давите на выпавшие органы и застрявшие предметы. Открытую рану груди не закрывайте."
+      },
+      "support": [
+        {
+          "source": "abdomen",
+          "passage": "Emergency Steps"
+        },
+        {
+          "source": "chest",
+          "passage": "Emergency Steps"
+        },
+        {
+          "source": "shock",
+          "passage": "Emergency Steps and Giving First Aid Care"
+        }
+      ],
+      "links": [
+        {
+          "guide": "severe-bleeding",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the head, neck or back may be hurt, leave the person in place unless safety, opening the airway, CPR or bleeding control requires movement. Otherwise help them lie flat if comfortable and breathing easily. For an abdominal injury let them lie with knees bent if comfortable. If less responsive or unresponsive but breathing normally without injury, use the recovery position to protect the airway.",
+        "ru": "При возможной травме головы, шеи или спины не перемещайте человека без необходимости для безопасности, открытия дыхательных путей, СЛР или остановки крови. В остальных случаях помогите лечь на спину, если так удобно и легко дышать. При травме живота можно лежать с согнутыми коленями, если так удобно. Если реакция ослаблена или её нет, но дыхание нормальное и травмы нет, придайте безопасное положение для защиты дыхательных путей."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "General Care"
+        },
+        {
+          "source": "shock",
+          "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Care for abdominal injuries"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unconscious but breathing",
+            "ru": "Без сознания, но дышит"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Protect from cold and overheating. Give nothing by mouth. Monitor breathing and response.",
+        "ru": "Будьте рядом. Защитите от холода и перегрева. Не давайте ничего в рот. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    }
+  ]
+}

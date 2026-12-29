@@ -32,6 +32,24 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: false)
 
 @Suite struct GuideSearchTests {
+    @Test(arguments: [(AppLanguage.english, "baby is not breathing"), (.russian, "Ребёнок НЕ дышит!"),
+                      (.german, "Kind atmet nicht"), (.french, "bébé ne respire plus"), (.spanish, "niño no respira"),
+                      (.italian, "neonato non respira"), (.polish, "dziecko nie oddycha"), (.ukrainian, "дитина не дихає"),
+                      (.georgian, "ჩვილი არ სუნთქავს")])
+    func childCPRWithPartialApproval(_ language: AppLanguage, _ query: String) throws {
+        let files = GuideLibrary.bundledFiles
+        let child = GuideLibrary(files: files.filter { $0.key == "cpr-child" }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        for region in ["001", "GE", "KZ"] {
+            let search = GuideSearch(app(language, region), library: child)
+            #expect(search.find(query).first?.id == "cpr-child")
+            #expect(search.near(query).first?.guide.id == "cpr-child")
+            #expect(search.urgent(query, certain: []).map(\.id) == "cpr-child")
+            let unavailable = GuideSearch(app(language, region), library: reviewed)
+            #expect(unavailable.isUnavailableEmergency(query))
+            #expect(unavailable.find(query).first?.id == (region == "001" ? nil : SearchTerms.call))
+        }
+    }
+
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {

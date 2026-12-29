@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "difficulty-breathing",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "allergy": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Severe difficulty breathing",
+    "ru": "Человеку трудно дышать"
+  },
+  "scope": {
+    "en": "For sudden or severe breathlessness. You do not need to know the cause.",
+    "ru": "При внезапной или сильной одышке. Причину знать не обязательно."
+  },
+  "terms": {
+    "en": "shortness of breath breathless gasping blue lips cannot speak",
+    "ru": "одышка задыхается хватает воздух синеют губы не может говорить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If choking, start choking first aid at once. Have a helper call. Call an ambulance now if the person gasps, cannot get words out, has a heavy or tight chest, becomes confused, or looks very pale, blue or grey. Do not drive yourself. Also call for pain spreading to an arm, back, neck or jaw, or a child grunting or sucking in below the ribs. For other new breathlessness seek urgent medical advice. Call immediately for any child struggling to breathe, going floppy or responding poorly.",
+        "ru": "Человек подавился? Немедленно начните помощь при удушье. Попросите помощника позвонить. Сразу вызывайте скорую, если человек хватает воздух, не может говорить, чувствует тяжесть или сжатие в груди, сознание спутано, кожа резко побледнела, посинела или посерела. Не садитесь за руль сами. Также вызывайте скорую, если боль отдаёт в руку, спину, шею или челюсть либо ребёнок стонет при дыхании или втягивает живот под рёбрами. При иной новой одышке срочно обратитесь к врачу. Если ребёнок с трудом дышит, обмяк или слабо реагирует, сразу вызывайте скорую."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "aid",
+          "passage": "Adult choking"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: adult or child",
+            "ru": "Подавился взрослый или ребёнок"
+          }
+        },
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: infant",
+            "ru": "Подавился младенец"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the dispatcher about sudden throat swelling, asthma or food stuck in the airway. Follow the instructions for that emergency immediately. For suspected anaphylaxis immediately use the person’s own adrenaline auto-injector if available.",
+        "ru": "Скажите оператору, если внезапно отекло горло, у человека астма или он подавился едой. Сразу действуйте по инструкции для этого случая. При подозрении на анафилаксию сразу примените собственный автоинъектор с адреналином пострадавшего, если есть."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Asthma, anaphylaxis and choking"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do"
+        }
+      ],
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Severe allergic reaction",
+            "ru": "Тяжёлая аллергическая реакция"
+          }
+        },
+        {
+          "guide": "asthma-attack",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Asthma attack",
+            "ru": "Приступ астмы"
+          }
+        },
+        {
+          "guide": "heart-attack",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Chest pain or heart attack",
+            "ru": "Боль в груди или инфаркт"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response? Call an ambulance now and check breathing. Gasping is abnormal. If the person stops responding and breathing is not normal, start CPR now. Follow the dispatcher. If unsure about breathing, start CPR. If breathing normally, keep the airway open and keep watching breathing.",
+        "ru": "Нет реакции? Сразу вызывайте скорую и проверяйте дыхание. Редкие судорожные вздохи ненормальны. Если человек перестал реагировать и не дышит нормально, сразу начинайте СЛР. Слушайте оператора. При сомнении в нормальном дыхании начинайте СЛР. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    }
+  ]
+}

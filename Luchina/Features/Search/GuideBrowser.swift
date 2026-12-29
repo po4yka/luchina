@@ -14,13 +14,14 @@ struct GuideBrowser: View {
 
     var body: some View {
         let _ = PackageStore.shared.guideRevision
-        let index = GuideTopics(Guide.catalog(app))
+        let catalog = Guide.catalog(app)
+        let index = GuideTopics(catalog)
         List {
             switch page {
             case .index:
-                collections(index)
+                collections(index, catalog: catalog)
             case let .collection(group):
-                guides(index[group], in: group)
+                guides(index[group], in: group, catalog: catalog)
             }
         }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
@@ -28,7 +29,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, catalog: [Guide]) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -62,7 +63,7 @@ struct GuideBrowser: View {
             Section {
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
-                    let count = index[group].count
+                    let count = group == .health ? catalog.filter { FirstAidSection.identifiers.contains($0.id) }.count : index[group].count
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -80,7 +81,7 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup) -> some View {
+    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup, catalog: [Guide]) -> some View {
         let label = group.label(app)
         Section {
             rowTitle(label.title, symbol: label.symbol)
@@ -90,7 +91,15 @@ struct GuideBrowser: View {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
         }
-        if cards.isEmpty {
+        if group == .health, FirstAidSection.hasGuides(in: catalog) {
+            ForEach(FirstAidSection.sections(in: catalog)) { section in
+                Section(app.text(section.title, table: "GuideBrowser")) {
+                    ForEach(section.cards) { guide in
+                        GuideLink(guide: guide)
+                    }
+                }
+            }
+        } else if cards.isEmpty {
             empty
         } else {
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
@@ -123,6 +132,45 @@ struct GuideBrowser: View {
 
     private var empty: some View {
         Text(app.text("No guides available", table: "GuideBrowser")).foregroundStyle(.secondary)
+    }
+}
+
+/// Cross-list related family and environmental emergencies without changing their primary topic.
+struct FirstAidSection: Identifiable {
+    let id: String
+    let title: String.LocalizationValue
+    let cards: [Guide]
+
+    private static let groups: [(String, String.LocalizationValue, [String])] = [
+        ("first", "What do you see?", ["cpr-adult", "cpr-child", "unresponsive", "difficulty-breathing", "severe-bleeding",
+                                     "choking", "choking-infant",
+                                     "heart-attack", "stroke", "seizure", "allergic-reaction", "poisoning"]),
+        ("breathing", "Breathing and CPR", ["recovery-position", "person-in-water", "asthma-attack", "after-strangulation"]),
+        ("blood", "Bleeding and wounds", ["internal-bleeding", "open-chest", "amputation", "embedded-object", "nosebleed", "minor-wound"]),
+        ("illness", "Sudden illness", ["sudden-confusion", "sepsis", "meningitis", "low-blood-sugar", "ketoacidosis", "abdominal-pain",
+                                     "suicide-risk", "fainting", "dehydration", "medical-devices-without-power"]),
+        ("injury", "Injuries and fractures", ["head-injury", "spine-injury", "crush-injury", "broken-bone", "older-fall", "eye-injury", "sprain", "tooth-injury"]),
+        ("burns", "Burns and electricity", ["burns", "chemical-burn", "electric-shock"]),
+        ("toxins", "Poisoning and smoke", ["opioid-overdose", "carbon-monoxide", "smoke-inhalation"]),
+        ("children", "Children and infants", ["febrile-seizure", "swallowed-battery-magnet", "child-fever", "child-dehydration"]),
+        ("pregnancy", "Pregnancy and after birth", ["maternal-emergency"]),
+        ("bites", "Bites and stings", ["snake-bite", "animal-bite", "insect-sting", "tick-bite"]),
+        ("temperature", "Heat and cold", ["heatstroke", "hypothermia", "frostbite"]),
+    ]
+
+    static let identifiers = Set(groups.flatMap(\.2))
+
+    static func hasGuides(in catalog: [Guide]) -> Bool {
+        let ids = Set(catalog.map(\.id))
+        return groups.contains { !ids.isDisjoint(with: $0.2) }
+    }
+
+    static func sections(in catalog: [Guide]) -> [Self] {
+        let visible = Dictionary(uniqueKeysWithValues: catalog.map { ($0.id, $0) })
+        return groups.compactMap { id, title, keys in
+            let cards = keys.compactMap { visible[$0] }
+            return cards.isEmpty ? nil : Self(id: id, title: title, cards: cards)
+        }
     }
 }
 

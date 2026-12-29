@@ -1,5 +1,5 @@
 {
-  "content": "15ef707fc78a3b35",
+  "content": "6162f5204f6cc751",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -418,6 +418,40 @@
         {
           "text": "Step 3, both, low: \"If you are nearer on foot, shuffle away with tiny steps\" is in none of the passages; the only foot-movement advice is to jump away with feet together when leaving a vehicle. The advice may be correct but is unsupported here (uncertain).",
           "resolution": "No change, the card already covers this. The card for a fallen line gives this advice with its source, and the step names that card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9ca3ff3d25769c91",
+      "findings": [
+        {
+          "text": "Step 3: The instruction to shuffle away is unsupported by the supplied powerline passages. Better Health Channel specifies jumping with feet together for unavoidable vehicle evacuation.",
+          "resolution": "Removed the unsupported movement instruction."
+        },
+        {
+          "text": "Step 3: Qualify the instruction not to move for vehicle occupants facing immediate danger. Better Health Channel requires staying inside unless a hazard such as fire forces evacuation.",
+          "resolution": "Added the vehicle danger exception."
+        },
+        {
+          "text": "Step 8 and cooling timer: Add the child-shivering stop condition specified by QVH to prevent excessive cooling.",
+          "resolution": "Added the shivering stop condition to the text and clock."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c215aca07a57c97f",
+      "findings": [
+        {
+          "text": "Step 3: If immediate danger forces vehicle evacuation, add Better Health Channel’s instruction to “keep their feet close together and to jump away, not walk” to reduce electrocution risk.",
+          "resolution": "Added the vehicle evacuation technique for immediate danger."
         }
       ]
     }

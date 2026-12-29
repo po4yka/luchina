@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "bhc": {
       "title": "Electric shock",
@@ -43,6 +43,15 @@
       "published": "2026-03-31",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "face": {
+      "title": "Burns first aid",
+      "publisher": "Queen Victoria Hospital NHS Foundation Trust",
+      "url": "https://www.qvh.nhs.uk/our-services/plastic-surgery-and-burns/burns/burns-first-aid-and-prevention/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
     }
   },
   "values": {
@@ -86,12 +95,23 @@
           "source": "bhc",
           "passage": "First aid for electric shock"
         }
+      ],
+      "links": [
+        {
+          "guide": "electric-shock",
+          "version": 1,
+          "step": 3,
+          "label": {
+            "en": "Fallen power line",
+            "ru": "Оборванный провод"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If you cannot switch off household electricity, call the emergency number. Only if you are not in danger, separate the person from the live part with a dry non-conducting object, such as a wooden broom. Do not touch them yourself. Never go near high voltage.",
-        "ru": "Если домашнюю сеть отключить нельзя, позвоните в экстренную службу. Только если вам ничего не угрожает, отделите человека от источника тока сухим предметом, не проводящим ток, например деревянной метлой. Сами его не касайтесь. К высокому напряжению не подходите."
+        "en": "If you cannot switch off the power, stay clear and call emergency services. Do not touch the person, enter water or try to separate them from a live source. Keep away from high voltage.",
+        "ru": "Если ток отключить нельзя, отойдите и звоните в экстренную службу. Не трогайте человека, не входите в воду и не пытайтесь отделить его от источника тока. К высокому напряжению не подходите."
       },
       "support": [
         {
@@ -110,8 +130,8 @@
     },
     {
       "text": {
-        "en": "A fallen power line is always live: never touch it with anything. Stay more than {line} metres from it and anything it touches. If you are nearer on foot, shuffle away with tiny steps. Keep others away until the electricity company says it is safe. Call the emergency number. Tell the person not to move. Then use the card “Fallen power line”.",
-        "ru": "Упавший уличный провод всегда под напряжением: не трогайте ничем. Держитесь дальше {line} метров от него и всего, чего он касается. Вы ближе и не в машине — уходите мелкими скользящими шагами. Не подпускайте других, пока электросетевая компания не разрешит. Звоните в экстренную службу. Скажите пострадавшему не двигаться. Карточка «Упала линия электропередачи»."
+        "en": "Treat every fallen line as live. Keep more than {line} metres from the line and anything it touches. Do not approach to help. Call emergency services and keep others away. If inside a vehicle, stay there unless in immediate danger. If forced to leave, jump clear with feet together. Do not touch the vehicle and the ground at the same time. Jump away with feet together. Do not walk. Follow the dispatcher and the card “Fallen power line”.",
+        "ru": "Считайте любой упавший провод под напряжением. Держитесь дальше {line} метров от него и всего, чего он касается. Не приближайтесь для оказания помощи. Звоните в экстренную службу, не подпускайте других. В машине оставайтесь внутри, если нет непосредственной опасности. Если нужно спасаться, выпрыгните, держа ступни вместе. Не касайтесь машины и земли одновременно. Удаляйтесь прыжками со сведёнными ступнями, не шагайте. Слушайте оператора. Карточка «Упала линия электропередачи»."
       },
       "support": [
         {
@@ -134,8 +154,8 @@
     },
     {
       "text": {
-        "en": "When it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
-        "ru": "Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
+        "en": "Once safe, call an ambulance immediately for no response. When it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
+        "ru": "Как только безопасно, при отсутствии реакции сразу вызывайте скорую. Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
@@ -202,8 +222,8 @@
     },
     {
       "text": {
-        "en": "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least {cooling} minutes. Then use the card “Burns and scalds”.",
-        "ru": "Охлаждайте ожог, только когда ток отключён, а человек реагирует и ровно дышит. Как можно скорее держите ожог под прохладной проточной водой не меньше {cooling} минут. Затем действуйте по карточке «Ожоги»."
+        "en": "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least {cooling} minutes. Then use the card “Burns and scalds”. Cover loosely with a sterile non-stick dressing. Stop cooling if a child starts shivering.",
+        "ru": "Охлаждайте ожог, только когда ток отключён, а человек реагирует и ровно дышит. Как можно скорее держите ожог под прохладной проточной водой не меньше {cooling} минут. Затем действуйте по карточке «Ожоги». Свободно накройте стерильной неприлипающей повязкой. Если ребёнок начал дрожать, прекратите охлаждение."
       },
       "support": [
         {
@@ -217,9 +237,21 @@
         {
           "source": "burns",
           "passage": "What to do if you have a burn or scald"
+        },
+        {
+          "source": "face",
+          "passage": "Cover the cooled burn"
+        },
+        {
+          "source": "face",
+          "passage": "Cool the burn but keep the person warm"
         }
       ],
-      "timer": "cooling"
+      "timer": "cooling",
+      "timerAction": {
+        "en": "Count from cooling the burn. Keep the person warm. If a child shivers, stop cooling immediately.",
+        "ru": "Считайте от начала охлаждения ожога. Согревайте остальное тело. Если ребёнок дрожит, сразу прекратите охлаждение."
+      }
     },
     {
       "text": {

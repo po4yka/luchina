@@ -1,0 +1,31 @@
+{
+  "content": "b3c3923fd4b6ce0e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e2e9948619b9d077",
+      "findings": [
+        {
+          "text": "Step 1 timer: A full five-minute countdown started late can delay the emergency call. Account for elapsed seizure time and do not wait for the timer if the onset-based threshold is reached. NHS measures duration from seizure onset.",
+          "resolution": "The clock starts from reported onset. Earlier emergency signs override the timer."
+        },
+        {
+          "text": "Steps 3–4: Missing the post-seizure check for anything in the mouth or throat that could obstruct breathing. NHS explicitly requires this check after the seizure ends.",
+          "resolution": "Added airway check after convulsions and a warning against a blind sweep."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b3c3923fd4b6ce0e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "c59ae92580ecef9e",
+  "content": "31cd6f2769b6d585",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -450,6 +450,35 @@
           "resolution": "No change, left out on purpose. A home mixture is left out on purpose, because a wrong amount of salt is a danger for a child. The step sends the child to medical help."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "63246d034bdfa8fa",
+      "findings": [
+        {
+          "text": "Step 2: Restore the combined NHS emergency criterion of stiff neck AND pain in bright light. Both languages currently make either symptom alone an emergency trigger.",
+          "resolution": "Restored the combined neck and light criterion."
+        },
+        {
+          "text": "Step 3: Include watery diarrhoea during an outbreak before it becomes very heavy. WHO recommends starting rehydration at symptom onset and obtaining care rapidly.",
+          "resolution": "Included watery diarrhoea during an outbreak."
+        },
+        {
+          "text": "Steps 3 and 8: Add the WHO fallback for suspected cholera when sachets are unavailable and the child can swallow safely. The card defaults to feeds and water even when homemade oral rehydration solution is possible, although WHO says water alone is insufficient for dehydration.",
+          "resolution": "Added the safe water fallback with urgent care and swallowing safeguards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "31cd6f2769b6d585",
+      "findings": []
     }
   ],
   "decision": null

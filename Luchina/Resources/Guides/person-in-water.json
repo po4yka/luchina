@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.open.water.swim",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "cheswater": {
       "title": "What to do in a water emergency",
@@ -52,6 +52,33 @@
       "published": "2025-11-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cold": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2023-06-09",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
     }
   },
   "values": {
@@ -77,8 +104,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not go into the water. You can also drown. Call the emergency number at once and say exactly where you are. If there is no signal, shout for help and go to the next step.",
-        "ru": "Не входите в воду: вы тоже можете утонуть. Сразу звоните в экстренную службу и точно скажите, где вы. Если связи нет, зовите на помощь и переходите к следующему шагу."
+        "en": "Do not go into the water. You can also drown. Call the emergency number at once and say exactly where you are. If there is no signal, shout for help and go to the next step. Ask someone to get rescue help.",
+        "ru": "Не входите в воду: вы тоже можете утонуть. Сразу звоните в экстренную службу и точно скажите, где вы. Если связи нет, зовите на помощь и переходите к следующему шагу. Поручите кому-нибудь вызвать спасателей."
       },
       "support": [
         {
@@ -89,8 +116,8 @@
     },
     {
       "text": {
-        "en": "Shout to the person: stay calm, lie on your back with arms and legs apart, and float. If possible, the person should try to stand up or swim to you.",
-        "ru": "Кричите человеку: успокойтесь, лягте на спину, раскиньте руки и ноги и держитесь на воде. Если может, пусть попробует встать или плыть к вам."
+        "en": "Shout to the person to lie on their back, arms and legs apart, and float until breathing is under control. Then tell them to shout for help or swim to safety if able.",
+        "ru": "Кричите человеку, чтобы лёг на спину, раскинул руки и ноги и держался на воде, пока не восстановит дыхание. Затем пусть зовёт на помощь или плывёт в безопасное место, если может."
       },
       "support": [
         {
@@ -129,8 +156,8 @@
     },
     {
       "text": {
-        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or help is not near, get the person out at once if you can do this from firm ground.",
-        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помощь далеко, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
+        "en": "Stay on firm ground. Keep the person supported and get assistance to lift them out safely. Do not attempt a lift alone. Tell rescuers immediately if the person stops responding.",
+        "ru": "Оставайтесь на твёрдом берегу. Помогайте человеку удержаться на воде и зовите на помощь, чтобы безопасно поднять его. Не поднимайте в одиночку. Если человек перестал реагировать, сразу сообщите спасателям."
       },
       "support": [
         {
@@ -145,8 +172,8 @@
     },
     {
       "text": {
-        "en": "When the person is out of the water, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”. If you have a defibrillator (AED), dry the chest quickly before you use it.",
-        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если есть дефибриллятор (АНД), перед использованием быстро вытрите грудь."
+        "en": "When the person is out of the water, check response. If unresponsive, open the airway. Gently tilt the head and lift the chin. For an infant keep the head neutral. Check breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”. If you have a defibrillator (AED), dry the chest quickly before you use it. If you cannot give breaths, start compressions immediately. Do not repeat the initial breaths.",
+        "ru": "Когда человека достали из воды, проверьте реакцию. Нет реакции? Откройте дыхательные пути. Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если есть дефибриллятор (АНД), перед использованием быстро вытрите грудь. Если не можете делать вдохи, немедленно начинайте нажатия. Начальные вдохи не повторяйте."
       },
       "support": [
         {
@@ -160,13 +187,45 @@
         {
           "source": "rcuk",
           "passage": "If an AED is available, dry the chest quickly and follow the device prompts to apply and use it"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open the airway before checking breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Head tilt and chin lift in an infant"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 4,
+          "label": {
+            "en": "Adult · start compressions",
+            "ru": "Взрослый · начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant · start compressions",
+            "ru": "Ребёнок или младенец · начать нажатия"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If the person responds or breathes normally, move the person gently to a warm place, continue to watch the breathing and use the card “Hypothermia”. If the person breathes normally but does not respond, use the card “Unconscious but breathing” first. If the person may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
-        "ru": "Если человек реагирует или дышит нормально, осторожно переместите его в тёплое место, следите за дыханием: карточка «Переохлаждение». Если нормально дышит, но не реагирует, сначала карточка «Без сознания, но дышит». Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
+        "en": "If the person responds or breathes normally, move the person gently to a warm place, continue to watch the breathing and use the card “Hypothermia”. If the person breathes normally but does not respond, use the card “Unconscious but breathing” first. If the person may have swallowed or breathed in water, call the emergency number even if they seem fully recovered. Remove wet clothing, dry and wrap the person in dry layers.",
+        "ru": "Если человек реагирует или дышит нормально, осторожно переместите его в тёплое место, следите за дыханием: карточка «Переохлаждение». Если нормально дышит, но не реагирует, сначала карточка «Без сознания, но дышит». Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя. Снимите мокрую одежду, обсушите и укутайте сухими вещами."
       },
       "support": [
         {
@@ -184,6 +243,10 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "cold",
+          "passage": "What to do while waiting for help"
         }
       ]
     }

@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "id": "febrile-seizure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "febrile": {
+      "title": "Febrile seizures",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/febrile-seizures/",
+      "region": "GB",
+      "published": "2026-11-26",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "seizure": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "febrile",
+      "quote": "it lasts more than 5 minutes"
+    },
+    "day": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "febrile",
+      "quote": "more than 1 seizure within 24 hours"
+    },
+    "sleepy": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "febrile",
+      "quote": "for more than 1 hour after the seizure stops"
+    },
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "ill",
+      "quote": "A baby or child under 5 years old"
+    }
+  },
+  "title": {
+    "en": "Febrile seizure",
+    "ru": "Судороги при температуре"
+  },
+  "scope": {
+    "en": "Suspected seizure in a child with fever.",
+    "ru": "Если у ребёнка с жаром возможны судороги."
+  },
+  "terms": {
+    "en": "fit shaking seizure child fever twitch jerks",
+    "ru": "судороги приступ жар трясёт дёргается ребёнок температура"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance now for a first seizure, breathing problems or age under {child} years. Time it, protect the head and remove hazards. Call if it continues for more than {seizure} minutes. Call immediately for jerking and stiffness on one side or a repeat within {day} hours.",
+        "ru": "Сразу вызывайте скорую при первых судорогах, проблемах с дыханием или возрасте до {child} лет. Засеките время, защитите голову, уберите опасные предметы. Если судороги длятся больше {seizure} минут, вызывайте скорую. При напряжении и подёргиваниях с одной стороны или повторе за {day} часа вызывайте скорую немедленно."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "Call 999 if and timing"
+        },
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        }
+      ],
+      "timer": "seizure",
+      "timerAction": {
+        "en": "Count from onset. Include elapsed time. If already at the limit or other danger signs are present, call now without waiting.",
+        "ru": "Считайте от начала приступа. Учтите прошедшее время. Если срок уже истёк или есть другие опасные признаки, сразу вызывайте скорую, не ждите таймера."
+      }
+    },
+    {
+      "text": {
+        "en": "Protect the head with something soft. Clear dangerous objects away. Do not hold the child down, put anything in the mouth, undress them or use cold water. Do not move the child unless in danger.",
+        "ru": "Защитите голову чем-нибудь мягким. Уберите опасные предметы. Не удерживайте ребёнка, ничего не кладите в рот, не раздевайте и не охлаждайте холодной водой. Не перемещайте ребёнка, если ему ничто не угрожает."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "What to do during a febrile seizure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After the seizure check the airway for obstruction. Do not sweep blindly. Note when it stops. Check breathing immediately. No response and no normal breathing? Call now and start CPR. Use the card “CPR for a child or an infant”. Follow the dispatcher’s instructions.",
+        "ru": "После судорог проверьте, нет ли препятствия дыханию. Не ищите в горле вслепую. Заметьте время окончания. Сразу проверьте дыхание. Нет реакции и нормального дыхания? Звоните в экстренную службу и начинайте СЛР по карточке «СЛР ребёнку или младенцу». Выполняйте указания диспетчера."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "After the seizure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Airway obstruction"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If breathing normally but hard to wake, call an ambulance immediately. Keep the airway open. Unless injured, support an infant in your arms or turn an older child on their side. Monitor breathing continuously.",
+        "ru": "При нормальном дыхании, если трудно разбудить, сразу вызывайте скорую. Держите дыхательные пути открытыми. Если травмы нет, младенца держите на руках, ребёнка постарше поверните на бок. Постоянно следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "After the seizure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unconscious but breathing",
+            "ru": "Без сознания, но дышит"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call if unusual sleepiness lasts more than {sleepy} hour after the seizure. A first seizure needs a hospital check. If no emergency signs apply, seek medical advice.",
+        "ru": "Также вызывайте скорую, если необычная сонливость после судорог длится больше {sleepy} часа. После первых судорог нужен осмотр в больнице. Если экстренных признаков нет, обратитесь за медицинской консультацией."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "Call 999 if and treatment"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "content": "c974ae432e60f562",
+  "content": "93d0a0cf13da9d37",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -647,6 +647,35 @@
           "resolution": "No change, left out on purpose. The scope names the emergency call, and the operator directs the next acts."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6da402c5588939c1",
+      "findings": [
+        {
+          "text": "Step 1 and cooling timer: Add the instruction to stop cooling if a child starts shivering. QVH explicitly requires this exception to the cooling duration.",
+          "resolution": "Added the shivering stop condition to the text and clock."
+        },
+        {
+          "text": "Step 1 RU: Replace the instruction to remove the heat source with moving the person away from it. Nidirect specifies removing the person from danger.",
+          "resolution": "Move the person away from heat in both languages."
+        },
+        {
+          "text": "Step 9: Restore the two-week threshold for seeking advice about an unhealed wound. Nidirect gives this specific limit.",
+          "resolution": "Restored the two week threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "93d0a0cf13da9d37",
+      "findings": []
     }
   ],
   "decision": null

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhshypo": {
       "title": "Hypothermia",
@@ -34,6 +34,15 @@
       "published": "2025-06-09",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if a person in the cold has even one of these signs: shivering that does not stop, drowsiness, unclear speech, slow breathing, great tiredness, confusion, pale and cold skin, or blue or grey skin or lips. Call also if they do not respond.",
-        "ru": "Звоните в экстренную службу, если на холоде у человека есть хотя бы один признак: дрожь, которая не проходит, сонливость, невнятная речь, медленное дыхание, сильная усталость, спутанное сознание, бледная и холодная кожа, синие или серые кожа или губы. Звоните также, если он не реагирует."
+        "en": "Suspect hypothermia? Call emergency services now. Call the emergency number if a person in the cold has even one of these signs: shivering that does not stop, drowsiness, unclear speech, slow breathing, great tiredness, confusion, pale and cold skin, or blue or grey skin or lips. Call also if they do not respond.",
+        "ru": "Подозреваете переохлаждение? Сразу звоните в экстренную службу. Звоните в экстренную службу, если на холоде у человека есть хотя бы один признак: дрожь, которая не проходит, сонливость, невнятная речь, медленное дыхание, сильная усталость, спутанное сознание, бледная и холодная кожа, синие или серые кожа или губы. Звоните также, если он не реагирует."
       },
       "support": [
         {
@@ -76,13 +85,17 @@
     },
     {
       "text": {
-        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, start CPR, even if they look dead. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Continue until they respond or medical help comes, and keep them warm.",
-        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если не реагирует и не дышит нормально, начинайте СЛР, даже если он кажется мёртвым. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Продолжайте, пока он не отреагирует или не приедут медики, и согревайте его."
+        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, start CPR, even if they look dead. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Continue until they respond or professionals take over or tell you to stop, and keep them warm.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если не реагирует и не дышит нормально, начинайте СЛР, даже если он кажется мёртвым. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Продолжайте, пока он не отреагирует или медики не сменят вас либо не скажут остановиться, и согревайте его."
       },
       "support": [
         {
           "source": "cdchypo",
           "passage": "Severe hypothermia"
+        },
+        {
+          "source": "adult",
+          "passage": "When to stop CPR"
         }
       ]
     },
@@ -127,6 +140,17 @@
         {
           "source": "nhshypo",
           "passage": "What to do while you're waiting for help for hypothermia"
+        }
+      ],
+      "links": [
+        {
+          "guide": "frostbite",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Frostbite",
+            "ru": "Обморожение"
+          }
         }
       ]
     },

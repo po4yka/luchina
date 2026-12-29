@@ -1,5 +1,5 @@
 {
-  "content": "b1c9058986c59319",
+  "content": "b7fd5a22d24dce79",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -119,13 +119,41 @@
       "date": "2026-12-28",
       "content": "b1c9058986c59319",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "78f4456dd4c464c6",
+      "findings": [
+        {
+          "text": "Step 3: Add circulation checks beyond the injury before and after securing the pressure dressing. Red Cross L145–149 requires both.",
+          "resolution": "Added checks before and after bandaging."
+        },
+        {
+          "text": "Step 3: For recurrent bleeding, specify removing the outer bandage, retaining the original dressing and resuming direct manual pressure. Red Cross L150–153 warns against adding another dressing or bandage.",
+          "resolution": "Distinguished the outer bandage from the original dressing."
+        },
+        {
+          "text": "Step 4: Put the training or dispatcher-direction requirement before tourniquet application. RCUK limits equipment use to trained rescuers or those directed by emergency services.",
+          "resolution": "Put training or dispatcher guidance first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "9dbb66eb1726dcf3",
+      "findings": [
+        {
+          "text": "Step 3: Specify that manual pressure continues until bleeding is controlled before bandaging, as RCUK states “Once bleeding is under control, apply a pressure dressing.”",
+          "resolution": "Specified when to apply the pressure bandage."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "b1c9058986c59319"
-  }
+  "decision": null
 }

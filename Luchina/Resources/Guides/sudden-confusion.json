@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.questionmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "confusion": {
       "title": "Sudden confusion (delirium)",
@@ -77,8 +77,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. If others are unwell too, it may be carbon monoxide, which has no smell. In that case, turn off the boiler, stove or heater only if you can do it at once, get everybody outside, call the emergency number and do not go back in without medical advice.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если другим рядом тоже плохо, возможно, это угарный газ, он не пахнет. Тогда выключите котёл, плиту или обогреватель, только если это можно сделать сразу, выведите всех на улицу, звоните в экстренную службу и не возвращайтесь без совета медиков."
+        "en": "Sudden confusion is an emergency. If carbon monoxide is possible, especially if others are ill too, get everyone outside immediately. Call an ambulance from safety. Do not go back inside.",
+        "ru": "Внезапная спутанность сознания требует экстренной помощи. Если возможен угарный газ, особенно если плохо ещё кому-то, немедленно выведите всех наружу. Из безопасного места вызывайте скорую. Не возвращайтесь внутрь."
       },
       "support": [
         {
@@ -101,12 +101,50 @@
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
         }
+      ],
+      "links": [
+        {
+          "guide": "carbon-monoxide",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Carbon monoxide",
+            "ru": "Угарный газ"
+          }
+        },
+        {
+          "guide": "stroke",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Stroke",
+            "ru": "Инсульт"
+          }
+        },
+        {
+          "guide": "low-blood-sugar",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Low blood sugar in diabetes",
+            "ru": "Низкий сахар при диабете"
+          }
+        },
+        {
+          "guide": "sepsis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible sepsis",
+            "ru": "Возможный сепсис"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond and does not breathe normally, call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, call and use the card “Unconscious but breathing”. Give nothing by mouth to a person who does not respond or cannot swallow safely.",
-        "ru": "Если человек не реагирует и не дышит нормально, звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он реагирует плохо или никак, но дышит нормально, звоните: карточка «Без сознания, но дышит». Если он не реагирует или не может безопасно глотать, ничего не давайте в рот."
+        "en": "If they stop responding call immediately if not already done. If the person does not respond and does not breathe normally, call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, call and use the card “Unconscious but breathing”. Give nothing by mouth to a person who does not respond or cannot swallow safely.",
+        "ru": "При отсутствии реакции немедленно звоните, если ещё не звонили. Если человек не реагирует и не дышит нормально, звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он реагирует плохо или никак, но дышит нормально, звоните: карточка «Без сознания, но дышит». Если он не реагирует или не может безопасно глотать, ничего не давайте в рот."
       },
       "support": [
         {

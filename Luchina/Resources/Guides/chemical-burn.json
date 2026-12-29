@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "chemical-burn",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "eye": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "rinse": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
+    "eye": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "eye",
+      "quote": "over your eyeball for at least 20 minutes"
+    }
+  },
+  "title": {
+    "en": "Chemical on the skin",
+    "ru": "Химический ожог кожи"
+  },
+  "scope": {
+    "en": "For corrosive substances on the skin. Protect yourself from contact.",
+    "ru": "При попадании едкого вещества на кожу. Защитите себя от контакта."
+  },
+  "terms": {
+    "en": "chemical acid alkali caustic skin powder bleach",
+    "ru": "химический ожог кислота щёлочь порошок кожа отбеливатель"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Chemical in the eye? Immediately rinse the open eye gently with plenty of clean, cool or lukewarm water for at least {eye} minutes while calling for help. Call emergency services now. Wear gloves if possible. Carefully remove contaminated clothing and brush dry chemicals off the skin without spreading them.",
+        "ru": "Химикат в глазу? Немедленно промывайте открытый глаз большим количеством чистой прохладной или чуть тёплой воды не меньше {eye} минут без напора и вызывайте помощь. Сразу звоните в экстренную службу. По возможности наденьте перчатки. Осторожно снимите загрязнённую одежду и смахните сухое вещество с кожи, не разнося его."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "Immediate action and first aid"
+        },
+        {
+          "source": "eye",
+          "passage": "What to do for chemicals in the eye"
+        }
+      ],
+      "links": [
+        {
+          "guide": "eye-injury",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Eye injury or chemical in the eye",
+            "ru": "Травма глаза или химия в глазу"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Rinse the skin with plenty of cool or lukewarm running water for about {rinse} hour. Do not put creams or other chemicals on it. Get hospital care. If there is no tap, pour water over the skin.",
+        "ru": "Промывайте кожу большим количеством прохладной или чуть тёплой проточной воды около {rinse} часа. Не наносите кремы и другие химикаты. Нужна помощь в больнице. Если крана нет, лейте воду на кожу из ёмкости."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "Rinsing a chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For chemicals in an eye, hold the eye open. Immediately flush with plenty of clean, cool or lukewarm water at low pressure for at least {eye} minutes. Continue until medical help takes over.",
+        "ru": "При попадании химиката в глаз держите глаз открытым. Немедленно промывайте большим количеством чистой прохладной или чуть тёплой воды без напора не меньше {eye} минут. Продолжайте до передачи медикам."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Strong chemical in the eye"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.high",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "fever": {
       "title": "High temperature (fever) in children",
@@ -25,6 +25,15 @@
       "published": "2026-11-26",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -136,6 +145,44 @@
           "source": "fever",
           "passage": "Call 999 if your child"
         }
+      ],
+      "links": [
+        {
+          "guide": "febrile-seizure",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Febrile seizure",
+            "ru": "Судороги при температуре"
+          }
+        },
+        {
+          "guide": "meningitis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible meningitis",
+            "ru": "Возможный менингит"
+          }
+        },
+        {
+          "guide": "sepsis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible sepsis",
+            "ru": "Возможный сепсис"
+          }
+        },
+        {
+          "guide": "child-dehydration",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Diarrhoea and vomiting: young child",
+            "ru": "Понос и рвота у маленького ребёнка"
+          }
+        }
       ]
     },
     {
@@ -152,8 +199,8 @@
     },
     {
       "text": {
-        "en": "For a seizure (the body goes stiff or jerks), call the emergency number if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”.",
-        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, если они первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)»."
+        "en": "For a seizure (the body goes stiff or jerks), call the emergency number if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times.",
+        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, если они первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания."
       },
       "support": [
         {
@@ -176,8 +223,8 @@
     },
     {
       "text": {
-        "en": "During a seizure, protect the head. Do not hold the child down, put anything in the mouth, or cool the child with cold water.",
-        "ru": "Во время судорог защищайте голову ребёнка. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой."
+        "en": "Protect the head. Do not move or restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. Always check breathing. If unresponsive and not breathing normally, start child CPR. If unresponsive but breathing normally, keep the airway open, use the recovery position unless injured and monitor breathing.",
+        "ru": "Защищайте голову. Не перемещайте и не удерживайте ребёнка, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. Всегда проверяйте дыхание. Нет реакции и нормального дыхания — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми, при отсутствии травмы придайте безопасное положение и следите за дыханием."
       },
       "support": [
         {
@@ -187,6 +234,30 @@
         {
           "source": "febrile",
           "passage": "Treatment for febrile seizures"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
         }
       ]
     },
@@ -240,7 +311,7 @@
     },
     {
       "text": {
-        "en": "Do not give paracetamol under {paracetamol} months. Do not give ibuprofen under {ibuprofen} months or under {weight} kg, with chickenpox or dehydration, or with asthma unless a doctor has recommended it. Never give aspirin to a child under {aspirin} years.",
+        "en": "Do not give paracetamol under {paracetamol} months. Do not give ibuprofen under {ibuprofen} months or under {weight} kg, with chickenpox or dehydration. For asthma do not give ibuprofen without a doctor’s recommendation. Never give aspirin to a child under {aspirin} years.",
         "ru": "Парацетамол нельзя младенцу до {paracetamol} месяцев. Ибупрофен нельзя до {ibuprofen} месяцев, при весе меньше {weight} кг, ветрянке или обезвоживании, а при астме без рекомендации врача. Никогда не давайте аспирин детям младше {aspirin} лет."
       },
       "support": [

@@ -1,5 +1,5 @@
 {
-  "content": "5e7da3c5c265b0a2",
+  "content": "77089fdace8ea29a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1142,6 +1142,35 @@
           "resolution": "No change, left out on purpose. The title names the usual case, and the first line names the other group."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0e1dba5ced36ce5b",
+      "findings": [
+        {
+          "text": "Steps 1–4: Move the emergency call for abnormal responsiveness before glucose measurement. NHS requires immediate escalation in severe cases with abnormal responses and unavailable glucagon, unknown injection technique or alcohol use.",
+          "resolution": "Moved the call before measurement."
+        },
+        {
+          "text": "Step 2: Add continued breathing checks while awaiting recovery. RCUK requires ongoing monitoring in the recovery position and immediate CPR if breathing becomes abnormal.",
+          "resolution": "Added continued breathing checks."
+        },
+        {
+          "text": "Step 6: State explicitly that failure to improve requires emergency services. The timer and recheck instructions only say to call or seek help, whereas RCUK specifies emergency escalation.",
+          "resolution": "Named emergency services explicitly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "77089fdace8ea29a",
+      "findings": []
     }
   ],
   "decision": null

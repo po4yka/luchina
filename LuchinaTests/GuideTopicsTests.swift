@@ -4,6 +4,22 @@ import Testing
 import UIKit
 
 @Suite struct GuideTopicsTests {
+    @Test func firstAidIncludesEveryHealthGuideAndOnlyVisibleLinks() throws {
+        let app = AppLocale(language: .russian, region: "001")
+        let full = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let catalog = Guide.catalog(app, library: full)
+        let sections = FirstAidSection.sections(in: catalog)
+        let ids = sections.flatMap { $0.cards.map(\.id) }
+        #expect(sections.count == 11)
+        #expect(ids.count == Set(ids).count)
+        #expect(Set(ids) == FirstAidSection.identifiers)
+        #expect(Set(GuideTopics(catalog)[.health].map(\.id)).isSubset(of: Set(ids)))
+        #expect(FirstAidSection.sections(in: []).isEmpty)
+        let partial = FirstAidSection.sections(in: catalog.filter { $0.id == "child-fever" })
+        #expect(partial.map(\.id) == ["children"])
+        #expect(partial.first?.cards.map(\.id) == ["child-fever"])
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "brain.head.profile",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "stroke": {
       "title": "Symptoms of a stroke",
@@ -59,20 +59,24 @@
   "steps": [
     {
       "text": {
-        "en": "Check: does one side of the face droop, or is it hard to smile? Does weakness or numbness stop the person from lifting both arms fully and keeping them up? Is the speech slurred or confused?",
-        "ru": "Проверьте: не опустилась ли одна сторона лица, трудно ли улыбнуться? Из-за слабости или онемения трудно полностью поднять обе руки и удержать их? Речь невнятная или бессвязная?"
+        "en": "Call an ambulance immediately for any sudden sign, even if it passes. Note when it started. Sudden loss of vision or balance or a severe unexplained headache also count. Check: does one side of the face droop, or is it hard to smile? Does weakness or numbness stop the person from lifting both arms fully and keeping them up? Is the speech slurred or confused? Even one weak arm is a warning sign.",
+        "ru": "При любом внезапном признаке сразу вызывайте скорую, даже если всё прошло. Запишите время начала. Внезапная потеря зрения или равновесия, сильная головная боль без ясной причины тоже опасны. Проверьте: не опустилась ли одна сторона лица, трудно ли улыбнуться? Из-за слабости или онемения трудно полностью поднять обе руки и удержать их? Речь невнятная или бессвязная? Опасна слабость даже в одной руке."
       },
       "support": [
         {
           "source": "stroke",
           "passage": "Check for signs of a stroke"
+        },
+        {
+          "source": "cdcstroke",
+          "passage": "Signs and symptoms and time of onset"
         }
       ]
     },
     {
       "text": {
-        "en": "One sudden sign is enough: call the emergency number at once and ask for an ambulance, also for yourself. Call even if the signs stopped but were there within the last {window} hours.",
-        "ru": "Достаточно одного внезапного признака: сразу звоните в экстренную службу и вызывайте скорую, в том числе себе. Звоните, даже если признаки прошли, но были в последние {window} часа."
+        "en": "One sudden sign is enough: call the emergency number at once and ask for an ambulance, also for yourself. Call even if the signs stopped but were there within the last {window} hours. If stroke is still suspected, call now even if more time has passed.",
+        "ru": "Достаточно одного внезапного признака: сразу звоните в экстренную службу и вызывайте скорую, в том числе себе. Звоните, даже если признаки прошли, но были в последние {window} часа. Если подозрение на инсульт остаётся, звоните сразу, даже если прошло больше времени."
       },
       "support": [
         {
@@ -147,8 +151,8 @@
     },
     {
       "text": {
-        "en": "Do not drive yourself to hospital. If an ambulance can come, wait for it and do not let someone else drive you.",
-        "ru": "Не садитесь за руль сами. Если скорая может приехать, дождитесь её и не позволяйте другим везти вас."
+        "en": "Use an ambulance. Do not drive or have someone drive you to hospital.",
+        "ru": "Вызовите скорую. Не садитесь за руль и не просите других отвезти вас в больницу."
       },
       "support": [
         {

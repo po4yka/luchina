@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "insect-sting",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "allergy": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "bites": {
+      "title": "Insect bites and stings",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+      "region": "GB",
+      "published": "2026-10-01",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Insect bite or sting",
+    "ru": "Укус или ужаливание насекомого"
+  },
+  "scope": {
+    "en": "For a sting or insect bite. For a tick, use the tick instructions.",
+    "ru": "При укусе или ужаливании насекомого. Для клеща есть отдельная инструкция."
+  },
+  "terms": {
+    "en": "bee wasp insect bite sting stinger swelling",
+    "ru": "ужалила пчела оса шмель жало отёк укус насекомого"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Sudden throat or tongue swelling, trouble breathing, fainting or collapse may be anaphylaxis. Use your adrenaline auto-injector immediately if available and call an ambulance now, even without an injector. Do not stand or walk. Also call for sudden swelling of the mouth or lips, trouble swallowing or confusion. Lie down. If breathing is hard, raise the shoulders or sit up slowly. Call an ambulance for severe dizziness or sudden drowsiness. Call now for blue, grey or pale lips, tongue or skin, or a limp or poorly responsive child.",
+        "ru": "Внезапный отёк горла или языка, одышка или обморок могут означать анафилаксию. Если есть свой автоинъектор с адреналином, сразу примените его. Немедленно вызывайте скорую, даже без автоинъектора. Не вставайте и не ходите. Также звоните при внезапном отёке рта или губ, затруднении глотания или спутанности сознания. Лягте. Если трудно дышать, приподнимите плечи или медленно сядьте. При сильном головокружении или внезапной сонливости вызывайте скорую. Сразу вызывайте скорую, если губы, язык или кожа посинели, посерели или побледнели либо ребёнок обмяк или слабо реагирует."
+      },
+      "support": [
+        {
+          "source": "allergy",
+          "passage": "What to do if you have anaphylaxis"
+        }
+      ],
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Severe allergic reaction",
+            "ru": "Тяжёлая аллергическая реакция"
+          }
+        },
+        {
+          "guide": "tick-bite",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Tick bite",
+            "ru": "Укус клеща"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a local reaction, scrape a visible sting sideways with a fingernail or card. Do not use tweezers. Wash with soap and water.",
+        "ru": "При местной реакции соскоблите жало в сторону ногтем или краем карты. Не используйте пинцет. Промойте водой с мылом."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Removing a sting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent advice after a previous severe reaction, a sting near the eye or in the mouth or throat, multiple stings, dizziness, stomach pain with vomiting, fever with swollen glands or symptoms that persist or worsen.",
+        "ru": "Срочно обратитесь к врачу, если прежде была тяжёлая реакция, ужалили у глаза, во рту или горле, ужалений несколько, кружится голова, болит живот с рвотой, жар с увеличением лимфоузлов или симптомы не проходят либо усиливаются."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}

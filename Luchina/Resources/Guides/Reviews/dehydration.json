@@ -1,5 +1,5 @@
 {
-  "content": "8faeee5d4e97efe2",
+  "content": "bc49973d365b40d8",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -421,6 +421,35 @@
           "resolution": "No change, the card already covers this. Step 7 is the exception for a person without safe water, and it says so."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ce8e7938dacd27ae",
+      "findings": [
+        {
+          "text": "Step 2: Restore the combined NHS emergency criterion of stiff neck AND pain in bright light. Both languages currently make either symptom alone an emergency trigger.",
+          "resolution": "Restored the combined neck and light criterion."
+        },
+        {
+          "text": "Steps 3–4: Do not use very heavy diarrhoea as the sole recognition cue for cholera during an outbreak. WHO describes mild to moderate watery diarrhoea in most symptomatic cases and recommends immediate rehydration and rapid care from symptom onset.",
+          "resolution": "Included watery diarrhoea during an outbreak."
+        },
+        {
+          "text": "Step 4: Limit the ordinary-illness instruction to the relevant steps. Its blanket restriction on all following steps conflicts with the cholera-specific instructions in steps 6–7 and 12.",
+          "resolution": "Limited routine advice to the relevant step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc49973d365b40d8",
+      "findings": []
     }
   ],
   "decision": null

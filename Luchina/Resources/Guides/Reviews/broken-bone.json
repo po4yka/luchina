@@ -1,5 +1,5 @@
 {
-  "content": "997bcfc4d15c2715",
+  "content": "80d54b581b61807a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -381,6 +381,40 @@
         {
           "text": "Step 6, ru, low: \"Иначе прижмите рану\" can be read as 'or else / in another way press the wound' rather than 'in all other cases'; \"В остальных случаях\" would be unambiguous (uncertain).",
           "resolution": "No change, left out on purpose. The sentence before names the exception, so the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8977408b9b917d07",
+      "findings": [
+        {
+          "text": "Step 1: The movement restriction lacks exceptions for essential airway care, CPR and bleeding control. RCUK prioritizes airway opening, and Red Cross Chest L138 permits movement for CPR or bleeding control.",
+          "resolution": "Added safety, airway, CPR and bleeding exceptions."
+        },
+        {
+          "text": "Step 1: CPR instructions depend on finding an age-specific card that may be unavailable. Direct rescuers to start CPR immediately and follow the dispatcher, as RCUK specifies.",
+          "resolution": "Added immediate CPR and dispatcher guidance."
+        },
+        {
+          "text": "Step 6: Explicitly prohibit removing an embedded object and direct pressure to either side. The subsequent general instruction to press on the wound can override the initial warning. NHS Cuts and grazes specifies both precautions.",
+          "resolution": "Added the instruction to leave the object in place and press only beside it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d77a06a3fa310b94",
+      "findings": [
+        {
+          "text": "Step 2: Explicitly exclude open fractures without visible bone and long-bone fractures from private transport advice, as St John requires immediate ambulance transfer for both.",
+          "resolution": "Excluded open and long bone fractures from transport by car."
         }
       ]
     }

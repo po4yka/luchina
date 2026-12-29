@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "maternal-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "pregnancy": {
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "region": "US",
+      "published": "2024-05-15",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "pregnancy",
+      "quote": "38°C"
+    },
+    "period": {
+      "amount": 1,
+      "unit": "year",
+      "source": "pregnancy",
+      "quote": "one year"
+    },
+    "drink": {
+      "amount": 8,
+      "unit": "hour",
+      "source": "pregnancy",
+      "quote": "drink for more than 8 hours"
+    },
+    "food": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "pregnancy",
+      "quote": "eat for more than 24 hours"
+    }
+  },
+  "title": {
+    "en": "Pregnancy and after birth: danger signs",
+    "ru": "Беременность и период после родов"
+  },
+  "scope": {
+    "en": "During pregnancy and for {period} year after it ends. Tell medical staff when you were pregnant.",
+    "ru": "Во время беременности и ещё {period} год после неё. Уточните медикам срок беременности или когда она закончилась."
+  },
+  "terms": {
+    "en": "pregnant bleeding postpartum severe headache vision swelling baby stops moving",
+    "ru": "беременность кровотечение после родов отёки зрение шевеления"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get immediate medical care for severe bleeding, fainting, chest pain, severe shoulder or back pain, trouble breathing, sudden, severe or worsening belly pain, a severe or worsening headache or changes in vision. Call emergency services for severe symptoms. Say you are pregnant or were recently pregnant.",
+        "ru": "Немедленно обратитесь за медицинской помощью при сильном кровотечении, обмороке, боли в груди, сильной боли в плече или спине, одышке, внезапной, сильной или нарастающей боли в животе, сильной или нарастающей головной боли либо изменении зрения. При тяжёлых симптомах вызывайте скорую. Скажите о текущей или недавней беременности."
+      },
+      "support": [
+        {
+          "source": "pregnancy",
+          "passage": "Urgent maternal warning signs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During pregnancy, get help immediately for bleeding beyond spotting, leaking fluid, or if your baby moves less than usual or stops moving. After birth, heavy bleeding or foul-smelling discharge also needs immediate care. Heavy bleeding can mean soaking a pad in an hour. A foul smell during pregnancy is also urgent. After pregnancy seek immediate care for clots larger than an egg or any tissue.",
+        "ru": "Во время беременности немедленно обращайтесь за помощью при кровотечении сильнее мажущих выделений, подтекании вод или если ребёнок шевелится меньше обычного либо перестал шевелиться. После родов срочная помощь нужна и при обильном кровотечении или выделениях с неприятным запахом. Прокладка промокла за час — это сильное кровотечение. Выделения с неприятным запахом при беременности тоже требуют срочной помощи. После беременности срочно обратитесь за помощью при выделении сгустков крупнее яйца или любого количества тканей."
+      },
+      "support": [
+        {
+          "source": "pregnancy",
+          "passage": "Vaginal bleeding or fluid leaking, baby movement"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek immediate care for temperature from {fever} °C, sudden extreme tiredness or weakness, persistent dizziness or headache, rapid or irregular heartbeat, extreme hand or face swelling, a painful or swollen limb, thoughts of harming yourself or the baby, severe nausea or vomiting, inability to keep fluids down, drink for over {drink} hours or eat for over {food} hours.",
+        "ru": "Немедленно обратитесь за помощью при температуре от {fever} °C, внезапной сильной усталости или слабости, стойком головокружении или головной боли, частом или неровном пульсе, сильном отёке рук или лица, боли или отёке конечности, мыслях о вреде себе или ребёнку, сильной тошноте или рвоте, если жидкость не удерживается, не можете пить более {drink} часов или есть более {food} часов."
+      },
+      "support": [
+        {
+          "source": "pregnancy",
+          "passage": "Swelling, vomiting and thoughts of harm"
+        }
+      ]
+    }
+  ]
+}

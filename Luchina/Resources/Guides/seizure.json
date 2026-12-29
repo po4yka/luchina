@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "brain.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "seizure": {
       "title": "What to do if someone has a seizure (fit)",
@@ -43,6 +43,42 @@
       "published": "2025-11-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -57,6 +93,12 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "ill",
+      "quote": "A baby or child under 5 years old"
     }
   },
   "title": {
@@ -74,8 +116,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay with the person until they recover. If they are falling, help them down. Move dangerous things away; move the person only from danger, such as traffic. Do not take the person out of a wheelchair. Put something soft under the head, take off glasses and loosen tight clothing at the neck.",
-        "ru": "Не уходите, пока человек не придёт в себя. Если он падает, помогите опуститься. Уберите опасные предметы; перемещайте его только из опасного места, например с дороги. Из инвалидной коляски не вынимайте. Подложите под голову мягкое, снимите очки, ослабьте тесную одежду на шее."
+        "en": "Note the start time. Call an ambulance now for a child under {child} years, a first seizure, pregnancy, injury, trouble breathing or a seizure in water. Stay with the person until they recover. If they are falling, help them down. Move dangerous things away; move the person only from danger, such as traffic. Do not take the person out of a wheelchair. Put something soft under the head, take off glasses and loosen tight clothing at the neck.",
+        "ru": "Отметьте начало приступа. Если ребёнку меньше {child} лет, а также при первом приступе, беременности, травме, проблемах с дыханием или приступе в воде немедленно вызывайте скорую. Не уходите, пока человек не придёт в себя. Если он падает, помогите опуститься. Уберите опасные предметы; перемещайте его только из опасного места, например с дороги. Из инвалидной коляски не вынимайте. Подложите под голову мягкое, снимите очки, ослабьте тесную одежду на шее."
       },
       "support": [
         {
@@ -93,6 +135,30 @@
         {
           "source": "cdcseizure",
           "passage": "Extra steps for generalized seizures"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "When to call for help"
+        },
+        {
+          "source": "ill",
+          "passage": "Emergency signs in children under five"
+        }
+      ],
+      "timer": "limit",
+      "timerAction": {
+        "en": "Count from onset. Include elapsed time. If already at the limit or other danger signs are present, call now without waiting.",
+        "ru": "Считайте от начала приступа. Учтите прошедшее время. Если срок уже истёк или есть другие опасные признаки, сразу вызывайте скорую, не ждите таймера."
+      },
+      "links": [
+        {
+          "guide": "seizure",
+          "version": 1,
+          "step": 8,
+          "label": {
+            "en": "Seizure in water",
+            "ru": "Приступ в воде"
+          }
         }
       ]
     },
@@ -110,8 +176,7 @@
           "source": "cdcseizure",
           "passage": "How to keep someone safe during a seizure"
         }
-      ],
-      "timer": "limit"
+      ]
     },
     {
       "text": {
@@ -131,8 +196,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number at once if this is the first seizure or you do not know of earlier ones; it happens in water (before you go in, see the step about water); the person is injured or pregnant, or has diabetes and loses consciousness; or seizures repeat, or the person does not come round between them.",
-        "ru": "Сразу звоните в экстренную службу, если приступ первый или неизвестно, были ли раньше; случился в воде (прежде чем заходить, смотрите шаг о воде); есть травма или беременность; у человека диабет и он потерял сознание; приступы повторяются или между ними человек не приходит в себя."
+        "en": "Call the emergency number at once if this is the first seizure or you do not know of earlier ones; it happens in water (do not enter without rescue training); the person is injured or pregnant, or has diabetes and loses consciousness; or seizures repeat, or the person does not come round between them.",
+        "ru": "Сразу звоните в экстренную службу, если приступ первый или неизвестно, были ли раньше; случился в воде (без подготовки спасателя в воду не входите); есть травма или беременность; у человека диабет и он потерял сознание; приступы повторяются или между ними человек не приходит в себя."
       },
       "support": [
         {
@@ -151,8 +216,8 @@
     },
     {
       "text": {
-        "en": "After the seizure, check response and breathing. If the person does not respond and does not breathe normally (gasping is not normal), call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "После приступа проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально (редкие судорожные вдохи — не дыхание), звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "After immersion use the water rescue steps immediately. After the seizure, check response. No response? Call immediately. Check breathing. If the person does not respond and does not breathe normally (gasping is not normal), call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "После погружения в воду сразу переходите к помощи на воде. После приступа проверьте реакцию. Нет реакции? Сразу звоните. Проверьте дыхание. Если человек не реагирует и не дышит нормально (редкие судорожные вдохи — не дыхание), звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -174,6 +239,21 @@
         {
           "source": "cdcseizure",
           "passage": "Extra steps for generalized seizures"
+        },
+        {
+          "source": "adult",
+          "passage": "Call for any unresponsive person"
+        }
+      ],
+      "links": [
+        {
+          "guide": "seizure",
+          "version": 1,
+          "step": 9,
+          "label": {
+            "en": "Out of water",
+            "ru": "Уже на берегу"
+          }
         }
       ]
     },
@@ -219,8 +299,8 @@
     },
     {
       "text": {
-        "en": "Do not go into water where you can drown unless you are trained in water rescue. Call for help and the emergency number; from land, give an awake person something that floats. Only if you can reach the person safely, support the head from behind so that the face stays out of the water. Do not hold the person down.",
-        "ru": "Не заходите в воду, где можно утонуть, если не обучены спасать на воде. Зовите на помощь и звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Только если можете добраться безопасно, поддерживайте голову сзади, чтобы лицо было над водой. Не удерживайте человека силой."
+        "en": "Do not enter the water unless you are trained in water rescue. Call for help and the emergency number; from land, give an awake person something that floats. Only if you can reach the person safely, support the head from behind so that the face stays out of the water. Do not hold the person down.",
+        "ru": "Не заходите в воду, если не обучены спасать на воде. Зовите на помощь и звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Только если можете добраться безопасно, поддерживайте голову сзади, чтобы лицо было над водой. Не удерживайте человека силой."
       },
       "support": [
         {
@@ -235,8 +315,8 @@
     },
     {
       "text": {
-        "en": "When the seizure is over, take the person out of the water if you can do it safely. If they do not respond and do not breathe normally, give {breaths} rescue breaths at once, then start CPR. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
-        "ru": "Когда приступ закончится, вытащите человека из воды, если это безопасно. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
+        "en": "When the seizure is over, take the person out of the water if you can do it safely. If unresponsive, open the airway. Gently tilt the head and lift the chin. For an infant keep the head neutral. If they do not respond and do not breathe normally, give {breaths} rescue breaths at once, then start CPR. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered. If you cannot give breaths, start compressions immediately. Do not repeat the initial breaths. Dry the chest before attaching an AED. With normal breathing keep warm and monitor. If unresponsive with normal breathing and no injury, use the recovery position.",
+        "ru": "Когда приступ закончится, вытащите человека из воды, если это безопасно. Нет реакции? Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя. Если не можете делать вдохи, немедленно начинайте нажатия. Начальные вдохи не повторяйте. Перед установкой электродов осушите грудь. При нормальном дыхании согревайте и наблюдайте. Если реакции нет, дыхание нормальное и травмы нет, придайте безопасное положение."
       },
       "support": [
         {
@@ -246,6 +326,51 @@
         {
           "source": "rcuk",
           "passage": "Drowning"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning and recovery position"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open the airway before checking breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Head tilt and chin lift in an infant"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 4,
+          "label": {
+            "en": "Adult · start compressions",
+            "ru": "Взрослый · начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant · start compressions",
+            "ru": "Ребёнок или младенец · начать нажатия"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
         }
       ]
     },

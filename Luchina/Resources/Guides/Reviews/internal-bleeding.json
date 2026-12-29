@@ -1,0 +1,36 @@
+{
+  "content": "c3b37befb83ee92a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "97173d0cd8d5b3d6",
+      "findings": [
+        {
+          "text": "Step 3: Add airway protection for non-traumatic shock with reduced responsiveness and normal breathing. RCUK recommends the recovery position in this case, and Red Cross Shock L133 identifies vomiting and reduced alertness as airway risks.",
+          "resolution": "Added the normal breathing branch for a person without injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "578e1abbf1adca7c",
+      "findings": [
+        {
+          "text": "Step 3: Allow movement to open a blocked airway despite suspected spinal injury, as RCUK states “Airway opening, if required, always has priority over in-line immobilisation.”",
+          "resolution": "Added airway opening as an exception to keeping still."
+        },
+        {
+          "text": "Step 3: Include reduced responsiveness with normal breathing and no trauma in recovery-position advice to prevent airway obstruction (RCUK Recovery position, Red Cross Shock L133).",
+          "resolution": "Included reduced responsiveness without trauma."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

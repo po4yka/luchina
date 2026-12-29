@@ -1,0 +1,36 @@
+{
+  "content": "810696fcdd1ab93b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5d3acaf522b3685",
+      "findings": [
+        {
+          "text": "Step 1: Call immediately for any child struggling to breathe or becoming limp or less responsive. NHS lists these independently of grunting or rib retractions.",
+          "resolution": "Added paediatric distress and reduced responsiveness."
+        },
+        {
+          "text": "Step 3: Add immediate CPR when normal breathing is uncertain and airway protection with continued monitoring when breathing is normal. RCUK requires both branches for unresponsive people.",
+          "resolution": "Added uncertain breathing and airway monitoring."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f6cdf38780b741f",
+      "findings": [
+        {
+          "text": "Step 2: Do not delay adult choking manoeuvres for the emergency call; RCUK specifies back blows and abdominal thrusts before calling if obstruction persists.",
+          "resolution": "Moved the immediate choking action before the phone call."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

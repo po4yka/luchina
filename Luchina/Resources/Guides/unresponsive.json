@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "id": "unresponsive",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "assessment",
+      "quote": "Do this for 10 seconds."
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "child",
+      "quote": "CPR for 1 min"
+    }
+  },
+  "title": {
+    "en": "Collapsed and not responding",
+    "ru": "Человек упал и не реагирует"
+  },
+  "scope": {
+    "en": "For a bystander. Check for danger before you approach.",
+    "ru": "Для очевидца. Прежде чем подойти, убедитесь, что вокруг безопасно."
+  },
+  "terms": {
+    "en": "collapsed unconscious unresponsive not waking fainted breathing",
+    "ru": "рухнул упал не просыпается без сознания не отвечает дыхание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Speak to the person and gently touch their shoulder. No response? Call emergency services immediately on speaker. Ask a helper to bring a defibrillator. Check for dangerous bleeding and control it immediately. Press firmly on an ordinary bleeding wound. Avoid pressing on objects, broken bones, injured eyes or exposed organs. Leave chest openings clear.",
+        "ru": "Окликните человека и осторожно коснитесь плеча. Не реагирует? Сразу звоните в экстренную службу по громкой связи. Попросите помощника принести дефибриллятор. Сразу проверьте и остановите опасное кровотечение. Сильно прижмите обычную кровоточащую рану. Не давите на застрявшие предметы, переломы, повреждённые глаза и выпавшие органы. Открытую рану груди не закрывайте."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Check responsiveness and call for help"
+        },
+        {
+          "source": "child",
+          "passage": "Check responsiveness and call for help"
+        },
+        {
+          "source": "aid",
+          "passage": "Life-threatening bleeding"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "abdomen",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "fracture",
+          "passage": "First aid precautions for bleeding injuries"
+        }
+      ],
+      "links": [
+        {
+          "guide": "severe-bleeding",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Gently turn a child onto their back. While calling, gently tilt the head and lift the chin. For an infant keep the head neutral. Look for chest movement, listen and feel for air on your cheek for up to {check} seconds. Slow, laboured breathing or gasping or panting is abnormal. If breathing is abnormal or in doubt, start CPR immediately. Follow the dispatcher. Alone without a phone or signal? Shout for help. If nobody can come, go to call for an adult now or for a child after {alone} minute of CPR. Return immediately and reassess.",
+        "ru": "Ребёнка осторожно поверните на спину. Пока идёт вызов, осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Не дольше {check} секунд следите за грудью, слушайте дыхание и ощущайте воздух щекой. Медленное, натужное дыхание, частое прерывистое дыхание и редкие судорожные вздохи ненормальны. При ненормальном дыхании или сомнении сразу начинайте СЛР. Слушайте оператора. Одни без телефона или связи? Зовите на помощь. Если некому прийти, идите вызывать помощь взрослому сразу, ребёнку — после {alone} минуты СЛР. Немедленно вернитесь и снова проверьте реакцию и дыхание."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest and PBLS"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 4,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only with normal breathing and no suspected injury, use the age-specific recovery position. Cradle an infant with the head supported a little lower than the body. With possible injury minimise neck movement. Keep the airway open and monitor breathing continuously.",
+        "ru": "Только при нормальном дыхании без подозрения на травму выберите безопасное положение по возрасту. Младенца держите на руках, поддерживая голову чуть ниже туловища. При возможной травме сведите движения шеи к минимуму. Держите дыхательные пути открытыми, непрерывно следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Recovery position and cervical spine"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        }
+      ]
+    }
+  ]
+}

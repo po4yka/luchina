@@ -1,5 +1,5 @@
 {
-  "content": "219cbe26e1ddb47f",
+  "content": "a1ed950319fb8126",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -309,6 +309,27 @@
           "resolution": "No change, left out on purpose. NHS gives this lower level for breathlessness alone, and step 1 calls for a possible heart attack."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c89ab728cdd13ab3",
+      "findings": [
+        {
+          "text": "Step 6: Specify the person's prescribed rescue nitroglycerin for known angina. The generic instruction to use prescribed medication could include maintenance medicines. RCUK and NHS identify GTN specifically.",
+          "resolution": "Specified prescribed nitroglycerin for a known angina attack."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1ed950319fb8126",
+      "findings": []
     }
   ],
   "decision": null

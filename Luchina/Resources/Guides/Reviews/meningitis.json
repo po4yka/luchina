@@ -1,0 +1,40 @@
+{
+  "content": "5fac18f587a37539",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7c4599344b65a7ed",
+      "findings": [
+        {
+          "text": "Steps 1–2: Add emergency temperature and shivering warnings. NHS includes very low temperature, coldness or shivering, and specific infant fever thresholds of 38°C under 3 months and 39°C at 3–6 months.",
+          "resolution": "Added temperature and chills with infant thresholds."
+        },
+        {
+          "text": "Step 2: Extend the warning signs to all children under 5 and include weak or continuous crying and abnormal responsiveness. NHS identifies these as emergency triggers beyond infancy.",
+          "resolution": "Extended paediatric warnings to children under five."
+        },
+        {
+          "text": "Step 1: Include slurred or incoherent speech as an emergency warning for people aged 5 or over. NHS lists these independently of confusion.",
+          "resolution": "Added speech changes."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "77ab5944b3b054cb",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly require emergency help for a first seizure in anyone aged five or older, as NHS directs, even without other meningitis signs.",
+          "resolution": "Added immediate help for a first seizure at any age."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

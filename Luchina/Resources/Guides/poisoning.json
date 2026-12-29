@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pills.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "acid": {
       "title": "Acid and chemical burns",
@@ -61,6 +61,15 @@
       "published": "2025-12-16",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -92,8 +101,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out: card “Smell of gas” or “Carbon monoxide” (it has no smell). If a chemical is in the eye, rinse first, step below. For any poisoning, even without signs, call the emergency number or take the person to an emergency department at once.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все выходят на улицу и не возвращаются: карточка «Пахнет газом» или «Угарный газ» (он без запаха). Вещество в глазу — сначала промывайте, шаг ниже. При любом отравлении, даже без признаков, сразу звоните в экстренную службу или везите в приёмное отделение."
+        "en": "Get to safety first. For gas or fumes get everyone outside and stay out. Call emergency services immediately even without symptoms. No response? Call on speaker and check breathing now. No response and no normal breathing? If safe, start CPR immediately and follow the dispatcher. For chemicals, protect yourself, remove contaminated clothing and brush off dry powder. Immediately rinse exposed skin or eyes with plenty of water.",
+        "ru": "Сначала обеспечьте безопасность. При газе или испарениях выведите всех наружу и не возвращайтесь. Сразу звоните в экстренную службу даже без симптомов. Нет реакции? Звоните по громкой связи и сразу проверяйте дыхание. Нет реакции и нормального дыхания? Если безопасно, сразу начинайте СЛР и слушайте оператора. При химическом загрязнении защитите себя, снимите загрязнённую одежду и смахните сухой порошок. Кожу или глаза сразу обильно промывайте водой."
       },
       "support": [
         {
@@ -119,6 +128,81 @@
         {
           "source": "acid",
           "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "eye",
+          "passage": "Go to A&E or call 999 if"
+        },
+        {
+          "source": "eye",
+          "passage": "How to wash your eye"
+        },
+        {
+          "source": "eye",
+          "passage": "How to treat an eye injury at home: Don't"
+        },
+        {
+          "source": "acid",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        },
+        {
+          "source": "adult",
+          "passage": "Response and breathing"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "opioid-overdose",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible opioid overdose",
+            "ru": "Возможная передозировка опиоидов"
+          }
+        },
+        {
+          "guide": "swallowed-battery-magnet",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Swallowed a button battery or magnet",
+            "ru": "Ребёнок проглотил батарейку-таблетку или магнит"
+          }
+        },
+        {
+          "guide": "eye-injury",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Eye injury or chemical in the eye",
+            "ru": "Травма глаза или химия в глазу"
+          }
+        },
+        {
+          "guide": "chemical-burn",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Chemical on the skin",
+            "ru": "Химический ожог кожи"
+          }
+        },
+        {
+          "guide": "carbon-monoxide",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Carbon monoxide",
+            "ru": "Угарный газ"
+          }
         }
       ]
     },
@@ -204,8 +288,8 @@
     },
     {
       "text": {
-        "en": "No breathing, slow or irregular breathing, strong sleepiness, no response or very small pupils can mean an opioid overdose: call. If you have naloxone and are trained to use it, use it, and repeat as the packaging says.",
-        "ru": "Если человек не дышит, дышит медленно или неровно, очень сонный, не реагирует или у него очень маленькие зрачки, возможна передозировка опиоидов: звоните. Если у вас есть налоксон и вас учили им пользоваться, применяйте его, в том числе повторно, как сказано на упаковке."
+        "en": "Slow or irregular breathing, severe drowsiness and tiny pupils may mean opioid overdose. Call an ambulance. No response and no normal breathing? Begin CPR immediately. If trained and naloxone is available, give it as instructed on the pack, including repeat use. Keep checking breathing and response.",
+        "ru": "Медленное или неровное дыхание, сильная сонливость и очень узкие зрачки могут указывать на передозировку опиоидов. Вызывайте скорую. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Если есть налоксон и вы обучены, применяйте по инструкции на упаковке, в том числе повторно. Следите за дыханием и реакцией."
       },
       "support": [
         {
@@ -216,8 +300,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once with clean water that is not hot and call the emergency number. Rinse for at least {eye} minutes and until medical help takes over. Use the card “Eye injury or chemical in the eye”.",
-        "ru": "Если вещество попало в глаз, сразу начинайте промывать его чистой негорячей водой и звоните в экстренную службу. Промывайте не меньше {eye} минут и пока вас не сменят медики. Действуйте по карточке «Травма глаза или химия в глазу»."
+        "en": "If a chemical is in the eye, start to rinse at once with clean water that is not hot and call the emergency number. Rinse for at least {eye} minutes and until medical help takes over. Use the card “Eye injury or chemical in the eye”. Keep the eye open and use plenty of water at low pressure.",
+        "ru": "Если вещество попало в глаз, сразу начинайте промывать его чистой негорячей водой и звоните в экстренную службу. Промывайте не меньше {eye} минут и пока вас не сменят медики. Действуйте по карточке «Травма глаза или химия в глазу». Держите глаз открытым, используйте много воды без сильного напора."
       },
       "support": [
         {
@@ -236,8 +320,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it.",
-        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства."
+        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it. Use plenty of running or poured water. Do not try to neutralise the chemical.",
+        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства. Используйте много проточной воды или лейте воду из ёмкости. Не пытайтесь нейтрализовать вещество."
       },
       "support": [
         {

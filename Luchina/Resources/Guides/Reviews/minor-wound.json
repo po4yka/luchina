@@ -1,0 +1,31 @@
+{
+  "content": "f9aba9e7f28af71a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "762765be043d6185",
+      "findings": [
+        {
+          "text": "Step 1 EN: 'Loss of movement' sets a higher emergency threshold than the NHS instruction for difficulty moving. RU already includes impaired movement.",
+          "resolution": "Use difficulty moving in both languages."
+        },
+        {
+          "text": "Step 3: Add urgent assessment for cuts larger than about 5 cm and for feeling generally unwell without fever. NHS lists both independently.",
+          "resolution": "Added the size threshold and general illness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9aba9e7f28af71a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

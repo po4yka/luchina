@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "opioid-overdose",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible opioid overdose",
+    "ru": "Возможная передозировка опиоидов"
+  },
+  "scope": {
+    "en": "For suspected overdose of opioids, including opioid painkillers.",
+    "ru": "При подозрении на передозировку опиоидов, включая опиоидные обезболивающие."
+  },
+  "terms": {
+    "en": "opioid overdose naloxone pinpoint pupils heroin fentanyl",
+    "ru": "передозировка опиоиды налоксон узкие зрачки героин фентанил"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services immediately. Look for slow, irregular or absent breathing, extreme sleepiness, no response or very small pupils.",
+        "ru": "Сразу звоните в экстренную службу. Возможные признаки — медленное, неровное или отсутствующее дыхание, сильная сонливость, отсутствие реакции или очень узкие зрачки."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response and no normal breathing? Start CPR immediately. Follow the dispatcher. Do not wait for naloxone.",
+        "ru": "Нет реакции и нормального дыхания? Сразу начинайте СЛР. Слушайте оператора. Не ждите налоксона."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose and cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trained and naloxone is available, use it according to its instructions. Follow the package for when to repeat it. Keep checking breathing and response until help takes over. If unresponsive but breathing normally, use the recovery position unless injured.",
+        "ru": "Если есть налоксон и вы обучены его применять, используйте его по инструкции. Указания о повторном применении смотрите на упаковке. Следите за дыханием и реакцией до передачи медикам. Если реакции нет, но дыхание нормальное и травмы нет, используйте безопасное положение."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unconscious but breathing",
+            "ru": "Без сознания, но дышит"
+          }
+        }
+      ]
+    }
+  ]
+}

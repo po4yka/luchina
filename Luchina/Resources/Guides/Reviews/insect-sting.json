@@ -1,0 +1,40 @@
+{
+  "content": "f5596912c263c0d7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "69c73885b36b2750",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: Severe dizziness is routed to urgent advice instead of emergency services. NHS also requires an immediate call for marked drowsiness, very fast breathing, blue, grey or pale skin or lips, and a limp or unusually unresponsive child.",
+          "resolution": "Added emergency escalation for severe dizziness and drowsiness."
+        },
+        {
+          "text": "Step 3: Add urgent assessment after a previous severe allergic reaction to an insect bite or sting, or fever with swollen glands. NHS lists both as urgent triggers.",
+          "resolution": "Added previous severe reaction and fever with swollen glands."
+        },
+        {
+          "text": "Step 3 EN: 'Stomach pain with vomiting or dizziness' can imply that dizziness requires stomach pain. NHS treats dizziness or lightheadedness alone as an urgent trigger.",
+          "resolution": "Separated dizziness from abdominal pain with vomiting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "80a5b1333a322ec3",
+      "findings": [
+        {
+          "text": "Step 1: Add emergency calls for blue, grey or pale skin, tongue or lips and a limp or poorly responsive child, explicitly listed by NHS as anaphylaxis warning signs.",
+          "resolution": "Added skin, mouth and child emergency signs."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

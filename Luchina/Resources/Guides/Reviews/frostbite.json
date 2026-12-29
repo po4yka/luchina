@@ -1,5 +1,5 @@
 {
-  "content": "8cd11fcffc2cc3e1",
+  "content": "35648a5ce09a51dc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -621,6 +621,35 @@
           "resolution": "No change. The app gives no medicines and no doses. A doctor or a pharmacist decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2983dc7445c4adae",
+      "findings": [
+        {
+          "text": "Step 1: Include slurred speech and slow breathing in the hypothermia warning. NHS identifies these emergency signs, and CDC requires treating suspected hypothermia first.",
+          "resolution": "Added speech and breathing warnings."
+        },
+        {
+          "text": "Step 6: Make armpit warming explicitly conditional on preventing refreezing. The unconditional instruction conflicts with the preceding warning and MedlinePlus guidance.",
+          "resolution": "Limited warming to situations without a risk of refreezing."
+        },
+        {
+          "text": "Step 7: Restore the rewarming duration and endpoint. MedlinePlus specifies 15–30 minutes in warm water, with softening and return of colour and sensation indicating completion.",
+          "resolution": "Added the rewarming range and signs of recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "35648a5ce09a51dc",
+      "findings": []
     }
   ],
   "decision": null

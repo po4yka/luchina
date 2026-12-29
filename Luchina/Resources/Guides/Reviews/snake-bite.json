@@ -1,5 +1,5 @@
 {
-  "content": "b5fb0f11d701d1dc",
+  "content": "b59405ca4050b916",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -189,6 +189,44 @@
         {
           "text": "Step 6, both, 1 low: The card bans aspirin and ibuprofen but does not say that paracetamol can be taken for pain, as the NHS does.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26bcae536423133a",
+      "findings": [
+        {
+          "text": "Steps 1 and 5: Explicitly immobilise the bitten limb. General stillness omits the limb immobilisation required by RCUK and Healthdirect.",
+          "resolution": "Added limb immobilisation."
+        },
+        {
+          "text": "Step 5: Separate UK and Australian instructions. The blanket ban on tight wrapping and requirement to await dispatcher permission conflict with Healthdirect's immediate pressure immobilisation advice in Australia. RCUK advises against pressure dressings for UK adder bites.",
+          "resolution": "Separated the Australian pressure immobilisation procedure from UK adder advice."
+        },
+        {
+          "text": "Step 5: Add the RCUK warning against applying ice or heat to an adder bite.",
+          "resolution": "Excluded ice and heat for UK adder bites."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f321ad88b431fbf",
+      "findings": [
+        {
+          "text": "Step 5: Explicitly prohibit pressure dressings for UK adder bites; RCUK says “Do not apply a pressure dressing,” whereas the card prohibits only tight binding.",
+          "resolution": "Prohibited pressure dressings for a UK adder bite."
+        },
+        {
+          "text": "Step 5: Restrict Australian pressure immobilisation bandaging to bitten limbs to prevent dangerous neck or chest compression; Healthdirect specifies the arm or leg.",
+          "resolution": "Restricted Australian bandaging to limbs."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "88415de3ce764112",
+  "content": "2d36305f930048b0",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -626,6 +626,27 @@
           "resolution": "No change, left out on purpose. The fist and the pull in the same step show the movement."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d1c6210a64fa91c",
+      "findings": [
+        {
+          "text": "Step 8: The single-attempt limit for visible object removal appears only in step 9, after the link directs rescuers away. Include it before the CPR transition. RCUK specifies a single sweep.",
+          "resolution": "Moved the single attempt limit before the child CPR shortcut."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d36305f930048b0",
+      "findings": []
     }
   ],
   "decision": null

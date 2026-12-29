@@ -48,6 +48,8 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
+| `timerAction` | Optional reminder in English and Russian. Include the event that starts the interval and the action at the end. The content code also covers the elapsed time control. |
+| `links` | Optional shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a hidden guide available. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
@@ -91,7 +93,7 @@ The owner reads the card, the sources and the findings, then decides. Only recor
 "decision": { "result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "Content code" }
 ```
 
-A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A card in the bundled withdrawal list counts as hidden, so correct or withdraw each card that names it in the same change. The app itself does not hide the first card, because a missing link is less dangerous than a missing stroke card. Use `rejected` to record a refusal.
+A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A card in the bundled withdrawal list counts as hidden, so correct or withdraw each card that names it in the same change. If the bundle withdraws an older version and supplies a replacement that still needs approval, suspend the guides that quote its title. Apply the same rule to guides that quote a suspended guide. Keep their decisions. Restore them automatically when the replacement is available. A package withdrawal alone does not suspend other guides. Never show a shortcut to a missing version. Discreet guides do not share navigation history with other guides. Use `rejected` to record a refusal.
 
 ## Withdraw a guide
 

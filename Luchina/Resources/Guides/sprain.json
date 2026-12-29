@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "sprain",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "sprains-and-strains": {
+      "title": "Sprains and strains",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "region": "GB",
+      "published": "2024-04-23",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "dislocated-shoulder": {
+      "title": "Dislocated shoulder",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dislocated-shoulder/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Sprain or possible dislocation",
+    "ru": "Растяжение или возможный вывих"
+  },
+  "scope": {
+    "en": "For a painful joint after injury, including a possible shoulder dislocation.",
+    "ru": "При боли в суставе после травмы, в том числе при возможном вывихе плеча."
+  },
+  "terms": {
+    "en": "sprain twisted ankle shoulder dislocation",
+    "ru": "подвернул ногу растяжение вывих плеча сустав"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency care for a joint out of shape, a crack at injury, numbness, tingling or cold or blue skin. Do not try to put a shoulder back in place. Do not drive yourself. Any change in skin colour counts, including grey.",
+        "ru": "Обратитесь за экстренной помощью, если сустав деформирован, при травме слышался хруст, есть онемение, покалывание, кожа холодная или посинела. Не пытайтесь вправить плечо. Не садитесь за руль сами. Опасно любое изменение цвета кожи, включая серый оттенок."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "Emergency signs and suspected dislocation"
+        },
+        {
+          "source": "dislocated-shoulder",
+          "passage": "Emergency signs and suspected dislocation"
+        }
+      ],
+      "links": [
+        {
+          "guide": "broken-bone",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Broken bone",
+            "ru": "Перелом"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you suspect a dislocated shoulder, go to the emergency department now. Support the arm in a sling or towel. Do not move the upper arm. Seek emergency care for a misshapen shoulder or inability to move the arm. Pain, bruising or swelling after a shoulder injury also require emergency assessment.",
+        "ru": "При подозрении на вывих плеча сразу обратитесь в приёмное отделение. Поддерживайте руку косынкой или полотенцем. Не двигайте плечом. При деформации плеча или невозможности двигать рукой срочно обратитесь в приёмное отделение. При боли, синяках или отёке после травмы плеча тоже нужна экстренная оценка."
+      },
+      "support": [
+        {
+          "source": "dislocated-shoulder",
+          "passage": "What to do while waiting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a minor sprain, protect the joint, rest and elevate it. Seek urgent advice for severe or worsening pain, large swelling or inability to take weight. Avoid weight at first. Resume movement as pain allows. Get urgent advice for worsening swelling or bruising, difficulty walking or moving the joint, fever or chills.",
+        "ru": "При лёгком растяжении защитите сустав, обеспечьте покой и приподнимите конечность. При сильной или нарастающей боли, значительном отёке или невозможности наступить на ногу срочно обратитесь к врачу. Сначала избегайте нагрузки. Возобновляйте движения, когда боль позволит. Срочно обратитесь за помощью при нарастании отёка или синяков, трудностях с ходьбой или движением сустава, жаре или ознобе."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "Self-care and urgent advice"
+        }
+      ]
+    }
+  ]
+}

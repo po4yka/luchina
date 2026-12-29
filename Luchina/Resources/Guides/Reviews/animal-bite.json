@@ -1,5 +1,5 @@
 {
-  "content": "2e9be154c2ff0806",
+  "content": "9eb15ebc25514691",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -376,6 +376,36 @@
         {
           "text": "Step 8, ru, low: Faulty Russian: 'в ране мог остаться например, зуб, волосы, шерсть или грязь' has a broken parenthetical (missing comma before 'например', misplaced wording) and reads badly; e.g. 'в ране могло что-то остаться, например зуб, волосы, шерсть или грязь'.",
           "resolution": "No change, left out on purpose. A comma; the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28a4a141b01e8120",
+      "findings": [
+        {
+          "text": "Steps 2 and 4: Step 4 drops the exclusion for a torn-off body part and can prompt a prolonged wash before transport. Preserve the exclusion throughout. RCUK prioritises bleeding control, preservation and rapid transport.",
+          "resolution": "Excluded traumatic loss of tissue from the washing step."
+        },
+        {
+          "text": "Steps 1 and 8: Direct pressure is unqualified despite possible embedded teeth. NHS wound guidance says to leave embedded objects in place and press on either side.",
+          "resolution": "Added the embedded tooth exception before pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "abd460292a8915ed",
+      "findings": [
+        {
+          "text": "Step 4: Exclude wounds containing stuck teeth or objects from squeezing; NHS Cuts and grazes says never to press down on an embedded object.",
+          "resolution": "Excluded embedded objects from wound pressure."
         }
       ]
     }

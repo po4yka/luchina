@@ -1,5 +1,5 @@
 {
-  "content": "0953e79f526fc3c3",
+  "content": "c1b6eca918b9d6f6",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -467,6 +467,27 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4027bf942eac8640",
+      "findings": [
+        {
+          "text": "Step 8: Clarify that private transport after regaining consciousness is inappropriate when a neck or spinal injury is suspected. Step 1 and RCUK require emergency assistance and minimal neck movement.",
+          "resolution": "Require ambulance transport for possible spinal injury after waking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c1b6eca918b9d6f6",
+      "findings": []
     }
   ],
   "decision": null

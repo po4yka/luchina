@@ -75,6 +75,14 @@ class GuideTests(unittest.TestCase):
         data = b'{"discreet": true}'
         self.assertEqual(verifier["content"](data), verifier["digest"](data, around + discreet))
 
+    def test_elapsed_time_label_only_affects_cards_that_use_it(self):
+        clock = verifier["interface"](table="GuideBrowser", keys=["Elapsed time"])
+        around = verifier["interface"]()
+        timed = (GUIDES / "burns.json").read_bytes()
+        self.assertEqual(verifier["content"](timed), verifier["digest"](timed, around + clock))
+        plain = (GUIDES / "cpr-adult.json").read_bytes()
+        self.assertEqual(verifier["content"](plain), verifier["digest"](plain, around))
+
     def test_discreet_is_an_optional_boolean(self):
         for value in (True, False):
             verifier["check_guide"](self.guide | {"discreet": value}, "burns")
@@ -82,13 +90,35 @@ class GuideTests(unittest.TestCase):
             self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
 
     def test_a_card_can_only_name_a_visible_card(self):
-        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding")}
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding",
+                                                                                 "embedded-object", "open-chest", "amputation")}
         verifier["check_references"](guides, set(guides))
         with self.assertRaisesRegex(ValueError, "hidden card cpr-child"):
             verifier["check_references"](guides, set(guides) - {"cpr-child"})
         guides["cpr-child"]["title"]["ru"] = "Другое"
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
+
+    def test_links_are_versioned_and_bounded(self):
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        step = guides["recovery-position"]["steps"][2]
+        for field, value in [("version", 3), ("step", 99), ("step", 3), ("guide", "missing")]:
+            with self.subTest(field=field, value=value):
+                link = step["links"][0]
+                previous, link[field] = link[field], value
+                with self.assertRaisesRegex(ValueError, "destination"):
+                    verifier["check_references"](guides, set())
+                link[field] = previous
+        self.reject("missing or unknown language", lambda guide: guide["steps"][0].update(timerAction={"en": "Stop"}))
+        self.reject("invalid link", lambda guide: guide["steps"][0]["links"][0].update(step=0))
+
+    def test_withdrawn_references_resume_only_after_replacement(self):
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        suspend = verifier["suspended_references"]
+        self.assertEqual(suspend(guides, set(guides), {"cpr-adult"}), set())
+        suspended = suspend(guides, set(guides) - {"cpr-adult"}, {"cpr-adult"})
+        self.assertIn("recovery-position", suspended)
+        self.assertNotIn("meeting-point", suspended)
 
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))

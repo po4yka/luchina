@@ -57,7 +57,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
         // Each call reads all guides and reviews.
-        let isApproved = try approved(id)
+        let isApproved = try approved(id) && !GuideLibrary.bundled.suspended.contains(id)
         #expect(shown.contains(id) == isApproved, "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
@@ -209,21 +209,31 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
 
 /// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
-    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2]),
+    ("maternal-emergency", ["period": 1, "fever": 38, "drink": 8, "food": 24]),
+    ("ketoacidosis", ["blood": 3, "urine": 2, "risk": 1.6, "min": 0.6, "max": 1.5, "again": 2]),
+    ("sepsis", ["age": 5, "young": 3, "older": 6, "fever": 38, "high": 39, "low": 36, "dry": 12, "hours": 18]),
+    ("meningitis", ["age": 5, "young": 3, "older": 6, "fever": 38, "high": 39, "low": 36]),
+    ("minor-wound", ["length": 5]),
+    ("frostbite", ["minimum": 15, "maximum": 30]),
+    ("unresponsive", ["check": 10, "alone": 1]),
+    ("amputation", ["above-min": 5, "above-max": 7]),
+    ("cpr-adult", ["check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
                     "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
+    ("chemical-burn", ["rinse": 1, "eye": 20]),
+    ("febrile-seizure", ["seizure": 5, "day": 24, "sleepy": 1, "child": 5]),
     ("severe-bleeding", ["above-min": 5, "above-max": 7]),
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
-    ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
+    ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38, "heal": 2]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15]),
     ("recovery-position", ["infant": 1, "turn": 30]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
     ("asthma-attack", ["again": 10, "doctor": 2]),
-    ("seizure", ["limit": 5, "breaths": 5]),
-    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45, "tablets": 5]),
+    ("seizure", ["limit": 5, "breaths": 5, "child": 5]),
+    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45]),
     ("poisoning", ["rinse": 1, "eye": 20]),
     ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3]),
     ("electric-shock", ["line": 10, "cooling": 20]),
@@ -254,7 +264,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("sewage-spill", ["dry": 24]),
     ("earthquake-prepare", ["days": 3]),
     ("after-flood", ["air": 30, "low": 24, "high": 48]),
-    ("heatstroke", ["rest": 30, "fan": 35]),
+    ("heatstroke", ["rest": 30, "fan": 35, "cool": 15]),
     ("hot-weather", ["fan": 35, "low": 2, "high": 3]),
     ("car-in-snow", ["run": 10]),
     ("extreme-cold", ["infant": 1]),
@@ -520,4 +530,59 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Suite struct FirstAidTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test func jumpsRespectAgeVersionAndBackHistory() throws {
+        let guide = try #require(library.guides.first { $0.id == "recovery-position" })
+        var reader = OpenGuide(guide: Guide(guide, .russian), step: 2)
+        let injury = try #require(reader.destinations(in: library, language: .russian).first)
+        #expect(injury.index == 7)
+        reader.follow(injury.guide, step: injury.index)
+        #expect(reader.step == 7)
+        reader.back()
+        #expect(reader.step == 2)
+        reader.step = 1
+        let child = try #require(reader.destinations(in: library, language: .russian).first { $0.guide.id == "cpr-child" })
+        reader.follow(child.guide, step: child.index)
+        #expect(reader.id == "cpr-child" && reader.step == 0)
+        let scope = try #require(reader.guide.scope)
+        #expect(reader.spokenInstruction.hasPrefix(scope))
+        reader.back()
+        #expect(reader.id == "recovery-position" && reader.step == 1)
+        let unavailable = GuideLibrary(files: [:], withdrawals: noWithdrawals)
+        #expect(reader.destinations(in: unavailable, language: .russian).isEmpty)
+        reader.step = 2
+        let stale = GuideLibrary(files: ["recovery-position": try JSONSerialization.data(withJSONObject:
+            object("recovery-position").merging(["version": 3]) { _, new in new })], withdrawals: noWithdrawals, showHidden: true)
+        #expect(reader.destinations(in: stale, language: .russian).isEmpty)
+    }
+
+    @Test func rhythmStopsDuringAEDAnalysisAndBreathsAlone() throws {
+        for (id, steps) in [("cpr-adult", [10]), ("cpr-child", [13, 15])] {
+            let document = try #require(library.guides.first { $0.id == id })
+            for step in steps { #expect(document.steps[step - 1].rhythm == nil) }
+        }
+    }
+
+    @Test func initialBreathsAreNotRepeated() throws {
+        for (id, step) in [("person-in-water", 5), ("seizure", 8)] {
+            let document = try #require(library.guides.first { $0.id == id })
+            let place = OpenGuide(guide: Guide(document, .english), step: step)
+            let links = place.destinations(in: library, language: .english)
+            #expect(links.first { $0.guide.id == "cpr-child" }?.index == 6)
+            #expect(links.first { $0.guide.id == "cpr-adult" }?.index == 3)
+        }
+    }
+
+    @Test func suspendedGuidesKeepTheirDecisions() throws {
+        let live = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews, withdrawals: GuideLibrary.bundledWithdrawals)
+        for id in live.suspended {
+            #expect(try approved(id))
+            #expect(!live.guides.contains { $0.id == id })
+        }
+        #expect(library.suspended.isEmpty)
+    }
 }

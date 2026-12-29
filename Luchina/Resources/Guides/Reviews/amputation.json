@@ -1,0 +1,36 @@
+{
+  "content": "40d7811ffc0dd285",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca81a91038bb651c",
+      "findings": [
+        {
+          "text": "Step 1: Restrict tourniquet application to trained rescuers or those directed by emergency services. RCUK explicitly limits equipment use.",
+          "resolution": "Added the training or dispatcher condition."
+        },
+        {
+          "text": "Step 1: The standalone tourniquet instruction omits safe placement, tightening until bleeding stops, recording application time and never releasing it. RCUK requires these safeguards, and the optional link cannot guarantee access.",
+          "resolution": "Added placement, tightening, time and release safeguards to the initial instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "547b26b7d8dfff69",
+      "findings": [
+        {
+          "text": "Step 1: Specify tourniquet placement 5–7 cm above the injury to prevent placement too close to the wound (RCUK Control of life-threatening bleeding).",
+          "resolution": "Specified distance from the wound using the RCUK range."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

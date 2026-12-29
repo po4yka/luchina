@@ -1,5 +1,5 @@
 {
-  "content": "b3d6e786aab29c97",
+  "content": "0b607539c02d1931",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -253,6 +253,40 @@
         {
           "text": "Step 8, ru, low: «Если его рвёт» can suggest ongoing vomiting. The English and NWS wording also covers a single episode of vomiting.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "833eb8482eecf4d3",
+      "findings": [
+        {
+          "text": "Step 6: Continuous cooling until help arrives omits the RCUK limit when core temperature cannot be measured. Cool for 15 minutes or until neurological symptoms resolve, whichever comes first.",
+          "resolution": "Added the RCUK interval and neurological endpoint for active cooling."
+        },
+        {
+          "text": "Step 8 RU timer: The instruction to call only if there is no improvement weakens the NHS threshold. Call if still unwell after 30 minutes, even with partial improvement.",
+          "resolution": "Call if still unwell at the end."
+        },
+        {
+          "text": "Step 8 timer: Include vomiting as an immediate escalation trigger. NWS requires immediate medical attention for vomiting, without waiting for the timer.",
+          "resolution": "Added immediate escalation for vomiting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f9307d53e68e13f",
+      "findings": [
+        {
+          "text": "Step 1: Include agitation as an emergency warning sign to prevent delayed treatment, as RCUK lists “confusion, agitation, disorientation, seizures or unresponsiveness”.",
+          "resolution": "Included agitation as a reason to call immediately."
         }
       ]
     }

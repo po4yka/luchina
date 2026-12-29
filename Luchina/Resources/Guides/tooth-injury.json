@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "tooth-injury",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "knocked-out-tooth": {
+      "title": "Knocked-out tooth",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/knocked-out-tooth/",
+      "region": "GB",
+      "published": "2025-02-06",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "chip": {
+      "title": "Chipped, broken or cracked tooth",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/chipped-broken-or-cracked-tooth/",
+      "region": "GB",
+      "published": "2025-01-09",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Knocked-out or broken tooth",
+    "ru": "Выбитый или сломанный зуб"
+  },
+  "scope": {
+    "en": "For a dental injury. A baby tooth must never go back in.",
+    "ru": "При травме зуба. Молочный зуб нельзя вставлять обратно."
+  },
+  "terms": {
+    "en": "tooth knocked out broken tooth dentist milk",
+    "ru": "выбили зуб сломан зуб скол стоматолог молочный"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Hold a knocked-out tooth by the white crown, never the root. Preserve it immediately as below. Arrange emergency dental care in parallel or immediately afterwards, even if the tooth is missing.",
+        "ru": "Выбитый зуб держите за белую коронку, не за корень. Сразу сохраните зуб, как описано дальше. Одновременно или сразу после этого срочно обратитесь к стоматологу, даже если зуб не нашли."
+      },
+      "support": [
+        {
+          "source": "knocked-out-tooth",
+          "passage": "What to do"
+        }
+      ],
+      "illustration": {
+        "name": "FirstAidTooth",
+        "label": {
+          "en": "Touch only the white crown, away from the roots.",
+          "ru": "Держите только за белую коронку, не за корни."
+        },
+        "sha256": "33ace3e8e0e14240fed1bc795720053dca2da7eb7bc2d279a9cca3b387324141"
+      }
+    },
+    {
+      "text": {
+        "en": "Never put a baby tooth back. For a known permanent tooth, gently rinse dirt off in milk or saline. Only if it slides in easily, put it back and bite gently on a clean cloth. Otherwise or if unsure, immediately store in milk or the person’s saliva in a container. Go to the dentist now.",
+        "ru": "Молочный зуб не вставляйте. Если зуб точно постоянный, осторожно смойте грязь молоком или физраствором. Только если зуб легко встаёт на место, верните его и слегка прикусите чистую ткань. Иначе или при сомнениях сразу положите зуб в ёмкость с молоком или слюной пострадавшего. Срочно к стоматологу."
+      },
+      "support": [
+        {
+          "source": "knocked-out-tooth",
+          "passage": "If you cannot put it back"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If part of a tooth breaks off, keep the piece in milk and take it to a dentist. See a dentist for any chip or crack.",
+        "ru": "Если откололась часть зуба, положите её в молоко и отнесите стоматологу. При любом сколе или трещине обратитесь к стоматологу."
+      },
+      "support": [
+        {
+          "source": "chip",
+          "passage": "Broken tooth"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "spine-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "recovery": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible spinal injury",
+    "ru": "Подозрение на травму позвоночника"
+  },
+  "scope": {
+    "en": "After a crash, dive, fall from height or crushing injury.",
+    "ru": "После ДТП, ныряния, падения с высоты или сдавления."
+  },
+  "terms": {
+    "en": "spine back neck numb paralysis diving pelvis pelvic fracture",
+    "ru": "позвоночник спина шея онемение паралич нырнул ноги не чувствует таз перелом таза"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for danger and call an ambulance. Ask the person to keep still. Do not force the neck into position. Check response and breathing now. An alert person can support their own neck in a comfortable position. For suspected pelvic fracture call an ambulance and do not raise the legs.",
+        "ru": "Убедитесь в безопасности и вызовите скорую. Попросите человека не двигаться. Не выпрямляйте шею силой. Сразу проверьте реакцию и дыхание. Человек в сознании может сам удерживать шею в удобном положении. При подозрении на перелом таза вызывайте скорую и не поднимайте ноги."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Assessment of a person in need of first aid"
+        },
+        {
+          "source": "bone",
+          "passage": "Suspected broken back, neck or pelvis"
+        }
+      ],
+      "links": [
+        {
+          "guide": "spine-injury",
+          "version": 1,
+          "step": 3,
+          "label": {
+            "en": "Face down · airway blocked",
+            "ru": "Лицом вниз · дыхательные пути закрыты"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If unresponsive support the head and neck and check the airway immediately, even if face down. An open airway comes first. If face down and the airway must be opened or CPR is needed, roll the whole body onto the back together, with helpers if possible. Keep the neck aligned with the body. No response and no normal breathing? Call and start CPR immediately.",
+        "ru": "При отсутствии реакции поддерживайте голову и шею, немедленно проверьте проходимость дыхательных путей даже в положении лицом вниз. Свободные дыхательные пути важнее неподвижности. Если человек лежит лицом вниз и нужно открыть дыхательные пути или начать СЛР, поверните его на спину всем телом, лучше с помощниками. Держите шею на одной линии с туловищем. Нет реакции и нормального дыхания? Звоните и немедленно начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If unresponsive and breathing normally, support the head and neck. Do not turn routinely. If the airway cannot stay clear, immediately roll the whole body onto the side as one unit. Keep the airway open, monitor breathing and tell the dispatcher.",
+        "ru": "Если нет реакции, но дыхание нормальное, поддерживайте голову и шею. Не поворачивайте без необходимости. Если не удаётся сохранить дыхательные пути свободными, немедленно поверните всё тело на бок как единое целое. Следите за проходимостью дыхательных путей и дыханием, сообщите оператору."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "recovery",
+          "passage": "Spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 9,
+          "label": {
+            "en": "Airway cannot stay clear",
+            "ru": "Не удаётся сохранить проходимость дыхательных путей"
+          }
+        }
+      ]
+    }
+  ]
+}

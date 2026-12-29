@@ -46,11 +46,53 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
+    private let direct: [String: String]
+
+    private static func normalize(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    // A hidden choking guide can otherwise displace the available child CPR guide.
+    // Require an explicit age AND absence of breathing. Breathlessness alone is different.
+    private static let children = Set(normalize("""
+        child kid baby infant newborn toddler daughter son ребёнок младенец малыш грудничок новорождённый дочка дочь
+        malysh rebenok kind säugling baby neugeborenes enfant bébé nourrisson niño niña bebé hijo hija
+        bambino bambina neonato dziecko niemowlę noworodek дитина дитинка немовля малюк ბავშვი ბავშვმა ჩვილი bavshvi
+        """).split(separator: " ").map(String.init))
+    private static let absentBreathing = ["not breathing", "stopped breathing", "no breathing", "не дышит", "нет дыхания",
+        "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",
+        "no respira", "non respira", "nie oddycha", "не дихає", "არ სუნთქავს", "ar suntqavs"]
+
+    private func priority(_ text: String) -> String? {
+        let query = Self.normalize(text)
+        guard !query.isEmpty else { return nil }
+        if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)),
+           Self.absentBreathing.contains(where: { " \(query) ".contains(" \($0) ") }) {
+            return "cpr-child"
+        }
+        guard let id = direct[query], guides[id] != nil || hidden.contains(id) else { return nil }
+        return id
+    }
+
+    func isUnavailableEmergency(_ text: String) -> Bool {
+        if let id = priority(text) { return hidden.contains(id) }
+        return index.search(query: text).first == SearchTerms.call && guides[SearchTerms.call] == nil
+    }
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
+        var matches: [String: Set<String>] = [:]
+        for id in FirstAidSection.identifiers {
+            for language in languages {
+                if let name = SearchTerms.bundled[id]?[language.rawValue]?.names {
+                    matches[Self.normalize(name), default: []].insert(id)
+                }
+            }
+        }
+        direct = matches.compactMapValues { $0.count == 1 ? $0.first : nil }
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
@@ -63,7 +105,7 @@ struct GuideSearch: Sendable {
         let calls = SearchTerms.urgent.filter { !shown.contains($0.id) }.map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0.id, languages, \.names), terms: terms($0), text: "", urgent: true, general: false)
         }
-        // A birth or a suicide has no guide. Without an entry of its own, a guide with a similar word would be first.
+        // A report of imminent suicide or birth still needs the emergency call first.
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
@@ -94,6 +136,10 @@ struct GuideSearch: Sendable {
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
+        if let id = priority(text) {
+            guard let guide = guides[id] ?? guides[SearchTerms.call] else { return [] }
+            return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
@@ -107,10 +153,16 @@ struct GuideSearch: Sendable {
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
-    func isNearDanger(_ text: String) -> Bool { phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false }
+    func isNearDanger(_ text: String) -> Bool {
+        if let id = priority(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return true }
+        return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
+    }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
+        if let id = priority(text), hidden.contains(id) || guides[id]?.urgency == .immediate {
+            return guides[id] ?? guides[SearchTerms.call]
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate ? $0 : nil } }
@@ -121,6 +173,10 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        if let id = priority(text) {
+            if let guide = guides[id] { return [guide] }
+            return [guides[SearchTerms.call]].compactMap { $0 }
+        }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

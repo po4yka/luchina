@@ -1,0 +1,36 @@
+{
+  "content": "4d91fa976bf14eab",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "46449c0829ebbc4f",
+      "findings": [
+        {
+          "text": "Steps 3–4: Add immediate airway assessment and head-and-neck stabilization for an unresponsive person, including when face down. RCUK requires checking airway patency and maintaining neck stability before deciding whether to roll.",
+          "resolution": "Added immediate airway assessment and neck support in the prone position."
+        },
+        {
+          "text": "Step 4: Do not delay necessary airway protection while awaiting dispatcher instructions. RCUK prioritizes opening the airway over immobilization, and St John requires side positioning when the airway cannot remain open.",
+          "resolution": "Moved emergency airway protection before further dispatcher guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3490536bca9cc5d3",
+      "findings": [
+        {
+          "text": "Step 1: The face-down shortcut skips step 2, so repeat the CPR trigger in step 3 to prevent delayed compressions (RCUK Adult BLS, Recognising cardiac arrest).",
+          "resolution": "Repeated the CPR trigger on the face-down branch."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

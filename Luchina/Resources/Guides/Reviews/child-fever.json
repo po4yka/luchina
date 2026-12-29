@@ -1,5 +1,5 @@
 {
-  "content": "c3b42dfe431fb871",
+  "content": "96c345524ee00f70",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -299,6 +299,44 @@
       "date": "2026-12-28",
       "content": "c3b42dfe431fb871",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "300f2646a25c18e7",
+      "findings": [
+        {
+          "text": "Step 4: Call immediately if the child is unresponsive, then assess breathing while connecting. The current sequence checks breathing first and makes the call conditional on abnormal breathing, contrary to RCUK 2025.",
+          "resolution": "Added immediate call for no response."
+        },
+        {
+          "text": "Step 4: Add the post-seizure branch for an unresponsive child breathing normally. NHS and RCUK require an open airway, recovery positioning unless injured, and continued breathing checks.",
+          "resolution": "Added the normal breathing branch."
+        },
+        {
+          "text": "Step 4: Add the NHS instruction not to move the child during the seizure. Avoiding restraint alone does not cover moving them.",
+          "resolution": "Added the warning against moving a child during the fit."
+        },
+        {
+          "text": "Step 9: EN permits ibuprofen for asthma with unspecified medical advice. NHS requires a doctor's recommendation, as RU already states.",
+          "resolution": "Specified a doctor's recommendation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8b633c4f4b53ce93",
+      "findings": [
+        {
+          "text": "Step 4: Check breathing after every seizure and restrict CPR to an unresponsive child with abnormal breathing, as NHS and RCUK specify.",
+          "resolution": "Check breathing after every seizure and require both CPR criteria."
+        }
+      ]
     }
   ],
   "decision": null
