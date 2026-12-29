@@ -1,6 +1,14 @@
 {
-  "content": "eebdc2f0c0242882",
+  "content": "e23fc68f5f73b10c",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0e0a14558ec961da",
+      "findings": []
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -299,6 +307,231 @@
           "resolution": "No change. The order puts the most urgent action first."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8deeb9cb376a7a31",
+      "findings": [
+        {
+          "text": "High | Step 1 | EN/RU | Omits staying buckled inside the stranded vehicle to protect occupants if another vehicle slides into it. High | Steps 1, 5 | EN/RU | Engine shutdown is unconditional. NHS qualifies stopping the source with feasibility, so evacuation must not be delayed. High | Step 3 | EN/RU | Omits the requirement that the exhaust system work properly. A clear tailpipe alone does not establish safe operation. High | Step 4 | EN/RU | Symptoms appear only after engine-running instructions. Carbon monoxide is odorless and colorless, so absence of symptoms cannot establish safety. Medium | Step 5 | EN/RU | Omits serious poisoning symptoms including confusion, weakness, breathing difficulty, chest pain and loss of consciousness. Medium | Step 5 | RU | «Без разрешения спасателей» restricts clearance to rescuers. NHS requires advice before returning without specifying rescuers. Medium | Step 8 | EN/RU | Putting on every available warm garment omits the CDC precaution to remove excess layers before overheating and sweating. High | Step 9 | EN/RU | Omits that drowsiness, confusion and slurred speech can indicate hypothermia requiring urgent medical assessment. Medium | Step 10 | EN/RU | Omits limiting melted snow to emergencies without other water and boiling for one minute to kill most germs.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c8c5e2886e82605b",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Chest or muscle pain is missing from the carbon monoxide emergency warning signs identified by the NHS. High, step 9, EN/RU: Confusion also indicates possible carbon monoxide poisoning. This step omits immediate evacuation and could encourage remaining inside.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b43217f52dea8444",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: Exhaust clearing lacks an explicit safety condition for leaving the vehicle. If unsafe to exit, keep the engine off. Medium, step 4, EN/RU: Omits Wisconsin DOT's condition to run the engine only when necessary for warmth, presenting hourly operation as routine. High, step 9, EN/RU: Confusion triggers a hypothermia call before carbon monoxide evacuation. Step 5 requires immediate evacuation for confusion, then calling outside.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dc256535b84d2934",
+      "findings": [
+        {
+          "text": "High, step 3, RU: «Не заводите» only prohibits starting. If checking the exhaust is unsafe, an already running engine must also be stopped. High, step 4, RU: «Не заводите» omits the English prohibition on keeping the engine running when poisoning is suspected. High, step 5, EN/RU: Symptoms alone trigger evacuation without suspected carbon monoxide exposure, potentially sending occupants into a blizzard for unrelated symptoms. High, step 9, EN: Reporting possible hypothermia ‘too’ leaves the emergency call unclear when carbon monoxide exposure is unlikely. Russian explicitly requests help.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "04536f070ffaf6f3",
+      "findings": [
+        {
+          "text": "High, step 3, EN: “Leave the engine off” fails to tell occupants to stop an already running engine when exhaust inspection is unsafe. Medium, step 5, EN/RU: The Carbon monoxide card may be unavailable. The unconditional referral can send users searching during an emergency.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c1c521da2ef1c48",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: Exhaust precautions follow the emergency call. An already running engine with a blocked tailpipe can rapidly poison occupants. Medium, step 5, EN/RU: The linked carbon monoxide card may be unavailable. Explicitly warn against re-entering to rescue someone left inside. Medium, step 9, EN/RU: Movement advice follows suspected hypothermia without distinguishing prevention from severe hypothermia, which requires gentle handling.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3703bab0d9215030",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: After evacuation, stopping the engine could imply re-entering the contaminated car. Explicitly prohibit returning to switch it off. Medium, step 5, EN/RU: The Carbon monoxide card may be unavailable. Make the reference conditional on availability.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ae7e8cb986345db3",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Collapse is explicitly covered, but breathing assessment and immediate CPR for unresponsive casualties without normal breathing are missing before the link.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d87327d3f6334228",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: The carbon monoxide link precedes checking responsiveness and breathing and starting CPR when indicated. Move these immediate actions before the link.",
+          "resolution": "CDC, NWS and Wisconsin DOT support staying with a safe car, a clear exhaust before every start, ventilation, limited heating and signalling. Suspected CO requires fresh air before a call from outside. The engine stays off if a check is unsafe. The final movement advice is for well occupants only. The step gives the safety check, emergency call and CPR action before the link. Do not enter the car again to turn off the engine."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09eac34b2ddb2c87",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3eedec0270641640",
+      "findings": [
+        {
+          "text": "Step 1 choices (EN/RU, wisdot): All three shortcuts bypass the emergency call in step 2. Keep the call instruction accessible on each route.",
+          "resolution": "The first step now includes the emergency call and location before the shortcuts."
+        },
+        {
+          "text": "Step 1 choice and step 5 (EN/RU, co): The symptom shortcut omits dizziness, although step 5 includes it. Align the shortcut with the full symptom list.",
+          "resolution": "Added dizziness to both labels."
+        },
+        {
+          "text": "Step 4 (EN/RU, cdcstranded, nwssurvival): The 10-minute hourly schedule is supported. The explicit electric-car exclusion is not addressed by either excerpt.",
+          "resolution": "The CDC schedule uses engine exhaust precautions. The wording limits the schedule to the engine type that produces exhaust. It sets no electric vehicle schedule."
+        },
+        {
+          "text": "Step 5 (EN/RU, co, nwssurvival): The NHS excerpt omits the actual symptom list and immediate-response instructions. Verify the symptoms, engine shutdown and fresh-air response. Include the supported need for hospital assessment for carbon monoxide poisoning.",
+          "resolution": "Checked NHS symptoms and hospital assessment. Added emergency medical help and assessment. Keep the exhaust precautions in the preceding steps."
+        },
+        {
+          "text": "Step 6 (EN/RU, nwssurvival): The excerpt supports the nighttime interior light but contains no bright-cloth instruction.",
+          "resolution": "NWS During a Winter Storm explicitly advises a bright cloth on the antenna or door."
+        },
+        {
+          "text": "Step 8 (EN/RU, cdcstranded): Qualify 'all' warm clothing with removing excess layers if too warm to prevent sweating. Sitting close together is not established by the excerpt.",
+          "resolution": "The full CDC stranded vehicle section advises huddling for warmth. Added the CDC and NWS precaution against sweating."
+        },
+        {
+          "text": "Step 9 (EN/RU, cdcstranded, nwssurvival): Staying awake is not supported by the supplied excerpts. The movement advice also omits fingers and toes.",
+          "resolution": "CDC explicitly advises staying awake. Added fingers and toes from the NWS exercise paragraph."
+        },
+        {
+          "text": "Step 11 (EN/RU, nwssurvival, cdcstranded): The excerpts support avoiding overexertion and sweating, but do not specifically prohibit pushing the car or digging heavy snow. Verify those examples or state the general precaution.",
+          "resolution": "NWS names pushing a car and shovelling heavy snow as examples of overexertion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9954764bc4c8a1d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3–4 (wisdot, cdcstranded): Require a functioning, unobstructed exhaust system before running the engine for heat. A working engine and a snow-free tailpipe alone do not establish exhaust safety.",
+          "resolution": "Both engine steps now require a functioning and unobstructed exhaust system."
+        },
+        {
+          "text": "Step 1 (wisdot): Tell occupants to remain buckled while sheltering in the stranded vehicle. Both languages omit this protection.",
+          "resolution": "Added the Wisconsin seat belt instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ff934fd0016528e",
+      "findings": [
+        {
+          "text": "Step 5 (RU, co, nwssurvival): Replace «Обеспечьте приток свежего воздуха» with an explicit instruction to get into fresh air immediately. The current wording could lead someone with suspected carbon monoxide poisoning to remain in the contaminated cabin.",
+          "resolution": "Both languages now specify immediate fresh air and emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da87bfdd5e5ad273",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "70f3404d9f9d1da6",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: The shortcuts to steps 3 and 8 bypass step 2, which tells stranded occupants to call emergency services, report their location and follow instructions. Step 1 places the emergency call in the context of suspected carbon monoxide poisoning. Occupants without symptoms can therefore miss the general rescue call recommended by Wisconsin DOT. Move that instruction before the shortcuts.",
+          "resolution": "The engine and insulation shortcuts now follow the general call and location step. The first step keeps only the immediate CO warning shortcut."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e23fc68f5f73b10c",
+      "findings": []
     }
   ],
   "decision": null

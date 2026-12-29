@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "tornado",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tornado",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "flood": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwshur2": {
+      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-action",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "tornado": {
+      "title": "During a Tornado",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tornado-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "low": {
+      "title": "Basic Tornado Safety Rules",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/pub/pnstornadosafety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Tornado",
+    "ru": "Смерч или торнадо"
+  },
+  "scope": {
+    "en": "For a tornado warning or a funnel approaching you.",
+    "ru": "При предупреждении о смерче или приближении воронки."
+  },
+  "terms": {
+    "en": "tornado twister funnel cloud approaching shelter",
+    "ru": "смерч торнадо воронка вихрь укрытие приближается"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Take shelter now. In a sturdy building, go to a safe room or a small interior room away from windows on the lowest safe floor. Use a basement only if it cannot flood. Shield yourself with cushions or blankets.",
+        "ru": "Сразу укройтесь. В прочном здании идите в убежище или маленькую внутреннюю комнату без окон на самом нижнем безопасном этаже. В подвал можно только без угрозы затопления. Прикройтесь подушками или одеялами."
+      },
+      "support": [
+        {
+          "source": "tornado",
+          "passage": "At Your House"
+        },
+        {
+          "source": "low",
+          "passage": "In an enclosed home"
+        },
+        {
+          "source": "nwshur2",
+          "passage": "If not ordered to evacuate"
+        },
+        {
+          "source": "flood",
+          "passage": "Get to Higher Ground"
+        },
+        {
+          "source": "low",
+          "passage": "In an enclosed home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outdoors or in a mobile home, get to a sturdy building now if possible. Avoid sheds, storage units and tents. As a last resort outdoors, get low, cover your head and choose a low spot only if it cannot flood.",
+        "ru": "С улицы или из передвижного дома по возможности сразу перейдите в прочное здание. Склад, сарай и палатка не подходят. В крайнем случае на улице пригнитесь и прикройте голову. Выбирайте углубление только без угрозы затопления."
+      },
+      "support": [
+        {
+          "source": "low",
+          "passage": "If you cannot get indoors"
+        },
+        {
+          "source": "tornado",
+          "passage": "Outside"
+        },
+        {
+          "source": "flood",
+          "passage": "Get to Higher Ground"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A car is unsafe. If you can reach the nearest shelter in time, go there. If you cannot reach shelter and stay in the car, get down low and cover your head.",
+        "ru": "Машина не защитит. Если успеете, доберитесь до ближайшего укрытия. Если не успеваете и остаётесь в машине, пригнитесь как можно ниже и закройте голову руками."
+      },
+      "support": [
+        {
+          "source": "tornado",
+          "passage": "In a vehicle"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At school or work, follow the plan. Go quickly and calmly to the tornado shelter. Avoid windows and large open rooms such as gyms.",
+        "ru": "В школе или на работе быстро и спокойно идите в укрытие по плану на случай смерча. Держитесь подальше от окон и больших залов, например спортзала."
+      },
+      "support": [
+        {
+          "source": "tornado",
+          "passage": "At Your Workplace or School"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep listening to local warnings and instructions from your shelter.",
+        "ru": "В укрытии продолжайте слушать местные предупреждения и указания служб."
+      },
+      "support": [
+        {
+          "source": "tornado",
+          "passage": "Stay Weather-Ready"
+        }
+      ]
+    }
+  ]
+}

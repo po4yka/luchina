@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "id": "evacuation-with-infant",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "leave": {
+      "title": "Be Prepared in Case You Need to Evacuate",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/be-prepared-in-case-you-need-to-evacuate.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "feeding": {
+      "title": "Feeding Your Child Safely During a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/breastfeeding/php/guidelines-recommendations/feeding-your-child-safely-during-a-disaster.html",
+      "region": "US",
+      "published": "2025-02-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "kit": {
+      "title": "Emergency List for Families With Infants and Young Children",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/checklist.html",
+      "region": "US",
+      "published": "2026-08-03",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "sling": {
+      "title": "What you'll need for your baby",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/what-you-will-need-for-your-baby/",
+      "region": "GB",
+      "published": "2024-05-30",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "car": {
+      "title": "Preventing Child Passenger Injury",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/child-passenger-safety/prevention/",
+      "region": "US",
+      "published": "2026-04-23",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "special": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
+      "region": "US",
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "fresh": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "special",
+      "quote": "with frozen ice packs for up to 24 hours"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "feeding",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    },
+    "age": {
+      "amount": 2,
+      "unit": "month",
+      "source": "feeding",
+      "quote": "younger than 2 months old"
+    },
+    "thawed": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "special",
+      "quote": "used within 24 hours from the time it thaws completely"
+    }
+  },
+  "title": {
+    "en": "Evacuation with a baby",
+    "ru": "Эвакуация с младенцем"
+  },
+  "scope": {
+    "en": "When you must leave with a baby in your care.",
+    "ru": "Когда вам нужно уходить с младенцем."
+  },
+  "terms": {
+    "en": "evacuate infant newborn baby carrier sling car seat leave shelter nappies feeding breastfeeding",
+    "ru": "эвакуировать грудничок малыш новорождённый новорожденный слинг переноска автокресло укрытие кормление подгузники"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "When told to evacuate, take your baby and follow the designated route. Stay together. Do not delay departure to pack.",
+        "ru": "Если велят эвакуироваться, возьмите ребёнка и следуйте указанным маршрутом. Не разлучайтесь с малышом. Не задерживайтесь ради сборов."
+      },
+      "support": [
+        {
+          "source": "leave",
+          "passage": "Script"
+        },
+        {
+          "source": "feeding",
+          "passage": "Breastfeeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If ready to hand, take medicines, identity documents, a phone and charger, nappies, wipes, bags for dirty items and the supplies you use to feed your baby.",
+        "ru": "Если всё под рукой, возьмите лекарства, документы, телефон с зарядкой, подгузники, салфетки, пакеты для грязных вещей и то, что нужно для кормления малыша."
+      },
+      "support": [
+        {
+          "source": "leave",
+          "passage": "Script"
+        },
+        {
+          "source": "kit",
+          "passage": "For all families of infants and young children"
+        },
+        {
+          "source": "kit",
+          "passage": "At a glance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a front carrier or sling, secure the straps. Hold the baby snugly upright with the back supported and the head close enough to kiss. Keep the head uncovered, face in view, nose and mouth clear and chin off the chest. Take the baby out to feed.",
+        "ru": "В слинге или переноске спереди проверьте крепления. Держите малыша плотно к себе, вертикально, с опорой под спину. Голова должна быть достаточно близко, чтобы её поцеловать. Не закрывайте голову тканью. Следите, чтобы лицо было видно, нос и рот были свободны, а подбородок не прижимался к груди. Для кормления выньте малыша."
+      },
+      "support": [
+        {
+          "source": "sling",
+          "passage": "Baby carriers and slings"
+        },
+        {
+          "source": "kit",
+          "passage": "For all families of infants and young children"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a car, buckle the baby into a rear-facing seat in the back. Use a seat that fits the baby’s weight and height. Follow the seat instructions. Never put a rear-facing seat in front.",
+        "ru": "В машине закрепите детское кресло сзади против хода движения. Пристегните малыша ремнями кресла. Кресло должно подходить по весу и росту ребёнка. Следуйте инструкции к нему. Не ставьте такое кресло спереди."
+      },
+      "support": [
+        {
+          "source": "car",
+          "passage": "Prevention tips — Rear-facing car seat"
+        },
+        {
+          "source": "car",
+          "passage": "Know the stages — Stage 1"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands with soap and safe water before preparing formula and before feeding. If this is not possible, use hand sanitizer with at least {alcohol}% alcohol. If breastfeeding, continue. Without power, you can express milk by hand.",
+        "ru": "Перед приготовлением смеси и перед кормлением вымойте руки безопасной водой с мылом. Если это невозможно, обработайте руки антисептиком с содержанием спирта не менее {alcohol}%. Если кормите грудью, продолжайте. Без электричества можно сцеживать молоко вручную."
+      },
+      "support": [
+        {
+          "source": "feeding",
+          "passage": "Breastfeeding"
+        },
+        {
+          "source": "feeding",
+          "passage": "Formula feeding"
+        },
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies — During an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use ready-to-feed formula in single servings if possible. Do not add water. This is particularly important for babies under {age} months, premature babies and those with weak immunity. For powder, check local water alerts. Use clean equipment and safe water, preferably bottled. See the card “Feed an infant without safe water”.",
+        "ru": "По возможности используйте готовую жидкую смесь в разовых упаковках. Не добавляйте воду. Это особенно важно для детей младше {age} месяцев, недоношенных и с ослабленным иммунитетом. Для порошка проверьте местные предупреждения о воде. Используйте чистую посуду и безопасную воду, лучше бутилированную. Откройте карточку «Как кормить младенца без безопасной воды»."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting infant formula and supplies — Get ready"
+        },
+        {
+          "source": "feeding",
+          "passage": "Formula feeding"
+        },
+        {
+          "source": "kit",
+          "passage": "Note"
+        },
+        {
+          "source": "kit",
+          "passage": "Important safety information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard bottle teats and pacifiers that touched floodwater. Ask shelter staff where to feed your baby and wash supplies with safe water and soap. Do not reuse unwashed bottles, teats or pump parts. If you cannot wash them, ask for help using a clean disposable feeding cup.",
+        "ru": "Выбросьте соски для бутылочек и пустышки, попавшие в паводковую воду. Спросите в пункте размещения, где кормить малыша и мыть принадлежности безопасной водой с мылом. Не используйте повторно немытые бутылочки, соски и детали молокоотсоса. Если вымыть их нельзя, попросите помочь с кормлением из чистого одноразового стаканчика."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies — During an emergency"
+        },
+        {
+          "source": "feeding",
+          "passage": "Breastfeeding and formula feeding"
+        },
+        {
+          "source": "kit",
+          "passage": "Important safety information"
+        },
+        {
+          "source": "special",
+          "passage": "Transporting infant formula and supplies — Get ready"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Label your milk. Carry freshly expressed milk in an insulated cooler with frozen ice packs for up to {fresh} hours. On arrival use it immediately, refrigerate it or freeze it. Ask staff for cold storage if needed.",
+        "ru": "Подпишите ёмкость с молоком. Перевозите свежесцеженное молоко в термосумке с замороженными аккумуляторами холода не дольше {fresh} часов. По прибытии сразу используйте его, поставьте в холодильник или заморозьте. Если нужен холодильник, скажите сотрудникам пункта."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies — During an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Carry frozen milk in a cooler with ice or frozen packs. Check it during the trip if possible and on arrival. You can refreeze it if ice crystals remain. Once fully thawed, keep it cold and use it within {thawed} hours of complete thawing. Do not refreeze it.",
+        "ru": "Перевозите замороженное молоко в термосумке со льдом или аккумуляторами холода. По возможности проверьте его в пути и обязательно по прибытии. Если остались кристаллы льда, молоко можно снова заморозить. После полного оттаивания держите его в холоде и используйте в течение {thawed} часов с момента оттаивания. Повторно не замораживайте."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies — During an emergency"
+        }
+      ]
+    }
+  ]
+}

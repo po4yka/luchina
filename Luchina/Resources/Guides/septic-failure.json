@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "septic-failure",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.badge.exclamationmark.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "seattle": {
+      "title": "Side Sewer Backups",
+      "publisher": "Seattle Public Utilities",
+      "url": "https://seattle.gov/utilities/your-services/sewer-and-drainage/side-sewers/backups",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "systems": {
+      "title": "Guidelines for Septic and Onsite Wastewater Systems",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/guidelines-for-septic-and-onsite-wastewater-systems.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "kctoilet": {
+      "title": "How to create an emergency toilet",
+      "publisher": "King County, Washington",
+      "url": "https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "epaseptic": {
+      "title": "Resolving Septic System Malfunctions",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/septic/resolving-septic-system-malfunctions",
+      "region": "US",
+      "published": "2026-03-11",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "wells": {
+      "title": "How to Disinfect Wells After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-disinfect-wells-after-an-emergency.html",
+      "region": "US",
+      "published": "2025-05-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Septic system failure",
+    "ru": "Не работает септик"
+  },
+  "scope": {
+    "en": "For a home with its own wastewater system. Watch for slow drains, new pools of water or sewage odours near the tank.",
+    "ru": "Для дома с автономной канализацией. Признаки неполадок — медленный слив, новые лужи или запах стоков у септика."
+  },
+  "terms": {
+    "en": "septic tank sewage failure drain field wastewater wet yard flood smell pump",
+    "ru": "септик автономная канализация пахнет стоки насос лужи поле фильтрации затопило"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If sewage comes back up or the system fails, stop using drains. Do not flush toilets or run the shower, washing machine or dishwasher. Use a temporary toilet or a working toilet on a separate system.",
+        "ru": "При обратном токе стоков или отказе септика прекратите слив. Не смывайте унитаз, не включайте душ, стиральную и посудомоечную машины. Используйте временный туалет или исправный туалет с независимой канализацией."
+      },
+      "support": [
+        {
+          "source": "seattle",
+          "passage": "If you have a sewer backup, Protect your home"
+        },
+        {
+          "source": "systems",
+          "passage": "Signs that a septic system is not working properly"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "How to create an emergency toilet"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid contact with sewage indoors and outside. Keep people and pets away from sewage and standing water. Do not touch electrical parts of the system until they are dry and clean.",
+        "ru": "Избегайте контакта со стоками в доме и на улице. Не подпускайте людей и животных к стокам и лужам. Не касайтесь электрических частей системы, пока они не будут сухими и чистыми."
+      },
+      "support": [
+        {
+          "source": "systems",
+          "passage": "During an emergency"
+        },
+        {
+          "source": "systems",
+          "passage": "After an emergency, Take the following precautions"
+        },
+        {
+          "source": "seattle",
+          "passage": "Protect yourself"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call a septic service for inspection and repair. Report flooding or power loss. Do not pump a flooded tank yourself. Even a contractor must leave the tank at least half full after flooding. Otherwise it could float out of the ground.",
+        "ru": "Вызовите службу обслуживания септика для осмотра и ремонта. Сообщите о затоплении или отключении электричества. Не откачивайте содержимое сами. После затопления даже при откачке специалистами септик должен остаться заполненным минимум наполовину. Иначе он может всплыть."
+      },
+      "support": [
+        {
+          "source": "systems",
+          "passage": "After an emergency, Take the following precautions"
+        },
+        {
+          "source": "epaseptic",
+          "passage": "Whom to contact for help with your septic system"
+        },
+        {
+          "source": "systems",
+          "passage": "Before an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After flooding or any suspected contamination, stop using well or borehole water. Use bottled water until testing confirms that the well water is safe.",
+        "ru": "После затопления или при любом подозрении на загрязнение не пользуйтесь водой из колодца или скважины. Берите бутилированную воду, пока анализ не подтвердит безопасность воды из источника."
+      },
+      "support": [
+        {
+          "source": "systems",
+          "passage": "During an emergency"
+        },
+        {
+          "source": "wells",
+          "passage": "Overview"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Use safe water"
+        }
+      ],
+      "links": [
+        "flooded-well"
+      ]
+    },
+    {
+      "text": {
+        "en": "After a flood, ask the contractor when you can use the system. Even once it works, limit washing and flushing while the soil is soaked.",
+        "ru": "После затопления узнайте у специалиста, когда можно пользоваться системой. Даже после восстановления работы ограничьте стирку, мытьё и смыв, пока почва насыщена водой."
+      },
+      "support": [
+        {
+          "source": "systems",
+          "passage": "During an emergency"
+        },
+        {
+          "source": "systems",
+          "passage": "After an emergency, Take the following precautions"
+        },
+        {
+          "source": "systems",
+          "passage": "Maintain your septic system to prevent damage from heavy rains or floods"
+        }
+      ]
+    }
+  ]
+}

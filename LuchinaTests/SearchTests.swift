@@ -71,6 +71,29 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
+    @Test(arguments: [AppLanguage.english, .russian])
+    func familyAndChemicalEmergenciesKeepTheirOwnActions(_ language: AppLanguage) throws {
+        let full = GuideSearch(app(language), library: complete)
+        let pending = GuideSearch(app(language), library: reviewed)
+        let examples = [
+            ("chemical-release", "there is a yellow cloud coming from the factory", "на заводе взрыв и желтое облако идет на дома"),
+            ("chemical-indoors", "a chemical drum is leaking in the warehouse", "внутри склада потекла бочка с химикатами"),
+            ("chemical-exposure", "some liquid sprayed over us in the street after the blast", "на меня попала какая-то дрянь из бочки на улице чешется всё"),
+            ("missing-child", "i cant find my daughter in the shop", "не могу найти дочку в магазине"),
+            ("lost-child", "i lost my parents in the mall", "я потерял маму в магазине"),
+            ("missing-vulnerable-adult", "my father with dementia has wandered off", "отец с деменцией ушёл и его не найти"),
+            ("cannot-evacuate", "i cannot evacuate without help", "не могу эвакуироваться самостоятельно"),
+            ("leave-now", "we must leave home immediately", "нужно срочно покинуть дом"),
+            ("evacuate-or-shelter", "should we evacuate or shelter in place", "уходить или оставаться в укрытии"),
+        ]
+        for (id, en, ru) in examples {
+            let query = language == .russian ? ru : en
+            let match = try #require(full.near(query).first)
+            #expect(match.guide.id == id && match.isDanger, "\(query) → \(match.guide.id)")
+            #expect(pending.near(query).first?.guide.id == SearchTerms.call, "\(query)")
+        }
+    }
+
     /// A tracker and a monitored phone need different actions.
     @Test(arguments: AppLanguage.allCases)
     func aTrackerAndAPhoneFindTheirOwnGuide(_ language: AppLanguage) throws {
@@ -123,9 +146,29 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func waterHygieneAndSanitationUseTheInterfaceLanguage(_ language: AppLanguage) {
+        let queries: (algae: String, diaper: String, mould: String) = switch language {
+        case .english: ("algal bloom", "nappy change", "mold after flood")
+        case .russian: ("цветение воды", "смена подгузника", "плесень после потопа")
+        case .german: ("Blaualgen", "Windel wechseln", "Schimmel nach Hochwasser")
+        case .french: ("cyanobactéries", "changer une couche", "moisissures après inondation")
+        case .spanish: ("floración de algas", "cambiar pañal", "moho tras inundación")
+        case .italian: ("fioritura algale", "cambio pannolino", "muffa dopo alluvione")
+        case .polish: ("sinice", "zmiana pieluchy", "pleśń po powodzi")
+        case .ukrainian: ("цвітіння води", "зміна підгузка", "пліснява після затоплення")
+        case .georgian: ("წყლის ყვავილობა", "საფენის გამოცვლა", "ობი დატბორვის შემდეგ")
+        }
+        let search = GuideSearch(app(language), library: complete)
+        for (query, id) in [(queries.algae, "algae-water"), (queries.diaper, "diaper-change"), (queries.mould, "flood-mould")] {
+            let found = search.find(query).prefix(3).map(\.id)
+            #expect(found.contains(id), "\(query) -> \(found)")
+        }
+    }
+
     @Test func eachGuideHasWordsInEachLanguage() throws {
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
-        let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])
+        let terms = try JSONDecoder().decode([String: [String: SearchTerms.Words]].self, from: Data(contentsOf: url))
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
         // A subject without a guide has words, but it is not a guide.
         let subjects: Set = ["call.birth", "call.suicide"]
@@ -138,7 +181,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
             let isUrgent = GuideLibrary.urgentOrder.contains(id) || subjects.contains(id)
             for language in languages {
                 let fields = words[language]
-                #expect(fields?["names"]?.trimmed.isEmpty == false || !isUrgent && (fields?["terms"]?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
+                #expect(fields?.names?.trimmed.isEmpty == false || !isUrgent && (fields?.terms?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
             }
         }
     }

@@ -23,9 +23,11 @@ import numpy
 import rasterio
 from rasterio.enums import Resampling
 from rasterio.errors import NotGeoreferencedWarning
+from rasterio.features import rasterize
 from rasterio.io import MemoryFile
-from rasterio.transform import from_bounds
+from rasterio.transform import Affine, from_bounds
 from rasterio.vrt import WarpedVRT
+from rasterio.warp import transform_bounds
 from rasterio.windows import Window
 
 SIDE = 512
@@ -46,13 +48,51 @@ def read_box(text):
     return box
 
 
+def place(longitude, latitude, zoom):
+    """The column and the row of a point, with a fraction."""
+    return (longitude + 180) / 360 * 2 ** zoom, (1 - math.asinh(math.tan(math.radians(latitude))) / math.pi) / 2 * 2 ** zoom
+
+
 def tiles(box, zoom):
     """The columns and the rows of the tiles that cover the box."""
-    def row(latitude):
-        return (1 - math.asinh(math.tan(math.radians(latitude))) / math.pi) / 2 * 2 ** zoom
     west, south, east, north = box
-    columns = range(math.floor((west + 180) / 360 * 2 ** zoom), math.ceil((east + 180) / 360 * 2 ** zoom))
-    return [(zoom, x, y) for x in columns for y in range(math.floor(row(north)), math.ceil(row(south)))]
+    (left, top), (right, bottom) = place(west, north, zoom), place(east, south, zoom)
+    return [(zoom, x, y) for x in range(math.floor(left), math.ceil(right)) for y in range(math.floor(top), math.ceil(bottom))]
+
+
+def read_outline(path):
+    """The rings of a .poly file of Geofabrik. A hole (!) stays filled, because its tiles do no harm."""
+    rings, ring = [], None
+    for line in path.read_text().splitlines()[1:]:
+        words = line.split()
+        if len(words) == 2:
+            if ring is not None:
+                ring.append(tuple(map(float, words)))
+        elif words == ["END"]:
+            if ring:
+                rings.append(ring)
+            ring = None
+        elif words:
+            ring = None if words[0].startswith("!") else []
+    if not rings or any(len(ring) < 4 for ring in rings):
+        raise SystemExit(f"{path} has no correct outline")
+    return rings
+
+
+def cover(box, rings=None):
+    """The tiles of each zoom level that touch the box and, if there are rings, one of the rings."""
+    last = tiles(box, ZOOMS[-1])
+    if rings:
+        left, top = last[0][1:]
+        shape = last[-1][2] - top + 1, last[-1][1] - left + 1
+        shapes = [{"type": "Polygon", "coordinates": [[place(*point, ZOOMS[-1]) for point in ring]]} for ring in rings]
+        # One pixel of this picture is one tile.
+        touched = rasterize(shapes, shape, transform=Affine.translation(left, top), all_touched=True, dtype="uint8")
+        last = [tile for tile in last if touched[tile[2] - top, tile[1] - left]]
+    levels = [set(last)]
+    for zoom in reversed(ZOOMS[:-1]):
+        levels.insert(0, {(zoom, x // 2, y // 2) for _, x, y in levels[0]})
+    return levels
 
 
 def bands(source):
@@ -65,14 +105,15 @@ def bands(source):
 def open_source(source):
     size = SIDE * 2 ** ZOOMS[-1]
     grid = dict(crs="EPSG:3857", transform=from_bounds(-EDGE, -EDGE, EDGE, EDGE, size, size), width=size, height=size)
-    result = []
+    result, extent = [], None
     for path, band in bands(source):
         file = rasterio.open(path)
         empty = 0 if file.nodata is None else file.nodata
         if math.isnan(empty):
             raise SystemExit(f"{path} marks missing data with NaN. Convert it first")
+        extent = extent or transform_bounds(file.crs, "EPSG:3857", *file.bounds)
         result.append((WarpedVRT(file, src_nodata=empty, nodata=empty, resampling=Resampling.bilinear, **grid), band, empty))
-    return result
+    return extent, result
 
 
 def picture(sources, tile, white):
@@ -80,7 +121,11 @@ def picture(sources, tile, white):
     _, x, y = tile
     window = Window(x * SIDE, y * SIDE, SIDE, SIDE)
     color, seen = numpy.zeros((3, SIDE, SIDE), "float32"), numpy.zeros((SIDE, SIDE), bool)
-    for source in sources:
+    side = 2 * EDGE / 2 ** ZOOMS[-1]
+    west, north = x * side - EDGE, EDGE - y * side
+    for (left, bottom, right, top), source in sources:
+        if left > west + side or right < west or bottom > north or top < north - side:
+            continue
         layers = [(vrt.read(band, window=window).astype("float32"), empty) for vrt, band, empty in source]
         new = ~seen & numpy.all([layer != empty for layer, empty in layers], axis=0)
         for target, (layer, _) in zip(color, layers):
@@ -113,8 +158,8 @@ def smaller(children):
     return numpy.concatenate([color.round(), (weight > 0)[None] * 255]).astype("uint8")
 
 
-def build(sources, box, output, white, quality):
-    local, lock, wanted = threading.local(), threading.Lock(), [set(tiles(box, zoom)) for zoom in ZOOMS]
+def build(sources, box, output, white, quality, rings=None):
+    local, lock, wanted = threading.local(), threading.Lock(), cover(box, rings)
     missing = []
 
     def make(tile, save, ready=None):
@@ -156,10 +201,10 @@ def build(sources, box, output, white, quality):
 
         ready = {}
         with ThreadPoolExecutor() as pool:
-            for tile, image, save in pool.map(branch, tiles(box, ZOOMS[-1] - 2)):
+            for tile, image, save in pool.map(branch, sorted(wanted[-3])):
                 ready[tile] = image
                 write(save)
-        for tile in tiles(box, ZOOMS[0]):
+        for tile in sorted(wanted[0]):
             make(tile, save := [], ready)
             write(save)
         count = data.execute("SELECT count(*) FROM tiles").fetchone()[0]
@@ -170,6 +215,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", type=Path, nargs="+", help="a file with red, green and blue, or a folder with B04.tif, B03.tif and B02.tif")
     parser.add_argument("--box", type=read_box, required=True, help="west,south,east,north in degrees")
+    parser.add_argument("--outline", type=Path, help="a .poly file of Geofabrik. The archive has only the tiles that touch the outline")
     parser.add_argument("--white", type=float, default=3000, help="the value of the source that becomes white")
     parser.add_argument("--quality", type=int, default=75, choices=range(1, 101), metavar="1-100")
     parser.add_argument("--output", type=Path, required=True, help="the folder for images.pmtiles")
@@ -186,7 +232,7 @@ def main():
     options.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         table = Path(folder) / "images.mbtiles"
-        count, missing = build(options.sources, options.box, table, options.white, options.quality)
+        count, missing = build(options.sources, options.box, table, options.white, options.quality, options.outline and read_outline(options.outline))
         if not count:
             raise SystemExit("The sources have no data in this box")
         # The file gets its name only after the check.

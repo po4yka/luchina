@@ -1,0 +1,47 @@
+{
+  "content": "29a2f92323bd5994",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e02d429398cec9e2",
+      "findings": [
+        {
+          "text": "Step 5, high: Sanitizer is recommended without excluding visibly dirty or greasy hands, particularly relevant after possible fecal contamination (cdcsanit, Don'ts).",
+          "resolution": "Corrected. Step 5 excludes visible dirt and grease from the sanitizer fallback, as required by CDC Hand Sanitizer Guidelines."
+        },
+        {
+          "text": "Step 5, medium: EN makes the absence of a sink the trigger for sanitizer, while RU requires inability to wash. CDC specifies unavailable handwashing facilities, which can include a temporary station (diaper, Wash child's hands; cdchandemerg, Wash your hands).",
+          "resolution": "Corrected. Both languages now give the same condition in step 5. A child can use a temporary handwashing station even if there is no sink."
+        },
+        {
+          "text": "Step 5, medium: Omits covering all hand surfaces and rubbing until dry. Keeping hands away from the eyes and mouth does not establish correct application (cdcsanit, How it works).",
+          "resolution": "Corrected. Step 5 now directs the caregiver to rub all hand surfaces and keep hands away from the eyes and mouth until dry, in line with CDC hand sanitizer and diaper instructions."
+        },
+        {
+          "text": "Step 7, medium: Only contact time is explicitly tied to the label. Instructions to follow all disinfectant directions, use recommended protective equipment and ensure indoor ventilation are missing (diaper, Clean up; clean, Before use).",
+          "resolution": "Corrected. Step 7 now requires all label directions, ventilation and the specified protection before disinfection, as in CDC Before use."
+        },
+        {
+          "text": "Step 8, high: The sanitizer fallback does not exclude visibly dirty or greasy hands and does not warn that sanitizer may leave disinfectant chemicals on hands (cdcsanit, Don'ts and Keep in mind; clean, After use).",
+          "resolution": "Corrected. Step 8 removes the sanitizer fallback after disinfection and warns about residual chemicals, dirt and grease. CDC After use requires washing immediately."
+        },
+        {
+          "text": "Step 8, medium: Omits the immediate 20-second soap-and-water wash after disinfection and the requirement to rub sanitizer over all hand surfaces until dry when used (clean, After use; cdcsanit, How it works).",
+          "resolution": "Corrected. Step 8 now gives the immediate soap-and-water wash and a 20-second timer. It no longer recommends sanitizer after chemical use. Step 5 gives the rub-until-dry instructions for the child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "29a2f92323bd5994",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

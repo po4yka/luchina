@@ -1,0 +1,65 @@
+{
+  "content": "c7cd144fbbd06304",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c22f8aeb4aa5e99a",
+      "findings": [
+        {
+          "text": "Step 4, medium: The instructions for collecting human waste omit protection against direct contact, including waterproof gloves and covering open cuts (CDC, Protecting Workers Handling Human Waste, Basic hygiene practices).",
+          "resolution": "Step 4 now requires waterproof gloves and covered cuts before waste handling, as CDC advises."
+        },
+        {
+          "text": "Step 5, medium: Omits the minimum 20-second hand scrub after toilet use or waste handling (CDC, About Handwashing, How it works).",
+          "resolution": "Step 5 now gives the CDC minimum scrub time after toilet use or waste handling."
+        },
+        {
+          "text": "Step 5, medium: No warning against washing with soap in streams or lakes or disposing of soapy water near water sources. Olympic National Park specifies 200 feet of separation (NPS, Sanitation & Water Treatment, Washing).",
+          "resolution": "Step 5 now gives the Olympic National Park washing distance and keeps soap and wash water out of streams and lakes. Step 6 covers waste transport."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1bc4d196ab3b5668",
+      "findings": [
+        {
+          "text": "Step 5, medium: The guide omits removing contaminated gloves before washing hands, risking contamination during later removal. CDC, Personal Protective Equipment, specifies washing immediately after removing PPE.",
+          "resolution": "Step 5 now specifies glove removal immediately before handwashing, as CDC directs in Personal Protective Equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4b06f709b2e75491",
+      "findings": [
+        {
+          "text": "Step 2, medium: The packing list omits the waterproof gloves required in Step 4. Users may reach the site without protection for handling waste. CDC, Basic hygiene practices for workers.",
+          "resolution": "Step 2 now includes waterproof gloves and dressings for covering cuts before waste handling, as specified by CDC and Step 4."
+        },
+        {
+          "text": "Step 5, medium: The 200-foot separation requirement appears after the instruction to wash immediately. Users may already have rinsed near camp or water. Olympic National Park, Washing, requires washing at least 200 feet from either.",
+          "resolution": "Step 3 now gives the Olympic National Park washing and disposal distance during site selection, before toilet use or waste handling. Step 5 uses the prepared washing area."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c7cd144fbbd06304",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

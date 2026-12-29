@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "suspicious-item",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "protect": {
+      "title": "Unattended and suspicious items",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/unattended-and-suspicious-items",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "bart": {
+      "title": "Injury prevention and evacuations",
+      "publisher": "Bay Area Rapid Transit",
+      "url": "https://www.bart.gov/guide/safety/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Suspicious item in a public place",
+    "ru": "Подозрительный предмет в общественном месте"
+  },
+  "scope": {
+    "en": "For a suspicious item at a station, on transport or in a public building.",
+    "ru": "Для подозрительного предмета на станции, в транспорте или общественном здании."
+  },
+  "terms": {
+    "en": "suspicious unattended package bag station bus train wires",
+    "ru": "бесхозная сумка подозрительный пакет предмет вокзал транспорт провода"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not touch, open or move the item. Move away and out of sight of it, behind solid cover if possible. Warn others to keep away as you leave.",
+        "ru": "Не трогайте, не открывайте и не перемещайте предмет. Отойдите так, чтобы его не было видно, по возможности за прочную преграду. Уходя, предупредите других, чтобы не приближались."
+      },
+      "support": [
+        {
+          "source": "protect",
+          "passage": "Advice for members of the public"
+        }
+      ],
+      "links": [
+        "unexploded-device"
+      ]
+    },
+    {
+      "text": {
+        "en": "Alert staff or security from safety. If they are unavailable, call emergency services from a safe place. Give the location and what you saw. Do not return to inspect it.",
+        "ru": "Из безопасного места предупредите персонал или охрану. Если их нет, вызовите экстренные службы из безопасного места. Сообщите, где предмет и что видели. Не возвращайтесь осматривать его."
+      },
+      "support": [
+        {
+          "source": "protect",
+          "passage": "Advice for members of the public"
+        },
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow police or security directions about distance and evacuation. Stay away from glass. Do not gather near the scene. Remain available to describe what happened from safety.",
+        "ru": "Следуйте указаниям полиции или охраны о расстоянии и эвакуации. Держитесь подальше от стекла. Не собирайтесь у места происшествия. Оставайтесь на связи в безопасном месте."
+      },
+      "support": [
+        {
+          "source": "protect",
+          "passage": "Advice for members of the public"
+        }
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "Get out of sight behind cover before calling. Never use a phone or radio near the item.",
+    "ru": "Перед звонком укройтесь вне прямой видимости предмета. Не пользуйтесь телефоном или рацией рядом с ним."
+  }
+}

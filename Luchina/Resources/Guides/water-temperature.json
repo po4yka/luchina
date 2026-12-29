@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "water-temperature",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "thermometer.medium",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstorage": {
+      "title": "Safe Water Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+      "region": "US",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "frost": {
+      "title": "Frozen Pipes",
+      "publisher": "Henrico County",
+      "url": "https://henrico.gov/utility/faqs/frozen-pipes/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "oregon": {
+      "title": "Be 2 Weeks Ready: Water Plan, Activity 14",
+      "publisher": "Oregon Department of Emergency Management",
+      "url": "https://www.oregon.gov/oem/Documents/B2WR-Activities-14-18-EN.pdf",
+      "region": "US",
+      "published": "2024-06-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cool-c-low": {
+      "amount": 10,
+      "unit": "celsius",
+      "source": "oregon",
+      "quote": "temperature (50-70°F or 10-21°C)"
+    },
+    "cool-c-high": {
+      "amount": 21,
+      "unit": "celsius",
+      "source": "oregon",
+      "quote": "temperature (50-70°F or 10-21°C)"
+    },
+    "cool-low": {
+      "amount": 50,
+      "unit": "fahrenheit",
+      "source": "cdcstore",
+      "quote": "a cool temperature (50°F –70°F)"
+    },
+    "cool-high": {
+      "amount": 70,
+      "unit": "fahrenheit",
+      "source": "cdcstore",
+      "quote": "a cool temperature (50°F –70°F)"
+    }
+  },
+  "title": {
+    "en": "Protect stored water from heat and frost",
+    "ru": "Как защитить запас воды от жары и мороза"
+  },
+  "scope": {
+    "en": "For containers of emergency drinking water at home or in a vehicle.",
+    "ru": "Для запаса питьевой воды в ёмкостях дома или в машине."
+  },
+  "terms": {
+    "en": "frozen freeze frost heat winter summer bottle car store water split leaking container",
+    "ru": "жара мороз замёрзла лёд хранение вода машина солнце лопнула бутылка канистра трещина"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Store water you bottle yourself at {cool-c-low}–{cool-c-high} °C ({cool-low}–{cool-high} °F). Choose a cool, dark place away from fuel, pesticides and other toxic products.",
+        "ru": "Воду, которую вы набрали сами, храните при температуре от {cool-c-low} до {cool-c-high} °C (от {cool-low} до {cool-high} °F). Выберите прохладное тёмное место вдали от топлива, ядохимикатов и других токсичных веществ."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Storing water containers safely"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Storing the water"
+        },
+        {
+          "source": "oregon",
+          "passage": "Activity 14, Storing Conditions, PDF page 4"
+        }
+      ],
+      "speech": {
+        "en": "Store water you bottle yourself at {cool-c-low} to {cool-c-high} degrees Celsius, or {cool-low} to {cool-high} degrees Fahrenheit. Choose a cool, dark place away from fuel, pesticides and other toxic products.",
+        "ru": "Воду, которую вы набрали сами, храните при температуре от {cool-c-low} до {cool-c-high} градуса Цельсия, или от {cool-low} до {cool-high} градусов Фаренгейта. Выберите прохладное тёмное место вдали от топлива, ядохимикатов и других токсичных веществ."
+      }
+    },
+    {
+      "text": {
+        "en": "Before extreme heat or frost, move the supply indoors if the car or garage cannot stay cool and above freezing. Water expands as it freezes and can damage containers.",
+        "ru": "Перед жарой или морозом перенесите запас в дом, если в машине или гараже будет слишком жарко или вода может замёрзнуть. При замерзании вода расширяется и может повредить тару."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Storing water containers safely"
+        },
+        {
+          "source": "frost",
+          "passage": "Water expansion during freezing"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Storing the water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep a usable supply of liquid water. If you use melted ice, use only ice made from safe water and protected from contamination.",
+        "ru": "Оставляйте доступный запас жидкой воды. Если используете растаявший лёд, он должен быть из безопасной воды и защищён от загрязнения."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Prepare for emergencies"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "How much emergency water to store"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the container and seal. Discard water from a cracked, leaking or contaminated container. If bottled water has an unusual smell, discard it even if the seal was intact. Replace it with safe water.",
+        "ru": "Проверьте ёмкость и крышку. Вылейте воду из треснувшей, протекающей или загрязнённой тары. Если вода в бутылке пахнет необычно, вылейте её, даже если крышка была герметичной. Пополните запас безопасной водой."
+      },
+      "support": [
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Choosing a container"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        }
+      ],
+      "links": [
+        "water-containers"
+      ]
+    }
+  ]
+}

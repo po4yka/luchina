@@ -1,0 +1,122 @@
+{
+  "format": 2,
+  "id": "road-tunnel",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "tunnel": {
+      "title": "A3 Hindhead tunnel. Advice for drivers",
+      "publisher": "National Highways",
+      "url": "https://www.gov.uk/guidance/a3-hindhead-tunnel-advice-for-drivers",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "mersey": {
+      "title": "Safety advice for drivers using the Mersey Tunnels",
+      "publisher": "Merseytravel",
+      "url": "https://www.merseytravel.gov.uk/tunnels/emergency-procedure/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "roadcode": {
+      "title": "The Highway Code. Breakdowns and incidents",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Fire or breakdown in a road tunnel",
+    "ru": "Пожар или авария в автотоннеле"
+  },
+  "scope": {
+    "en": "Follow the signs and control centre for this tunnel.",
+    "ru": "Следуйте знакам и командам диспетчера этого тоннеля."
+  },
+  "terms": {
+    "en": "road tunnel smoke car stopped tunnel escape emergency exit",
+    "ru": "тоннель туннель машина дым пожар затор аварийный выход"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Fire in the tunnel? Follow emergency signals. If a safe way out by car is open, drive out as directed. If you cannot, stop, switch off the engine and leave the vehicle immediately. Use a safe marked escape route.",
+        "ru": "Пожар в тоннеле? Следуйте аварийным сигналам. Если можно безопасно выехать, выезжайте по указателям. Если нет, остановитесь, заглушите двигатель и немедленно покиньте машину. Идите по безопасному обозначенному пути эвакуации."
+      },
+      "support": [
+        {
+          "source": "tunnel",
+          "passage": "Breakdown and standstill"
+        },
+        {
+          "source": "mersey",
+          "passage": "Fire and evacuation"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Fire or smoke",
+            "ru": "Пожар или дым"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Breakdown or queue without fire",
+            "ru": "Поломка или затор без пожара"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use an emergency phone if safely accessible. Report the fire and your location. Follow signs, announcements and staff. A safe emergency exit may be behind you.",
+        "ru": "Если безопасно, воспользуйтесь аварийным телефоном. Сообщите о пожаре и своём местоположении. Следуйте знакам, объявлениям и указаниям персонала. Безопасный аварийный выход может быть позади вас."
+      },
+      "support": [
+        {
+          "source": "mersey",
+          "passage": "Fire and evacuation"
+        },
+        {
+          "source": "tunnel",
+          "passage": "Breakdown and standstill"
+        }
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "For a breakdown without fire, switch on hazard lights. If safe, leave on the side away from traffic. Use a marked emergency phone and follow instructions. In a traffic queue without danger, watch signs and listen for announcements.",
+        "ru": "При поломке без пожара включите аварийную сигнализацию. Если безопасно, выходите со стороны, противоположной потоку. Свяжитесь с диспетчером по аварийному телефону и следуйте указаниям. В обычной пробке без угрозы следите за знаками и слушайте объявления."
+      },
+      "support": [
+        {
+          "source": "tunnel",
+          "passage": "Breakdown and standstill"
+        },
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        }
+      ],
+      "links": [
+        "road-breakdown"
+      ]
+    }
+  ]
+}

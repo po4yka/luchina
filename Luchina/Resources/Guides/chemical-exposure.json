@@ -1,0 +1,385 @@
+{
+  "format": 1,
+  "id": "chemical-exposure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "shower.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "response": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "city": {
+      "title": "Chemical, Biological, Radiological and Nuclear Attacks",
+      "publisher": "City of Raleigh Fire Department",
+      "url": "https://raleighnc.gov/fire/services/ready-raleigh-guide-emergency-preparedness/chemical-biological-radiological-and",
+      "region": "US",
+      "published": "2026-11-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "chlorine": {
+      "title": "Chlorine",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html",
+      "region": "US",
+      "published": "2026-06-11",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "clean": {
+      "title": "About Getting Chemicals Off Your Body",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "eye": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "eye": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "eye",
+      "quote": "run lots of water over your eyeball for at least 20 minutes"
+    },
+    "rinse": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
+    "wash": {
+      "amount": 2,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "with lukewarm water and mild soap for at least 2 to 3 minutes"
+    },
+    "wash-end": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "with lukewarm water and mild soap for at least 2 to 3 minutes"
+    },
+    "mist": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "Flush your eyes for 10 to 15 minutes"
+    },
+    "mist-end": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "clean",
+      "quote": "Flush your eyes for 10 to 15 minutes"
+    },
+    "cleanup": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "response",
+      "quote": "ideally in the first 10 minutes"
+    }
+  },
+  "title": {
+    "en": "Chemical on a person",
+    "ru": "Химическое вещество попало на человека"
+  },
+  "scope": {
+    "en": "For a harmful chemical on your skin or clothes, in your eyes or causing eye irritation after exposure.",
+    "ru": "Если опасное вещество попало на кожу, одежду, в глаза или после контакта возникло раздражение глаз."
+  },
+  "terms": {
+    "en": "chemical spill splash decontamination exposed skin clothing toxic substance powder wash shower contaminated clothes",
+    "ru": "химикат попал на тело разлив брызги заражение порошок одежда кожа смыть душ обработка загрязнение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to clean air without entering the cloud. Follow shelter or evacuation orders. Call emergency services now. If a chemical got in an eye, rinse it immediately. Use gloves if possible. Blot liquid without rubbing. Do not pull off frozen fabric or pull clothing over your head. Undress and brush dry chemicals off skin. Wash hands and remove contact lenses. Shower as soon as possible, ideally within {cleanup} minutes of exposure. For fumes alone, wash first, then flush irritated eyes. If you cannot undress, flush eyes as soon as you remove the lenses.",
+        "ru": "Уйдите на чистый воздух, не входя в облако. Следуйте указаниям об укрытии или эвакуации. Сразу вызовите экстренную помощь. Если вещество попало в глаз, немедленно промывайте его. По возможности наденьте перчатки. Промокните жидкость, не трите. Не отрывайте примёрзшую ткань и не тяните одежду через голову. Разденьтесь и смахните сухое вещество с кожи. Вымойте руки и снимите контактные линзы. Как можно скорее примите душ, лучше в первые {cleanup} минут после контакта. При раздражении только от паров сначала вымойтесь, затем промойте глаза. Если раздеться нельзя, промывайте глаза сразу после снятия линз."
+      },
+      "support": [
+        {
+          "source": "response",
+          "passage": "When to evacuate or shelter in place"
+        },
+        {
+          "source": "city",
+          "passage": "During a chemical emergency"
+        },
+        {
+          "source": "chlorine",
+          "passage": "What to do if you are exposed — Get away"
+        },
+        {
+          "source": "clean",
+          "passage": "Overview"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "eye",
+          "passage": "How to wash your eye"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "poison",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "response",
+          "passage": "Get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Take your clothes off"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold the eye open. Rinse now with a gentle flow of clean, cool or lukewarm water. For burning or vision changes, rinse for {mist} to {mist-end} minutes. If a chemical entered the eye, rinse for at least {eye} minutes instead. For a strong chemical, keep rinsing while waiting for help. Do not use eye drops. Do not rub the eye.",
+        "ru": "Держите глаз открытым. Сразу промывайте слабой струёй чистой прохладной или чуть тёплой воды. При жжении или нарушении зрения промывайте от {mist} до {mist-end} минут. Если в глаз попало вещество, промывайте дольше, не меньше {eye} минут. При попадании сильнодействующего вещества продолжайте до прибытия помощи. Не используйте капли. Не трите глаз."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "How to wash your eye"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "eye",
+          "passage": "How to treat an eye injury at home"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Start cleaning exposed skin immediately too. Before rinsing skin, remove contaminated clothing and brush off dry chemicals as described next. Rinse eyes and skin at the same time if possible. Wash your hands and remove contact lenses. Never reuse them. Use gloves if possible. Blot liquid on skin, face, hands and hair with a damp cloth. Do not rub.",
+        "ru": "Сразу начните очищать и загрязнённую кожу. До промывания кожи снимите загрязнённую одежду и смахните сухие химикаты, как описано дальше. По возможности промывайте глаза и кожу одновременно. Вымойте руки и снимите контактные линзы. Линзы не надевайте снова. По возможности наденьте перчатки. Жидкость на коже, лице, руках и волосах промокните влажной тканью. Не растирайте."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Take your clothes off"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "city",
+          "passage": "After a chemical emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Remove contaminated clothing, jewellery and accessories now, even if the skin looks clean. If chlorine has frozen it to your skin, use plenty of lukewarm water to thaw it first. Cut off garments that would pass over your head. If you must pull one over your head, close your eyes and mouth and hold your breath. After undressing, carefully brush dry chemicals off the skin before using water.",
+        "ru": "Сразу снимите загрязнённую одежду, украшения и аксессуары, даже если кожа кажется чистой. Если из-за хлора ткань примёрзла к коже, сначала отогрейте её большим количеством чуть тёплой воды. Разрежьте то, что пришлось бы снимать через голову. Если всё же приходится стягивать через голову, закройте глаза и рот и задержите дыхание. Сняв одежду, осторожно смахните сухие химикаты с кожи перед промыванием."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Take your clothes off"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a chemical burn, immediately rinse the affected skin with plenty of cool or lukewarm running water for about {rinse} hour. Use water alone. Do not apply soap, creams or other chemicals to a burn. Wash other exposed skin now if possible. Do not wait for the burn rinse to end. You need hospital treatment.",
+        "ru": "При химическом ожоге сразу промывайте кожу большим количеством прохладной или чуть тёплой проточной воды около {rinse} часа. Используйте только воду. Не наносите на ожог мыло, кремы или другие вещества. По возможности сразу вымойте остальные загрязнённые участки кожи. Не ждите окончания промывания ожога. Нужно лечение в больнице."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        },
+        {
+          "source": "acid",
+          "passage": "Treatment for acid and chemical burns"
+        },
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep contaminated items separate as you remove them. For chlorine, if responders are available, leave the items where they are, tell responders and move away. Otherwise, protect your hands. Seal clothing and lenses in a plastic bag, then seal it inside another bag. Do not delay washing to do this.",
+        "ru": "Снятые загрязнённые вещи сразу откладывайте отдельно. При выбросе хлора, если рядом есть спасатели, оставьте вещи на месте, сообщите о них и отойдите. В остальных случаях защитите руки. Плотно закройте одежду и линзы в пакете и запечатайте его в другом пакете. Не откладывайте промывание ради упаковки."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Clear the dirty items"
+        },
+        {
+          "source": "clean",
+          "passage": "Throw the clothes away"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash unburned skin and hair as soon as possible with lukewarm water and mild soap from head to feet for at least {wash} to {wash-end} minutes. Do not scrub. Keep soapy water out of your eyes, nose and mouth and off burns. Keep rinsing burns with water alone.",
+        "ru": "Как можно скорее вымойте неповреждённую кожу и волосы чуть тёплой водой с мягким мылом с головы до ног. Мойтесь от {wash} до {wash-end} минут или дольше. Не трите кожу. Не допускайте попадания мыльной воды в глаза, нос, рот и на ожоги. Ожоги продолжайте промывать только водой."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Dry yourself. Protect your hands with waterproof gloves or plastic bags. If responders are not handling contaminated items, double-bag used wipes and towels too. Put on clean clothes. Put sealed bags in a closed container away from others. Keep them out of household waste. Ask responders how to dispose of them.",
+        "ru": "Вытритесь. Защитите руки непромокаемыми перчатками или пакетами. Если загрязнённые вещи не забирают спасатели, так же запечатайте салфетки и полотенца в двойной пакет. Наденьте чистую одежду. Уберите пакеты в закрытую ёмкость вдали от людей. Не выбрасывайте их с бытовым мусором. Спросите спасателей, куда их передать."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Follow these steps to get the chemical off your body"
+        },
+        {
+          "source": "clean",
+          "passage": "Throw the clothes away"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get clean — Clear the dirty items"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you swallowed a chemical, do not eat, drink or make yourself vomit. Get medical help even if you feel well after washing. Report any chemical you breathed in, swallowed or could not remove. Symptoms may appear later. Call an ambulance. Do not drive yourself. If sheltering, leave for hospital only when emergency workers say it is safe.",
+        "ru": "Если проглотили вещество, не ешьте, не пейте и не вызывайте рвоту. Обратитесь за медицинской помощью, даже если после мытья вам хорошо. Скажите, если вы вдохнули или проглотили вещество либо не смогли его удалить. Симптомы могут появиться позже. Вызовите скорую. Не садитесь за руль. Если вы в укрытии, выходите из него для поездки в больницу только с разрешения служб."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Warning"
+        },
+        {
+          "source": "poison",
+          "passage": "While you’re waiting for medical help"
+        },
+        {
+          "source": "response",
+          "passage": "Get help"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "chlorine",
+          "passage": "Get help"
+        }
+      ]
+    }
+  ]
+}
