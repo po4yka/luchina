@@ -1,0 +1,102 @@
+{
+  "content": "28b6936eb0402849",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "50a8d3a1b405690e",
+      "findings": [
+        {
+          "text": "Steps 2 and 3 (gas): The unconditional instruction to call immediately when trapped precedes the gas warning. It can prompt telephone use near leaking gas, which the source prohibits.",
+          "resolution": "Moved the gas warning before any call and repeated the safe-location condition for trapped callers."
+        },
+        {
+          "text": "Step 3 (gas): Neither language identifies the local gas company as the call recipient or warns against elevators, flames, doorbells and other spark-producing equipment near the odor. The elevator restriction is stated only for fire.",
+          "resolution": "Named the gas company and specified ignition, phone, lift and doorbell precautions."
+        },
+        {
+          "text": "Steps 1–3 and 5 (usfire, tower, ge): The fire escape sequence omits closing doors behind you, raising the alarm on the way out and calling the fire department even after a successful escape.",
+          "resolution": "Added closing doors, activating the alarm on exit and calling from outside."
+        },
+        {
+          "text": "Step 2 (highrise, tower): Trapped occupants are told only to close the door and call. The card omits sealing smoke entry points with wet towels or sheets, staying on the phone and signaling the location to firefighters.",
+          "resolution": "Added wet towels, staying on the call and signalling through a window if safe."
+        },
+        {
+          "text": "Step 5 (petfire): Neither language explicitly tells rescuers about pets left inside or their likely locations, despite step 4 permitting departure without them.",
+          "resolution": "Included people and pets and their possible locations."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "462a65c569651d7b",
+      "findings": [
+        {
+          "text": "Steps 1–3 (gas, ge, highrise): The instruction to exit immediately precedes the gas and fire precautions. Someone following the steps in sequence could operate a lift or electrical switch before hearing the warning.",
+          "resolution": "Moved lift, ignition, phone and smoke precautions before the command to exit."
+        },
+        {
+          "text": "Step 3 (ge, highrise, usfire): The firefighter-directed lift exception comes from US guidance. Georgia's supplied guidance prohibits lift use during a fire without that exception.",
+          "resolution": "Removed the regional lift exception. Both versions avoid lift use and direct readers to follow the fire service."
+        },
+        {
+          "text": "Step 5 (highrise): Both languages omit the instruction to open the window only slightly when signaling. Opening it widely can draw smoke into the room.",
+          "resolution": "Specified a slight opening only if safe, then immediate closure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f5cfd8a2cc30284",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 (gas, tower): The instruction to activate the fire alarm can conflict with the prohibition on operating electrical equipment near leaking gas. Give shouting a warning as the alternative when gas is suspected.",
+          "resolution": "Used a shouted warning from the fire source so that no alarm switch is required around leaking gas."
+        },
+        {
+          "text": "Steps 1–2 (gas): For a strong gas smell, both languages omit warning others to leave immediately and keeping people away from the affected area.",
+          "resolution": "Added a warning for others to leave and stay clear."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f5cfd8a2cc30284",
+      "findings": [
+        {
+          "text": "Step 1 and Step 3 (ge, tower): For escaping a fire, omits checking whether a door handle is hot before opening it (ge, tower) and staying low under smoke (ge). In Step 3, \"clear stairs\" / RU \"свободной лестнице\" is ambiguous and should specify clear of smoke and fire (tower).",
+          "resolution": "Added hot doors and a stairway free of smoke and fire. The guide directs people away from smoke."
+        },
+        {
+          "text": "Step 5 (highrise): Instructs opening a window slightly, hanging a bright cloth out, and closing it again without stating why (highrise: so air does not pull smoke in), risking someone leaving or reopening the window for air.",
+          "resolution": "The step already directs immediate window closure after signalling. The physical explanation adds no further action."
+        },
+        {
+          "text": "Step 6 (usfire, petfire, planready, gas): \"Help those within reach\" / RU \"Помогите тем, кто рядом\" is unsupported as an immediate-escape instruction (planready is pre-emergency planning) and lacks a safety qualifier such as \"only if safe without delaying your exit\", risking people stopping in danger. \"Do not go back into danger\" should also clarify waiting until cleared to re-enter—for gas leaks, gas explicitly requires waiting until the gas company says it is safe.",
+          "resolution": "Made assistance conditional on safety and no delay. Added gas company clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28b6936eb0402849",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

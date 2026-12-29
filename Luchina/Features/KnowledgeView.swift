@@ -35,6 +35,7 @@ struct Guide: Identifiable {
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
+    var callWarning: [String: String]?
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -52,6 +53,53 @@ struct Guide: Identifiable {
             }
         }
         return [emergencyGuide(app)].compactMap(\.self) + sorted
+    }
+
+    /// Resolve references in the language of the steps. Only the current library can supply a destination.
+    func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
+        guard steps.indices.contains(step), !discreet else { return [] }
+        let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
+        // The step numbers below belong to version one. New packages can reorder the steps.
+        let routes: [String] = switch (version == 1 ? id : "", step) {
+        case ("evacuate-or-shelter", 0): ["home-fire", "trapped-by-fire", "leave-now", "cannot-evacuate"]
+        case ("evacuate-or-shelter", 1): ["earthquake"]
+        case ("evacuate-or-shelter", 2...3): ["tsunami"]
+        case ("evacuate-or-shelter", 4): ["flood-at-home", "car-in-flood"]
+        case ("evacuate-or-shelter", 5): ["leave-now", "cannot-evacuate"]
+        case ("evacuate-or-shelter", 6): ["chemical-release", "chemical-indoors", "chemical-exposure"]
+        case ("evacuate-or-shelter", 7): ["radiation-emergency"]
+        case ("evacuation", 2): ["gas-smell"]
+        case ("evacuation", 0): ["leave-now", "cannot-evacuate", "evacuation-route-blocked"]
+        case ("evacuation", 9): ["return-home"]
+        case ("evacuation-shelter", 0): ["family-separated", "evacuation-with-infant"]
+        case ("evacuation-by-car", 0), ("evacuation-no-car", 0): ["evacuation-route-blocked"]
+        case ("evacuation-plan", 0): ["assisted-evacuation", "pets", "family-drill"]
+        case ("family-separated", 0): ["missing-child", "school-reunification", "family-tracing"]
+        case ("overloaded-networks", 2): ["share-status", "safe-location-sharing"]
+        case ("chemical-release", 0): ["chemical-indoors", "chemical-exposure"]
+        case ("chemical-indoors", 0): ["chemical-exposure", "gas-smell"]
+        case ("missing-relative", 0): ["missing-child", "missing-vulnerable-adult"]
+        case ("missed-check-in", 0): ["missing-child", "missing-vulnerable-adult", "missing-relative"]
+        case ("no-communication", 0): ["overloaded-networks", "phone-unavailable", "meeting-point"]
+        case ("leave-now", 0): ["cannot-evacuate", "evacuation-no-car", "evacuation-by-car"]
+        default: []
+        }
+        guard !routes.isEmpty || text.contains("“") || text.contains("«") else { return [] }
+        let language = app.guides.language
+        var ids = routes
+        if text.contains("“") || text.contains("«") {
+            for other in library.guides where !ids.contains(other.id) && other.id != id {
+                guard let title = other.title[language.rawValue],
+                      text.contains("“\(title)”") || text.contains("«\(title)»") else { continue }
+                ids.append(other.id)
+            }
+        }
+        // A direct link can open a specific step. Do not add a second link to the start.
+        let linked = Set(steps[step].links.map { $0.prefix { $0 != "#" } })
+        return ids.compactMap { target in
+            guard !linked.contains(target[...]) else { return nil }
+            return library.guides.first { $0.id == target }.map { Guide($0, language, region: app.region) }
+        }
     }
 
     /// The regional catalog keeps this text next to the numbers that it contains.
@@ -102,6 +150,7 @@ extension Guide {
         urgency = guide.urgency
         medical = guide.medical
         discreet = guide.discreet ?? false
+        callWarning = guide.callWarning
         license = guide.license
         updated = guide.updated
         version = guide.version
@@ -404,6 +453,7 @@ struct GuideView: View {
         .onDisappear {
             stopReading()
             rhythm.stop()
+            // A related guide can already be open when its parent disappears.
             if session?.guide?.id == guide.id || sensitive {
                 session?.guide = nil
                 session?.leaveGuide()
@@ -417,7 +467,9 @@ struct GuideView: View {
         }
     }
 
-    private var callNote: Text { Text(app.text("The call stays in the call history of the phone.", table: "DiscreetGuides")) }
+    private var callNote: Text {
+        Text(guide.callWarning?[app.language.rawValue] ?? app.text("The call stays in the call history of the phone.", table: "DiscreetGuides"))
+    }
 
     private var quickClose: some View {
         Button(action: closeQuickly) {
@@ -556,6 +608,12 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                }
+                ForEach(usesSafetyRoutes ? [] : guide.related(at: step, in: app)) { other in
+                    NavigationLink { GuideView(guide: other) } label: {
+                        Label(other.title, systemImage: other.icon).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityIdentifier("guide.related.\(other.id)")
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
