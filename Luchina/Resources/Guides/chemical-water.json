@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "id": "chemical-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "exclamationmark.triangle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "formula": {
+      "title": "Infant Formula Preparation and Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+      "region": "US",
+      "published": "2026-05-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Fuel or chemicals in water",
+    "ru": "В воде топливо или химикаты"
+  },
+  "scope": {
+    "en": "For a suspected spill, an unusual chemical smell or a contamination warning.",
+    "ru": "При возможном разливе, необычном химическом запахе или предупреждении о загрязнении."
+  },
+  "terms": {
+    "en": "spill contamination petrol diesel oil fuel chemical water smell poison tap dangerous solvent",
+    "ru": "бензин солярка нефть мазут запах вода химикаты химия токсин яд разлив отравление водопровод"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop using the water. Keep people and pets away from it. If someone may have swallowed, touched or breathed in a harmful chemical, call emergency services now.",
+        "ru": "Прекратите пользоваться водой. Не подпускайте людей и животных. Если кто-то мог проглотить или вдохнуть опасное вещество либо коснуться его, сразу звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "poison",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check breathing. If unresponsive and not breathing normally, start CPR. If unconscious but breathing normally, place them on their side and keep checking breathing. Do not induce vomiting or give food or drink. Follow the emergency operator and “Poisoning”.",
+        "ru": "Проверьте дыхание. Если человек не реагирует и не дышит нормально, начните реанимацию. Если без сознания, но дышит нормально, уложите на бок и следите за дыханием. Не вызывайте рвоту, не давайте еду или питьё. Следуйте указаниям диспетчера и карточке «Отравление»."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you are waiting for medical help"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        }
+      ],
+      "links": [
+        "poisoning"
+      ]
+    },
+    {
+      "text": {
+        "en": "No household method here can make water with fuel or toxic chemicals safe. Do not boil it, add disinfectant or rely on an ordinary filter.",
+        "ru": "Бытовые способы из этих карточек не сделают воду с топливом или ядовитыми химикатами безопасной. Не кипятите её, не добавляйте обеззараживающее средство и не полагайтесь на обычный фильтр."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "formula",
+          "passage": "Chemicals in water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid skin contact and spray until officials clarify the risk. Never use water or ice from connected appliances during a warning. Use sealed bottled water for everything, including pets, teeth, food and baby formula.",
+        "ru": "До разъяснений властей избегайте брызг и контакта с кожей. Пока действует предупреждение, не берите воду и лёд из подключённых к водопроводу приборов. Для всего берите закрытые бутылки из магазина, в том числе для животных, чистки зубов, еды и детской смеси."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water or ice from your fridge"
+        }
+      ],
+      "links": [
+        "chemical-release"
+      ]
+    },
+    {
+      "text": {
+        "en": "Report the source and the suspected contaminant to your water supplier or local health service. Follow their restrictions until they confirm permitted uses. Do not judge by appearance.",
+        "ru": "Сообщите водоканалу или санитарной службе, где вода и чем она могла загрязниться. Соблюдайте ограничения до подтверждения, как её можно использовать. Не судите по внешнему виду."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Pay attention to reports from local officials"
+        }
+      ]
+    }
+  ]
+}

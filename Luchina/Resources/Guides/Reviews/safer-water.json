@@ -1,5 +1,5 @@
 {
-  "content": "bff2c58a63cd2c3d",
+  "content": "21c50373ce94091a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -686,7 +686,7 @@
         },
         {
           "text": "Step 5, both, low: The 1,000 m threshold agrees with EPA's metric figure, but EPA pairs it with 5,000 feet, which is not equivalent. CDC and NPS use 6,500 feet, so the card selects the lowest stated threshold without resolving the source discrepancy. EPA gives 1,000 metres and CDC 6,500 feet; the card keeps the safer limit.",
-          "resolution": "The two guides use the CDC rule above 6,500 feet. The EPA imperial and metric thresholds disagree. Step 5 of the water guide gives local instructions priority."
+          "resolution": null
         },
         {
           "text": "Step 6, ru, medium: The Russian text omits the English restriction to household bleach. «Жидкий хлорный отбеливатель» could include products intended for other uses.",
@@ -749,43 +749,47 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "afdbbe3f04914299",
+      "content": "b9c16855d8f7fdea",
       "findings": [
         {
-          "text": "Step 1: Stored water is recommended without qualification. EPA requires a properly prepared and stored emergency supply. Specify this in both languages.",
-          "resolution": "Steps 1–3 qualify stored water and exclude suspected chemical or radioactive contamination and affected appliances before collection or treatment. See CDC water emergency guidance."
+          "text": "Step 2, high: Testing alone omits disinfection of flooded wells. EPA Additional Water Guidance requires both disinfection and testing.",
+          "resolution": "Step 2 now requires disinfection and a satisfactory test after well flooding (EPA, Additional Water Guidance)."
         },
         {
-          "text": "Steps 2–3: The instruction to treat alternative water sources precedes the exclusion of chemical contamination. Move the contamination check before collection and treatment.",
-          "resolution": "Steps 1–3 qualify stored water and exclude suspected chemical or radioactive contamination and affected appliances before collection or treatment. See CDC water emergency guidance."
+          "text": "Step 3, medium: Choosing the clearest source omits avoiding stagnant water and collection near campsites or grazing areas. NPS Step 1: Collect water from your source.",
+          "resolution": "Step 3 excludes stagnant water, campsites and grazing areas (NPS, Step 1)."
         },
         {
-          "text": "Step 3: The supplied CDC passage has a missing term and does not explicitly establish the radioactive-material warning. Obtain the complete supporting passage.",
-          "resolution": "Steps 1–3 qualify stored water and exclude suspected chemical or radioactive contamination and affected appliances before collection or treatment. See CDC water emergency guidance."
+          "text": "Step 4, high: Boiling sounds optional after filtration without explicitly requiring chemical disinfection if boiling is impossible. NPS Step 2 requires one of these treatments.",
+          "resolution": "Step 4 requires boiling or, when that is impossible, disinfection after filtration (NPS, Step 2)."
         },
         {
-          "text": "Step 5: CDC and NPS use 6,500 feet, while EPA uses 5,000 feet and gives an inconsistent metric equivalent. Identify the chosen CDC standard and retain local advisory precedence.",
-          "resolution": "Step 5 defers to local notices and uses the CDC 6,500-foot threshold. The EPA metric and imperial figures conflict, so the two water guides use the CDC threshold."
+          "text": "Step 10, high: Both text and speech omit colored water from the double-dose rule. Clear but colored water can receive too little bleach. CDC Bleach with a 5% to 9% concentration and EPA Disinfect water using household bleach.",
+          "resolution": "Step 10 includes coloured, cloudy and very cold water in both text and speech (CDC, Bleach with a 5% to 9% concentration). Step 1 still excludes chemical hazards."
         },
         {
-          "text": "Steps 6 and 9: NPS recommends consulting a physician before using disinfectants. Both translations make this conditional without explaining the different CDC emergency guidance. Distinguish the recommendations.",
-          "resolution": "Steps 6 and 9 distinguish NPS advice for natural sources from CDC emergency disinfection. Iodine restrictions apply to drinking treated water as well as treatment."
+          "text": "Step 11, high: The 30-minute timer can expire before a longer label-required contact time. The generic 'Time is up' message does not distinguish this minimum from completion. CDC Steps for using bleach to disinfect water.",
+          "resolution": "Step 11 and its timerEnd message identify the timer as a minimum and require the full label time (CDC, Steps for using bleach)."
         },
         {
-          "text": "Step 7: The tablet alternative appears before the iodine restrictions and product-specific waiting instructions. Direct users to step 9 before using tablets.",
-          "resolution": "Step 7 directs tablet users past the bleach timer to the product label and tablet precautions."
+          "text": "Step 12, high: No explicit instruction to discard water if chlorine odor is still absent after the repeat dose and 15-minute wait. Ready.gov Chlorination requires disposal and another source.",
+          "resolution": "Step 12 now discards water with no chlorine smell after the repeat and wait (Ready.gov, Chlorination)."
         },
         {
-          "text": "Step 8: The single 30-minute timer can be mistaken for completion when further treatment and another 15-minute wait are required. Make the completion message conditional and provide the second timer.",
-          "resolution": "Step 8 retains stirring, an initial minimum wait and the conditional additional wait. The timer measures the initial interval only and does not certify safe water. The screen states the second interval separately."
+          "text": "Step 12, medium: Russian text and speech omit the English restriction to the drop method, broadening eligibility for repeat dosing. EPA Disinfect water using household bleach and dosage table.",
+          "resolution": "Step 12 now specifies the drop method in both languages and speech, with the two concentrations in the EPA table."
         },
         {
-          "text": "Step 9: The general parasite warning obscures CDC's specific distinction for Cryptosporidium. State that iodine and chlorine tablets do not kill it and identify the supported alternative.",
-          "resolution": "Steps 6 and 9 identify the Cryptosporidium limitation before bleach use and distinguish ordinary chlorine from chlorine dioxide tablets."
+          "text": "Step 13, high: Tablets and drops follow bleach treatment without stating that they are alternatives, allowing sequential chemical dosing. EPA Other Disinfection Methods introduces alternatives when liquid bleach is unavailable.",
+          "resolution": "Step 13 presents drinking-water tablets or drops as alternatives and excludes combined chemical treatments (EPA, Other Disinfection Methods)."
         },
         {
-          "text": "Step 11: NPS recommends medical advice after possible exposure, while the guide limits this to drinking or suspected illness. Restore the broader exposure condition.",
-          "resolution": "Step 11 follows NPS advice to seek help after possible exposure."
+          "text": "Step 14, high: The generic parasite warning omits that iodine and chlorine tablets do not kill Cryptosporidium, while correctly used chlorine dioxide tablets do. CDC If Cryptosporidium is in your water.",
+          "resolution": "Step 14 distinguishes iodine and chlorine tablets from correctly used chlorine dioxide tablets against Cryptosporidium (CDC, If Cryptosporidium is in your water)."
+        },
+        {
+          "text": "Step 14, medium: 'Prolonged use' gives no actionable iodine duration limit. CDC Who should avoid water disinfected with iodine specifies no more than a few weeks at a time.",
+          "resolution": "Step 14 uses the CDC limit of a few weeks at a time (Who should avoid water disinfected with iodine)."
         }
       ]
     },
@@ -794,19 +798,45 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "b604792a289e0af4",
+      "content": "5e9a37aa471fe301",
       "findings": [
         {
-          "text": "Steps 3 and 5: Treating melted ice or water from connected appliances conflicts with CDC advice during any drinking-water advisory. Exclude water and ice from appliances connected to the affected supply.",
-          "resolution": "Steps 1–3 qualify stored water and exclude suspected chemical or radioactive contamination and affected appliances before collection or treatment. See CDC water emergency guidance."
+          "text": "Step 2, high: Russian requires testing only if the well itself flooded. Users could drink from an untested well in a flooded area. CDC Reentering Your Flooded Home, 'Use safe water', requires testing before use throughout affected areas.",
+          "resolution": "Step 2 in both languages requires testing before use throughout a flood area (CDC, Use safe water). A flooded well also needs disinfection before the test (EPA, Additional Water Guidance)."
         },
         {
-          "text": "Steps 6–8: Following the bleach label directs users to skip the mixing, minimum 30-minute wait and safe storage instructions. Retain these safeguards when the label supplies only quantities.",
-          "resolution": "Step 8 retains stirring, an initial minimum wait and the conditional additional wait. The timer measures the initial interval only and does not certify safe water. The screen states the second interval separately."
+          "text": "Step 3, high: English permits water from unspecified heaters while Step 2 excludes only heating pipes. Users could collect water from a central heating tank. CDC How to Find Clean Water, 'Inside the home', explicitly excludes heating system tanks.",
+          "resolution": "Steps 2 and 3 now exclude the entire heating system and limit the emergency tank source to water for hot taps (CDC, How to Find Clean Water, Inside the home)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e0340b66f3d56a29",
+      "findings": [
+        {
+          "text": "Step 3, high: The guide directs users to collect tank water without first requiring heater shutdown and cooling or linking to the heater guide. Opening a powered or hot tank risks damage or scalding (Washington DOH, Alternative sources inside your home; NJ, sections 2–3).",
+          "resolution": "Step 3 now links to heater-water before collection. It excludes heating systems and prohibits drainage until the tank is checked, power and gas are safely off and water has cooled completely (New Jersey, sections 1–4)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c9842a797c6a7b7",
+      "findings": [
+        {
+          "text": "Step 3, high: A clean container may have previously held toxic chemicals. CDC Safe Water Storage, 'Choosing a safe water storage container', prohibits reuse because chemicals can transfer into the water.",
+          "resolution": "Step 3 now requires a clean food-grade container that never held toxic chemicals (CDC Safe Water Storage, Choosing a safe water storage container)."
         },
         {
-          "text": "Step 9: The instruction to consult a doctor only if possible weakens the NPS precaution for chemical disinfection of natural water. Preserve that precaution for this use.",
-          "resolution": "Steps 6 and 9 distinguish NPS advice for natural sources from CDC emergency disinfection. Iodine restrictions apply to drinking treated water as well as treatment."
+          "text": "Step 14, high: The Cryptosporidium warning covers iodine tablets but omits iodine drops, allowing users to rely on ineffective treatment. CDC 'If Cryptosporidium is in your water' explicitly includes iodine itself.",
+          "resolution": "Step 14 explicitly includes iodine drops as well as tablets in the Cryptosporidium warning (CDC, If Cryptosporidium is in your water)."
         }
       ]
     },
@@ -815,84 +845,7 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "c70e19f708f1a5ed",
-      "findings": [
-        {
-          "text": "Step 9: The warning about chlorine tablets can be read as including chlorine dioxide. Distinguish ordinary chlorine from chlorine dioxide, which CDC says kills Cryptosporidium when used correctly.",
-          "resolution": "Steps 6 and 9 identify the Cryptosporidium limitation before bleach use and distinguish ordinary chlorine from chlorine dioxide tablets."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "8504c1c90afc4fff",
-      "findings": [
-        {
-          "text": "Steps 6–9: The warning that ordinary chlorine does not kill Cryptosporidium appears after the bleach treatment and waiting instructions. Put this limitation before bleach use so users can choose an effective method before drinking.",
-          "resolution": "Steps 6 and 9 identify the Cryptosporidium limitation before bleach use and distinguish ordinary chlorine from chlorine dioxide tablets."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "713fc87e271665b7",
-      "findings": [
-        {
-          "text": "Steps 4–10: For natural water, the filtration instruction comes after boiling and chemical treatment, and clear water can bypass filtration entirely. Put the NPS filtration step before treatment for natural sources, especially because ordinary chlorine does not reliably eliminate parasites.",
-          "resolution": "Step 4 places the NPS natural-source filter before disinfection. Step 10 explains why a filter alone is insufficient."
-        },
-        {
-          "text": "Steps 7–9: The tablet fallback appears before the tablet-specific precautions, with a bleach treatment and timer screen in between. Direct tablet users straight to step 9 and explicitly exclude them from step 8 so they follow the product-specific contact time.",
-          "resolution": "Step 7 directs tablet users past the bleach timer to the product label and tablet precautions."
-        },
-        {
-          "text": "Step 9: Both languages tell susceptible people to avoid using iodine but do not explicitly prohibit drinking water already treated with it by someone else. State that pregnant people and people with thyroid problems or iodine hypersensitivity should avoid drinking iodine-treated water.",
-          "resolution": "Steps 6 and 9 distinguish NPS advice for natural sources from CDC emergency disinfection. Iodine restrictions apply to drinking treated water as well as treatment."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "ebb68595520fa475",
-      "findings": [
-        {
-          "text": "Step 9: Both languages present tablets or drops as the next instruction after bleach treatment. This could lead to unnecessary double treatment. State that these are alternatives to bleach and that anyone who has completed bleach treatment should skip this step.",
-          "resolution": "Step 9 explicitly makes tablets an alternative to bleach. Skip it after bleach treatment."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "8bc2fff2dd88c3cf",
-      "findings": [
-        {
-          "text": "Steps 5–9: Both languages leave the treatment sequence ambiguous after boiling. Tell users who have boiled the water to skip both bleach and tablet treatment.",
-          "resolution": "Step 5 now ends treatment after boiling. Both chemical options are explicitly excluded."
-        },
-        {
-          "text": "Steps 7–9: Both languages direct users to tablets before displaying the iodine restrictions. Put the restrictions before users select or use tablets, and explicitly exclude pool-cleaning tablets.",
-          "resolution": "Step 7 includes iodine restrictions and excludes pool tablets before the tablet-specific directions."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "bff2c58a63cd2c3d",
+      "content": "21c50373ce94091a",
       "findings": []
     }
   ],

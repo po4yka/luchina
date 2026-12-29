@@ -163,6 +163,8 @@ P0. Allow 4–6 engineering weeks. Content production and the [medical content r
 
 Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. These are the original targets. The app shows a guide only after the required checks and the owner’s decision. See the [review records](../Luchina/Resources/Guides/Reviews) for the current status.
 
+On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review and approval rules](GUIDES.md#approval-gate) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |
@@ -292,7 +294,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **316 of the 412 studies**. All 96 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **323 of the 417 studies**. All 94 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -301,7 +303,7 @@ The public gallery has three tools and six steps in two app guides. Debug adds s
 | Restore five [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) | Two models are in the sets above. Three more show the door and handle, observation of a seated person and head cover on a chair. A missing control now fails the test. Check the guide and step below the model. |
 | Prevent coverage loss in [CI](TESTING.md) | Compare available models by gallery, guide and model ID. Report moves, restored models, withdrawals and blocked sources. A new model cannot replace a lost one in this check. |
 
-The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) restores 16 more studies. The first 145 studies now have 79 current sources. The other 267 have 237. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
+The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) restores 14 more studies after the water and hygiene update and moves two infant studies to their current steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
@@ -315,16 +317,16 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The bundle contains **163 guides and 1,297 steps**. The design register contains 155 records with 1,152 rows. Of these, **88 complete records with 595 steps** match the current guides. Another 67 records with 606 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
+The bundle contains **185 guides and 1,454 steps**. The design register contains 177 records with 1,309 rows. Of these, **115 complete records with 804 steps** match the current guides. Another 62 records with 554 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Immediate](guide-scenes/immediate.json) | 65 | 483 | 0 | 406 | 77 |
-| [Soon](guide-scenes/soon.json) | 57 | 444 | 0 | 355 | 89 |
-| [Plan](guide-scenes/plan.json) | 33 | 225 | 6 | 168 | 51 |
-| Total | 155 | 1,152 | 6 | 929 | 217 |
+| [Soon](guide-scenes/soon.json) | 78 | 601 | 0 | 327 | 274 |
+| [Plan](guide-scenes/plan.json) | 34 | 225 | 6 | 162 | 57 |
+| Total | 177 | 1,309 | 6 | 895 | 408 |
 
 #### The next 45 cards
 
@@ -345,7 +347,7 @@ The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new 
 
 The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) defines 83 models. Seven earlier designs use **Safety examples**. For the 52 pairs of conditions, compare the available models at the same time and camera position. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
 
-Next, compare the 96 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the text decisions separate from the models. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
+Next, compare the 94 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the text decisions separate from the models. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 

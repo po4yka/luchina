@@ -91,7 +91,7 @@ The last column describes the part of the step that the [scene code](../../Luchi
 
 ## Revised family guides
 
-On 29 December 2026 we compared the actions with the revised steps. These steps differ from the unchanged steps above. The register uses the current guide codes. The comparison with `e61a1b8` restores 16 studies in Debug. All six public scenes stay available. This check covers the source and the step assignment. It does not approve a scene for release.
+On 29 December 2026 we compared the actions with the revised steps. These steps differ from the unchanged steps above. The register uses the current guide codes. The comparison with `c120563` restores 14 studies in Debug. The two infant feeding studies stay available at new steps. All six public scenes stay available. This check covers the source and the step assignment. It does not approve a scene for release.
 
 | Guide | Earlier step | Current step | Study |
 | --- | ---: | ---: | --- |
@@ -101,7 +101,7 @@ On 29 December 2026 we compared the actions with the revised steps. These steps 
 | `child-fever` | 7 | 11 | `feverLayers` |
 | `food-supply` | 3 | 3 | `canOpener` |
 | `infant-feeding` | 1 | 3 | `feedingPause` |
-| `infant-feeding` | 6 | 12 | `wristDrops` |
+| `infant-feeding` | 9 | 12 | `wristDrops` |
 | `older-fall` | 3 | 7 | `coverAtRest` |
 | `older-fall` | 6 | 6 | `floorReach` |
 | `older-fall` | 2 | 3 | `restAfterFall` |

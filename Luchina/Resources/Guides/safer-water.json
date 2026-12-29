@@ -2,21 +2,12 @@
   "format": 1,
   "id": "safer-water",
   "version": 1,
-  "urgency": "plan",
+  "urgency": "soon",
   "medical": true,
   "symbol": "waterbottle.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "cdc": {
-      "title": "How to Make Water Safe in an Emergency",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/about/index.html",
-      "region": "US",
-      "published": "2026-12-16",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
     "epa": {
       "title": "Emergency Disinfection of Drinking Water",
       "publisher": "US EPA",
@@ -34,6 +25,105 @@
       "published": "2022-08-24",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "cdc": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstorage": {
+      "title": "Safe Water Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+      "region": "US",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcheight": {
+      "title": "Preventing Crypto",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/prevention/",
+      "region": "US",
+      "published": "2026-11-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "algae": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "waterready": {
+      "title": "Water",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/water",
+      "region": "US",
+      "published": "2021-02-22",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nj": {
+      "title": "Guidance for Draining and Flushing Your Water Heater",
+      "publisher": "New Jersey Department of Health",
+      "url": "https://www.nj.gov/health/cd/documents/topics/legion/legionella_water_heater_guidance.pdf",
+      "region": "US",
+      "published": "2024-07-18",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -46,14 +136,14 @@
     "boil": {
       "amount": 1,
       "unit": "minute",
-      "source": "nps",
-      "quote": "rolling boil for 1 minute"
+      "source": "cdc",
+      "quote": "Bring clear water to a rolling boil for 1 minute"
     },
     "altitude": {
-      "amount": 6500,
-      "unit": "foot",
-      "source": "cdc",
-      "quote": "at elevations above 6,500 feet, boil for 3 minutes"
+      "amount": 1981,
+      "unit": "metre",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
     },
     "strength-low": {
       "amount": 5,
@@ -70,14 +160,14 @@
     "volume": {
       "amount": 1,
       "unit": "litre",
-      "source": "epa",
-      "quote": "1 quart/liter"
+      "source": "cdc",
+      "quote": "1 quart or liter of water"
     },
     "drops": {
       "amount": 2,
       "unit": "drop",
-      "source": "epa",
-      "quote": "2 drops"
+      "source": "cdc",
+      "quote": "If you have a dropper: Add 2 drops of bleach"
     },
     "stand": {
       "amount": 30,
@@ -94,8 +184,26 @@
     "boil-high": {
       "amount": 3,
       "unit": "minute",
-      "source": "nps",
-      "quote": "rolling boil for 3 minutes"
+      "source": "cdc",
+      "quote": "at elevations above 6,500 feet, boil for 3 minutes"
+    },
+    "altitude-feet": {
+      "amount": 6500,
+      "unit": "foot",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
+    },
+    "epa-low": {
+      "amount": 6,
+      "unit": "percent",
+      "source": "epa",
+      "quote": "active ingredient contains 6 or 8.25% of sodium hypochlorite"
+    },
+    "epa-high": {
+      "amount": 8.25,
+      "unit": "percent",
+      "source": "epa",
+      "quote": "active ingredient contains 6 or 8.25% of sodium hypochlorite"
     }
   },
   "title": {
@@ -103,8 +211,8 @@
     "ru": "Как сделать воду безопаснее"
   },
   "scope": {
-    "en": "For water that can contain germs. Boiling, disinfection and ordinary filters do not remove heavy metals, salts and most other chemicals.",
-    "ru": "Для воды, в которой могут быть микробы. Кипячение, обеззараживание и обычные фильтры не удаляют тяжёлые металлы, соли и большинство других химических веществ."
+    "en": "Only for germs. Follow local warnings. Never treat water with suspected chemical, fuel, radioactive or algal contamination for drinking.",
+    "ru": "Только от микробов. Следуйте местным предупреждениям. При подозрении на химию, топливо, радиоактивное загрязнение или цветение не готовьте из этой воды питьевую."
   },
   "terms": {
     "en": "water drink boil boiling bleach chlorine disinfect filter tablets germs",
@@ -113,94 +221,101 @@
   "steps": [
     {
       "text": {
-        "en": "Follow the water advice of the local health service. If you have bottled or properly stored drinking water, use it. Use only safe water to drink, cook, wash food, hands and dishes, make baby formula and ice, and brush your teeth. Never use water from radiators or a heating boiler.",
-        "ru": "Следуйте советам местной службы здравоохранения о воде. Если есть бутилированная или правильно хранившаяся питьевая вода, берите её. Для питья, еды, детской смеси, льда, мытья продуктов, рук и посуды и чистки зубов берите только безопасную воду. Никогда не берите воду из радиаторов и котла отопления."
+        "en": "Stop if you suspect fuel, toxic chemicals, radioactive material or an algal bloom. Do not use that water. Boiling, disinfection and ordinary filters cannot make it safe. Ask health officials for another source.",
+        "ru": "При подозрении на топливо, ядовитые химикаты, радиоактивные вещества или цветение не используйте воду. Кипячение, обеззараживание и обычный фильтр не сделают её безопасной. Спросите у местных властей, где взять безопасную воду."
       },
       "support": [
         {
-          "source": "epa",
-          "passage": "Introduction: boiling or disinfection will not destroy other contaminants"
-        },
-        {
-          "source": "epa",
-          "passage": "Only use water that has been properly disinfected"
-        },
-        {
-          "source": "epa",
-          "passage": "Additional Water Guidance"
-        },
-        {
-          "source": "nps",
-          "passage": "Introduction"
-        },
-        {
-          "source": "cdc",
-          "passage": "Overview"
-        },
-        {
-          "source": "nps",
-          "passage": "Step 1: Collect water from your source"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the water can contain fuel, toxic chemicals or radioactive material, use a different source and ask the local health service: boiling and disinfection do not make such water safe. A flooded well must be disinfected and its water tested.",
-        "ru": "Если в воде могут быть топливо, ядовитые химические или радиоактивные вещества, найдите другой источник и спросите местную службу здравоохранения: кипячение и обеззараживание не сделают такую воду безопасной. Затопленный колодец нужно обеззаразить, а воду из него сдать на анализ."
-      },
-      "support": [
-        {
-          "source": "cdc",
+          "source": "cdcwatersafe",
           "passage": "Water with fuel or toxic chemicals in it"
         },
         {
+          "source": "algae",
+          "passage": "Do not boil water containing toxins"
+        },
+        {
           "source": "epa",
-          "passage": "Additional Water Guidance, flooded private wells"
+          "passage": "Introduction"
         }
+      ],
+      "links": [
+        "chemical-water",
+        "algae-water"
       ]
     },
     {
       "text": {
-        "en": "Treat water from pipes, a water heater, melted ice and any natural source, even if it looks clean. If you can, choose flowing water. Do not use water that is dark, smells suspicious or has material floating in it. Collect water with clean hands into a clean container. During a water advisory do not use ice or water from appliances connected to that supply.",
-        "ru": "Воду из труб, водонагревателя, растаявшего льда и природных источников обрабатывайте, даже если она выглядит чистой. По возможности берите проточную воду. Не берите тёмную воду, воду с подозрительным запахом или с плавающими частицами. Набирайте воду чистыми руками в чистую посуду. При предупреждении о качестве воды не берите лёд или воду из приборов, подключённых к этому водопроводу."
+        "en": "Follow local warnings. Prefer bottled or known safe water. Never use heating system water. In a flood area, have private well water tested before use. If the well flooded, have it disinfected first. Wait for results that confirm safety.",
+        "ru": "Следуйте местным предупреждениям. Лучше бутилированная или заведомо безопасная вода. Не берите воду из отопления. В зоне наводнения проверьте воду из колодца или скважины до использования. Если их затопило, сначала нужно обеззараживание. Дождитесь анализа, подтверждающего безопасность."
       },
       "support": [
         {
-          "source": "epa",
-          "passage": "Introduction: boiling or disinfection will not destroy other contaminants"
+          "source": "cdc",
+          "passage": "Overview"
         },
         {
-          "source": "epa",
-          "passage": "Only use water that has been properly disinfected"
+          "source": "cdcreenter",
+          "passage": "Use safe water"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Bottled water"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
         },
         {
           "source": "epa",
           "passage": "Additional Water Guidance"
         },
         {
-          "source": "nps",
-          "passage": "Introduction"
-        },
-        {
-          "source": "cdc",
-          "passage": "Overview"
-        },
-        {
-          "source": "nps",
-          "passage": "Step 1: Collect water from your source"
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
         }
       ]
     },
     {
       "text": {
-        "en": "If the water is cloudy, let it settle. Pour the clear water through a clean cloth, paper towel or coffee filter, or pour it off carefully without the sediment. Then boil or disinfect it. If it is still cloudy, boil it if you can, because chemicals work less well in cloudy or coloured water. For natural water, filter before treating it. Follow the filter instructions.",
-        "ru": "Мутной воде дайте отстояться. Прозрачную воду процедите через чистую ткань, бумажное полотенце или кофейный фильтр либо осторожно слейте, не поднимая осадок. Затем прокипятите или обеззаразьте. Если вода всё ещё мутная, по возможности прокипятите её: в мутной или окрашенной воде химические средства действуют хуже. Природную воду перед обработкой пропустите через фильтр по инструкции."
+        "en": "Never use a heating system tank. For a tank that supplies hot taps, follow “Emergency water from a water heater”. Do not drain until you check the tank, shut off power and gas safely and let the water cool completely. If only germs are a risk, treat water from the tank, supply pipes or natural sources. Avoid stagnant, dark, smelly or debris-filled water, campsites and grazing areas. Use clean hands and a clean food-grade container that never held toxic chemicals.",
+        "ru": "Не берите воду из отопления. Если бак подаёт горячую воду в краны, см. «Аварийный запас воды из бойлера». Не сливайте воду до проверки бака, безопасного отключения питания и газа и полного остывания воды. Если риск только в микробах, обработайте воду из бака, водопровода или природного источника. Избегайте стоячей, тёмной воды, воды с запахом или мусором, мест стоянок и выпаса. Набирайте чистыми руками в чистую пищевую тару, в которой никогда не было токсичных веществ."
       },
       "support": [
         {
-          "source": "epa",
-          "passage": "Boil water, if you do not have bottled water"
+          "source": "nps",
+          "passage": "Step 1: Collect water from your source"
         },
+        {
+          "source": "epa",
+          "passage": "Additional Water Guidance"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Outside the home"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "nj",
+          "passage": "Sections 1–4, identify the heater, shut off power and gas, cool the water and isolate the tank"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
+        }
+      ],
+      "links": [
+        "heater-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Let cloudy water settle. Pour the clear layer through a clean cloth or coffee filter. Follow any water filter instructions. Filters can miss viruses. Then boil the water or, if you cannot boil it, disinfect it.",
+        "ru": "Дайте мутной воде отстояться. Процедите прозрачный слой через чистую ткань или кофейный фильтр. Фильтр для воды применяйте по инструкции. Он может пропустить вирусы. Затем прокипятите воду, а если это невозможно, обеззаразьте её."
+      },
+      "support": [
         {
           "source": "nps",
           "passage": "Step 2: Filter the water"
@@ -208,95 +323,108 @@
         {
           "source": "cdc",
           "passage": "Boil"
-        },
-        {
-          "source": "epa",
-          "passage": "Additional Water Guidance"
-        },
-        {
-          "source": "nps",
-          "passage": "Step 2, filtration"
         }
       ]
     },
     {
       "text": {
-        "en": "Follow local water notices. CDC guidance — bring clear water to a rolling boil for {boil} minute. Above {altitude} feet, boil for {boil-high} minutes instead. Let it cool naturally. Store in clean, sanitized containers with tight lids. After boiling skip bleach and tablets.",
-        "ru": "Следуйте местным указаниям о воде. По рекомендации CDC доведите прозрачную воду до бурного кипения и кипятите {boil} минуту. Выше {altitude} футов над уровнем моря кипятите {boil-high} минуты. Дайте остыть самой и храните в чистой обеззараженной посуде с плотной крышкой. После кипячения пропустите обработку отбеливателем и таблетками."
+        "en": "For germs only, at or below {altitude} metres ({altitude-feet} feet). Start the timer when clear water reaches a rolling boil. Keep it boiling for at least {boil} minute. At higher elevations use the longer timer instead.",
+        "ru": "Только от микробов, на высоте до {altitude} метра ({altitude-feet} футов) включительно. Когда прозрачная вода бурно закипит, запустите таймер. Кипятите не меньше {boil} минуты. Выше этой отметки используйте следующий таймер вместо этого."
       },
       "support": [
         {
-          "source": "epa",
-          "passage": "Boil water, if you do not have bottled water"
-        },
-        {
-          "source": "nps",
-          "passage": "Step 3: Boiling"
-        },
-        {
           "source": "cdc",
-          "passage": "Boil"
+          "passage": "Steps for boiling water"
         },
         {
-          "source": "cdc",
-          "passage": "Boiling, elevations above 6,500 feet"
+          "source": "cdcheight",
+          "passage": "Avoid water that might be contaminated"
         }
+      ],
+      "timer": "boil"
+    },
+    {
+      "text": {
+        "en": "For germs only, above {altitude} metres ({altitude-feet} feet). Start the timer at a rolling boil. Keep clear water boiling for {boil-high} minutes in total.",
+        "ru": "Только от микробов, выше {altitude} метра ({altitude-feet} футов). Запустите таймер, когда прозрачная вода бурно закипит. Общее время кипячения — {boil-high} минуты."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps for boiling water"
+        },
+        {
+          "source": "cdcheight",
+          "passage": "Avoid water that might be contaminated"
+        }
+      ],
+      "timer": "boil-high"
+    },
+    {
+      "text": {
+        "en": "After boiling, let the water cool naturally. Store it in a clean, sanitized container with a tight lid. Do not add disinfectant to boiled water.",
+        "ru": "После кипячения дайте воде остыть самой. Храните её в чистой обеззараженной ёмкости с плотной крышкой. Дополнительно обеззараживать кипячёную воду не нужно."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps for boiling water"
+        },
+        {
+          "source": "epa",
+          "passage": "Boil water"
+        },
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        }
+      ],
+      "links": [
+        "water-containers"
       ]
     },
     {
       "text": {
-        "en": "If boiling is impossible, CDC describes emergency use of regular unscented disinfecting bleach without colour protection or cleaners. For natural water NPS advises consulting a doctor first. Use fresh bleach or bleach kept at room temperature less than {storage} year. Follow any drinking-water instructions on the label. Bleach is less effective against parasites. Ordinary chlorine does not kill Cryptosporidium.",
-        "ru": "Если кипячение невозможно, CDC допускает обычный хлорный отбеливатель для дезинфекции без отдушек, защиты цвета и моющих добавок. Для природной воды NPS советует сначала обратиться к врачу. Берите свежий отбеливатель или хранившийся при комнатной температуре меньше {storage} года. Следуйте инструкции для питьевой воды на этикетке. Против паразитов хлор менее эффективен. Обычный хлор не уничтожает криптоспоридии."
+        "en": "Only if you cannot boil water to kill germs. Chlorine may miss parasites. Use regular liquid bleach for disinfection, without scent, colour protection or cleaners. It must be fresh or stored at room temperature for less than {storage} year.",
+        "ru": "Только если нельзя прокипятить воду от микробов. Хлор хуже действует на некоторых паразитов. Нужен жидкий отбеливатель для дезинфекции без отдушки, защиты цвета и моющих добавок, свежий или хранившийся при комнатной температуре меньше {storage} года."
       },
       "support": [
         {
           "source": "epa",
           "passage": "Disinfect water using household bleach"
         },
+        {
+          "source": "cdc",
+          "passage": "Disinfect"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For drinking water, follow the bleach label if it gives instructions for this use. Use its quantity instead of the drop count below. Still mix, wait and store safely. Never use the container cleaning solution.",
+        "ru": "Если на отбеливателе есть инструкция для питьевой воды, следуйте ей. Вместо количества капель ниже берите указанное на этикетке. Всё равно перемешайте воду, выждите нужное время и закройте. Не берите раствор для мытья тары."
+      },
+      "support": [
         {
           "source": "cdc",
           "passage": "Steps for using bleach to disinfect water"
         },
         {
-          "source": "cdc",
-          "passage": "Disinfect"
-        },
-        {
-          "source": "nps",
-          "passage": "Chemical Disinfection"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         }
       ]
     },
     {
       "text": {
-        "en": "If the label has no instructions for drinking water, add bleach only if the label shows {strength-low}% to {strength-high}% sodium hypochlorite. With a clean dropper, add {drops} drops to {volume} litre of clear water, or double this quantity if the water is cloudy, coloured or very cold. If the strength is different or unknown, use tablets that disinfect drinking water instead. For tablets skip the bleach timer and follow the tablet instructions below. Never use pool tablets. Avoid iodine during pregnancy, with thyroid problems or iodine sensitivity.",
-        "ru": "Если инструкции для питьевой воды на этикетке нет, добавляйте отбеливатель, только если в нём по этикетке от {strength-low}% до {strength-high}% гипохлорита натрия. Чистой пипеткой добавьте {drops} капли на {volume} литр прозрачной воды, а если вода мутная, окрашенная или очень холодная — вдвое больше. При другой или неизвестной концентрации вместо этого возьмите таблетки для обеззараживания питьевой воды. Для таблеток пропустите таймер отбеливателя и следуйте указаниям для таблеток ниже. Не берите таблетки для бассейнов. При беременности, заболеваниях щитовидной железы или чувствительности к йоду избегайте йода."
+        "en": "No drinking water directions? For plain bleach as described above with {strength-low}% to {strength-high}% sodium hypochlorite, add {drops} drops per {volume} litre of clear water with a clean dropper. Double the quantity for coloured, cloudy or very cold water. If unsure, use another safe source.",
+        "ru": "Если нет инструкции для питьевой воды, берите описанный выше отбеливатель с содержанием гипохлорита натрия от {strength-low}% до {strength-high}%. Чистой пипеткой добавьте {drops} капли на {volume} литр прозрачной воды. Для окрашенной, мутной или очень холодной воды удвойте количество. При сомнениях смените источник."
       },
       "support": [
         {
-          "source": "epa",
-          "passage": "Table of bleach quantities"
-        },
-        {
-          "source": "epa",
-          "passage": "Disinfect water using household bleach"
-        },
-        {
           "source": "cdc",
-          "passage": "Bleach with a 5% to 9% concentration: 1 quart or liter"
+          "passage": "Bleach with a 5% to 9% concentration of sodium hypochlorite, 1 quart or liter"
         },
-        {
-          "source": "cdc",
-          "passage": "Disinfect"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "After you add the drops, stir well and wait at least {stand} minutes. The water should smell slightly of chlorine. If there is no smell, add the same quantity again and wait {stand-again} more minutes. If the taste is too strong, pour it into another clean container and leave it for a few hours. Keep it in a clean, disinfected, tightly covered container.",
-        "ru": "Добавив капли, хорошо размешайте воду и подождите не меньше {stand} минут. Она должна слегка пахнуть хлором. Если запаха нет, добавьте столько же ещё раз и подождите ещё {stand-again} минут. Если вкус слишком сильный, перелейте воду в другую чистую посуду на несколько часов. Храните в чистой обеззараженной посуде с плотной крышкой."
-      },
-      "support": [
         {
           "source": "epa",
           "passage": "Disinfect water using household bleach"
@@ -306,12 +434,61 @@
           "passage": "Steps for using bleach to disinfect water"
         }
       ],
-      "timer": "stand"
+      "speech": {
+        "en": "No drinking water directions? For plain bleach as described above with {strength-low} percent to {strength-high} percent sodium hypochlorite, add {drops} drops per {volume} litre of clear water with a clean dropper. Double the quantity for coloured, cloudy or very cold water. If unsure, use another safe source.",
+        "ru": "Если нет инструкции для питьевой воды, берите описанный выше отбеливатель с содержанием гипохлорита натрия от {strength-low} процентов до {strength-high} процентов. Чистой пипеткой добавьте {drops} капли на {volume} литр прозрачной воды. Для окрашенной, мутной или очень холодной воды удвойте количество. При сомнениях смените источник."
+      }
     },
     {
       "text": {
-        "en": "Skip this step after bleach. Drinking-water tablets or drops are an alternative. For natural water consult a doctor first. Follow the label and wait the full time. During pregnancy, with thyroid problems or iodine hypersensitivity, avoid iodine-treated water. Nobody should drink it for more than a few weeks. Ordinary chlorine and iodine do not kill Cryptosporidium. Chlorine dioxide may work as directed. Store sealed and clean.",
-        "ru": "После отбеливателя пропустите этот шаг. Таблетки или капли для питьевой воды используют вместо отбеливателя. Для природной воды сначала посоветуйтесь с врачом. Следуйте этикетке и выдержите полное время. При беременности, болезнях щитовидной железы или чувствительности к йоду не пейте воду, обработанную йодом. Никому нельзя пить её дольше нескольких недель. Обычный хлор и йод не уничтожают криптоспоридии. Диоксид хлора по инструкции может помочь. Храните воду в чистой закрытой таре."
+        "en": "After adding bleach to drinking water, stir well. Wait at least {stand} minutes. The timer covers only this minimum. If the label requires more time, wait the full time. Keep treated water in a clean, sanitized, tightly closed container.",
+        "ru": "Добавив отбеливатель в питьевую воду, хорошо размешайте. Подождите не менее {stand} минут. Таймер отсчитывает только этот минимум. Если на этикетке указано больше времени, выждите его полностью. Храните воду в чистой обеззараженной закрытой таре."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps for using bleach to disinfect water"
+        },
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        }
+      ],
+      "timer": "stand",
+      "timerEnd": {
+        "en": "The minimum time has passed. If the label requires more time, keep waiting.",
+        "ru": "Прошло минимальное время. Если на этикетке указано больше времени, продолжайте ждать."
+      }
+    },
+    {
+      "text": {
+        "en": "Only for the drop method with {epa-low}% or {epa-high}% sodium hypochlorite and no drinking water directions. No faint chlorine smell after {stand} minutes? Repeat the same quantity once, stir and wait another {stand-again} minutes. Still no smell? Discard the water and find another source.",
+        "ru": "Только для метода с пипеткой, если гипохлорита натрия {epa-low}% или {epa-high}% и нет инструкции для питьевой воды. Через {stand} минут нет слабого запаха хлора? Один раз добавьте столько же, перемешайте и подождите ещё {stand-again} минут. Запаха всё ещё нет? Вылейте воду и смените источник."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        },
+        {
+          "source": "epa",
+          "passage": "Table of bleach quantities"
+        },
+        {
+          "source": "waterready",
+          "passage": "Chlorination"
+        }
+      ],
+      "timer": "stand-again",
+      "speech": {
+        "en": "Only for the drop method with {epa-low} percent or {epa-high} percent sodium hypochlorite and no drinking water directions. No faint chlorine smell after {stand} minutes? Repeat the same quantity once, stir and wait another {stand-again} minutes. Still no smell? Discard the water and find another source.",
+        "ru": "Только для метода с пипеткой, если гипохлорита натрия {epa-low} процентов или {epa-high} процента и нет инструкции для питьевой воды. Через {stand} минут нет слабого запаха хлора? Один раз добавьте столько же, перемешайте и подождите ещё {stand-again} минут. Запаха всё ещё нет? Вылейте воду и смените источник."
+      }
+    },
+    {
+      "text": {
+        "en": "If you cannot boil, use tablets or drops for drinking water as an alternative to bleach. Never combine chemical treatments. Never use pool tablets. Check iodine restrictions first. Ask a doctor if possible.",
+        "ru": "Если нельзя кипятить, вместо отбеливателя можно взять таблетки или капли для питьевой воды. Не сочетайте разные химические средства. Таблетки для бассейна не подходят. Сначала проверьте ограничения для йода. По возможности посоветуйтесь с врачом."
       },
       "support": [
         {
@@ -324,30 +501,46 @@
         },
         {
           "source": "cdc",
+          "passage": "Using chemical tablets or drops to disinfect water"
+        },
+        {
+          "source": "epa",
+          "passage": "Other Disinfection Methods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid iodine in pregnancy, with thyroid disease or iodine sensitivity, and for more than a few weeks at a time. Iodine, including drops and tablets, and chlorine tablets do not kill Cryptosporidium. Chlorine dioxide tablets do if used as directed. Follow the label for quantity and wait time. Seal treated water in a sanitized container.",
+        "ru": "Йод нельзя применять при беременности, болезнях щитовидной железы и чувствительности к йоду, а также дольше нескольких недель подряд. Йод в каплях или таблетках и таблетки с хлором не убивают криптоспоридий. Таблетки с диоксидом хлора убивают их при точном соблюдении инструкции. Соблюдайте дозировку и время выдержки. Храните воду в обеззараженной закрытой таре."
+      },
+      "support": [
+        {
+          "source": "cdc",
           "passage": "Who should avoid water disinfected with iodine"
         },
         {
           "source": "cdc",
-          "passage": "Disinfect"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "A filter alone does not make water safe: most filters do not remove viruses. Filter first, then boil or disinfect. Maintain the filter as the manufacturer says.",
-        "ru": "Один фильтр не делает воду безопасной: большинство фильтров не задерживает вирусы. Сначала профильтруйте, затем прокипятите или обеззаразьте. Обслуживайте фильтр по инструкции производителя."
-      },
-      "support": [
+          "passage": "Using chemical tablets or drops to disinfect water"
+        },
         {
           "source": "nps",
-          "passage": "Step 2: Filter the water"
+          "passage": "Chemical Disinfection"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps for using bleach to disinfect water"
+        },
+        {
+          "source": "cdc",
+          "passage": "If Cryptosporidium is in your water"
         }
       ]
     },
     {
       "text": {
-        "en": "Seek medical advice after possible exposure to contaminated water, even if you are unsure whether it made you ill.",
-        "ru": "После возможного контакта с загрязнённой водой обратитесь за медицинской консультацией, даже если не уверены, что заболели из-за неё."
+        "en": "Get medical advice if you think that the water made you ill, or if you drank water that can be contaminated.",
+        "ru": "Обратитесь к врачу, если думаете, что заболели из-за воды, или если пили воду, которая может быть загрязнена."
       },
       "support": [
         {

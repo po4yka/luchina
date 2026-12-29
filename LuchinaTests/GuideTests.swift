@@ -216,7 +216,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
-    ("safer-water", ["storage": 1, "boil": 1, "altitude": 6500, "strength-low": 5, "strength-high": 9, "volume": 1, "drops": 2, "stand": 30, "stand-again": 15, "boil-high": 3]),
+    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
+                     "drops": 2, "stand": 30, "stand-again": 15, "epa-low": 6, "epa-high": 8.25]),
     ("recovery-position", ["infant": 1, "turn": 30]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
@@ -232,7 +233,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
     ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 24, "dry": 12, "stay": 2, "awake": 8]),
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "aspirin": 16, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "seizure": 5, "day": 24, "sleepy": 1, "child": 5, "dry": 12, "us": 6, "days": 3, "baby": 3, "kg": 4, "weeks": 37]),
-    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3, "altitude": 6500, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
+    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
+                         "altitude": 1981, "altitude-feet": 6500, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40, "warm": 2]),
     ("pet-injury", ["press": 3]),
     ("pet-livestock", ["feed": 72]),
     ("infant-sleep", ["room": 6]),
@@ -258,10 +260,24 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "grill-feet": 10, "bleach": 1,
                              "water": 10]),
     ("food-supply", ["days": 3, "water": 3]),
-    ("water-supply", ["litres": 3, "days": 3, "months": 6]),
+    ("heater-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "risk-age": 50]),
+    ("water-temperature", ["cool-c-low": 10, "cool-c-high": 21, "cool-low": 50, "cool-high": 70]),
+    ("water-supply", ["litres": 3, "days": 3, "months": 6, "weeks": 2]),
     ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
     ("hygiene-without-water", ["wash": 20, "alcohol": 60]),
-    ("sewage-spill", ["dry": 24]),
+    ("sewage-spill", ["wash": 20, "wall": 24, "dry": 24, "air": 30, "dry-low": 24, "dry-high": 48]),
+    ("toilet-without-water", ["wash": 20, "alcohol": 60]),
+    ("field-toilet", ["wash": 20, "distance": 200]),
+    ("waste-storage", ["wash": 20]),
+    ("emergency-laundry", ["wash": 20]),
+    ("diaper-change", ["alcohol": 60, "wash": 20]),
+    ("dishwashing", ["rinse": 66, "boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500]),
+    ("flood-mould", ["mask": 95, "air": 30, "side": 3, "dry-low": 24, "dry-high": 48]),
+    ("flooded-well", ["sample-low": 7, "sample-high": 10, "follow-low": 2, "follow-high": 4, "repeat-low": 3, "repeat-high": 4]),
+    ("handwashing-station", ["wash": 20]),
+    ("household-diarrhoea", ["wash": 20, "wait": 48]),
+    ("menstrual-hygiene", ["change-low": 4, "change-high": 8, "alcohol": 60]),
+    ("shelter-hygiene", ["wash": 20, "alcohol": 60]),
     ("earthquake-prepare", ["days": 3]),
     ("after-flood", ["air": 30, "low": 24, "high": 48]),
     ("heatstroke", ["rest": 30, "fan": 35]),
@@ -301,16 +317,47 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
 }
 
 @Test func `rendered text has values in the format of the guide language`() throws {
-    // This card has no value with a decimal part, so the test makes one.
-    let file = try #require(GuideLibrary.bundledFiles["safer-water"])
-    let text = String(decoding: file, as: UTF8.self)
-    let water = try GuideDocument.load(Data(text.replacingOccurrences(of: "\"amount\": 9,", with: "\"amount\": 8.25,").utf8), id: "safer-water")
+    let water = try GuideDocument.load(#require(GuideLibrary.bundledFiles["safer-water"]), id: "safer-water")
     let russian = Guide(water, .russian).steps.map(\.text).joined()
     let english = Guide(water, .english).steps.map(\.text).joined()
-    #expect(russian.contains("8,25%") && russian.contains("6500 фут"))
-    #expect(english.contains("8.25%") && english.contains("6500 feet"))
+    #expect(russian.contains("8,25%") && russian.contains("1981 метра (6500 футов)"))
+    #expect(english.contains("8.25%") && english.contains("1981 metres (6500 feet)"))
     #expect(!(russian + english).contains("{"))
-    #expect(Guide(water, .russian).steps.compactMap(\.timer) == [1800])
+}
+
+@Test func `water and hygiene timers use the displayed duration in both languages`() throws {
+    let expected: [String: [TimeInterval]] = [
+        "safer-water": [60, 180, 1800, 900],
+        "water-containers": [30],
+        "sewage-spill": [20],
+        "emergency-laundry": [20],
+        "diaper-change": [20],
+        "field-toilet": [20],
+        "toilet-without-water": [20],
+        "waste-storage": [20],
+        "handwashing-station": [20],
+        "household-diarrhoea": [20],
+        "hygiene-without-water": [20],
+        "shelter-hygiene": [20],
+        "infant-feeding": [300],
+    ]
+    let wash = GuideTopics.membership.filter { $0.value.contains(.wash) }
+    let sectionIDs = WaterSection.allCases.filter { $0 != .situations }.flatMap(\.ids)
+    #expect(sectionIDs.count == 30)
+    #expect(Set(wash.keys) == Set(sectionIDs))
+    for id in Array(wash.keys) + ["infant-feeding"] {
+        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        for language in AppLanguage.guideLanguages {
+            let timers = Guide(guide, language).steps.compactMap(\.timer)
+            #expect(timers == (expected[id] ?? []), "\(id), \(language)")
+            for step in guide.steps {
+                if let key = step.timer {
+                    let text = try #require(step.text[language.rawValue])
+                    #expect(text.contains("{\(key)}"), "\(id), \(language)")
+                }
+            }
+        }
+    }
 }
 
 /// Returns the start of each click in frames.

@@ -23,7 +23,7 @@ import UIKit
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 12)
+        #expect(topics.count == 13)
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })
@@ -75,5 +75,75 @@ import UIKit
         #expect(updated.groups(in: .topic) == [.digital, .other])
         #expect(updated[.other].map(\.id) == [extra.id])
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func waterLinksStayInsideVisibleCatalog(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let catalog = Guide.catalog(app, library: library)
+        let guides = GuideTopics(catalog)[.wash]
+        #expect(guides.count == 30)
+        #expect(WaterSection.situations.guides(in: guides).count == 6)
+        for section in WaterSection.allCases {
+            #expect(!section.title(app).isEmpty)
+            #expect(section.guides(in: []).isEmpty)
+            #expect(section.guides(in: guides).map(\.id) == section.ids)
+        }
+        for guide in guides {
+            for link in guide.steps.flatMap(\.links) {
+                let target = try #require(Guide.destination(link, in: catalog))
+                #expect(target.id != guide.id)
+                #expect(Guide.destination(link, in: catalog.filter { $0.id != target.id }) == nil)
+            }
+        }
+        #expect(Guide.destination("hygiene-without-water#wash", in: catalog)?.step == 1)
+        #expect(Guide.destination("hygiene-without-water#removed", in: catalog) == nil)
+        let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"safer-water","versions":[1]}]}"#.utf8)
+        let filtered = GuideLibrary(files: files, withdrawals: withdrawn, showHidden: true)
+        #expect(Guide.destination("safer-water", in: Guide.catalog(app, library: filtered)) == nil)
+    }
+
+    @Test func utilityNumbersDependOnTheRegionAndSituation() {
+        let numbers = WaterSupplier.directory(region: "GE", guide: "tap-water-notice").map(\.number)
+        #expect(numbers == ["+995 32 2 93 11 11", "+995 32 2 93 00 00"])
+        for region in ["001", "KZ", "RU", "US"] {
+            #expect(WaterSupplier.directory(region: region, guide: "tap-water-notice").isEmpty)
+        }
+        #expect(WaterSupplier.directory(region: "GE", guide: "hygiene-without-water").isEmpty)
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func noticesNeverContinueIntoAnotherRestriction(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "001")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let catalog = Guide.catalog(app, library: library)
+        var place = try #require(Guide.destination("tap-water-notice", in: catalog))
+        #expect(place.selecting && place.next == nil && place.previous == nil)
+        #expect(place.choices == [1, 2, 6, 8])
+        for branch in [1 ..< 2, 2 ..< 6, 6 ..< 8, 8 ..< 9] {
+            let choice = try #require(place.guide.steps[branch.lowerBound].choice)
+            for index in branch {
+                place.step = index
+                #expect(place.path == branch)
+                #expect(place.previous == (index == branch.lowerBound ? 0 : index - 1))
+                #expect(place.next == (index + 1 == branch.upperBound ? nil : index + 1))
+                #expect(place.spoken.contains(choice))
+            }
+        }
+        let treatment = try #require(Guide.destination("safer-water", in: catalog))
+        let scope = try #require(treatment.guide.scope)
+        let wait = try #require(treatment.guide.steps.first { $0.timer == 1800 })
+        #expect(wait.timerEnd?.isEmpty == false)
+        let answers = AnswerFinder.steps([treatment.guide], app)
+        #expect(answers.count == 1)
+        let first = try #require(answers.first)
+        #expect(first.text.hasPrefix(scope))
+        #expect(!first.isForModel)
+        guard case .step(_, 0) = first.target else {
+            Issue.record("An answer must open the hazard exclusions before any treatment.")
+            return
+        }
     }
 }

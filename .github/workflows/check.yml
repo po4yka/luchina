@@ -41,8 +41,8 @@ jobs:
       - name: Check 3D guide scene coverage
         shell: bash
         env:
-          # A PR update also sets before, but that tip is outside the shallow merge checkout.
-          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+          # A pull request update sets before to the old topic tip. A depth-two checkout only has the merge parents.
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
         run: python3 -B scripts/verify-guide-scenes.py --compare "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
       - run: python3 scripts/verify-regions.py
       - run: ./scripts/verify-skills.py
