@@ -187,3 +187,20 @@ struct RegionalResources: Decodable {
         }
     }
 }
+
+/// Public directory numbers from GNERC, checked on 2026-12-29. The user selects the supplier.
+struct WaterSupplier: Identifiable {
+    let name: String
+    let number: String
+    var id: String { name }
+
+    static func directory(region: String, guide: String) -> [Self] {
+        guard region == "GE", ["no-running-water", "tap-water-notice", "water-restored", "sewer-backup"].contains(guide) else { return [] }
+        return georgia
+    }
+
+    private static let georgia = [
+        Self(name: "Georgian Water and Power", number: "+995 32 2 93 11 11"),
+        Self(name: "United Water Supply Company of Georgia", number: "+995 32 2 93 00 00"),
+    ]
+}

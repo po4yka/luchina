@@ -74,6 +74,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case crashDressing, crashCover
     case fieldStop, fieldVoice, fieldSurvey, fieldRetreat, fieldHelp
     case fieldVerge, fieldBoundaries
+    case waterCircuits, separateWater, washStation, linedBucket, cleanBoundary
     case shelterLayers, shelterDoor, shelterRock, tarpRunoff, snowTrench
     case shelterMarker, shelterWatch
     case secondSlab, snowSearchTeam, shovelRamp, breathingAccess, snowInsulation
@@ -382,6 +383,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp, .fieldVerge,
             .fieldBoundaries,
         ]),
+        ("Water and sanitation", [.waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary]),
     ]
 
     func isDiscreetStudy(in library: GuideLibrary) -> Bool {
@@ -981,6 +983,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: "person.wave.2"
         case .fieldVerge: "car.side"
         case .fieldBoundaries: "building.2"
+        case .waterCircuits: "radiator"
+        case .separateWater: "waterbottle"
+        case .washStation: "spigot"
+        case .linedBucket: "toilet"
+        case .cleanBoundary: "rectangle.split.2x1"
         case .shelterLayers: "wind"
         case .shelterDoor: "tent"
         case .shelterRock: "mountain.2"
@@ -1427,6 +1434,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("Calling out from a stop", table: "Visualizations")
         case .fieldVerge: app.text("Road and shoulder", table: "Visualizations")
         case .fieldBoundaries: app.text("Beyond the boundary", table: "Visualizations")
+        case .waterCircuits: app.text("Two water circuits", table: "Visualizations")
+        case .separateWater: app.text("Separate containers", table: "Visualizations")
+        case .washStation: app.text("Handwashing station", table: "Visualizations")
+        case .linedBucket: app.text("Temporary toilet", table: "Visualizations")
+        case .cleanBoundary: app.text("Clean and dirty areas", table: "Visualizations")
         case .shelterLayers: app.text("Wind and layers", table: "Visualizations")
         case .shelterDoor: app.text("Open entrance", table: "Visualizations")
         case .shelterRock: app.text("Tracks at the rock", table: "Visualizations")
@@ -1712,7 +1724,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shelteredHead: app.text("As the slab shakes, the forearms cover the head and neck. The hips stay in place.", table: "Visualizations")
         case .soleShuffle: app.text("Near a fallen line, both soles stay on the ground as the feet slide away.", table: "Visualizations")
         case .sillJump: app.text("Only for an unavoidable exit. Both feet leave the car before they touch the ground.", table: "Visualizations")
-        case .landingShuffle: app.text("The feet slide together away from the car without leaving the ground.", table: "Visualizations")
+        case .landingShuffle: app.text("Both soles stay on the ground. One foot slides until its heel is level with the toe of the other.", table: "Visualizations")
         case .restAfterFall: app.text("The focus moves along the body. The person stays on the floor.", table: "Visualizations")
         case .rollToSupport: app.text("Only if uninjured and able to rise. The person rolls onto one side and moves on hands and knees to a fixed support.", table: "Visualizations")
         case .riseToSeat: app.text("Only if uninjured and able to rise. One foot takes the load, then the seat supports the pelvis.", table: "Visualizations")
@@ -1891,6 +1903,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("The call goes out. The observer stays clear of the uncertain area.", table: "Visualizations")
         case .fieldVerge: app.text("The car stops before a warning sign. It stays off the shoulder.", table: "Visualizations")
         case .fieldBoundaries: app.text("The building, vehicle, object and pit stay beyond the line.", table: "Visualizations")
+        case .waterCircuits: app.text("Follow one pipe to the tap and the other to the radiator.", table: "Visualizations")
+        case .separateWater: app.text("The crossed cup marks water that is not for drinking.", table: "Visualizations")
+        case .washStation: app.text("The bucket catches used water below the tap.", table: "Visualizations")
+        case .linedBucket: app.text("Two bags fit inside the bucket under the seat.", table: "Visualizations")
+        case .cleanBoundary: app.text("The barrier separates used boots from clean clothes.", table: "Visualizations")
         case .shelterLayers: app.text("Compare the lee of a rock with extra layers at the same spot.", table: "Visualizations")
         case .shelterDoor: app.text("The entrance opens. The unlit stove and grill stay outside.", table: "Visualizations")
         case .shelterRock: app.text("Tracks lead to the cave. In a storm no natural shelter is safe.", table: "Visualizations")
@@ -2332,6 +2349,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: drawing.fieldHelp(t)
         case .fieldVerge: drawing.fieldVerge(t, alternate: alternate)
         case .fieldBoundaries: drawing.fieldBoundaries(t)
+        case .waterCircuits: drawing.waterCircuits(t)
+        case .separateWater: drawing.separateWater(t)
+        case .washStation: drawing.washStation(t)
+        case .linedBucket: drawing.linedBucket(t)
+        case .cleanBoundary: drawing.cleanBoundary(t)
         case .shelterLayers: drawing.shelterLayers(t, alternate: alternate)
         case .shelterDoor: drawing.shelterDoor(t)
         case .shelterRock: drawing.shelterRock(t, alternate: alternate)

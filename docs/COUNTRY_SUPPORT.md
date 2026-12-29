@@ -44,6 +44,17 @@ National alternatives, text access and separately coded territories require indi
 | UZ | Uzbekistan | 112 to report an emergency. | [Ministry of Emergency Situations](https://gov.uz/ru/fvv/news/view/163002) |
 | 001 | Worldwide | Two general guides. No emergency call link or suggested currency. | Product fallback |
 
+## Water suppliers in Georgia
+
+When the selected region is `GE`, the first step of `no-running-water`, `tap-water-notice`, `water-restored` and `sewer-backup` shows the [supplier list](../Luchina/App/RegionalCatalog.swift). The interface language does not select a supplier. The reader must check the supplier name on the bill. The numbers are available offline as text, separate from emergency calls. The link to the [GNERC register](https://gnerc.org/en/sector-participants/water/bazris-monatsileta-reestri-water) needs a connection.
+
+| Supplier | GNERC local number | International format |
+| --- | --- | --- |
+| Georgian Water and Power | 2 93 11 11 | +995 32 2 93 11 11 |
+| [United Water Supply Company of Georgia](https://www.water.gov.ge/page/contact) | 2 93 00 00 | +995 32 2 93 00 00 |
+
+Sources checked on 2026-12-29. The [national numbering plan](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000500006PDFE.pdf#page=1) gives country code 995 and Tbilisi area code 32. Omit the [domestic prefix 0](https://comcom.ge/en/regulation/sixshiruli-da-numeraciis-resursi/numbering-resources/satelefono-kodebi) after +995. The area code identifies the phone line. It does not establish which company serves a home. This list covers only two suppliers. The register still lists Mtskhetis Tskali separately. The [GNERC annual report, page 70](https://gnerc.org/files/Annual%20Reports/Reports%20English/2020%20En.pdf#page=70) records its merger with Georgian Water and Power, so the app omits that entry.
+
 ## Helplines
 
 A guide shows the helplines of the selected region that name this guide. The lines come after the emergency numbers in a separate section. They are never emergency contacts, and the emergency call menu does not contain them. If other regions have a line for the guide and the selected region has none, the app says so. It shows the hours and the languages only if a source gives them. A line that is not open 24 hours must have hours. Sources checked on 2026-12-27.
