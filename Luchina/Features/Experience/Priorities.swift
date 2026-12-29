@@ -82,9 +82,9 @@ extension Mode {
         switch self {
         case .normal: [.readiness, .expiring, .updates]
         case .preparing: [.nextDay, .battery, .downloads, .cash, .confirmation]
-        case .offline: [.channels, .exchange, .family, .contacts, .points]
+        case .offline: [.channels, .guides, .exchange, .family, .contacts, .points]
         case .blackout: [.battery, .water, .food, .medicines, .guides]
-        case .evacuating: [.gathering, .people, .route, .documents, .things, .guides]
+        case .evacuating: [.guides, .gathering, .people, .route, .documents, .things]
         }
     }
 
@@ -92,9 +92,15 @@ extension Mode {
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
-        case .evacuating: ["evacuation"]
-        case .normal, .preparing, .offline: []
+        case .evacuating: ["evacuate-or-shelter", "leave-now", "cannot-evacuate", "evacuation", "family-separated", "meeting-point", "share-status"]
+        case .offline: ["no-communication", "overloaded-networks", "missed-check-in", "meeting-point", "share-status"]
+        case .normal, .preparing: []
         }
+    }
+
+    func availableGuides(in catalog: [Guide]) -> [Guide] {
+        let selection = guides
+        return catalog.filter { selection.contains($0.id) }
     }
 
     /// The result of a check that the user started. This is only a suggestion: the user changes the mode.
@@ -207,7 +213,7 @@ struct ModeSection: View {
                     }
                 }
             } else {
-                ForEach(catalog.filter { mode.guides.contains($0.id) }) { card in guideRow(card) }
+                ForEach(mode.availableGuides(in: catalog)) { card in guideRow(card) }
             }
         default: EmptyView()
         }

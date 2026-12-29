@@ -1,5 +1,5 @@
 {
-  "content": "739b5bfb4e933a87",
+  "content": "26423462ea095ce6",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1358,13 +1358,99 @@
           "resolution": "No change. This text belongs to the app interface and not to the card. It is reported separately."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f0cd03982031408c",
+      "findings": [
+        {
+          "text": "Step 1 (cpsc, water): Both languages extend the water-first rule to all nearby water for every missing child. The general guidance specifies pools and spas. The broader search priority concerns children with autism.",
+          "resolution": "Named pools and hot tubs for all children and extended the first check to all nearby water for children with autism."
+        },
+        {
+          "text": "Steps 1–2 (ncmec, mpdc): In a store, both sources direct users to alert management or security immediately, then call police. The card puts the police call and searches before the store alert.",
+          "resolution": "Moved the shop alert to the opening sentence. The police call follows immediately, before any search."
+        },
+        {
+          "text": "Steps 3–4 (ojjdp, mpdc): Both languages omit whether the child lacks access to essential medication. This can affect the urgency of the police response.",
+          "resolution": "Step four now asks whether the child has the required medicine with them."
+        },
+        {
+          "text": "Step 5 (ojjdp): Both languages weaken the instruction not to touch anything in the child's room to touching as little as possible, risking contamination of evidence.",
+          "resolution": "Restored the instruction to leave everything in the child’s room untouched."
+        },
+        {
+          "text": "Step 7 (ojjdp): The search instructions omit the need to remain available to investigators and close enough to return home quickly if the child returns.",
+          "resolution": "Added the need to stay available to the police and within quick reach of home."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0a01321916a3a871",
+      "findings": [
+        {
+          "text": "Step 5 (ncmec, ojjdp): Both languages prohibit touching anything in the child’s room while instructing users to search closets, laundry and beds. Clarify that evidence preservation must not prevent checking places where the child could be trapped or hidden.",
+          "resolution": "Made the order explicit. Check for the child, including places where the child may be trapped, then leave the room and its contents untouched for the police."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "2208b3a94fad7793",
+      "findings": [
+        {
+          "text": "Step 7 (ojjdp, ncmec): Both languages tell parents to stay close enough to return home quickly even when the child disappeared elsewhere. Qualify this advice so parents do not leave the disappearance site or move away from responding officers merely to stay near home.",
+          "resolution": "The instruction to stay near home now applies only when the child went missing there. In every setting the parent remains available to police."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "2208b3a94fad7793",
+      "findings": [
+        {
+          "text": "Step 1 (cpsc, water): 'Check pools and hot tubs first' and 'check all nearby water first' appear after 'Call the police immediately' without saying to check while calling, leaving the priority order ambiguous in the most time-critical minutes for a lone caregiver; Russian 'водоёмы поблизости' also typically means natural or open water bodies and narrows English 'all nearby water', risking missed pools, hot tubs, or other water hazards for a child with autism.",
+          "resolution": "Made the water check simultaneous with the police call, with or without another adult. Both languages now cover all nearby water for a child with autism."
+        },
+        {
+          "text": "Step 1 (cpsc): For small children missing at home, cpsc highlights hidden indoor drowning hazards (bathtubs, buckets, toilets) in addition to pools and hot tubs; omitting indoor water containers risks missing a silent in-home drowning.",
+          "resolution": "Added the indoor hazards named in the CPSC guidance for small children."
+        },
+        {
+          "text": "Step 7 (ojjdp): 'Ask others to help search' does not specify keeping helpers out of the home and yard until police finish searching (to protect DNA and scent evidence described in Step 6 and ojjdp p.8), and ojjdp p.17 emphasizes that parents' best use of energy is staying available and sharing information rather than conducting an extensive physical search.",
+          "resolution": "Prioritized availability and new information for police. Directed helpers outside the home and yard to preserve evidence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "26423462ea095ce6",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "26423462ea095ce6",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "739b5bfb4e933a87"
-  }
+  "decision": null
 }

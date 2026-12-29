@@ -1,0 +1,82 @@
+{
+  "content": "266f584a9d711cab",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2cac818b874595f8",
+      "findings": [
+        {
+          "text": "Step 1 (ge, HOW TO CALL 112?): The card assumes mobile service is unavailable but omits Georgia’s explicit mobile coverage requirement for 112. If there is no operator coverage, direct users immediately to a working landline or safe nearby help.",
+          "resolution": "For no coverage, the first step now gives the working landline and nearby help options first. It avoids a universal claim about a particular emergency number."
+        },
+        {
+          "text": "Step 5 (ca, ut, L193–195): Both languages give closure as the only stated trigger for using the backup meeting point. The sources also cover evacuation and inability to return safely even without formal closure.",
+          "resolution": "The backup applies to evacuation or unsafe return, even without a formal closure."
+        },
+        {
+          "text": "Step 5 (ut, L178–195): Russian omits that both meeting points must be agreed in advance. Choosing an unplanned location during a communications outage can prevent reunification.",
+          "resolution": "Both points are now explicitly agreed in advance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf2e3ff015e8c0a7",
+      "findings": [
+        {
+          "text": "Step 1 (ut, ge): The landline instruction could delay escape from immediate danger. In both languages, specify that anyone who must evacuate should get to safety first and call from a safe location.",
+          "resolution": "The first sentence directs anyone who must evacuate to get to safety first. The landline call is explicitly from a safe place."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e0161a20d24f6792",
+      "findings": [
+        {
+          "text": "Step 5 (ca, Reuniting with family members; ut, Family reunification plans): Both languages direct users to the meeting point near home even when the only problem is a communications outage. Limit that instruction to situations covered by the family meeting plan so loss of service alone does not prompt unnecessary travel.",
+          "resolution": "A communications outage alone no longer suggests travel. The family plan, official instructions and safety determine whether to meet."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e0161a20d24f6792",
+      "findings": [
+        {
+          "text": "Step 1 (ge, ut): 'If no operator has coverage, do not rely on a mobile call' leaves unclear what to do if only the user's own operator is down; clarify trying the emergency number anyway in case another operator has coverage (ge covers Georgia's 112 across operators, without overclaiming SIM-less or zero-balance access globally) while still not relying on it or waiting.",
+          "resolution": "The scope assumes no mobile service. The guide gives a working landline and nearby help without promising cross-network emergency calling in every region."
+        },
+        {
+          "text": "Step 5 (cdcradstay, ca, ut): Placing 'Use your agreed meeting point near home.' immediately after 'If told to shelter, stay until officials give the all-clear.' without a transition like 'Otherwise, when travel is allowed,' blurs the shelter-in-place boundary until the final sentence. RU also omits 'officials' ('дождитесь разрешения выйти') and translates 'use' as 'выберите' ('choose') for the pre-agreed backup point.",
+          "resolution": "The revised step explicitly waits for official permission and makes the meeting conditional on the plan and safety. It names the agreed backup."
+        },
+        {
+          "text": "Step 6 (ut, nnedvplan): Advises texting the out-of-area relay contact when service returns and cites nnedvplan, but omits stating whether you are safe (ut) and repeating the caution to share your location only if safe (unlike Step 4 and family-separated step 3).",
+          "resolution": "The fourth step already limits location disclosure. The last step asks for contact only if safe and does not request a location or presume the sender is safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "266f584a9d711cab",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

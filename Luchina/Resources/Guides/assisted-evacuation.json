@@ -8,6 +8,60 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
+    "disabready": {
+      "title": "People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/disability",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "planready": {
+      "title": "Make A Plan",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/plan",
+      "region": "US",
+      "published": "2026-09-01",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "tower": {
+      "title": "Protecting People Who Live or Work in High-Rises",
+      "publisher": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/blog/protecting-people-who-live-or-work-in-high-rises/",
+      "region": "US",
+      "published": "2022-01-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "Preparing Makes Sense for People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/sites/default/files/2020-03/preparing-makes-sense-for-people-with-disabilities_0.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "olderready": {
+      "title": "Older Adults",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/older-adults",
+      "region": "US",
+      "published": "2026-03-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "access": {
+      "title": "Evacuation & Transportation",
+      "publisher": "California Governor’s Office of Emergency Services",
+      "url": "https://www.caloes.ca.gov/office-of-the-director/policy-administration/access-functional-needs/evacuation-transportation/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
       "publisher": "US FDA",
@@ -16,52 +70,16 @@
       "published": "2024-04-16",
       "checked": "2026-12-26",
       "license": "US public domain"
-    },
-    "disabready": {
-      "title": "People with Disabilities",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/disability",
-      "region": "US",
-      "published": "2026-09-09",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "olderready": {
-      "title": "Older Adults",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/older-adults",
-      "region": "US",
-      "published": "2026-03-26",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "alz": {
-      "title": "Disaster Preparedness",
-      "publisher": "Alzheimer’s Association",
-      "region": "US",
-      "url": "https://www.alz.org/help-support/caregiving/safety/in-a-disaster",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "shelter": {
-      "title": "Ready Camp Workbook",
-      "publisher": "City of Minneapolis",
-      "region": "US",
-      "url": "https://www.minneapolismn.gov/media/-www-content-assets/documents/Ready-Camp-Workbook.pdf#page=23",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Evacuation of an older or disabled person",
-    "ru": "Эвакуация пожилого человека или человека с инвалидностью"
+    "en": "Preparing to evacuate with assistance",
+    "ru": "Подготовка к эвакуации с помощником"
   },
   "scope": {
-    "en": "For a person who needs help to leave, and for the people who will help.",
-    "ru": "Для того, кому нужна помощь, чтобы уйти, и для тех, кто будет помогать."
+    "en": "Plan ahead with an older adult or anyone who needs help to leave.",
+    "ru": "Для подготовки вместе с пожилым человеком или тем, кому нужна помощь при выходе."
   },
   "terms": {
     "en": "disability wheelchair older dementia evacuation help support deaf blind",
@@ -70,8 +88,32 @@
   "steps": [
     {
       "text": {
-        "en": "Agree with several people nearby who will help in an emergency. Practise the way out together.",
-        "ru": "Договоритесь с несколькими людьми поблизости, кто поможет в ЧС. Отработайте вместе, как выходить."
+        "en": "Choose nearby helpers and a backup. Keep their numbers on paper in a waterproof bag. Practise leaving without a lift. If stairs are impossible, plan how to call for rescue and shelter from fire behind a closed door.",
+        "ru": "Договоритесь с помощниками поблизости и найдите замену. Храните их номера на бумаге в непромокаемом пакете. Отработайте выход без лифта. Если лестница недоступна, продумайте, как при пожаре вызвать спасателей и укрыться за закрытой дверью."
+      },
+      "support": [
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "planready",
+          "passage": "Step 4: Practice Your Plan"
+        },
+        {
+          "source": "tower",
+          "passage": "Key messages for the public"
+        },
+        {
+          "source": "aid",
+          "passage": "Page 2: personal support network and accessible transportation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, give a trusted helper a spare key. Show where supplies are and how to use essential equipment. If you need help with medicines, make sure the helper knows your prescribed routine.",
+        "ru": "Если это безопасно, дайте доверенному помощнику запасной ключ. Покажите, где лежат запасы и как пользоваться приборами. Если нужна помощь с приёмом лекарств, убедитесь, что помощник знает назначения врача."
       },
       "support": [
         {
@@ -81,54 +123,42 @@
         {
           "source": "olderready",
           "passage": "Make a Plan"
-        },
-        {
-          "source": "disabready",
-          "passage": "Tips for People with a Mobility Disability"
         }
       ]
     },
     {
       "text": {
-        "en": "Give a key to a person whom you trust. Show where the supplies are, how to use the medical equipment and how to give the medicines.",
-        "ru": "Дайте ключ человеку, которому доверяете. Покажите, где лежат запасы, как пользоваться медицинскими приборами и как давать лекарства."
+        "en": "Arrange accessible transport and an accessible backup with local providers. Check whether the shelter can take you, your helper, devices and assistance dog. Ask about assistance registers.",
+        "ru": "Договоритесь с местными перевозчиками о доступном для вас транспорте и такой же замене. Уточните, примет ли пункт размещения вас с помощником, приборами и собакой-помощником. Спросите о реестре нуждающихся в помощи."
       },
       "support": [
         {
-          "source": "olderready",
+          "source": "disabready",
           "passage": "Make a Plan"
         },
         {
-          "source": "disabready",
-          "passage": "Make a Plan"
+          "source": "access",
+          "passage": "Evacuation"
+        },
+        {
+          "source": "aid",
+          "passage": "Page 2: personal support network and accessible transportation"
         }
       ]
     },
     {
       "text": {
-        "en": "Ask local officials if there is a list of people who need help with evacuation, and which transport is suitable.",
-        "ru": "Узнайте у местных властей, есть ли список людей, которым нужна помощь при эвакуации, и какой транспорт подойдёт."
+        "en": "Plan a medicine reserve and any necessary cold storage with your doctor or pharmacist. List diagnoses, medicine names, prescribed doses and times, allergies, medical supplies and care contacts.",
+        "ru": "Обсудите запас лекарств и хранение в холоде с врачом или фармацевтом. Запишите диагнозы, названия лекарств, назначенные дозы и время приёма, аллергии, нужные медизделия и контакты тех, кто оказывает вам помощь."
       },
       "support": [
-        {
-          "source": "disabready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Prepare regular medicines for several days and a list of medicines with their doses, allergies and doctors.",
-        "ru": "Подготовьте постоянные лекарства на несколько дней и список лекарств с дозами, аллергий и врачей."
-      },
-      "support": [
-        {
-          "source": "disabready",
-          "passage": "Additional Items"
-        },
         {
           "source": "disabready",
           "passage": "Tips for Medications"
+        },
+        {
+          "source": "olderready",
+          "passage": "Make a Plan"
         }
       ]
     },
@@ -170,8 +200,8 @@
     },
     {
       "text": {
-        "en": "If it is hard to speak or hear, prepare cards that say how to communicate with you, and a pen and paper.",
-        "ru": "Если вам трудно говорить или слышать, подготовьте карточки с надписью, как с вами общаться, а также ручку и бумагу."
+        "en": "Plan how to manage without your devices and how to replace them. Keep a communication card, pen and paper in case a device fails. If you cannot hear alerts, arrange visual signals.",
+        "ru": "Продумайте, как обойтись без устройств и где найти замену. На случай отказа прибора держите карточку с подсказками для общения, ручку и бумагу. Если не слышите оповещений, настройте текстовые или световые сигналы."
       },
       "support": [
         {
@@ -181,6 +211,10 @@
         {
           "source": "disabready",
           "passage": "Tips for People Who are Deaf or Hard of Hearing"
+        },
+        {
+          "source": "aid",
+          "passage": "Page 2: personal support network and accessible transportation"
         }
       ]
     },
@@ -193,21 +227,13 @@
         {
           "source": "disabready",
           "passage": "Tips for Individuals with Alzheimer’s and Related Dementia"
-        },
-        {
-          "source": "alz",
-          "passage": "During an evacuation. Supervision and reassurance"
-        },
-        {
-          "source": "shelter",
-          "passage": "Tips for Individuals with Alzheimer’s and Related Dementia"
         }
       ]
     },
     {
       "text": {
-        "en": "If you need dialysis or another regular treatment, find out in advance where else you can get it.",
-        "ru": "Если нужен диализ или другое регулярное лечение, заранее узнайте, где ещё его можно получить."
+        "en": "For dialysis or other regular treatment, ask your clinic about its emergency plan. Together, find another provider and confirm that it can take you.",
+        "ru": "Если нужен диализ или другое регулярное лечение, узнайте план клиники на случай ЧС. Вместе найдите другое учреждение и убедитесь, что там вас примут."
       },
       "support": [
         {
@@ -222,8 +248,8 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan backup power and transport in advance.",
-        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Заранее подготовьте резерв питания и транспорт."
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan backup power and transport with your care team in advance.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Заранее обсудите с медработниками резервное питание и транспорт."
       },
       "support": [
         {

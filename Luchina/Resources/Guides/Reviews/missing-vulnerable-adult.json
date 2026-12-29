@@ -1,0 +1,97 @@
+{
+  "content": "0ac58ec43b7448fb",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f5adde6642a815e2",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (riskadult, avon, hours): Both languages move the brief search of the premises until after reporting. The Herbert Protocol specifies a brief initial check, then an immediate emergency call if still missing. Preserve immediate reporting where harm is imminent.",
+          "resolution": "Immediate danger triggers a call without a search. Otherwise a brief safe check of the premises precedes the immediate call. Unsafe conditions rule out that check."
+        },
+        {
+          "text": "Step 5 (hours, avon): Both versions omit trying to call the missing person, checking their messages and searching the last-seen location if different from home.",
+          "resolution": "Added a call, a check for messages and a safe check of the last known location."
+        },
+        {
+          "text": "Step 5 (hours): Both versions omit the precaution to take someone along or tell someone where you are going when searching unfamiliar places or in darkness.",
+          "resolution": "Added a companion or notice of the intended route in darkness or unfamiliar places."
+        },
+        {
+          "text": "Step 6 (ge, found): Both versions put notifying search participants before obtaining urgent emergency help. Prioritize immediate assistance when needed.",
+          "resolution": "Urgent help now takes priority over notifying helpers."
+        },
+        {
+          "text": "Step 6 (found): Both versions omit stopping public appeals and removing missing-person posters where possible once the person is found.",
+          "resolution": "Added ending appeals, removing posters where possible and respecting location privacy."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "87beafec496d0fb7",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f5adde6642a815e2",
+      "findings": [
+        {
+          "text": "Scope (EN vs RU): EN says 'cannot stay safe alone', while RU says 'не может позаботиться о себе' ('cannot take care of themselves'), which is narrower and could mislead someone about an adult who manages basic tasks yet still cannot stay safe alone.",
+          "resolution": "Matched the Russian scope to the risk of being alone."
+        },
+        {
+          "text": "Step 1 and Step 5 (riskadult, avon): Order reverses the cited UK sources. 'riskadult' ('What if the person goes missing?') instructs doing a brief open-door search of the address, grounds, and outbuildings before calling 999 if still missing, and 'avon' ('Step 1') puts searching the home (in case they are hiding or fell and were injured), checking clues/notes/messages/voicemail, and contacting family, friends, or the workplace before reporting. Step 5 also omits those note/clue/message and workplace checks.",
+          "resolution": "Kept the emergency call first for immediate danger. The Herbert Protocol supports a quick safe premises check otherwise. Added other checks without delaying that call."
+        },
+        {
+          "text": "Step 1 (riskadult, avon, hours, vulnerable): Leaves out 'riskadult's' phone question about what the person was wearing and carrying (deferred to Step 3). Also 'avon' ('Step 2') does not state 'Do not delay to collect details.' (that reassurance is in 'riskadult'), and all three UK sources ('avon', 'hours', 'vulnerable') explicitly state you do not have to wait 24 hours to report someone missing.",
+          "resolution": "Added clothing and carried items to the initial call, citing the Herbert Protocol. The immediate call instruction rules out any waiting period."
+        },
+        {
+          "text": "Step 2 (avon, vulnerable): 'disorientation' is not mentioned in either cited passage ('avon' refers to 'recent changes in behaviour which are out of character'). Step 2 also says 'name'/'имя' and 'phone number'/'номер телефона' instead of 'avon's' 'full name' and 'contact mobile number' ('vulnerable' and 'riskadult' also say 'mobile numbers'), and omits who last saw the person and family/friends' contact details ('avon' 'Step 2').",
+          "resolution": "Replaced disorientation with unusual behaviour. Added full name, mobile number, witnesses and family contacts."
+        },
+        {
+          "text": "Step 5 (hours, riskadult, cdceqafter): Omits the safety step from 'hours' ('Look after yourself') to take someone with you or tell someone where you are going if searching in unfamiliar places or in the dark. 'Record who checked each place.' narrows 'hours' ('Keep a record'), which advises noting actions taken, places searched, and people spoken to. 'Follow police instructions.' is not directly stated in the cited Step 5 passages. 'Do not enter a damaged building.' is taken out of context from US CDC earthquake guidance ('cdceqafter', 'Outside the home') and omits waiting until local authorities say it is safe to enter.",
+          "resolution": "Added the search companion precaution, safer entry condition and a record of actions, people and places."
+        },
+        {
+          "text": "Step 6 (found, ge): Omits 'found' ('Tell the police') noting police need to confirm the person is safe and well (and may want to speak with them in person), and omits 'found' ('Tell other people') advising to take down missing posters and stop social media publicity. 'ge' is a Georgia-specific 112 FAQ mixed with GB police sources and a US earthquake source, though no regional phone number is printed.",
+          "resolution": "Police can check on the person. The guide covers taking down posters and stopping appeals. It uses no regional number."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "87beafec496d0fb7",
+      "findings": [
+        {
+          "text": "Step 6 (found): For a card scoped to an adult who cannot stay safe alone (for example due to dementia), saying unconditionally \"Respect the person’s wish to keep their location private\"—and more strongly in Russian, \"Не раскрывайте, где человек, против его воли\" (\"Do not disclose where the person is against their will\")—misapplies source 'found' (\"If someone doesn’t want to come home\"), which describes police not sharing a competent adult's location with family/friends, not withholding a vulnerable adult's location from police or carers. Clarify that this does not stop you from telling police/emergency services (who must confirm the person is safe and well per 'found') or apply when the adult cannot make a safe decision, and align EN and RU.",
+          "resolution": "Distinguished giving police the location to check the person’s welfare from public announcements. Urgent assistance still comes first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ac58ec43b7448fb",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

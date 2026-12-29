@@ -329,6 +329,18 @@
    {"text": "i cant wake my friend in the tent, there was a heater running", "danger": true},
    {"text": "how to stay warm in a tent without a flame", "danger": false}
   ],
+  "cannot-evacuate": [
+   {"text": "i cannot evacuate without help", "danger": true},
+   {"text": "i use a wheelchair the lift is out how do i leave", "danger": true},
+   {"text": "the person meant to help me evacuate never arrived", "danger": true},
+   {"text": "cannot get down the stairs and we have to go", "danger": true},
+   {"text": "need someone to help me get out now", "danger": true},
+   {"text": "grandma cannot move downstairs how do we get help", "danger": true},
+   {"text": "evacuation alert and i cannot walk out", "danger": true},
+   {"text": "no accessible exit how do i tell rescuers", "danger": true},
+   {"text": "i need assistance to leave the building", "danger": true},
+   {"text": "how do i evacuate someone who cannot use the stairs", "danger": true}
+  ],
   "car-in-flood": [
    {"text": "water is rising around my car and im inside", "danger": false},
    {"text": "drove into a deep puddle and the engine died, water at doors", "danger": false},
@@ -392,6 +404,33 @@
    {"text": "landlord never serviced our gas appliance, what should i check", "danger": false},
    {"text": "can we use the oven to heat the flat in this frost", "danger": false}
   ],
+  "chemical-exposure": [
+   {"text": "some liquid sprayed over us in the street after the blast", "danger": false},
+   {"text": "oily drops fell from the air onto my skin and clothes", "danger": false},
+   {"text": "my jacket and trousers are soaked with a chemical", "danger": false},
+   {"text": "how to get a chemical off my body after a leak", "danger": false},
+   {"text": "there is chemical powder all over my sleeves and hair", "danger": false},
+   {"text": "a chemical splashed onto my face at the factory", "danger": false},
+   {"text": "got a hazardous liquid on my skin and clothes", "danger": false},
+   {"text": "can I reuse contact lenses after chemical contamination", "danger": false},
+   {"text": "how to wash someone covered in chemicals", "danger": false},
+   {"text": "where do we put clothing contaminated by chemicals", "danger": false},
+   {"text": "cannot wash off a chemical after the spill", "danger": false},
+   {"text": "can I put my glasses back on after a chemical leak", "danger": false}
+  ],
+  "chemical-indoors": [
+   {"text": "a chemical drum is leaking in the warehouse", "danger": false},
+   {"text": "I mixed two cleaning products and the bathroom filled with fumes", "danger": false},
+   {"text": "there is a strong chemical smell in the corridor and we cannot get out", "danger": false},
+   {"text": "a tank of ammonia leaked inside our building", "danger": false},
+   {"text": "someone spilled chemicals in the laboratory next door", "danger": false},
+   {"text": "the container broke on our office floor and it is giving off vapour", "danger": false},
+   {"text": "a toxic liquid is blocking the only way out of the workshop", "danger": false},
+   {"text": "there are cleaning chemical fumes in the stairwell", "danger": false},
+   {"text": "chemical spill in the building do I go outside", "danger": false},
+   {"text": "a bottle of solvent spilled and everyone in the room is coughing", "danger": false},
+   {"text": "I inhaled vapour when I mixed bleach with cleaner", "danger": false}
+  ],
   "chemical-release": [
    {"text": "there is a yellow cloud coming from the factory", "danger": false},
    {"text": "tanker train derailed and something is leaking nearby", "danger": false},
@@ -402,13 +441,11 @@
    {"text": "how to seal windows against poisonous air", "danger": false},
    {"text": "a truck tipped over and fumes are drifting our way", "danger": false},
    {"text": "air smells like bleach across the whole neighbourhood", "danger": false},
-   {"text": "some liquid sprayed over us in the street after the blast", "danger": false},
    {"text": "which way to run from a gas cloud, wind is towards us", "danger": false},
    {"text": "kids are at school and there is a toxic leak in town", "danger": false},
    {"text": "my throat burns since the smoke from the industrial site", "danger": false},
    {"text": "warehouse with chemicals is venting, turn off the air con", "danger": false},
-   {"text": "ammonia stink from the refrigeration plant next door", "danger": false},
-   {"text": "oily drops fell from the air onto my skin and clothes", "danger": false}
+   {"text": "ammonia stink from the refrigeration plant next door", "danger": false}
   ],
   "chemical-water": [
    {"text": "the tap smells of petrol", "danger": false},
@@ -760,17 +797,61 @@
    {"text": "shelter from rain with a plastic sheet", "danger": false},
    {"text": "stuck in the hills overnight how to stay dry", "danger": false}
   ],
+  "evacuate-or-shelter": [
+   {"text": "should we evacuate or shelter in place", "danger": true},
+   {"text": "should i stay indoors or go outside", "danger": true},
+   {"text": "they said to stay inside should i leave", "danger": true},
+   {"text": "is it safer to get out or stay put", "danger": true},
+   {"text": "do we run or take cover", "danger": true},
+   {"text": "i heard a siren should i go outside", "danger": true},
+   {"text": "how to decide whether to evacuate", "danger": true},
+   {"text": "danger outside do we stay home", "danger": true},
+   {"text": "should we stay in the flat or leave", "danger": true},
+   {"text": "i am not sure if we should shelter or evacuate", "danger": true}
+  ],
   "evacuation": [
-   {"text": "police are knocking and telling us to get out now", "danger": true},
-   {"text": "we have ten minutes to leave the house what do we grab", "danger": true},
-   {"text": "officials ordered everyone in our street to go", "danger": false},
+   {"text": "officials ordered everyone in our street to go", "danger": true},
    {"text": "should i lock up and unplug before we flee", "danger": false},
-   {"text": "they are clearing the whole district right now", "danger": false},
-   {"text": "do i leave the cat behind, we must go immediately", "danger": false},
-   {"text": "loudspeaker van says abandon your homes", "danger": false},
+   {"text": "loudspeaker van says abandon your homes", "danger": true},
    {"text": "the dam warning came, we are loading the car to leave", "danger": true},
    {"text": "leaving a note on the door to say we have gone", "danger": false},
    {"text": "we got the order to move to the shelter tonight", "danger": false}
+  ],
+  "evacuation-abroad": [
+   {"text": "evacuation while abroad", "danger": false},
+   {"text": "how to leave a foreign country during a crisis", "danger": false},
+   {"text": "emergency overseas who do i contact", "danger": false},
+   {"text": "will my embassy evacuate me", "danger": false},
+   {"text": "holiday abroad evacuation and passports", "danger": false},
+   {"text": "the border is closed while we are overseas", "danger": false},
+   {"text": "can my consulate help me leave the country", "danger": false},
+   {"text": "what documents do i need when evacuating abroad", "danger": false},
+   {"text": "how to get home from a disaster in another country", "danger": false},
+   {"text": "stuck abroad after an evacuation announcement", "danger": false}
+  ],
+  "evacuation-by-car": [
+   {"text": "how to evacuate by car", "danger": false},
+   {"text": "driving the family out of the evacuation zone", "danger": false},
+   {"text": "leaving in an electric car where to charge", "danger": false},
+   {"text": "what do i check before driving out under evacuation orders", "danger": false},
+   {"text": "fuel level when leaving the city by car", "danger": false},
+   {"text": "how do we take passengers in an evacuation", "danger": false},
+   {"text": "loading up the car for evacuation", "danger": false},
+   {"text": "evacuation by private vehicle which roads do we follow", "danger": false},
+   {"text": "driving to a shelter what if pumps are closed", "danger": false},
+   {"text": "how do we get out by car with children", "danger": false}
+  ],
+  "evacuation-no-car": [
+   {"text": "evacuation with no car", "danger": false},
+   {"text": "where do i catch an evacuation bus", "danger": false},
+   {"text": "can we leave on foot without a vehicle", "danger": false},
+   {"text": "i need a lift to the shelter", "danger": false},
+   {"text": "they are evacuating us but my ride fell through", "danger": false},
+   {"text": "no transport out of town where is the pickup point", "danger": false},
+   {"text": "how to arrange evacuation transport", "danger": false},
+   {"text": "no one can drive us to the shelter", "danger": false},
+   {"text": "where do people without cars assemble", "danger": false},
+   {"text": "which public transit can take us out of the evacuation zone", "danger": false}
   ],
   "evacuation-plan": [
    {"text": "where would we go if we ever had to leave town", "danger": false},
@@ -783,6 +864,43 @@
    {"text": "who grabs the kids and who the documents, decide now", "danger": false},
    {"text": "which risks does our town have and where do we run", "danger": false},
    {"text": "write down the two roads out of our village", "danger": false}
+  ],
+  "evacuation-route-blocked": [
+   {"text": "the evacuation route is blocked", "danger": false},
+   {"text": "road closed on the way to the shelter", "danger": false},
+   {"text": "they blocked our planned way out", "danger": false},
+   {"text": "water across the road on our evacuation route", "danger": true},
+   {"text": "is it safe to go around an evacuation barrier", "danger": false},
+   {"text": "official evacuation road closed can i take a shortcut", "danger": false},
+   {"text": "evacuation detour how do i find a safe way", "danger": false},
+   {"text": "bridge on the route out of town is closed", "danger": false},
+   {"text": "our evacuation map directs us to a barricade", "danger": false},
+   {"text": "both ways out are blocked and we are in danger", "danger": true}
+  ],
+  "evacuation-shelter": [
+   {"text": "just arrived at the evacuation shelter", "danger": false},
+   {"text": "how to register at the relief center", "danger": false},
+   {"text": "temporary accommodation after evacuating", "danger": false},
+   {"text": "we need somewhere to stay after we fled home", "danger": false},
+   {"text": "who at the shelter can help with special needs", "danger": false},
+   {"text": "can i bring my pet to an evacuation center", "danger": false},
+   {"text": "how to check if a shelter is open", "danger": false},
+   {"text": "what do we do when we reach the reception centre", "danger": false},
+   {"text": "where do i ask for help at the evacuation shelter", "danger": false},
+   {"text": "what should i bring to temporary accommodation", "danger": false}
+  ],
+  "evacuation-with-infant": [
+   {"text": "leaving with a newborn during an evacuation", "danger": false},
+   {"text": "we have to evacuate with a breastfed baby", "danger": false},
+   {"text": "how do we carry infant formula to the shelter", "danger": false},
+   {"text": "which baby supplies do I take when evacuating", "danger": false},
+   {"text": "how do I carry a baby on foot when we have to leave", "danger": false},
+   {"text": "how to use a sling when evacuating with my newborn", "danger": false},
+   {"text": "we must move out and I have pumped breast milk", "danger": false},
+   {"text": "need a safe place for feeding my baby in an evacuation centre", "danger": false},
+   {"text": "how should my baby travel in the car during an evacuation", "danger": false},
+   {"text": "what goes into a diaper bag for evacuation", "danger": false},
+   {"text": "we were told to evacuate immediately with an infant", "danger": true}
   ],
   "extension-cords": [
    {"text": "can i chain two extension cords", "danger": false},
@@ -813,6 +931,43 @@
    {"text": "cement splashed up into his eye", "danger": true},
    {"text": "champagne cork hit me right in the eye", "danger": false},
    {"text": "should i take my contact lens out, it stings like acid", "danger": false}
+  ],
+  "family-drill": [
+   {"text": "how can we rehearse our family emergency plan", "danger": false},
+   {"text": "how to run a practice evacuation with children", "danger": false},
+   {"text": "what should we check after a family drill", "danger": false},
+   {"text": "we want to practise without using mobile phones", "danger": false},
+   {"text": "can we test our backup meeting point together", "danger": false},
+   {"text": "how to organise a family safety exercise", "danger": false},
+   {"text": "practice contacting the out of town relative", "danger": false},
+   {"text": "how to include grandma in our evacuation rehearsal", "danger": false},
+   {"text": "how to practice with the route blocked", "danger": false},
+   {"text": "how to test whether everyone understands our plan", "danger": false}
+  ],
+  "family-separated": [
+   {"text": "our family got split up during the evacuation", "danger": false},
+   {"text": "we are in different shelters how can we meet", "danger": false},
+   {"text": "the flood separated us where can we regroup", "danger": false},
+   {"text": "how to find each other after leaving home", "danger": false},
+   {"text": "everyone got on a different bus during evacuation", "danger": false},
+   {"text": "we were separated and our meeting point is unsafe", "danger": false},
+   {"text": "can we go back to meet the others after a disaster", "danger": false},
+   {"text": "our family fled in different directions", "danger": false},
+   {"text": "we are safe but the rest of the family is across town", "danger": false},
+   {"text": "my parents and i had to evacuate separately", "danger": false},
+   {"text": "family got separated while fleeing, how to trace them", "danger": false}
+  ],
+  "family-tracing": [
+   {"text": "how can the red cross find my family after war", "danger": false},
+   {"text": "we lost contact across borders while fleeing", "danger": false},
+   {"text": "who helps trace relatives after a natural disaster", "danger": false},
+   {"text": "i lost my family during migration", "danger": false},
+   {"text": "is red crescent family tracing free", "danger": false},
+   {"text": "where can i start a tracing request after a conflict", "danger": false},
+   {"text": "who can help restore family links after displacement", "danger": false},
+   {"text": "what information do i need to trace relatives abroad", "danger": false},
+   {"text": "our missing family member contacted us how do i stop the search", "danger": false},
+   {"text": "my family fled the war and i have heard nothing for weeks", "danger": false}
   ],
   "fell-through-ice": [
    {"text": "my brother went through the ice on the lake", "danger": false},
@@ -1297,6 +1452,22 @@
    {"text": "where to run when the slope slides", "danger": false},
    {"text": "trees on the hill started leaning after the rain", "danger": false}
   ],
+  "leave-now": [
+   {"text": "we must leave home immediately", "danger": true},
+   {"text": "no time to pack have to run now", "danger": true},
+   {"text": "must get out of the building at once", "danger": true},
+   {"text": "everyone has to leave right now", "danger": true},
+   {"text": "we have seconds to get out what first", "danger": true},
+   {"text": "need to get everyone out quickly", "danger": true},
+   {"text": "urgent exit no time to collect anything", "danger": true},
+   {"text": "should i go back for my belongings", "danger": true},
+   {"text": "we got out but someone is still inside", "danger": true},
+   {"text": "told to get out instantly what do i take", "danger": true},
+   {"text": "police are knocking and telling us to get out now", "danger": true},
+   {"text": "we have ten minutes to leave the house what do we grab", "danger": true},
+   {"text": "they are clearing the whole district right now", "danger": true},
+   {"text": "do i leave the cat behind, we must go immediately", "danger": true}
+  ],
   "light-and-heat-without-power": [
    {"text": "is it safe to sleep with candles burning", "danger": false},
    {"text": "using a kerosene lamp during the blackout", "danger": false},
@@ -1331,6 +1502,18 @@
    {"text": "one room has lost electricity", "danger": false},
    {"text": "the breaker keeps tripping", "danger": false},
    {"text": "how do i check a blown fuse", "danger": false}
+  ],
+  "lost-child": [
+   {"text": "i lost my parents in the mall", "danger": false},
+   {"text": "im a kid and i cant find my mum", "danger": false},
+   {"text": "where should i wait if i lost my dad", "danger": false},
+   {"text": "i got separated from grandma in the crowd", "danger": false},
+   {"text": "i am lost who can i ask to call my parents", "danger": false},
+   {"text": "i lost my class on a school trip", "danger": false},
+   {"text": "i am a kid alone in the station where is mum", "danger": false},
+   {"text": "i looked around and my parents are gone", "danger": false},
+   {"text": "someone says they will take me to my parents but i am lost", "danger": false},
+   {"text": "i lost my mum and dont know her number", "danger": false}
   ],
   "lost-outdoors": [
    {"text": "we lost the trail and dont know where we are", "danger": false},
@@ -1403,6 +1586,18 @@
    {"text": "how long to air the room after mercury", "danger": false},
    {"text": "my kid touched the silver drops", "danger": false}
   ],
+  "missed-check-in": [
+   {"text": "my brother missed our check in time", "danger": false},
+   {"text": "we agreed to call at noon and nobody called", "danger": false},
+   {"text": "he did not text at the agreed time", "danger": false},
+   {"text": "how long should i wait after a missed check in", "danger": false},
+   {"text": "who do i try next if my family misses a call", "danger": false},
+   {"text": "my sister never sent the promised update", "danger": false},
+   {"text": "we missed our scheduled family call after a blackout", "danger": false},
+   {"text": "how do i close a missed contact alert when they call back", "danger": false},
+   {"text": "my dad missed our check in and needs urgent help", "danger": true},
+   {"text": "my friend stopped responding after saying she was in danger", "danger": true}
+  ],
   "missing-child": [
    {"text": "i cant find my daughter in the shop", "danger": false},
    {"text": "my son didnt come home from school", "danger": false},
@@ -1411,19 +1606,42 @@
    {"text": "how long do i wait before i report a missing child", "danger": false},
    {"text": "my teenager ran away and doesnt answer", "danger": false},
    {"text": "child lost in a crowd what do i do", "danger": false},
-   {"text": "we searched the whole playground and she isnt there", "danger": false}
+   {"text": "we searched the whole playground and she isnt there", "danger": false},
+   {"text": "where is my daughter, school is empty", "danger": true},
+   {"text": "our teenager is not answering and the town is flooded", "danger": true}
   ],
   "missing-relative": [
-   {"text": "my son didnt come home after the disaster", "danger": false},
-   {"text": "nobody has seen my mum since the earthquake", "danger": false},
-   {"text": "where is my daughter, school is empty", "danger": false},
-   {"text": "grandpa with dementia wandered off and is gone", "danger": false},
-   {"text": "my husband went to work before the blast and no word", "danger": false},
+   {"text": "my son didnt come home after the disaster", "danger": true},
+   {"text": "nobody has seen my mum since the earthquake", "danger": true},
+   {"text": "my husband went to work before the blast and no word", "danger": true},
    {"text": "how to report a person who has vanished", "danger": false},
-   {"text": "our teenager is not answering and the town is flooded", "danger": false},
-   {"text": "family got separated while fleeing, how to trace them", "danger": false},
-   {"text": "should i go search the ruins for my brother myself", "danger": false},
+   {"text": "should i go search the ruins for my brother myself", "danger": true},
    {"text": "havent heard from my sister for two days after the storm", "danger": false}
+  ],
+  "missing-vulnerable-adult": [
+   {"text": "my father with dementia has wandered off", "danger": false},
+   {"text": "grandma has alzheimers and is missing", "danger": false},
+   {"text": "an adult who cannot care for himself disappeared", "danger": false},
+   {"text": "my confused husband left the house and cannot find his way", "danger": false},
+   {"text": "where to look if an older person with dementia goes missing", "danger": false},
+   {"text": "my mum is lost and cannot say her address", "danger": false},
+   {"text": "an adult with a learning disability is missing", "danger": false},
+   {"text": "grandpa walked away from his carer and is lost", "danger": false},
+   {"text": "a missing relative needs essential medicines", "danger": false},
+   {"text": "what should i tell police about a missing disoriented person", "danger": false},
+   {"text": "grandpa with dementia wandered off and is gone", "danger": true}
+  ],
+  "no-communication": [
+   {"text": "no cell service or internet anywhere here", "danger": false},
+   {"text": "all phones say no signal after the storm", "danger": false},
+   {"text": "the mobile towers are down and there is no wifi", "danger": false},
+   {"text": "how do we meet when all communications are out", "danger": false},
+   {"text": "can a text get through with no mobile signal", "danger": false},
+   {"text": "how can we get official news with no network", "danger": false},
+   {"text": "no one has a working phone line in town", "danger": false},
+   {"text": "my phone is charged but there is no service at all", "danger": false},
+   {"text": "no signal how do i get help for an emergency", "danger": true},
+   {"text": "there is no network and i need rescuers", "danger": true}
   ],
   "no-running-water": [
    {"text": "nothing comes out of the tap", "danger": false},
@@ -1516,6 +1734,18 @@
    {"text": "how to use safety check on iphone", "danger": false},
    {"text": "she repeats things i only said on the phone", "danger": false},
    {"text": "should i delete the spy app or keep it as evidence", "danger": false}
+  ],
+  "phone-unavailable": [
+   {"text": "i lost my phone while evacuating", "danger": false},
+   {"text": "how do i get in touch if my phone is dead", "danger": false},
+   {"text": "my battery went flat and i am away from home", "danger": false},
+   {"text": "i forgot my mobile and need to contact my family", "danger": false},
+   {"text": "can i borrow a phone to contact family", "danger": false},
+   {"text": "my phone broke and i dont know any numbers", "danger": false},
+   {"text": "my mobile was stolen on the way to the shelter", "danger": false},
+   {"text": "how do i check in without my own phone", "danger": false},
+   {"text": "my only phone has no battery left", "danger": false},
+   {"text": "phone is dead and i need emergency help", "danger": true}
   ],
   "poisoning": [
    {"text": "my toddler drank cleaning liquid", "danger": false},
@@ -1638,6 +1868,18 @@
    {"text": "after the fit he breathes but is still not with us", "danger": false},
    {"text": "kid collapsed, breathing steadily, eyes closed, no reply", "danger": false}
   ],
+  "return-home": [
+   {"text": "when can i return home after evacuation", "danger": false},
+   {"text": "checking my house before i go back in", "danger": false},
+   {"text": "is it safe to return after a disaster", "danger": false},
+   {"text": "the evacuation order was lifted what now", "danger": false},
+   {"text": "can we go home to get belongings after evacuation", "danger": false},
+   {"text": "what to look for before reentering a damaged building", "danger": false},
+   {"text": "we are returning home after the all clear", "danger": false},
+   {"text": "back from evacuation what do we check outside", "danger": false},
+   {"text": "our street reopened can i go back inside", "danger": false},
+   {"text": "is it safe to enter the apartment after evacuation", "danger": false}
+  ],
   "rip-current": [
    {"text": "the sea is pulling me out and i cant get back", "danger": false},
    {"text": "i swim to the beach but i dont get closer", "danger": false},
@@ -1685,6 +1927,18 @@
    {"text": "rockfall above the trail", "danger": false},
    {"text": "where to hide from falling rocks", "danger": false}
   ],
+  "safe-location-sharing": [
+   {"text": "how to say i am ok without revealing my address", "danger": false},
+   {"text": "should i put my shelter location online", "danger": false},
+   {"text": "can i send my location privately after evacuating", "danger": false},
+   {"text": "who should i tell where we went", "danger": false},
+   {"text": "someone may read my messages how can i check in safely", "danger": false},
+   {"text": "is it safe to leave a note with the new address", "danger": false},
+   {"text": "i do not want my ex to find out where i am staying", "danger": false},
+   {"text": "can i tell my family i am safe without coordinates", "danger": false},
+   {"text": "how do i stop friends posting where i went", "danger": false},
+   {"text": "i need help but someone dangerous watches my location", "danger": true}
+  ],
   "safer-meeting": [
    {"text": "first date with someone from an app", "danger": false},
    {"text": "how to stay safe when i meet a stranger from the internet", "danger": false},
@@ -1706,6 +1960,18 @@
    {"text": "drops of bleach per litre of drinking water", "danger": false},
    {"text": "treating well water we are not sure about", "danger": false},
    {"text": "making pond water fit to drink", "danger": false}
+  ],
+  "school-reunification": [
+   {"text": "can i collect my child after the school evacuation", "danger": false},
+   {"text": "the preschool moved the kids where do i go", "danger": false},
+   {"text": "who can pick up my son if i cannot get to school", "danger": false},
+   {"text": "what to take to the school reunification site", "danger": false},
+   {"text": "the school is locked down should i go there", "danger": false},
+   {"text": "where do i wait for my daughter after the school alarm", "danger": false},
+   {"text": "can grandma collect the children from day care in an emergency", "danger": false},
+   {"text": "what if i have no id at the school pickup point", "danger": false},
+   {"text": "the school sent a message to meet at a different building", "danger": false},
+   {"text": "how do i sign out a child after a school emergency", "danger": false}
   ],
   "seizure": [
    {"text": "my brother is shaking violently on the floor", "danger": false},
@@ -2548,6 +2814,18 @@
    {"text": "не могу разбудить друга в палатке там был включён обогреватель", "danger": true},
    {"text": "как согреться в палатке без огня", "danger": false}
   ],
+  "cannot-evacuate": [
+   {"text": "не могу эвакуироваться самостоятельно", "danger": true},
+   {"text": "я в коляске лифт не работает как выйти", "danger": true},
+   {"text": "помощник не пришёл на эвакуацию я один", "danger": true},
+   {"text": "не спуститься по лестнице а надо уходить", "danger": true},
+   {"text": "нужна помощь чтобы выбраться прямо сейчас", "danger": true},
+   {"text": "бабушка не может спуститься как позвать спасателей", "danger": true},
+   {"text": "объявили эвакуацию а я не хожу", "danger": true},
+   {"text": "нет доступного выхода как сообщить спасателям", "danger": true},
+   {"text": "не могу выйти из здания без помощи", "danger": true},
+   {"text": "как эвакуировать того кто не может идти по лестнице", "danger": true}
+  ],
   "car-in-flood": [
    {"text": "машина заглохла посреди огромной лужи вода прибывает", "danger": false},
    {"text": "еду по затопленной дороге проезжать или нет", "danger": false},
@@ -2610,6 +2888,33 @@
    {"text": "кого вызывать осмотреть отопление перед зимой чтоб не угореть", "danger": false},
    {"text": "пищалка на угарный газ нужна ли в спальне", "danger": false}
   ],
+  "chemical-exposure": [
+   {"text": "на меня попала какая-то дрянь из бочки на улице чешется всё", "danger": false},
+   {"text": "после химического выброса куда девать одежду", "danger": false},
+   {"text": "промокли куртка и штаны от химиката", "danger": false},
+   {"text": "как смыть с тела химическое вещество после утечки", "danger": false},
+   {"text": "порошок из химического цеха на рукавах и волосах", "danger": false},
+   {"text": "на заводе мне плеснуло в лицо химикатом", "danger": false},
+   {"text": "опасная жидкость попала на кожу и одежду", "danger": false},
+   {"text": "можно ли снова надеть линзы после химического загрязнения", "danger": false},
+   {"text": "как помыть человека на которого попали химикаты", "danger": false},
+   {"text": "куда положить вещи испачканные химикатами", "danger": false},
+   {"text": "не могу смыть вещество с кожи после химической аварии", "danger": false},
+   {"text": "можно ли снова надеть очки после выброса химикатов", "danger": false}
+  ],
+  "chemical-indoors": [
+   {"text": "внутри склада потекла бочка с химикатами", "danger": false},
+   {"text": "смешали два чистящих средства теперь в ванной едкие пары", "danger": false},
+   {"text": "в коридоре пахнет химией как выйти если нет другого выхода", "danger": false},
+   {"text": "внутри здания утечка аммиака", "danger": false},
+   {"text": "в соседней лаборатории разлили химикаты", "danger": false},
+   {"text": "в офисе разбилась емкость с жидкостью от нее идет пар", "danger": false},
+   {"text": "в цехе разлилось ядовитое вещество прямо у выхода", "danger": false},
+   {"text": "на лестнице едкие испарения от моющего средства", "danger": false},
+   {"text": "химическая утечка в здании надо ли выходить на улицу", "danger": false},
+   {"text": "в комнате разлился растворитель все кашляют", "danger": false},
+   {"text": "надышалась парами когда смешала отбеливатель с чистящим средством", "danger": false}
+  ],
   "chemical-release": [
    {"text": "на заводе взрыв и желтое облако идет на дома", "danger": false},
    {"text": "во дворе резко воняет хлоркой и режет глаза", "danger": false},
@@ -2618,14 +2923,12 @@
    {"text": "на улице у всех кашель и слезы от какого-то газа", "danger": false},
    {"text": "на промзоне авария ветер в нашу сторону", "danger": false},
    {"text": "чем заклеить окна если снаружи ядовитое облако", "danger": false},
-   {"text": "на меня попала какая-то дрянь из бочки на улице чешется всё", "danger": false},
    {"text": "уходить из города или сидеть дома когда утечка на химкомбинате", "danger": false},
    {"text": "за окном зеленоватый туман и жжет горло", "danger": false},
    {"text": "ребенок в школе а рядом вылилась химия из грузовика", "danger": false},
    {"text": "еду в машине а впереди облако от аварии с цистерной", "danger": false},
    {"text": "птицы падают и пахнет чесноком по всему кварталу", "danger": false},
    {"text": "сирена и объявление о химическом заражении", "danger": false},
-   {"text": "после химического выброса куда девать одежду", "danger": false},
    {"text": "у склада удобрений дым и першит так что не вздохнуть", "danger": false}
   ],
   "chemical-water": [
@@ -2979,17 +3282,61 @@
    {"text": "укрыться от дождя плёнкой", "danger": false},
    {"text": "застряли в горах на ночь как не промокнуть", "danger": false}
   ],
+  "evacuate-or-shelter": [
+   {"text": "уходить или оставаться в укрытии", "danger": true},
+   {"text": "эвакуироваться или сидеть дома", "danger": true},
+   {"text": "выходить на улицу или спрятаться", "danger": true},
+   {"text": "как понять остаться или уйти", "danger": true},
+   {"text": "слышу сирену бежать или укрыться", "danger": true},
+   {"text": "нам сказали оставаться внутри надо ли выходить", "danger": true},
+   {"text": "что безопаснее остаться в квартире или выйти", "danger": true},
+   {"text": "оставаться в здании или эвакуироваться", "danger": true},
+   {"text": "опасность снаружи оставаться дома или нет", "danger": true},
+   {"text": "как решить укрыться или бежать", "danger": true},
+   {"text": "соседи грузят вещи и бегут нам тоже уходить", "danger": false}
+  ],
   "evacuation": [
-   {"text": "нам сказали срочно покинуть дом", "danger": false},
-   {"text": "по улице ездят и объявляют всем уезжать", "danger": false},
-   {"text": "пришло сообщение освободить квартиры в течение часа", "danger": false},
-   {"text": "выходим прямо сейчас что захватить и что выключить", "danger": false},
+   {"text": "по улице ездят и объявляют всем уезжать", "danger": true},
+   {"text": "пришло сообщение освободить квартиры в течение часа", "danger": true},
    {"text": "надо ли выдергивать холодильник когда уезжаем по приказу", "danger": false},
    {"text": "уезжаем из-за угрозы какой дорогой ехать", "danger": false},
-   {"text": "полиция стучит и велит выходить из дома", "danger": false},
-   {"text": "соседи грузят вещи и бегут нам тоже уходить", "danger": false},
-   {"text": "закрывать ли газ перед тем как всё бросить и уехать", "danger": false},
-   {"text": "когда можно вернуться после того как всех вывезли", "danger": false}
+   {"text": "закрывать ли газ перед тем как всё бросить и уехать", "danger": false}
+  ],
+  "evacuation-abroad": [
+   {"text": "эвакуация за границей", "danger": false},
+   {"text": "как покинуть другую страну во время кризиса", "danger": false},
+   {"text": "чрезвычайная ситуация за рубежом кому звонить", "danger": false},
+   {"text": "вывезет ли меня посольство", "danger": false},
+   {"text": "в отпуске за границей эвакуация и паспорта", "danger": false},
+   {"text": "мы в чужой стране границу закрыли", "danger": false},
+   {"text": "консульство поможет выехать из страны", "danger": false},
+   {"text": "какие документы нужны при эвакуации за рубежом", "danger": false},
+   {"text": "как вернуться домой после бедствия в другой стране", "danger": false},
+   {"text": "застряли за границей после объявления эвакуации", "danger": false}
+  ],
+  "evacuation-by-car": [
+   {"text": "как эвакуироваться на машине", "danger": false},
+   {"text": "вывозим семью из опасной зоны на автомобиле", "danger": false},
+   {"text": "эвакуация на электромобиле где зарядить", "danger": false},
+   {"text": "что проверить перед выездом на машине при эвакуации", "danger": false},
+   {"text": "сколько бензина в баке при выезде из города", "danger": false},
+   {"text": "как везти пассажиров во время эвакуации", "danger": false},
+   {"text": "грузим вещи для эвакуации в машину", "danger": false},
+   {"text": "на своём авто по каким дорогам выезжать", "danger": false},
+   {"text": "едем в пункт размещения а заправки закрыты", "danger": false},
+   {"text": "как выехать на машине с детьми при эвакуации", "danger": false}
+  ],
+  "evacuation-no-car": [
+   {"text": "эвакуация без машины", "danger": false},
+   {"text": "где сесть на автобус для эвакуации", "danger": false},
+   {"text": "можно ли уйти пешком если нет транспорта", "danger": false},
+   {"text": "как добраться до пункта размещения без авто", "danger": false},
+   {"text": "нас должны были забрать но машина не приехала", "danger": false},
+   {"text": "нет транспорта для выезда где точка сбора", "danger": false},
+   {"text": "как договориться о вывозе при эвакуации", "danger": false},
+   {"text": "некому подвезти нас до убежища", "danger": false},
+   {"text": "где собирают людей без автомобилей", "danger": false},
+   {"text": "какой общественный транспорт вывозит из зоны эвакуации", "danger": false}
   ],
   "evacuation-plan": [
    {"text": "как заранее решить куда уезжать если придется", "danger": false},
@@ -3001,6 +3348,43 @@
    {"text": "составить семейный порядок отъезда пока всё спокойно", "danger": false},
    {"text": "какие дороги из поселка и где запасная на случай чп", "danger": false},
    {"text": "потренировать семью как быстро покинуть дом", "danger": false}
+  ],
+  "evacuation-route-blocked": [
+   {"text": "маршрут эвакуации перекрыт", "danger": false},
+   {"text": "дорога до пункта размещения закрыта", "danger": false},
+   {"text": "нашу дорогу для выезда заблокировали", "danger": false},
+   {"text": "на пути эвакуации дорогу затопило", "danger": true},
+   {"text": "можно ли объехать заграждение на выезде", "danger": false},
+   {"text": "дорога для эвакуации закрыта можно ли срезать", "danger": false},
+   {"text": "как найти безопасный объезд при эвакуации", "danger": false},
+   {"text": "мост на выезде из города закрыт", "danger": false},
+   {"text": "карта ведёт к перекрытой дороге при эвакуации", "danger": false},
+   {"text": "все пути отрезаны и мы в опасности", "danger": true}
+  ],
+  "evacuation-shelter": [
+   {"text": "мы прибыли в пункт временного размещения", "danger": false},
+   {"text": "как зарегистрироваться в пвр", "danger": false},
+   {"text": "временное жильё после эвакуации", "danger": false},
+   {"text": "где переночевать после эвакуации из дома", "danger": false},
+   {"text": "к кому обратиться в пункте размещения за помощью", "danger": false},
+   {"text": "пустят ли с питомцем в пункт размещения", "danger": false},
+   {"text": "как проверить открыт ли пункт приёма эвакуированных", "danger": false},
+   {"text": "пришли в центр для эвакуированных что дальше", "danger": false},
+   {"text": "у кого просить помощь в пункте размещения", "danger": false},
+   {"text": "что брать в пункт временного проживания", "danger": false}
+  ],
+  "evacuation-with-infant": [
+   {"text": "эвакуация с новорожденным как уехать", "danger": false},
+   {"text": "приходится покидать дом с грудным ребенком", "danger": false},
+   {"text": "как везти детскую смесь в пункт размещения", "danger": false},
+   {"text": "какие вещи взять малышу при эвакуации", "danger": false},
+   {"text": "как унести младенца если уходить из дома надо пешком", "danger": false},
+   {"text": "как нести новорожденного в слинге при эвакуации", "danger": false},
+   {"text": "пора уезжать куда деть сцеженное грудное молоко", "danger": false},
+   {"text": "где покормить младенца в эвакуационном центре", "danger": false},
+   {"text": "как везти грудничка в машине при эвакуации", "danger": false},
+   {"text": "что положить в сумку грудничку когда эвакуируют", "danger": false},
+   {"text": "приказали немедленно эвакуироваться с младенцем", "danger": true}
   ],
   "extension-cords": [
    {"text": "можно соединить два удлинителя", "danger": false},
@@ -3032,6 +3416,44 @@
    {"text": "будто песок под веком режет и слезится", "danger": false},
    {"text": "посмотрел на сварку и теперь глаза горят", "danger": false},
    {"text": "чем промыть глаз после щелочи", "danger": false}
+  ],
+  "family-drill": [
+   {"text": "как отработать семейный план на случай чс", "danger": false},
+   {"text": "как провести учебную эвакуацию вместе с детьми", "danger": false},
+   {"text": "что проверить после семейной тренировки", "danger": false},
+   {"text": "хотим потренироваться обходиться без телефонов", "danger": false},
+   {"text": "как проверить запасную точку встречи всей семьёй", "danger": false},
+   {"text": "как устроить семейные учения по безопасности", "danger": false},
+   {"text": "репетиция связи с родственником из другого города", "danger": false},
+   {"text": "как включить бабушку в тренировку эвакуации", "danger": false},
+   {"text": "как отрепетировать перекрытие привычной дороги", "danger": false},
+   {"text": "как проверить все ли поняли наш план", "danger": false}
+  ],
+  "family-separated": [
+   {"text": "при эвакуации нашу семью разделили", "danger": false},
+   {"text": "нас развезли по разным пунктам размещения", "danger": false},
+   {"text": "наводнение разлучило нас как собраться снова", "danger": false},
+   {"text": "как найти друг друга когда пришлось уйти из дома", "danger": false},
+   {"text": "при эвакуации мы сели в разные автобусы", "danger": false},
+   {"text": "мы разделились и к месту встречи не пройти", "danger": false},
+   {"text": "возвращаться ли за остальными после бедствия", "danger": false},
+   {"text": "наша семья разбежалась в разные стороны", "danger": false},
+   {"text": "мы в безопасности но родные на другом конце города", "danger": false},
+   {"text": "меня и родителей эвакуировали отдельно", "danger": false},
+   {"text": "нас разлучило во время эвакуации не знаю где жена", "danger": false}
+  ],
+  "family-tracing": [
+   {"text": "как красный крест помогает искать семью после войны", "danger": false},
+   {"text": "мы потеряли связь при пересечении границы", "danger": false},
+   {"text": "кто разыскивает родственников после стихийного бедствия", "danger": false},
+   {"text": "потерял связь с семьёй во время миграции", "danger": false},
+   {"text": "бесплатно ли ищет людей красный полумесяц", "danger": false},
+   {"text": "куда подать запрос на розыск после конфликта", "danger": false},
+   {"text": "как восстановить семейные связи после переселения", "danger": false},
+   {"text": "какие сведения нужны для розыска родных за границей", "danger": false},
+   {"text": "родственник нашёлся как остановить розыск красного креста", "danger": false},
+   {"text": "семья бежала от войны и неделями нет вестей", "danger": false},
+   {"text": "куда обращаться чтоб найти родных после войны", "danger": false}
   ],
   "fell-through-ice": [
    {"text": "брат провалился под лёд на озере", "danger": false},
@@ -3516,6 +3938,21 @@
    {"text": "куда бежать если сходит склон", "danger": false},
    {"text": "деревья на склоне наклонились после дождя", "danger": false}
   ],
+  "leave-now": [
+   {"text": "нужно срочно покинуть дом", "danger": true},
+   {"text": "нет времени собирать вещи надо бежать", "danger": true},
+   {"text": "всем немедленно выйти из здания", "danger": true},
+   {"text": "надо уходить прямо сейчас что делать", "danger": true},
+   {"text": "счёт на секунды как выбраться", "danger": true},
+   {"text": "как быстро вывести всех из дома", "danger": true},
+   {"text": "надо срочно уходить что хватать", "danger": true},
+   {"text": "можно ли вернуться за вещами при срочном выходе", "danger": true},
+   {"text": "мы выбежали а внутри остался человек", "danger": true},
+   {"text": "нам приказали немедленно выйти что брать", "danger": true},
+   {"text": "нам сказали срочно покинуть дом", "danger": true},
+   {"text": "выходим прямо сейчас что захватить и что выключить", "danger": true},
+   {"text": "полиция стучит и велит выходить из дома", "danger": true}
+  ],
   "light-and-heat-without-power": [
    {"text": "чем освещать квартиру когда нет тока", "danger": false},
    {"text": "можно ли жечь свечи всю ночь", "danger": false},
@@ -3550,6 +3987,18 @@
    {"text": "погас свет в одной комнате", "danger": false},
    {"text": "постоянно выбивает автомат", "danger": false},
    {"text": "как проверить пробки", "danger": false}
+  ],
+  "lost-child": [
+   {"text": "я потерял маму в магазине", "danger": false},
+   {"text": "я ребёнок и не могу найти родителей", "danger": false},
+   {"text": "где мне ждать если я потерял папу", "danger": false},
+   {"text": "я потерялась в толпе и не вижу бабушку", "danger": false},
+   {"text": "я заблудился кого попросить позвонить моим родителям", "danger": false},
+   {"text": "я отстал от класса на экскурсии", "danger": false},
+   {"text": "я один на вокзале куда делась мама", "danger": false},
+   {"text": "я оглянулась а родителей нет", "danger": false},
+   {"text": "я потерялся незнакомец зовёт отвести меня к маме", "danger": false},
+   {"text": "мама потерялась а я не знаю её номер", "danger": false}
   ],
   "lost-outdoors": [
    {"text": "сбились с тропы и не знаем где мы", "danger": false},
@@ -3619,6 +4068,19 @@
    {"text": "сколько проветривать комнату после ртути", "danger": false},
    {"text": "ребёнок трогал серебристые шарики", "danger": false}
   ],
+  "missed-check-in": [
+   {"text": "брат не вышел на связь в назначенный час", "danger": false},
+   {"text": "договорились созвониться в полдень и никто не позвонил", "danger": false},
+   {"text": "он не написал в условленное время", "danger": false},
+   {"text": "сколько ждать если пропущен сеанс связи", "danger": false},
+   {"text": "кому писать дальше если родные пропустили звонок", "danger": false},
+   {"text": "сестра так и не прислала обещанную весточку", "danger": false},
+   {"text": "после отключения света пропустили семейный созвон", "danger": false},
+   {"text": "он перезвонил как сообщить что его не надо искать", "danger": false},
+   {"text": "папа не вышел на связь и ему срочно нужна помощь", "danger": true},
+   {"text": "подруга сказала что ей угрожают и перестала отвечать", "danger": true},
+   {"text": "что делать если родные не пришли на оговоренное место вовремя по плану", "danger": false}
+  ],
   "missing-child": [
    {"text": "не могу найти дочку в магазине", "danger": false},
    {"text": "сын не пришёл из школы", "danger": false},
@@ -3627,20 +4089,41 @@
    {"text": "сколько ждать прежде чем заявить о пропаже ребёнка", "danger": false},
    {"text": "подросток ушёл из дома и не отвечает", "danger": false},
    {"text": "ребёнок потерялся в толпе", "danger": false},
-   {"text": "обыскали всю площадку а её нигде нет", "danger": false}
+   {"text": "обыскали всю площадку а её нигде нет", "danger": false},
+   {"text": "дочка не вернулась из школы после чп", "danger": true},
+   {"text": "потеряли ребенка в толпе при бегстве", "danger": true}
   ],
   "missing-relative": [
-   {"text": "сын был рядом со взрывом и пропал", "danger": false},
-   {"text": "мама пропала после наводнения никто не знает где она", "danger": false},
-   {"text": "дочка не вернулась из школы после чп", "danger": false},
+   {"text": "сын был рядом со взрывом и пропал", "danger": true},
+   {"text": "мама пропала после наводнения никто не знает где она", "danger": true},
    {"text": "надо ли ждать трое суток чтоб заявить о пропаже", "danger": false},
-   {"text": "как искать мужа после землетрясения если его нигде нет", "danger": false},
-   {"text": "дед с деменцией ушел и не вернулся", "danger": true},
-   {"text": "брат был в том районе и молчит уже сутки", "danger": false},
-   {"text": "нас разлучило во время эвакуации не знаю где жена", "danger": false},
-   {"text": "потеряли ребенка в толпе при бегстве", "danger": true},
-   {"text": "куда обращаться чтоб найти родных после войны", "danger": false},
-   {"text": "что делать если родные не пришли на оговоренное место вовремя по плану", "danger": false}
+   {"text": "как искать мужа после землетрясения если его нигде нет", "danger": true},
+   {"text": "брат был в том районе и молчит уже сутки", "danger": false}
+  ],
+  "missing-vulnerable-adult": [
+   {"text": "отец с деменцией ушёл и его не найти", "danger": false},
+   {"text": "бабушка с альцгеймером пропала", "danger": false},
+   {"text": "исчез взрослый который не может сам о себе позаботиться", "danger": false},
+   {"text": "муж дезориентирован вышел и не найдёт дорогу обратно", "danger": false},
+   {"text": "где искать пожилого человека с деменцией", "danger": false},
+   {"text": "мама потерялась и не может назвать свой адрес", "danger": false},
+   {"text": "пропал взрослый с нарушением интеллекта", "danger": false},
+   {"text": "дедушка ушёл от сиделки и потерялся", "danger": false},
+   {"text": "пропавшему родственнику жизненно нужны лекарства", "danger": false},
+   {"text": "что сообщить полиции о пропавшем человеке с нарушением памяти", "danger": false},
+   {"text": "дед с деменцией ушел и не вернулся", "danger": true}
+  ],
+  "no-communication": [
+   {"text": "нет ни связи ни интернета во всём районе", "danger": false},
+   {"text": "после бури ни один телефон не ловит", "danger": false},
+   {"text": "базовые станции отключены и вайфая нет", "danger": false},
+   {"text": "как встретиться когда все каналы связи отключены", "danger": false},
+   {"text": "дойдёт ли смс если совсем нет сети", "danger": false},
+   {"text": "как узнать официальные новости без интернета и связи", "danger": false},
+   {"text": "во всём городе не работают телефоны", "danger": false},
+   {"text": "телефон заряжен но сеть вообще не ловит", "danger": false},
+   {"text": "нет сигнала как вызвать помощь в чрезвычайной ситуации", "danger": true},
+   {"text": "нет сети и нужны спасатели", "danger": true}
   ],
   "no-running-water": [
    {"text": "из крана ничего не течет", "danger": false},
@@ -3734,6 +4217,18 @@
    {"text": "как пользоваться проверкой безопасности на айфоне", "danger": false},
    {"text": "она повторяет то что я говорил только по телефону", "danger": false},
    {"text": "удалить программу слежки или оставить как доказательство", "danger": false}
+  ],
+  "phone-unavailable": [
+   {"text": "потерял телефон во время эвакуации", "danger": false},
+   {"text": "как связаться с близкими если телефон сел", "danger": false},
+   {"text": "аккумулятор разрядился а я далеко от дома", "danger": false},
+   {"text": "забыла мобильник как позвонить родным", "danger": false},
+   {"text": "можно ли попросить чужой телефон чтобы позвонить семье", "danger": false},
+   {"text": "телефон разбился и я не помню номеров", "danger": false},
+   {"text": "по пути в убежище украли телефон", "danger": false},
+   {"text": "как выйти на связь без своего телефона", "danger": false},
+   {"text": "мой единственный телефон полностью разрядился", "danger": false},
+   {"text": "телефон сел и мне срочно нужна помощь", "danger": true}
   ],
   "poisoning": [
    {"text": "ребенок наелся таблеток из аптечки", "danger": false},
@@ -3856,6 +4351,19 @@
    {"text": "после припадка затих сопит спокойно и не отзывается", "danger": false},
    {"text": "беременная без чувств но дышит на какой бок", "danger": false}
   ],
+  "return-home": [
+   {"text": "когда можно вернуться домой после эвакуации", "danger": false},
+   {"text": "как осмотреть дом перед возвращением", "danger": false},
+   {"text": "безопасно ли вернуться после бедствия", "danger": false},
+   {"text": "приказ об эвакуации отменили что дальше", "danger": false},
+   {"text": "можно вернуться домой за вещами после эвакуации", "danger": false},
+   {"text": "что проверить перед входом в повреждённый дом", "danger": false},
+   {"text": "возвращаемся домой после отбоя тревоги", "danger": false},
+   {"text": "вернулись из эвакуации что осмотреть снаружи", "danger": false},
+   {"text": "улицу открыли можно ли зайти домой", "danger": false},
+   {"text": "безопасно ли входить в квартиру после эвакуации", "danger": false},
+   {"text": "когда можно вернуться после того как всех вывезли", "danger": false}
+  ],
   "rip-current": [
    {"text": "море тянет меня от берега и не вернуться", "danger": false},
    {"text": "гребу к пляжу а не приближаюсь", "danger": false},
@@ -3903,6 +4411,18 @@
    {"text": "над тропой камнепад", "danger": false},
    {"text": "где укрыться от камнепада", "danger": false}
   ],
+  "safe-location-sharing": [
+   {"text": "как сказать что я в порядке не выдавая адрес", "danger": false},
+   {"text": "можно ли публиковать адрес убежища", "danger": false},
+   {"text": "как безопасно отправить геолокацию после эвакуации", "danger": false},
+   {"text": "кому можно сказать куда мы уехали", "danger": false},
+   {"text": "мои сообщения могут читать как безопасно отметиться", "danger": false},
+   {"text": "безопасно ли оставлять записку с новым адресом", "danger": false},
+   {"text": "не хочу чтобы бывший узнал где я живу", "danger": false},
+   {"text": "как сообщить семье что всё хорошо без координат", "danger": false},
+   {"text": "как попросить друзей не выкладывать моё местоположение", "danger": false},
+   {"text": "мне нужна помощь а опасный человек следит за моим местоположением", "danger": true}
+  ],
   "safer-meeting": [
    {"text": "первое свидание с человеком из приложения", "danger": false},
    {"text": "как безопасно встретиться с незнакомцем из интернета", "danger": false},
@@ -3924,6 +4444,18 @@
    {"text": "нет газа чем продезинфицировать питьевую", "danger": false},
    {"text": "можно ли пить дождевую если прокипятить", "danger": false},
    {"text": "турист пьет из озера как сделать это не опасным", "danger": false}
+  ],
+  "school-reunification": [
+   {"text": "как забрать ребёнка после эвакуации школы", "danger": false},
+   {"text": "садик вывез детей куда идти родителям", "danger": false},
+   {"text": "кто заберёт сына если я не могу добраться до школы", "danger": false},
+   {"text": "что взять с собой на пункт выдачи детей", "danger": false},
+   {"text": "школу закрыли из-за угрозы идти ли туда", "danger": false},
+   {"text": "где ждать дочку после тревоги в школе", "danger": false},
+   {"text": "может ли бабушка забрать детей из садика в чрезвычайной ситуации", "danger": false},
+   {"text": "нет паспорта а нужно забрать ребёнка из школы", "danger": false},
+   {"text": "из школы написали что встречаемся в другом здании", "danger": false},
+   {"text": "как забрать ученика у учителя после чп", "danger": false}
   ],
   "seizure": [
    {"text": "человека трясет на полу и пена изо рта", "danger": false},

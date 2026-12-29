@@ -1,5 +1,5 @@
 {
-  "content": "078b6f247e9e13a6",
+  "content": "b1f7861fee8f73c6",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -565,6 +565,72 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eed50d283cb9e2b0",
+      "findings": [
+        {
+          "text": "Step 1 (tower, aid): Practising an exit without a lift gives no fallback for someone who cannot use stairs. For a high-rise fire, the source advises calling emergency services and preparing to shelter in place if self-evacuation is impossible.",
+          "resolution": "Added a fire rescue and shelter plan when stairs are inaccessible."
+        },
+        {
+          "text": "Step 2 (olderready): The helper training omits how to administer essential medicine when the person needs assistance with it.",
+          "resolution": "Included the prescribed routine for people who need medicine assistance, without giving dosing instructions."
+        },
+        {
+          "text": "Step 3 (aid, disabready): Neither language explicitly requires the backup transport to be accessible. The Russian version also omits arranging transport with local providers.",
+          "resolution": "Both languages now cover accessible backup transport through local providers."
+        },
+        {
+          "text": "Step 4 (disabready): Both languages ask users to record doses and times without explicitly listing medicine names, diagnoses or medical supply needs. The Russian version also narrows care contacts to doctors.",
+          "resolution": "Added medicine names, diagnoses, medical supplies and care contacts."
+        },
+        {
+          "text": "Steps 5–7 (disabready, aid): The card omits planning how to function if essential assistive devices are unavailable and how to replace lost or damaged equipment. This includes a communication fallback if a device fails.",
+          "resolution": "Added a plan for device loss and replacement, including a way to communicate without power."
+        },
+        {
+          "text": "Step 9 (disabready, olderready): Finding another treatment location omits confirming its availability and coordinating backup providers with the current clinic. This matters for dialysis and other life-sustaining treatment.",
+          "resolution": "Added clinic coordination and confirmation of backup care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c743bf761b0f1adb",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c743bf761b0f1adb",
+      "findings": [
+        {
+          "text": "Step 1 (tower): For sheltering from fire behind a closed door, the plan omits sealing cracks around the door (e.g., with a wet towel) to keep smoke out and signaling at a window if trapped.",
+          "resolution": "This preparation guide covers a closed door and rescue plan. The immediate guide covers wet towels and window signals."
+        },
+        {
+          "text": "Step 4 (disabready): EN 'Plan a reserve and cold storage' omits naming medicines and refrigerated medicines (RU correctly specifies 'запас лекарств'), making EN unclear.",
+          "resolution": "English now explicitly names a medicine reserve and cold storage as needed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a937a5379818c3bd",
+      "findings": []
     },
     {
       "vendor": "OpenAI",
