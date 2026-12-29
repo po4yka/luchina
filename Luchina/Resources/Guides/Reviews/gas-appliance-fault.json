@@ -1,5 +1,5 @@
 {
-  "content": "29731329b14043b7",
+  "content": "64760b781d65c37d",
   "checks": [
     {
       "vendor": "Google",
@@ -76,6 +76,45 @@
         {
           "text": "Step 1: For a carbon monoxide alarm, responder permission alone omits Health Canada's additional requirement that a professional correct the problem before re-entry. Step 2: Missing evidence. The supplied HSE passage does not establish the listed visual fault indicators or the decorative and flueless appliance exceptions. Supply the relevant passage.",
           "resolution": "Added the requirement to correct the carbon monoxide source. HSE domestic gas FAQs lists signs and exclusions in the full page."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "29731329b14043b7",
+      "findings": [
+        {
+          "text": "Step 1: For suspected carbon monoxide poisoning, add the NHS requirement to obtain medical advice before returning. Permission to enter and correction of the fault do not cover medical assessment. Step 2: Missing evidence. The supplied HSE excerpt does not establish the listed warning signs, flame colours or exceptions for decorative and flueless appliances. Supply the relevant passage.",
+          "resolution": "The first step now includes medical advice after suspected exposure. The HSE domestic FAQ gives the flame colour exceptions, condensation, soot and pilot failure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a85436379333d38a",
+      "findings": [
+        {
+          "text": "Step 1: For suspected carbon monoxide exposure, both languages omit the NHS prohibition on driving yourself to hospital and the requirement to obtain medical advice before returning. Step 2: The supplied HSE excerpt does not establish soot, stains, repeated pilot failure, condensation, flame colours or the decorative and flueless appliance exceptions. Obtain the specific supporting passage.",
+          "resolution": "Return now requires both medical advice after suspected exposure and correction of the cause. HSE domestic FAQ lists soot, pilot failures and flame colour exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "64760b781d65c37d",
+      "findings": [
+        {
+          "text": "Step 2 (missing evidence): The supplied HSE passage does not establish the listed warning signs or the decorative and flueless appliance exceptions. Provide the relevant passage before relying on those distinctions.",
+          "resolution": "The full HSE domestic FAQ contains flame colour exceptions, pilot failure, condensation and sooting. The selected extract was incomplete."
         }
       ]
     }

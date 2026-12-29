@@ -1,5 +1,5 @@
 {
-  "content": "18e754c23aaed34f",
+  "content": "6848d232f80c76e9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -412,6 +412,45 @@
         {
           "text": "Step 4: The 20-foot value cites CDC's strict generator limit but is reused for FEMA's inclusive cooking-equipment limit. Give the latter its own evidence mapping and retain the distinct inequalities. Step 7: Missing evidence. The supplied HSE passage does not substantiate soot, pilot failure or unusual flame colour as fault indicators. Provide the relevant source passage.",
           "resolution": "FEMA now has a separate cooking clearance value. CDC retains the strict inequality for generators. The full HSE domestic FAQ lists the warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18e754c23aaed34f",
+      "findings": [
+        {
+          "text": "Step 1: The return warning lacks the conditions for safe re-entry. Health Canada requires professional correction, and the NHS requires medical advice before returning after suspected poisoning. Step 4: FEMA specifies charcoal grills and camp stoves. Both languages extend the 20-foot minimum to grills generally. Limit the equipment scope or provide evidence for the broader rule. Step 7: Missing evidence. The supplied HSE passage does not establish soot, pilot failure or unusual flame colour as diagnostic warning signs. Supply the applicable passage.",
+          "resolution": "The revised card gives the condition for return. Restricted the FEMA clearance to charcoal grills and camp stoves. HSE domestic gas FAQs gives the fault indicators."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d6031f644ee62bf0",
+      "findings": [
+        {
+          "text": "Step 1: After suspected poisoning, professional correction alone is an incomplete return condition. NHS also requires medical advice before re-entry. Step 7: The cited HSE excerpt does not establish soot, pilot failure or unusual flame colour as fault indicators. Obtain the specific supporting passage. Step 7: Neither language identifies whom to call for a gas smell without suspected carbon monoxide exposure. Specify the emergency service or gas utility from a safe location.",
+          "resolution": "Added the medical condition for return and the gas service destination. The full HSE domestic FAQ lists the fault indicators."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "96747661933685a7",
+      "findings": [
+        {
+          "text": "Step 1: Move medical advice immediately after evacuation and the emergency call. Both languages bury it after routine detector installation advice and omit the NHS requirement to seek advice as soon as possible. Step 7 (missing evidence): The supplied HSE passage supports stopping use of unsafe appliances but does not establish soot, pilot failure or unusual flame colour as diagnostic warning signs.",
+          "resolution": "The first step now gives urgent medical advice before prevention. The HSE domestic FAQ lists the indicators in the full page."
         }
       ]
     }

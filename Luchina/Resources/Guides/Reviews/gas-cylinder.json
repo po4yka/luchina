@@ -1,5 +1,5 @@
 {
-  "content": "e5f23929375b4d97",
+  "content": "c32445d1856c17da",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -361,6 +361,32 @@
         {
           "text": "Steps 1–3: Both languages omit a propane detector alarm as an explicit emergency trigger. The odor source requires immediate action even without a detectable smell and warns against approaching the alarm. Step 2: Conservative divergence. The portable propane guide advises closing the valve when neither flames nor a visible cloud is present. The card omits this conditional intervention. Distinguish this choice from the source's instructions.",
           "resolution": "Added the detector warning. The conditional PERC valve action is omitted to avoid approaching a suspected leak. The choice of immediate departure remains for owner review."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5f23929375b4d97",
+      "findings": [
+        {
+          "text": "Step 2: The portable-propane source conditionally recommends closing the valve when neither flames nor a visible cloud are present. The card omits this option. Distinguish this conservative choice from the unconditional fire restriction. Step 5: English leaves unspecified who checks the entire system. Russian requires the licensed fitter to do so. Specify a qualified professional or propane supplier in English, consistent with the propane guidance.",
+          "resolution": "Made the licensed inspection explicit in both languages. The conservative exit rule omits the conditional PERC valve action. Confirm the local scope before release."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c32445d1856c17da",
+      "findings": [
+        {
+          "text": "Step 2: The portable-propane source recommends closing the valve when neither flames nor a visible propane cloud is present. The card omits this conditional option. Distinguish the conservative evacuation policy from the source's procedure. Steps 1–3: The supplied excerpts do not establish overheating alone as a trigger for calling the fire service or explicitly identify a vapour cloud as a leak indicator. Verify these triggers.",
+          "resolution": "The card intentionally avoids approaching a leaking cylinder. PERC describes pressure release under heat. The owner must decide whether the local valve guidance applies."
         }
       ]
     }

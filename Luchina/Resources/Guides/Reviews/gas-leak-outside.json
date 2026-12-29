@@ -1,5 +1,5 @@
 {
-  "content": "da4035a2d22fb826",
+  "content": "8fc2f8b3891bd219",
   "checks": [
     {
       "vendor": "Google",
@@ -58,6 +58,32 @@
         {
           "text": "Step 2: Both languages omit the explicit Vermont warning against operating gas valves at a damaged pipeline. The prohibition on repairing the pipe does not clearly cover valve operation. Step 2: Neither language explicitly prohibits searching for the leak source, as instructed by gasleak. Avoiding a visibly damaged pipe does not cover an unidentified outdoor leak.",
           "resolution": "The revised second step includes the Vermont valve restriction and the prohibition on searching for a leak."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da4035a2d22fb826",
+      "findings": [
+        {
+          "text": "Steps 2–3: The damaged-pipe instructions omit the warning against attempting to extinguish a gas fire. Vermont and California guidance specifically address this hazard.",
+          "resolution": "The damaged pipe step now explicitly prohibits firefighting as well as repair, as in the Vermont gas damage sheet."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8fc2f8b3891bd219",
+      "findings": [
+        {
+          "text": "Step 2: Vermont allows an exception to the firefighting prohibition for threats to life. The additional California evidence supports the unconditional prohibition. Cite that source to support the chosen wording. Step 3, UI: The supplied 114 eligibility and service-area restriction appears only in English. Provide the same restriction in Russian wherever the number is offered.",
+          "resolution": "The general public guide does not offer a trained response exception. It sends the public away from a damaged pipeline. The separate regional operator field cites SOCAR Georgia Gas directly."
         }
       ]
     }

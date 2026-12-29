@@ -1,5 +1,5 @@
 {
-  "content": "0570fa5e769238de",
+  "content": "3b3e39336536a0eb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -309,6 +309,45 @@
         {
           "text": "Step 3, text and speech: Both languages omit RCUK's recovery-position instruction for reduced responsiveness with normal breathing and no trauma. The reference to another card leaves the immediate action unstated. Step 3, text and speech: The clear-airway qualification on the trauma restriction is absent from the supplied RCUK passage. Provide supporting evidence or clarify when movement is permitted. Steps 4–6: NHS requires medical advice before returning after suspected poisoning. Make that condition explicit alongside professional correction of the source, so repair alone cannot be interpreted as sufficient.",
           "resolution": "The recovery guide gives the positioning procedure and airway precautions for injury. It must be available before approval. The new step 6 adds the NHS medical advice condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0570fa5e769238de",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: RCUK recommends lateral recovery positioning when breathing is normal, responsiveness is reduced and trauma is absent. The card leaves this action entirely to another guide. Step 3, text and speech: The supplied RCUK trauma exclusion does not contain the clear-airway qualification. Provide supporting evidence or remove the unsupported qualification. Step 4: The NHS specifies immediate notification of the gas emergency service for suspected appliance-related carbon monoxide leakage. Both languages omit that urgency.",
+          "resolution": "The linked recovery guide contains the positioning and spinal precautions. The gas notification now specifies immediate action from safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b0f159d9ca8c788f",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: Both languages omit RCUK's immediate recovery-position instruction for reduced responsiveness with normal breathing and no trauma, relying entirely on another card. Step 3, text and speech: The supplied RCUK passage excludes trauma from recovery positioning without the card's clear-airway qualification. Obtain explicit support for that qualification. Step 4: The immediate second call to the gas service could interrupt CPR. Specify that another person should call when available and that lifesaving care must continue.",
+          "resolution": "The recovery guide has the positioning and spinal restrictions. The revised fourth step says to ask another caller and preserve uninterrupted first aid."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b3e39336536a0eb",
+      "findings": [
+        {
+          "text": "Step 3 (text and speech): RCUK recommends the recovery position for reduced responsiveness with normal breathing and no trauma. Both languages defer the immediate positioning action to another card. Step 3 (text and speech): The supplied RCUK excerpt excludes trauma from recovery positioning without the added clear-airway condition. Verify that qualification against the appropriate passage.",
+          "resolution": "The movement is in the linked recovery guide. Its injury and airway exceptions cite the spinal guidance. This reference requires that guide before release."
         }
       ]
     }

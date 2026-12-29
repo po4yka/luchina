@@ -1,5 +1,5 @@
 {
-  "content": "8eb381a27d3f5eb3",
+  "content": "e3b0c12539558350",
   "checks": [
     {
       "vendor": "Google",
@@ -76,6 +76,32 @@
         {
           "text": "Step 1: The emergency branch lacks a return restriction. Specify that people must remain away until responders or the supplier confirm safety, with fire-service clearance after a fire. Step 3: The routine leak check lacks a clear failed-test instruction. State that bubbles indicate a leak and that the system must remain unused until repaired. Step 4: Missing evidence. The supplied transport passages do not establish vehicle ventilation, direct travel or immediate unloading. Provide the relevant transport guidance.",
           "resolution": "Added the restriction on return and the failed soapy water check. Fire and Rescue NSW and PERC cover ventilation, restraint and direct travel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8eb381a27d3f5eb3",
+      "findings": [
+        {
+          "text": "Step 1: The emergency branch omits the prohibition on smoking, vaping, flames and operating electrical devices near suspected leaking gas. The later routine-handling precautions do not cover all these ignition sources. Step 3: The routine bubble-test branch omits Queensland’s immediate supply shutoff instruction. Distinguish a safely controlled routine test from an emergency requiring withdrawal without approaching the cylinder. Step 4: Missing evidence. The supplied transport excerpts do not establish the ventilated-vehicle, direct-journey or immediate-unloading instructions. Supply the relevant transport passage.",
+          "resolution": "Added ignition hazards to the emergency branch. PERC specifies immediate removal and direct transport. Do not approach a suspected leak. The Queensland routine check and its conditional response require comparison with local instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e4bd7bdf2ff3eee9",
+      "findings": [
+        {
+          "text": "Step 2: Both languages omit the cited NSW precaution to direct pressure-relief valves away from buildings and combustible materials where possible. Step 3: Queensland explicitly directs immediate supply shutoff when a routine bubble test reveals a leak. The card omits this action. Distinguish controlled testing from an uncontrolled leak requiring immediate evacuation. Step 4: The supplied transport excerpts support upright securing and ignition avoidance but do not establish vehicle ventilation, direct travel or immediate unloading. Obtain the missing transport passage.",
+          "resolution": "Follow the manufacturer instructions during a routine change. The card does not ask an untrained person to approach a leak or operate a valve after a failed test. Local requirements for transport and shutoff need an owner decision."
         }
       ]
     }

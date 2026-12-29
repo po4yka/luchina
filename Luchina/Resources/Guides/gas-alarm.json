@@ -61,6 +61,15 @@
       "published": "2026-03-01",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -79,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you smell gas, hear an alarm or are unsure, get everyone outside now. Do not investigate. Do not smoke, vape or use switches, electrical equipment, flames or phones inside. From safety call emergency services. Stay out until responders allow entry, even if the alarm stops. Do not drive, park or operate equipment near a possible leak.",
-        "ru": "При запахе газа, тревоге или сомнениях сразу выходите все на улицу. Не ищите причину. Внутри не курите, не пользуйтесь вейпом, выключателями, электроприборами, огнём и телефоном. Из безопасного места вызовите экстренную службу. Не возвращайтесь без разрешения спасателей, даже если сигнал стих. Рядом с возможной утечкой не ездите, не паркуйтесь и не пользуйтесь техникой."
+        "en": "If you smell gas, hear an alarm or are unsure, get everyone outside now. Do not investigate. Near possible gas do not smoke, vape or use phones, switches, electrical equipment or flames. From safety call emergency services. Stay out until cleared even if the alarm stops. Do not drive, park or operate equipment near the leak.",
+        "ru": "При запахе газа, тревоге или сомнениях сразу выходите все на улицу. Не ищите причину. Там, где может быть газ, не курите, не пользуйтесь вейпом, телефоном, выключателями, электроприборами и огнём. Из безопасного места вызовите экстренную службу. Не возвращайтесь без разрешения спасателей, даже если сигнал стих. Рядом с утечкой не ездите, не паркуйтесь и не запускайте и не используйте технику."
       },
       "support": [
         {
@@ -107,8 +116,8 @@
     },
     {
       "text": {
-        "en": "From outside tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. Natural gas and propane need detectors rated for those gases. Check the label only after permission to return. For a carbon monoxide alarm, stay out until a professional has corrected the cause.",
-        "ru": "Снаружи скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. Читайте маркировку только после разрешения на вход. При тревоге датчика угарного газа не возвращайтесь, пока специалист не устранит причину."
+        "en": "From outside tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. Natural gas and propane need detectors rated for those gases. Check the label only after permission to return. For a carbon monoxide alarm, stay out until a professional has corrected the cause. After a gas leak wait for a specialist to find and fix the leak before returning. Seek urgent medical advice for possible carbon monoxide exposure.",
+        "ru": "Снаружи скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. Читайте маркировку только после разрешения на вход. При тревоге датчика угарного газа не возвращайтесь, пока специалист не устранит причину. После утечки газа дождитесь, пока специалист найдёт и устранит утечку, прежде чем возвращаться. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -126,13 +135,17 @@
         {
           "source": "odor",
           "passage": "Odor loss and what to do if you suspect a leak"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         }
       ]
     },
     {
       "text": {
-        "en": "Only after danger is ruled out, check the manual. A short chirp can mean a low battery or end of service life. Patterns vary. Replace batteries or the unit as directed and test it. For hearing loss choose suitable visual or vibrating alerts. Do not remove a battery to silence a smoke alarm. For a supplier-maintained alarm, contact the supplier. Do not disconnect it or change its battery yourself.",
-        "ru": "Только когда опасность исключена, сверьтесь с инструкцией. Короткий писк может означать разряд батареи или конец срока службы. Сигналы различаются. По инструкции замените батарею или прибор и проверьте его. При снижении слуха подберите световое или вибрационное оповещение. Не вынимайте батарею, чтобы отключить сигнал датчика дыма. Если датчик обслуживает поставщик газа, обратитесь к нему. Не отключайте такой датчик и не меняйте его батарею сами."
+        "en": "Only after danger is ruled out, check the manual. A chirp can be a service warning. Patterns vary. For a supplier-maintained detector, contact the supplier. Do not disconnect it or change the battery yourself. For other alarms replace the battery or unit as directed and test it. For hearing loss choose visual or vibrating alerts.",
+        "ru": "Только когда опасность исключена, сверьтесь с инструкцией. Короткий писк может означать, что датчику нужно обслуживание. Сигналы различаются. Если датчик обслуживает поставщик, обратитесь к нему. Не отключайте такой датчик и не меняйте батарею сами. В остальных случаях по инструкции замените батарею или прибор и проверьте его. При снижении слуха подберите световое или вибрационное оповещение."
       },
       "support": [
         {

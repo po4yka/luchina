@@ -1,5 +1,5 @@
 {
-  "content": "b94e1451268d86f4",
+  "content": "e42b45dd29c5002d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -374,6 +374,45 @@
         {
           "text": "Steps 2–3: Health Canada explicitly recommends automatic shutdown at high carbon monoxide levels. Include this safeguard and clarify that it does not replace household alarms or permit indoor operation. Step 5: The Russian translation omits the English requirement for approved fuel containers. Preserve the safety-container requirement in both languages. Step 6: Move the immediate emergency instruction for life-sustaining equipment ahead of extension-cord selection and compatibility checks. FDA also requires checking medical-device settings after power returns.",
           "resolution": "The Russian requirement now includes approved containers. The immediate FDA instruction comes before cord selection. Health Canada recommends an automatic shutdown feature. The card applies to portable generators with or without the feature."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b94e1451268d86f4",
+      "findings": [
+        {
+          "text": "Step 1: The return warning lacks a clearance condition. Health Canada requires professional correction before re-entry. CPSC also warns that dangerous carbon monoxide concentrations can persist for hours after shutdown. Step 6: The urgent life-support instruction appears after generator setup and refuelling. Move it to the initial emergency branch so users do not delay emergency assistance while preparing power. Step 6: FDA warns that medical devices may reset after power interruption. Add the instruction to verify device settings when power returns.",
+          "resolution": "The first step now includes urgent help for people who depend on medical power. The revised card gives the condition for return and checks settings after power restoration. See Health Canada and FDA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aae6671ed500d1cd",
+      "findings": [
+        {
+          "text": "Step 1: After suspected poisoning, both languages omit the NHS requirement for medical advice before returning, even after the technical cause has been corrected. Steps 2–3: Health Canada explicitly recommends automatic shutdown at high carbon monoxide levels and warns that it cannot replace household alarms. Neither language includes this equipment safeguard. Step 4: CDC explicitly prohibits entering standing water to reach the main switch. Prohibiting switch operation while standing in water does not fully communicate this access restriction.",
+          "resolution": "The guide now requires medical advice before return after suspected exposure, excludes wading to the switch and explains that automatic shutdown does not replace an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1e3282c184018f63",
+      "findings": [
+        {
+          "text": "Step 1: Both languages make medical advice a prerequisite for returning but omit the NHS instruction to seek it as soon as possible after suspected poisoning. Step 6: FDA specifically directs people dependent on powered medical devices to notify their electricity provider and fire department. The general emergency call leaves the electricity provider notification uncovered.",
+          "resolution": "The first step gives urgent medical advice and the FDA emergency service call. Advance notification to the provider concerns preparation before an outage."
         }
       ]
     }

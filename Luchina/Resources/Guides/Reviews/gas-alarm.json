@@ -1,5 +1,5 @@
 {
-  "content": "c04e60175224e756",
+  "content": "85b767d3bdf6cfec",
   "checks": [
     {
       "vendor": "Google",
@@ -76,6 +76,45 @@
         {
           "text": "Step 1: Explicitly cover a gas smell without an alarm. Con Edison and the propane guidance warn against waiting for a detector or relying on automatic notification. Step 3: Missing evidence. The supplied excerpts establish low-battery warnings and model-specific end-of-life indicators, but do not establish that a short audible chirp can indicate end of service life. Step 3: Clarify that users must not disconnect or replace batteries in supplier-maintained gas detectors. The supplied Con Edison manual requires supplier replacement for its model.",
           "resolution": "The first step now includes gas smell. The last step excludes supplier-maintained units from battery replacement. DuPont distinguishes continued chirping after a battery replacement. The user must confirm the pattern in the device manual."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c04e60175224e756",
+      "findings": [
+        {
+          "text": "Steps 1–2: For natural gas alarms, the detector manual requires the leak source to be found and corrected before re-entry. The card explicitly requires correction only for carbon monoxide. Step 3: Missing evidence. The excerpts associate end of service life with specific indicator patterns but do not establish that a short chirp alone can indicate expiry. Supply a supporting alarm manual. Step 3: Missing evidence. The supplied passages do not establish the recommendation for visual or vibrating alerts. Supply the relevant accessibility guidance.",
+          "resolution": "Added correction of the source before return. The alarm guide defers to the device manual. DuPont explains low battery and chirping after replacement. USFA describes strobe lights and vibrating devices."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4b4b57120b079e29",
+      "findings": [
+        {
+          "text": "Step 1: Both languages restrict the phone and ignition-source prohibition to indoors. Con Edison also requires leaving an outdoor leak area before using a phone or anything that could spark. Step 3: The general battery-replacement instruction precedes the exception for supplier-maintained detectors. Put that exception first to prevent users from disconnecting a sealed or utility-maintained detector. Step 3: The supplied excerpts do not establish visual or vibrating alerts for hearing loss. Obtain the relevant accessibility passage.",
+          "resolution": "The warning now covers outdoor leaks and the supplier exception precedes battery changes. USFA smoke alarms guidance covers accessible alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8a7ca32ac32ba53d",
+      "findings": [
+        {
+          "text": "Step 1 (Russian): «Не включайте технику» prohibits starting equipment but omits operating equipment already running. Match the broader English prohibition and explicitly include starting vehicles. Step 2: The carbon monoxide branch omits urgent medical advice after suspected exposure and before re-entry. Professional correction of the source alone does not satisfy both NHS and Health Canada guidance. Step 3 (missing evidence): The supplied excerpts do not establish the specific recommendation for visual or vibrating alerts. Provide the relevant accessibility guidance.",
+          "resolution": "The Russian warning now covers using equipment as well as starting it. Added urgent medical advice. USFA describes strobe and vibrating alerts."
         }
       ]
     }

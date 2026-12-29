@@ -1,5 +1,5 @@
 {
-  "content": "9294eba20e5c5795",
+  "content": "4adc1398f19c234f",
   "checks": [
     {
       "vendor": "Google",
@@ -76,6 +76,19 @@
         {
           "text": "Step 2: Missing evidence. The supplied passages do not explicitly establish that heating causes gas release or explain the continuing hazard after flames disappear. Provide supporting lines for these claims.",
           "resolution": "PERC, Safety Guide for Portable Propane Cylinders, describes discharge through the relief valve when a parked vehicle becomes hot."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4adc1398f19c234f",
+      "findings": [
+        {
+          "text": "Step 2 (missing evidence): The supplied passages do not explicitly establish heat-induced gas release. Provide the relevant cylinder pressure-relief or fire-exposure passage.",
+          "resolution": "PERC describes pressure relief when a cylinder is exposed to heat in a vehicle."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "33212c81e2edcacf",
+  "content": "2d54962c1f7c0deb",
   "checks": [
     {
       "vendor": "Google",
@@ -47,6 +47,45 @@
       "date": "2026-12-29",
       "content": "0ea80d37353d4bfd",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33212c81e2edcacf",
+      "findings": [
+        {
+          "text": "Step 2: Checking air inlets alone misses blocked exhaust outlets. Health Canada and Lethbridge explicitly identify snow, ice and debris obstructing exhaust vents as a carbon monoxide hazard. Step 3: The smoke-escape branch omits the cited instruction to stay low in smoke. Include it alongside immediate evacuation.",
+          "resolution": "Added a check of outlets before use and the low exit condition, from Health Canada and Fire and Rescue NSW."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "343beec373fc5008",
+      "findings": [
+        {
+          "text": "Step 3: Move the instruction to stay low in smoke into the evacuation sentence, before calling and staying outside. Its current position follows unrelated normal-operation instructions in both languages.",
+          "resolution": "Moved the low exit into the emergency action before the call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "43ed03275498694c",
+      "findings": [
+        {
+          "text": "Step 3 (Russian): «Или видно пламя» can include ordinary visible fire in the stove. Specify flames emerging from the chimney, matching the English trigger and Northamptonshire guidance.",
+          "resolution": "The Russian warning now identifies flames coming from the chimney."
+        }
+      ]
     }
   ],
   "decision": null
