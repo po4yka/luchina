@@ -6,52 +6,61 @@
   "medical": true,
   "symbol": "figure.walk.departure",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "floodready": {
-      "title": "Floods",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/floods",
-      "region": "US",
-      "published": "2026-12-14",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "chemready": {
-      "title": "Chemicals and Hazardous Materials Incidents",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/chemical",
-      "region": "US",
-      "published": "2026-12-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "explosions": {
-      "title": "Explosions",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/explosions",
-      "region": "US",
-      "published": "2025-07-17",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "tsunamiready": {
-      "title": "Tsunamis",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/tsunamis",
-      "region": "US",
-      "published": "2026-05-11",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "evacready": {
+    "nj": {
       "title": "Evacuation",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/evacuation",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan-prepare/evacuation.shtml",
       "region": "US",
-      "published": "2026-03-20",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "chem": {
+      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "region": "US",
+      "published": "2026-06-17",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usfire": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "petfire": {
+      "title": "How to evacuate your pets safely during an emergency",
+      "publisher": "Texas Department of Insurance",
+      "url": "https://www.tdi.texas.gov/blog/evacuating-your-pets-safely.html",
+      "region": "US",
+      "published": "2026-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sac": {
+      "title": "Evacuating",
+      "publisher": "Sacramento County",
+      "url": "https://sacramentoready.saccounty.gov/us/en/respond/evacuating.html",
+      "region": "US",
+      "published": "2026-12-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Useful Tips",
+      "publisher": "Public Safety Command Center of Georgia",
+      "url": "https://112.gov.ge/?lang=en&page_id=3216",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "kitready": {
       "title": "Build A Kit",
@@ -59,26 +68,62 @@
       "url": "https://www.ready.gov/kit",
       "region": "US",
       "published": "2026-07-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "kgbag": {
-      "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
-      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
-      "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
-      "region": "KG",
-      "published": "2024-01-23",
-      "checked": "2026-12-26",
+    "gas": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "femacall": {
-      "title": "What's the best way to communicate after a disaster?",
-      "publisher": "US FEMA",
-      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
       "region": "US",
-      "published": "2025-06-18",
-      "checked": "2026-12-26",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "home": {
+      "title": "Safety Guidelines: Returning Home After a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+      "region": "US",
+      "published": "2026-04-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nws": {
+      "title": "During a Flood",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "privacy": {
+      "title": "Technology Safety Plan",
+      "publisher": "National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "burbank": {
+      "title": "Post-Disaster Recovery",
+      "publisher": "City of Burbank Fire Department",
+      "url": "https://www.burbankca.gov/web/fire-department/post-disaster-recovery",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -87,8 +132,8 @@
     "ru": "Эвакуация"
   },
   "scope": {
-    "en": "For the time when you must leave your home because of a danger.",
-    "ru": "Когда из-за опасности нужно покинуть дом."
+    "en": "For an evacuation order in your area.",
+    "ru": "Если в вашем районе объявили эвакуацию."
   },
   "terms": {
     "en": "evacuation leave home danger order shelter",
@@ -97,92 +142,92 @@
   "steps": [
     {
       "text": {
-        "en": "If officials tell you to leave or you see danger, leave at once. If the danger is close, do not collect your things. If officials tell you to stay inside, stay inside.",
-        "ru": "Если власти велят уходить или вы видите опасность, уходите сразу. Если опасность близко, не собирайте вещи. Если власти велят оставаться в помещении, оставайтесь."
+        "en": "If told to shelter, stay inside, seal the room as directed and monitor alerts. The steps below apply only to evacuation. If told to evacuate, take the official route now. Do not stop to pack.",
+        "ru": "Если велели укрыться, оставайтесь внутри, по указанию служб загерметизируйте комнату и следите за оповещениями. Дальнейшие шаги только для эвакуации. Если велели уходить, сразу следуйте официальным маршрутом без сборов."
       },
       "support": [
         {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
         },
         {
-          "source": "chemready",
-          "passage": "If told to evacuate:"
+          "source": "chem",
+          "passage": "Stay informed"
         },
         {
-          "source": "explosions",
-          "passage": "During or Immediately After an Explosion"
+          "source": "usfire",
+          "passage": "Messages to share"
         },
         {
-          "source": "tsunamiready",
-          "passage": "Survive DURING"
-        },
-        {
-          "source": "chemready",
-          "passage": "During an Incident"
+          "source": "chem",
+          "passage": "What to know"
         }
       ]
     },
     {
       "text": {
-        "en": "Take all the people and pets with you. A shelter may not accept pets, so find out where else you can go.",
-        "ru": "Возьмите с собой всех людей и животных. В пункт временного размещения с животными могут не пустить, поэтому узнайте, куда ещё можно поехать."
+        "en": "Help people with you leave. Take pets only if safe. Do not go back into danger. Tell rescuers where people and pets may still be inside.",
+        "ru": "Помогите тем, кто рядом, выйти. Берите питомцев, только если безопасно. Не возвращайтесь в опасную зону. Скажите спасателям, где внутри могут оставаться люди и животные."
       },
       "support": [
         {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "usfire",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "petfire",
+          "passage": "Practice your plan"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is time, take the emergency bag, medicines, documents and the phone with its charger.",
-        "ru": "Если есть время, возьмите тревожный чемоданчик, лекарства, документы и телефон с зарядкой."
+        "en": "If you suspect a gas leak, leave immediately. Warn others away. No flames, phones, electrical controls, valves, lifts or vehicles near the leak. Call the gas company from a safe place outside. Skip optional tasks.",
+        "ru": "При подозрении на утечку газа сразу выходите и предупредите других. Рядом не зажигайте огонь, не пользуйтесь телефоном, лифтом или машиной, не трогайте выключатели, электроприборы и вентили. Снаружи из безопасного места вызовите газовую службу. Пропустите необязательные действия."
       },
       "support": [
         {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "gas",
+          "passage": "If you smell gas inside:"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe and without delay, put on sturdy shoes and long trousers and a long-sleeved shirt. Take your bag, medicines, papers, phone and charger if ready. Leave anything that may be contaminated.",
+        "ru": "Только если это безопасно и не задержит выход, наденьте прочную обувь, длинные брюки и рубашку с длинными рукавами. Если под рукой, возьмите рюкзак, лекарства, документы, телефон и зарядку. Оставьте вещи, на которые могло попасть опасное вещество."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
+        {
+          "source": "ge",
+          "passage": "In case of frequent threat of flood"
         },
         {
           "source": "kitready",
           "passage": "Basic Disaster Supplies Kit"
-        },
-        {
-          "source": "kitready",
-          "passage": "Additional Emergency Supplies"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is time, put on strong shoes, long trousers, long sleeves and a hat.",
-        "ru": "Если есть время, наденьте прочную обувь, длинные брюки, одежду с длинным рукавом и головной убор."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is time, unplug the appliances. Leave the fridge on only if there is no flood risk. Turn off the gas, water and electricity if officials tell you to.",
-        "ru": "Если есть время, выньте приборы из розеток. Холодильник оставьте включённым, только если затопление не грозит. Газ, воду и электричество отключите, если так велят власти."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is time, ask your neighbours if they need help or a ride, first of all older people and people with a disability.",
-        "ru": "Если есть время, спросите соседей, не нужно ли им помочь или подвезти их, прежде всего пожилых и людей с инвалидностью."
+        "en": "Disconnect utilities only if directed, safe and time permits. Never touch wet electrical equipment. If you are wet or in water, avoid all electrical equipment.",
+        "ru": "Отключайте коммуникации только по указанию служб, если безопасно и есть время. Не трогайте мокрое электрооборудование. Если вы промокли или стоите в воде, не прикасайтесь ни к какому электрооборудованию."
       },
       "support": [
         {
@@ -190,68 +235,92 @@
           "passage": "During an Evacuation"
         },
         {
-          "source": "kgbag",
-          "passage": "ГРАЖДАНАМ РЕКОМЕНДУЕТСЯ ИМЕТЬ “ТРЕВОЖНЫЙ ЧЕМОДАНЧИК”"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is time, close and lock the windows and doors. Leave a note: when you left and where you are going.",
-        "ru": "Если есть время, закройте и заприте окна и двери. Оставьте записку: когда ушли и куда идёте."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Go by the routes that officials name. Do not take short cuts: they can be blocked. Do not walk or drive into water and stay away from fallen wires.",
-        "ru": "Двигайтесь по маршрутам, которые называют власти. Не срезайте дорогу: короткий путь может быть перекрыт. Не входите и не въезжайте в воду и держитесь подальше от упавших проводов."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "During an Evacuation"
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
         },
         {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "source": "nws",
+          "passage": "Obey Evacuation Orders"
+        },
+        {
+          "source": "burbank",
+          "passage": "When entering your home"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is time, tell a contact in another city where you are going. Send a text message.",
-        "ru": "Если есть время, сообщите близкому человеку в другом городе, куда вы едете. Отправьте текстовое сообщение."
+        "en": "Only if safe and without delaying your exit, ask neighbours who may need help if they need a ride.",
+        "ru": "Только если это безопасно и не задержит выход, спросите соседей, которым трудно уехать, нужно ли их подвезти."
       },
       "support": [
         {
-          "source": "evacready",
-          "passage": "During an Evacuation"
-        },
-        {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
+          "source": "sac",
+          "passage": "If time allows:"
         }
       ]
     },
     {
       "text": {
-        "en": "Return only when officials allow it.",
-        "ru": "Возвращайтесь, только когда власти разрешат."
+        "en": "Follow official alerts or listen to local radio for changes to routes and shelter locations.",
+        "ru": "Следите за официальными оповещениями или слушайте местное радио. Маршруты и пункты размещения могут измениться."
       },
       "support": [
         {
-          "source": "floodready",
-          "passage": "After a Flood"
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
         },
         {
-          "source": "chemready",
-          "passage": "After an Incident"
+          "source": "nj",
+          "passage": "First Steps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the official route. Avoid shortcuts, damaged bridges and fallen wires. Never walk or drive through floodwater or around barriers. If trapped by water, get as high as possible and call for rescue.",
+        "ru": "Следуйте официальным маршрутом. Не срезайте путь. Избегайте повреждённых мостов и упавших проводов. Не идите и не езжайте через воду или в обход заграждений. Если вода отрезала выход, поднимитесь как можно выше и вызовите спасателей."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, tell a trusted contact outside the area how you are. Share your destination only if safe. If someone could use an address to harm you, do not leave it on display.",
+        "ru": "Когда это безопасно, сообщите о себе доверенному человеку вне зоны бедствия. Назовите место назначения, только если это безопасно. Если кто-то может найти вас по адресу и навредить, не оставляйте его на виду."
+      },
+      "support": [
+        {
+          "source": "sac",
+          "passage": "If time allows:"
+        },
+        {
+          "source": "privacy",
+          "passage": "Steps to Increase Privacy"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Return only with official clearance. Check from outside. If there are signs of a gas leak, fallen wires, structural damage or any doubt, stay out until a specialist confirms it is safe.",
+        "ru": "Возвращайтесь только с разрешения властей. Снаружи осмотрите дом. При признаках утечки газа, упавших проводах, повреждениях здания или сомнениях не входите, пока специалист не подтвердит, что это безопасно."
+      },
+      "support": [
+        {
+          "source": "burbank",
+          "passage": "Before entering"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
         }
       ]
     }

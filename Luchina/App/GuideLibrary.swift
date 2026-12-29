@@ -71,6 +71,8 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    /// A guide-specific warning in each interface language. The first step cites its source.
+    let callWarning: [String: String]?
     let symbol: String
     let license: String
     let updated: String
@@ -96,6 +98,11 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+        if let callWarning {
+            guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
+                callWarning[language.rawValue]?.trimmed.isEmpty == false
+            }) else { return false }
+        }
         let anchors = steps.compactMap(\.anchor)
         let choices = steps.indices.filter { steps[$0].choice != nil }
         guard Set(anchors).count == anchors.count,
@@ -232,14 +239,15 @@ struct GuideLibrary {
         "electric-shock", "heart-attack", "after-strangulation",
         "flash-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
-        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "chemical-release",
+        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash",
+        "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "gas-cylinder-fire", "gas-leak-outside", "gas-alarm",
         "chimney-fire", "stove-smoke", "camping-carbon-monoxide", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]
