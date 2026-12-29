@@ -86,7 +86,7 @@ import UIKit
         #expect(bleeding.related(at: 0, in: library, language: language).contains { $0.id == "tourniquet" })
         #expect(bleeding.related(at: 0, in: restricted, language: language).isEmpty)
         let burns = try guide("burns")
-        #expect(burns.steps.compactMap(\.timer) == [1200, 3600])
+        #expect(burns.steps.compactMap(\.timer) == [1200, 3600, 1200])
         #expect(try guide("nosebleed").steps[1].timer == 600)
         #expect(try guide("animal-bite").steps[3].timer == 900)
         #expect(try guide("marine-sting").steps[3].timer == 1800)

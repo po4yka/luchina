@@ -136,12 +136,15 @@ class GuideTests(unittest.TestCase):
             guide = verifier["load"](path)
             for step in guide["steps"]:
                 words = re.sub(r"\{([a-z0-9-]+)\}", lambda match: f"{guide['values'][match[1]]['amount']:g}", step["text"]["ru"])
-                for before, number, word in re.findall(rf"(\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
+                for before, number, word in re.findall(rf"([Вв] пределах|\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
                     number, before = int(number), before.lower().strip("(")
                     one = number % 10 == 1 and number % 100 != 11
                     some = number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14)
                     place = f"{path.stem}: {before} {number} {word}"
-                    if word in few.split("|"):
+                    if before == "в пределах":
+                        # This preposition requires the genitive plural even for 2–4 hours.
+                        self.assertIn(word, (few if one else many).split("|"), place)
+                    elif word in few.split("|"):
                         self.assertTrue(one or some, place)
                     else:
                         self.assertTrue(not one and (not some or before in genitive), place)

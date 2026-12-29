@@ -131,8 +131,8 @@
   "steps": [
     {
       "text": {
-        "en": "If safe, move away from heat. Cool heat burns under cool running water for at least {cooling} minutes. Start now, within {window} hours. No ice. Call an ambulance for large, deep, facial, chemical or electrical burns. Brush dry chemicals off skin before rinsing. Switch off power. Never approach high voltage. Stay over {line} metres from fallen lines and objects touching them. Once safe, if unresponsive and not breathing normally start CPR.",
-        "ru": "Если безопасно, отойдите от источника тепла. Охлаждайте термический ожог прохладной проточной водой не менее {cooling} минут. Начните сразу, не позднее чем через {window} часа. Без льда. При большом, глубоком, химическом, электрическом ожоге или ожоге лица вызовите скорую. Сухой химикат смахните с кожи до промывания. Отключите ток. Не подходите к высокому напряжению. От упавших проводов и всего, чего они касаются, держитесь дальше {line} метров. Когда безопасно, если человек не реагирует и не дышит нормально, начните СЛР."
+        "en": "Heat burn? Move to safety. Cool under cool running water now for at least {cooling} minutes, within {window} hours. No ice. This timer is for heat only. For chemicals go straight to the chemical step. Never touch a person under current. Never approach high voltage. Report it to emergency services. Stay over {line} metres from fallen lines and objects they touch. Call an ambulance for chemical or electrical burns, smoke inhalation, large, deep, white or charred burns or burns to face, genitals or buttocks.",
+        "ru": "Термический ожог? Уйдите от опасности. Сразу охлаждайте прохладной проточной водой не меньше {cooling} минут, начните в пределах {window} часов. Без льда. Этот таймер только для термического ожога. При попадании химиката сразу перейдите к шагу о химикатах. Не касайтесь человека под током. Не приближайтесь к высокому напряжению, сообщите о нём экстренной службе. Держитесь дальше {line} м от оборванных проводов и всего, чего они касаются. При химическом, электрическом, обширном, глубоком, белом или обугленном ожоге, ожоге лица, гениталий или ягодиц, вдыхании дыма вызовите скорую."
       },
       "support": [
         {
@@ -206,8 +206,8 @@
     },
     {
       "text": {
-        "en": "While you cool the burn, remove clothing, jewellery and a nappy near it before the skin swells. Do not move anything that is stuck to the burn. Keep the person warm, but do not rub the burn with a blanket.",
-        "ru": "Пока охлаждаете ожог, снимите одежду, украшения и подгузник около ожога, прежде чем появится отёк. Не трогайте то, что прилипло к ожогу. Следите, чтобы человек не замёрз, но не трите ожог одеялом."
+        "en": "For heat burns only. While you cool the burn, remove clothing, jewellery and a nappy near it before the skin swells. Do not move anything that is stuck to the burn. Keep the person warm, but do not rub the burn with a blanket.",
+        "ru": "Только при термическом ожоге. Пока охлаждаете ожог, снимите одежду, украшения и подгузник около ожога, прежде чем появится отёк. Не трогайте то, что прилипло к ожогу. Следите, чтобы человек не замёрз, но не трите ожог одеялом."
       },
       "support": [
         {
@@ -226,8 +226,8 @@
     },
     {
       "text": {
-        "en": "For a chemical burn, call the emergency number. Do not get the chemical on yourself; wear gloves if possible. Carefully take off contaminated clothing and brush dry chemical off the skin. Rinse the skin with a lot of cool or lukewarm water, best running water, for about {rinse} hour. If a chemical is in the eye, start to rinse at once: card “Eye injury or chemical in the eye”. Put nothing on the burn and do not try to neutralise the chemical.",
-        "ru": "При химическом ожоге звоните в экстренную службу. Следите, чтобы вещество не попало на вас, по возможности наденьте перчатки. Осторожно снимите загрязнённую одежду, смахните сухое вещество с кожи. Обильно промывайте кожу прохладной или чуть тёплой водой, лучше проточной, около {rinse} часа. Если вещество попало в глаз, сразу промывайте: карточка «Травма глаза или химия в глазу». Ничего не наносите на ожог и не нейтрализуйте вещество."
+        "en": "For chemical burns only. Call emergency services. Avoid contact with the chemical. Wear gloves if possible. For a splash in the eye rinse immediately with plenty of clean water. Use the card “Eye injury or chemical in the eye”. For skin, carefully remove contaminated clothing and brush off dry chemicals. Rinse skin under plenty of cool or lukewarm running water for about {rinse} hour. The timer is for skin only. Apply nothing else. Do not neutralise. Get hospital care even after rinsing.",
+        "ru": "Только при химическом ожоге. Вызовите экстренную службу. Защититесь от вещества, по возможности наденьте перчатки. Если химикат попал в глаз, сразу промывайте большим количеством чистой воды. Откройте карточку «Травма глаза или химия в глазу». При попадании на кожу осторожно снимите загрязнённую одежду и смахните сухое вещество. Обильно промывайте кожу прохладной или чуть тёплой проточной водой около {rinse} часа. Таймер только для кожи. Больше ничего не наносите. Не нейтрализуйте вещество. После промывания всё равно нужна помощь в больнице."
       },
       "support": [
         {
@@ -237,14 +237,22 @@
         {
           "source": "nidirect",
           "passage": "Chemical burns"
+        },
+        {
+          "source": "nhs-chemical",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "nhs-chemical",
+          "passage": "Treatment for an acid or chemical burn"
         }
       ],
       "timer": "rinse"
     },
     {
       "text": {
-        "en": "Call the emergency number or go to a hospital emergency department if the burn is larger than the person’s hand, is deep, white or charred, or is on the face, genitals or buttocks. Do the same for blisters on the hands, arms, feet or legs, or if the person breathed in smoke or fumes; cough, sore throat or difficult breathing can start later.",
-        "ru": "Звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, если ожог больше кисти пострадавшего, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы. Сделайте так же, если волдыри на кистях, руках, стопах или ногах либо человек вдохнул дым или испарения: кашель, боль в горле или затруднённое дыхание могут начаться позже."
+        "en": "Call the emergency number or go to a hospital emergency department if the burn is larger than the person’s hand, is deep, white or charred, or is on the face, genitals or buttocks. Do the same for blisters on the hands, arms, feet or legs, or if the person breathed in smoke or fumes; cough, sore throat or difficult breathing can start later. Call an ambulance for any electrical or chemical burn. Do not drive yourself.",
+        "ru": "Звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, если ожог больше кисти пострадавшего, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы. Сделайте так же, если волдыри на кистях, руках, стопах или ногах либо человек вдохнул дым или испарения: кашель, боль в горле или затруднённое дыхание могут начаться позже. При электрическом или химическом ожоге вызовите скорую. Не садитесь за руль сами."
       },
       "support": [
         {
@@ -266,13 +274,17 @@
         {
           "source": "nidirect",
           "passage": "When to get medical attention"
+        },
+        {
+          "source": "nhs",
+          "passage": "Immediate action"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number for every chemical or electrical burn. If the face or eyes are burned, the person should sit up if possible. The injured person must not drive: somebody else drives, or call an ambulance. After electrical contact ends and it is safe, check response and breathing. If unresponsive and not breathing normally start CPR now. Once stable cool the burn under running water for at least {cooling} minutes.",
-        "ru": "При любом химическом или электрическом ожоге звоните в экстренную службу. Если обожжены лицо или глаза, пострадавшему лучше по возможности сидеть. Самому за руль ему нельзя: пусть отвезёт кто-то другой, или вызовите скорую. После отключения тока, когда станет безопасно, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, начните СЛР. Когда состояние стабильно, охлаждайте ожог проточной водой не менее {cooling} минут."
+        "en": "Electrical injury only. Never approach high voltage. Report it. Do not touch the person. Switch off household power only if safe. Call an ambulance for any burn, loss of consciousness even briefly, abnormal breathing or heartbeat or a fall from height. When safe check response and breathing. If unresponsive and not breathing normally start CPR now. Follow the dispatcher. Avoid moving someone after a fall unless safety, airway or CPR requires it. With power off, normal response and breathing, cool under cool running water for at least {cooling} minutes. Get medical assessment after every shock.",
+        "ru": "Только при электротравме. Не приближайтесь к высокому напряжению. Сообщите о нём. Не трогайте человека. Отключите бытовой ток, если безопасно. При любом ожоге, даже краткой потере сознания, нарушении дыхания или сердцебиения, падении с высоты вызовите скорую. Когда безопасно, проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начните СЛР. Слушайте оператора. После падения перемещайте человека только ради безопасности, проходимости дыхательных путей или СЛР. Когда ток отключён, реакция и дыхание нормальные, охлаждайте ожог прохладной проточной водой не меньше {cooling} минут. После любого удара током нужен осмотр врача."
       },
       "support": [
         {
@@ -302,8 +314,29 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I see a doctor?"
+        },
+        {
+          "source": "nidirect",
+          "passage": "Electrical burns"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
         }
-      ]
+      ],
+      "timer": "cooling"
     },
     {
       "text": {
