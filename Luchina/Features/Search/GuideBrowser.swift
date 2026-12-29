@@ -20,7 +20,8 @@ struct GuideBrowser: View {
         List {
             switch page {
             case .index:
-                collections(index, outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) })
+                collections(index, outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) },
+                            hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
             case .collection(.outdoors):
                 outdoorIndex(catalog)
             case let .outdoors(topic):
@@ -34,7 +35,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int, hasWeather: Bool) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -66,6 +67,7 @@ struct GuideBrowser: View {
                 .accessibilityIdentifier("browse.grouping")
             }
             Section {
+                if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : !index[$0].isEmpty }) { group in
                     let label = group.label(app)
                     let count = group == .outdoors ? outdoorCount : index[group].count
