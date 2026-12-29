@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -292,4 +291,3 @@ import Testing
         #expect(remaining == 0)
     }
 }
-#endif

@@ -72,7 +72,7 @@ class GuideSceneTests(unittest.TestCase):
         self.assertEqual(boards["hand"]["home-fire/2"]["scene"], "doorBackCheck")
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
         withdrawn = [name for (group, _, name), (_, state) in statuses.items()
-                     if group == "Debug" and state == "withdrawn"]
+                     if group == "Study" and state == "withdrawn"]
         # The road crash guide no longer tells the reader to switch off the engines.
         self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
         for group, count in (("pair", 59), ("body", 83), ("hand", 43)):
@@ -113,8 +113,8 @@ class GuideSceneTests(unittest.TestCase):
         self.assertEqual(verifier["WILDFIRE_MOVES"], moves)
         actual = verifier["coverage"](verifier["RESOURCES"])
         for scene, (number, guide, step) in moves.items():
-            old = ("Debug", "wildfire-near-home", scene)
-            new = ("Debug", guide, scene)
+            old = ("Study", "wildfire-near-home", scene)
+            new = ("Study", guide, scene)
             before, after = {old: (number, "available")}, {new: actual[new]}
             with self.subTest(scene=scene), contextlib.redirect_stdout(io.StringIO()) as output:
                 verifier["compare"](before, after)
@@ -123,8 +123,8 @@ class GuideSceneTests(unittest.TestCase):
                     {new: (step + 1, "available")},
                     {new: (step, "source changed")},
                     {new: (step, "missing step")},
-                    {("Debug", guide, "replacement"): (step, "available")},
-                    {("Debug", "other-guide", scene): (step, "available")},
+                    {("Study", guide, "replacement"): (step, "available")},
+                    {("Study", "other-guide", scene): (step, "available")},
                     {("Public", guide, scene): (step, "available")},
                     {},
                 ]:
@@ -210,8 +210,8 @@ class GuideSceneTests(unittest.TestCase):
         with mock.patch("sys.argv", ["verify-guide-scenes.py", "older-fall"]), contextlib.redirect_stdout(output):
             verifier["main"]()
         step = output.getvalue().split("7. ", 1)[1].split("\n8. ", 1)[0]
-        self.assertIn("Debug study: rollToSupport", step)
-        self.assertIn("Debug study: riseToSeat", step)
+        self.assertIn("gallery study: rollToSupport", step)
+        self.assertIn("gallery study: riseToSeat", step)
 
     def test_a_study_needs_an_exact_visual_step(self):
         for change, error in [
@@ -240,7 +240,7 @@ class GuideSceneTests(unittest.TestCase):
         boards, studies = verifier["read_people"]()
         guide = next(g["tick-bite"] for g in self.groups.values() if "tick-bite" in g)
         guide["steps"][2][2] = "Text first. Check the exact instruction."
-        with self.assertRaisesRegex(ValueError, "text steps cannot have a Debug study"):
+        with self.assertRaisesRegex(ValueError, "text steps cannot have a gallery study"):
             verifier["check_people"](self.groups, boards, studies)
 
     def test_each_movement_stays_with_its_source(self):

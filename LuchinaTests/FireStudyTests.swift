@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -101,4 +100,3 @@ import Testing
         }
     }
 }
-#endif

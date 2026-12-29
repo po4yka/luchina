@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -16,10 +15,10 @@ import Testing
             for i in 0 ... 50 {
                 let pose = scene.drawing(at: Float(i) / 50, alternate: other).parts
                 #expect(pose.first { $0.size == pelvis }?.center == origin)
-                let upper = pose.filter { $0.shape == .turned(.sleeve) && $0.size.x == 0.202 }
-                let forearm = pose.filter { $0.shape == .turned(.forearm) && $0.size.x == 0.145 }
-                #expect(upper.count == 2 && upper.allSatisfy { abs($0.size.y - 0.538) < 0.0001 })
-                #expect(forearm.count == 2 && forearm.allSatisfy { abs($0.size.y - 0.411) < 0.0001 })
+                let upper = pose.filter { $0.shape == .turned(.sleeve) && $0.size.x == AdultFigure.sleeve }
+                let forearm = pose.filter { $0.shape == .turned(.forearm) && $0.size.x == AdultFigure.forearmWidth }
+                #expect(upper.count == 2 && upper.allSatisfy { abs($0.size.y - AdultFigure.upperArm - 0.123) < 0.0001 })
+                #expect(forearm.count == 2 && forearm.allSatisfy { abs($0.size.y - AdultFigure.forearm - 0.041) < 0.0001 })
             }
         }
     }
@@ -115,4 +114,3 @@ import Testing
         #expect(try level(1, true) > level(1, false))
     }
 }
-#endif

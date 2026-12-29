@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -291,4 +290,3 @@ private extension SceneDrawing {
              [width * 0.589, width * 0.782, width * 0.137], .nail, rotation: pose)
     }
 }
-#endif

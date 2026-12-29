@@ -3,11 +3,10 @@ import XCTest
 @MainActor final class VisualizationFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String, large: Bool = false, review: Bool = false) {
+    private func launch(_ locale: String, large: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", "on"]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
-        if review { app.launchArguments.append("-showHiddenGuides") }
         app.launch()
     }
 
@@ -103,7 +102,7 @@ import XCTest
     }
 
     func testHandGripKeepsTheSelectedPose() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.handStudies")
@@ -123,7 +122,7 @@ import XCTest
     }
 
     func testQuickCloseLeavesTheDiscreetReviewAndItsList() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.protectionStudies")
@@ -196,7 +195,7 @@ import XCTest
     }
 
     func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.homeStudies")
@@ -229,7 +228,7 @@ import XCTest
     }
 
     private func checkSideView(group: String, scene: String, image: String) {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.\(group)")
@@ -248,7 +247,7 @@ import XCTest
     }
 
     func testInteractionComparisonKeepsTheCurrentPose() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.interactions")
@@ -269,7 +268,7 @@ import XCTest
     }
 
     func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.adultHeel")
@@ -286,7 +285,7 @@ import XCTest
     }
 
     func testMovementStudyOpensPausedAndCanBeReplayed() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.seatedCover")

@@ -225,7 +225,7 @@ struct KnowledgeView: View {
                 }
                 .accessibilityIdentifier("guide.fire-section")
             }
-            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
+            if session?.urgent == false {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")

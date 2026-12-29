@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -236,4 +235,3 @@ extension SceneDrawing {
         turned(collar, [0.421, 0.127, 0.366], .knuckle, .amber, rotation: subject.torso)
     }
 }
-#endif

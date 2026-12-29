@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -55,7 +54,7 @@ extension SceneDrawing {
             let pole = lean.act([side * (0.38 + 0.3 * arc), -0.82 * (1 - cover), -0.5 + 1.39 * cover])
             let lift = phase(cover, 0, 0.65)
             let fold = phase(cover, 0.63, 1)
-            let angle = 1.68 * lift + 2.48 * fold
+            let angle = 1.6 * lift + 2.36 * fold
             let direction = lean.act([-0.43 * fold * side, sin(angle), cos(angle)])
             let normal = lean.act([-side * lift, lift - 1, 0.62 * fold])
             studyArm(torso, side: side, wrist: wrist, pole: pole, direction: direction, normal: normal)
@@ -189,7 +188,7 @@ private extension SceneDrawing {
         turned(body.point(0, 0.037, 0), [0.524, 0.085, 0.365], .knuckle, .ink, rotation: body.frame)
         let depth = 0.419 + 0.079 * breath
         let center = body.point(0, 0.364 + 0.018 * breath, 0.022 * breath)
-        turned(center, [0.631 + 0.033 * breath, 0.773, depth], .jacket, body.shirt, rotation: body.frame)
+        turned(center, [AdultFigure.jacket + 0.033 * breath, 0.773, depth], .jacket, body.shirt, rotation: body.frame)
         let collar = body.point(0, 0.73 + 0.018 * breath, 0)
         turned(collar, [0.284, 0.067, 0.264], .knuckle, .fabric, rotation: body.frame)
         let lower = body.point(0, 0.285, 0.172 + 0.045 * breath)
@@ -204,21 +203,15 @@ private extension SceneDrawing {
     /// Solve the elbow from fixed segment lengths. The pole selects the side of the bend.
     mutating func studyArm(_ body: StudyTorso, side: Float, wrist: V3, pole: V3,
                            direction: V3, normal: V3, breath: Float = 0) {
-        let shoulder = body.shoulder(side, breath: breath)
-        let distance = simd_distance(wrist, shoulder)
-        let unit = (wrist - shoulder) / distance
-        let axis = simd_normalize(pole - unit * simd_dot(unit, pole))
-        let upper: Float = 0.415
-        let lower: Float = 0.37
-        let along = (upper * upper - lower * lower + distance * distance) / (2 * distance)
-        let elbow = shoulder + unit * along + axis * sqrt(max(0, upper * upper - along * along))
-        ball(shoulder, V3(repeating: 0.201), body.shirt)
-        limb(shoulder, elbow, width: 0.202, overlap: 0.136, profile: .sleeve, tint: body.shirt)
-        let sleeve = (shoulder - elbow) / upper
-        rod(elbow + sleeve * 0.022, elbow + sleeve * 0.073, radius: 0.082, .fabric)
-        rod(elbow + sleeve * 0.066, elbow + sleeve * 0.079, radius: 0.084, .sky)
-        ball(elbow, V3(repeating: 0.152), .skin)
-        limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
+        let shoulder = reachingShoulder(body.shoulder(side, breath: breath), wrist)
+        let elbow = recoveryElbow(shoulder, wrist, pole)
+        ball(shoulder, V3(repeating: 0.184), body.shirt)
+        limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.136, profile: .sleeve, tint: body.shirt)
+        let sleeve = (shoulder - elbow) / AdultFigure.upperArm
+        rod(elbow + sleeve * 0.022, elbow + sleeve * 0.073, radius: 0.074, .fabric)
+        rod(elbow + sleeve * 0.066, elbow + sleeve * 0.079, radius: 0.076, .sky)
+        ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
+        limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.041, profile: .forearm, tint: .skin)
         ball(wrist, V3(repeating: 0.085), .skin)
         let forward = simd_normalize(direction)
         let palm = simd_normalize(normal - forward * simd_dot(forward, normal))
@@ -268,4 +261,3 @@ private extension SceneDrawing {
         contact([foot.x, top, foot.z], width: 0.507, depth: 0.33, strength: 0.43 - (side + 1) * 0.135 * sideLoad)
     }
 }
-#endif
