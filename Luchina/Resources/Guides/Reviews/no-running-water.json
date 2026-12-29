@@ -1,5 +1,5 @@
 {
-  "content": "b742f5094e49ad71",
+  "content": "bb036701bf16d4be",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -569,6 +569,52 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d30d1c848eb8c1b1",
+      "findings": [
+        {
+          "text": "Step 2, high: Listing bottled water for formula without qualification risks unsafe preparation. Be Ready, Actions during a water outage, specifies still water, sodium ≤200 mg/L, sulphate ≤250 mg/L, boiling and cooling for no more than 30 minutes when bottled water is necessary.",
+          "resolution": "Step 2 no longer recommends bottled water to mix formula. It directs families to ready-to-feed liquid formula without added water (CDC, Transporting infant formula and supplies). UK mixing limits do not apply to this option."
+        },
+        {
+          "text": "Step 5, high: Safe isolation alone does not prevent scalding. Explicitly require shutting off power or gas and letting the water cool before draining (NJ, steps 2–4).",
+          "resolution": "Step 5 now requires shutting off the energy supply and cooling before drainage (New Jersey, steps 2–4)."
+        },
+        {
+          "text": "Step 9, high: The sewer backup warning covers only flushing. Stop using sinks, showers and laundry too, and contact the sewer service until the cause is identified (Sunnyvale, Have a Sewer Problem?).",
+          "resolution": "Step 9 now stops all drain use during a possible backup and calls for help from the sewer service (Sunnyvale, Have a Sewer Problem?)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0c238ca1c94dbf99",
+      "findings": [
+        {
+          "text": "Step 2, high: Both languages recommend formula for all babies, potentially prompting caregivers to interrupt breastfeeding. CDC Special Considerations, Evacuation considerations, recommends continuing breastfeeding and limits the ready-to-feed recommendation to formula-fed babies.",
+          "resolution": "Step 2 now continues breastfeeding and limits ready-to-feed formula to babies who take formula (CDC Special Considerations, Evacuation considerations and Transporting infant formula and supplies)."
+        },
+        {
+          "text": "Step 5, high: The instruction to switch off power precedes the linked guide’s gas-leak and standing-water precautions. Operating a switch could cause ignition or electrocution. CDC Reentering Your Flooded Home, When you first reenter your home, prohibits both actions under those conditions.",
+          "resolution": "Step 5 now warns against switches during suspected gas leaks or while standing in water before any isolation or draining instructions (CDC Reentering Your Flooded Home, first steps)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bb036701bf16d4be",
+      "findings": []
     }
   ],
   "decision": null

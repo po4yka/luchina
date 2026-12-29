@@ -1,5 +1,5 @@
 {
-  "content": "36fdb3db556561a4",
+  "content": "21c50373ce94091a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -742,6 +742,110 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "36fdb3db556561a4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b9c16855d8f7fdea",
+      "findings": [
+        {
+          "text": "Step 2, high: Testing alone omits disinfection of flooded wells. EPA Additional Water Guidance requires both disinfection and testing.",
+          "resolution": "Step 2 now requires disinfection and a satisfactory test after well flooding (EPA, Additional Water Guidance)."
+        },
+        {
+          "text": "Step 3, medium: Choosing the clearest source omits avoiding stagnant water and collection near campsites or grazing areas. NPS Step 1: Collect water from your source.",
+          "resolution": "Step 3 excludes stagnant water, campsites and grazing areas (NPS, Step 1)."
+        },
+        {
+          "text": "Step 4, high: Boiling sounds optional after filtration without explicitly requiring chemical disinfection if boiling is impossible. NPS Step 2 requires one of these treatments.",
+          "resolution": "Step 4 requires boiling or, when that is impossible, disinfection after filtration (NPS, Step 2)."
+        },
+        {
+          "text": "Step 10, high: Both text and speech omit colored water from the double-dose rule. Clear but colored water can receive too little bleach. CDC Bleach with a 5% to 9% concentration and EPA Disinfect water using household bleach.",
+          "resolution": "Step 10 includes coloured, cloudy and very cold water in both text and speech (CDC, Bleach with a 5% to 9% concentration). Step 1 still excludes chemical hazards."
+        },
+        {
+          "text": "Step 11, high: The 30-minute timer can expire before a longer label-required contact time. The generic 'Time is up' message does not distinguish this minimum from completion. CDC Steps for using bleach to disinfect water.",
+          "resolution": "Step 11 and its timerEnd message identify the timer as a minimum and require the full label time (CDC, Steps for using bleach)."
+        },
+        {
+          "text": "Step 12, high: No explicit instruction to discard water if chlorine odor is still absent after the repeat dose and 15-minute wait. Ready.gov Chlorination requires disposal and another source.",
+          "resolution": "Step 12 now discards water with no chlorine smell after the repeat and wait (Ready.gov, Chlorination)."
+        },
+        {
+          "text": "Step 12, medium: Russian text and speech omit the English restriction to the drop method, broadening eligibility for repeat dosing. EPA Disinfect water using household bleach and dosage table.",
+          "resolution": "Step 12 now specifies the drop method in both languages and speech, with the two concentrations in the EPA table."
+        },
+        {
+          "text": "Step 13, high: Tablets and drops follow bleach treatment without stating that they are alternatives, allowing sequential chemical dosing. EPA Other Disinfection Methods introduces alternatives when liquid bleach is unavailable.",
+          "resolution": "Step 13 presents drinking-water tablets or drops as alternatives and excludes combined chemical treatments (EPA, Other Disinfection Methods)."
+        },
+        {
+          "text": "Step 14, high: The generic parasite warning omits that iodine and chlorine tablets do not kill Cryptosporidium, while correctly used chlorine dioxide tablets do. CDC If Cryptosporidium is in your water.",
+          "resolution": "Step 14 distinguishes iodine and chlorine tablets from correctly used chlorine dioxide tablets against Cryptosporidium (CDC, If Cryptosporidium is in your water)."
+        },
+        {
+          "text": "Step 14, medium: 'Prolonged use' gives no actionable iodine duration limit. CDC Who should avoid water disinfected with iodine specifies no more than a few weeks at a time.",
+          "resolution": "Step 14 uses the CDC limit of a few weeks at a time (Who should avoid water disinfected with iodine)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5e9a37aa471fe301",
+      "findings": [
+        {
+          "text": "Step 2, high: Russian requires testing only if the well itself flooded. Users could drink from an untested well in a flooded area. CDC Reentering Your Flooded Home, 'Use safe water', requires testing before use throughout affected areas.",
+          "resolution": "Step 2 in both languages requires testing before use throughout a flood area (CDC, Use safe water). A flooded well also needs disinfection before the test (EPA, Additional Water Guidance)."
+        },
+        {
+          "text": "Step 3, high: English permits water from unspecified heaters while Step 2 excludes only heating pipes. Users could collect water from a central heating tank. CDC How to Find Clean Water, 'Inside the home', explicitly excludes heating system tanks.",
+          "resolution": "Steps 2 and 3 now exclude the entire heating system and limit the emergency tank source to water for hot taps (CDC, How to Find Clean Water, Inside the home)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e0340b66f3d56a29",
+      "findings": [
+        {
+          "text": "Step 3, high: The guide directs users to collect tank water without first requiring heater shutdown and cooling or linking to the heater guide. Opening a powered or hot tank risks damage or scalding (Washington DOH, Alternative sources inside your home; NJ, sections 2–3).",
+          "resolution": "Step 3 now links to heater-water before collection. It excludes heating systems and prohibits drainage until the tank is checked, power and gas are safely off and water has cooled completely (New Jersey, sections 1–4)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c9842a797c6a7b7",
+      "findings": [
+        {
+          "text": "Step 3, high: A clean container may have previously held toxic chemicals. CDC Safe Water Storage, 'Choosing a safe water storage container', prohibits reuse because chemicals can transfer into the water.",
+          "resolution": "Step 3 now requires a clean food-grade container that never held toxic chemicals (CDC Safe Water Storage, Choosing a safe water storage container)."
+        },
+        {
+          "text": "Step 14, high: The Cryptosporidium warning covers iodine tablets but omits iodine drops, allowing users to rely on ineffective treatment. CDC 'If Cryptosporidium is in your water' explicitly includes iodine itself.",
+          "resolution": "Step 14 explicitly includes iodine drops as well as tablets in the Cryptosporidium warning (CDC, If Cryptosporidium is in your water)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "21c50373ce94091a",
       "findings": []
     }
   ],

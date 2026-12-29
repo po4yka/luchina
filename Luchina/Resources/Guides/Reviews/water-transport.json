@@ -1,0 +1,31 @@
+{
+  "content": "6b41259902e23428",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fcbf95fca06d1646",
+      "findings": [
+        {
+          "text": "Step 4, high: The guide asks whether treatment is needed but never directs users to complete it before labeling or drinking the water. CDC Safe Water Storage requires treatment of untreated water before labeling.",
+          "resolution": "Step 4 requires treatment before drinking or applying a drinking-water label (CDC Safe Water Storage, Making water safe)."
+        },
+        {
+          "text": "Step 4, medium: EN specifies only a date, whereas RU also requires a drinking-water label. CDC Safe Water Storage requires both the drinking-water designation and treatment date to distinguish safe supplies.",
+          "resolution": "Step 4 now puts the drinking-water designation and date in both languages (CDC Safe Water Storage, Making water safe)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6b41259902e23428",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
