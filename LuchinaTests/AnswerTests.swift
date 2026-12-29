@@ -200,6 +200,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let subjects = SubjectCheck(english)
         for text in ["Two adults and one child, please", "She breathes well"] { #expect(subjects.isUrgent(text) && !subjects.namesDanger(text), "\(text)") }
         #expect(subjects.namesDanger("My son is drowning"))
+        let russian = SubjectCheck(russian)
+        for text in ["Дверь ночью запирается, возьмите ключ с собой.", "Можете сделать кофе с собой?"] { #expect(!russian.namesDanger(text), "\(text)") }
+        for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
     @Test func aReleaseShowsOnlyMeasuredLanguages() {
@@ -210,6 +213,14 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         // No language has reached the targets. `docs/ANSWERS.md` has the numbers.
         #expect(AnswerRelease.languages.isEmpty)
     }
+
+    /// Only the answers use the model, so a release must not offer a download of 2.48 GB without them.
+    @Test func aReleaseWithoutAnswersOffersNoModel() throws {
+        let model = try model().manifest, book = try book("en").manifest
+        #expect(!AnswerRelease.offers(model, .english, isDebug: false) && AnswerRelease.offers(book, .english, isDebug: false))
+        #expect(AnswerRelease.offers(model, .english, isDebug: true))
+    }
+
     @Test func theLinkIsOnlyInAnOpenAppWithoutDanger() {
         #expect(AnswerRelease.hasLink(.english, isUrgent: false, isDebug: true))
         for isUrgent in [true, nil] { #expect(!AnswerRelease.hasLink(.english, isUrgent: isUrgent, isDebug: true)) }
@@ -507,7 +518,7 @@ func independentQuestions(_ language: String) async throws {
 private final class SlowModel: AnswerModel {
     private let started: AsyncStream<Void>.Continuation
     init(_ started: AsyncStream<Void>.Continuation) { self.started = started }
-    func write(_: any ModelPrompt) async throws -> String {
+    func write(_: AnswerPrompt) async throws -> String {
         started.yield()
         try await Task.sleep(for: .seconds(60))
         return ""
@@ -584,7 +595,7 @@ private final class SlowModel: AnswerModel {
         final class Counted: AnswerModel {
             let end: @Sendable () -> Void
             init(_ end: @escaping @Sendable () -> Void) { self.end = end }
-            func write(_: any ModelPrompt) async throws -> String { "text" }
+            func write(_: AnswerPrompt) async throws -> String { "text" }
             func close() async { end() }
         }
         let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { _ in
@@ -624,7 +635,7 @@ private final class SlowModel: AnswerModel {
         defer { try? FileManager.default.removeItem(at: cache) }
         let model = try await GemmaModel(URL(filePath: path), cache: cache)
         // The test files of the library accept only short inputs. They have random weights, so their text ends only at the limit.
-        let prompt = TranslationPrompt(original: "Boil the water.", source: "en", target: "ka")
+        let prompt = AnswerPrompt(question: "What do I do with the water?", passages: ["Boil the water."])
         func run() async throws {
             do { print("LANGUAGE_MODEL text:", try await model.write(prompt)) } catch AnswerModelError.incomplete { print("LANGUAGE_MODEL incomplete") }
         }
@@ -656,7 +667,7 @@ private final class SlowModel: AnswerModel {
 private struct SystemModel: AnswerModel {
     func close() {}
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         try await LanguageModelSession(instructions: prompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
     }
 }
