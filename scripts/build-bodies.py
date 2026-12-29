@@ -218,6 +218,7 @@ class Body:
         self.arm = np.array([m.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")) for m in self.main])
         self.foot = np.array([m.startswith(("foot", "toe")) for m in self.main])
         self.flatten_chest()
+        self.soften_shoulders()
         self.normal = normals(self.points, self.tri)
         self.deltas, self.controls = {}, {}
 
@@ -241,6 +242,22 @@ class Body:
         for _ in range(10):
             x += 0.5 * amount[:, None] * (self.smooth(x) - x)
         self.points = x
+
+    def soften_shoulders(self):
+        """Spread the pull of the upper arm. The rig stops it abruptly at the neck, which tears the collar of a shirt."""
+        s, x = self.source, self.points
+        for side in "LR":
+            shoulder, girdle = self.at(f"upperarm01.{side}"), s.index[f"clavicle.{side}"]
+            arm = [i for i, n in enumerate(s.names) if n.startswith("upperarm") and n.endswith(side)]
+            # Near the neck, the skin follows the collarbone instead of the arm.
+            share = x[:, 0] / shoulder[0]
+            moved = s.weights[:, arm] * (1 - ramp(share, 0.45, 0.85))[:, None] * (share > 0)[:, None]
+            s.weights[:, arm] -= moved
+            s.weights[:, girdle] += moved.sum(1)
+            near = np.exp(-((np.linalg.norm(x - shoulder, axis=1) / (0.15 * self.scale)) ** 4))[:, None]
+            for _ in range(12):
+                s.weights += 0.6 * near * (self.smooth(s.weights) - s.weights)
+        s.weights /= s.weights.sum(1, keepdims=True)
 
     def middle_of_feet(self):
         s = self.source
@@ -641,11 +658,14 @@ def assemble(body):
     hidden = wardrobe.legs(0.03 * body.scale) | (body.points[:, 1] < wardrobe.ankle + 0.03 * body.scale) & ~body.arm
     hidden |= wardrobe.legs() & (body.points[:, 1] < wardrobe.ankle + 0.05 * body.scale)
     # The skin below the shirt has its own material. The app shows it only when it hides the shirt.
-    outside = body.points[body.smooth.grow(wardrobe.shirt_area()) & ~wardrobe.shirt_area()]
-    below = wardrobe.shirt_area()
-    # The collar is open, so more skin is visible there.
-    below[below] = [np.linalg.norm(outside - p, axis=1).min() > (0.06 if abs(p[0]) < 0.075 * body.scale else 0.035) * body.scale
-                    for p in body.points[below]]
+    area = wardrobe.shirt_area()
+    cloth = trim([f for f in s.faces if area[f].all()])
+    hem = body.points[np.unique(np.array(open_edges(cloth)))]
+    below = np.zeros(len(body.points), bool)
+    below[np.concatenate(cloth)] = True
+    # The collar is open, so more skin is visible there. Elsewhere, a wide strip would show through the folds.
+    strip = (0.06 - 0.045 * ramp(abs(body.points[:, 0]), 0.03 * body.scale, 0.07 * body.scale)) * body.scale
+    below[below] = [np.linalg.norm(hem - body.points[v], axis=1).min() > strip[v] for v in np.nonzero(below)[0]]
     for i, f in enumerate(s.faces):
         if labels[i] == "Skin" and below[f].all():
             labels[i] = "SkinUnderShirt"
