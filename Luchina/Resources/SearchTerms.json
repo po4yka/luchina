@@ -1113,7 +1113,10 @@
   },
   "es": {
    "names": "monóxido carbono",
-   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases"
+   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases",
+   "exact": [
+    "monoxido de carvono"
+   ]
   },
   "fr": {
    "names": "monoxyde carbone",
@@ -1132,7 +1135,11 @@
    "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny"
   },
   "ru": {
-   "names": "угарный угорел"
+   "names": "угарный угорел",
+   "exact": [
+    "угарный газ",
+    "ugarny gaz"
+   ]
   },
   "uk": {
    "names": "чадний чадом",
@@ -3262,31 +3269,65 @@
  },
  "gas-leak-outside": {
   "de": {
-   "names": "Gasgeruch Treppenhaus Straße"
+   "names": "TreppenhausGas GasimTreppenhaus",
+   "exact": [
+    "Gasgeruch Treppenhaus Straße"
+   ],
+   "terms": "Gasgeruch Treppenhaus Straße"
   },
   "en": {
-   "names": "gas stairwell street"
+   "names": "gasinstairwell gasinstreet",
+   "exact": [
+    "gas stairwell street"
+   ]
   },
   "es": {
-   "names": "gas escalera calle"
+   "names": "gasenescalera",
+   "exact": [
+    "gas escalera calle"
+   ],
+   "terms": "gas escalera calle"
   },
   "fr": {
-   "names": "gaz escalier rue"
+   "names": "ruegaz",
+   "exact": [
+    "gaz escalier rue"
+   ],
+   "terms": "gaz escalier rue"
   },
   "it": {
-   "names": "gas scale strada"
+   "names": "gasnellescale",
+   "exact": [
+    "gas scale strada"
+   ],
+   "terms": "gas scale strada"
   },
   "ka": {
-   "names": "გაზი სადარბაზო ქუჩა"
+   "names": "გაზისადარბაზოქუჩა",
+   "exact": [
+    "გაზი სადარბაზო ქუჩა"
+   ],
+   "terms": "გაზი სადარბაზო ქუჩა"
   },
   "pl": {
-   "names": "gaz klatka ulica"
+   "names": "klatceschodowejgaz",
+   "exact": [
+    "gaz klatka ulica"
+   ],
+   "terms": "gaz klatka ulica"
   },
   "ru": {
-   "names": "газ подъезд улица"
+   "names": "подъездегаз наулицегаз",
+   "exact": [
+    "газ подъезд улица"
+   ]
   },
   "uk": {
-   "names": "газ під’їзд вулиця"
+   "names": "навулицігаз",
+   "exact": [
+    "газ під’їзд вулиця"
+   ],
+   "terms": "газ під’їзд вулиця"
   }
  },
  "gas-smell": {
@@ -3318,10 +3359,10 @@
    "terms": "zapach gazu ulatnia się gaz wyciek gazu śmierdzi gazem ziemny wybuch zgniłe jaja"
   },
   "ru": {
-   "names": "газ запах пахнет утечка"
+   "names": "газ запах пахнет утечка утечкагаза"
   },
   "uk": {
-   "names": "газ запах пахне витік",
+   "names": "газ запах пахне витік витікгазу",
    "terms": "запах газу витік газу пахне газом шипить плита котел труба вибух"
   }
  },
@@ -6382,7 +6423,10 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал"
+   "names": "пожар отрезал",
+   "exact": [
+    "дом горит не выйти"
+   ]
   },
   "uk": {
    "names": "пожежа відрізала",
