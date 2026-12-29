@@ -23,7 +23,7 @@ class GuideSceneTests(unittest.TestCase):
         counts, families, waiting = self.check()
         if waiting:
             warnings.warn(f"{len(waiting)} guides need a new scene design: {', '.join(sorted(waiting))}")
-        files = (verifier["RESOURCES"] / "Guides").glob("*.json")
+        files = verifier["GUIDES"]["review_paths"](verifier["RESOURCES"]).values()
         steps = sum(len(verifier["load"](file)["steps"]) for file in files if file.stem not in waiting)
         self.assertEqual(sum(families.values()), steps)
         self.assertEqual(sum(counts[group, "active"] for group in self.groups),

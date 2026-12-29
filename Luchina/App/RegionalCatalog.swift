@@ -6,6 +6,16 @@ struct RegionalCatalog: Decodable {
     let checked: String
     let countries: [String: String]
     let profiles: [String: RegionalResources]
+    let nonVoice: [String: TextService]?
+
+    struct TextService: Decodable {
+        enum Kind: String, Decodable { case emergency, support }
+        let kind: Kind
+        let instructions: URL?
+        let source: URL
+        let checked: String
+        let text: [String: String]
+    }
 
     static let bundled: RegionalCatalog? = {
         guard let url = Bundle.main.url(forResource: "Regions", withExtension: "json"),
@@ -16,6 +26,12 @@ struct RegionalCatalog: Decodable {
     static func load(_ data: Data) throws -> Self {
         let catalog = try JSONDecoder().decode(Self.self, from: data)
         guard catalog.version == 1, !catalog.checked.isEmpty,
+              (catalog.nonVoice ?? [:]).allSatisfy({ code, service in
+                  code != "001" && catalog.countries[code] != nil && service.source.scheme == "https"
+                      && service.source.host != nil && !service.checked.isEmpty
+                      && (service.instructions.map { $0.scheme == "https" && $0.host == service.source.host } ?? true)
+                      && AppLanguage.guideLanguages.allSatisfy { service.text[$0.rawValue]?.trimmed.isEmpty == false }
+              }),
               catalog.countries["001"] == "world",
               catalog.profiles["world"]?.contacts.isEmpty == true,
               Set(catalog.countries.values) == Set(catalog.profiles.keys),

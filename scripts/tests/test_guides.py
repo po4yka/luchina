@@ -42,6 +42,25 @@ class GuideTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
 
+    def test_review_paths_do_not_replace_the_published_file(self):
+        for name, path in verifier["review_paths"](verifier["RESOURCES"]).items():
+            if path.parent == GUIDES:
+                continue
+            current = GUIDES / path.name
+            self.assertEqual(path.parent, GUIDES / "Proposals")
+            self.assertGreater(verifier["load"](path)["version"], verifier["load"](current)["version"])
+            review = verifier["load"](GUIDES / "Reviews" / path.name)
+            self.assertTrue(verifier["check_review"](review, verifier["load"](current), verifier["content"](current.read_bytes())))
+            self.assertIsNone(verifier["load"](path.parent / "Reviews" / path.name)["decision"])
+
+    def test_one_vendor_cannot_count_twice(self):
+        self.approve()
+        self.review["checks"] = [self.check("NVIDIA"), self.check("OpenAI")]
+        self.assertTrue(verifier["check_review"](self.review, self.guide, "code"))
+        self.review["checks"][1]["vendor"] = "NVIDIA"
+        with self.assertRaises(ValueError):
+            verifier["check_review"](self.review, self.guide, "code")
+
     def test_approval_is_a_data_change(self):
         self.assertFalse(verifier["check_review"](self.review, self.guide, "code"))
         self.approve()

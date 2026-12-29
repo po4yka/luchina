@@ -1,0 +1,179 @@
+{
+  "content": "8e7c70b72d2b3028",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "79f9d361da5feab5",
+      "findings": [
+        {
+          "text": "High | Step 1 (EN/RU) | The CPR instruction can be read as applying to anyone breathing abnormally, including a responsive person. Explicitly require both unresponsiveness and abnormal breathing before starting CPR.",
+          "resolution": "Step 1 now links CPR to both lack of response and abnormal breathing, including gasps alone, per RCUK."
+        },
+        {
+          "text": "High | Steps 1 and 4 (EN/RU) | Recovery-position guidance is deferred until screen 4 and limited to complete unresponsiveness. On screen 1, direct helpers to place a person with reduced responsiveness who is breathing normally on their side unless trauma is suspected. Continue monitoring breathing.",
+          "resolution": "Step 1 includes side positioning for a reduced response and normal breathing, the trauma exception and continued breathing checks."
+        },
+        {
+          "text": "High | Steps 2–4 (EN/RU) | Helpers must pass two more screens before being told to stay with the person, obtain medical help and monitor them despite possible rapid deterioration. Move these instructions to step 2 and include getting to a safe place with trusted help.",
+          "resolution": "Step 2 now includes trusted help, safety, staying with the person, calling for medical help and monitoring."
+        },
+        {
+          "text": "Medium | Step 3 (EN/RU) | Generic medical care and a separate card leave the specialist care route unclear. Direct users to a sexual assault referral centre or equivalent specialist service, with emergency or sexual health services as alternatives.",
+          "resolution": "Step 3 names specialist, emergency and sexual health services for possible assault, as NHS advises."
+        },
+        {
+          "text": "Medium | Step 7 (EN/RU) | The card also addresses helpers but omits the venue guide’s consent condition for collecting evidence. Tell helpers to obtain the affected person’s consent before collecting or handing over evidence.",
+          "resolution": "Step 7 requires consent before a helper collects or transfers evidence, in line with Southwark guidance."
+        },
+        {
+          "text": "Medium | Step 9 (EN/RU) | The discharge advice substitutes an emergency call for the hospital’s instruction to return to the emergency department and relies on the affected person to recognize deterioration. Tell the accompanying adult to watch for drowsiness or unusual behaviour and ensure prompt emergency reassessment. Retain immediate emergency calls for the danger signs in step 1.",
+          "resolution": "Step 9 gives the accompanying adult signs to watch for and specifies immediate emergency department reassessment and emergency calls for danger signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "97ce7c444a939ce7",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 4 (EN/RU): The instruction to tell emergency responders about suspected spiking appears three screens after the emergency call. Move it to step 1, as the venue guidance explicitly requires for an unconscious person.",
+          "resolution": "Step 1 now tells callers to mention suspected spiking immediately."
+        },
+        {
+          "text": "High — Step 1 (EN/RU): Slow breathing is listed as a reason to call, but the CPR instruction does not explicitly identify slow, laboured breathing or panting as abnormal. Clarify that these patterns in an unresponsive person require immediate CPR, even if breathing movements are visible.",
+          "resolution": "Step 1 explicitly names gasps, panting and slow laboured breathing as abnormal and requires unresponsiveness for CPR."
+        },
+        {
+          "text": "Medium — Steps 2 and 5 (EN/RU): The warning against leaving alone or with an unfamiliar or untrusted person appears after instructions to move to safety. Include it on step 2 because symptoms can worsen quickly and decision-making may already be impaired.",
+          "resolution": "Step 2 includes the warning about leaving alone or with an unfamiliar or untrusted person."
+        },
+        {
+          "text": "Medium — Step 9 (EN/RU): The instruction to return to the emergency department precedes an indirect reference to emergency signs on another screen. Repeat the emergency signs here and prioritize calling emergency services for those signs before advising a return to hospital.",
+          "resolution": "Step 9 prioritizes emergency calls and repeats key danger signs before other reassessment advice."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "97ce7c444a939ce7",
+      "findings": [
+        {
+          "text": "high Step 1. English says \"No response and no normal breathing, including gasps alone? Start CPR now\" while Russian says \"Нет реакции и нормального дыхания или есть только судорожные вздохи без реакции?\" which is logically equivalent but the English phrasing \"no normal breathing, including gasps alone\" could be misread as gasps count as normal breathing; source says abnormal breathing including agonal gasping means cardiac arrest. Clarify English: \"not breathing normally (only gasping or not breathing at all)\". Russian is acceptable but ensure \"судорожные вздохи\" are treated as abnormal, not normal.",
+          "resolution": "Step 1 separates the CPR condition from examples of abnormal breathing, including gasps."
+        },
+        {
+          "text": "high Step 1. Card instructs to turn a person with reduced response and normal breathing onto their side unless injury is suspected; source recovery position says do not move if trauma, but card does not emphasize spinal injury caution enough; moving an injured person could worsen injury. Add: do not move the person if you suspect spinal or serious injury unless they are in immediate danger; keep airway open and wait for emergency services.",
+          "resolution": "Step 1 excludes suspected injury from side positioning. Step 4 explains minimising neck movement with airway priority."
+        },
+        {
+          "text": "high Step 9. Card says some drugs leave the body in less than 12 hours and others stay longer, ask even later; source says police may take a sample up to 7 days after, but card omits the 7-day window, potentially discouraging late reporting/testing. Add: police may still take a sample up to 7 days after the incident, so ask even if more than 12 hours have passed.",
+          "resolution": "Step 8 already encourages late enquiries. The UK police sampling window is not a universal limit."
+        },
+        {
+          "text": "high Step 10. Card says stay with a responsible adult for at least 24 hours after discharge; source OUH says at least 24 hours, but card omits the source's additional advice to drink 1-2 litres water and take paracetamol for headache; omission is not hazardous but reduces self-care completeness. Add hydration and paracetamol advice from OUH self-care passage if space permits.",
+          "resolution": "No change. The Oxford discharge leaflet does not establish a universal hydration target or justify personal analgesic instructions."
+        },
+        {
+          "text": "medium Step 7. Card says ask about hepatitis B vaccine and tests for infections that can spread through blood; source OUH says PEP generally not advised for HIV from needle spiking, but card does not mention HIV PEP or low risk; omission could cause unnecessary alarm or missed PEP if indicated. Add: risk of HIV from needle spiking is very low and PEP is generally not advised, but seek medical advice; test later if needed.",
+          "resolution": "Step 6 explains the very low estimated risk from suspected needle spiking alone. A clinician must assess the individual exposure and any assault."
+        },
+        {
+          "text": "low Step 2. Card says stop drinking it, warn others, ask staff/trusted person to help get to safety; source Southwark says work with another staff member, don't be alone with them; card omits not being alone with the affected person, which could put helper at risk. Add: do not stay alone with the person; involve staff or another trusted person.",
+          "resolution": "Step 5 asks staff to involve another helper or trusted friend. Helpers should not leave the person unattended."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5bb3c2249f9c2389",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 4 (EN/RU). Step 1 tells helpers to avoid turning someone with suspected trauma but postpones the airway priority until step 4. State on the first screen that keeping the airway open takes priority over restricting neck movement.",
+          "resolution": "Step 1 now puts airway priority next to the trauma exception. Step 4 focuses on reporting symptoms and supporting the person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8e7c70b72d2b3028",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8e7c70b72d2b3028",
+      "findings": [
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to check breathing while calling. Add Russian equivalent of \"Check breathing.\" after \"Mention suspected spiking.\" in step 1.",
+          "resolution": "No change. Russian step 1 already calls for a breathing check immediately after reporting suspected spiking."
+        },
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to turn the person on their side when response is reduced and breathing is normal. Add Russian equivalent of \"Reduced response with normal breathing? Turn them on their side unless you suspect injury.\" after the CPR instruction in step 1.",
+          "resolution": "No change. Russian step 1 already includes the side position and trauma exception."
+        },
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to monitor breathing. Add Russian equivalent of \"Monitor breathing.\" after the recovery-position instruction in step 1.",
+          "resolution": "No change. Russian step 1 already instructs continued breathing checks."
+        },
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to follow the operator. Add Russian equivalent of \"Follow the operator.\" at the end of step 1.",
+          "resolution": "No change. Russian step 1 already directs the caller to listen to the operator."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 omits the English warning that the person can get worse quickly. Add Russian equivalent of \"They can get worse quickly.\" at the end of step 2.",
+          "resolution": "No change. Russian step 2 already warns of rapid deterioration."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 omits the English cross-reference to the card “Medical help in the first days”. Add Russian equivalent of \"See the card “Medical help in the first days”.\" at the end of step 3.",
+          "resolution": "No change. Russian step 3 already names the medical card."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 omits the English statement that this is not the person's fault. Add Russian equivalent of \"This is not their fault.\" at the end of step 4.",
+          "resolution": "No change. Russian step 4 already states that the person is not at fault."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice to ask staff to involve another helper or trusted friend. Add Russian equivalent of \"Ask staff to involve another helper or a trusted friend.\" at the start of step 5.",
+          "resolution": "No change. Russian step 5 already involves another helper or trusted person."
+        },
+        {
+          "text": "medium Step 6. Russian step 6 omits the English statement that HIV risk from needle spiking alone is thought to be very low. Add Russian equivalent of \"The risk of HIV from needle spiking alone is thought to be very low.\" after \"Get medical advice about a possible injection.\" in step 6.",
+          "resolution": "No change. Russian step 6 already states the estimated low HIV risk of needle spiking alone."
+        },
+        {
+          "text": "medium Step 7. Russian step 7 omits the English requirement for the person's consent before collecting or handing over evidence. Add Russian equivalent of \"Helpers need the person’s consent before collecting or handing over evidence.\" at the end of step 7.",
+          "resolution": "No change. Russian step 7 already requires consent to collect and hand over evidence."
+        },
+        {
+          "text": "medium Step 8. Russian step 8 omits the English statement that a hospital may not test for the substance. Add Russian equivalent of \"A hospital may not test for the substance.\" at the end of step 8.",
+          "resolution": "No change. Russian step 8 already warns that hospital testing may not occur."
+        },
+        {
+          "text": "high Step 9. Russian step 9 omits the English instruction to call emergency services now for no response, severe drowsiness, slow or irregular breathing or deterioration after discharge. Add Russian equivalent of \"Call emergency services now for no response, severe drowsiness, slow or irregular breathing or deterioration.\" after the monitoring instruction in step 9.",
+          "resolution": "No change. Russian step 9 already names all emergency warning signs and the immediate call."
+        },
+        {
+          "text": "medium Step 9. Russian step 9 omits the English instruction to return to the emergency department immediately for other drowsiness or behaviour changes. Add Russian equivalent of \"For other drowsiness or behaviour changes, return to the emergency department immediately.\" after the emergency instruction in step 9.",
+          "resolution": "No change. Russian step 9 already requires immediate emergency department return for other drowsiness or behaviour changes."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

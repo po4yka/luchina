@@ -122,7 +122,7 @@ struct GuideDocument: Decodable {
 struct GuideReview: Decodable {
     /// A fixed list. One vendor with two spellings must not count as two vendors.
     enum Vendor: String, Decodable {
-        case anthropic = "Anthropic", google = "Google", meta = "Meta", mistral = "Mistral AI", openAI = "OpenAI", xAI
+        case anthropic = "Anthropic", google = "Google", meta = "Meta", mistral = "Mistral AI", nvidia = "NVIDIA", openAI = "OpenAI", xAI
     }
 
     struct Check: Decodable {
@@ -183,7 +183,8 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
+        "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
+        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
         "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
@@ -208,7 +209,9 @@ struct GuideLibrary {
             let showHidden = false
             #endif
             #if DEBUG && targetEnvironment(simulator)
-            let files = filesForTests
+            let files = filesForTests(showHidden: showHidden)
+            #elseif DEBUG
+            let files = showHidden ? reviewFiles : bundledFiles
             #else
             let files = bundledFiles
             #endif
@@ -224,10 +227,20 @@ struct GuideLibrary {
 
     static var bundledFiles: [String: Data] { read("Guides") }
 
+    /// Proposed revisions never replace an approved guide in the public catalog.
+    /// The review session still applies withdrawals and the installed package rules.
+    static var reviewFiles: [String: Data] {
+        #if DEBUG
+        bundledFiles.merging(read("Guides/Proposals")) { _, revision in revision }
+        #else
+        bundledFiles
+        #endif
+    }
+
     #if DEBUG && targetEnvironment(simulator)
     /// The tests need a discreet guide that does not ship. `-discreetGuide burns` marks one bundled guide.
-    private static var filesForTests: [String: Data] {
-        var files = bundledFiles
+    private static func filesForTests(showHidden: Bool) -> [String: Data] {
+        var files = showHidden ? reviewFiles : bundledFiles
         if let id = UserDefaults.standard.string(forKey: "discreetGuide"), let data = files[id],
            var guide = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             guide["discreet"] = true

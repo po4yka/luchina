@@ -2017,7 +2017,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .listeningPause: app.text("The listener nods once. Silence brings no new question or closer approach.", table: "Visualizations")
         case .offerChoices: app.text("A question comes first. Childcare, a lift or company remain offers.", table: "Visualizations")
         case .supportRemains: app.text("Support remains possible whether the person stays or returns.", table: "Visualizations")
-        case .imageFingerprint: app.text("For adults, StopNCII shares only a fingerprint with participating services. The image stays on the device.", table: "Visualizations")
+        case .imageFingerprint: app.text("StopNCII requires you to be over 18 now and at least 18 in the image. Partners get a digital fingerprint. The image stays on the device.", table: "Visualizations")
         case .otherDevice: app.text("If someone can check the first phone, the help prompt appears only on the other phone.", table: "Visualizations")
         #endif
         }

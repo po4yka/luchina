@@ -1,0 +1,65 @@
+{
+  "content": "cc51fbb1fc13e41e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "78498578874208a6",
+      "findings": [
+        {
+          "text": "Medium — Step 5 (EN). ‘Avoid using alcohol or drugs’ can be understood to include prescribed medication for distress. The St George’s passage specifies non-prescription drugs. Restore that qualification to avoid discouraging prescribed treatment.",
+          "resolution": "Step 5 distinguishes non-prescription substances from prescribed treatment in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a588309882372650",
+      "findings": [
+        {
+          "text": "Moderate — Step 2 (EN): The immediate sexual-assault referral has no explicit recency condition, unlike the Russian version. This can direct survivors of remote assaults to emergency care solely because of the past assault. Say «After a recent sexual assault» and retain access to support regardless of elapsed time.",
+          "resolution": "Step 2 now explicitly says recent sexual assault in English. Step 6 retains access to support at any time."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a588309882372650",
+      "findings": [
+        {
+          "text": "medium Step 2. Russian step 2 omits the English cross-reference to the card “Medical help in the first days”. Add Russian equivalent of \"See the card “Medical help in the first days”.\" at the end of step 2.",
+          "resolution": "No change. Russian step 2 already names the medical card."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice to avoid using alcohol or non-prescription drugs to cope with distress. Add Russian equivalent of \"Avoid using alcohol or non-prescription drugs to cope with distress.\" at the end of step 5.",
+          "resolution": "No change. Russian step 5 already covers alcohol and substances taken without a prescription."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc51fbb1fc13e41e",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc51fbb1fc13e41e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

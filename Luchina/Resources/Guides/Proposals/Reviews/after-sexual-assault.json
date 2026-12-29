@@ -1,0 +1,142 @@
+{
+  "content": "8e8922894abf963d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4cf892b36e0cce69",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU): Helpers are told to call for an unresponsive person but not to assess breathing while waiting for the call to be answered. Add that assessment and immediate CPR for absent or abnormal breathing, including gasping, following dispatcher guidance.",
+          "resolution": "Step 1 adds breathing assessment during the call, gasps, immediate CPR for no response and abnormal breathing and operator support."
+        },
+        {
+          "text": "High — Steps 2–3 (EN/RU): Instructions to open other cards precede the general direction to seek immediate medical care. Put the immediate care instruction before optional navigation and explicitly say not to delay care to read another card.",
+          "resolution": "Step 2 routes to care first. Step 3 says not to delay care to read another card."
+        },
+        {
+          "text": "Medium — Scope and step 3 (EN/RU): The unconditional instruction to go to an emergency department now also covers assaults long ago without current urgent symptoms. Distinguish recent assault or urgent medical needs from historical assault, for which the NHS supports specialist care regardless of elapsed time.",
+          "resolution": "Step 2 distinguishes recent assault and urgent conditions from historical assault in step 3."
+        },
+        {
+          "text": "Medium — Steps 3 and 7 (EN/RU): The card says care is available while undecided about reporting but does not explicitly say that a forensic examination can also be arranged before deciding. State this alongside the forensic examination advice to avoid losing time-sensitive evidence.",
+          "resolution": "Step 7 explains that some centres can arrange a forensic exam before a police decision."
+        },
+        {
+          "text": "Medium — Step 6 (EN/RU): Choosing individual examination components is described, but the option to decline the entire examination is omitted. Explicitly state that the person can decline all or part of the examination.",
+          "resolution": "Step 6 explicitly covers declining all or part of the exam."
+        },
+        {
+          "text": "Medium — Step 8 (EN/RU): The follow-up advice omits the CDC recommendation for review in less than one week after initial testing in adolescents and adults. Include that interval with its applicable population and condition to reduce delays in discussing positive results and arranging treatment.",
+          "resolution": "Step 8 now requests prompt review. Use a clinician-specific plan rather than a US interval for selected patients on a global, all-ages guide."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4cf892b36e0cce69",
+      "findings": [
+        {
+          "text": "high Step 4. Card says start PEP ideally within 24 hours and no later than 72 hours after possible exposure; sources HIV.gov and WHO say PEP must be started within 72 hours, sooner better; card is consistent but does not mention the full 28-day course, which is essential for effectiveness. Add: take PEP every day for the full 28-day course as prescribed.",
+          "resolution": "Step 4 now says to take PEP daily for the entire prescribed course. The clinician sets its duration."
+        },
+        {
+          "text": "high Step 5. Card says some emergency contraceptive pills can be used within 120 hours after unprotected sex; source WHO says ideally as early as possible within 120 hours; card is consistent but does not emphasize that effectiveness decreases with time, which could delay use. Add: the sooner you take emergency contraception, the more effective it is.",
+          "resolution": "Step 5 explicitly links earlier pill use to greater effectiveness, as WHO advises."
+        },
+        {
+          "text": "medium Step 1. Card says call emergency number for immediate danger, heavy bleeding, trouble breathing or no response; source NHS says call 999 in an emergency; card does not specify number, which may delay help. Add local emergency number (e.g., UK 999).",
+          "resolution": "No fixed number. The region is independent of language and the app provides regional emergency contacts."
+        },
+        {
+          "text": "medium Step 3. Card says go now to sexual assault centre or emergency department; source NHS says SARCs offer medical, practical and emotional support; card is consistent but does not mention that forensic exams can be arranged even if not reporting to police, which could encourage evidence collection. Add: a forensic exam can be arranged even if you have not decided whether to report to police.",
+          "resolution": "Step 7 now covers access before a police decision where available."
+        },
+        {
+          "text": "medium Step 6. Card says ask what will stay private and when staff must share information; source NHS confidentiality says details kept confidential unless risk of serious harm or police investigation; card is consistent but does not explain limits of confidentiality, which could affect trust. Add: information may be shared if there is a risk of serious harm to you or others, or if linked to a police investigation.",
+          "resolution": "Step 6 mentions serious harm and investigations as possible limits without promising a universal legal rule."
+        },
+        {
+          "text": "low Step 7. Card says if you want evidence collected, ask for forensic exam as soon as possible; source NHS says the sooner the better, but if assault occurred more than 7 days ago it is still worth asking; card omits the 7-day note, which could discourage late evidence requests. Add: even if more than 7 days have passed, it is still worth asking for advice about a forensic exam.",
+          "resolution": "Step 7 encourages asking even after several days. The UK example does not set a global deadline."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "481f6d1f8196050f",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU). The breathing warning mentions gasps only. Slow, laboured breathing and panting can also indicate cardiac arrest in an unresponsive person. Name these patterns alongside gasping to prevent delayed CPR.",
+          "resolution": "Step 1 identifies gasps, panting and slow laboured breaths as abnormal. CPR requires both no response and no normal breathing."
+        },
+        {
+          "text": "Moderate — Steps 2 and 7 (EN/RU). The advice to avoid washing or changing clothes appears six screens after the initial emergency instructions. Move this time-sensitive precaution to step 2, retaining the instruction never to delay care.",
+          "resolution": "Step 2 now explains when to avoid washing or changing, with safety and no-delay conditions. Step 7 still encourages help after washing or changing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8e8922894abf963d",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8e8922894abf963d",
+      "findings": [
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to check breathing while calling, which is a safety-critical first-aid step. Add Russian wording equivalent to \"Check breathing as you call.\" before the CPR instruction.",
+          "resolution": "No change. Russian step 1 already instructs a breathing check during the call."
+        },
+        {
+          "text": "high Step 2. Russian step 2 omits the English warning \"Never delay care.\" Add Russian equivalent of \"Never delay care.\" at the end of step 2.",
+          "resolution": "No change. Russian step 2 already prioritizes care over preserving evidence."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 omits the English instruction not to delay care to read the neck-pressure and spiking cards. Add Russian equivalent of \"Do not delay care to read the card “Pressure on the neck” or the card “Something in a drink”.\" at the end of step 3.",
+          "resolution": "No change. Russian step 3 already states that reading either card must not delay care."
+        },
+        {
+          "text": "high Step 4. Russian step 4 omits the English instruction to take PEP daily for the full prescribed course. Add Russian equivalent of \"Take it daily for the full prescribed course.\" at the end of step 4.",
+          "resolution": "No change. Russian step 4 already requires daily use throughout the prescribed course."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice to ask which option is right for you. Add Russian equivalent of \"Ask which option is right for you.\" at the end of step 5.",
+          "resolution": "No change. Russian step 5 already asks which option is appropriate."
+        },
+        {
+          "text": "medium Step 6. Russian step 6 omits the English statement that staff may have to share information during an investigation. Add Russian equivalent of \"or during an investigation\" after \"serious harm\" in step 6.",
+          "resolution": "No change. Russian step 6 already includes disclosure during an investigation."
+        },
+        {
+          "text": "medium Step 7. Russian step 7 omits the English advice to ask even if the person has washed, changed or waited several days. Add Russian equivalent of \"Ask even if you have washed, changed or waited several days.\" at the end of step 7.",
+          "resolution": "No change. Russian step 7 already covers washing, changing clothes and delayed presentation."
+        },
+        {
+          "text": "medium Step 8. Russian step 8 omits the English instruction to ask whether more tests or vaccines are needed. Add Russian equivalent of \"Ask whether you need more tests or vaccines.\" after \"discuss results\" in step 8.",
+          "resolution": "No change. Russian step 8 already asks about repeat tests and vaccination."
+        },
+        {
+          "text": "medium Step 9. Russian step 9 omits the English instruction to ask before touching the person. Add Russian equivalent of \"Ask before touching the person.\" after \"Listen without asking for details.\" in step 9.",
+          "resolution": "No change. Russian step 9 already requests consent before touch."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

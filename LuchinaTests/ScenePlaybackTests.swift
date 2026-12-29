@@ -90,7 +90,7 @@ import UIKit
 
     // The app hides a study when its guide changes. The study returns after a new review renews its source.
     @Test func studiesRequireTheExactBundledSourceInTheReviewSession() throws {
-        let files = GuideLibrary.bundledFiles
+        let files = GuideLibrary.reviewFiles
         let list = GuideLibrary.bundledWithdrawals
         #expect(VisualScene.studies(in: GuideLibrary(files: files, withdrawals: list)).isEmpty)
         let review = GuideLibrary(files: files, withdrawals: list, showHidden: true)

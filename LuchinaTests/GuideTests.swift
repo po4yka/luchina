@@ -7,6 +7,37 @@ import Testing
 
 private let noWithdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
 
+#if DEBUG
+@Test func `pending revisions are separate from the approved catalog`() throws {
+    let active = GuideLibrary.bundledFiles
+    let preview = GuideLibrary.reviewFiles
+    let reviews = GuideLibrary.bundledReviews
+    let list = GuideLibrary.bundledWithdrawals
+    let proposed = preview.filter { active[$0.key] != $0.value }
+    let expected: Set<String> = ["violence-at-home-now", "danger-at-home", "abuse-warning-signs", "help-someone-abused",
+                                 "after-sexual-assault", "spiked-drink", "after-strangulation", "intimate-image-threats"]
+    #expect(Set(proposed.keys) == expected)
+    let publicLibrary = GuideLibrary(files: active, reviews: reviews, withdrawals: list)
+    let hidden = GuideLibrary(files: proposed, reviews: reviews, withdrawals: list)
+    #expect(hidden.guides.isEmpty)
+    for (id, data) in proposed {
+        let current = try #require(publicLibrary.guides.first { $0.id == id })
+        let guide = try GuideDocument.load(data, id: id)
+        #expect(guide.version > current.version && guide.discreet == true)
+        let url = try #require(Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "Guides/Proposals/Reviews"))
+        let review = try JSONDecoder().decode(GuideReview.self, from: Data(contentsOf: url))
+        #expect(review.content == GuideReview.content(data))
+        #expect(!review.approves(review.content))
+    }
+    let review = GuideLibrary(files: preview, withdrawals: list, showHidden: true)
+    let quantities = Dictionary(uniqueKeysWithValues: review.guides.map { ($0.id, $0.values.mapValues(\.amount)) })
+    #expect(quantities["after-sexual-assault"] == ["early": 24, "hiv": 72, "contraception": 120])
+    #expect(quantities["spiked-drink"] == ["watch": 24, "trace": 12])
+    #expect(quantities["intimate-image-threats"] == ["minor": 18])
+    #expect(quantities["after-strangulation"]?["drive"] == 24)
+}
+#endif
+
 private func object(_ id: String) throws -> [String: Any] {
     let data = try #require(GuideLibrary.bundledFiles[id])
     return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])

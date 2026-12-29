@@ -30,6 +30,25 @@ struct GuidePhrases: Decodable {
     static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
 
+    /// A complete phrase can describe an assault without any of the words in the title.
+    /// Do not use partial matches here. Additional words can describe a different emergency.
+    private static func key(_ text: String) -> String {
+        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    private static let violencePhrases: [String: String] = {
+        var result = [String: String]()
+        for language in bundled.values {
+            for (id, examples) in language where GuideTopics.membership[id]?.contains(.violence) == true {
+                for example in examples { result[key(example.text)] = id }
+            }
+        }
+        return result
+    }()
+
+    static func violenceGuide(_ text: String) -> String? { violencePhrases[key(text)] }
+
     /// Also has the guides that wait for a review, so that a similar guide does not take their place.
     fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
@@ -121,7 +140,12 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
-        let found = index.search(query: text)
+        var found = index.search(query: text)
+        if let id = GuidePhrases.violenceGuide(text) {
+            // Never replace a hidden card with an unrelated emergency such as CPR.
+            guard guides[id] != nil else { return [guides[SearchTerms.call]].compactMap { $0 } }
+            found.insert(id, at: 0)
+        }
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()

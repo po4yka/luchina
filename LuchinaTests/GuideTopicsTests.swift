@@ -4,6 +4,22 @@ import Testing
 import UIKit
 
 @Suite struct GuideTopicsTests {
+    @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        for language in AppLanguage.guideLanguages {
+            let catalog = Guide.catalog(AppLocale(language: language, region: "001"), library: library)
+            let topic = GuideTopics(catalog)[.violence]
+            #expect(Set(GuideTopics.routes.keys) == Set(topic.map(\.id)))
+            for guide in topic {
+                let ids = try #require(GuideTopics.routes[guide.id])
+                let links = GuideTopics.related(to: guide, step: 0, catalog: catalog)
+                #expect(Set(ids).isSubset(of: Set(links.map(\.id))))
+                #expect(links.allSatisfy { $0.discreet && $0.id != guide.id })
+                #expect(GuideTopics.related(to: guide, step: 0, catalog: [guide]).isEmpty)
+            }
+        }
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))
@@ -14,7 +30,15 @@ import UIKit
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 12)
+        #expect(topics.count == 13)
+        #expect(Set(index[.violence].map(\.id)) == [
+            "abuse-warning-signs", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+            "after-violence-support", "assault-medical-follow-up", "cannot-call-safely", "caregiver-abuse",
+            "child-discloses-abuse", "danger-at-home", "financial-abuse", "help-someone-abused",
+            "intimate-image-threats", "partner-stalking", "reproductive-coercion", "sexual-coercion",
+            "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
+        ])
+        #expect(index[.violence].allSatisfy(\.discreet))
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })

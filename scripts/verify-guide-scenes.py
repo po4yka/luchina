@@ -40,7 +40,7 @@ def coverage(resources, studies=None):
     GUIDES["check_withdrawals"](withdrawals)
     withdrawn = {(e["id"], version) for e in withdrawals["withdrawn"] for version in e["versions"]}
     guides = {}
-    for path in (resources / "Guides").glob("*.json"):
+    for path in GUIDES["review_paths"](resources).values():
         guide = load(path)
         require(guide["id"] == path.stem, f"{path.stem}: wrong guide ID")
         guides[path.stem] = (guide["version"], GUIDES["content"](path.read_bytes(), resources),
@@ -179,7 +179,7 @@ def check_people(groups, boards, studies):
 
 def check(groups, active):
     """Active sequences must match their guides. The last result names the other designs that need a new review, with the reason."""
-    sources = {p.stem: p for p in (RESOURCES / "Guides").glob("*.json")}
+    sources = GUIDES["review_paths"](RESOURCES)
     seen = set()
     waiting = {}
     counts = Counter()
@@ -242,7 +242,7 @@ def main():
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
             parser.error(f"{args.guide}: {waiting.get(args.guide, 'unknown guide')}")
-        steps = [step["text"]["en"] for step in load(RESOURCES / "Guides" / f"{args.guide}.json")["steps"]]
+        steps = [step["text"]["en"] for step in load(GUIDES["review_paths"](RESOURCES)[args.guide])["steps"]]
         for number, (family, action, test) in enumerate(group[args.guide]["steps"], 1):
             if args.guide in active:
                 state = active[args.guide]["steps"][number - 1]

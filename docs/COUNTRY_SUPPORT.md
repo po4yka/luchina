@@ -104,9 +104,23 @@ Belarus, Tajikistan and Turkmenistan have no line. Do not add these numbers with
 - **Turkmenistan, +993 12 229389** — [UK advice](https://www.gov.uk/guidance/turkmenistan-information-for-victims-of-rape-and-sexual-assault) lists it without hours. The only hours, Monday to Friday, are from a [UNFPA text of 2022](https://turkmenistan.unfpa.org/en/news/ngo-keyik-okara-bring-critical-relief-women-amid-domestic-violence).
 - **Azerbaijan, 860** — it needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022.
 
-A line names a guide only if a source confirms help in that case. Guides about kidnapping for ransom, a street attack, strangulation, a spiked drink or a safer meeting have no line.
+For violence guides, show the documented audience with each line. A domestic violence service applies when the event involves violence at home or in a relationship. A support line cannot replace medical care after neck pressure, blocked breathing, suspected spiking or sexual assault. The child guides use lines for children, families, domestic violence or violence in general. Never substitute a missing-child line. A country without an applicable line shows the absence of a verified service.
 
 To add a line, record it here and in `HELPLINES` in `scripts/verify-regions.py`.
+
+## Help without speaking
+
+The data in `Regions.json` use an exact country code, even for countries with a shared emergency profile. The app shows the text in the guide language, with a country label in the interface language. It does not send a message, open an app, request location or promise a response. The instructions are available offline. The services and source links can require connectivity. A region without a record shows that the app has no verified text service there.
+
+| Region | Type | Scope and source |
+| --- | --- | --- |
+| GE | Emergency | [112Georgia](https://112.gov.ge/?lang=en&page_id=22696) has Chat. GPS can send the location, including by SMS when mobile data runs out. SOS requires GPS and dispatches police. |
+| FR | Emergency | [Urgence 114 eligibility](https://info.urgence114.fr/faqia/) covers a real inability to speak safely. SMS is a last resort. The [instructions](https://info.urgence114.fr/mode-emploi/) specify the address and the retry after one minute without a reply. |
+| ES | Support | The [Ministry of Equality](https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/) offers the 016 online chat for women who face violence. Some phones omit a call to this line from their history. |
+| IT | Support | The [1522 app](https://www.1522.eu/per-te/app.html) has a chat for women who face violence or stalking. |
+| DE | Support | [Hilfetelefon Gewalt gegen Frauen](https://www.hilfetelefon.de/das-hilfetelefon/angebot-im-ueberblick/) offers online counselling. |
+
+On 2026-12-29, OpenAI gpt-6.3-astra and NVIDIA Nemotron 3.5 Super VL checked the five records in English and Russian against the source passages. After the first checks, the text gives the SMS location risk in Georgia, the address and retry procedure in France, and links to both French sources. The violence guides show only the conditional call-history warning. Quick close cannot erase external records. Both models checked the revised records. This was a model review. No one placed a call or sent a message.
 
 ## Review before distribution
 

@@ -30,6 +30,14 @@ The review record is a separate file with the same name in [Guides/Reviews](../L
 
 The guides `meeting-point` and `share-status` explain the app. Their bundled versions are exempt. A version from a package needs a review record. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
 
+### Review a revision while the approved version stays available
+
+Put a revision in `Guides/Proposals/<id>.json` and its separate record in `Guides/Proposals/Reviews/<id>.json`. Use the same ID and a higher version. Only do this for a guide that is still safe to show. If a guide must come out of use, follow [Withdraw a guide](#withdraw-a-guide). Do not use a proposal to defer a withdrawal.
+
+- The public catalog and the normal Debug catalog use the current approved guide. Debug with `-showHiddenGuides` reads the proposed revision instead. The usual version checks for installed packages and withdrawals still apply. A new guide without an earlier version stays in the main folder with a null decision.
+- Check the public references and the preview references separately. In the preview, verify that the new steps still match the study scenes. A study is available only for its exact guide version and code.
+- After the owner approves a revision, move its file into the main folder. Keep earlier checks in the record, append the new checks and record the exact decision. Remove the proposal and its review file. Check references again, including groups of cards that refer to each other. Never copy an approval from the earlier version.
+
 ## Add a guide
 
 1. Copy a similar file and set a new ID with lowercase letters and hyphens. Use version 1.
@@ -44,7 +52,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
+| `scope` | The people and conditions that the guide applies to. Discreet steps show the action first. Other guides show the scope above the first instruction and below later instructions. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
@@ -58,9 +66,11 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step. An ordinary guide that waits below a discreet guide also closes.
 - Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
 - The app asks before it reads a step aloud.
-- Each step tells that a call stays in the call history. The call needs no additional tap.
+- Each step warns about call history. Some devices can omit a call to a support line. The call needs no additional tap.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
+
+The violence collection and a nonempty search also offer Quick close. A related link uses the visible catalog and keeps the next guide discreet, even for first aid. The warning before online links covers call, message and browser history. The [country register](COUNTRY_SUPPORT.md#help-without-speaking) separates emergency text services from support.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 

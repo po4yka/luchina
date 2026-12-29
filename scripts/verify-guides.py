@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
-VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
          "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
@@ -185,12 +185,45 @@ def check_withdrawals(data):
         date.fromisoformat(entry["date"])
 
 
+def review_paths(resources):
+    """Use the same files as the Debug review session. Keep the public set separate."""
+    folder = resources / "Guides"
+    paths = {path.stem: path for path in folder.glob("*.json")}
+    paths.update({path.stem: path for path in (folder / "Proposals").glob("*.json")})
+    return paths
+
+
+def check_proposals(folder, guides, approved):
+    proposals = folder / "Proposals"
+    if not proposals.exists():
+        return
+    paths = {path.stem: path for path in proposals.glob("*.json")}
+    require({p.name for p in proposals.iterdir() if p.suffix != ".json"} == {"Reviews"}, "Unexpected file in Proposals")
+    require({p.name for p in (proposals / "Reviews").iterdir()} == {p.name for p in paths.values()},
+            "Proposals and their review records differ")
+    preview = guides.copy()
+    for name, path in paths.items():
+        require(name in approved and name not in APP_GUIDES, f"{name} has no approved version to replace")
+        guide = load(path)
+        check_guide(guide, name)
+        require(guide["version"] > guides[name]["version"], f"{name} needs a higher version")
+        require(guide["urgency"] == guides[name]["urgency"], f"{name} needs a review of the urgent search order")
+        code = content(path.read_bytes())
+        review = load(proposals / "Reviews" / path.name)
+        require(review["decision"] is None, f"{name} has a decision. Move the approved file or remove the proposal")
+        check_review(review, guide, code)
+        preview[name] = guide
+        print(f"{name} version {guide['version']}, content {code}: Debug proposal")
+    # The production references have already passed the approval check. All preview titles must also resolve.
+    check_references(preview, set())
+
+
 def main():
     withdrawals = load(RESOURCES / "GuideWithdrawals.json")
     check_withdrawals(withdrawals)
     folder = RESOURCES / "Guides"
     guides, approved = {}, set()
-    require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
+    require({path.name for path in folder.iterdir() if path.suffix != ".json"} <= {"Reviews", "Proposals"}, "Unexpected file in Guides")
     for path in sorted(folder.glob("*.json")):
         guide = load(path)
         check_guide(guide, path.stem)
@@ -208,6 +241,7 @@ def main():
         print(f"{name} version {guide['version']}, content {code}: {state}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
     check_references(guides, approved - withdrawn)
+    check_proposals(folder, guides, approved - withdrawn)
 
 
 if __name__ == "__main__":
