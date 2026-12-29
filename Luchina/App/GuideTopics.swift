@@ -127,6 +127,7 @@ struct GuideTopics {
         "avalanche": [.disasters, .wilderness],
         "battery-fire": [.utilities, .home, .work],
         "being-followed": [.safety, .street, .car, .myself],
+        "botulism": [.supplies, .infant, .adult, .child],
         "break-free": [.safety, .myself],
         "broken-bone": [.health, .hours, .adult, .child],
         "burns": [.health, .hours, .home, .child, .adult],
@@ -148,11 +149,13 @@ struct GuideTopics {
         "contact-plan": [.digital, .home, .school, .abroad, .noSignal],
         "cook-without-power": [.supplies, .extended, .home, .noPower],
         "cooking-fire": [.utilities, .home],
+        "cooking-temperatures": [.supplies, .home],
         "cpr-adult": [.health, .adult],
         "cpr-child": [.health, .child, .infant],
         "danger-at-home": [.safety, .home, .myself],
         "dehydration": [.health, .hours, .day, .adult, .child],
         "distress-signals": [.outdoors, .hours, .wilderness, .noSignal],
+        "dry-food": [.supplies, .home, .extended],
         "earthquake": [.disasters, .home, .street, .car, .work, .school],
         "earthquake-prepare": [.disasters, .home],
         "electric-shock": [.health, .home, .work],
@@ -165,8 +168,14 @@ struct GuideTopics {
         "fight-back": [.safety, .myself],
         "flood-at-home": [.disasters, .home],
         "flood-warning": [.disasters, .hours, .home],
+        "food-after-fire": [.supplies, .home, .recovery],
         "food-after-flood": [.supplies, .recovery, .home],
         "food-after-power-cut": [.supplies, .hours, .day, .home, .noPower],
+        "food-allergies": [.supplies, .home, .infant, .pregnancy, .older],
+        "food-dates": [.supplies, .home],
+        "food-hygiene": [.supplies, .home, .shelter],
+        "food-plan": [.supplies, .home, .extended, .noPower, .noWater],
+        "food-poisoning": [.supplies, .hours, .day, .child, .pregnancy, .older],
         "food-supply": [.supplies, .extended, .home],
         "forced-labour": [.safety, .hours, .work, .abroad, .myself, .noDocuments],
         "forced-marriage": [.safety, .hours, .abroad, .home, .myself],
@@ -190,7 +199,9 @@ struct GuideTopics {
         "intruder-at-home": [.safety, .home, .myself],
         "kidnap-prevention": [.safety, .street, .school, .abroad, .child, .myself],
         "kidnapped": [.safety, .abroad, .myself],
+        "kitchen-cleaning": [.supplies, .home, .recovery, .noWater],
         "landslide": [.disasters, .home, .street, .wilderness],
+        "leftovers": [.supplies, .home, .hours, .day],
         "light-and-heat-without-power": [.utilities, .hours, .extended, .home, .noPower, .noHeat],
         "lightning": [.disasters, .street, .wilderness, .water, .car],
         "lost-outdoors": [.outdoors, .hours, .wilderness, .myself, .noSignal],
@@ -231,10 +242,12 @@ struct GuideTopics {
         "stuck-in-lift": [.utilities, .hours, .home, .work, .myself],
         "sudden-confusion": [.health, .adult, .older],
         "tap-water-notice": [.supplies, .hours, .day, .home, .noWater],
+        "thawed-food": [.supplies, .hours, .day, .home, .noPower],
         "tick-bite": [.health, .hours, .wilderness],
         "toilet-without-water": [.supplies, .day, .extended, .home, .noWater],
         "trapped-by-fire": [.utilities, .home, .work, .myself],
         "trapped-under-rubble": [.civil, .myself, .noSignal],
+        "travel-food": [.supplies, .car, .transit, .shelter],
         "tsunami": [.disasters, .street, .water],
         "under-attack": [.safety, .street, .myself],
         "unexploded-device": [.civil, .street, .wilderness],
@@ -242,8 +255,36 @@ struct GuideTopics {
         "violence-at-home-now": [.safety, .home, .myself],
         "water-containers": [.supplies, .extended, .home],
         "water-supply": [.supplies, .extended, .home, .pregnancy, .noWater],
+        "wild-food": [.supplies, .wilderness, .child],
         "wildfire-near-home": [.disasters, .home, .car],
         "wildfire-smoke": [.disasters, .hours, .day, .home, .street, .pregnancy, .child, .older],
         "wood-stove": [.utilities, .extended, .home, .noHeat],
     ]
+}
+
+/// Filter the visible catalog so a hidden or withdrawn card cannot create a row or heading.
+enum FoodGuideSection: CaseIterable {
+    case illness, incident, storage, cooking, supply
+
+    var ids: Set<String> {
+        switch self {
+        case .illness: ["botulism", "wild-food", "food-poisoning"]
+        case .incident: ["food-after-flood", "food-after-fire", "unsafe-cans"]
+        case .storage: ["fridge-without-power", "food-after-power-cut", "thawed-food", "leftovers", "travel-food"]
+        case .cooking: ["cook-without-power", "cooking-temperatures", "food-hygiene", "kitchen-cleaning"]
+        case .supply: ["food-supply", "food-plan", "dry-food", "food-dates", "food-allergies"]
+        }
+    }
+
+    static let allIDs = Set(allCases.flatMap(\.ids))
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .illness: app.text("Illness after eating", table: "GuideBrowser")
+        case .incident: app.text("Check food after an incident", table: "GuideBrowser")
+        case .storage: app.text("Keep food safe", table: "GuideBrowser")
+        case .cooking: app.text("Prepare food safely", table: "GuideBrowser")
+        case .supply: app.text("Stock up on food", table: "GuideBrowser")
+        }
+    }
 }

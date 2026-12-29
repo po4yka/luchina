@@ -10,6 +10,8 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+The water and food collection has five [food sections](FOOD.md). It uses the interface language for the section names. It omits empty sections and keeps the other guides in urgency order.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -46,6 +48,8 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
+| `links` | Optional ordered list of other guide IDs for this step. Write the essential action in the step. A button opens a visible, non-discreet guide. Back returns to the original step. Check the approval of all targets before release. |
+| `category` | Optional label in both guide languages. The reader can select another step in the same uninterrupted group of labelled steps. Put required safety checks before the group. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |

@@ -1,0 +1,52 @@
+{
+  "content": "1e3fd4274004d8f6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fb9dec13cc525189",
+      "findings": [
+        {
+          "text": "Step 1 (NHS poison, HRSA plant): Put emergency calling first for suspected harmful ingestion, unconsciousness, seizures or breathing problems. The unconditional poison-centre instruction comes first and could delay emergency assistance.",
+          "resolution": "Reordered the call instructions. Emergency symptoms come first."
+        },
+        {
+          "text": "Scope and step 1 (HRSA plant): Include any wild berry ingestion, even one berry, regardless of whether the person believes they recognize it. Both languages currently restrict the berry warning to unknown berries.",
+          "resolution": "Included wild berries regardless of identification."
+        },
+        {
+          "text": "Step 3 (NHS poison): Packaging may be unavailable for foraged foods. Advise taking an available sample of the substance for identification when safe and feasible, without delaying emergency assistance.",
+          "resolution": "Retain an available sample only if safe and without delaying help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "137d8823c0a4c9e9",
+      "findings": [
+        {
+          "text": "Step 1 (NHS Poisoning, urgent advice). The immediate advice for people who feel well mentions only mushrooms and berries. Explicitly direct anyone who ate an unknown plant to seek urgent poison or medical advice even without symptoms.",
+          "resolution": "Urgent advice now covers an unknown plant even when the person feels well."
+        },
+        {
+          "text": "Scope and step 1, Russian (HRSA Plants). «Лесные ягоды» and «лесных грибов или ягод» can exclude wild species growing outside forests. Use «дикорастущие грибы и ягоды» consistently.",
+          "resolution": "Removed the habitat restriction in the scope and the first action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1e3fd4274004d8f6",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

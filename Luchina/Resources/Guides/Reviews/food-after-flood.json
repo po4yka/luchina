@@ -1,5 +1,5 @@
 {
-  "content": "e09a77697b11a445",
+  "content": "6bce19a1bd9c4560",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 3, both, low: The card uses the stricter rule for any rust or dent, which Ready.gov supports. FDA specifies extensive deep rust or damage severe enough to prevent normal stacking or opening, so the sources differ on this threshold. FDA: deep rust or a dent that stops stacking or opening. Ready.gov: do not eat from dented or corroded cans. The card keeps the stricter Ready.gov rule. The owner decides.",
-          "resolution": null
+          "resolution": "Reject damaged cans conservatively. Use FDA boiling for intact eligible packs only. No bleach ratio for packs. Kitchen surfaces use a separate CDC method."
         },
         {
           "text": "Step 4, both, 2 medium: Retort pouches and the commercial production condition were missing.",
@@ -139,7 +139,7 @@
         },
         {
           "text": "Step 3, both, low: The blanket rejection of rusty or dented cans follows Ready.gov, but FDA specifies extensive deep rust or dents severe enough to prevent normal stacking or opening. The card adopts the stricter of two differing source criteria without qualification. Same decision as before: the stricter Ready.gov rule for dented and rusty cans.",
-          "resolution": null
+          "resolution": "Reject damaged cans conservatively. Use FDA boiling for intact eligible packs only. No bleach ratio for packs. Kitchen surfaces use a separate CDC method."
         },
         {
           "text": "Step 4, 5, both, 2 high, 1 medium, 1 low: Pouches were not washed by name, retort pouch had no example, and immersion was not stated.",
@@ -330,7 +330,7 @@
         },
         {
           "text": "Step 9, both, high: FDA and CDC give different amounts of bleach The step gives no amount; the owner can select one.",
-          "resolution": null
+          "resolution": "Reject damaged cans conservatively. Use FDA boiling for intact eligible packs only. No bleach ratio for packs. Kitchen surfaces use a separate CDC method."
         },
         {
           "text": "Step 1, 2, 3, 4, 6, 7, 9, 10, 11, both, 8 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -379,6 +379,94 @@
           "resolution": "No change, the card already covers this. The card for feeding an infant starts with the advice to go on with breast milk."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b7bd889e394a1131",
+      "findings": [
+        {
+          "text": "Step 1, Russian. «Попали в еду» suggests contamination must penetrate the food. Use «соприкасались с едой» to match English. FDA (Keep Food Safe) requires discarding food even when floodwater contact is only possible.",
+          "resolution": "The Russian condition now applies to contact."
+        },
+        {
+          "text": "Steps 2 and 4. Explicitly exclude crimped, twist and flip-top closures, including on otherwise intact metal containers. FDA and CDC (flood guidance) classify these closures as unsuitable for recovery.",
+          "resolution": "Listed the excluded closure types."
+        },
+        {
+          "text": "Step 6, English. «Remove loose labels» can leave firmly attached but removable labels in place. FDA (package recovery, step 1) requires removing all removable labels because they can harbour dirt and bacteria.",
+          "resolution": "Remove all removable labels."
+        },
+        {
+          "text": "Steps 6 and 8, English. Specify the expiration date when recording and relabelling packages. FDA (package recovery) and CDC (cdc) require it. Russian already identifies the expiration date.",
+          "resolution": "Use the expiration date at both steps."
+        },
+        {
+          "text": "Step 10. CDC (baby) recommends bottled water for powdered or concentrated formula when tap water is unsafe and ready-to-feed formula is unavailable. Add this fallback and disposable cups when feeding equipment cannot be cleaned safely.",
+          "resolution": "Added safe bottled water if preparation is necessary. The infant guide has the full method."
+        },
+        {
+          "text": "Step 11. NHS (nhsbot) identifies drooping eyelids, difficulty speaking, paralysis and a limp or floppy child as emergency signs. Add these triggers so readers need not recognise botulism themselves.",
+          "resolution": "Added an emergency action first with neurological signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7787e396e9dcbf9b",
+      "findings": [
+        {
+          "text": "Step 1 (CDC, sym; NHS, nhsbot): Both languages restrict weakness to sudden onset. Botulism can cause progressive muscle weakness. Remove the sudden-onset requirement to avoid delaying emergency care.",
+          "resolution": "Removed the onset qualifier."
+        },
+        {
+          "text": "Step 11 (CDC, cdc): Explicitly discard flood-exposed bottle nipples and pacifiers. Calling for clean feeding equipment alone may imply these items can be safely sanitised, which CDC specifically rules out.",
+          "resolution": "Added a step to discard contaminated pacifiers and bottle nipples before feeding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7d882e99752d7b39",
+      "findings": [
+        {
+          "text": "Step 2 (FDA, Keep Food Safe; CDC, Steps to take after a flood): Both languages say to discard exposed food. Specify that possible contact alone warrants disposal, subject to the listed waterproof packaging exceptions.",
+          "resolution": "Made possible contact sufficient for disposal except for eligible sealed packs."
+        },
+        {
+          "text": "Step 6 (CDC, Clean and sanitize food-contact surfaces): Explicitly discard wooden cutting boards touched by floodwater. Readers could otherwise include them among utensils to sanitise and reuse, although sanitising cannot reliably remove flood contaminants.",
+          "resolution": "Added the wooden board exclusion before cleaning reusable utensils."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "957468dae50043b8",
+      "findings": [
+        {
+          "text": "Step 12 (Russian, CDC baby). «Для других смесей» could include ready-to-feed formula in larger containers, risking unsafe dilution. Specify powdered or concentrated formula that requires water, as the English version does.",
+          "resolution": "The water instruction explicitly applies only to powder or concentrate that needs dilution. Ready-to-feed formula is never diluted."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6bce19a1bd9c4560",
+      "findings": []
     }
   ],
   "decision": null

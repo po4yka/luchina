@@ -1,0 +1,64 @@
+{
+  "content": "8a00bb284c058946",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc59308dc675e69b",
+      "findings": [
+        {
+          "text": "Step 1. CDC (safe) requires handwashing during and after food preparation, including after handling raw flour and eggs. Add these occasions and specify that the 20-second timer covers scrubbing, as directed by FoodSafety.gov (four).",
+          "resolution": "Added handwashing during and after preparation, including eggs and flour."
+        },
+        {
+          "text": "Step 2. FoodSafety.gov (four) and CDC (safe) include raw eggs and all seafood in separation precautions. Add eggs and shellfish to both languages and explicitly separate them from other groceries.",
+          "resolution": "Added eggs and all seafood."
+        },
+        {
+          "text": "Step 3. FoodSafety.gov (four) also prohibits washing raw eggs and seafood. Add both, and expand English «chicken» to all poultry to match Russian and the source.",
+          "resolution": "Added eggs and seafood and aligned the poultry wording."
+        },
+        {
+          "text": "Step 3. FoodSafety.gov (four) specifies rinsing produce before peeling or cutting. Add this order to prevent transferring surface contamination into the flesh.",
+          "resolution": "Rinse produce before peeling or cutting."
+        },
+        {
+          "text": "Step 4. Separating raw from cooked food leaves raw salad produce eligible to share a board with raw meat. FoodSafety.gov (four) specifically separates produce and other foods eaten without cooking from raw meat, poultry and seafood.",
+          "resolution": "Separate equipment for raw animal products also protects salad."
+        },
+        {
+          "text": "Step 4, Russian. «Сок сырого мяса» narrows the English discard instruction to meat juices. Include raw poultry and seafood juices, consistent with the cross-contamination risks identified by CDC (safe).",
+          "resolution": "Both languages cover poultry and seafood juices."
+        },
+        {
+          "text": "Step 5. The blanket instruction to sanitise flooded boards overlooks wooden cutting boards. CDC (cdc, flood cleanup) says to discard them because sanitising cannot effectively remove flood contaminants.",
+          "resolution": "Discard flooded wooden boards before cleaning reusable items."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8c6fe844f0964238",
+      "findings": [
+        {
+          "text": "Step 2 (FoodSafety.gov, four): Both languages suggest repacking eggs in leakproof containers. Specify keeping eggs in their original carton in the main refrigerator compartment, separate from other foods.",
+          "resolution": "Keep eggs in the original carton in the main compartment. Separate packaging is for raw meat, poultry and seafood."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8a00bb284c058946",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

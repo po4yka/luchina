@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "id": "food-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "list.clipboard",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nj": {
+      "title": "Food and Water in an Emergency",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan/preparedness_foodwater.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "va": {
+      "title": "Nutrition Guide During a Disaster or Flu Pandemic (January 2024)",
+      "publisher": "US Department of Veterans Affairs",
+      "url": "https://www.nutrition.va.gov/docs/UpdatedPatientEd/NutritionGuideDuringADisasterOrFluPandemicJan2024.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "illinois": {
+      "title": "Food",
+      "publisher": "Ready Illinois",
+      "url": "https://ready.illinois.gov/plan/food.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "uk": {
+      "title": "Power cuts",
+      "publisher": "Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "cdc",
+      "quote": "4 hours in a refrigerator"
+    },
+    "weeks": {
+      "amount": 2,
+      "unit": "week",
+      "source": "nj",
+      "quote": "cut off your food supply for two weeks"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
+    }
+  },
+  "title": {
+    "en": "Meals without shops",
+    "ru": "Питание без магазинов"
+  },
+  "scope": {
+    "en": "Plan meals for the household during a long disruption.",
+    "ru": "Как составить меню при длительных перебоях."
+  },
+  "terms": {
+    "en": "emergency meals menu portions rations family plan shopping fuel ready to eat",
+    "ru": "меню рацион порции семья чем питаться без магазинов план питания паёк топливо"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "List everyone, including people who eat away from home on normal days. Write down allergies, special diets, baby food and pet needs.",
+        "ru": "Составьте список всех, включая тех, кто обычно ест вне дома. Отметьте аллергии, особые диеты, детское питание и корм для животных."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Emergency food supplies"
+        },
+        {
+          "source": "va",
+          "passage": "Food"
+        }
+      ],
+      "links": [
+        "food-allergies",
+        "infant-feeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "Write a menu for each day. For each meal, count the portions each person normally eats. Compare the total with the portions on hand in Supplies. Include varied sources of energy and protein.",
+        "ru": "Распишите меню по дням. На каждый приём пищи посчитайте привычные порции каждого человека. Сравните сумму с количеством порций в разделе запасов. Подберите разные источники энергии и белка."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Emergency food supplies"
+        },
+        {
+          "source": "va",
+          "passage": "Food"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For example, plan cereal and dried fruit for breakfast, ready-to-eat beans and unsalted crackers for lunch, canned fish and vegetables for dinner. Adjust portions and ingredients for each person.",
+        "ru": "Пример на день — сухой завтрак с сухофруктами, готовая фасоль с несолёными крекерами на обед, рыбные и овощные консервы на ужин. Подберите порции и состав для каждого."
+      },
+      "support": [
+        {
+          "source": "illinois",
+          "passage": "Suggested food supplies"
+        },
+        {
+          "source": "va",
+          "passage": "Food"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Mark meals that need safe water, fuel or cooling. If any is missing, choose small shelf-stable ready-to-eat packs that require no water.",
+        "ru": "Отметьте блюда, для которых нужны безопасная вода, топливо или холод. Если чего-то нет, берите небольшие упаковки готовой еды, которая не требует воды и холодильника."
+      },
+      "support": [
+        {
+          "source": "va",
+          "passage": "Food"
+        },
+        {
+          "source": "uk",
+          "passage": "Prepare for a power cut"
+        }
+      ],
+      "links": [
+        "cook-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "First use safe refrigerated perishables, then safe frozen food, then shelf-stable food in date order. Never try to rescue unsafe food by cooking.",
+        "ru": "Сначала используйте безопасную скоропортящуюся еду из холодильника, затем безопасные продукты из морозилки и после этого запасы с ближайшим сроком. Готовка не исправит порчу."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Rotate your supply"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "chart",
+          "passage": "Refrigerated food, cold target"
+        }
+      ],
+      "links": [
+        "food-dates"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} °C or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} °C or below. Never taste to check.",
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} °C или ниже. Не пробуйте для проверки."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Power outages, during and after"
+        },
+        {
+          "source": "chart",
+          "passage": "Refrigerated food"
+        }
+      ],
+      "links": [
+        "food-after-power-cut"
+      ],
+      "speech": {
+        "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} degrees Celsius or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} degrees Celsius or below. Never taste to check.",
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} градусов Цельсия или ниже. Не пробуйте для проверки."
+      }
+    },
+    {
+      "text": {
+        "en": "Subtract portions used and plan replacements. Build up familiar long-life foods as space and money permit. New Jersey suggests planning for {weeks} weeks at home. Adapt to local advice.",
+        "ru": "Вычитайте съеденные порции и планируйте пополнение. Постепенно запасайте привычные продукты длительного хранения с учётом места и бюджета. Ориентир штата Нью-Джерси для дома — {weeks} недели. Учитывайте местные рекомендации."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Emergency food supplies"
+        }
+      ]
+    }
+  ]
+}

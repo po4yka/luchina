@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "id": "thawed-food",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "snowflake",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
+    },
+    "veg": {
+      "amount": 6,
+      "unit": "hour",
+      "source": "chart",
+      "quote": "Discard after held above 40°F (4°C) for 6 hours"
+    }
+  },
+  "title": {
+    "en": "Can I refreeze thawed food?",
+    "ru": "Можно ли снова заморозить еду?"
+  },
+  "scope": {
+    "en": "For food in a freezer after a power cut. Separate rules apply to coolers and breast milk.",
+    "ru": "Для еды из морозилки после отключения света. Для сумок со льдом и грудного молока есть отдельные правила."
+  },
+  "terms": {
+    "en": "thawed meat defrosted frozen refreeze ice crystals freezer",
+    "ru": "разморозилось мясо оттаяло разморозка повторная заморозка кристаллы льда морозилка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Freezer only. Never taste food to check. Check each pack before it cools again. Discard food if it may have warmed and refrozen for an unknown time. Fresh crystals do not prove safe storage. Check breast milk separately.",
+        "ru": "Только для морозилки. Не пробуйте еду для проверки. Проверьте упаковки до повторного охлаждения. Если еда могла нагреться и снова замёрзнуть за неизвестное время, выбросьте её. Новые кристаллы не гарантируют безопасность. Грудное молоко проверьте отдельно."
+      },
+      "support": [
+        {
+          "source": "fda",
+          "passage": "Once Power is Restored"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        }
+      ],
+      "links": [
+        "infant-feeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard ice cream and frozen yoghurt even with crystals. Discard food with unusual colour, smell or texture and anything contaminated, including ready-to-eat food touched by raw juices.",
+        "ru": "Выбросьте мороженое и замороженный йогурт даже с кристаллами льда. Выбросьте всё с необычным цветом, запахом или консистенцией и загрязнённые продукты, в том числе готовую еду, на которую попал сок сырого мяса."
+      },
+      "support": [
+        {
+          "source": "chart",
+          "passage": "Frozen Food, Dairy"
+        },
+        {
+          "source": "four",
+          "passage": "Separate"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} °C or below, refreeze or cook it. Quality can suffer.",
+        "ru": "Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} °C или ниже. Качество может ухудшиться."
+      },
+      "support": [
+        {
+          "source": "chart",
+          "passage": "Frozen Food and Power Outages"
+        },
+        {
+          "source": "fda",
+          "passage": "Once Power is Restored"
+        }
+      ],
+      "links": [
+        "cooking-temperatures"
+      ],
+      "speech": {
+        "en": "For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} degrees Celsius or below, refreeze or cook it. Quality can suffer.",
+        "ru": "Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} градусах Цельсия или ниже. Качество может ухудшиться."
+      }
+    },
+    {
+      "text": {
+        "en": "If neither condition is met, discard thawed meat, poultry, seafood, eggs, milk, soft or shredded cheese, cream-filled pastries and prepared meals. Of the cheeses, only clean blocks of hard cheese can be refrozen in this case.",
+        "ru": "Если ни одно условие не выполнено, выбросьте оттаявшее мясо, птицу, рыбу и морепродукты, яйца, молоко, мягкий или тёртый сыр, выпечку с кремом и готовые блюда. Из сыров повторно заморозить можно чистый твёрдый сыр куском."
+      },
+      "support": [
+        {
+          "source": "chart",
+          "passage": "Frozen Food, Meat and other foods"
+        },
+        {
+          "source": "cdc",
+          "passage": "When in doubt, throw it out"
+        }
+      ],
+      "category": {
+        "en": "Meat, dairy and prepared meals",
+        "ru": "Мясо, молочные продукты и готовая еда"
+      }
+    },
+    {
+      "text": {
+        "en": "Plain frozen vegetables and vegetable juice only. If above {cold} °C for {veg} hours or more, or for an unknown time, discard. For a known shorter time, refreeze if uncontaminated.",
+        "ru": "Только замороженные овощи без добавок и овощной сок. Если они были теплее {cold} °C не менее {veg} часов или время неизвестно, выбросьте. Если точно меньше и загрязнения нет, заморозьте снова."
+      },
+      "support": [
+        {
+          "source": "chart",
+          "passage": "Frozen Food, Vegetables"
+        }
+      ],
+      "speech": {
+        "en": "Plain frozen vegetables and vegetable juice only. If above {cold} degrees Celsius for {veg} hours or more, or for an unknown time, discard. For a known shorter time, refreeze if uncontaminated.",
+        "ru": "Только замороженные овощи без добавок и овощной сок. Если они были теплее {cold} градусов Цельсия не менее {veg} часов или время неизвестно, выбросьте. Если точно меньше и загрязнения нет, заморозьте снова."
+      },
+      "category": {
+        "en": "Vegetables and vegetable juice",
+        "ru": "Овощи и овощной сок"
+      }
+    },
+    {
+      "text": {
+        "en": "Plain frozen fruit and fruit juice can be refrozen even after thawing if uncontaminated. Discard if mouldy, slimy, yeasty or in doubt. This exception does not cover mixed meals.",
+        "ru": "Чистые замороженные фрукты и фруктовый сок без добавок можно снова заморозить и после оттаивания. При плесени, слизи, дрожжевом запахе или сомнениях выбросьте. Для составных блюд исключение не действует."
+      },
+      "support": [
+        {
+          "source": "chart",
+          "passage": "Frozen Food, Fruits"
+        }
+      ],
+      "category": {
+        "en": "Fruit and fruit juice",
+        "ru": "Фрукты и фруктовый сок"
+      }
+    }
+  ]
+}

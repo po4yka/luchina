@@ -1,0 +1,55 @@
+{
+  "content": "1bae74504f4263aa",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "00622a609a0980e2",
+      "findings": [
+        {
+          "text": "Step 1 (NHS, Anaphylaxis). Both languages put the emergency call first and omit immediate adrenaline. For suspected anaphylaxis, use an available adrenaline auto-injector first, then call an ambulance and report suspected anaphylaxis.",
+          "resolution": "Restored the NHS order for adrenaline and the call."
+        },
+        {
+          "text": "Step 1 (NHS, Anaphylaxis). Expand emergency signs to include sudden mouth swelling, throat tightness, difficulty swallowing, rapid breathing, abnormal skin colour, sudden confusion or dizziness, unresponsiveness and a limp or unusually unresponsive child.",
+          "resolution": "Added mouth swelling, trouble swallowing, collapse and a limp child. The severe reaction guide has the extended list."
+        },
+        {
+          "text": "Step 1 (NHS, Anaphylaxis). Add positioning instructions. Lie down, raise shoulders or sit up slowly if breathing is difficult, and lie on the left side during pregnancy. Do not stand or walk, even after improvement.",
+          "resolution": "Added positioning, pregnancy and the warning against walking."
+        },
+        {
+          "text": "Step 1 (NHS, Anaphylaxis). Include the second adrenaline auto-injector instruction if symptoms have not improved after five minutes. Referring readers elsewhere leaves this time-critical action unstated.",
+          "resolution": "Added the sourced repeat interval without a dose."
+        },
+        {
+          "text": "Step 2 (FDA, allergen labels). Explain that a separate “Contains” statement may be absent and “May contain” warnings are voluntary. Read the entire ingredient list and reject products listing the person’s allergen.",
+          "resolution": "Read the full list even without a separate warning."
+        },
+        {
+          "text": "Step 3 (Food Standards Agency, Food preparation). Warn against shared cooking oil or liquid. Separate utensils and clean surfaces alone cannot prevent this route of allergen cross-contact.",
+          "resolution": "Do not reuse cooking oil or water."
+        },
+        {
+          "text": "Step 4 (CDC, risk). Specify children under five and adults aged 65 or older. Explicitly identify food poisoning as the increased risk to avoid implying greater susceptibility to allergic reactions.",
+          "resolution": "Added both CDC ages and identified the risk as food poisoning."
+        },
+        {
+          "text": "Step 4 (CDC, Safer Food Choices). Replace subjective cooking descriptions with observable checks. Cook eggs until whites and yolks are firm, verify meat temperatures with a thermometer, and cook fish to 145°F or until opaque and easily flaked.",
+          "resolution": "Added firm eggs, a thermometer and a link to food-specific cooking limits."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1bae74504f4263aa",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

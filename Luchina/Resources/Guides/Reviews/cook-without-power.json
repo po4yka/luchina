@@ -1,5 +1,5 @@
 {
-  "content": "0ea39e9b32b305b7",
+  "content": "956d04d5d99ef2c3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, medium: The card permits outdoor grill use, consistent with Ready.gov, but the Scottish passage says never to use outdoor cooking items such as barbecues during a power cut. The supplied sources conflict on this point. Scottish FRS, Cooking: never use outdoor cooking items like barbecues. Ready.gov Power Outages: grills and camp stoves outdoors, 20 feet from windows. The card keeps Ready.gov (NHS and Health Canada prohibit indoor use). The owner decides.",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 2, both, 2 low: The word grill and the Russian word for it were too narrow or too broad.",
@@ -175,7 +175,7 @@
         },
         {
           "text": "Step 3, both, medium: The Scottish passage says never to use outdoor cooking equipment such as barbecues during a power cut, although it separately discusses outdoor camping stoves. The card permits outdoor barbecue use without acknowledging this conflict with the other passages. Same decision as before: Scottish FRS against barbecues, Ready.gov allows them outdoors. The card keeps Ready.gov.",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 3, 4, 5, both, 5 medium, 5 low: Distance wording, monoxide wording, walls, inspection, children, pot size, sleeves, extinguisher and alarm advice.",
@@ -219,7 +219,7 @@
         },
         {
           "text": "Step 8, both, medium: The inclusive threshold of 4 °C or warmer for two hours or more is supported by Ready.gov's post-outage guidance, but the supplied sources disagree at the boundary. Ready.gov's Food passage says above 40 °F, the FoodSafety.gov tables say more than two hours, and the FDA gives a four-hour rule for refrigerated perishables above 40 °F after restoration. Same decision as before for the thresholds.",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 8, both, 1 medium, 2 low: Item exceptions and wording of the limit and of cooking.",
@@ -272,7 +272,7 @@
         },
         {
           "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. Ready.gov permits outdoor use, but the Scottish Fire and Rescue Service says never to use outdoor cooking items such as barbecues, without stating an outdoor exception for barbecues. Scottish FRS against barbecues and Ready.gov allows them outdoors (earlier decision).",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 3, ru, high: «Зажигайте только на улице» restricts where equipment is lit. It does not prohibit moving it indoors and operating it there after lighting, as the English version and the passages do.",
@@ -308,7 +308,7 @@
         },
         {
           "text": "Step 8, both, medium: The sources disagree at exactly 40 °F (4 °C). The card accepts that temperature indefinitely, consistent with some FDA guidance, but Ready.gov and the FoodSafety.gov charts include that temperature in their time-based discard thresholds. Sources differ at exactly the limit temperature (earlier decision).",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 9, both, 1 high, 1 low: Doneness temperature and the word other",
@@ -337,7 +337,7 @@
       "findings": [
         {
           "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. The card follows Ready.gov in permitting outdoor use, while the Scottish fire service says never to use outdoor cooking items such as barbecues and separately discusses outdoor camping stoves. The Scottish service excludes barbecues, Ready.gov permits them outdoors.",
-          "resolution": null
+          "resolution": "Follow the Scottish fire service restriction on barbecues. Keep only the conditional outdoor stove instruction. Remove fridge thresholds from this guide. The outage guides use a single 4 °C cold target."
         },
         {
           "text": "Step 5, both, high: The card does not explicitly say to stay beside the pan and watch the food continuously. Turning off a burner when leaving does not cover unattended cooking on a charcoal grill or inattention while remaining nearby.",
@@ -377,6 +377,141 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c8967107109c4ea8",
+      "findings": [
+        {
+          "text": "Step 1. CPSC (alarm) says not to search for the carbon monoxide source and to count everyone after calling emergency services. Add both actions without delaying evacuation.",
+          "resolution": "Added a head count and no search for the source."
+        },
+        {
+          "text": "Step 1. CPSC (alarm) prohibits restarting a faulty appliance until professionally serviced. Add this restriction so permission to reenter is not mistaken for permission to resume cooking.",
+          "resolution": "Added the restriction on restarting faulty equipment."
+        },
+        {
+          "text": "Step 2, Russian. «Не зажигайте горелку» prohibits lighting a burner indoors but does not explicitly prohibit using one already lit. Replace with «Никогда не используйте походную горелку» to match NHS (co).",
+          "resolution": "Changed the Russian instruction to prohibit use."
+        },
+        {
+          "text": "Step 3. «Check chilled food» gives no decision criteria. CDC (cdc) prohibits tasting and requires discarding refrigerated perishables after four hours without power or another cold source. State these limits before recommending cooking.",
+          "resolution": "Added the no-tasting instruction and CDC discard limit."
+        },
+        {
+          "text": "Step 3. Nevada emergency management (coldcan) specifically permits commercially canned food without heating. Explicitly restrict cold canned food advice to intact, commercially prepared, ready-to-eat products in both languages.",
+          "resolution": "Only intact commercial ready-to-eat packs qualify."
+        },
+        {
+          "text": "Step 4. FEMA (ready) requires camping stoves at least 20 feet (6.1 metres) from building openings. Replace «well away» and «вдали» with the measurable minimum.",
+          "resolution": "Added the FEMA minimum distance to openings in its original units."
+        },
+        {
+          "text": "Steps 3–7. Move safe-water and handwashing precautions before opening or preparing food. CDC (water) also requires safe water when microbial contamination is suspected, even without fuel, chemicals or radioactive substances.",
+          "resolution": "Moved water and handwashing ahead of handling food."
+        },
+        {
+          "text": "Step 7. FoodSafety.gov (four) specifies measuring the thickest part away from bone, fat and gristle. Replace the English «centre» and vague Russian «внутри» with this placement.",
+          "resolution": "Specified placement in the thickest part away from bone, fat and gristle."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "376375004a1b1dcf",
+      "findings": [
+        {
+          "text": "Step 3 (FoodSafety.gov, four): Both languages omit soap when instructing users to wash hands and utensils. Specify soap and safe water before handling food.",
+          "resolution": "Specified soap and safe water."
+        },
+        {
+          "text": "Step 4 (CDC, cdc): The four-hour refrigerator limit assumes closed doors. State this condition and clarify that extra cooling must maintain 40°F (4°C) or below. Simply adding ice does not guarantee safety.",
+          "resolution": "Added closed doors and the monitored temperature for extra cooling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e346532a69bbc309",
+      "findings": [
+        {
+          "text": "Step 8 (FoodSafety.gov, Safe Minimum Internal Temperature Chart): Both languages explain thermometer placement but omit the need to meet food-specific minimum temperatures and required resting times. Explicitly direct readers to check both in the linked guide.",
+          "resolution": "Specified food-specific minimum temperatures and required resting times alongside the thermometer position."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28d8cf218298234a",
+      "findings": [
+        {
+          "text": "Step 1 (Russian, NHS co). «Подозрение на отравление» narrows suspected exposure to suspected poisoning. Explicitly include suspected carbon monoxide exposure even without symptoms, so people evacuate before becoming ill.",
+          "resolution": "The alarm or possible exposure now triggers immediate evacuation even before symptoms in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9df8dace433d3798",
+      "findings": [
+        {
+          "text": "Step 1 (CPSC, alarm): Both languages permit restarting a faulty appliance after unspecified repair. Require servicing by a qualified technician before reuse to prevent renewed carbon monoxide exposure.",
+          "resolution": "Specified a qualified technician before the appliance can be restarted."
+        },
+        {
+          "text": "Step 8 (FoodSafety.gov, four): “Separate raw food” and “Отделите сырое” leave the separation target unclear. Specify keeping raw meat, poultry, seafood, eggs and their juices away from ready-to-eat foods and using separate utensils.",
+          "resolution": "Named raw meat, poultry, seafood, eggs and juices, ready-to-eat food and separate utensils."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2a66b5d8ceeef0a4",
+      "findings": [
+        {
+          "text": "Step 8 (FoodSafety.gov, four and cook): Russian omits the food thermometer and says to measure in a thick area rather than the thickest part. Specify «пищевым термометром в самой толстой части» to prevent misleading temperature readings.",
+          "resolution": "A separate step now specifies the food thermometer and thickest part in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "155ffc8d5fb3c345",
+      "findings": [
+        {
+          "text": "Steps 3 and 8 (FoodSafety.gov, four): Both languages mention washing hands before preparation but omit washing after handling raw meat, poultry, seafood or eggs. Add this action to prevent transferring germs to ready-to-eat food.",
+          "resolution": "Added handwashing with soap and safe water after handling raw foods in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "956d04d5d99ef2c3",
+      "findings": []
     }
   ],
   "decision": null

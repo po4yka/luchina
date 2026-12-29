@@ -541,6 +541,44 @@
    "terms": "іде за мною переслідування"
   }
  },
+ "botulism": {
+  "de": {
+   "aliases": "Doppelbilder nach Konserven|Verdacht auf Botulismus",
+   "names": "Botulismus"
+  },
+  "en": {
+   "aliases": "seeing double after eating home canned beans|double vision after canned food|suspected botulism|botulism symptoms|droopy eyelids after preserves",
+   "names": "botulism"
+  },
+  "es": {
+   "aliases": "visión doble después de conservas|sospecha de botulismo",
+   "names": "botulismo"
+  },
+  "fr": {
+   "aliases": "vision double après des conserves|suspicion de botulisme",
+   "names": "botulisme"
+  },
+  "it": {
+   "aliases": "vista doppia dopo le conserve|sospetto botulismo",
+   "names": "botulismo"
+  },
+  "ka": {
+   "aliases": "ორმაგად ვხედავ კონსერვის შემდეგ|ბოტულიზმის ეჭვი",
+   "names": "ბოტულიზმი"
+  },
+  "pl": {
+   "aliases": "jad kiełbasiany|podwójne widzenie po konserwach|podejrzenie botulizmu",
+   "names": "botulizm"
+  },
+  "ru": {
+   "aliases": "после домашних грибов двоится в глазах|двоится в глазах после консервов|ботулизма|симптомы ботулизма|двоение после грибов|подозрение на ботулизм",
+   "names": "ботулизм"
+  },
+  "uk": {
+   "aliases": "двоїться в очах після консервів|підозра на ботулізм",
+   "names": "ботулізм"
+  }
+ },
  "break-free": {
   "de": {
    "names": "Befreiungsgriff losreißen",
@@ -1284,24 +1322,39 @@
  },
  "cook-without-power": {
   "de": {
+   "names": "Kochen ohne Strom",
    "terms": "kochen ohne Strom Grill Gaskocher Campingkocher Stromausfall warme Mahlzeit"
   },
+  "en": {
+   "aliases": "cook without power",
+   "names": "cooking without power"
+  },
   "es": {
+   "names": "cocinar sin luz",
    "terms": "cocinar sin electricidad barbacoa hornillo camping apagón comida caliente"
   },
   "fr": {
+   "names": "cuisiner sans électricité",
    "terms": "cuisiner sans électricité barbecue réchaud camping coupure repas chaud"
   },
   "it": {
+   "names": "cucinare senza corrente",
    "terms": "cucinare senza corrente griglia fornello campeggio blackout pasto caldo"
   },
   "ka": {
+   "names": "მომზადება დენის გარეშე",
    "terms": "საჭმლის მომზადება უშუქოდ მაყალი გაზქურა საკემპინგო თბილი საჭმელი"
   },
   "pl": {
+   "names": "gotowanie bez prądu",
    "terms": "gotowanie bez prądu grill kuchenka turystyczna brak prądu ciepły posiłek"
   },
+  "ru": {
+   "aliases": "как готовить без электричества",
+   "names": "готовить без света"
+  },
   "uk": {
+   "names": "готувати без світла",
    "terms": "готувати без світла мангал пальник туристична плитка розігріти їжу"
   }
  },
@@ -1339,6 +1392,35 @@
   "uk": {
    "names": "кухня олія сковорода пожежа",
    "terms": "пожежа на кухні горить олія жир сковорода плита фритюр тостер мікрохвильовка"
+  }
+ },
+ "cooking-temperatures": {
+  "de": {
+   "names": "Kerntemperatur Fleisch"
+  },
+  "en": {
+   "names": "meat temperature"
+  },
+  "es": {
+   "names": "temperatura de cocción"
+  },
+  "fr": {
+   "names": "température de cuisson"
+  },
+  "it": {
+   "names": "temperatura di cottura"
+  },
+  "ka": {
+   "names": "ხორცის ტემპერატურა"
+  },
+  "pl": {
+   "names": "temperatura mięsa"
+  },
+  "ru": {
+   "names": "температура готовности мяса"
+  },
+  "uk": {
+   "names": "температура готовності м’яса"
   }
  },
  "cpr-adult": {
@@ -1523,6 +1605,44 @@
   "uk": {
    "names": "сигнал лиха",
    "terms": "сигнал лиха свисток ліхтарик дзеркало гелікоптер"
+  }
+ },
+ "dry-food": {
+  "de": {
+   "aliases": "Mehl",
+   "names": "Lebensmittelmotten"
+  },
+  "en": {
+   "aliases": "flour",
+   "names": "pantry pests"
+  },
+  "es": {
+   "aliases": "harina",
+   "names": "polillas de la despensa"
+  },
+  "fr": {
+   "aliases": "farine",
+   "names": "mites alimentaires"
+  },
+  "it": {
+   "aliases": "farina",
+   "names": "tarme alimentari"
+  },
+  "ka": {
+   "aliases": "ფქვილი",
+   "names": "მწერები ფქვილში"
+  },
+  "pl": {
+   "aliases": "mąka",
+   "names": "mole spożywcze"
+  },
+  "ru": {
+   "aliases": "мука",
+   "names": "жучки в крупе"
+  },
+  "uk": {
+   "aliases": "борошно",
+   "names": "жучки в крупі"
   }
  },
  "earthquake": {
@@ -1976,85 +2096,298 @@
    "terms": "попередження повінь вода піднімається мішки з піском"
   }
  },
- "food-after-flood": {
+ "food-after-fire": {
   "de": {
-   "terms": "Hochwasser Überschwemmung Lebensmittel Konserven verunreinigt wegwerfen Geschirr"
+   "names": "Essen nach Brand"
+  },
+  "en": {
+   "names": "food after fire"
   },
   "es": {
+   "names": "alimentos tras incendio"
+  },
+  "fr": {
+   "names": "aliments après incendie"
+  },
+  "it": {
+   "names": "cibo dopo incendio"
+  },
+  "ka": {
+   "names": "საკვები ხანძრის შემდეგ"
+  },
+  "pl": {
+   "names": "żywność po pożarze"
+  },
+  "ru": {
+   "names": "еда после пожара"
+  },
+  "uk": {
+   "names": "їжа після пожежі"
+  }
+ },
+ "food-after-flood": {
+  "de": {
+   "names": "Essen nach Hochwasser",
+   "terms": "Hochwasser Überschwemmung Lebensmittel Konserven verunreinigt wegwerfen Geschirr"
+  },
+  "en": {
+   "names": "food after flood"
+  },
+  "es": {
+   "names": "alimentos tras inundación",
    "terms": "inundación alimentos comida latas agua contaminada tirar vajilla"
   },
   "fr": {
+   "names": "aliments après inondation",
    "terms": "inondation aliments conserves eau contaminée jeter vaisselle"
   },
   "it": {
+   "names": "cibo dopo alluvione",
    "terms": "alluvione inondazione cibo alimenti lattine acqua contaminata buttare stoviglie"
   },
   "ka": {
+   "names": "საკვები წყალდიდობის შემდეგ",
    "terms": "წყალდიდობა საკვები კონსერვი დაბინძურებული წყალი გადაგდება ჭურჭელი"
   },
   "pl": {
+   "names": "żywność po powodzi",
    "terms": "powódź żywność jedzenie konserwy skażona woda wyrzucić naczynia"
   },
+  "ru": {
+   "names": "еда после наводнения"
+  },
   "uk": {
+   "names": "їжа після повені",
    "terms": "повінь паводок їжа консерви брудна вода викинути посуд"
   }
  },
  "food-after-power-cut": {
   "de": {
+   "names": "Essen nach Stromausfall",
    "terms": "Lebensmittel Kühlschrank Gefrierschrank Stromausfall verdorben aufgetaut wegwerfen einfrieren"
   },
+  "en": {
+   "aliases": "food after a power cut",
+   "names": "food after power outage"
+  },
   "es": {
+   "names": "comida después del apagón",
    "terms": "alimentos comida nevera congelador apagón estropeada descongelado tirar"
   },
   "fr": {
+   "names": "aliments après une coupure",
    "terms": "aliments nourriture réfrigérateur congélateur coupure avarié décongelé jeter recongeler"
   },
   "it": {
+   "names": "cibo dopo un blackout",
    "terms": "cibo alimenti frigorifero congelatore blackout avariato scongelato buttare"
   },
   "ka": {
+   "names": "საკვები დენის გათიშვის შემდეგ",
    "terms": "საკვები მაცივარი საყინულე გაფუჭდა გალღვა გადაგდება შუქის გათიშვა"
   },
   "pl": {
+   "names": "żywność po awarii prądu",
    "terms": "żywność jedzenie lodówka zamrażarka brak prądu zepsute rozmrożone wyrzucić"
   },
+  "ru": {
+   "aliases": "еда после отключения света",
+   "names": "еда после отключения электричества"
+  },
   "uk": {
+   "names": "їжа після відключення світла",
    "terms": "їжа продукти холодильник морозильник зіпсувалися розморозилося викинути відключення"
+  }
+ },
+ "food-allergies": {
+  "de": {
+   "names": "Allergene auf dem Etikett"
+  },
+  "en": {
+   "names": "allergen labels"
+  },
+  "es": {
+   "names": "etiquetado de alérgenos"
+  },
+  "fr": {
+   "names": "étiquetage des allergènes"
+  },
+  "it": {
+   "names": "allergeni in etichetta"
+  },
+  "ka": {
+   "names": "ალერგენები ეტიკეტზე"
+  },
+  "pl": {
+   "names": "alergeny na etykiecie"
+  },
+  "ru": {
+   "names": "аллергены в составе"
+  },
+  "uk": {
+   "names": "алергени у складі"
+  }
+ },
+ "food-dates": {
+  "de": {
+   "names": "Haltbarkeitsdatum"
+  },
+  "en": {
+   "names": "expiry date"
+  },
+  "es": {
+   "names": "fecha de caducidad"
+  },
+  "fr": {
+   "names": "date de péremption"
+  },
+  "it": {
+   "names": "data di scadenza"
+  },
+  "ka": {
+   "names": "ვარგისიანობის ვადა"
+  },
+  "pl": {
+   "names": "termin ważności"
+  },
+  "ru": {
+   "names": "срок годности"
+  },
+  "uk": {
+   "names": "термін придатності"
+  }
+ },
+ "food-hygiene": {
+  "de": {
+   "names": "roher Fleischsaft"
+  },
+  "en": {
+   "names": "raw meat juices"
+  },
+  "es": {
+   "names": "jugo de carne cruda"
+  },
+  "fr": {
+   "names": "jus de viande crue"
+  },
+  "it": {
+   "names": "succo di carne cruda"
+  },
+  "ka": {
+   "names": "უმი ხორცის წვენი"
+  },
+  "pl": {
+   "names": "sok z surowego mięsa"
+  },
+  "ru": {
+   "names": "сок сырого мяса"
+  },
+  "uk": {
+   "names": "сік сирого м’яса"
+  }
+ },
+ "food-plan": {
+  "de": {
+   "names": "Speiseplan für den Notfall"
+  },
+  "en": {
+   "names": "meal planning"
+  },
+  "es": {
+   "names": "menú de emergencia"
+  },
+  "fr": {
+   "names": "menus de secours"
+  },
+  "it": {
+   "names": "menu di emergenza"
+  },
+  "ka": {
+   "names": "კვების გეგმა"
+  },
+  "pl": {
+   "names": "jadłospis awaryjny"
+  },
+  "ru": {
+   "names": "меню без магазинов"
+  },
+  "uk": {
+   "names": "меню без магазинів"
+  }
+ },
+ "food-poisoning": {
+  "de": {
+   "names": "Lebensmittelvergiftung"
+  },
+  "en": {
+   "aliases": "sick after eating",
+   "names": "food poisoning"
+  },
+  "es": {
+   "names": "intoxicación alimentaria"
+  },
+  "fr": {
+   "names": "intoxication alimentaire"
+  },
+  "it": {
+   "names": "intossicazione alimentare"
+  },
+  "ka": {
+   "names": "საკვებით მოწამვლა"
+  },
+  "pl": {
+   "names": "zatrucie pokarmowe"
+  },
+  "ru": {
+   "aliases": "отравился едой",
+   "names": "пищевое отравление"
+  },
+  "uk": {
+   "names": "харчове отруєння"
   }
  },
  "food-supply": {
   "de": {
-   "names": "Lebensmittelvorrat Vorrat Lebensmittel",
+   "aliases": "Lebensmittel lagern",
+   "names": "Lebensmittelvorrat",
    "terms": "Lebensmittelvorrat Notvorrat Vorrat Konserven Lagerung Wasser"
   },
   "en": {
-   "names": "food supply"
+   "aliases": "food storage|how to store food|store food|how do i store food",
+   "names": "emergency food supply"
   },
   "es": {
-   "names": "provisiones alimentos comida",
+   "aliases": "conservar alimentos",
+   "names": "reserva de alimentos",
    "terms": "reserva de alimentos provisiones suministro latas almacenamiento emergencia"
   },
   "fr": {
-   "names": "provisions nourriture",
+   "aliases": "conservation des aliments",
+   "names": "réserve alimentaire",
    "terms": "réserve alimentaire provisions stock urgence conserves stockage"
   },
   "it": {
-   "names": "scorta cibo",
+   "aliases": "conservare il cibo",
+   "names": "scorte alimentari",
    "terms": "scorta alimentare provviste riserva cibo scatolame conservazione emergenza"
   },
   "ka": {
-   "names": "საკვები მარაგი",
+   "aliases": "საკვების შენახვა",
+   "names": "საკვების მარაგი",
    "terms": "საკვების მარაგი მარაგები კონსერვები შენახვა"
   },
   "pl": {
-   "names": "zapas żywność jedzenie",
+   "aliases": "przechowywanie żywności",
+   "names": "zapasy żywności",
    "terms": "zapas żywności zapasy konserwy przechowywanie awaryjny"
   },
   "ru": {
-   "names": "запас еда"
+   "aliases": "как хранить еду|хранение еды|запас продуктов|как хранить продукты|хранить еду|хранение продуктов",
+   "names": "запас еды"
   },
   "uk": {
-   "names": "запас їжа",
+   "aliases": "зберігання їжі",
+   "names": "запас їжі",
    "terms": "запас їжі запаси продукти консерви зберігання тривожна валіза"
   }
  },
@@ -2106,24 +2439,46 @@
  },
  "fridge-without-power": {
   "de": {
+   "aliases": "Stromausfall Kühlschrank",
+   "names": "Kühlschrank ohne Strom",
    "terms": "Kühlschrank Gefrierschrank ohne Strom Lebensmittel kalt Eis Kühlbox Stromausfall"
   },
+  "en": {
+   "aliases": "fridge no power|power cut fridge",
+   "names": "fridge without power"
+  },
   "es": {
+   "aliases": "frigorífico sin electricidad",
+   "names": "nevera sin luz",
    "terms": "nevera frigorífico congelador sin electricidad frío hielo apagón"
   },
   "fr": {
+   "aliases": "panne de frigo",
+   "names": "frigo sans électricité",
    "terms": "réfrigérateur frigo congélateur sans électricité froid glace glacière coupure"
   },
   "it": {
+   "aliases": "frigorifero senza elettricità",
+   "names": "frigo senza corrente",
    "terms": "frigorifero frigo congelatore senza corrente freddo ghiaccio borsa frigo blackout"
   },
   "ka": {
+   "aliases": "მაცივარი ელექტროენერგიის გარეშე",
+   "names": "მაცივარი დენის გარეშე",
    "terms": "მაცივარი საყინულე უშუქოდ ყინული სიცივე"
   },
   "pl": {
+   "aliases": "brak prądu w lodówce",
+   "names": "lodówka bez prądu",
    "terms": "lodówka zamrażarka bez prądu zimno lód torba termiczna brak prądu"
   },
+  "ru": {
+   "aliases": "холодильник без электричества|отключили холодильник",
+   "names": "холодильник без света"
+  },
   "uk": {
+   "aliases": "холодильник без електрики",
+   "names": "холодильник без світла",
    "terms": "холодильник морозильник без світла лід розморожується сумка"
   }
  },
@@ -2769,6 +3124,35 @@
    "terms": "викрадення заручник полон утримують"
   }
  },
+ "kitchen-cleaning": {
+  "de": {
+   "names": "Küche desinfizieren"
+  },
+  "en": {
+   "names": "disinfect kitchen"
+  },
+  "es": {
+   "names": "desinfectar la cocina"
+  },
+  "fr": {
+   "names": "désinfecter la cuisine"
+  },
+  "it": {
+   "names": "disinfettare la cucina"
+  },
+  "ka": {
+   "names": "სამზარეულოს დეზინფექცია"
+  },
+  "pl": {
+   "names": "dezynfekcja kuchni"
+  },
+  "ru": {
+   "names": "обеззаразить кухню"
+  },
+  "uk": {
+   "names": "дезінфекція кухні"
+  }
+ },
  "landslide": {
   "de": {
    "names": "Erdrutsch Mure Schlammlawine",
@@ -2803,6 +3187,44 @@
   "uk": {
    "names": "зсув сель",
    "terms": "зсув ґрунту сель грязь схил дощ каміння"
+  }
+ },
+ "leftovers": {
+  "de": {
+   "aliases": "gekochter Reis",
+   "names": "Reis aufwärmen"
+  },
+  "en": {
+   "aliases": "can i eat rice|leftovers|cooked rice|reheat rice|can you eat leftover rice",
+   "names": "reheating rice"
+  },
+  "es": {
+   "aliases": "arroz cocido",
+   "names": "recalentar arroz"
+  },
+  "fr": {
+   "aliases": "riz cuit",
+   "names": "réchauffer du riz"
+  },
+  "it": {
+   "aliases": "riso cotto",
+   "names": "riscaldare il riso"
+  },
+  "ka": {
+   "aliases": "მოხარშული ბრინჯი",
+   "names": "ბრინჯის გაცხელება"
+  },
+  "pl": {
+   "aliases": "ugotowany ryż",
+   "names": "odgrzewanie ryżu"
+  },
+  "ru": {
+   "aliases": "как хранить рис|вчерашний рис|как разогреть еду|варёный рис|можно ли есть вчерашний рис|оставшийся рис|готовый рис",
+   "names": "можно ли есть рис"
+  },
+  "uk": {
+   "aliases": "варений рис",
+   "names": "розігріти рис"
   }
  },
  "light-and-heat-without-power": {
@@ -3164,39 +3586,39 @@
  },
  "older-fall": {
   "de": {
-   "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch",
-   "names": "gestürzt gefallen hingefallen aufstehen heruntergefallen Treppe Leiter"
+   "names": "gestürzt gefallen hingefallen aufstehen heruntergefallen Treppe Leiter",
+   "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "terms": "grandma grandpa granny fell down",
-   "names": "fall fell fallen down stairs ladder"
+   "names": "fall fell fallen down stairs ladder",
+   "terms": "grandma grandpa granny fell down"
   },
   "es": {
-   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído",
-   "names": "cayó caído caída levantarse escaleras escalera"
+   "names": "cayó caído caída levantarse escaleras escalera",
+   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído"
   },
   "fr": {
-   "terms": "chute tombé personne âgée grand-mère grand-père se relever hanche sol tombée",
-   "names": "tombé tombée chute relever escaliers escalier échelle"
+   "names": "tombé tombée chute relever escaliers escalier échelle",
+   "terms": "chute tombé personne âgée grand-mère grand-père se relever hanche sol tombée"
   },
   "it": {
-   "terms": "caduta anziano caduto nonna nonno rialzarsi anca pavimento",
-   "names": "caduto caduta alzarsi rialzarsi scale scala"
+   "names": "caduto caduta alzarsi rialzarsi scale scala",
+   "terms": "caduta anziano caduto nonna nonno rialzarsi anca pavimento"
   },
   "ka": {
-   "terms": "დაეცა დაცემა ხანდაზმული მოხუცი ბებია ბაბუა ადგომა თეძო იატაკი წაიქცა",
-   "names": "დაეცა წაიქცა დგება ადგომა კიბიდან კიბე ჩამოვარდა"
+   "names": "დაეცა წაიქცა დგება ადგომა კიბიდან კიბე ჩამოვარდა",
+   "terms": "დაეცა დაცემა ხანდაზმული მოხუცი ბებია ბაბუა ადგომა თეძო იატაკი წაიქცა"
   },
   "pl": {
-   "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga",
-   "names": "upadł upadła przewrócił przewróciła wstać spadł spadła schodów schody"
+   "names": "upadł upadła przewrócił przewróciła wstać spadł spadła schodów schody",
+   "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga"
   },
   "ru": {
    "names": "упал упала встать лестницы лестница лестнице"
   },
   "uk": {
-   "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога",
-   "names": "впав впала встати сходів сходи"
+   "names": "впав впала встати сходів сходи",
+   "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога"
   }
  },
  "overloaded-networks": {
@@ -4440,6 +4862,44 @@
    "terms": "забруднена вода кип'ятити не пити не використовувати водопровід"
   }
  },
+ "thawed-food": {
+  "de": {
+   "aliases": "Fleisch aufgetaut",
+   "names": "aufgetautes Fleisch"
+  },
+  "en": {
+   "aliases": "defrosted meat|refreeze meat|defrosted chicken|meat thawed",
+   "names": "thawed meat"
+  },
+  "es": {
+   "aliases": "pollo descongelado",
+   "names": "carne descongelada"
+  },
+  "fr": {
+   "aliases": "poulet décongelé",
+   "names": "viande décongelée"
+  },
+  "it": {
+   "aliases": "pollo scongelato",
+   "names": "carne scongelata"
+  },
+  "ka": {
+   "aliases": "ხორცი გალღვა",
+   "names": "გალღობილი ხორცი"
+  },
+  "pl": {
+   "aliases": "rozmrożony kurczak",
+   "names": "rozmrożone mięso"
+  },
+  "ru": {
+   "aliases": "оттаяло мясо|разморозилась еда|повторная заморозка|разморозилась курица|мясо разморозилось|разморозившееся мясо|разморозился фарш",
+   "names": "разморозилось мясо"
+  },
+  "uk": {
+   "aliases": "розмерзлося м’ясо",
+   "names": "розморозилося м’ясо"
+  }
+ },
  "tick-bite": {
   "de": {
    "names": "Zecke Zeckenbiss",
@@ -4584,6 +5044,35 @@
    "terms": "під завалами засипало стукати сигнал рятувальники"
   }
  },
+ "travel-food": {
+  "de": {
+   "names": "Essen unterwegs"
+  },
+  "en": {
+   "names": "food in hot weather"
+  },
+  "es": {
+   "names": "comida de viaje"
+  },
+  "fr": {
+   "names": "nourriture en voyage"
+  },
+  "it": {
+   "names": "cibo in viaggio"
+  },
+  "ka": {
+   "names": "საკვები გზაში"
+  },
+  "pl": {
+   "names": "jedzenie w podróży"
+  },
+  "ru": {
+   "names": "еда в дороге"
+  },
+  "uk": {
+   "names": "їжа в дорозі"
+  }
+ },
  "tsunami": {
   "de": {
    "names": "Tsunami Flutwelle Meer zieht zurück",
@@ -4694,25 +5183,40 @@
  },
  "unsafe-cans": {
   "de": {
-   "terms": "Botulismus Konserven Dose aufgebläht Eingemachtes Pilze doppelt sehen"
+   "aliases": "Dose aufgebläht",
+   "names": "aufgeblähte Dose"
+  },
+  "en": {
+   "aliases": "bulging tin",
+   "names": "swollen can"
   },
   "es": {
-   "terms": "botulismo conservas lata hinchada tarros setas visión doble"
+   "aliases": "lata inflada",
+   "names": "lata hinchada"
   },
   "fr": {
-   "terms": "botulisme conserves boîte gonflée bocaux champignons vision double"
+   "aliases": "conserve gonflée",
+   "names": "boîte gonflée"
   },
   "it": {
-   "terms": "botulismo conserve lattina gonfia barattoli funghi vista doppia"
+   "aliases": "barattolo gonfio",
+   "names": "lattina gonfia"
   },
   "ka": {
-   "terms": "ბოტულიზმი კონსერვი ქილა გაბერილი სოკო ორმაგად ხედვა"
+   "aliases": "ქილა გაიბერა",
+   "names": "გაბერილი ქილა"
   },
   "pl": {
-   "terms": "botulizm jad kiełbasiany konserwy puszka wybrzuszona słoiki przetwory podwójne widzenie"
+   "aliases": "spuchnięta puszka",
+   "names": "wybrzuszona puszka"
+  },
+  "ru": {
+   "aliases": "банка вздулась",
+   "names": "вздулась банка"
   },
   "uk": {
-   "terms": "ботулізм консерви банка здулася закрутки гриби двоїться"
+   "aliases": "банка здулася",
+   "names": "здулася банка"
   }
  },
  "violence-at-home-now": {
@@ -4822,6 +5326,37 @@
   "uk": {
    "names": "запас води",
    "terms": "вода запас зберігати питна літри на людину пляшки"
+  }
+ },
+ "wild-food": {
+  "de": {
+   "names": "Giftpilze"
+  },
+  "en": {
+   "aliases": "ate wild mushrooms|ate unknown berries",
+   "names": "poisonous mushrooms"
+  },
+  "es": {
+   "names": "setas venenosas"
+  },
+  "fr": {
+   "names": "champignons toxiques"
+  },
+  "it": {
+   "names": "funghi velenosi"
+  },
+  "ka": {
+   "names": "შხამიანი სოკო"
+  },
+  "pl": {
+   "names": "trujące grzyby"
+  },
+  "ru": {
+   "aliases": "отравился грибами|съел неизвестную ягоду",
+   "names": "ядовитые грибы"
+  },
+  "uk": {
+   "names": "отруйні гриби"
   }
  },
  "wildfire-near-home": {

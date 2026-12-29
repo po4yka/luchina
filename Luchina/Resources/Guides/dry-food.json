@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "id": "dry-food",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "shippingbox",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dry": {
+      "title": "How do I store dry goods?",
+      "publisher": "USDA",
+      "url": "https://ask.fsis.usda.gov/article/How-do-I-store-dry-goods",
+      "region": "US",
+      "published": "2024-10-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "pests": {
+      "title": "Bulletin on Pantry Pests",
+      "publisher": "LA County Public Health",
+      "url": "https://publichealth.lacounty.gov/eh/docs/safety/controlling-stored-product-pests.pdf#page=3",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "rodents": {
+      "title": "How to Handle Food Products that Have Been Exposed to Filth",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/how-handle-food-products-have-been-exposed-filth",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dry food and pantry pests",
+    "ru": "Крупы, мука и вредители"
+  },
+  "scope": {
+    "en": "For dry rice, cereals, flour and pasta.",
+    "ru": "Как защитить сухие продукты от сырости и вредителей."
+  },
+  "terms": {
+    "en": "dry goods rice flour pasta pantry beetles moths insects rodents damp mould",
+    "ru": "крупы мука макароны рис жучки моль вредители мыши грызуны сырость плесень"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Inspect seams and bags for holes, dampness, mould, webbing and insects. Do not put suspect packs with clean supplies.",
+        "ru": "Проверьте швы и пакеты. Ищите дырки, следы сырости, плесень, паутинки и насекомых. Держите сомнительные упаковки отдельно."
+      },
+      "support": [
+        {
+          "source": "dry",
+          "passage": "How do I store dry goods?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Store in a cool dry place in tightly closed food containers. Keep the product name, ingredients, instructions and date. Clean containers before refilling. Do not mix batches.",
+        "ru": "Храните в сухом прохладном месте в плотно закрытых пищевых ёмкостях. Сохраните название, состав, инструкцию и дату. Вымойте и высушите тару перед заполнением. Не смешивайте партии."
+      },
+      "support": [
+        {
+          "source": "dry",
+          "passage": "How do I store dry goods?"
+        },
+        {
+          "source": "pests",
+          "passage": "Prevention"
+        }
+      ],
+      "links": [
+        "food-dates"
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard mouldy, wet or infested food. Check all stored food, including pet food. Remove the source of the infestation before restocking. Clean shelves, corners and crevices.",
+        "ru": "Выбросьте заплесневелые, отсыревшие и заражённые вредителями продукты. Проверьте все запасы, в том числе корм. Устраните источник заражения до пополнения запасов. Очистите полки, углы и щели."
+      },
+      "support": [
+        {
+          "source": "pests",
+          "passage": "Finding and removing infested products"
+        },
+        {
+          "source": "dry",
+          "passage": "Moisture and insects"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After rodent exposure check recalls and follow the notice first. Do not taste the food. Discard food in paper or plastic exposed to rodents, their urine or droppings. Put all discarded food out of reach of people and animals in a secure bin.",
+        "ru": "После контакта с грызунами проверьте, не отозвана ли партия, и выполните указания из уведомления. Не пробуйте еду. Если до бумажной или пластиковой упаковки добрались грызуны или на неё попал их помёт или моча, выбросьте продукт. Все отходы держите в закрытом баке вне доступа людей и животных."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Discard exposed foods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After rodent exposure discard dented, swollen, rusty, damaged or unsealed packs. Only intact metal cans and sealed glass jars can be kept after the full authority cleaning and sanitising procedure. Otherwise discard.",
+        "ru": "После контакта с грызунами выбросьте мятые, вздутые, ржавые, повреждённые или негерметичные упаковки. Целые закрытые металлические и стеклянные банки оставляйте лишь после полной очистки и обеззараживания по правилам санитарной службы. Иначе выбросьте."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Inspect cans and glass containers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While the containers are being sanitised, clean and disinfect all work surfaces and sinks used for them. Clean and disinfect the storage area before restocking. Wash hands after handling exposed products and after cleanup.",
+        "ru": "Пока банки обеззараживаются, очистите и обеззаразьте рабочие поверхности и раковины, где их мыли. До пополнения запаса очистите и обеззаразьте место хранения. Мойте руки после работы с загрязнёнными упаковками и после уборки."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Handwashing and cleaning the storage area"
+        }
+      ]
+    }
+  ]
+}

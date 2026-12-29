@@ -1,5 +1,5 @@
 {
-  "content": "86b63b4ab00b73ff",
+  "content": "d0ef1c81cb81e676",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily figure follows the UK guidance, but the US source recommends one gallon per person per day for drinking and sanitation. The card does not acknowledge the different recommendations or explain whether the stated supply covers sanitation. Be Ready: 3 litres per person per day of bottled water. Ready.gov kit: one gallon per person per day for drinking and sanitation. The card keeps 3 litres. The owner decides.",
-          "resolution": null
+          "resolution": "The UK figure now covers drinking only. The card calls for extra water for hygiene and cooking and follows the stricter damaged-can rule in the Jefferson County guidance."
         },
         {
           "text": "Step 4, both, low: The card makes 3 litres a daily minimum. The UK passage specifies 3 litres per person per day and explicitly applies 'at least' to the number of days.",
@@ -75,7 +75,7 @@
         },
         {
           "text": "Step 4, 8, both, 1 medium, 1 low: Water quantity and the limit for dented cans differ between sources. Same decisions as before: 3 litres (Be Ready) and the stricter can rule (Ready.gov).",
-          "resolution": null
+          "resolution": "The UK figure now covers drinking only. The card calls for extra water for hygiene and cooking and follows the stricter damaged-can rule in the Jefferson County guidance."
         },
         {
           "text": "Step 5, both, low: The card specifically lists infant formula but omits the broader recommendation to stock food for infants. Readers may overlook infant food other than formula.",
@@ -140,7 +140,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily allowance follows the UK passage, but the US passage recommends one gallon per person per day for drinking and sanitation. The card does not distinguish these recommendations or say whether the supply must cover sanitation when tap water is unavailable. Be Ready and Ready.gov give different water amounts; open owner point.",
-          "resolution": null
+          "resolution": "The UK figure now covers drinking only. The card calls for extra water for hygiene and cooking and follows the stricter damaged-can rule in the Jefferson County guidance."
         },
         {
           "text": "Step 5, ru, low: “Диетическое питание” can mean food marketed for dieting rather than food that meets a person's specific dietary requirements. The English version more clearly indicates a special diet.",
@@ -224,6 +224,125 @@
         {
           "text": "Step 1, 4, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1583944b807f9380",
+      "findings": [
+        {
+          "text": "Step 2 (Ready Illinois, VA). Add advice to avoid salty foods when water is scarce. Both sources warn that these foods increase thirst.",
+          "resolution": "Added the VA salt precaution."
+        },
+        {
+          "text": "Step 4 (Be Ready, water outages). Specify bottled drinking water and allow extra water for infant formula and water-dependent medical devices. The stated three litres per person per day covers drinking.",
+          "resolution": "Named bottled water, infants, heat and extra needs separately."
+        },
+        {
+          "text": "Step 5 (CDC, baby). Recommend single-serving ready-to-feed formula, regular expiry checks and disposable feeding cups when bottles and nipples cannot be cleaned safely.",
+          "resolution": "Added single-use packs, clean feeding equipment and date checks. The infant guide covers preparation."
+        },
+        {
+          "text": "Step 7 (FDA). Both languages restrict the warning to an unusual smell. FDA advises against using bottled water with any odor. Remove the qualifier.",
+          "resolution": "Removed the qualifier from the FDA odour check."
+        },
+        {
+          "text": "Step 8 (CDC, home). Russian uses «и» where English says «or». Use «повреждённые или вздутые банки» to make either defect sufficient for disposal.",
+          "resolution": "Both languages now reject either defect."
+        },
+        {
+          "text": "Step 8 (CDC, home). Explicitly discard food of uncertain canning safety and containers that leak or spurt liquid or foam. An intact-looking container does not establish safety.",
+          "resolution": "Added leaking containers and uncertain preserves."
+        },
+        {
+          "text": "Step 8 (CDC, power outage). Replace the vague instruction to check chilled food with the four-hour discard rule for refrigerated perishables without power or an alternative cold source. Discard doubtful food without tasting.",
+          "resolution": "Added the CDC discard point and a link to the outage check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36caa0e53bdbcf02",
+      "findings": [
+        {
+          "text": "Step 8 (CDC, power outages): The four-hour limit assumes refrigerator doors stay closed. Specify this condition and require added cooling to maintain food at 4°C or below. Adding ice alone does not guarantee safety.",
+          "resolution": "Added the closed-door condition, the monitored cold limit and the instruction to discard when uncertain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "86e8c864edc9bafc",
+      "findings": [
+        {
+          "text": "Step 9, text and speech (FoodSafety.gov chart): The four-hour rule omits earlier unsafe warming. Specify that affected perishables exposed to 4°C or above for more than two hours must be discarded even before four hours.",
+          "resolution": "Added an earlier discard rule for known warming above the cold target or uncertain storage. This retains the CDC cold target instead of treating exactly 4 °C as both safe and unsafe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "51ae3e91eecde4c5",
+      "findings": [
+        {
+          "text": "Step 2 — CDC Home-Canned Foods: Specify commercially canned ready-to-eat foods in both languages. Home-canned meat, beans and vegetables require boiling before eating, even when properly preserved, making them unsuitable for the no-cooking supply.",
+          "resolution": "The no-cook list explicitly specifies factory-canned ready-to-eat food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3e06152559de1dd6",
+      "findings": [
+        {
+          "text": "Step 4 (Be Ready, Water supply interruptions): Replace “extra for infants” in both languages with “extra for preparing infant formula if needed.” The source refers to formula preparation. The current wording could suggest giving infants extra drinking water.",
+          "resolution": "Specified water for preparing formula only when needed. Do not add water to ready-to-feed formula."
+        },
+        {
+          "text": "Steps 1–2 and 8 (VA and Jefferson County): Publication dates incorrectly show the review date, 2026-12-29. The cited editions are from January 2024 and 2018 respectively. Correct the metadata.",
+          "resolution": "The edition month or year is in each title. Neither gives an exact day. The technical date is the date checked under the documented date rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a8bd847bfb6cb65b",
+      "findings": [
+        {
+          "text": "Steps 1–2, 7–8: Correct the source publication metadata. The VA guide is dated January 2024, the Jefferson County guide is from 2018, and USDA lists October 2, 2024 as its last update. December 29, 2026 is the check date.",
+          "resolution": "Corrected the explicit USDA date. Other sources identify their edition but give no day. Keep the documented technical date for those fields."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d0ef1c81cb81e676",
+      "findings": [
+        {
+          "text": "Step 4 (UK Be Ready, both passages). Clarify that ordinary bottled water is generally unsuitable for powdered formula. When necessary, use suitable still water within the specified mineral limits and boil it before preparation.",
+          "resolution": "The UK figure is a drinking-water planning example. It does not instruct users to mix powder with the stored water. Ready-to-feed formula is preferred and the separate infant instructions govern preparation. Do not generalise UK bottled-water label rules to other regions."
         }
       ]
     }

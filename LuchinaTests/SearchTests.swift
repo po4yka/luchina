@@ -123,6 +123,56 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func foodTopicsRespectVisibilityAndRegionalCalls(_ language: AppLanguage) throws {
+        let all = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: reviewed)
+        let worldwide = GuideSearch(app(language, "001"), library: reviewed)
+        let ids = FoodGuideSection.allCases.flatMap(\.ids)
+        #expect(ids.count == 20 && Set(ids).count == 20)
+        for id in ids {
+            let words = try #require(SearchTerms.bundled[id]?[language.rawValue])
+            let name = try #require(words.names)
+            let urgent = ["botulism", "wild-food"].contains(id)
+            let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text) ?? []
+            let aliases = words.aliases?.split(separator: "|").map(String.init) ?? []
+            for query in [name] + aliases + examples {
+                let text = "  \(query.uppercased())?"
+                #expect(all.find(text).first?.id == id, "\(language) \(query)")
+                #expect(all.near(text).first?.guide.id == id)
+                #expect(hidden.find(text).map(\.id) == (urgent ? [SearchTerms.call] : []))
+                #expect(worldwide.find(text).isEmpty)
+                if urgent {
+                    #expect(all.urgent(text, certain: [])?.id == id)
+                    #expect(worldwide.isNearDanger(text))
+                    #expect(worldwide.urgent(text, certain: []) == nil)
+                    #expect(hidden.near(text).first?.isDanger == true)
+                }
+            }
+        }
+    }
+
+    @Test func foodQueriesFromTheAudit() throws {
+        let all = GuideSearch(app(.russian), library: complete)
+        let visible = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
+                                   withdrawals: GuideLibrary.bundledWithdrawals)
+        let current = GuideSearch(app(.russian), library: visible)
+        for (text, id) in ["ботулизм": "botulism", "после домашних грибов двоится в глазах": "botulism",
+                           "разморозилось мясо": "thawed-food", "холодильник без света": "fridge-without-power",
+                           "как хранить еду": "food-supply", "можно ли есть рис": "leftovers",
+                           "Вареный рис?": "leftovers", "мука": "dry-food", "мясо разморозилось": "thawed-food"] {
+            #expect(all.find(text).first?.id == id)
+            if !visible.guides.contains(where: { $0.id == id }) {
+                #expect(current.find(text).map(\.id) == (id == "botulism" ? [SearchTerms.call] : []))
+            }
+        }
+        let data = Data(#"{"format":1,"withdrawn":[{"id":"botulism","versions":[1]},{"id":"leftovers","versions":[1]}]}"#.utf8)
+        let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data, showHidden: true)
+        let search = GuideSearch(app(.russian), library: withdrawn)
+        #expect(search.find("ботулизм").map(\.id) == [SearchTerms.call])
+        #expect(search.find("можно ли есть рис").isEmpty)
+    }
+
     @Test func eachGuideHasWordsInEachLanguage() throws {
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
         let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])

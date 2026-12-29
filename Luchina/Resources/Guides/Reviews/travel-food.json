@@ -1,0 +1,70 @@
+{
+  "content": "5c26fbd186973552",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "15110ac0f6daaa4a",
+      "findings": [
+        {
+          "text": "Step 1. Include foods that require no added water, especially for evacuation when safe water is limited. The current wording excludes cooking and refrigeration only. Source: VA, Nutrition Guide, Food.",
+          "resolution": "No added water is now explicit."
+        },
+        {
+          "text": "Step 3. Explicitly include raw poultry and all seafood in leakproof packing instructions. Specify separate plates and utensils for raw and cooked foods. Sources: FDA, Pack and Transport Food Safely, and FoodSafety.gov, Separate.",
+          "resolution": "Added poultry, shellfish and separate serving equipment."
+        },
+        {
+          "text": "Step 5. Add the 24-hour transport limit for freshly expressed milk with frozen packs. On arrival, use immediately, refrigerate or freeze. The English crystal check should apply only to previously frozen milk. Source: CDC, Transporting breast milk and supplies.",
+          "resolution": "Added the CDC transport limit and actions on arrival."
+        },
+        {
+          "text": "Step 5. Explain the crystal check. Refreeze milk with remaining crystals. Keep fully thawed milk cold and use within 24 hours of complete thawing. Check during long journeys when possible. Source: CDC, Transporting breast milk and supplies.",
+          "resolution": "Separated fresh milk from frozen milk, with crystal and thawing checks."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "378c3589d08bba26",
+      "findings": [
+        {
+          "text": "Step 1 source metadata incorrectly dates the VA nutrition guide to December 2026. The supplied document identifies January 2024. Correct the publication date and retain December 2026 as the verification date.",
+          "resolution": "Identified the January 2024 edition in the source title. The file does not specify a day. The full date is the technical check date under the repository rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c1cde8a66d5f28f8",
+      "findings": [
+        {
+          "text": "Steps 5–6: Explicitly identify breast milk in both languages, especially in step 6. CDC’s 24-hour thawing and refreezing instructions apply to breast milk. The generic wording could lead readers to apply them to ordinary dairy milk.",
+          "resolution": "Both transport steps now specify breast milk."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5c26fbd186973552",
+      "findings": [
+        {
+          "text": "Step 1 (VA, Nutrition Guide During a Disaster or Flu Pandemic). The source metadata lists publication on 2026-12-29, but the supplied document is dated January 2024. Correct the publication date or omit it if the exact day is unknown.",
+          "resolution": "The title identifies the January 2024 edition. The date field requires a day and uses the documented technical date when the source supplies none."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

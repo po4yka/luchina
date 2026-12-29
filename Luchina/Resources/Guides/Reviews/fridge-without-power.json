@@ -1,5 +1,5 @@
 {
-  "content": "e0885b0f046b78fd",
+  "content": "a22daf276aab733f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -58,7 +58,7 @@
         },
         {
           "text": "Step 4, both, medium: The passages disagree about the boundary at exactly 40 °F. The card follows the CDC and USDA cooler guidance allowing 40 °F, but Ready.gov says to discard food at 40 degrees or higher, and the FoodSafety.gov charts use 40 °F or above for more than 2 hours for many foods. CDC and USDA: keep food at 40 °F or below. Ready.gov: throw out at 40 degrees or higher. The card keeps 4 °C or below as the target and discards at 4 °C or warmer after 2 hours. The owner decides.",
-          "resolution": null
+          "resolution": "Use the chart target of 4 °C or colder. Apply the CDC cooler discard rule above this target, and the separate FDA time limit only to food left out. Remove the conflicting inclusive temperature rule."
         },
         {
           "text": "Step 4, both, medium: The card omits the FDA instruction to thoroughly cook refrigerated or frozen meat, poultry, fish and eggs to a safe minimum internal temperature if eating them during the outage while they are still safe. It also omits the warning that thorough cooking cannot make inadequately refrigerated food reliably safe.",
@@ -111,7 +111,7 @@
         },
         {
           "text": "Step 6, both, 1 high, 2 medium: Temperature and time thresholds. Same decision as before: keep at 4 °C or below; discard at 4 °C or warmer for 2 hours or more.",
-          "resolution": null
+          "resolution": "Use the chart target of 4 °C or colder. Apply the CDC cooler discard rule above this target, and the separate FDA time limit only to food left out. Remove the conflicting inclusive temperature rule."
         },
         {
           "text": "Step 6, both, medium: The general two-hour rule does not distinguish foods with different limits or exceptions. For example, the charts give opened mayonnaise, tartar sauce and horseradish a limit of more than eight hours above 50°F (10°C), and certain frozen vegetables a six-hour limit above 40°F (4°C).",
@@ -180,7 +180,7 @@
         },
         {
           "text": "Step 5, both, 1 medium, 1 low: The exact temperature and time limits differ between sources. Same decision as before; open owner point.",
-          "resolution": null
+          "resolution": "Use the chart target of 4 °C or colder. Apply the CDC cooler discard rule above this target, and the separate FDA time limit only to food left out. Remove the conflicting inclusive temperature rule."
         },
         {
           "text": "Step 5, both, medium: The one-hour rule does not clearly distinguish the surrounding temperature from the food temperature. FDA specifies outdoor temperatures above 90 °F for the shortened limit on food held at room temperature, whereas the card can be read as applying it to food kept at 4 °C in a cooler during hot weather.",
@@ -221,7 +221,7 @@
       "findings": [
         {
           "text": "Step 5, both, medium: Steps 4 and 5 give conflicting instructions at exactly 4 °C (40 °F). Readers can meet the stated cooling target continuously and still be told to discard the food after two hours. The passages themselves differ on this boundary. USDA and FoodSafety.gov differ at exactly this temperature.",
-          "resolution": null
+          "resolution": "Use the chart target of 4 °C or colder. Apply the CDC cooler discard rule above this target, and the separate FDA time limit only to food left out. Remove the conflicting inclusive temperature rule."
         },
         {
           "text": "Step 6, ru, medium: “Еду с каплями сока” suggests that drops must still be visible on the food. The English instruction also covers food onto which juice previously dripped.",
@@ -262,6 +262,56 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7b04671c3866f54",
+      "findings": [
+        {
+          "text": "Steps 4 and 7. Move the separation instructions before packing the cooler. Explicitly include raw poultry and seafood to prevent leaks onto ready-to-eat food. Source: FoodSafety.gov, Separate.",
+          "resolution": "Place separation before packing. Include raw poultry and shellfish."
+        },
+        {
+          "text": "Step 4, Russian. Replace «нарезанные плоды» with «нарезанные фрукты и овощи» to make clear that cut vegetables also require cooling. Source: CDC, Steps to take after a power outage.",
+          "resolution": "Both cut fruit and cut vegetables are explicit."
+        },
+        {
+          "text": "Step 5, text and speech. Add the CDC instruction to discard thawed food kept in coolers or refrigerators with added ice, even when its temperature remains at or below 4 °C. Source: CDC, Steps to take after a power outage.",
+          "resolution": "The cooler step now discards thawed items separately from warm perishables."
+        },
+        {
+          "text": "Step 6. Add immediate discard instructions for food with unusual colour, smell or texture. Saying not to rely on smell does not explain what to do when spoilage is evident. Source: CDC, Steps to take after a power outage.",
+          "resolution": "Added all three signs of spoilage."
+        },
+        {
+          "text": "Step 8. Neither cited passage addresses refrigerated medicines. Add an appropriate medicines source or remove this advice. Sources: CDC, Transporting breast milk and supplies and Prepare for emergencies.",
+          "resolution": "Removed the medicine instruction. The dedicated card remains accessible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94fc7631889d419d",
+      "findings": [
+        {
+          "text": "Step 4 instructs users to rearrange food during the outage, undermining the closed-door estimates in step 2. Move this advice to preparation or apply it during necessary transfers. CDC and FDA recommend keeping doors closed.",
+          "resolution": "Limited repacking to necessary transfers. Do not open the door to rearrange items."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a22daf276aab733f",
+      "findings": []
     }
   ],
   "decision": null

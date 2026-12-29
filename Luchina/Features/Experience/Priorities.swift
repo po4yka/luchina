@@ -59,8 +59,8 @@ extension Mode {
     var guides: [String] {
         switch self {
         case .blackout: ["power-cut", "carbon-monoxide-prevention", "generator-safety", "light-and-heat-without-power", "cook-without-power",
-                         "fridge-without-power", "medical-devices-without-power"]
-        case .evacuating: ["evacuation"]
+                         "fridge-without-power", "food-after-power-cut", "thawed-food", "medical-devices-without-power"]
+        case .evacuating: ["evacuation", "travel-food"]
         case .normal, .preparing, .offline: []
         }
     }

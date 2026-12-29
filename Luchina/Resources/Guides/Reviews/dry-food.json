@@ -1,0 +1,163 @@
+{
+  "content": "d011e977733d5aa7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d176438f4c051c97",
+      "findings": [
+        {
+          "text": "Step 1 (LA County, pantry pests). Add webbing on food or packaging as an infestation sign. Readers may otherwise miss infestations without visible insects.",
+          "resolution": "Added webbing to the inspection."
+        },
+        {
+          "text": "Step 2 (LA County, Prevention). Tell readers to clean containers before refilling and never mix old and new batches. Infested remnants can contaminate fresh supplies.",
+          "resolution": "Added clean containers and separate batches."
+        },
+        {
+          "text": "Step 3 (LA County, pantry pests). Checking nearby packs alone can miss distant infestation sources. Inspect all pantry items and adjacent cabinets, vacuum shelves and crevices, then scrub with soap and water before restocking.",
+          "resolution": "Inspect all stored food including pet food."
+        },
+        {
+          "text": "Step 4 (FDA, rodents). Russian «помёт» narrows rodent waste to droppings. Explicitly include urine and other contamination of the packaging, even when rodents have not reached the food inside.",
+          "resolution": "Added urine as well as droppings in Russian."
+        },
+        {
+          "text": "Step 4 (FDA, rodents). Add thorough handwashing and disinfection of the storage area after disposal. Specify a secure covered bin and prohibit giving contaminated products away.",
+          "resolution": "Added handwashing and storage area disinfection."
+        },
+        {
+          "text": "Step 4 (FDA, rodents). Add instructions for exposed metal cans and glass jars. Discard damaged or unsealed containers and clean and sanitize eligible intact containers before use.",
+          "resolution": "The scope is dry staples. The revision also covers damage and exclusion of unsanitised containers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f24dd691527621be",
+      "findings": [
+        {
+          "text": "Step 3 (LA County, pantry pests): Add cleaning of shelves, corners and crevices after removing infested products. Eggs, pupae and food spills can sustain an infestation and contaminate replacement supplies.",
+          "resolution": "Added shelves, corners and crevices."
+        },
+        {
+          "text": "Step 4 (FDA, rodent exposure): Include exposed cans and glass jars. Discard damaged or unsealed containers and sanitize intact ones before reuse. The current instructions address only paper and plastic packaging.",
+          "resolution": "Added damaged containers and the need for full sanitation before use. Without it, discard."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f543a20dae6571b9",
+      "findings": [
+        {
+          "text": "Step 5 (FDA, rodents): Specify that only intact metal cans and glass jars qualify for sanitising. Both languages leave jar material unspecified, potentially allowing reuse of plastic jars that step 4 requires discarding.",
+          "resolution": "Restricted sanitising to intact, sealed metal cans and glass jars."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9b5a508c46366c9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aace29fb3e69f57a",
+      "findings": [
+        {
+          "text": "Step 5 (FDA, rodents). Check for recalls before salvaging exposed cans or jars. Follow recall instructions even when containers are intact and can be sanitised.",
+          "resolution": "Added the FDA recall check and priority of recall instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6d7cb5a6d6b7f24c",
+      "findings": [
+        {
+          "text": "Step 5 (FDA, rodents): Explicitly discard dented, bulging or deeply rusted cans. Both languages rely on generic damage wording, which could lead users to sanitise and reuse a dented can whose seal appears intact.",
+          "resolution": "Added explicit rejection of dented, swollen and rusty cans even if they seem sealed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b2f28bfce5a25313",
+      "findings": [
+        {
+          "text": "Steps 4–5 (FDA, rodents): The recall check comes after disposal instructions despite saying to check first. Move it before disposal so users can identify affected products and follow recall-specific instructions.",
+          "resolution": "Moved the recall check before disposal of exposed packages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "767309d2879ac5dc",
+      "findings": [
+        {
+          "text": "Steps 4–5 (FDA, rodents): Inspect and discard damaged cans and jars before washing hands and disinfecting the storage area. The current sequence leaves contaminated containers to handle after cleanup. Apply safe disposal instructions to all discarded products.",
+          "resolution": "Specified secure disposal for all affected products. Moved the storage cleanup after inspection of cans and jars."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1d46c8f56d703cf",
+      "findings": [
+        {
+          "text": "Step 6 (FDA, rodents): Both languages mention disinfecting the storage area but omit work surfaces and sinks used to clean exposed containers. Explicitly include these areas to prevent cross-contamination.",
+          "resolution": "Explicitly covered all work surfaces and sinks used in the procedure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2b7489a17c0eb15b",
+      "findings": [
+        {
+          "text": "Step 6 (FDA, rodents): Disinfecting work surfaces and sinks only before restocking can allow recontamination of sanitised containers. Specify cleaning and disinfecting these areas during container sanitisation, as the FDA directs.",
+          "resolution": "Distinguished disinfection during container treatment from cleanup before restocking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d011e977733d5aa7",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

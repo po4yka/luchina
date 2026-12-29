@@ -1,0 +1,31 @@
+{
+  "content": "cd12b7063e6f62d6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "501ea9602e55b648",
+      "findings": [
+        {
+          "text": "Step 3, Russian speech. Change «74 градуса Цельсия» to «74 градусов Цельсия» after «нужно» by rewriting as «прогрейте минимум до 74 градусов Цельсия». The cook chart specifies a minimum.",
+          "resolution": "Rephrased with до in both the visible and spoken Russian text."
+        },
+        {
+          "text": "Step 7, both languages and speech. FDA says inadequately refrigerated food may cause illness even after thorough cooking. Replace the absolute claim with a warning that reheating cannot reliably restore safety.",
+          "resolution": "Reworded as a warning against relying on heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cd12b7063e6f62d6",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "cooking-temperatures",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "thermometer.medium",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cook": {
+      "title": "Cook to a Safe Minimum Internal Temperature",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+      "region": "US",
+      "published": "2024-11-21",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "safe": {
+      "title": "Preventing Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/prevention/",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "cut": {
+      "amount": 63,
+      "unit": "celsius",
+      "source": "cook",
+      "quote": "145°F (63°C)"
+    },
+    "rest": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "cook",
+      "quote": "Rest time: 3 minutes"
+    },
+    "ground": {
+      "amount": 71,
+      "unit": "celsius",
+      "source": "cook",
+      "quote": "160°F (71°C)"
+    },
+    "temp": {
+      "amount": 74,
+      "unit": "celsius",
+      "source": "cook",
+      "quote": "165°F (74°C)"
+    }
+  },
+  "title": {
+    "en": "Safe cooking temperatures",
+    "ru": "Температура готовности еды"
+  },
+  "scope": {
+    "en": "Minimum internal temperatures from US guidance for safely stored food. Follow stricter local requirements.",
+    "ru": "Минимальная температура внутри правильно хранившихся продуктов по рекомендациям США. Соблюдайте более строгие местные требования."
+  },
+  "terms": {
+    "en": "food thermometer meat poultry chicken mince fish eggs cooked safe temperature",
+    "ru": "температура готовности термометр щуп мясо курица фарш рыба яйца прожарка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Insert a clean food thermometer in the thickest part, away from bone, fat and gristle. Colour is unreliable. If you cannot check meat, choose ready-to-eat food instead.",
+        "ru": "Вставьте чистый пищевой термометр в самую толстую часть, вдали от кости, жира и хряща. Цвет ненадёжен. Если проверить мясо нечем, выберите готовую к употреблению еду."
+      },
+      "support": [
+        {
+          "source": "four",
+          "passage": "Cook, use a food thermometer"
+        },
+        {
+          "source": "safe",
+          "passage": "Cook to the right temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cook all poultry, including minced poultry and stuffing, to at least {temp} °C.",
+        "ru": "Всю птицу, включая фарш из птицы и начинку, прогрейте внутри минимум до {temp} °C."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Poultry"
+        }
+      ],
+      "speech": {
+        "en": "Cook all poultry, including minced poultry and stuffing, to at least {temp} degrees Celsius.",
+        "ru": "Всю птицу, включая фарш из птицы и начинку, прогрейте внутри минимум до {temp} градусов Цельсия."
+      }
+    },
+    {
+      "text": {
+        "en": "Cook minced beef, lamb and pork and their raw sausages to at least {ground} °C. If the mixture contains poultry, heat to at least {temp} °C.",
+        "ru": "Фарш из говядины, баранины и свинины и сырые колбаски из него прогрейте минимум до {ground} °C. Если в смеси есть птица, прогрейте минимум до {temp} °C."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Beef, lamb and pork, Ground meat and sausage"
+        }
+      ],
+      "speech": {
+        "en": "Cook minced beef, lamb and pork and their raw sausages to at least {ground} degrees Celsius. If the mixture contains poultry, heat to at least {temp} degrees Celsius.",
+        "ru": "Фарш из говядины, баранины и свинины и сырые колбаски из него прогрейте минимум до {ground} градуса Цельсия. Если в смеси есть птица, прогрейте минимум до {temp} градусов Цельсия."
+      }
+    },
+    {
+      "text": {
+        "en": "For whole cuts of beef, pork and lamb, reach at least {cut} °C. Then let the meat rest for at least {rest} minutes before cutting or eating.",
+        "ru": "Цельные куски говядины, свинины и баранины прогрейте минимум до {cut} °C. Затем выдержите мясо не менее {rest} минут перед нарезкой или едой."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Beef, lamb and pork, steaks, roasts, chops"
+        }
+      ],
+      "timer": "rest",
+      "speech": {
+        "en": "For whole cuts of beef, pork and lamb, reach at least {cut} degrees Celsius. Then let the meat rest for at least {rest} minutes before cutting or eating.",
+        "ru": "Цельные куски говядины, свинины и баранины прогрейте минимум до {cut} градусов Цельсия. Затем выдержите мясо не менее {rest} минут перед нарезкой или едой."
+      }
+    },
+    {
+      "text": {
+        "en": "Cook fish fillets to at least {cut} °C. If you have no thermometer, the flesh must be opaque and flake easily with a fork.",
+        "ru": "Филе рыбы прогрейте минимум до {cut} °C. Если нет термометра, мякоть должна стать непрозрачной и легко разделяться вилкой."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Seafood, fish"
+        }
+      ],
+      "speech": {
+        "en": "Cook fish fillets to at least {cut} degrees Celsius. If you have no thermometer, the flesh must be opaque and flake easily with a fork.",
+        "ru": "Филе рыбы прогрейте минимум до {cut} градусов Цельсия. Если нет термометра, мякоть должна стать непрозрачной и легко разделяться вилкой."
+      }
+    },
+    {
+      "text": {
+        "en": "Cook eggs until both white and yolk are firm. Cook egg dishes to {ground} °C or hotter and casseroles to {temp} °C or hotter.",
+        "ru": "Готовьте яйца до затвердевания белка и желтка. Блюда из яиц прогрейте минимум до {ground} °C, запеканки — до {temp} °C."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Eggs and casseroles"
+        }
+      ],
+      "speech": {
+        "en": "Cook eggs until both white and yolk are firm. Cook egg dishes to {ground} degrees Celsius or hotter and casseroles to {temp} degrees Celsius or hotter.",
+        "ru": "Готовьте яйца до затвердевания белка и желтка. Блюда из яиц прогрейте минимум до {ground} градуса Цельсия, запеканки — до {temp} градусов Цельсия."
+      }
+    },
+    {
+      "text": {
+        "en": "Reheat safely stored leftovers to at least {temp} °C throughout. Do not rely on heating to make poorly stored food safe.",
+        "ru": "Правильно хранившиеся остатки блюд прогрейте по всему объёму минимум до {temp} °C. Не рассчитывайте, что нагрев сделает неправильно хранившуюся еду безопасной."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Leftovers"
+        },
+        {
+          "source": "fda",
+          "passage": "Once Power is Restored"
+        }
+      ],
+      "speech": {
+        "en": "Reheat safely stored leftovers to at least {temp} degrees Celsius throughout. Do not rely on heating to make poorly stored food safe.",
+        "ru": "Правильно хранившиеся остатки блюд прогрейте по всему объёму минимум до {temp} градусов Цельсия. Не рассчитывайте, что нагрев сделает неправильно хранившуюся еду безопасной."
+      }
+    }
+  ]
+}

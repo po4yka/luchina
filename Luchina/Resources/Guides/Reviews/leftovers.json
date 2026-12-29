@@ -1,0 +1,39 @@
+{
+  "content": "d793cae43f740a09",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62025ca6ad884b1e",
+      "findings": [
+        {
+          "text": "Step 3. The one-hour rice cooling target incorrectly uses the {heat} value sourced to FDA hot-weather disposal advice. Define a separate one-hour value sourced to FSA, Can you reheat rice? The numerical target itself is correct.",
+          "resolution": "Added a separate FSA value for cooling rice."
+        },
+        {
+          "text": "Step 5, Russian text and speech. «Выдержите время с упаковки» does not clearly specify resting after microwave heating. Say «После нагрева дайте блюду постоять столько времени, сколько указано на упаковке». Source: FoodSafety.gov, Microwave food thoroughly.",
+          "resolution": "Specified standing after heating in both languages."
+        },
+        {
+          "text": "Steps 5–6. Move the storage safety check before reheating. Explicitly discard leftovers known to have been stored unsafely, as well as those with uncertain histories. Sources: CDC, Steps to take after a power outage, and FDA, Once Power is Restored.",
+          "resolution": "Discard if unsafe or unknown before reheating."
+        },
+        {
+          "text": "Step 6, Russian. «Если холодильник отключался» narrows cooling failure to refrigerator shutdown. Include other failures to maintain safe temperatures, even if the refrigerator remained powered. Source: FDA, Once Power is Restored.",
+          "resolution": "Both texts cover all failures of cooling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d793cae43f740a09",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,81 @@
+{
+  "content": "557b1586bc35c2fe",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d71e38cd72a1e36f",
+      "findings": [
+        {
+          "text": "Steps 2–3 (New Jersey, Nutrition Tips). Portion counts alone do not establish nutritional adequacy. Include sufficient calories for necessary activity and at least one balanced meal daily.",
+          "resolution": "Added energy and protein variety. Portions are a household estimate, not a nutritional prescription."
+        },
+        {
+          "text": "Step 3 (VA, Ready Illinois). Specify salt-free crackers and advise choosing less salty foods when water is limited.",
+          "resolution": "Changed the example to unsalted crackers. The supply guide explains the water constraint."
+        },
+        {
+          "text": "Step 4 (VA, Be Ready). Small ready-to-eat packs may still require refrigeration. Explicitly require shelf-stable alternatives that need no cooking or added water when those resources are unavailable.",
+          "resolution": "Replacement packs now require no water, cooking or chilling."
+        },
+        {
+          "text": "Step 5 (New Jersey, If the Electricity Goes Off). Date order can waste perishables during outages. Prioritize safe refrigerated perishables, then safe frozen food, then shelf-stable supplies. Apply date rotation within those groups.",
+          "resolution": "Safe perishables come before shelf-stable food."
+        },
+        {
+          "text": "Step 5 (CDC, power outage). State when to discard refrigerated perishables. After four hours without power or another cold source, discard them. Never taste food to establish safety, and discard it when uncertain.",
+          "resolution": "Added the CDC discard limit for the fridge without cooling."
+        },
+        {
+          "text": "Step 6 (New Jersey, Short-Term Food Supplies). The card gives no planning duration for a long disruption. Identify the source’s two-week household stockpile as a planning target, distinct from a three-day evacuation kit.",
+          "resolution": "Included the New Jersey household target as a regional example."
+        },
+        {
+          "text": "Step 6 (New Jersey, Emergency Food Supplies). Russian only asks readers to record shortages. Restore the English instruction to plan how to replace missing portions.",
+          "resolution": "Both languages now require a replacement plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9489f9b5e28fbf8f",
+      "findings": [
+        {
+          "text": "Step 5 (CDC, power outages): The four-hour limit assumes refrigerator doors stay closed. Specify this condition and require added cooling to maintain food at 4°C or below.",
+          "resolution": "Put the door and extra cooling requirements in a separate step."
+        },
+        {
+          "text": "Step 5 (New Jersey, If the Electricity Goes Off): Restore the order of refrigerated perishables, safe freezer contents, then shelf-stable supplies. Date order alone can delay use of thawing food.",
+          "resolution": "Named refrigerated, frozen and shelf-stable supplies in that order."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f9b4d098fcc5b11",
+      "findings": [
+        {
+          "text": "Step 6, text and speech (FoodSafety.gov chart): The four-hour rule omits earlier unsafe warming. Specify that affected perishables exposed to 4°C or above for more than two hours must be discarded even before four hours.",
+          "resolution": "Added discard on earlier warming or uncertainty. The cold target and the uncooled time limit are independent."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "557b1586bc35c2fe",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -44,6 +44,8 @@ struct GuideDocument: Decodable {
         let illustration: Illustration?
         let timer: String?
         let rhythm: String?
+        let links: [String]?
+        let category: [String: String]?
     }
 
     let format: Int
@@ -85,6 +87,11 @@ struct GuideDocument: Decodable {
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+        if let category = step.category, !readable(category) { return false }
+        if let links = step.links {
+            guard !links.isEmpty, Set(links).count == links.count,
+                  links.allSatisfy({ $0 != id && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil }) else { return false }
+        }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }
@@ -188,7 +195,7 @@ struct GuideLibrary {
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "stroke", "seizure", "botulism", "poisoning", "wild-food", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "kidnapped", "ransom-demand",
     ]

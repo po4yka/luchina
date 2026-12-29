@@ -6,6 +6,8 @@ struct SearchTerms {
     struct Words: Decodable {
         let names: String?
         let terms: String?
+        /// Complete alternative questions, separated by a vertical bar.
+        let aliases: String?
     }
 
     static let call = "emergency-call"
@@ -46,12 +48,43 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
+    private let exactTopics: [String: String]
+
+    private static func normalized(_ text: String) -> String {
+        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    /// Only a complete, unambiguous topic may supersede the ranked results.
+    /// A longer query can describe another emergency, even if it starts with this topic.
+    private static func topics(_ languages: [AppLanguage]) -> [String: String] {
+        var matches = [String: Set<String>]()
+        for id in FoodGuideSection.allIDs {
+            for language in languages {
+                guard let words = SearchTerms.bundled[id]?[language.rawValue] else { continue }
+                let aliases = words.aliases?.split(separator: "|").map(String.init) ?? []
+                let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text) ?? []
+                for name in [words.names].compactMap({ $0 }) + aliases + examples {
+                    let key = normalized(name)
+                    if !key.isEmpty { matches[key, default: []].insert(id) }
+                }
+            }
+        }
+        return matches.compactMapValues { $0.count == 1 ? $0.first : nil }
+    }
+
+    private func exact(_ text: String) -> [Guide]? {
+        guard let id = exactTopics[Self.normalized(text)] else { return nil }
+        let target = hidden.contains(id) ? SearchTerms.call : id
+        return [guides[target]].compactMap { $0 }
+    }
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         let shown = Set(guides.map(\.id))
+        exactTopics = Self.topics(languages)
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
         hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
@@ -94,6 +127,9 @@ struct GuideSearch: Sendable {
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
+        if let matches = exact(text) {
+            return matches.map { Near(guide: $0, isDanger: $0.urgency == .immediate, score: 1) }
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
@@ -106,11 +142,19 @@ struct GuideSearch: Sendable {
         }
     }
 
-    /// The nearest phrase describes danger to life. Only English and Russian have phrases.
-    func isNearDanger(_ text: String) -> Bool { phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false }
+    /// Exact urgent topics also apply when the region has no number to show.
+    func isNearDanger(_ text: String) -> Bool {
+        if let id = exactTopics[Self.normalized(text)] {
+            return hidden.contains(id) || guides[id]?.urgency == .immediate
+        }
+        return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
+    }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
+        if let matches = exact(text) {
+            return matches.first { $0.urgency == .immediate } ?? guides[SearchTerms.call]
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate ? $0 : nil } }
@@ -121,6 +165,7 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        if let matches = exact(text) { return matches }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

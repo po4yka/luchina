@@ -1,0 +1,179 @@
+{
+  "content": "557074487dde297b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9e47c0f447b32a25",
+      "findings": [
+        {
+          "text": "Step 1 (CDC sym, sick): Add blurred vision, muscle weakness and difficulty moving the eyes to the botulism warning signs. Otherwise readers with these symptoms alone may follow ordinary food-poisoning advice.",
+          "resolution": "Added blurred vision, weakness and eye movement problems."
+        },
+        {
+          "text": "Step 2 (NHS poison): Add seizures and stopped breathing as explicit emergency triggers. Include breathing checks, CPR when unresponsive and not breathing normally, and the recovery position when unconscious but breathing normally.",
+          "resolution": "Included seizures, breathing checks, CPR and side positioning."
+        },
+        {
+          "text": "Step 2 (HRSA plant): 'Poisonous mushrooms' requires readers to recognize toxicity. Direct anyone who ate a wild mushroom or wild berries to contact a poison centre immediately, without waiting for symptoms or identification.",
+          "resolution": "Do not wait for identification of a mushroom or berry. Added the wild food link."
+        },
+        {
+          "text": "Step 3 (CDC sick): Replace undefined 'high fever' in both languages with the cited threshold of over 102°F (approximately 38.9°C). Readers otherwise lack a concrete threshold for seeking medical help.",
+          "resolution": "Added the CDC threshold with the corresponding Celsius value from MedlinePlus."
+        },
+        {
+          "text": "Step 4 (CDC risk): Specify children under 5 and adults aged 65 or older. 'Young children' and 'older adults' leave the cited risk boundaries unclear in both languages.",
+          "resolution": "Added both CDC age boundaries."
+        },
+        {
+          "text": "Steps 2 and 5 (NHS poison, CDC sick): Explain suspected toxic exposure with examples. Russian 'отравление ядом' is circular. Readers may withhold fluids during ordinary diarrhoea or give fluids after hazardous ingestion.",
+          "resolution": "Named chemical, plant and mushroom exposures and suspected botulism."
+        },
+        {
+          "text": "Step 6 (CDC report): Specify the week before symptoms began and include events and animal contact in the exposure history. Recording foods, places and dates without a timeframe may miss the relevant exposure.",
+          "resolution": "Added the week before illness, events and animal contact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "760b5f719b8b304e",
+      "findings": [
+        {
+          "text": "Step 1 (CDC Symptoms of Botulism, NHS Botulism). Both languages restrict weakness to sudden onset. Include progressive muscle weakness, especially facial weakness, so readers do not wait for abrupt deterioration.",
+          "resolution": "Removed the onset qualifier."
+        },
+        {
+          "text": "Step 4 (MedlinePlus Fever). The general threshold above 38.9°C could delay care for infants aged three months or younger. Specify immediate medical contact for a rectal temperature of 38°C or higher in this age group, including in speech.",
+          "resolution": "Added the age-specific MedlinePlus threshold and immediate action before the general fever advice, including speech."
+        },
+        {
+          "text": "Step 4, Russian text and speech (CDC Food Poisoning Symptoms). «Редком мочеиспускании» describes infrequent urination but misses unusually small urine volumes. Include reduced urine output as a dehydration warning.",
+          "resolution": "Included both small amounts and infrequent urination."
+        },
+        {
+          "text": "Step 2, Russian (HRSA Plants). «Лесных грибов или ягод» can exclude wild mushrooms and berries growing outside forests. Use «дикорастущих грибов или ягод» to preserve the immediate poison-centre instruction for all wild exposures.",
+          "resolution": "Use дикорастущих rather than a habitat restriction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cd0d1201d4a8995c",
+      "findings": [
+        {
+          "text": "Step 4 (Russian speech, MedlinePlus fever): The corrupted word «миллилитроваденцу» obscures the infant fever warning. Replace it with «младенцу» to match the visible instruction.",
+          "resolution": "Corrected the spoken Russian word for infant. Unit expansion now applies only to the millilitre value."
+        },
+        {
+          "text": "Step 4 (MedlinePlus fever): Both languages omit emergency escalation for fever with confusion, difficulty waking, stiff neck or blue lips. Explicitly direct users to call emergency services for these signs regardless of temperature.",
+          "resolution": "Added immediate emergency action for fever with danger signs before any threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f3b3bb05aabf334b",
+      "findings": [
+        {
+          "text": "Steps 2 and 8 (NHS Poisoning): Suspected poisoning from plants other than wild berries is excluded from hydration advice but receives no explicit escalation instruction. Direct users to seek immediate help for suspected harmful plant ingestion.",
+          "resolution": "Explicitly included possible plant poisoning in the immediate call instruction."
+        },
+        {
+          "text": "Step 4 (MedlinePlus Fever): Add severe headache and inability to walk with fever as emergency triggers. Both warrant immediate emergency assistance under the cited guidance and are absent from the card.",
+          "resolution": "Added both emergency signs from MedlinePlus before the temperature thresholds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e416e13fc6acd3b",
+      "findings": [
+        {
+          "text": "Step 2 (NHS, poison and HRSA, plant): Both languages give overlapping instructions for wild berry poisoning. Clarify that emergency symptoms or suspected harmful poisoning require emergency services immediately, so calling a poison centre does not delay emergency care.",
+          "resolution": "Emergency services take priority for possible toxic ingestion or emergency signs. Removed competing call instructions from this step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92a741751341aef6",
+      "findings": [
+        {
+          "text": "Step 4 (MedlinePlus, fever): Both languages omit two pediatric emergency signs with fever. Add inconsolable crying and refusal to move an arm or leg to the immediate emergency-call criteria.",
+          "resolution": "Both languages now include inconsolable crying and refusal to move an arm or leg with fever as reasons to call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "15a8b7028504807f",
+      "findings": [
+        {
+          "text": "Steps 2–3 (NHS, Poisoning): Explicitly require an immediate emergency call for anyone unconscious, even if breathing normally. Step 3 gives positioning instructions without requiring a call, and Russian step 2 specifies fainting rather than all loss of consciousness.",
+          "resolution": "Explicitly named loss of consciousness as a reason to call emergency services immediately in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ecc1407611e0a35",
+      "findings": [
+        {
+          "text": "Step 2 (NHS, poisoning): Russian omits collapse as an emergency trigger listed in English. Add sudden collapse separately from loss of consciousness so Russian readers receive the same emergency advice.",
+          "resolution": "The NHS source names loss of consciousness. Kept this trigger in both languages and removed the ambiguous English synonym."
+        },
+        {
+          "text": "Steps 5–7 (MedlinePlus, fever): Both languages advise early medical contact for weakened immunity but omit immediate contact for fever in immunocompromised patients or those with serious chronic illnesses. Clarify that the 38.9°C threshold does not apply to them.",
+          "resolution": "Added immediate medical contact for fever with weak immunity or serious chronic illness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "88ba8bd654196e0d",
+      "findings": [
+        {
+          "text": "Step 5, including speech (MedlinePlus, fever): For infants aged 3–12 months with temperatures of 39°C or higher, explicitly advise contacting a doctor immediately. The general instruction to seek prompt care weakens the specified urgency.",
+          "resolution": "The general limit above 38.9 degrees Celsius includes 39 degrees. Made contact immediate for all ages, including infants. Kept the lower threshold for the youngest infants."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "557074487dde297b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

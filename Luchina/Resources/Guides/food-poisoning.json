@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "id": "food-poisoning",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nhsbot": {
+      "title": "Botulism",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/botulism/",
+      "region": "GB",
+      "published": "2026-03-04",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "sym": {
+      "title": "Symptoms of Botulism",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2024-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "plant": {
+      "title": "Plants",
+      "publisher": "HRSA",
+      "url": "https://poisonhelp.hrsa.gov/faq/plants",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "sick": {
+      "title": "Food Poisoning Symptoms",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "risk": {
+      "title": "People at Increased Risk for Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/risk-factors/index.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "report": {
+      "title": "What to Do if You Think You Have Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/foodborne-outbreaks/what-to-do/index.html",
+      "region": "US",
+      "published": "2025-11-25",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fever": {
+      "title": "Fever",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/003090.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "sick",
+      "quote": "diarrhea that lasts more than 3 days"
+    },
+    "older": {
+      "amount": 65,
+      "unit": "year",
+      "source": "risk",
+      "quote": "65 and older"
+    },
+    "young": {
+      "amount": 5,
+      "unit": "year",
+      "source": "risk",
+      "quote": "children under 5"
+    },
+    "fever": {
+      "amount": 38.9,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "102°F to 104°F or 38.9°C to 40°C"
+    },
+    "infant": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "3 months or younger"
+    },
+    "baby-fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "100.4°F (38°C) or higher"
+    }
+  },
+  "title": {
+    "en": "Food poisoning",
+    "ru": "Пищевое отравление"
+  },
+  "scope": {
+    "en": "For illness after eating. Severe symptoms need urgent help.",
+    "ru": "Если стало плохо после еды. При тяжёлых симптомах нужна срочная помощь."
+  },
+  "terms": {
+    "en": "food poisoning vomiting stomach pain diarrhoea diarrhea after eating outbreak",
+    "ru": "пищевое отравление отравился едой рвота живот тошнота понос после еды заболели вместе"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number now for suspected botulism, double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, muscle weakness, paralysis or a limp child. Do not drive yourself.",
+        "ru": "При подозрении на ботулизм, двоении или тумане в глазах, опущении век, нарушении движения глаз, речи, глотания или дыхания, мышечной слабости, параличе или если ребёнок обмяк, сразу вызывайте экстренную службу. Не садитесь за руль сами."
+      },
+      "support": [
+        {
+          "source": "nhsbot",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "sym",
+          "passage": "When to seek emergency help"
+        }
+      ],
+      "links": [
+        "botulism"
+      ]
+    },
+    {
+      "text": {
+        "en": "For seizures, loss of consciousness, stopped breathing or possible chemical, plant or mushroom poisoning, call emergency services immediately. Do not induce vomiting or give anything by mouth. After wild mushrooms or berries get help even if well. Never wait for symptoms.",
+        "ru": "При судорогах, потере сознания, остановке дыхания или возможном отравлении химикатами, растениями либо грибами немедленно вызывайте экстренную службу. Не вызывайте рвоту и ничего не давайте через рот. После дикорастущих грибов или ягод не ждите симптомов, сразу обратитесь за помощью."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "Immediate action required and waiting for help"
+        },
+        {
+          "source": "plant",
+          "passage": "Wild mushrooms and berries"
+        }
+      ],
+      "links": [
+        "poisoning",
+        "wild-food"
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch breathing. If unresponsive and not breathing normally, start CPR and follow the dispatcher. If unconscious but breathing normally, put the person on their side.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально, начните реанимацию и следуйте указаниям диспетчера. Если без сознания, но дышит нормально, положите на бок."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While waiting for medical help"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "With fever and confusion, difficulty waking, a severe headache, inability to walk, a stiff neck or blue lips, tongue or nails, call emergency services now. Also call now if a child with fever cannot be comforted when crying or refuses to move an arm or leg. Do not wait for a particular temperature.",
+        "ru": "При лихорадке со спутанностью сознания, сильной головной болью, невозможностью ходить, скованностью шеи, посинением губ, языка или ногтей либо если человека трудно разбудить, сразу вызывайте экстренную службу. Также звоните сразу, если ребёнок с температурой безутешно плачет или отказывается двигать рукой или ногой. Не ждите определённой температуры."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "When to contact a medical professional, call emergency services"
+        }
+      ],
+      "links": [
+        "child-fever"
+      ]
+    },
+    {
+      "text": {
+        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} °C or more, contact a doctor immediately. At any age contact a doctor immediately for fever above {fever} °C. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
+        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} °C, сразу свяжитесь с врачом. В любом возрасте при температуре выше {fever} °C немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "When to contact a medical professional"
+        },
+        {
+          "source": "sick",
+          "passage": "Severe symptoms"
+        }
+      ],
+      "links": [
+        "child-fever"
+      ],
+      "speech": {
+        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} degrees Celsius or more, contact a doctor immediately. At any age contact a doctor immediately for fever above {fever} degrees Celsius. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
+        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} градусов Цельсия, сразу свяжитесь с врачом. В любом возрасте при температуре выше {fever} градуса Цельсия немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
+      }
+    },
+    {
+      "text": {
+        "en": "Seek urgent medical advice for blood in stools, diarrhoea longer than {days} days, inability to keep fluids down, little or no urine, dry mouth or dizziness on standing. Do not wait with severe symptoms.",
+        "ru": "Срочно обратитесь к врачу при крови в стуле, поносе дольше {days} дней, невозможности удержать жидкость, скудном или редком мочеиспускании, отсутствии мочи, сухости во рту или головокружении при вставании. При тяжёлых симптомах не ждите."
+      },
+      "support": [
+        {
+          "source": "sick",
+          "passage": "Severe symptoms"
+        },
+        {
+          "source": "fever",
+          "passage": "Fever, equivalent temperature scales"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical advice early for children under {young} years, people aged {older} years or more and anyone with weak immunity. In pregnancy contact a doctor for fever with flu-like symptoms even if mild.",
+        "ru": "Для детей младше {young} лет, людей от {older} лет и тех, у кого ослаблен иммунитет, обратитесь к врачу как можно раньше. При беременности свяжитесь с врачом при температуре даже с лёгкими гриппоподобными симптомами."
+      },
+      "support": [
+        {
+          "source": "sick",
+          "passage": "Symptoms and pregnancy"
+        },
+        {
+          "source": "risk",
+          "passage": "People at increased risk"
+        }
+      ],
+      "links": [
+        "child-dehydration"
+      ]
+    },
+    {
+      "text": {
+        "en": "For ordinary diarrhoea or vomiting, drink safe fluids to prevent dehydration only if fully alert and able to swallow. This does not apply to suspected chemical, plant or mushroom poisoning or botulism. Follow age-specific guidance.",
+        "ru": "При обычном поносе или рвоте пейте безопасную жидкость для профилактики обезвоживания, только если сознание ясное и глотать легко. Это не относится к подозрению на отравление химикатами, растениями, грибами или ботулизм. Учитывайте возраст заболевшего."
+      },
+      "support": [
+        {
+          "source": "sick",
+          "passage": "Symptoms and dehydration"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting"
+        }
+      ],
+      "links": [
+        "dehydration",
+        "child-dehydration"
+      ]
+    },
+    {
+      "text": {
+        "en": "Note food, places, events and animal contact in the week before illness. Keep receipts and labels. Tell local public health services, especially if others are ill too. The last meal may not be the cause.",
+        "ru": "Вспомните еду, места, мероприятия и контакты с животными за неделю до болезни. Сохраните чеки и этикетки. Сообщите в местную санитарную службу, особенно если заболели несколько человек. Причиной могла быть более ранняя еда."
+      },
+      "support": [
+        {
+          "source": "report",
+          "passage": "Write down what you ate and report illness"
+        }
+      ]
+    }
+  ]
+}

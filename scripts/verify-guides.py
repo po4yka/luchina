@@ -14,8 +14,8 @@ LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
-UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
-         "day", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "millilitre", "drop", "percent", "count",
+         "day", "week", "month", "celsius", "fahrenheit", "foot", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -118,15 +118,24 @@ def check_review(review, guide, code):
 
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
+    patterns = {
+        "en": (r"\bcards?\s+((?:“[^”]+”(?:\s*(?:,(?:\s+(?:and|or))?|\band\b|\bor\b)\s*)?)+)", r"“([^”]+)”"),
+        "ru": (r"\bкарточ\w+\s+((?:«[^»]+»(?:\s*(?:,(?:\s+(?:и|или))?|\bи\b|\bили\b)\s*)?)+)", r"«([^»]+)»"),
+    }
     for guide in guides.values():
-        for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
+        targets = {target for step in guide["steps"] for target in step.get("links", [])}
+        for language, (pattern, quote) in patterns.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
-            for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
-                for title in re.findall(pattern, text.get(language, "")):
-                    require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
-                    require(guide["id"] not in approved or titles[title] in approved,
-                            f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
-
+            texts = [guide["scope"] or {}] + [step[field] for step in guide["steps"] for field in ("text", "speech") if field in step]
+            for text in texts:
+                for group in re.findall(pattern, text.get(language, ""), re.IGNORECASE):
+                    for title in re.findall(quote, group):
+                        require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
+                        targets.add(titles[title])
+        for target in sorted(targets):
+            require(target in guides, f"{guide['id']} names an unknown card {target}")
+            require(guide["id"] not in approved or target in approved,
+                    f"{guide['id']} is approved, but it sends the reader to the hidden card {target}")
 
 def check_guide(guide, stem, resources=RESOURCES):
     name = guide.get("id")
@@ -154,10 +163,20 @@ def check_guide(guide, stem, resources=RESOURCES):
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
     for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "category"}, f"{name} has an unknown step field")
+        if "category" in step:
+            check_text(guide, step["category"], used)
+        if "links" in step:
+            links = step["links"]
+            require(isinstance(links, list) and links and all(isinstance(link, str) and re.fullmatch("[a-z]+(-[a-z]+)*", link)
+                    for link in links) and len(links) == len(set(links)) and name not in links, f"{name} has invalid links")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
+            for language in LANGUAGES:
+                visible = sorted(re.findall(r"\{[a-z-]+\}", step["text"][language]))
+                spoken = sorted(re.findall(r"\{[a-z-]+\}", step["speech"][language]))
+                require(visible == spoken, f"{name}/{language} speech changes the values")
         support = step.get("support", [])
         require(support or not guide["medical"], f"{name} has a step without a source passage")
         for item in support:

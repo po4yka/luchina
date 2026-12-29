@@ -1,0 +1,60 @@
+{
+  "content": "3d969d1d40f4e97f",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56f7abc364bf4cbf",
+      "findings": [
+        {
+          "text": "Step 2 (NHS poison): Explicitly prohibit inducing vomiting. Giving nothing by mouth does not communicate this separate precaution against choking and respiratory arrest.",
+          "resolution": "Added the prohibition on inducing vomiting."
+        },
+        {
+          "text": "Steps 1 and 4 (NHS nhsbot): Explicitly identify a limp or floppy child and inability to move a body part as emergency triggers. The current wording restricts floppiness to babies and omits paralysis.",
+          "resolution": "Added paralysis and a limp child as emergency signs."
+        },
+        {
+          "text": "Step 4 (CDC sym, NHS nhsbot): Russian 'слабом сосании' narrows poor feeding to weak sucking, and 'тихом плаче' describes volume alone. Include difficulty feeding and a weak or unusually changed cry.",
+          "resolution": "Expanded feeding and cry changes in Russian."
+        },
+        {
+          "text": "Steps 1 and 5 (NHS nhsbot): The food-focused history omits recent botulinum toxin injections. Tell readers to report injections within the past 4 weeks when symptoms occur, even without suspected food exposure.",
+          "resolution": "Added the NHS time window for reporting injections."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c9ec04c60b25ac31",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9413ba7b508a6b27",
+      "findings": [
+        {
+          "text": "Step 3 (CDC sym): Both languages omit difficulty moving the eyes, a distinct neurological warning sign included in the other cards. Add it to the symptoms to report.",
+          "resolution": "Added difficulty moving the eyes to the report in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3d969d1d40f4e97f",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "food-hygiene",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "hand.raised",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "safe": {
+      "title": "Preventing Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/prevention/",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "chill": {
+      "title": "How to chill, freeze and defrost food safely",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely",
+      "region": "GB",
+      "published": "2017-12-18",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "bleach": {
+      "title": "How to Safely Clean and Sanitize with Bleach",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "ge": {
+      "title": "სურსათის ეროვნული სააგენტო გირჩევთ",
+      "publisher": "National Food Agency of Georgia",
+      "url": "https://nfa.gov.ge/Ge/News/Details/221",
+      "region": "GE",
+      "published": "2020-12-30",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text."
+    }
+  },
+  "values": {
+    "hands": {
+      "amount": 20,
+      "unit": "second",
+      "source": "safe",
+      "quote": "at least 20 seconds"
+    }
+  },
+  "title": {
+    "en": "Keep raw food separate",
+    "ru": "Как разделить сырую и готовую еду"
+  },
+  "scope": {
+    "en": "Prevent germs from raw food from reaching food you are about to eat.",
+    "ru": "Как не перенести микробы с сырых продуктов на готовые."
+  },
+  "terms": {
+    "en": "cross contamination separate raw chicken juices board knife kitchen hygiene",
+    "ru": "сок сырого мяса сырая курица разделочная доска нож гигиена кухня перекрёстное загрязнение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Wash hands with soap and safe water for at least {hands} seconds before eating and before, during and after cooking, especially after touching raw foods, eggs or flour.",
+        "ru": "Мойте руки с мылом безопасной водой не менее {hands} секунд перед едой, до, во время и после готовки, особенно после контакта с сырыми продуктами, яйцами или мукой."
+      },
+      "support": [
+        {
+          "source": "safe",
+          "passage": "Clean, wash your hands"
+        },
+        {
+          "source": "water",
+          "passage": "Overview"
+        }
+      ],
+      "links": [
+        "hygiene-without-water"
+      ],
+      "timer": "hands"
+    },
+    {
+      "text": {
+        "en": "Seal raw meat, poultry and seafood separately below ready-to-eat food. Separate them when shopping and in coolers too. Store eggs separately in their original carton in the main fridge compartment.",
+        "ru": "Герметично упакуйте сырое мясо, птицу, рыбу и морепродукты по отдельности ниже готовой еды. Разделяйте их и при покупке, и в сумке-холодильнике. Яйца держите отдельно в заводской упаковке в основной камере холодильника."
+      },
+      "support": [
+        {
+          "source": "four",
+          "passage": "Separate"
+        },
+        {
+          "source": "chill",
+          "passage": "Storing food in the fridge"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not wash raw meat, poultry, eggs or seafood. Splashes spread germs. Rinse fruit and vegetables under safe running water before peeling or cutting. Do not use soap or bleach on food.",
+        "ru": "Не мойте сырое мясо, птицу, яйца, рыбу и морепродукты. Брызги разносят микробы. До чистки или нарезки промойте фрукты и овощи под безопасной проточной водой. Не мойте продукты мылом и отбеливателем."
+      },
+      "support": [
+        {
+          "source": "four",
+          "passage": "Clean and Separate"
+        },
+        {
+          "source": "ge",
+          "passage": "Wash produce under running water after washing hands"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use separate boards, knives and plates for raw meat, poultry and seafood. Never put cooked food or salad on them without washing. Discard ready-to-eat food touched by raw meat, poultry or seafood juices.",
+        "ru": "Выделите отдельные доски, ножи и тарелки для сырого мяса, птицы, рыбы и морепродуктов. Не используйте их для салата и готовой еды без мытья. Выбросьте готовую еду, на которую попал сок этих сырых продуктов."
+      },
+      "support": [
+        {
+          "source": "four",
+          "passage": "Separate cutting boards and plates"
+        },
+        {
+          "source": "ge",
+          "passage": "Separate boards and separate raw meat and fish from cooked food"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash utensils, boards and counters with hot soapy water after each use. Discard wooden boards touched by floodwater. Clean and sanitise reusable equipment before preparing food.",
+        "ru": "После каждого использования мойте приборы, доски и стол горячей водой с мылом. Выбросьте деревянные доски после контакта с паводковой водой. До готовки вымойте и обеззаразьте пригодный для повторного использования инвентарь."
+      },
+      "support": [
+        {
+          "source": "four",
+          "passage": "Wash surfaces and utensils after each use"
+        },
+        {
+          "source": "bleach",
+          "passage": "Food cans and surfaces"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a flood, wooden cutting boards"
+        },
+        {
+          "source": "ge",
+          "passage": "Wash boards after use"
+        }
+      ],
+      "links": [
+        "kitchen-cleaning"
+      ]
+    }
+  ]
+}

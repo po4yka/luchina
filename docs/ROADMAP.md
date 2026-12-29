@@ -170,11 +170,13 @@ Status on 26 December 2026: the guide format, the approval rule and the withdraw
 | Gas and carbon monoxide | 4 |
 | Power failure | 6 |
 | Water and sanitation | 8 |
-| Food storage | 6 |
+| Food storage | 20 |
 | Earthquakes and floods | 4 each |
 | Extreme temperatures | 6 |
 | Evacuation and family communication | 5 each |
 | Children, older adults and pets | 6 |
+
+On 29 December 2026, the [food collection](FOOD.md) expanded from six to twenty guides. The approval rule still applies to each guide.
 
 Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 

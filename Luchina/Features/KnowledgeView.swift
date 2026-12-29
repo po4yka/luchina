@@ -9,6 +9,8 @@ struct Guide: Identifiable {
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
+        var links: [String] = []
+        var category: String?
     }
 
     struct Source: Identifiable {
@@ -34,6 +36,15 @@ struct Guide: Identifiable {
     var updated: String?
     var version = 0
     var bundledContent: String?
+
+    /// Do not jump over a warning or a required action between two sets of choices.
+    func categories(at step: Int) -> Range<Int> {
+        guard steps.indices.contains(step), steps[step].category != nil else { return 0 ..< 0 }
+        var start = step, end = step + 1
+        while start > 0, steps[start - 1].category != nil { start -= 1 }
+        while end < steps.count, steps[end].category != nil { end += 1 }
+        return start ..< end
+    }
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -88,7 +99,8 @@ extension Guide {
                  speech: step.speech.map { guide.render($0, language) },
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount }, links: step.links ?? [],
+                 category: step.category.map { guide.render($0, language) })
         }
     }
 }
@@ -324,12 +336,15 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onChange(of: place, initial: true) { session?.guide = place }
+        .onAppear { session?.guide = place }
+        .onChange(of: place) { session?.guide = place }
         .onDisappear {
             stopReading()
             rhythm.stop()
-            session?.guide = nil
-            session?.leaveGuide()
+            if session?.guide?.id == place.id {
+                session?.guide = nil
+                session?.leaveGuide()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
@@ -377,6 +392,15 @@ struct GuideView: View {
         speaker.stopSpeaking(at: .immediate)
     }
 
+    private var related: [Guide] {
+        let ids = guide.steps[step].links
+        guard !ids.isEmpty, !guide.discreet else { return [] }
+        let current = GuideLibrary.bundled.guides
+        return ids.compactMap { id in
+            current.first { $0.id == id && $0.discreet != true }.map { Guide($0, app.guides.language) }
+        }
+    }
+
     private var instructions: some View {
         List {
             Section {
@@ -389,6 +413,9 @@ struct GuideView: View {
                     if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
+                    if let category = guide.steps[step].category {
+                        Text(category).font(.headline).accessibilityAddTraits(.isHeader)
+                    }
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
@@ -414,6 +441,21 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                }
+                ForEach(guide.categories(at: step), id: \.self) { index in
+                    if index != step, let category = guide.steps[index].category {
+                        Button(category) { place.step = index }
+                            .accessibilityIdentifier("guide.category.\(index)")
+                    }
+                }
+                ForEach(related) { target in
+                    NavigationLink {
+                        GuideView(guide: target)
+                    } label: {
+                        Label(target.title, systemImage: target.icon)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityIdentifier("guide.related.\(target.id)")
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)

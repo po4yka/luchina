@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "id": "leftovers",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "takeoutbag.and.cup.and.straw",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "rice": {
+      "title": "Home food fact checker",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker",
+      "region": "GB",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "chill": {
+      "title": "How to chill, freeze and defrost food safely",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely",
+      "region": "GB",
+      "published": "2017-12-18",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cook": {
+      "title": "Cook to a Safe Minimum Internal Temperature",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+      "region": "US",
+      "published": "2024-11-21",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "safe": {
+      "title": "Preventing Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/prevention/",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "heat": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
+    },
+    "rice": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "rice",
+      "quote": "consume within 24 hours"
+    },
+    "keep": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "chill",
+      "quote": "Eat leftovers within 48 hours"
+    },
+    "temp": {
+      "amount": 74,
+      "unit": "celsius",
+      "source": "cook",
+      "quote": "165°F (74°C)"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "at room temperature for 2 hours or more"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "heat",
+      "quote": "above 90° F (32° C)"
+    },
+    "cool": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "rice",
+      "quote": "ideally within one hour"
+    }
+  },
+  "title": {
+    "en": "Cool and reheat leftovers",
+    "ru": "Как хранить и разогревать готовую еду"
+  },
+  "scope": {
+    "en": "For safely cooked food. Rice has a shorter limit.",
+    "ru": "Для правильно приготовленных блюд. Для риса срок короче."
+  },
+  "terms": {
+    "en": "leftover rice pasta soup cooked food storage reheating cool dinner",
+    "ru": "остатки блюда рис макароны суп готовая еда разогреть вчерашний плов остыть хранить рис"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Divide leftovers promptly into small shallow containers. Refrigerate at {cold} °C or colder. Cool rice especially quickly. Do not leave it in the pot or rice cooker.",
+        "ru": "Сразу разложите остатки по небольшим неглубоким ёмкостям. Уберите в холодильник при {cold} °C или ниже. Рис охладите как можно быстрее. Не оставляйте его в кастрюле или рисоварке."
+      },
+      "support": [
+        {
+          "source": "safe",
+          "passage": "Chill, shallow containers"
+        },
+        {
+          "source": "four",
+          "passage": "Chill"
+        },
+        {
+          "source": "rice",
+          "passage": "Rice"
+        }
+      ],
+      "speech": {
+        "en": "Divide leftovers promptly into small shallow containers. Refrigerate at {cold} degrees Celsius or colder. Cool rice especially quickly. Do not leave it in the pot or rice cooker.",
+        "ru": "Сразу разложите остатки по небольшим неглубоким ёмкостям. Уберите в холодильник при {cold} градусах Цельсия или ниже. Рис охладите как можно быстрее. Не оставляйте его в кастрюле или рисоварке."
+      }
+    },
+    {
+      "text": {
+        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
+      },
+      "support": [
+        {
+          "source": "fda",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "heat",
+          "passage": "Check Time and Temperatures"
+        }
+      ],
+      "speech": {
+        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
+      }
+    },
+    {
+      "text": {
+        "en": "Aim to chill rice within {cool} hour. Use refrigerated rice within {rice} hours. Reheat it only once. Reheating cannot undo unsafe storage.",
+        "ru": "Постарайтесь охладить рис за {cool} час. Рис из холодильника используйте в течение {rice} часов. Разогревайте только один раз. Разогрев не исправит опасное хранение."
+      },
+      "support": [
+        {
+          "source": "rice",
+          "passage": "How long can you safely eat rice for after cooking?"
+        },
+        {
+          "source": "rice",
+          "passage": "Can you reheat rice?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For other leftovers such as soup or cooked pasta, UK guidance says to eat them within {keep} hours if properly chilled, or freeze sooner. Follow any shorter label limit.",
+        "ru": "Другие охлаждённые блюда, например суп или макароны, по британским рекомендациям съешьте в течение {keep} часов или заморозьте раньше. Соблюдайте более короткий срок на упаковке."
+      },
+      "support": [
+        {
+          "source": "chill",
+          "passage": "Leftovers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before reheating check how the food was kept. If it was stored unsafely or you do not know, discard without tasting.",
+        "ru": "Перед разогревом проверьте, как хранили еду. Если условия были опасными или неизвестны, выбросьте без пробы."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "fda",
+          "passage": "Once Power is Restored"
+        }
+      ],
+      "links": [
+        "food-after-power-cut"
+      ]
+    },
+    {
+      "text": {
+        "en": "Reheat only the portion you need to at least {temp} °C throughout. Stir during microwave heating and after heating let the dish stand as directed on the pack. Check for cold spots with a food thermometer.",
+        "ru": "Разогрейте только нужную порцию минимум до {temp} °C по всему объёму. В микроволновке перемешайте в середине нагрева. После нагрева дайте блюду постоять, как указано на упаковке. Проверьте разные места пищевым термометром."
+      },
+      "support": [
+        {
+          "source": "cook",
+          "passage": "Leftovers"
+        },
+        {
+          "source": "four",
+          "passage": "Microwave food thoroughly"
+        }
+      ],
+      "links": [
+        "cooking-temperatures"
+      ],
+      "speech": {
+        "en": "Reheat only the portion you need to at least {temp} degrees Celsius throughout. Stir during microwave heating and after heating let the dish stand as directed on the pack. Check for cold spots with a food thermometer.",
+        "ru": "Разогрейте только нужную порцию минимум до {temp} градусов Цельсия по всему объёму. В микроволновке перемешайте в середине нагрева. После нагрева дайте блюду постоять, как указано на упаковке. Проверьте разные места пищевым термометром."
+      }
+    }
+  ]
+}

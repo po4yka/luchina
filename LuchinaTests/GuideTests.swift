@@ -21,6 +21,71 @@ private func approved(_ id: String) throws -> Bool {
     return try review.approves(GuideReview.content(#require(GuideLibrary.bundledFiles[id])))
 }
 
+@Suite struct FoodGuideTests {
+    private func card(_ id: String) throws -> GuideDocument {
+        let data = try #require(GuideLibrary.bundledFiles[id])
+        return try GuideDocument.load(data, id: id)
+    }
+
+    @Test func bundledFoodCardsAndReviewsAgree() throws {
+        let files = GuideLibrary.bundledFiles
+        let reviews = GuideLibrary.bundledReviews
+        for id in FoodGuideSection.allIDs {
+            let file = try #require(files[id])
+            let guide = try GuideDocument.load(file, id: id)
+            let review = try JSONDecoder().decode(GuideReview.self, from: #require(reviews[id]))
+            #expect(review.content == GuideReview.content(file), "\(id)")
+            #expect(guide.medical)
+            #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
+            #expect(Set(guide.sources.values.map(\.url)).count == guide.sources.count, "\(id)")
+            for step in guide.steps {
+                #expect((step.links ?? []).allSatisfy { files[$0] != nil && $0 != id })
+            }
+        }
+    }
+
+    @Test(arguments: [AppLanguage.english, .russian])
+    func decisionsAndSpokenLimits(_ language: AppLanguage) throws {
+        let ru = language == .russian
+        let outage = Guide(try card("food-after-power-cut"), language)
+        let fridge = Guide(try card("fridge-without-power"), language)
+        let freezer = Guide(try card("thawed-food"), language)
+        let food = Guide(try card("food-after-flood"), language)
+        let kitchen = Guide(try card("kitchen-cleaning"), language)
+        for guide in [outage, fridge, freezer] {
+            #expect(guide.steps.contains { $0.text.contains("4 °C") })
+            #expect(!guide.steps.contains { $0.text.contains(ru ? "4 °C и выше" : "4 °C or warmer") })
+            for step in guide.steps where step.text.contains("°C") {
+                #expect(step.speech?.contains(ru ? "Цельсия" : "Celsius") == true)
+            }
+        }
+        #expect(outage.categories(at: 4).isEmpty)
+        #expect(outage.categories(at: 5) == 5 ..< 8)
+        #expect(outage.categories(at: 7) == 5 ..< 8)
+        #expect(freezer.categories(at: 2).isEmpty)
+        #expect(freezer.categories(at: 4) == 3 ..< 6)
+        #expect(fridge.steps[3].links.contains("food-hygiene"))
+        #expect(fridge.steps[5].text.contains(ru ? "оттаявшую" : "thawed"))
+        #expect(outage.steps[6].text.contains(ru ? "фруктовый сок" : "fruit juice"))
+        #expect(freezer.steps[1].text.contains(ru ? "мороженое" : "ice cream"))
+        #expect(freezer.steps[4].text.contains(ru ? "6 часов" : "6 hours"))
+        let cleaning = try #require(food.steps.firstIndex { $0.links.contains("kitchen-cleaning") })
+        let boil = try #require(food.steps.firstIndex { $0.timer == 120 })
+        #expect(cleaning < boil)
+        #expect(food.steps[boil + 1].text.contains(ru ? "1 часа" : "1 hour"))
+        #expect(food.steps[3].text.contains(ru ? "топливо" : "fuel"))
+        #expect(kitchen.steps[3].text.contains(ru ? "не смешивайте" : "Never mix"))
+        #expect(kitchen.steps[5].text.contains(ru ? "3,8" : "3.8"))
+        #expect(try card("unsafe-cans").steps.allSatisfy { $0.timer == nil })
+        #expect(try card("unsafe-cans").steps.first?.links == ["botulism"])
+        #expect(try card("cook-without-power").steps.first?.links == ["carbon-monoxide"])
+        let illness = Guide(try card("food-poisoning"), language)
+        #expect(illness.steps.contains { $0.speech?.contains(ru ? "младенцу" : "baby") == true })
+        #expect(try card("leftovers").values["cool"]?.source == "rice")
+        #expect(try card("food-supply").steps.contains { $0.text[language.rawValue]?.contains(ru ? "Продолжайте кормить грудью" : "Continue breastfeeding") == true })
+    }
+}
+
 /// `scripts/verify-guides.py` calculates the recorded code from the source files. The app must calculate the same code.
 @Test func `the app and the verifier use the same content code`() throws {
     #expect(Set(GuideLibrary.bundledReviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
@@ -241,13 +306,23 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("wildfire-smoke", ["mask": 95, "child": 2]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
-    ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1, "hot-f": 90, "hot": 32]),
-    ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40, "veg": 6, "hot-f": 90, "hot": 32]),
+    ("food-supply", ["days": 3, "water": 3, "fridge": 4, "cold": 4]),
+    ("food-plan", ["fridge": 4, "weeks": 2, "cold": 4]),
+    ("food-dates", ["cold": 4, "keep": 48, "thaw": 24, "rice": 24, "cool": 1]),
+    ("fridge-without-power", ["fridge": 4, "cold": 4, "full": 48, "half": 24]),
+    ("food-after-power-cut", ["fridge": 4, "cold": 4, "warm": 2, "heat": 1, "hot": 32]),
+    ("thawed-food", ["cold": 4, "veg": 6]),
+    ("cooking-temperatures", ["cut": 63, "rest": 3, "ground": 71, "temp": 74]),
+    ("food-hygiene", ["hands": 20]),
+    ("leftovers", ["cold": 4, "rice": 24, "keep": 48, "temp": 74, "warm": 2, "heat": 1, "hot": 32, "cool": 1]),
+    ("travel-food", ["cold": 4, "warm": 2, "heat": 1, "hot": 32, "milk": 24, "thaw": 24]),
+    ("food-allergies", ["again": 5, "older": 65, "young": 5]),
+    ("kitchen-cleaning", ["low": 5, "high": 9, "bleach": 15, "water": 3.8]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
-    ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1, "min": 4, "max": 8]),
-    ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "grill-feet": 10, "bleach": 1,
-                             "water": 10]),
-    ("food-supply", ["days": 3, "water": 3]),
+    ("cook-without-power", ["fridge": 4, "away-feet": 20, "cold": 4, "away": 6]),
+    ("botulism", ["weeks": 4]),
+    ("unsafe-cans", ["oil": 4, "honey": 1, "wash": 2]),
+    ("food-poisoning", ["days": 3, "older": 65, "young": 5, "fever": 38.9, "infant": 3, "baby-fever": 38]),
     ("water-supply", ["litres": 3, "days": 3, "months": 6]),
     ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
     ("hygiene-without-water", ["wash": 20, "alcohol": 60]),

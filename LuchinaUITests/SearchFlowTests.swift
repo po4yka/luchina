@@ -60,6 +60,39 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testFoodSearchAndRelatedEmergencyGuide() {
+        let queries = [
+            ("en-GE", "botulism"), ("ru-KZ", "ботулизм"), ("de-DE", "Botulismus"),
+            ("fr-FR", "botulisme"), ("es-ES", "botulismo"), ("it-IT", "botulismo"),
+            ("pl-PL", "botulizm"), ("uk-UA", "ботулізм"), ("ka-GE", "ბოტულიზმი"),
+        ]
+        for (locale, query) in queries {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            search(query)
+            tap(any("guide.botulism"))
+            let instruction = any("guide.instruction")
+            XCTAssertTrue(instruction.appears(), locale)
+            XCTAssertLessThan(instruction.frame.minY + 60, any("guide.next").frame.minY, locale)
+            capture("Food emergency \(locale)")
+            app.terminate()
+        }
+
+        launch("ru-GE", ["-showHiddenGuides"])
+        app.openTab(4)
+        tap(any("guides.browse"))
+        tap(any("browse.group.supplies"))
+        XCTAssertTrue(any("guide.botulism").appears())
+        tap(any("guide.unsafe-cans"))
+        let original = any("guide.instruction").label
+        tap(any("guide.related.botulism"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertNotEqual(any("guide.instruction").label, original)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(any("guide.related.botulism").appears())
+        XCTAssertEqual(any("guide.instruction").label, original)
+    }
+
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)

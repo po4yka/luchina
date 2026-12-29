@@ -6,57 +6,141 @@
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "powercut": {
+    "uk": {
       "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
+      "publisher": "Be Ready",
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
       "region": "GB",
       "published": "2026-10-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "foodstock": {
+    "va": {
+      "title": "Nutrition Guide During a Disaster or Flu Pandemic (January 2024)",
+      "publisher": "US Department of Veterans Affairs",
+      "url": "https://www.nutrition.va.gov/docs/UpdatedPatientEd/NutritionGuideDuringADisasterOrFluPandemicJan2024.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "illinois": {
       "title": "Food",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/food",
+      "publisher": "Ready Illinois",
+      "url": "https://ready.illinois.gov/plan/food.html",
       "region": "US",
-      "published": "2026-03-12",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     },
-    "kit": {
-      "title": "Build A Kit",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/kit",
+    "ukwater": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
       "region": "US",
-      "published": "2026-07-01",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     },
-    "foodpower": {
+    "nj": {
+      "title": "Food and Water in an Emergency",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan/preparedness_foodwater.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "dry": {
+      "title": "How do I store dry goods?",
+      "publisher": "USDA",
+      "url": "https://ask.fsis.usda.gov/article/How-do-I-store-dry-goods",
+      "region": "US",
+      "published": "2024-10-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
       "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
+      "publisher": "FDA",
       "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
       "region": "US",
       "published": "2024-03-05",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "home": {
+      "title": "Home-Canned Foods",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/prevention/home-canned-foods.html",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "dents": {
+      "title": "Jefferson County Emergency Preparedness Guide (2018)",
+      "publisher": "Jefferson County",
+      "url": "https://www.epa.gov/system/files/documents/2022-01/jefferson-county-emergency-preparedness-guide-2018.pdf#page=15",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
     "days": {
       "amount": 3,
       "unit": "day",
-      "source": "powercut",
-      "quote": "at least 3 days’ worth of bottled water"
+      "source": "uk",
+      "quote": "at least 3 days’ worth"
     },
     "water": {
       "amount": 3,
       "unit": "litre",
-      "source": "powercut",
+      "source": "uk",
       "quote": "3 litres per person per day"
+    },
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "cdc",
+      "quote": "4 hours in a refrigerator"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
     }
   },
   "title": {
@@ -64,137 +148,199 @@
     "ru": "Запас еды на случай ЧС"
   },
   "scope": {
-    "en": "To prepare food for several days without shops, power or tap water.",
-    "ru": "Как подготовить еду на несколько дней без магазинов, электричества и воды из крана."
+    "en": "Prepare for closed shops and loss of power or water.",
+    "ru": "Если магазины закроются, отключат свет или воду."
   },
   "terms": {
-    "en": "food supply stock emergency kit canned water storage water shelf expiry",
-    "ru": "запас еды продукты консервы вода тревожный чемоданчик чс крупа хранение запас воды срок годности"
+    "en": "emergency pantry food supplies stock storage kit no cooking rations",
+    "ru": "запас еды продукты консервы запасаться закупка питание хранение еды без готовки паёк"
   },
   "steps": [
     {
       "text": {
-        "en": "Keep food for at least {days} days that does not spoil and needs no fridge, cooking, water or preparation.",
-        "ru": "Держите запас еды не меньше чем на {days} дня: такой, что не портится и не требует холодильника, готовки, воды и приготовления."
+        "en": "Keep at least {days} days of familiar food that needs no fridge, cooking or added water. Choose packs you can finish in one meal.",
+        "ru": "Запасите привычную еду минимум на {days} дня. Она должна храниться без холодильника и не требовать готовки и добавления воды. Выбирайте упаковки на один приём пищи."
       },
       "support": [
         {
-          "source": "powercut",
-          "passage": "Actions to take to prepare for a power cut"
+          "source": "uk",
+          "passage": "Prepare for a power cut"
         },
         {
-          "source": "foodstock",
-          "passage": "Suggested Emergency Food Supplies"
+          "source": "va",
+          "passage": "Food"
+        }
+      ],
+      "links": [
+        "food-plan"
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose ready-to-eat commercially canned meat, beans, fruit and vegetables, cereal and dried fruit. Check ingredients for allergies and special diets. Avoid salty foods when water is scarce.",
+        "ru": "Подойдут готовые к употреблению заводские мясные, бобовые, фруктовые и овощные консервы, сухие завтраки и сухофрукты. Проверьте состав с учётом аллергий и диет. Когда воды мало, избегайте солёного."
+      },
+      "support": [
+        {
+          "source": "uk",
+          "passage": "Prepare for a power cut"
+        },
+        {
+          "source": "illinois",
+          "passage": "Suggested food supplies"
+        },
+        {
+          "source": "va",
+          "passage": "Food, salty foods"
+        },
+        {
+          "source": "home",
+          "passage": "Boil home-canned foods before eating"
+        }
+      ],
+      "links": [
+        "food-allergies"
+      ]
+    },
+    {
+      "text": {
+        "en": "Store a manual can opener and clean utensils with the food.",
+        "ru": "Положите к запасу ручной консервный нож и чистые столовые приборы."
+      },
+      "support": [
+        {
+          "source": "illinois",
+          "passage": "Manual can opener and utensils"
         }
       ]
     },
     {
       "text": {
-        "en": "Choose what your family eats: canned meat, fruit and vegetables, dried fruit, cereal, bars, peanut butter.",
-        "ru": "Выбирайте то, что ест семья: мясные, овощные и фруктовые консервы, сухофрукты, сухие завтраки, батончики, арахисовую пасту."
+        "en": "UK planning figure for bottled drinking water — {water} litres per person per day for at least {days} days. Allow extra for preparing formula if needed, heat, cooking, washing and pets. Follow local advice.",
+        "ru": "Британский ориентир для бутилированной питьевой воды — {water} литра на человека в день минимум на {days} дня. Добавьте запас для приготовления смеси при необходимости, на жару, готовку, мытьё и нужды животных. Учтите местные рекомендации."
       },
       "support": [
         {
-          "source": "foodstock",
-          "passage": "Suggested Emergency Food Supplies"
+          "source": "uk",
+          "passage": "Prepare for a power cut"
+        },
+        {
+          "source": "ukwater",
+          "passage": "Prepare for a water supply interruption"
         }
+      ],
+      "links": [
+        "water-supply"
       ]
     },
     {
       "text": {
-        "en": "Keep a manual can opener and utensils with the food.",
-        "ru": "Держите рядом ручной консервный нож и столовые приборы."
+        "en": "Continue breastfeeding. If formula is needed, prefer single-use ready-to-feed liquid formula. Check the date and packaging. Do not dilute it. Use clean feeding equipment.",
+        "ru": "Продолжайте кормить грудью. Если нужна смесь, предпочтительна готовая жидкая смесь в разовой упаковке. Проверьте срок и упаковку. Не разбавляйте. Используйте чистые принадлежности для кормления."
       },
       "support": [
         {
-          "source": "foodstock",
-          "passage": "Suggested Emergency Food Supplies"
-        },
-        {
-          "source": "powercut",
-          "passage": "Actions to take to prepare for a power cut"
+          "source": "baby",
+          "passage": "Special considerations for emergencies, breastfeeding and formula"
         }
+      ],
+      "links": [
+        "infant-feeding"
       ]
     },
     {
       "text": {
-        "en": "Keep {water} litres of bottled water per person per day, for at least {days} days.",
-        "ru": "Держите по {water} литра бутилированной воды на человека в день, не меньше чем на {days} дня."
+        "en": "Include pet food. Check the needs of each person when you replace supplies.",
+        "ru": "Добавьте корм для животных. При пополнении запаса сверяйтесь с потребностями каждого члена семьи."
       },
       "support": [
         {
-          "source": "powercut",
-          "passage": "Actions to take to prepare for a power cut"
+          "source": "uk",
+          "passage": "Prepare for a power cut"
+        },
+        {
+          "source": "nj",
+          "passage": "Special needs"
         }
+      ],
+      "links": [
+        "pets"
       ]
     },
     {
       "text": {
-        "en": "If needed, add special diet food, baby food, ready-to-feed formula that needs no water, bottles, pet food and pet water. See the cards “Feed an infant without safe water” and “Pets in an emergency”.",
-        "ru": "Если нужно, добавьте диетическое и детское питание, готовую жидкую смесь, не требующую воды, бутылочки, корм и воду для животных. См. карточки «Как кормить младенца без безопасной воды» и «Домашние животные в чрезвычайной ситуации»."
+        "en": "Keep supplies cool, dry and above possible flood water. Rotate stock. Do not use bottled water touched by flood water or with any odour.",
+        "ru": "Храните запас в сухом прохладном месте выше возможного уровня затопления. Обновляйте его. Не используйте бутилированную воду с любым запахом или затронутую паводком."
       },
       "support": [
         {
-          "source": "powercut",
-          "passage": "Actions to take to prepare for a power cut"
+          "source": "dry",
+          "passage": "How do I store dry goods?"
         },
         {
-          "source": "foodstock",
-          "passage": "Suggested Emergency Food Supplies"
-        },
-        {
-          "source": "kit",
-          "passage": "Additional Emergency Supplies"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Store food and water in a cool, dry place, and above flood level if floods are possible. Do not drink or use bottled water that smells or that flood water reached.",
-        "ru": "Храните запас в прохладном сухом месте, при угрозе наводнения — выше возможного уровня воды. Не пейте и не используйте бутилированную воду с запахом или ту, до которой дошла вода при наводнении."
-      },
-      "support": [
-        {
-          "source": "kit",
-          "passage": "Maintaining Your Kit"
-        },
-        {
-          "source": "foodpower",
+          "source": "fda",
           "passage": "Prepare Yourself Before Power Emergencies"
+        },
+        {
+          "source": "nj",
+          "passage": "Rotate your supply"
         }
+      ],
+      "links": [
+        "food-dates",
+        "dry-food",
+        "food-after-flood"
       ]
     },
     {
       "text": {
-        "en": "Check expiry dates and replace expired food. Once a year, review the household needs.",
-        "ru": "Проверяйте сроки годности, заменяйте просроченное и раз в год пересматривайте нужды семьи."
+        "en": "Never taste suspect food. Discard leaking, damaged or swollen cans and uncertain preserves.",
+        "ru": "Не пробуйте сомнительную еду. Выбросьте текущие, повреждённые или вздутые банки и сомнительные заготовки."
       },
       "support": [
         {
-          "source": "kit",
-          "passage": "Maintaining Your Kit"
+          "source": "home",
+          "passage": "When in doubt, throw it out"
         },
         {
-          "source": "foodstock",
-          "passage": "Food Safety and Sanitation"
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "dents",
+          "passage": "Food safety, damaged and corroded cans"
+        },
+        {
+          "source": "chart",
+          "passage": "Refrigerated food, cold target"
         }
+      ],
+      "links": [
+        "unsafe-cans"
       ]
     },
     {
       "text": {
-        "en": "Throw away swollen, dented, cracked, rusty, leaking or holed cans, food with an unusual smell, colour or texture, and food you are not sure about. See the card “Unsafe canned food and botulism”; after a flood use the card “Food after a flood”, after a power cut the card “Food after a power cut”.",
-        "ru": "Выбрасывайте вздутые, помятые, треснувшие, ржавые, текущие и пробитые банки, еду с необычным запахом, цветом или консистенцией и ту, в которой не уверены. См. карточку «Опасные консервы и ботулизм», а после наводнения или отключения света — карточки «Еда после наводнения» и «Еда после отключения электричества»."
+        "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} °C or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} °C or below. Never taste to check.",
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} °C или ниже. Не пробуйте для проверки."
       },
       "support": [
         {
-          "source": "foodstock",
-          "passage": "Food Safety and Sanitation"
+          "source": "cdc",
+          "passage": "Power outages, during and after"
         },
         {
-          "source": "foodpower",
-          "passage": "Keep Food Safe"
+          "source": "chart",
+          "passage": "Refrigerated food"
         }
-      ]
+      ],
+      "links": [
+        "food-after-power-cut"
+      ],
+      "speech": {
+        "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} degrees Celsius or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} degrees Celsius or below. Never taste to check.",
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} градусов Цельсия или ниже. Не пробуйте для проверки."
+      }
     }
   ]
 }

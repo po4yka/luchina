@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "travel-food",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "car",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "va": {
+      "title": "Nutrition Guide During a Disaster or Flu Pandemic (January 2024)",
+      "publisher": "US Department of Veterans Affairs",
+      "url": "https://www.nutrition.va.gov/docs/UpdatedPatientEd/NutritionGuideDuringADisasterOrFluPandemicJan2024.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "travel": {
+      "title": "Handling Food Safely While Eating Outdoors",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "heat": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "baby": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
+      "region": "US",
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "at room temperature for 2 hours or more"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "heat",
+      "quote": "above 90° F (32° C)"
+    },
+    "milk": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "baby",
+      "quote": "with frozen ice packs for up to 24 hours"
+    },
+    "thaw": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "baby",
+      "quote": "within 24 hours from the time it thaws completely"
+    }
+  },
+  "title": {
+    "en": "Food on the move and in hot weather",
+    "ru": "Еда в дороге, эвакуации и жару"
+  },
+  "scope": {
+    "en": "For a journey, evacuation or picnic.",
+    "ru": "Как перевезти еду и сохранить холод."
+  },
+  "terms": {
+    "en": "picnic travel food evacuation hot car cooler summer transport ice pack",
+    "ru": "еда в дороге эвакуация жара пикник машина термосумка поездка перевозка продуктов"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you cannot keep food cold, take shelf-stable single portions that need no cooking or added water. Check dietary needs. Pack safe drinking water.",
+        "ru": "Без охлаждения берите разовые порции, которым не нужны холодильник, готовка и добавление воды. Учтите диеты. Возьмите безопасную питьевую воду."
+      },
+      "support": [
+        {
+          "source": "va",
+          "passage": "Single serve foods"
+        },
+        {
+          "source": "travel",
+          "passage": "Pack and transport food safely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use ice or frozen packs to keep food at {cold} °C or below. Check with a thermometer. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
+        "ru": "Держите еду со льдом или аккумуляторами холода при {cold} °C или ниже. Проверяйте термометром. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
+      },
+      "support": [
+        {
+          "source": "travel",
+          "passage": "Keep cold food cold and organise cooler contents"
+        },
+        {
+          "source": "chart",
+          "passage": "Cold storage"
+        }
+      ],
+      "speech": {
+        "en": "Use ice or frozen packs to keep food at {cold} degrees Celsius or below. Check with a thermometer. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
+        "ru": "Держите еду со льдом или аккумуляторами холода при {cold} градусах Цельсия или ниже. Проверяйте термометром. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
+      }
+    },
+    {
+      "text": {
+        "en": "Pack raw meat, poultry, fish and shellfish in leakproof containers away from other food. Use separate plates and utensils for raw and cooked food. Do not leave food in a hot car.",
+        "ru": "Упакуйте сырое мясо, птицу, рыбу и морепродукты герметично, отдельно от другой еды. Для сырого и готового берите разные тарелки и приборы. Не оставляйте еду в горячей машине."
+      },
+      "support": [
+        {
+          "source": "travel",
+          "passage": "Prevent cross-contamination"
+        },
+        {
+          "source": "four",
+          "passage": "Separate"
+        }
+      ],
+      "links": [
+        "food-hygiene"
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
+      },
+      "support": [
+        {
+          "source": "fda",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "heat",
+          "passage": "Check Time and Temperatures"
+        }
+      ],
+      "speech": {
+        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
+      }
+    },
+    {
+      "text": {
+        "en": "Transport freshly expressed breast milk in a cooler with frozen packs for up to {milk} hours. On arrival use, refrigerate or freeze immediately.",
+        "ru": "Свежесцеженное грудное молоко везите в сумке-холодильнике с замороженными аккумуляторами холода до {milk} часов. По прибытии сразу используйте, уберите в холодильник или заморозьте."
+      },
+      "support": [
+        {
+          "source": "baby",
+          "passage": "Transporting breast milk and supplies"
+        }
+      ],
+      "links": [
+        "infant-feeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check frozen breast milk en route and on arrival. If ice crystals remain, you can refreeze it. After complete thawing, keep cold and use within {thaw} hours from that point. Never refreeze fully thawed breast milk.",
+        "ru": "Проверяйте замороженное грудное молоко в дороге и по прибытии. Если остались кристаллы льда, его можно снова заморозить. После полного оттаивания держите в холоде, используйте в течение {thaw} часов с этого момента и больше не замораживайте."
+      },
+      "support": [
+        {
+          "source": "baby",
+          "passage": "Transporting previously frozen milk"
+        }
+      ],
+      "links": [
+        "infant-feeding"
+      ]
+    }
+  ]
+}

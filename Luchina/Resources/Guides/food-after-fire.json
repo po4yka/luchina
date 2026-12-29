@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "food-after-fire",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "flame",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "fire": {
+      "title": "Food Safety After a Fire",
+      "publisher": "County of Ventura",
+      "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/02/food-safety-after-a-fire.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Food after a fire or chemical exposure",
+    "ru": "Еда после пожара и химического загрязнения"
+  },
+  "scope": {
+    "en": "Check food only when the authorities say you can safely return.",
+    "ru": "Проверяйте еду только после разрешения служб вернуться."
+  },
+  "terms": {
+    "en": "fire smoke soot fumes chemicals firefighting contamination food ash",
+    "ru": "еда после пожара дым сажа копоть химикаты загрязнение пена продукты гарь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay out of unsafe areas. If someone may have swallowed or touched a harmful chemical or inhaled toxic smoke or fumes, call the emergency number now. Never induce vomiting or give food or drink. Do not taste suspect food.",
+        "ru": "Не входите в опасную зону. При возможном контакте кожи с опасным веществом, его проглатывании или вдыхании ядовитого дыма, газов или паров сразу вызывайте экстренную службу. Не вызывайте рвоту и не давайте еду и питьё. Не пробуйте подозрительные продукты."
+      },
+      "support": [
+        {
+          "source": "fire",
+          "passage": "Food exposed to fire"
+        },
+        {
+          "source": "poison",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        "poisoning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch breathing. If unresponsive and not breathing normally, start CPR and follow the dispatcher. If unconscious but breathing normally, put the person on their side.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально, начните реанимацию и следуйте указаниям диспетчера. Если без сознания, но дышит нормально, положите на бок."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While waiting for medical help"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard food exposed to fire heat, including sealed cans and jars that look intact. Heat can damage the seal.",
+        "ru": "Выбросьте еду, нагретую при пожаре, включая закрытые банки, даже если они кажутся целыми. От нагрева могла нарушиться герметичность."
+      },
+      "support": [
+        {
+          "source": "fire",
+          "passage": "Heat damage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard food exposed to soot, smoke or fumes, including fresh produce, bread, dry goods, cartons, plastic packs and food under screw caps. Smoke can enter a closed fridge or freezer. Discard the food inside if exposure is possible.",
+        "ru": "Выбросьте еду, на которую могли попасть сажа, дым или ядовитые пары, включая овощи и фрукты, хлеб, крупы, еду в картоне, пластике и под винтовыми крышками. Дым проникает даже в закрытый холодильник и морозилку. При возможном загрязнении выбросьте содержимое."
+      },
+      "support": [
+        {
+          "source": "fire",
+          "passage": "Smoke fumes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard food exposed to firefighting agents or toxic chemicals, including home preserves and formula cartons. Flood cleaning cannot ensure safety here. Do not use exposed cookware until authorities confirm safe cleaning.",
+        "ru": "Выбросьте еду, включая домашние консервы и смеси в картоне, после контакта со средствами тушения или ядовитыми химикатами. Обработка после паводка здесь не подходит. Не берите затронутую посуду, пока службы не подтвердят безопасную очистку."
+      },
+      "support": [
+        {
+          "source": "fire",
+          "passage": "Chemicals used to fight fires"
+        },
+        {
+          "source": "water",
+          "passage": "Water with toxic chemicals"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If fuel, toxic chemicals or radioactive substances may be in the water, do not use it. Boiling and disinfection cannot make it safe. Use another safe supply and follow local health advice.",
+        "ru": "Если в воду могли попасть топливо, ядовитые химикаты или радиоактивные вещества, не берите её даже после кипячения или обеззараживания. Найдите безопасный источник. Следуйте указаниям местных служб."
+      },
+      "support": [
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "fda",
+          "passage": "Keep Water Safe"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Even if fire, fumes and chemicals did not reach the food, check separately for loss of cooling. If in doubt, discard it.",
+        "ru": "Даже если огонь, дым и химикаты не затронули продукты, отдельно проверьте, не нарушилось ли охлаждение. Сомневаетесь — выбросьте."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "fire",
+          "passage": "Food exposed to fire"
+        }
+      ],
+      "links": [
+        "food-after-power-cut"
+      ]
+    }
+  ]
+}
