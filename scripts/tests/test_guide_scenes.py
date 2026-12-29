@@ -69,8 +69,8 @@ class GuideSceneTests(unittest.TestCase):
         self.assertEqual(verifier["check_people"](self.groups, boards, studies)[:2], (188, 186))
         for group, count in (("pair", 58), ("body", 85), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 224)
+        self.assertEqual(len(studies), 421)
+        self.assertEqual(len(boards["objects"]), 233)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",

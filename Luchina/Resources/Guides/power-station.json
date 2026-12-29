@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "id": "power-station",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "powerplug",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "station": {
+      "title": "RIVER Gen4 portable power station user manual",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://manuals.ecoflow.com/us/product/river-gen4-portable-power-station?lang=en_US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Portable power station",
+    "ru": "Портативная электростанция"
+  },
+  "scope": {
+    "en": "For a battery station without a fuel engine. Follow the manual for your model.",
+    "ru": "Для аккумуляторной станции без топливного двигателя. Сверьтесь с инструкцией своей модели."
+  },
+  "terms": {
+    "en": "portable station battery inverter AC peak output",
+    "ru": "портативная зарядная станция аккумулятор инвертор пусковая мощность"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not use a damaged, flooded or unusually hot station. For fumes, smoke or hissing, leave immediately and call emergency services from safety.",
+        "ru": "Не используйте повреждённую, затопленную или сильно нагретую станцию. При выделении газа, дыме или шипении сразу выйдите и вызовите экстренную службу из безопасного места."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ],
+      "links": [
+        "storage-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Put it on a stable, dry surface away from heat and exits. Leave all vents open. Check the temperature range for charging and use.",
+        "ru": "Поставьте на устойчивую сухую поверхность вдали от тепла и выходов. Не закрывайте вентиляцию. Проверьте допустимые температуры зарядки и работы."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check voltage, frequency, output type and limits for each port. Compare the total running and starting power with the ratings. Stop if overload protection trips.",
+        "ru": "Проверьте напряжение, частоту, тип и пределы каждого выхода. Сверьте суммарную рабочую и пусковую мощность с паспортом. При срабатывании защиты от перегрузки остановитесь."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        },
+        {
+          "source": "watts",
+          "passage": "Starting and running wattage, power management"
+        }
+      ],
+      "links": [
+        "power-budget"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only approved charging inputs and cables. Never connect an output to a wall socket. Do not assume that the station switches to backup without interruption.",
+        "ru": "Используйте только разрешённые входы и кабели для зарядки. Не соединяйте выход с розеткой дома. Не рассчитывайте на переключение без перерыва."
+      },
+      "support": [
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        }
+      ],
+      "links": [
+        "backfeed"
+      ]
+    },
+    {
+      "text": {
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Check compatibility with the supplier before use. Never depend on an estimated runtime.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. До подключения уточните совместимость у поставщика. Не полагайтесь на расчётное время работы."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    }
+  ]
+}

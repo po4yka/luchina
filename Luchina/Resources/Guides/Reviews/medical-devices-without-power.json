@@ -1,5 +1,5 @@
 {
-  "content": "15616847837ceab4",
+  "content": "030707f9d61da4cb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -159,7 +159,7 @@
         },
         {
           "text": "Step 10, both, medium: The 25°C and 28-day rule for insulin in use matches NDSS, but the FDA also permits opened or unopened manufacturer-supplied vials and cartridges at 15–30°C for up to 28 days. The card does not explain the different limits or give a storage duration for unopened insulin without refrigeration. NDSS says up to 25 degrees; FDA says up to 86 degrees Fahrenheit, both for 28 days. The card keeps the stricter NDSS limit.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 10, 11, 12, both, 2 high, 3 medium, 2 low: The once-weekly pen, unopened insulin, extreme cold, replacement, a different insulin type, meter storage, power surges.",
@@ -277,7 +277,7 @@
         },
         {
           "text": "Step 10, both, low: The 25°C limit is supported by NDSS, but the FDA allows up to 30°C for specified vials and cartridges. Presenting 25°C as the only limit may cause readers to treat usable insulin as heat-damaged. NDSS gives 25 degrees and FDA 30; the card keeps the safer limit.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 11, both, high: The card warns that heat and humidity can cause inaccurate glucose readings but gives no action to verify them. The FDA instructs users to consult the meter and strip instructions and perform quality-control checks, which is particularly important when step 9 calls for frequent monitoring.",
@@ -363,7 +363,7 @@
         },
         {
           "text": "Step 10, both, high: The card applies the 25 °C limit to insulin in use and all insulin kept outside the refrigerator. NDSS gives that limit for insulin in use, while the FDA allows manufacturer-supplied vials and cartridges, opened or unopened, at 15–30 °C for up to 28 days. The card also omits the lower limit for that FDA storage range. The step follows the lower limit, which is the safer side.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 11, both, high: The card tells readers to replace exposed insulin but omits the warning to seek medical advice before substituting a different insulin type and to monitor blood sugar closely during a switch. This matters if the usual insulin is unavailable.",
@@ -756,7 +756,7 @@
         },
         {
           "text": "Step 10, both, high: The card combines the Australian 25 °C limit for insulin in use with a broader rule for all insulin outside the refrigerator. The FDA gives 15–30 °C for manufacturer-supplied vials or cartridges, opened or unopened, and the HUMALOG label permits opened vials up to 30 °C.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 10, both, medium: The general unrefrigerated storage rule gives only an upper temperature limit. It omits the FDA's lower bound of 59 °F (15 °C) for the stated 28-day storage range and may be read as covering any nonfreezing temperature below 25 °C.",
@@ -1021,7 +1021,7 @@
         },
         {
           "text": "Step 10, both, high: The card applies the 25 °C and 28-day limits to insulin in use or outside the refrigerator generally. NDSS gives those limits for insulin in use, while the FDA permits manufacturer-supplied vials and cartridges, opened or unopened, at 15–30 °C for up to 28 days. The card removes the FDA's lower limit and narrows its upper limit without explaining the different conditions.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 10, both, high: The card omits the special storage rules for once-weekly Awiqli pens. The FDA allows up to 12 weeks below 30 °C with a combined room-temperature limit of 12 weeks, and the in-use limit remains 12 weeks even when refrigerated.",
@@ -1110,7 +1110,7 @@
         },
         {
           "text": "Step 10, both, low: The card applies the 25 °C limit to all insulin outside the fridge. NDSS gives 25 °C for insulin in use, but FDA and the Humalog label allow up to 86 °F (30 °C) for 28 days, so the card is stricter than two of its sources and does not say so.",
-          "resolution": null
+          "resolution": "Removed the universal limit. The separate insulin guide follows FDA and the product label for each presentation and distinguishes pump insulin."
         },
         {
           "text": "Step 10, both, low: The 28-day limit is given for all insulin with no reference to the product label. The passage gives 12 weeks for the once-weekly insulin.",
@@ -1199,6 +1199,87 @@
         {
           "text": "Step 4, ru, low: \"Не ближе 6 метров (20 футов) от зданий\" is colloquial grammar. The standard form is \"не ближе чем в 6 метрах (20 футах) от зданий\".",
           "resolution": "No change, left out on purpose. Both forms are in use."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b848c5ab62f0da98",
+      "findings": [
+        {
+          "text": "Critical — Guide urgency: 'soon' understates the immediate response required for life-sustaining equipment. FDA General Safety, line 72, requires emergency services immediately.",
+          "resolution": "The revised guide has immediate priority. Steps one and two call for emergency help before any secondary action. It no longer proposes a generator. See FDA General Safety and Power Outage."
+        },
+        {
+          "text": "Critical — Step 2: A standalone reader could spend time contacting the supplier or arranging transport before calling emergency services. FDA General Safety, line 72, puts immediate emergency assistance first for life-dependent users.",
+          "resolution": "The revised guide has immediate priority. Steps one and two call for emergency help before any secondary action. It no longer proposes a generator. See FDA General Safety and Power Outage."
+        },
+        {
+          "text": "High — Steps 2 and 5: Backup use precedes the compatibility check. FDA Power Outage, lines 81–83, requires checking device instructions or consulting the distributor or manufacturer before using batteries or a generator.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: Neither cited passage establishes that the supplier can determine current battery runtime or that transport can safely wait until shortly before depletion. The step gives no fallback when runtime is unknown or the supplier is unreachable.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: The destination is described only as having suitable power. Canada recommends identifying facilities that provide the necessary life-sustaining equipment or treatment and planning an evacuation route without elevators.",
+          "resolution": null
+        },
+        {
+          "text": "High — Steps 2 and 4: The guide omits checking all power cords and batteries for water damage before connection. FDA General Safety, line 75, explicitly requires these checks.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: Avoiding wet equipment and requesting a replacement does not address a flood-damaged electrical installation. Electrical Safety First requires professional inspection of affected equipment and clearance before mains use, even after apparent drying.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: The warning omits exposed wiring, wet hands and damp floors. Electrical Safety First warns that exposed wiring may remain live, and Canada prohibits touching a breaker or fuse panel with wet hands or while standing on a damp floor.",
+          "resolution": null
+        },
+        {
+          "text": "Critical — Step 5: Generator compatibility is presented without carbon monoxide precautions. FDA lines 85–89 prohibit unsafe enclosed operation and exhaust entering buildings. Canada specifies at least 6 m (20 ft) from buildings for portable fuel-burning generators and exhaust directed away from openings.",
+          "resolution": "The revised guide has immediate priority. Steps one and two call for emergency help before any secondary action. It no longer proposes a generator. See FDA General Safety and Power Outage."
+        },
+        {
+          "text": "High — Step 5: Generator connection safeguards are missing. Canada prohibits plugging a generator into a wall outlet and requires an approved, professionally installed transfer system for connection to home wiring.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 5: When opened alone, the damage instruction merely says to contact someone. It omits the prohibition on connecting wet or damaged equipment and the immediate emergency action for life-dependent users. FDA lines 72–75 and 83 support these precautions.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 5: 'Contact them' and 'свяжитесь с ними' have an unclear referent after a list that includes written instructions. FDA General Safety, line 74, specifically identifies the distributor or manufacturer.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6: Advance planning with the utility omits FDA Power Outage, line 80, which directs users to notify both the electricity company and fire department that medical equipment requires electricity. The guide also fails to distinguish an appropriate notification channel from an emergency call.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6: The standalone restriction to immediate danger can undermine step 1 for a life-dependent user whose backup still works. FDA line 72 requires immediate assistance based on dependence on the device.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6: The plan omits the medical provider, alternative treatment facilities and advance evacuation assistance. Canada recommends medical consultation and identifying facilities, while FDA line 72 recommends requesting advance evacuation when possible.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 7: The emergency instruction is conditional on device failure and appears after the settings check. A standalone reader may wait for confirmed failure despite life dependence. FDA line 72 does not require confirmed failure.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 7: The guide says to check settings but gives no action if they have changed or cannot be verified. FDA line 84 identifies reset to defaults as a risk, but the supplied passage provides no device-specific recovery procedure.",
+          "resolution": null
+        },
+        {
+          "text": "High — Scope and steps 4–5: Home dialysis is explicitly searchable, yet the guide omits the safe-water issue for water-dependent devices after contamination. FDA Water Contamination, lines 92–99, identifies dialyzers and requires attention to water safety and official announcements.",
+          "resolution": null
         }
       ]
     }

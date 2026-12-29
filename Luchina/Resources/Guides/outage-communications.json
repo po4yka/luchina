@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "id": "outage-communications",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "antenna.radiowaves.left.and.right",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "femacall": {
+      "title": "What's the best way to communicate after a disaster?",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
+      "region": "US",
+      "published": "2025-06-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "gridge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center",
+      "region": "GE",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "telecom": {
+      "title": "Ensuring Continuity of 911 Communications",
+      "publisher": "FCC",
+      "region": "US",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-15-98A1_Rcd.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Stay in touch without power",
+    "ru": "Как сохранить связь без электричества"
+  },
+  "scope": {
+    "en": "For a household with limited charge or loss of home internet.",
+    "ru": "Когда мало заряда или пропал домашний интернет."
+  },
+  "terms": {
+    "en": "communication router modem optical terminal internet radio SMS",
+    "ru": "связь интернет роутер оптический терминал модем радио смс"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check which devices need power for your home phone or internet. A router alone may not be enough. Include the modem or optical terminal in the backup plan.",
+        "ru": "Узнайте, что требует питания для домашнего телефона или интернета. Одного роутера может быть мало. Включите в план модем или оптический терминал."
+      },
+      "support": [
+        {
+          "source": "telecom",
+          "passage": "Backup power, broadband equipment and mobile alternatives"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ],
+      "links": [
+        "ups"
+      ]
+    },
+    {
+      "text": {
+        "en": "Even with local backup the provider may lose service. Keep a charged phone, a power bank, a battery radio and important numbers on paper.",
+        "ru": "Даже при резерве дома связь у провайдера может пропасть. Подготовьте заряженный телефон, пауэрбанк, радио на батарейках и номера на бумаге."
+      },
+      "support": [
+        {
+          "source": "telecom",
+          "passage": "Backup power, broadband equipment and mobile alternatives"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree when to check in and who will relay news. Try short texts if calls fail. Do not assume delivery without a reply.",
+        "ru": "Договоритесь о времени связи и о том, кто передаст новости. Если звонки не проходят, попробуйте короткие сообщения. Без ответа не считайте сообщение доставленным."
+      },
+      "support": [
+        {
+          "source": "femacall",
+          "passage": "What's the best way to communicate after a disaster?"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ],
+      "links": [
+        "overloaded-networks"
+      ]
+    },
+    {
+      "text": {
+        "en": "Save charge for emergencies. If someone is in danger, try the local emergency number immediately. Where there is no service, seek help nearby if safe.",
+        "ru": "Берегите заряд для экстренной связи. При опасности сразу попробуйте местный экстренный номер. Если сети нет, по возможности безопасно обратитесь за помощью поблизости."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "gridge",
+          "passage": "When to call and when not to call"
+        }
+      ]
+    }
+  ]
+}

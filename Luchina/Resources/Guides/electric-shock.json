@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "electric-shock",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "bhc": {
       "title": "Electric shock",
@@ -17,12 +17,39 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
+    "burns": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
     "hd": {
       "title": "Electric shocks and burns",
       "publisher": "Healthdirect Australia",
       "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
       "region": "AU",
       "published": "2025-09-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -35,14 +62,14 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "burns": {
-      "title": "Burns and scalds",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
       "region": "GB",
-      "published": "2026-03-31",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -74,68 +101,67 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you and others are safe. Do not touch the person until you are sure the power is off: the current can go through you. Switch off at the fuse box, or pull the plug (not the cord), only if safe. Take great care near water.",
-        "ru": "Убедитесь, что вам и другим ничего не грозит. Не трогайте человека, пока не уверены, что ток отключён: ток ударит и вас. Отключите электричество в щитке или выньте вилку (не тяните за шнур), только если это безопасно. У воды будьте осторожны."
+        "en": "Do not touch the person. Call emergency services. Stay out of water. If water, a wet appliance or an unknown voltage is involved, do not approach or try to pull the person away.",
+        "ru": "Не трогайте человека. Вызовите экстренную службу. Не входите в воду. Если рядом вода, прибор мокрый или напряжение неизвестно, не приближайтесь и не пытайтесь оттащить человека."
       },
       "support": [
         {
           "source": "hd",
-          "passage": "What should I do while waiting for an ambulance?"
+          "passage": "First aid for an electric shock"
         },
         {
-          "source": "bhc",
-          "passage": "First aid for electric shock"
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ],
+      "links": [
+        "electricity-water",
+        "power-line-down"
+      ]
+    },
+    {
+      "text": {
+        "en": "For household power only, switch off at a dry, intact panel if safe. Otherwise stay back and wait for help. Do not touch the person or the conductor with an object.",
+        "ru": "Только для бытовой сети и если безопасно отключите ввод на сухом целом щитке. Иначе отойдите и ждите помощи. Не касайтесь человека или проводника никаким предметом."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot switch off household electricity, call the emergency number. Only if you are not in danger, separate the person from the live part with a dry non-conducting object, such as a wooden broom. Do not touch them yourself. Never go near high voltage.",
-        "ru": "Если домашнюю сеть отключить нельзя, позвоните в экстренную службу. Только если вам ничего не угрожает, отделите человека от источника тока сухим предметом, не проводящим ток, например деревянной метлой. Сами его не касайтесь. К высокому напряжению не подходите."
+        "en": "For a fallen line, stay at least {line} metres from it and anything it touches. If already closer on foot, shuffle away with feet together. Do not approach until the electricity company confirms safety.",
+        "ru": "При обрыве держитесь не ближе {line} метров от провода и всего, чего он касается. Если вы пешком и уже ближе, отойдите скользящими шажками, не раздвигая ступни. Не подходите без разрешения сетевой компании."
       },
       "support": [
         {
-          "source": "hd",
-          "passage": "What should I do while waiting for an ambulance?"
+          "source": "line",
+          "passage": "Vehicle occupants and bystanders"
         },
         {
-          "source": "bhc",
-          "passage": "First aid for electric shock"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Expectations of a first aid provider"
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
+      ],
+      "links": [
+        "power-line-down"
       ]
     },
     {
       "text": {
-        "en": "A fallen power line is always live: never touch it with anything. Stay more than {line} metres from it and anything it touches. If you are nearer on foot, shuffle away with tiny steps. Keep others away until the electricity company says it is safe. Call the emergency number. Tell the person not to move. Then use the card “Fallen power line”.",
-        "ru": "Упавший уличный провод всегда под напряжением: не трогайте ничем. Держитесь дальше {line} метров от него и всего, чего он касается. Вы ближе и не в машине — уходите мелкими скользящими шагами. Не подпускайте других, пока электросетевая компания не разрешит. Звоните в экстренную службу. Скажите пострадавшему не двигаться. Карточка «Упала линия электропередачи»."
-      },
-      "support": [
-        {
-          "source": "bhc",
-          "passage": "Fallen powerlines"
-        },
-        {
-          "source": "bhc",
-          "passage": "First aid for electric shock"
-        },
-        {
-          "source": "hd",
-          "passage": "What should I do while waiting for an ambulance?"
-        },
-        {
-          "source": "bhc",
-          "passage": "Powerlines and vehicle accidents"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
-        "ru": "Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
+        "en": "Only once power is disconnected and it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
+        "ru": "Сначала убедитесь, что питание отключено и опасности нет. Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
@@ -154,6 +180,11 @@
           "source": "rcuk",
           "passage": "Cardiac arrest"
         }
+      ],
+      "links": [
+        "severe-bleeding",
+        "cpr-child",
+        "cpr-adult"
       ]
     },
     {
@@ -166,6 +197,9 @@
           "source": "rcuk",
           "passage": "Recovery position"
         }
+      ],
+      "links": [
+        "recovery-position"
       ]
     },
     {
@@ -219,7 +253,10 @@
           "passage": "What to do if you have a burn or scald"
         }
       ],
-      "timer": "cooling"
+      "timer": "cooling",
+      "links": [
+        "burns"
+      ]
     },
     {
       "text": {

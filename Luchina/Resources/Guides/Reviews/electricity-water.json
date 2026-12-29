@@ -1,0 +1,63 @@
+{
+  "content": "adf69d6de2d2b9fc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2626323862d62c64",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. Вызов помощи обусловлен очевидной опасностью. electric требует экстренной медицинской помощи при подозрении на поражение током.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаги 1–2 — критично. Не указан переход к проверке сознания и дыхания после устранения опасности. hd требует СЛР при ненормальном дыхании.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаги 1–2 — высокая. Пропущено медицинское обследование даже после лёгкого удара током. hd предупреждает о скрытых повреждениях и нарушениях сердечного ритма.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — высокая. Отдельно открытый шаг с человеком в ванне не требует немедленного вызова помощи и безопасного отключения питания, предусмотренных electric.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — средняя. Прямой запрет извлекать человека предметом из ванны отсутствует в выдержках. hd описывает отделение от источника и особую осторожность.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — критично. Английское «Only use» не уточняет направление переключения. Русский текст и electric требуют именно отключения питания.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаг 3 — высокая. Сухого выключателя недостаточно при воде внутри щитка, треске или перегреве. wet требует профессиональной оценки.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — высокая. Не исключены мокрые руки и влажный пол. canada прямо запрещает касаться щитка в этих условиях.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущено требование pv вызвать квалифицированного установщика для полного отключения солнечной системы при угрозе затопления инвертора или кабелей.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — средняя. Выдержка pv подтверждает сохранение напряжения солнечных панелей, но не описывает остаточную опасность аккумуляторных систем.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — высокая. Для упавших проводов не указана дистанция. hd требует минимум 6 метров, line рекомендует 10 метров.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. Не указан запрет восстанавливать питание всей установки до разрешения специалиста. electric и wet требуют этого после затопления.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

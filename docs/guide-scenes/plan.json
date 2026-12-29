@@ -1,7 +1,7 @@
 {
   "assisted-evacuation": {
-    "version": 1,
-    "content": "c3afdbe2b5f61277",
+    "version": 2,
+    "content": "b058ff75d61ad2a2",
     "steps": [
       ["pair", "Several agreed helpers meet the person at home and rehearse the route through the exit together.", "Trace the route from above and check that the person and helpers pass through the exit together."],
       ["hand", "A trusted helper takes the key, locates supplies and watches the owner demonstrate the device controls.", "Switch to the helper's view and locate the key, supplies and device controls in the order shown."],
@@ -12,22 +12,24 @@
       ["communication", "For difficulty speaking or hearing, a card turns to show how to communicate with the person. A pen and paper remain beside it.", "Turn the card over and locate the person's preferred communication method beside the writing tools."],
       ["pair", "A companion stays beside the person with dementia as they carry a familiar blanket or pillow to a quiet shelter corner away from exits.", "Rotate the shelter view to check that the companion stays beside the person throughout the move to the quiet corner."],
       ["terrain", "For regular treatment, the example map separates the usual clinic from a possible alternative that still needs confirmation.", "Compare the regular and alternate site views and identify which location still needs confirmation."],
-      ["equipment", "A cutaway follows the power cable from a home device to the outlet and links the device to the power cut guide.", "Trace the cable back from the outlet and identify which device opens the power cut example."]
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan backup power and transport in advance.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "carbon-monoxide-prevention": {
-    "version": 1,
-    "content": "c3c57608c4804087",
+    "version": 2,
+    "content": "e8c264f6bcf1cc4c",
     "steps": [
-      ["home", "The roof lifts to reveal carbon monoxide alarms near each sleeping area and in each room with a fuel appliance. A smoke alarm cannot replace them.", "Remove the roof and check every sleeping area and room with a fuel appliance. Distinguish the smoke alarm from the gas alarms."],
-      ["equipment", "The view separates routine tests from battery and alarm replacement on the manufacturer’s calendar.", "Advance the calendar and compare recurring tests with the separate manufacturer dates for the battery and the alarm."],
-      ["home", "An annual visit follows a qualified specialist inspecting the boiler, stove and heaters. A chimney section shows cleaning.", "Trace the yearly visit through each appliance and identify where the view changes from inspection to cleaning."],
-      ["equipment", "The chimney damper opens before ignition. Closure stays blocked until the fire is out and the embers are cold.", "Pause after the flame disappears and check why the damper cannot close while the embers remain hot."],
-      ["home", "The home, garage, vehicle and tent views block the grill, camp stove and generator even with windows open. The generator links to its own guide.", "Open the windows in each enclosure and check that none of the three devices becomes available indoors."],
-      ["home", "The scene switches between the gas oven and the gas hob. Room heating stays blocked for both.", "Compare the oven and hob views and check that neither offers a room heating mode."],
-      ["home", "The garage door rises from closed to fully open while the engine stays off.", "Raise the garage door fully and check that the engine remains off."],
-      ["equipment", "Separate views of an unusual flame, soot or brown stains, repeated pilot light failure and excess condensation each lead to stopping use and contacting a specialist.", "Select a single warning sign and check that it leads to stopping use and contacting a specialist without other signs."],
-      ["home", "A cutaway compares clear vents, flues and chimneys with openings blocked by snow or ice after heavy snow.", "Rotate from the outer wall to the roof and locate snow or ice at each opening in section."]
+      ["decision", "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Test them and replace them on time. A smoke alarm does not detect it.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "A qualified specialist must install fuel appliances, service them each year, and check and clean chimneys.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Before you light a stove or fireplace, open the damper. Close it only when the embers are cold: a closed damper keeps the gas indoors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent. Indoors, do not use flameless chemical heaters. Do not use kerosene, propane or oil heaters or lamps that are not made for indoor use.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Stop using a gas appliance that seems unsafe: yellow or orange flame (normal for some decorative and flueless ones), soot or stains, a pilot light that goes out, wetter windows. Turn it off if safe. Call a registered gas engineer; do not touch it until it is checked.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If you think that a gas appliance leaks carbon monoxide, get everyone outside into the fresh air at once, use the card “Carbon monoxide” and call the gas emergency service.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Air the rooms. Keep vents, chimneys and appliance outlets, also the dryer’s, clear of dirt, snow and ice.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   },
   "contact-plan": {
@@ -45,16 +47,18 @@
     ]
   },
   "cook-without-power": {
-    "version": 1,
-    "content": "0e6f6e213291ce2c",
+    "version": 2,
+    "content": "1c01654a871764e4",
     "steps": [
-      ["supplies", "The tray compares a meal that needs no cooking with factory canned food served cold. The cooker remains off.", "Compare the two meals and identify which items can stay on the tray without a heat source."],
-      ["terrain", "A plan view compares outdoor grill and camp stove positions against the minimum window clearance on the card. Homes, vehicles, garages, sheds and tents stay blocked.", "View the distance from above and check that moving an appliance inside a shed still blocks use."],
-      ["equipment", "The view circles an outdoor cartridge change and shows the separation from flames and sparks.", "Rotate around the exchange area and locate both ignition hazards outside it."],
-      ["pair", "An adult stays beside the flame with a lid near the pan. Children remain away. A pan fire brings up the kitchen fire guide.", "Pause at the pan and check the adult's position, lid location and separation from the children before switching to the fire branch."],
+      ["decision", "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["hand", "The label lifts from a can before the wash, disinfection and opening stages reveal the heat control.", "Scrub back from heating and verify that the lid is already open and the label, wash and disinfection stages came first."],
-      ["decision", "Only meat, fish and eggs kept within the cold storage limit on the card move to full cooking. Uncertain storage opens the power cut card.", "Compare a complete cold storage record with a gap. Check that only the verified branch reaches the cooking view."],
-      ["terrain", "Headache, dizziness or nausea near a flame each trigger the same route outdoors to fresh air and the carbon monoxide guide.", "Select a symptom near the flame and trace the person outdoors before the carbon monoxide guide appears."]
+      ["decision", "Throw away food from a swollen, dented, rusty or leaking can, and food with an unusual look or smell. For food that flood water may have touched, use the card “Food after a flood”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "During an outage choose a meal without a barbecue. Never use a grill or camping stove indoors, in a tent, vehicle, shed, garage or on a balcony. Do not heat a closed can.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use a camping stove only where permitted, outdoors at least 6 metres (20 feet) from windows and doors. Change fuel cartridges outside away from flames and sparks.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["pair", "An adult stays beside the flame with a lid near the pan. Children remain away. A pan fire brings up the kitchen fire guide.", "Pause at the pan and check the adult's position, lid location and separation from the children before switching to the fire branch."],
+      ["decision", "If a pan catches fire, never use water. Cover it with a lid only if the fire is very small and the way out is clear. If not, get everyone out and call the emergency number. Use the card “Kitchen fire”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay with the food. Cook meat, poultry, fish and eggs thoroughly. Check the safe internal temperature for the food with a food thermometer. If you cannot check, choose ready-to-eat food.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check leftovers too. Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "earthquake-prepare": {
@@ -103,17 +107,19 @@
     ]
   },
   "generator-safety": {
-    "version": 1,
-    "content": "76a5f56f6458d016",
+    "version": 2,
+    "content": "00a07c8c3cecb300",
     "steps": [
-      ["home", "Open doors and windows leave generator use blocked in the home, cellar, garage and shed. A separate view shows the generator outdoors.", "Open doors and windows on each cutaway and verify that the generator remains excluded from every enclosed space."],
-      ["terrain", "A scale shows the minimum building clearance on the card. Exhaust points away from windows and doors. The nearest and downwind openings close as wind direction changes.", "Rotate overhead, trace the exhaust away from openings and compare which doors and windows close when the wind changes."],
-      ["equipment", "The roof lifts and a cutaway reveals the battery inside the carbon monoxide alarm in the home.", "Open the alarm cutaway and locate the battery inside its housing."],
-      ["equipment", "The dry setup switches to a wet generator example. A cable cutaway links it to the connected appliance and blocks contact at both ends.", "Follow a cable from the wet generator to the appliance and verify that neither point allows hand contact."],
-      ["equipment", "In the outdoor view, the fuel container stays closed through the hot stage. The refuelling view appears only after cooling.", "Pause while the generator is hot and check that the outdoor fuel container remains closed until the cooling stage ends."],
-      ["equipment", "A heavy-duty extension cord unrolls between the appliance and generator.", "Trace the heavy-duty cord from the appliance to the generator and identify both endpoints."],
-      ["equipment", "A diagram blocks direct connection to home wiring and contrasts it with approved separation from the grid. No wiring procedure appears.", "Compare the blocked direct path with the isolation diagram. Locate where the approved device would separate the grid from home wiring."],
-      ["terrain", "The view circles the generator with people and animals kept away. Its own manufacturer instructions open beside the example.", "Rotate behind the generator and check that people and animals remain outside its area while the manual opens."]
+      ["decision", "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["home", "Dots indicate direction only. Carbon monoxide is invisible.", "Trace the markers away from the windows. Check the clearance in the text. The view has no scale."],
+      ["decision", "If a life depends on a medical device and power fails, call emergency services now. Ask its supplier before using generator power.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Backfeed can kill workers during an outage. Only a qualified electrician may arrange an approved grid transfer system with the network operator.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Keep the generator dry, outside and away from pooling water. Use only suitable weather protection with open sides. Never touch it with wet hands. Have wet equipment inspected before use.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stop the engine and let it cool before refuelling outdoors. Store fuel outside living areas in approved containers away from ignition sources and building openings.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Check running and starting loads. Use intact outdoor cords rated above the total load. Keep plugs dry and protect cords from doors. Follow the manual and local rules.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "go-bag": {
@@ -333,6 +339,128 @@
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+    ]
+  },
+  "backfeed": {
+    "version": 1,
+    "content": "9549dc8edcfdda30",
+    "steps": [
+      ["decision", "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["home", "The markers move from the home to the power line.", "Follow the markers from the building to the pole. No connector or wiring procedure appears."],
+      ["decision", "Use only the appliance outputs allowed by the instructions. Check each load and cord. Keep the source separate from home wiring.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For home wiring, ask the utility and a qualified electrician about approved transfer equipment and local rules. Do not build or install it yourself.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "outage-plan": {
+    "version": 1,
+    "content": "be8eea3217f0d666",
+    "steps": [
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan first for anyone who needs powered medical equipment, cold medicines or a lift. Agree where to go and how to get there before backup power runs out.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Keep battery lights, spare batteries, a radio, charged power banks, drinking water and food that needs no cooking. Store them where you can find them in the dark.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Check if heating, water or a drain pump needs power. Arrange a safe alternative and a warm or cool place to stay. Test smoke and carbon monoxide alarms.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Write down the network operator and supplier contacts. Agree on check-in times. Practise finding the lights and using the backup equipment by its instructions.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-saving": {
+    "version": 1,
+    "content": "a82734600a845fcb",
+    "steps": [
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Protect essential medical power first. Do not turn off a required device to save power. Arrange another safe location in advance.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "List lighting, communication and other loads. Set aside a charge reserve for calls. Turn off optional loads and unused outputs as the manual permits.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Avoid simultaneous motor starts. Compare the remaining charge with the plan after each use. Shorten optional use if charge falls faster than expected.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-bank": {
+    "version": 1,
+    "content": "eb6941c8b84e4f1f",
+    "steps": [
+      ["decision", "Do not charge a damaged, swollen or hot battery. If it hisses, gives off fumes or gets very hot, move away, get outside and call emergency services.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use an intact cable and a charger approved for the device. Charge on a hard, uncovered surface away from exits, bedding, water and heat.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Stay awake and nearby. Disconnect after charging. Store away from sunlight and heat within the temperature limits in the manual.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check actual charge. Allow for conversion losses. Agree which family phone must stay available for emergency calls.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-station": {
+    "version": 1,
+    "content": "eceeeadbf27c7ae7",
+    "steps": [
+      ["decision", "Do not use a damaged, flooded or unusually hot station. For fumes, smoke or hissing, leave immediately and call emergency services from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Put it on a stable, dry surface away from heat and exits. Leave all vents open. Check the temperature range for charging and use.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check voltage, frequency, output type and limits for each port. Compare the total running and starting power with the ratings. Stop if overload protection trips.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use only approved charging inputs and cables. Never connect an output to a wall socket. Do not assume that the station switches to backup without interruption.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Check compatibility with the supplier before use. Never depend on an estimated runtime.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "ups": {
+    "version": 1,
+    "content": "4216cb5bb3e1db66",
+    "steps": [
+      ["decision", "Follow the manual for placement and ventilation. Identify the outlets that have battery backup. Surge protection alone does not supply power during an outage.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check both the watt and volt-ampere limits. Count all connected equipment. Do not add a heater or a motor unless the manual specifically allows it.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If overloaded, disconnect nonessential loads. Check battery condition and the runtime chart for the actual load. Use the built-in test as instructed. An overload may leave you with no backup.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Save work and shut down the computer before the battery runs out. A router may need a powered modem or optical terminal. The provider network can still fail.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Do not rely on a computer UPS for life support. Check the approved backup with the medical device supplier.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "extension-cords": {
+    "version": 1,
+    "content": "44b0de3ce65e4c44",
+    "steps": [
+      ["decision", "Stop using damaged, scorched or hot cords and loose sockets. For smoke or fire, get out and call emergency services from outside.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["equipment", "Heat builds up in the wound cable.", "Watch the markers grow above the windings. The display gives no thermal limit."],
+      ["decision", "Plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Outside, use cords rated for outdoor use and the full load. Keep connections dry. Protect cables from doors, sharp edges and traffic. Do not cover them with rugs.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "power-budget": {
+    "version": 1,
+    "content": "81bf79395bce5bec",
+    "steps": [
+      ["decision", "Watts measure power. Watt-hours measure energy. Multiply watts by hours of use per day. Add the results for the devices you need.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For amp-hours use the nominal voltage of the same battery. Multiply amp-hours by volts to get watt-hours. If the voltage is unknown, look for watt-hours on the label.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check combined running power and the possible peak at startup separately. A motor can need much more power to start. Check how long the source can supply a peak.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["equipment", "With a larger load the charge reaches the reserve sooner.", "Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Do not treat an average as a deadline. Check actual charge often. Move anyone who needs power to a safe location in advance.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "solar-outage": {
+    "version": 1,
+    "content": "0e2b12df7a70bedd",
+    "steps": [
+      ["equipment", "Sunlight can energize panels during a power cut.", "Follow the light across the array. No part of the animation indicates a safe touch point."],
+      ["decision", "Many grid-connected systems stop supplying the home during an outage. Check with the installer whether your system has a backup mode and which circuits it supplies.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Never start damaged or flooded equipment. Use only the installed backup function as instructed. Do not bypass protection, open enclosures or change the wiring.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Plan for less output in poor light and none from panels at night. Check actual battery charge before relying on it. Have damaged equipment inspected before use.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "vehicle-charging": {
+    "version": 1,
+    "content": "5f1406c9076337ae",
+    "steps": [
+      ["decision", "If the carbon monoxide alarm sounds or you suspect poisoning, get everyone outside now and call emergency services from outside. Do not search or return. Never run an engine in a garage or other enclosed space, even with doors open.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use a built-in charging port or a compatible adapter. Check the socket rating and the charger instructions. Stop if the plug gets hot.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "With the engine off, charging can drain the starter battery. Keep enough charge to start the vehicle. Disconnect accessories after use.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "An inverter does not increase the socket rating. Never connect its output to home wiring through a socket.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "generator-fuel": {
+    "version": 1,
+    "content": "4c5944af5dcc35f0",
+    "steps": [
+      ["decision", "Store the correct fuel in approved, labelled fuel containers outside living areas. Keep it away from ignition sources, openings and children.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If fuel spills, do not start the engine. Keep people away and avoid ignition sources. For fire or immediate danger, leave and call emergency services from safety.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Plan fuel for the intended load using the manual. Do not count on refuelling during an outage. Check local limits before storing fuel.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "outage-communications": {
+    "version": 1,
+    "content": "642063739761f356",
+    "steps": [
+      ["decision", "Check which devices need power for your home phone or internet. A router alone may not be enough. Include the modem or optical terminal in the backup plan.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Even with local backup the provider may lose service. Keep a charged phone, a power bank, a battery radio and important numbers on paper.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Agree when to check in and who will relay news. Try short texts if calls fail. Do not assume delivery without a reply.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Save charge for emergencies. If someone is in danger, try the local emergency number immediately. Where there is no service, seek help nearby if safe.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   }
 }

@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "power-restored",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bolt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "restore": {
+      "title": "Storm Season Safety: After a Power Outage",
+      "publisher": "California Office of Emergency Services",
+      "region": "US",
+      "url": "https://www.news.caloes.ca.gov/storm-season-safety-after-a-power-outage/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "When power returns",
+    "ru": "Электричество вернулось"
+  },
+  "scope": {
+    "en": "After an outage, including brief or repeated interruptions.",
+    "ru": "После отключения, в том числе краткого или повторного."
+  },
+  "terms": {
+    "en": "restored flickering voltage power back reconnect surge",
+    "ru": "дали свет вернулось электричество мигает скачок напряжения включить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke or fire, get out and call from outside. If you see sparks, damaged wiring or water, or smell burning, keep away. Do not reconnect equipment. Leave and call emergency services if there is smoke or fire.",
+        "ru": "При дыме или огне сразу выйдите и вызовите помощь снаружи. При искрах, повреждении проводки, воде или запахе гари отойдите. Не подключайте приборы. При дыме или огне выйдите и вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        }
+      ],
+      "links": [
+        "electrical-fire",
+        "electricity-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check that essential medical equipment works with the prescribed settings. A restart can restore defaults. If life support is at risk, call emergency services now.",
+        "ru": "Проверьте работу жизненно важного прибора и назначенные настройки. После перезапуска могли вернуться заводские значения. При угрозе жизни сразу вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report persistent flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.",
+        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "restore",
+          "passage": "Turning essential devices on one at a time"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out.",
+        "ru": "Проверьте температуру продуктов и условия хранения лекарств. Зарядите исправные резервные батареи по инструкции. Запишите, чего не хватило."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take during and after a power outage"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ],
+      "links": [
+        "food-after-power-cut",
+        "cold-medicines"
+      ]
+    }
+  ]
+}

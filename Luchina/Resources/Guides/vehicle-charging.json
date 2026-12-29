@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "vehicle-charging",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "car",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "auto": {
+      "title": "Mustang Owner’s Guide",
+      "publisher": "Ford",
+      "region": "US",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/11musog3e.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Charge a phone from a vehicle",
+    "ru": "Зарядка телефона от автомобиля"
+  },
+  "scope": {
+    "en": "For factory USB ports or an approved vehicle adapter.",
+    "ru": "Для штатного выхода в машине или разрешённого автомобильного адаптера."
+  },
+  "terms": {
+    "en": "car charger USB inverter starter battery engine garage",
+    "ru": "машина автомобиль зарядка прикуриватель инвертор стартерный аккумулятор гараж"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the carbon monoxide alarm sounds or you suspect poisoning, get everyone outside now and call emergency services from outside. Do not search or return. Never run an engine in a garage or other enclosed space, even with doors open.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление сразу выведите всех наружу и вызовите помощь снаружи. Не ищите причину и не возвращайтесь. Не оставляйте двигатель работающим в гараже или другом закрытом помещении даже при открытых дверях."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a built-in charging port or a compatible adapter. Check the socket rating and the charger instructions. Stop if the plug gets hot.",
+        "ru": "Используйте штатный разъём или совместимый адаптер. Проверьте предел нагрузки розетки и инструкцию зарядного устройства. При нагреве вилки прекратите зарядку."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "charging",
+          "passage": "Charging, storage and signs of failure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With the engine off, charging can drain the starter battery. Keep enough charge to start the vehicle. Disconnect accessories after use.",
+        "ru": "При заглушённом двигателе зарядка может разрядить стартерный аккумулятор. Сохраните запас для запуска. После использования отключите аксессуары."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An inverter does not increase the socket rating. Never connect its output to home wiring through a socket.",
+        "ru": "Инвертор не повышает допустимую нагрузку розетки. Никогда не подавайте с него питание в домашнюю проводку через розетку."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        }
+      ],
+      "links": [
+        "backfeed"
+      ]
+    }
+  ]
+}

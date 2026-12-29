@@ -1,5 +1,5 @@
 {
-  "content": "303c97a1ba9f3c9a",
+  "content": "b82f85d7bbae2064",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 1, both, medium: For suspected poisoning, the NHS says to stop using suspected appliances if possible before going outside. The card postpones appliance advice until step 7 and never explicitly addresses an appliance already running. Health Canada separately directs immediate evacuation when an alarm sounds. Card keeps Health Canada for an alarm and for signs: \"Leave your home immediately and move to fresh air\". NHS says first: \"stop using appliances you think might be making carbon monoxide ... if you can\", then go outside. Kept Health Canada, so that nothing delays the exit.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 1, both, low: The card mentions lack of smell but omits that carbon monoxide cannot be seen or tasted and that an alarm is needed to detect it.",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, medium: The card directs everyone to call the emergency number, including people with mild suspected symptoms and no alarm. The NHS distinguishes urgent medical advice for suspected symptoms from emergency help for specified severe symptoms, while Health Canada recommends an emergency call when an alarm sounds. Card keeps Health Canada: \"Once outside, call 9-1-1, your local fire department or emergency services\". NHS: for symptoms only, \"Urgent advice: Call NHS 111\"; 999 for severe signs. Kept the emergency number: 111 is only for the UK and the reader cannot grade the poisoning.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 2, both, low: The card omits the NHS instruction to contact the gas emergency service immediately if a gas appliance is suspected of leaking carbon monoxide. The supplied service and number are UK-specific.",
@@ -111,7 +111,7 @@
         },
         {
           "text": "Step 1, 2, both, 2 medium: The order of appliances and the exit, and the call for signs without an alarm. Same decision as before: Health Canada (leave at once, call the emergency number) is kept, NHS differs.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 4, both, 1 high, 3 medium: The end of CPR and the recovery position limits are in the linked cards.",
@@ -160,7 +160,7 @@
         },
         {
           "text": "Step 1, 4, both, 2 medium: Appliance off before exit and urgency of the gas call. Same decision as before: leave at once first; step 4 holds the gas call.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 1, both, high: The unconditional instruction to take others along could lead a reader to delay evacuation or attempt an unsafe rescue before leaving. The warning against going back covers only someone who has already left.",
@@ -168,7 +168,7 @@
         },
         {
           "text": "Step 2, both, medium: The card directs everyone to call the emergency number, including people with only mild suspected symptoms and no alarm. The NHS distinguishes urgent medical advice for suspected symptoms from an emergency call or emergency department visit for specified severe symptoms. Health Canada recommends an emergency call when an alarm sounds. Health Canada says to call, NHS grades by signs; decided before.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 3, both, medium: “Only outside” imposes a location requirement that the first aid passage does not specify. It could delay CPR if the person is already in a safe indoor location away from the affected building.",
@@ -213,7 +213,7 @@
         },
         {
           "text": "Step 1, 2, both, 2 medium: Appliance off before exit, and call or urgent advice NHS and Health Canada differ, as decided before.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step card, 1, 2, 3, 4, 5, 6, both, 7 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -231,6 +231,63 @@
         {
           "text": "Step 1, both, low: The card does not say to stop using the suspected appliance, engine or generator if possible before leaving, so it can keep producing gas, for example while someone is still inside. Uncertain: the Health Canada alarm steps say only to leave at once.",
           "resolution": "No change, left out on purpose. The step puts leaving first, as Health Canada does; the owner notes hold the difference with NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4387c876f3302aa5",
+      "findings": [
+        {
+          "text": "Step 1 — High: CPSC requires counting everyone after calling emergency services. Reporting known missing people alone may overlook someone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Critical: Standalone symptom guidance omits immediate evacuation. CPSC requires fresh air even when no alarm sounds.",
+          "resolution": "The first action is to leave and call. Breathing and CPR with the dispatcher now precede symptom reporting. The symptoms step repeats the emergency call. See carbon, co and rcuk."
+        },
+        {
+          "text": "Step 2 — Critical: NHS requires emergency care for breathing difficulty, sudden confusion, unconsciousness, weakness or chest/muscle pain. Generic urgent advice understates urgency.",
+          "resolution": "The first action is to leave and call. Breathing and CPR with the dispatcher now precede symptom reporting. The symptoms step repeats the emergency call. See carbon, co and rcuk."
+        },
+        {
+          "text": "Step 2 — Medium: NHS includes vomiting and muscle pain. Both are missing, although vomiting appears in the search terms.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2–3 — Critical: Symptom reporting precedes responsiveness and breathing assessment. RCUK prioritizes immediate recognition and treatment of life-threatening conditions.",
+          "resolution": "The first action is to leave and call. Breathing and CPR with the dispatcher now precede symptom reporting. The symptoms step repeats the emergency call. See carbon, co and rcuk."
+        },
+        {
+          "text": "Step 3 — Critical: Standalone CPR instructions omit calling emergency services and following dispatcher instructions, both required by RCUK.",
+          "resolution": "The first action is to leave and call. Breathing and CPR with the dispatcher now precede symptom reporting. The symptoms step repeats the emergency call. See carbon, co and rcuk."
+        },
+        {
+          "text": "Step 3 — High: RCUK excludes trauma from recovery positioning. The referral gives no trauma exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: The supplied RCUK excerpt excludes agonal breathing from recovery positioning but does not explicitly define gasping for CPR recognition.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: NHS requires immediate gas emergency contact for suspected appliance leakage. “Also call” leaves timing unclear.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — Medium: NHS distinguishes suspected symptoms requiring urgent advice from poisoning requiring hospital assessment. Universal hospital referral exceeds the excerpt.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — High: Health Canada requires professional correction before re-entry. The guide applies correction only to equipment reuse.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — High: CPSC requires renewed evacuation, emergency contact and comprehensive equipment inspection if the alarm recurs within 24 hours.",
+          "resolution": null
         }
       ]
     }

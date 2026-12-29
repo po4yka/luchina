@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "id": "backfeed",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "bolt.slash",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "station": {
+      "title": "RIVER Gen4 portable power station user manual",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://manuals.ecoflow.com/us/product/river-gen4-portable-power-station?lang=en_US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Keep backup power out of the grid",
+    "ru": "Как не подать ток обратно в электросеть"
+  },
+  "scope": {
+    "en": "Before using a generator, inverter or battery station at home.",
+    "ru": "Перед использованием генератора, инвертора или аккумуляторной станции дома."
+  },
+  "terms": {
+    "en": "backfeed generator inlet outlet transfer switch inverter cable",
+    "ru": "обратная подача генератор розетка вилка вилка инвертор ввод переключатель сеть"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.",
+        "ru": "Никогда не подавайте питание в дом через розетку. Не используйте кабель с вилками на обоих концах. Отключение вводного автомата не делает это безопасным."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During an outage, current can travel back to the line and kill repair workers or neighbours. When power returns, there can be a fire.",
+        "ru": "Уже во время отключения ток может попасть в линию и убить ремонтника или соседа. При восстановлении сети возможен пожар."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only the appliance outputs allowed by the instructions. Check each load and cord. Keep the source separate from home wiring.",
+        "ru": "Подключайте приборы только к предназначенным для них выходам по инструкции. Проверьте нагрузку и кабели. Не соединяйте источник с проводкой дома."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ],
+      "links": [
+        "extension-cords"
+      ]
+    },
+    {
+      "text": {
+        "en": "For home wiring, ask the utility and a qualified electrician about approved transfer equipment and local rules. Do not build or install it yourself.",
+        "ru": "Для питания проводки обратитесь в сетевую компанию и к квалифицированному электрику. Нужны допущенное переключающее оборудование и соблюдение местных правил. Не собирайте и не устанавливайте его сами."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        }
+      ]
+    }
+  ]
+}

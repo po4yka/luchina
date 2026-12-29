@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "id": "outage-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "list.bullet",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kitready": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Prepare for a long power cut",
+    "ru": "Как подготовиться к длительному отключению"
+  },
+  "scope": {
+    "en": "For a household that may lose power for several days.",
+    "ru": "Для семьи, которая может остаться без электричества на несколько дней."
+  },
+  "terms": {
+    "en": "blackout plan supplies radio torch heating water lift pump",
+    "ru": "долгое отключение запас фонарь радио отопление вода насос лифт"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan first for anyone who needs powered medical equipment, cold medicines or a lift. Agree where to go and how to get there before backup power runs out.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Сначала составьте план для тех, кому нужны медицинские приборы, лекарства в холоде или лифт. Договоритесь, куда и как добраться до исчерпания резерва."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power",
+        "cold-medicines",
+        "assisted-evacuation"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep battery lights, spare batteries, a radio, charged power banks, drinking water and food that needs no cooking. Store them where you can find them in the dark.",
+        "ru": "Держите фонари, батарейки, радио, заряженные пауэрбанки, питьевую воду и еду без готовки там, где найдёте их в темноте."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "kitready",
+          "passage": "Build A Kit"
+        }
+      ],
+      "links": [
+        "water-supply",
+        "cook-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check if heating, water or a drain pump needs power. Arrange a safe alternative and a warm or cool place to stay. Test smoke and carbon monoxide alarms.",
+        "ru": "Узнайте, зависят ли отопление, вода или дренажный насос от сети. Предусмотрите безопасную замену и место с подходящей температурой. Проверьте датчики дыма и угарного газа."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write down the network operator and supplier contacts. Agree on check-in times. Practise finding the lights and using the backup equipment by its instructions.",
+        "ru": "Запишите контакты сетевой компании и поставщиков оборудования. Согласуйте время связи. Потренируйтесь находить фонари и использовать резерв по инструкции."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ],
+      "links": [
+        "outage-communications",
+        "power-budget"
+      ]
+    }
+  ]
+}

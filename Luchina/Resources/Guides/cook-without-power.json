@@ -1,39 +1,21 @@
 {
   "format": 1,
   "id": "cook-without-power",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "foodstock": {
-      "title": "Food",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/food",
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
       "region": "US",
-      "published": "2026-03-12",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "powercut": {
-      "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
-      "region": "US",
-      "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     },
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -62,15 +44,6 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "pan": {
-      "title": "Cooking Fire Safety",
-      "publisher": "US Fire Administration",
-      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
-      "region": "US",
-      "published": "2026-09-28",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
     "fires": {
       "title": "Home Fires",
       "publisher": "US Ready.gov",
@@ -80,12 +53,12 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "foodpower": {
-      "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
       "region": "US",
-      "published": "2024-03-05",
+      "published": "2025-11-24",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
@@ -98,6 +71,42 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
     "outageko": {
       "title": "정전 (Power Outages, Korean edition)",
       "publisher": "US Ready.gov",
@@ -106,6 +115,33 @@
       "published": "2025-10-28",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "pan": {
+      "title": "Cooking Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "time": {
+      "title": "Food Safety in a Disaster or Emergency",
+      "publisher": "FoodSafety.gov",
+      "region": "US",
+      "url": "https://www.foodsafety.gov/keep-food-safe/food-safety-in-disaster-or-emergency",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -133,29 +169,29 @@
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
     },
-    "grill-feet": {
-      "amount": 10,
-      "unit": "foot",
-      "source": "fires",
-      "quote": "at least 10 feet away from siding and deck railings"
-    },
-    "bleach": {
-      "amount": 1,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
-    },
-    "water": {
-      "amount": 10,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
-    },
-    "fridge": {
-      "amount": 4,
+    "warm": {
+      "amount": 2,
       "unit": "hour",
       "source": "foodchart",
-      "quote": "after 4 hours without power"
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot-f": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
     }
   },
   "title": {
@@ -173,26 +209,48 @@
   "steps": [
     {
       "text": {
-        "en": "If you can, eat food that needs no cooking and no fridge. Eat factory-made canned food cold only if it needs no fridge and the can was not open or damaged.",
-        "ru": "По возможности ешьте то, что не требует готовки и холодильника. Заводские консервы можно есть холодными, только если им не нужен холодильник, а банка цела и не была открыта."
+        "en": "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.",
+        "ru": "Если сработал датчик угарного газа или есть подозрение на отравление, немедленно выведите всех наружу. Снаружи вызовите экстренную службу. Не ищите источник и не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "Prefer food that needs no cooking or cooling. Discard suspect cans without tasting the contents. Never heat a sealed can. For an intact can untouched by floodwater, remove the label, wash and disinfect the outside as instructed before opening.",
+        "ru": "Выбирайте готовую еду, не требующую охлаждения. Сомнительные консервы выбросьте, не пробуя. Не нагревайте закрытые банки. С целой банки, не контактировавшей с паводковой водой, снимите этикетку, вымойте и обеззаразьте поверхность по инструкции до открытия."
       },
       "support": [
         {
           "source": "foodstock",
-          "passage": "Cooking"
-        },
-        {
-          "source": "foodstock",
-          "passage": "Food Safety and Sanitation"
+          "passage": "Food"
         },
         {
           "source": "powercut",
-          "passage": "Actions to take to prepare for a power cut"
+          "passage": "Actions to take during a power cut"
         },
         {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
+          "source": "foodstock",
+          "passage": "Cooking"
         }
+      ],
+      "links": [
+        "food-after-flood"
       ]
     },
     {
@@ -209,50 +267,52 @@
           "source": "foodpower",
           "passage": "If Flooding Occurs"
         }
+      ],
+      "links": [
+        "food-after-flood"
       ]
     },
     {
       "text": {
-        "en": "Use a grill or camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows, never in a home, vehicle, camper, garage, shed or tent: it gives off carbon monoxide, a poison gas that you cannot see or smell.",
-        "ru": "Грилем, мангалом и туристической горелкой пользуйтесь только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, автодоме, гараже, сарае или палатке: они выделяют угарный газ, яд без цвета и запаха."
+        "en": "During an outage choose a meal without a barbecue. Never use a grill or camping stove indoors, in a tent, vehicle, shed, garage or on a balcony. Do not heat a closed can.",
+        "ru": "При отключении выберите еду без мангала. Никогда не пользуйтесь грилем или походной горелкой в помещении, палатке, машине, сарае, гараже или на балконе. Не нагревайте закрытую банку."
       },
       "support": [
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
-        },
-        {
-          "source": "co",
-          "passage": "How to prevent carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "Symptoms of carbon monoxide poisoning"
+          "source": "cuts",
+          "passage": "Power cuts"
         },
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
         },
         {
-          "source": "outageko",
-          "passage": "정전 시 가전제품 사용"
+          "source": "outage",
+          "passage": "During a power outage"
         }
       ]
     },
     {
       "text": {
-        "en": "Put a grill at least {grill-feet} feet from walls and railings, not under a roof edge or branches. Change a gas cartridge outdoors, away from flames, sparks and anything else that can light the gas. If you smell gas, use the card “Gas cylinder leak or fire”.",
-        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов от стен и перил, не под краем крыши и не под ветками. Газовый баллончик меняйте на улице, вдали от огня, искр и всего, что может поджечь газ. Если пахнет газом, действуйте по карточке «Утечка или пожар у газового баллона»."
+        "en": "Use a camping stove only where permitted, outdoors at least {away} metres ({away-feet} feet) from windows and doors. Change fuel cartridges outside away from flames and sparks.",
+        "ru": "Походную горелку используйте только там, где это разрешено, на улице не ближе {away} метров ({away-feet} футов) от окон и дверей. Баллон меняйте на улице вдали от огня и искр."
       },
       "support": [
         {
-          "source": "fires",
-          "passage": "Cooking"
+          "source": "cuts",
+          "passage": "Power cuts"
         },
         {
-          "source": "cuts",
-          "passage": "Cooking"
+          "source": "outageko",
+          "passage": "정전 (Power Outages, Korean edition)"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
         }
+      ],
+      "links": [
+        "gas-cylinder"
       ]
     },
     {
@@ -285,91 +345,53 @@
           "source": "pan",
           "passage": "Messages to share"
         }
+      ],
+      "links": [
+        "cooking-fire"
       ]
     },
     {
       "text": {
-        "en": "Before you heat a can, remove the label, wash it with safe water, disinfect it with {bleach} part bleach to {water} parts water and open it. Do not do this with a can that flood water may have touched.",
-        "ru": "Банку перед нагревом очистите от этикетки, вымойте безопасной водой, обеззаразьте ({bleach} часть отбеливателя на {water} частей воды) и откройте. Банки, которых могла коснуться паводковая вода, так не обрабатывают."
+        "en": "Stay with the food. Cook meat, poultry, fish and eggs thoroughly. Check the safe internal temperature for the food with a food thermometer. If you cannot check, choose ready-to-eat food.",
+        "ru": "Не оставляйте еду без присмотра. Полностью приготовьте мясо, птицу, рыбу и яйца. Пищевым термометром проверьте безопасную для продукта температуру внутри. Если проверить нельзя, выберите готовую еду."
       },
       "support": [
         {
-          "source": "foodstock",
-          "passage": "Cooking"
-        },
-        {
-          "source": "foodpower",
-          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Throw away perishable food from a fridge that had no power for {fridge} hours or more and no ice, and any from the fridge or freezer if you are not sure that it stayed at {cold} °C ({cold-f} °F) or below. Cooking does not make it safe. Never taste food to check it. Use the card “Food after a power cut”.",
-        "ru": "Выбросьте скоропортящуюся еду из холодильника, который был без электричества {fridge} часа или дольше и без льда, а также любую из холодильника или морозильника, если не уверены, что она оставалась при {cold} °C ({cold-f} °F) или ниже. Тепловая обработка не сделает её безопасной. Не пробуйте еду для проверки. Действуйте по карточке «Еда после отключения электричества»."
-      },
-      "support": [
-        {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
-        },
-        {
-          "source": "outage",
-          "passage": "Returning After A Power Outage"
+          "source": "pan",
+          "passage": "Cooking Fire Safety"
         },
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
-        },
-        {
-          "source": "foodpower",
-          "passage": "Once Power is Restored"
         }
       ]
     },
     {
       "text": {
-        "en": "Cook all other meat, poultry, fish and eggs completely.",
-        "ru": "Остальные мясо, птицу, рыбу и яйца готовьте полностью."
+        "en": "Check leftovers too. Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it.",
+        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте."
       },
       "support": [
         {
-          "source": "foodpower",
-          "passage": "When the Power Goes Out"
+          "source": "time",
+          "passage": "Refrigerated food and time above the safe temperature"
         },
         {
-          "source": "foodpower",
-          "passage": "Once Power is Restored"
+          "source": "foodafter",
+          "passage": "Steps to take during and after a power outage"
         },
         {
           "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
+          "passage": "Refrigerated and frozen food tables"
         }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a carbon monoxide alarm sounds, or anyone has a headache, dizziness, nausea, vomiting, weakness, confusion, trouble breathing or chest pain, or faints, get everyone into fresh air at once. Turn off the burner only if this causes no delay. Call the emergency number from outside and do not go back in, even if the alarm stops or you feel better. Use the card “Carbon monoxide”.",
-        "ru": "Если сработал датчик угарного газа или у кого-то болит или кружится голова, тошнит, есть рвота, слабость, спутанность сознания, трудно дышать, болит грудь или кто-то потерял сознание, сразу выведите всех на свежий воздух. Горелку выключайте, только если это не задержит. Звоните в экстренную службу с улицы и не возвращайтесь, даже если датчик замолчал или стало лучше. Действуйте по карточке «Угарный газ»."
-      },
-      "support": [
-        {
-          "source": "co",
-          "passage": "Symptoms of carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "Immediate action required"
-        },
-        {
-          "source": "cohome",
-          "passage": "If your carbon monoxide alarm sounds"
-        }
-      ]
+      ],
+      "links": [
+        "food-after-power-cut"
+      ],
+      "speech": {
+        "en": "Check leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it.",
+        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градуса Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
+      }
     }
   ]
 }

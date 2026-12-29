@@ -1,21 +1,30 @@
 {
   "format": 1,
   "id": "generator-safety",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "engine.combustion.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "devices": {
-      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
       "region": "US",
-      "published": "2024-04-16",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
       "checked": "2026-12-26",
-      "license": "US public domain"
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cobasics": {
       "title": "Carbon Monoxide Poisoning Basics",
@@ -35,12 +44,21 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
       "region": "US",
-      "published": "2026-06-04",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
@@ -53,14 +71,32 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "co": {
-      "title": "Carbon monoxide poisoning",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
-      "region": "GB",
-      "published": "2025-12-16",
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
       "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "license": "US public domain"
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -73,8 +109,8 @@
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -82,14 +118,37 @@
     "ru": "Как безопасно пользоваться генератором"
   },
   "scope": {
-    "en": "For a portable generator that burns fuel. If a carbon monoxide alarm sounds or you think that someone has poisoning from this gas, get everyone into the fresh air at once, then use the card “Carbon monoxide”.",
-    "ru": "Для переносного генератора на топливе. Если сработал датчик угарного газа или вы думаете, что кто-то им отравился, сразу выведите всех на свежий воздух, затем действуйте по карточке «Угарный газ»."
+    "en": "For portable fuel generators.",
+    "ru": "Для переносных топливных генераторов."
   },
   "terms": {
     "en": "generator petrol diesel fuel power backup exhaust carbon monoxide",
     "ru": "генератор бензин дизель топливо электростанция резервное питание выхлоп угарный газ"
   },
   "steps": [
+    {
+      "text": {
+        "en": "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.",
+        "ru": "Если сработал датчик угарного газа или есть подозрение на отравление, немедленно выведите всех наружу. Снаружи вызовите экстренную службу. Не ищите источник и не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
     {
       "text": {
         "en": "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.",
@@ -116,22 +175,56 @@
     },
     {
       "text": {
-        "en": "Put it at least {away} metres ({away-feet} feet) from buildings, windows, doors, vents and garages, exhaust away from windows and doors. Close the windows and doors that are nearest or downwind. Keep people and pets away. Follow its instructions.",
-        "ru": "Ставьте его не ближе {away} метров ({away-feet} футов) от зданий, окон, дверей, отдушин и гаражей, выхлопом в сторону от окон и дверей. Закройте ближние окна и двери и те, куда ветер несёт выхлоп. Не подпускайте людей и животных. Соблюдайте инструкцию к генератору."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Запрещены балкон и подача тока через розетку."
       },
       "support": [
-        {
-          "source": "cohome",
-          "passage": "Generator safety"
-        },
         {
           "source": "cobasics",
           "passage": "Portable generators"
         },
         {
-          "source": "outage",
-          "passage": "Generator Safety"
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a life depends on a medical device and power fails, call emergency services now. Ask its supplier before using generator power.",
+        "ru": "Если от медицинского прибора зависит жизнь и сеть отключилась, немедленно вызовите экстренную службу. До подключения к генератору уточните совместимость у поставщика."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Backfeed can kill workers during an outage. Only a qualified electrician may arrange an approved grid transfer system with the network operator.",
+        "ru": "Обратная подача может убить ремонтников уже во время аварии. Организовать подключение через допущенную систему переключения должен квалифицированный электрик совместно с сетевой компанией."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        }
+      ],
+      "links": [
+        "backfeed"
       ]
     },
     {
@@ -164,62 +257,83 @@
     },
     {
       "text": {
-        "en": "Keep the generator dry, out of the rain. Do not touch a wet generator or the devices connected to it, do not plug in anything wet, and do not touch switches or appliances while standing in water: you can get a shock. Let wet equipment dry completely and have an electrician check it before use.",
-        "ru": "Держите генератор сухим, защищайте от дождя. Не трогайте мокрый генератор и подключённые приборы, не подключайте мокрые провода и приборы. Стоя в воде, не касайтесь выключателей и электроприборов: может ударить током. Намокшее полностью высушите и включайте только после проверки электриком."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        },
-        {
-          "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
-        },
-        {
-          "source": "devices",
-          "passage": "Power Outage"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Let the generator cool before you add fuel: spilled fuel can catch fire on hot parts. Handle and keep fuel only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and attached garages.",
-        "ru": "Перед заправкой дайте генератору остыть: на горячих деталях топливо может вспыхнуть. Переливайте и храните топливо только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и пристроенных гаражей."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Use heavy-duty extension cords. Check in the instructions or with the supplier that a medical device can run on a generator. If a life depends on it, use the card “Medical devices and medicines without power”.",
-        "ru": "Берите удлинители, рассчитанные на большую нагрузку. Можно ли питать от генератора медицинский прибор, узнайте в инструкции или у поставщика. Если от прибора зависит жизнь, действуйте по карточке «Медицинские приборы и лекарства без электричества»."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        },
-        {
-          "source": "devices",
-          "passage": "Power Outage"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not connect a generator to home wiring without an approved device that disconnects it from the grid automatically: when power returns, there can be a major fire, and line workers can be hurt.",
-        "ru": "Не подключайте генератор к проводке дома без одобренного устройства, которое само отсоединяет её от сети: когда вернётся ток, возможны сильный пожар и травмы ремонтников."
+        "en": "Keep the generator dry, outside and away from pooling water. Use only suitable weather protection with open sides. Never touch it with wet hands. Have wet equipment inspected before use.",
+        "ru": "Держите генератор сухим, на улице вдали от луж. Используйте только подходящую защиту от осадков с открытыми сторонами. Не трогайте мокрыми руками. Намокшее оборудование до включения должен проверить электрик."
       },
       "support": [
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
         }
+      ],
+      "links": [
+        "electricity-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stop the engine and let it cool before refuelling outdoors. Store fuel outside living areas in approved containers away from ignition sources and building openings.",
+        "ru": "Перед заправкой на улице остановите двигатель и дайте ему остыть. Храните топливо вне жилых помещений в предназначенных для него ёмкостях вдали от огня, окон, дверей и отдушин."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ],
+      "links": [
+        "generator-fuel"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check running and starting loads. Use intact outdoor cords rated above the total load. Keep plugs dry and protect cords from doors. Follow the manual and local rules.",
+        "ru": "Проверьте рабочую и пусковую нагрузку. Берите целые уличные удлинители с запасом по суммарной мощности. Держите вилки сухими, не зажимайте провода дверями. Соблюдайте инструкцию и местные правила."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "watts",
+          "passage": "Starting and running wattage, power management"
+        }
+      ],
+      "links": [
+        "extension-cords",
+        "power-budget"
+      ]
+    },
+    {
+      "text": {
+        "en": "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.",
+        "ru": "Никогда не подавайте питание в дом через розетку. Не используйте кабель с вилками на обоих концах. Отключение вводного автомата не делает это безопасным."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ],
+      "links": [
+        "backfeed"
       ]
     }
   ]

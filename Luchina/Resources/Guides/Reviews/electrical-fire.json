@@ -1,0 +1,55 @@
+{
+  "content": "570cbff856d15720",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "32f8f3d8d64ed25b",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. При невозможности выйти нет немедленной альтернативы. escape требует укрыться за закрытой дверью у окна и вызвать помощь.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущены движение ниже дыма и запрет открывать горячую дверь или дверь с проникающим дымом, предусмотренные escape и fires.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. «Выведите всех» может задержать эвакуацию при недоступном пострадавшем. fires требует выйти и сообщить спасателям его местонахождение.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущен запрет пользоваться лифтом при пожаре. escape прямо требует использовать лестницу.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 2–3 — критично. Отсутствие пламени не исключает дым. Отдельно открытые шаги допускают поиск щитка вместо немедленной эвакуации по escape.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 2 — высокая. «Прекратите пользоваться этой линией» не объясняет безопасное действие, когда прибор уже работает, а вилку трогать нельзя.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — высокая. Неясно, относится запрет при искрении к розетке или щитку. electric предусматривает безопасное отключение ввода при искрах после восстановления.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — критично. При сильном запахе газа или сомнениях выход нельзя откладывать до дополнительной оценки опасности. gasleak требует немедленной эвакуации.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 3 — высокая. Сухой щиток не исключает мокрых рук или влажного пола. canada запрещает касаться щитка в обоих случаях.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — средняя. wet называет срабатывание автомата тревожным признаком. Ни wet, ни socket не устанавливают допустимое число повторных включений.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "dfe340fbb39c8bc6",
+  "content": "4a4cf33f1ff80048",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -313,6 +313,79 @@
         {
           "text": "Step 5, 8, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4a4cf33f1ff80048",
+      "findings": [
+        {
+          "text": "High · Step 1 — Standalone evacuation instructions omit staying outside and calling emergency services from safety. Both lithium and escape require these actions.",
+          "resolution": null
+        },
+        {
+          "text": "High · Steps 1–3 — Missing unreachable-person instructions. Fires says leave, call immediately and tell the dispatcher where the person is.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 2 — A warm or smoky door blocks the route. Fires instructs using the second exit, which is omitted.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 2 — Fires requires opening doors slowly and preparing to close them immediately against heavy smoke or flames.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 2 — English “if it is warm” ambiguously covers the handle. Russian and fires explicitly cover either surface.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 2 — Escape recommends covering the nose and mouth with cloth if possible while escaping through smoke.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 3 — Escape requires gathering at the agreed meeting point and accounting for everyone before reporting missing people.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 5 — Recovery-position referral omits trauma and agonal-breathing exclusions explicitly required by RCUK lines 82–83.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 5 — CPR instructions omit following the emergency dispatcher's directions. RCUK lines 68–69 explicitly require this.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 6 — Swelling, leakage, cracking and unusual odours lack emergency escalation. Signs directs leaving and calling for any listed warning.",
+          "resolution": null
+        },
+        {
+          "text": "High · Steps 6–8 — Missing explicit prohibition on using or charging suspected damaged batteries, including unusually slow or incomplete charging. See lithium.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 6 — Signs specifies shutdown and unplugging before leaving. The guide omits both without distinguishing safe intervention from immediate evacuation.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 7 — Standalone “these danger signs” identifies no symptoms. Recycling advice could displace emergency evacuation for an actively failing battery.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 7 — Lithium recommends consulting recycling services but does not explicitly require consultation before transporting damaged batteries.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 8 — Lithium requires unplugging after full charge, following charging-time instructions and preventing overcharging. All three safeguards are omitted.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 8 — Lithium prohibits overloaded sockets and unsuitable extension leads, requiring correctly rated, fully uncoiled leads. These precautions are missing.",
+          "resolution": null
         }
       ]
     }

@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "id": "extension-cords",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "powerplug",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "reel": {
+      "title": "Extension leads, cable reels and block adaptors",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/extension-leads-cable-reels-and-block-adaptors",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "socket": {
+      "title": "Appliance and Electrical Fire Safety",
+      "publisher": "US Fire Administration",
+      "region": "US",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Extension cords and power strips",
+    "ru": "Удлинители, тройники и сетевые фильтры"
+  },
+  "scope": {
+    "en": "Before connecting appliances to an extension cord or cable reel.",
+    "ru": "Перед подключением приборов к удлинителю или катушке."
+  },
+  "terms": {
+    "en": "extension cord strip reel adapter overload socket",
+    "ru": "удлинитель тройник сетевой фильтр катушка перегрузка кабель розетка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop using damaged, scorched or hot cords and loose sockets. For smoke or fire, get out and call emergency services from outside.",
+        "ru": "Не пользуйтесь повреждёнными, обгоревшими или горячими проводами и разболтанными розетками. При дыме или огне выйдите и вызовите экстренную службу снаружи."
+      },
+      "support": [
+        {
+          "source": "reel",
+          "passage": "Cable ratings, overheating and daisy chains"
+        },
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        }
+      ],
+      "links": [
+        "electrical-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Add the loads. Stay within the marked rating. Do not connect extension cords or power strips in a chain. Unwind cable reels fully.",
+        "ru": "Сложите нагрузки. Не превышайте предел на маркировке. Не соединяйте удлинители или фильтры цепочкой. Размотайте катушку полностью."
+      },
+      "support": [
+        {
+          "source": "reel",
+          "passage": "Cable ratings, overheating and daisy chains"
+        },
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.",
+        "ru": "Крупную бытовую технику и переносные электрообогреватели подключайте прямо к подходящей настенной розетке. Не используйте для них тройник или фильтр."
+      },
+      "support": [
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outside, use cords rated for outdoor use and the full load. Keep connections dry. Protect cables from doors, sharp edges and traffic. Do not cover them with rugs.",
+        "ru": "На улице берите кабели для наружного применения с запасом по полной нагрузке. Держите соединения сухими. Берегите провод от дверей, острых краёв и колёс. Не прячьте под ковёр."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "reel",
+          "passage": "Cable ratings, overheating and daisy chains"
+        }
+      ]
+    }
+  ]
+}

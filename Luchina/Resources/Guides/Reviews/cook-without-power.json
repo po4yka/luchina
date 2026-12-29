@@ -1,5 +1,5 @@
 {
-  "content": "0ea39e9b32b305b7",
+  "content": "1c01654a871764e4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, medium: The card permits outdoor grill use, consistent with Ready.gov, but the Scottish passage says never to use outdoor cooking items such as barbecues during a power cut. The supplied sources conflict on this point. Scottish FRS, Cooking: never use outdoor cooking items like barbecues. Ready.gov Power Outages: grills and camp stoves outdoors, 20 feet from windows. The card keeps Ready.gov (NHS and Health Canada prohibit indoor use). The owner decides.",
-          "resolution": null
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 2, both, 2 low: The word grill and the Russian word for it were too narrow or too broad.",
@@ -175,7 +175,7 @@
         },
         {
           "text": "Step 3, both, medium: The Scottish passage says never to use outdoor cooking equipment such as barbecues during a power cut, although it separately discusses outdoor camping stoves. The card permits outdoor barbecue use without acknowledging this conflict with the other passages. Same decision as before: Scottish FRS against barbecues, Ready.gov allows them outdoors. The card keeps Ready.gov.",
-          "resolution": null
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 3, 4, 5, both, 5 medium, 5 low: Distance wording, monoxide wording, walls, inspection, children, pot size, sleeves, extinguisher and alarm advice.",
@@ -219,7 +219,7 @@
         },
         {
           "text": "Step 8, both, medium: The inclusive threshold of 4 °C or warmer for two hours or more is supported by Ready.gov's post-outage guidance, but the supplied sources disagree at the boundary. Ready.gov's Food passage says above 40 °F, the FoodSafety.gov tables say more than two hours, and the FDA gives a four-hour rule for refrigerated perishables above 40 °F after restoration. Same decision as before for the thresholds.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 8, both, 1 medium, 2 low: Item exceptions and wording of the limit and of cooking.",
@@ -272,7 +272,7 @@
         },
         {
           "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. Ready.gov permits outdoor use, but the Scottish Fire and Rescue Service says never to use outdoor cooking items such as barbecues, without stating an outdoor exception for barbecues. Scottish FRS against barbecues and Ready.gov allows them outdoors (earlier decision).",
-          "resolution": null
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 3, ru, high: «Зажигайте только на улице» restricts where equipment is lit. It does not prohibit moving it indoors and operating it there after lighting, as the English version and the passages do.",
@@ -308,7 +308,7 @@
         },
         {
           "text": "Step 8, both, medium: The sources disagree at exactly 40 °F (4 °C). The card accepts that temperature indefinitely, consistent with some FDA guidance, but Ready.gov and the FoodSafety.gov charts include that temperature in their time-based discard thresholds. Sources differ at exactly the limit temperature (earlier decision).",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 9, both, 1 high, 1 low: Doneness temperature and the word other",
@@ -337,7 +337,7 @@
       "findings": [
         {
           "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. The card follows Ready.gov in permitting outdoor use, while the Scottish fire service says never to use outdoor cooking items such as barbecues and separately discusses outdoor camping stoves. The Scottish service excludes barbecues, Ready.gov permits them outdoors.",
-          "resolution": null
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 5, both, high: The card does not explicitly say to stay beside the pan and watch the food continuously. Turning off a burner when leaving does not cover unattended cooking on a charcoal grill or inattention while remaining nearby.",
@@ -375,6 +375,91 @@
         {
           "text": "Step 6, 9, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f893cf28edfe568f",
+      "findings": [
+        {
+          "text": "Шаг 1 — высокая. Подозрение ограничено близостью прибора. NHS и CPSC требуют выйти при симптомах независимо от расположения источника.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. Не названы признаки отравления. NHS указывает головную боль, головокружение, тошноту, слабость и спутанность сознания.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущен пересчёт людей после вызова помощи. CPSC требует убедиться, что все вышли.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущены условия возвращения и повторного использования неисправного прибора. CPSC требует разрешения спасателей и профессионального ремонта соответственно.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — высокая. При контакте еды с паводковой водой дана только ссылка. Ready.gov требует выбросить загрязнённую еду.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — средняя. Пропущена необычная консистенция как самостоятельная причина выбросить продукт по Ready.gov.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — высокая. «Выберите еду без мангала» ослабляет прямой запрет Scottish Fire and Rescue Service на использование барбекю.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 4–5 — высокая. Пропущен запрет использовать плиту или духовку для отопления. Ready.gov предупреждает об отравлении угарным газом.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — средняя. Запрет использования на балконе отсутствует в предоставленных отрывках. Запрет нагревать закрытую банку подтверждает foodstock, отсутствующий среди ссылок шага.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. В outageko расстояние отсчитывается также от гаражей и других входов в здания. Они пропущены.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. Отрывок outageko требует минимум 20 футов. Указанные 6 метров короче, а заявленная метрическая цитата отсутствует.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. Отдельно открытый шаг допускает балкон как открытое место, вопреки запрету шага 4.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 6 — высокая. Держать детей подальше от огня недостаточно. Ready.gov запрещает оставлять их без присмотра около работающей плиты.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — высокая. Нет указания эвакуироваться и вызвать помощь, если крышка не потушила первоначально маленький пожар.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — высокая. Отрывок USFA подтверждает накрывание крышкой, но не запрет воды, критерии размера пожара и свободного выхода.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 8–9 — высокая. Проверка пригодности продуктов следует после приготовления. FDA разрешает готовить перечисленные продукты только при сохранении безопасной температуры.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8 — высокая. Предлагается проверить внутреннюю температуру, но отсутствуют целевые значения и доступная офлайн ссылка на них.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8 — высокая. Пропущены раздельное обращение с сырыми продуктами и готовой едой, очистка рук и поверхностей, указанные USDA.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 9 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": null
         }
       ]
     }

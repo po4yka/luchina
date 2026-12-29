@@ -1,0 +1,59 @@
+{
+  "content": "36ab6ca470546784",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36ab6ca470546784",
+      "findings": [
+        {
+          "text": "High · Scope — Bess addresses residential storage installations. Its applicability to large portable power stations is unestablished in the supplied excerpts.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 1 — Bess requires explicitly telling dispatchers a battery storage system is involved. Reporting battery location alone may omit system type.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 1 — Bess requires medical assistance after smoke or chemical exposure. The guide gives no exposure-related medical instructions.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 1 — Bess requires cooling burns with water for 20 minutes and calling emergency services. Both burn-specific actions are missing.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 3 — “Even without smoke” can include hissing, fumes or extreme heat. Distinguish emergency evacuation from routine installer contact.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 3 — Bess requires following the shutdown procedure if safe. The guide omits this conditional action for damaged systems.",
+          "resolution": null
+        },
+        {
+          "text": "High · Step 3 — Pv warns solar equipment can remain live after mains disconnection or flooding. This persistent electric-shock hazard is unexplained.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 3 — Bess specifies manufacturer or technician inspection and disposal. The excerpts do not establish mandatory electricity-company contact for every incident.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Steps 1–2 — The cited BESS excerpt does not specify hissing or extreme heat as evacuation triggers or explicitly prohibit cable disconnection.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 2 — Bess identifies explosion and chemical hazards but does not specifically establish that emitted gases can explode.",
+          "resolution": null
+        },
+        {
+          "text": "Medium · Step 4 — The supplied bess excerpt supports restricted re-entry but does not explicitly establish battery reignition.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

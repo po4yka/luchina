@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "local-outage",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gridge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center",
+      "region": "GE",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "telasi": {
+      "title": "საინფორმაციო სამსახური",
+      "publisher": "Telasi",
+      "region": "GE",
+      "url": "https://www.telasi.ge/ka/call-center",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Only my home lost power",
+    "ru": "Свет пропал только у меня"
+  },
+  "scope": {
+    "en": "If one room or home loses power.",
+    "ru": "Если свет погас в одной комнате или квартире."
+  },
+  "terms": {
+    "en": "breaker tripped fuse neighbour room outage switchboard",
+    "ru": "выбило пробки автомат узо щиток соседи нет света только квартира"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke, fire or suspected gas, leave immediately. Do not use switches, phones or lifts inside. Call emergency services outside. Stay back from sparks and water. Do not search for a fault.",
+        "ru": "При дыме, пожаре или подозрении на утечку газа сразу выйдите. Внутри не трогайте выключатели, не пользуйтесь телефоном и лифтом. Снаружи вызовите экстренную службу. Не подходите к искрам и воде. Не ищите неисправность."
+      },
+      "support": [
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        }
+      ],
+      "links": [
+        "electrical-fire",
+        "electricity-water",
+        "gas-smell"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.",
+        "ru": "Из безопасного места посмотрите, есть ли свет в подъезде и соседних домах. Спросите соседей. Проверьте сообщения сетевой компании."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look only at the outside of a dry, intact panel. Do not remove covers, replace fuses or reset a tripped breaker. If it trips, crackles, heats up or shows water damage, stay away and call an electrician.",
+        "ru": "Осмотрите сухой исправный щиток только снаружи. Не снимайте крышки, не меняйте предохранители и не включайте выбитый автомат. При срабатывании, треске, нагреве или следах воды отойдите и вызовите электрика."
+      },
+      "support": [
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact building maintenance or the network operator. In Georgia, use the emergency line for immediate danger, not for outage information.",
+        "ru": "Обратитесь в управляющую организацию или сетевую компанию. В Грузии звоните в экстренную службу при непосредственной опасности. Справки об отключении даёт оператор сети."
+      },
+      "support": [
+        {
+          "source": "telasi",
+          "passage": "Electricity service information"
+        },
+        {
+          "source": "gridge",
+          "passage": "When to call and when not to call"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ],
+      "links": [
+        "power-cut"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "id": "generator-fuel",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "fuelpump",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Fuel for a portable generator",
+    "ru": "Топливо для переносного генератора"
+  },
+  "scope": {
+    "en": "For petrol or diesel. Check the equipment manual and local storage rules.",
+    "ru": "Для бензина или дизельного топлива. Сверьтесь с инструкцией и местными правилами хранения."
+  },
+  "terms": {
+    "en": "fuel petrol gasoline diesel container spill refuel generator",
+    "ru": "бензин дизель солярка топливо генератор канистра пролив заправка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Store the correct fuel in approved, labelled fuel containers outside living areas. Keep it away from ignition sources, openings and children.",
+        "ru": "Храните подходящее топливо в предназначенных для него маркированных канистрах вне жилых помещений. Держите вдали от огня, источников искр, окон, дверей и детей."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away.",
+        "ru": "Заправляйте только на улице. Сначала остановите двигатель и дайте ему остыть. Исключите открытый огонь, курение и искры."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ],
+      "links": [
+        "generator-safety"
+      ]
+    },
+    {
+      "text": {
+        "en": "If fuel spills, do not start the engine. Keep people away and avoid ignition sources. For fire or immediate danger, leave and call emergency services from safety.",
+        "ru": "При проливе не запускайте двигатель. Не подпускайте людей и исключите источники огня. При пожаре или непосредственной опасности отойдите и вызовите экстренную службу из безопасного места."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "fires",
+          "passage": "Home Fires"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan fuel for the intended load using the manual. Do not count on refuelling during an outage. Check local limits before storing fuel.",
+        "ru": "Оцените запас по расходу из инструкции для нужной нагрузки. Не рассчитывайте на работающую заправку при отключении. До хранения проверьте местные ограничения."
+      },
+      "support": [
+        {
+          "source": "watts",
+          "passage": "Starting and running wattage, power management"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ]
+    }
+  ]
+}

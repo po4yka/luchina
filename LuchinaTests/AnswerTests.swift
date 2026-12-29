@@ -259,6 +259,11 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = language == "en" ? english : russian
         let result = try await ask(question, app, books: [], library: everyGuide)
         #expect(result.isUrgent || result.danger.contains { $0.id == id }, "\(result.danger.map(\.id))")
+        if id == "medical-devices-without-power" {
+            let match = GuideSearch(app, library: everyGuide).near(question).first
+            #expect(match?.guide.id == id && match?.isDanger == true)
+            return
+        }
         // A phrase of the same guide without the mark.
         let plain = try #require(GuidePhrases.bundled[language]?[id]?.first { !$0.danger })
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first

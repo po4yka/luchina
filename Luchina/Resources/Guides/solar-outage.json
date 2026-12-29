@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "solar-outage",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "sun.max",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "pv": {
+      "title": "Solar power and battery storage safety",
+      "publisher": "Energex",
+      "region": "AU",
+      "url": "https://www.energex.com.au/outages/be-prepared-for-outages/solar-power-and-battery-storage-safety",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "solar": {
+      "title": "The Road to Resilience with Rooftop Solar",
+      "publisher": "US Department of Energy",
+      "region": "US",
+      "url": "https://www.energy.gov/cmei/systems/articles/road-resilience-rooftop-solar",
+      "published": "2020-06-30",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "station": {
+      "title": "RIVER Gen4 portable power station user manual",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://manuals.ecoflow.com/us/product/river-gen4-portable-power-station?lang=en_US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Solar panels during an outage",
+    "ru": "Солнечные панели при отключении сети"
+  },
+  "scope": {
+    "en": "For a home with photovoltaic panels, with or without a battery.",
+    "ru": "Для дома с солнечными панелями, с батареей или без неё."
+  },
+  "terms": {
+    "en": "solar PV panels inverter grid backup sunlight",
+    "ru": "солнечная панель батарея инвертор сеть накопитель солнце"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If a battery smokes, hisses or vents gas, get out and call emergency services from outside. Report the battery and stay out. Keep away from damaged panels, cables, inverters and batteries. Stay out of floodwater. Panels can still produce electricity in daylight when the grid is off.",
+        "ru": "При дыме, шипении или выделении газа из накопителя выйдите и вызовите помощь снаружи. Сообщите о накопителе и не возвращайтесь. Не подходите к повреждённым панелям, кабелям, инверторам и батареям. Не входите в воду. Днём панели могут вырабатывать ток даже при отключённой сети."
+      },
+      "support": [
+        {
+          "source": "pv",
+          "passage": "Damaged solar panels and battery systems after severe weather"
+        },
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        }
+      ],
+      "links": [
+        "electricity-water",
+        "storage-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Many grid-connected systems stop supplying the home during an outage. Check with the installer whether your system has a backup mode and which circuits it supplies.",
+        "ru": "Многие сетевые системы при аварии перестают питать дом. Узнайте у установщика, есть ли резервный режим и какие линии он питает."
+      },
+      "support": [
+        {
+          "source": "solar",
+          "passage": "Solar power during a grid outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never start damaged or flooded equipment. Use only the installed backup function as instructed. Do not bypass protection, open enclosures or change the wiring.",
+        "ru": "Не включайте повреждённое или затопленное оборудование. Используйте только штатный резерв по инструкции. Не обходите защиту, не вскрывайте корпуса и не меняйте проводку."
+      },
+      "support": [
+        {
+          "source": "solar",
+          "passage": "Solar power during a grid outage"
+        },
+        {
+          "source": "pv",
+          "passage": "Damaged solar panels and battery systems after severe weather"
+        },
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        }
+      ],
+      "links": [
+        "backfeed"
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan for less output in poor light and none from panels at night. Check actual battery charge before relying on it. Have damaged equipment inspected before use.",
+        "ru": "Учтите снижение выработки при слабом свете и отсутствие выработки ночью. Проверьте реальный заряд батареи. Повреждённое оборудование до использования должен проверить специалист."
+      },
+      "support": [
+        {
+          "source": "solar",
+          "passage": "Solar power during a grid outage"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ]
+    }
+  ]
+}

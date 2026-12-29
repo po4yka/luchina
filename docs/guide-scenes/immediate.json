@@ -41,15 +41,17 @@
     ]
   },
   "battery-fire": {
-    "version": 1,
-    "content": "4f2482ab2164ddc6",
+    "version": 2,
+    "content": "4a4cf33f1ff80048",
     "steps": [
-      ["home", "Smoke or flames appear by the battery. Everyone moves outside and doors close behind them.", "Follow the last occupant through each doorway and check when the doors close."],
-      ["home", "The exit route runs away from the burning battery and blocks any return to fight the fire.", "Trace the retreat from above and check that no path turns back toward the battery."],
-      ["decision", "A blocked exit reveals the trapped person guide. The emergency phone appears on the outside path.", "Block the exit and compare the trapped route with the outdoor call location."],
-      ["decision", "The group stays outside. Each smoke exposure leads to care. The response and breathing checks branch to the recovery or age-specific CPR guide.", "Select a person exposed to smoke and trace their care path without crossing back into the building."],
-      ["equipment", "With no smoke or flame, warning signs rotate into view. Use, charging and household disposal stay blocked as the recycling contact appears.", "Compare swelling without smoke to smoke alone. Identify where the recycling branch ends."],
-      ["home", "The approved charger and battery remain uncovered off the exit route. Sleep and absence each block charging.", "Rotate the room to check clear space above the charger and a separate route to the door."]
+      ["decision", "If you see smoke or flames from the battery or device, a fire has started. Get everyone out at once. Do not try to put it out or collect things. Close the doors behind you.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "In smoke, crawl low, below it. Touch a door and its handle with the back of your hand. Do not open it if it is warm or smoke comes around it. Use the stairs, never the lift.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump. Then use the card “Trapped by a fire”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Give first aid only in a safe place. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, call the emergency number and start CPR with the card “CPR for an adult” or “CPR for a child or an infant”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If it hisses, pops, gives off fumes or gets very hot, move away. Warn others. Get outside and call emergency services. Do not pick it up.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Do not take a battery with these danger signs to a recycling centre: first ask the centre or the local authority what to do. Never put any lithium-ion battery in the household waste.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },
   "car-in-flood": {
@@ -65,16 +67,15 @@
     ]
   },
   "carbon-monoxide": {
-    "version": 1,
-    "content": "810539d96cd5b17c",
+    "version": 2,
+    "content": "b82f85d7bbae2064",
     "steps": [
-      ["home", "Everyone moves outdoors without a search for a source. The air has no visible gas effect.", "Follow the last person outdoors and check for any detour toward a suspected appliance."],
-      ["communication", "The phone comes into focus only after the group crosses the outside threshold.", "Pause at the door and locate the group when the emergency call appears."],
-      ["communication", "The emergency report shows the listed current symptoms alongside a timeline that retains an earlier loss of consciousness.", "Rewind the illness history and verify that an earlier loss of consciousness remains in the report."],
-      ["decision", "An outdoor view separates the unresponsive person breathing normally from the abnormal breathing branch. Recovery and age-specific CPR stay outside.", "Compare both breathing branches against the threshold and check that each action remains outdoors."],
-      ["home", "The return route stays blocked as the alarm falls silent or the person reports improvement.", "Silence the alarm in the example and try the return path before a specialist has cleared it."],
-      ["communication", "The care route for each affected figure stays open after improvement outdoors. The driver's seat stays blocked.", "Switch to improvement outdoors and check that the affected person's care path excludes driving."],
-      ["home", "Entry and fuel appliances stay blocked until a specialist identifies and corrects the fault.", "Compare fault identification with completed repair. Check when the entrance and appliances change state."]
+      ["decision", "Get everyone outside immediately. Do not look for the source. Call emergency services from outside. If someone is missing, tell responders. Do not go back for them.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Once outside, call emergency services immediately. Follow the dispatcher’s instructions. Give first aid only outside. If someone does not respond and does not breathe normally (gasping is not breathing), start CPR with “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, use “Unconscious but breathing”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Get outside and call emergency services immediately. Report headache, dizziness, nausea, weakness, confusion, chest pain, breathing problems or loss of consciousness. Symptoms can improve outdoors. Everyone exposed needs urgent medical advice.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Do not go back in, even if the alarm stops or you feel better. If a gas appliance may be the cause, also call the gas emergency service.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Anyone who may be poisoned needs a hospital check as soon as possible, even if they feel better. Do not drive yourself: get a lift or call an ambulance.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Wait for emergency responders to allow re-entry. Do not use suspect equipment until a qualified technician has found and corrected the cause.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },
   "chemical-release": {
@@ -198,16 +199,18 @@
     ]
   },
   "electric-shock": {
-    "version": 1,
-    "content": "96031d92292dfad6",
+    "version": 2,
+    "content": "751e8a4c6d98c763",
     "steps": [
-      ["home", "A barrier blocks direct contact. Focus moves to the fuse box or plug while nearby water remains marked.", "Compare plug and fuse box positions with the water edge. Check that no hand reaches the person."],
-      ["equipment", "Only the household power branch without a shutoff shows a dry nonconductive handle separating the contact. Direct touch stays blocked.", "Make household shutoff unavailable and inspect the gap between the helper and the person."],
-      ["terrain", "The exclusion zone extends around the line and connected water, fences and cars. The person stays still as a call marker appears pending utility clearance.", "Trace the boundary along the wire, fence, water and car. Find which surfaces extend the blocked area."],
-      ["decision", "Power isolation reveals response and breathing checks, then the emergency call with recovery or age-specific CPR branches.", "Scrub across power isolation and identify the first point at which the breathing check appears."],
-      ["communication", "A case timeline retains even brief loss of consciousness. The listed breathing or heartbeat changes, a burn or a fall from height each lead to an emergency call.", "Rewind a brief loss of consciousness and verify that it still leads to the emergency call."],
-      ["supplies", "Only after power isolation does running water appear. The guide interval ends with a loose nonstick cover.", "Replay the interval from shutoff to loose cover. Check that running water follows isolation."],
-      ["communication", "Each figure exposed to the shock retains a route to a doctor, with or without visible injury.", "Hide external injury cues and verify that every affected figure still has a care path."]
+      ["decision", "Do not touch the person. Call emergency services. Stay out of water. If water, a wet appliance or an unknown voltage is involved, do not approach or try to pull the person away.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For household power only, switch off at a dry, intact panel if safe. Otherwise stay back and wait for help. Do not touch the person or the conductor with an object.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "For a fallen line, stay at least 10 metres from it and anything it touches. If already closer on foot, shuffle away with feet together. Do not approach until the electricity company confirms safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Only once power is disconnected and it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If someone does not respond but breathes normally, call the emergency number. If they may be injured, for example after a fall, do not turn them while the airway stays open. Use the card “Unconscious but breathing”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Call an ambulance if the person passed out even briefly, has trouble breathing, breathes very fast or slowly, has a fast, slow or irregular heartbeat, has a burn or fell from any height.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "After a fall, ask the person not to move their head and neck. Move them only if there is more danger or you cannot otherwise keep the airway open.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least 20 minutes. Then use the card “Burns and scalds”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "After any shock, see a doctor or go to an emergency department as soon as possible, even if you feel well. The heart must be checked.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },
   "flood-at-home": {
@@ -348,16 +351,17 @@
     ]
   },
   "power-line-down": {
-    "version": 1,
-    "content": "a345e0e6474efb0d",
+    "version": 2,
+    "content": "6e56535885380f79",
     "steps": [
-      ["terrain", "A distance boundary expands around the fallen line and remains even without sparks or sound.", "Mute the example and hide sparks. Check the distance boundary against the same fallen wire."],
+      ["terrain", "The bars show the difference between two points. No ring marks a safe distance.", "Compare the two column heights at equal and unequal radii. The contours have no distance scale."],
       ["body", "Inside the boundary, a close view tracks short shuffling steps with feet together and grounded until the specified distance.", "Lower the camera to ground level and track both soles throughout the shuffle."],
-      ["terrain", "A barrier isolates the line and connected vehicle. Foot and vehicle paths stop before water containing the line.", "Trace the line into water and compare the stopping points of a person and a vehicle."],
-      ["communication", "From outside, bystanders see the emergency and utility call options and warn occupants to stay inside. A car fire blocks any approach to fight it.", "Inspect the car from the bystander's view and check that a fire does not open an approach route."],
-      ["terrain", "A helper's approach to the affected person stays blocked pending electricity company clearance.", "Toggle utility clearance and check when the blocked path to the affected person changes."],
-      ["equipment", "Occupants stay inside. Only a safe driving path takes the car to the distance boundary or beyond before stopping and calling.", "Trace the wheels to the distance boundary and find the call location after the car stops."],
-      ["communication", "When the car cannot move away, the emergency phone appears inside. An outside barrier warns bystanders against contact while help is pending.", "Block the driving route and locate the caller relative to the doors and waiting bystanders."],
+      ["decision", "Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Call emergency services and the electricity company. Warn people to keep away. Occupants must stay in unless forced out by danger such as fire. Then jump clear, never touching car and ground together. Land with feet together and shuffle away. Do not fight a vehicle fire.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If someone may have had a shock, do not touch or go near them until the electricity company says it is safe: the current can go into you. Call the emergency number.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Stay inside unless there is immediate danger such as fire. Only drive away if you can do so safely, without obstacles or injury. Stop at least 10 metres away and call emergency services. If the engine stalls, leave the ignition on. Warn others to stay away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If you cannot drive away and there is no immediate danger such as fire, stay in, call the emergency number and the electricity company, and wait. Warn people not to touch the car or line; let only rescuers near.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Get out only if you must, for example in a fire. No part of your body or clothes may touch the car and the ground at once. Take off loose clothes.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["body", "Only unavoidable escape reveals loose clothing removal and door opening. Arms stay close during the jump. Car contact ends before feet land together.", "Pause between leaving the car and touching the ground. Check both hands and both feet from the side."],
       ["body", "After landing, the camera follows the feet shuffling together on the ground to the specified distance.", "Replay the landing from below the door and track foot spacing to the distance boundary."]
     ]
@@ -761,6 +765,60 @@
       ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
       ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. The text adds fallen wires. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
+    ]
+  },
+  "medical-devices-without-power": {
+    "version": 2,
+    "content": "030707f9d61da4cb",
+    "steps": [
+      ["decision", "If a life depends on the device, call the emergency number now, even if the battery still works.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Use only a backup confirmed by the manual or supplier. Arrange help reaching a facility that can provide the care you need now.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Where oxygen is in use, use only battery lights: no flames.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Keep away from wet circuits and exposed wires. Check the device, battery and cord for water or damage before use. If affected, keep them disconnected and ask the supplier for a replacement. Have flooded wiring inspected by an electrician.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If the device needs water, ask your care team which water is safe before use. For home dialysis with unsafe water, contact your dialysis centre immediately.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Before an outage, plan backup power and transport with the care team and supplier. Notify the utility and fire department about the device via routine contacts. Save these contacts.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. When power returns, check the settings against your care plan. They can reset. If unsure, get immediate help from your care team.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "electrical-fire": {
+    "version": 1,
+    "content": "570cbff856d15720",
+    "steps": [
+      ["decision", "For smoke or fire get out now. Close doors behind you. Call emergency services outside. Stay out. If trapped, close the door, call now and signal at a window.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For smoke, fire or suspected gas, leave immediately and call outside. Otherwise stop using the affected circuit. Do not touch a hot plug or damaged outlet. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "For smoke, fire or suspected gas, leave now without touching switches. Call outside. Otherwise switch off only at a safe, dry, intact panel with dry hands. Keep away in a storm or if there is water, heat or arcing at the panel.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Do not reset a breaker that trips repeatedly. Have a qualified electrician check the circuit before use.", "Text first. Keep the safety condition audible and the instruction available without playback."]
+    ]
+  },
+  "electricity-water": {
+    "version": 1,
+    "content": "adf69d6de2d2b9fc",
+    "steps": [
+      ["decision", "Stay out of the water. Do not touch the person, appliance, cable or water. For any suspected shock call emergency services immediately from safety.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If an appliance falls in a bath, do not reach in or use an object to pull anyone out. Call emergency services. Only after power is cut and the scene is safe, check response and breathing. If unresponsive and not breathing normally, start CPR as directed by the dispatcher.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["home", "Water blocks the way to the panel. Stay out.", "Raise the water across the approach. All controls must remain still."],
+      ["decision", "A power cut does not make solar panels, batteries or fallen lines safe. Keep away. Wait for the electricity company or a qualified specialist to confirm safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Do not reconnect wet equipment. Have a qualified electrician inspect the installation and affected appliances before use.", "Text first. Keep the safety condition audible and the instruction available without playback."]
+    ]
+  },
+  "battery-warning": {
+    "version": 1,
+    "content": "ba57a0f9bf14b0b0",
+    "steps": [
+      ["decision", "If it hisses, pops, gives off fumes or gets very hot, move away. Warn others. Get outside and call emergency services. Do not pick it up.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Smoke or flames mean fire. Evacuate now, close doors behind you, call from outside and stay out. Do not try to fight the fire.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["equipment", "Swelling lifts the screen. Do not press it.", "View the widening gap from the side. Check that no hand approaches the device."],
+      ["decision", "Ask the local waste service what to do before moving a damaged battery. Do not put it in household waste or ordinary recycling.", "Text first. Keep the safety condition audible and the instruction available without playback."]
+    ]
+  },
+  "storage-fire": {
+    "version": 1,
+    "content": "36ab6ca470546784",
+    "steps": [
+      ["decision", "For smoke, fire, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Tell them where the battery is.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Keep clear of the building. Do not open the case, disconnect cables, move the unit or fight the fire. Gases can be toxic or explode.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Even without smoke, stay away from damaged or flooded systems. Do not enter water or restart equipment. Contact the installer and electricity company from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "A battery can catch fire again. Do not go back until emergency responders allow it. Arrange specialist inspection before any reuse.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   }
 }

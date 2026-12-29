@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "battery-fire",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "minus.plus.batteryblock.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "lithium": {
-      "title": "Lithium-ion batteries",
-      "publisher": "Scottish Fire and Rescue Service",
-      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
-      "region": "GB",
-      "published": "2026-10-28",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "escape": {
       "title": "Escape",
       "publisher": "Fire Kills, UK Government",
@@ -26,15 +17,6 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "fires": {
       "title": "Home Fires",
       "publisher": "US Ready.gov",
@@ -43,6 +25,24 @@
       "published": "2026-12-15",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "signs": {
       "title": "Lithium-Ion Battery Fire Warning Signs",
@@ -82,6 +82,10 @@
           "source": "escape",
           "passage": "If you discover a fire:"
         }
+      ],
+      "links": [
+        "battery-warning",
+        "storage-fire"
       ]
     },
     {
@@ -150,6 +154,9 @@
           "source": "fires",
           "passage": "During a Fire"
         }
+      ],
+      "links": [
+        "trapped-by-fire"
       ]
     },
     {
@@ -170,26 +177,30 @@
           "source": "escape",
           "passage": "After you’ve escaped"
         }
+      ],
+      "links": [
+        "cpr-child",
+        "cpr-adult",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "If there is no smoke or fire but the battery is hot, swollen, hissing, crackling, popping or smells odd, stop using it at once, switch the device off, unplug it and go away from it. Do not use or charge a battery that leaks, charges badly, fell or was in a crash. It can burn or explode without warning.",
-        "ru": "Если дыма и огня нет, но аккумулятор горячий, вздулся, шипит, трещит, хлопает или странно пахнет, сразу перестаньте им пользоваться, выключите устройство, отключите от сети и отойдите подальше. Не используйте и не заряжайте аккумулятор, который течёт, плохо заряжается, падал или был в аварии. Он может загореться или взорваться без предупреждения."
+        "en": "If it hisses, pops, gives off fumes or gets very hot, move away. Warn others. Get outside and call emergency services. Do not pick it up.",
+        "ru": "При шипении, хлопках, выделении газа или сильном нагреве отойдите. Предупредите других. Выйдите и вызовите экстренную службу. Не берите устройство в руки."
       },
       "support": [
         {
-          "source": "lithium",
-          "passage": "Spot the signs of a damaged battery"
-        },
-        {
-          "source": "lithium",
-          "passage": "How can you tell when a lithium-ion battery is damaged?"
-        },
-        {
           "source": "signs",
           "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
         }
+      ],
+      "links": [
+        "battery-warning"
       ]
     },
     {

@@ -44,6 +44,39 @@ enum Priority: CaseIterable {
     }
 }
 
+enum OutageGroup: CaseIterable {
+    case danger, first, prolonged, backup, restored, preparation
+
+    var ids: [String] {
+        switch self {
+        case .danger: ["medical-devices-without-power", "electrical-fire", "electricity-water", "electric-shock",
+                       "power-line-down", "carbon-monoxide", "battery-fire", "battery-warning", "storage-fire"]
+        case .first: ["power-cut", "local-outage", "stuck-in-lift"]
+        case .prolonged: ["light-and-heat-without-power", "fridge-without-power", "cold-medicines", "insulin-outage",
+                          "cook-without-power", "outage-communications"]
+        case .backup: ["backfeed", "generator-safety", "generator-fuel", "power-station", "ups", "power-bank",
+                       "extension-cords", "vehicle-charging", "solar-outage"]
+        case .restored: ["power-restored", "food-after-power-cut"]
+        case .preparation: ["outage-plan", "power-budget", "power-saving", "carbon-monoxide-prevention"]
+        }
+    }
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .danger: app.text("Immediate danger", table: "Outage")
+        case .first: app.text("First steps", table: "Outage")
+        case .prolonged: app.text("Long outage", table: "Outage")
+        case .backup: app.text("Backup power", table: "Outage")
+        case .restored: app.text("Power restored", table: "Outage")
+        case .preparation: app.text("Prepare in advance", table: "Outage")
+        }
+    }
+
+    func visible(in catalog: [Guide]) -> [Guide] {
+        ids.compactMap { id in catalog.first { $0.id == id } }
+    }
+}
+
 extension Mode {
     var priorities: [Priority] {
         switch self {
@@ -58,8 +91,7 @@ extension Mode {
     /// The guides that apply to the mode. A guide without a complete review is not in the library, so it does not show here.
     var guides: [String] {
         switch self {
-        case .blackout: ["power-cut", "carbon-monoxide-prevention", "generator-safety", "light-and-heat-without-power", "cook-without-power",
-                         "fridge-without-power", "medical-devices-without-power"]
+        case .blackout: OutageGroup.allCases.flatMap(\.ids)
         case .evacuating: ["evacuation"]
         case .normal, .preparing, .offline: []
         }
@@ -157,19 +189,35 @@ struct ModeSection: View {
             }
         case .battery:
             BatteryBudgetCard()
+            if mode == .blackout { PowerPlannerLink() }
         case .downloads:
             link(item, store.transfers.isEmpty ? app.text("Installed — \(store.installed.count)", table: "Experience")
                 : app.text("Not complete — \(store.transfers.count)", table: "Experience"), "arrow.down.circle") { PackagesView() }
         case .channels:
             link(item, network.detail(app), "antenna.radiowaves.left.and.right") { NetworkView() }
         case .guides:
-            ForEach(Guide.catalog(app).filter { mode.guides.contains($0.id) }) { guide in
-                NavigationLink { GuideView(guide: guide) } label: {
-                    DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: guide.urgency == .immediate ? .red : .blue)
-                }.accessibilityIdentifier("now.guide.\(guide.id)")
+            let _ = store.guideRevision
+            let catalog = Guide.catalog(app)
+            if mode == .blackout {
+                ForEach(OutageGroup.allCases, id: \.self) { group in
+                    let cards = group.visible(in: catalog)
+                    if !cards.isEmpty {
+                        Text(group.title(app)).font(.headline).accessibilityAddTraits(.isHeader)
+                        ForEach(cards) { card in guideRow(card) }
+                    }
+                }
+            } else {
+                ForEach(catalog.filter { mode.guides.contains($0.id) }) { card in guideRow(card) }
             }
         default: EmptyView()
         }
+    }
+
+    private func guideRow(_ card: Guide) -> some View {
+        NavigationLink { GuideView(guide: card) } label: {
+            DetailLabel(title: card.title, detail: app.text("Steps — \(card.steps.count)"), symbol: card.icon,
+                        color: card.urgency == .immediate ? .red : .blue)
+        }.accessibilityIdentifier("now.guide.\(card.id)")
     }
 
     @ViewBuilder private func privateRow(_ item: Priority, _ plan: Household) -> some View {

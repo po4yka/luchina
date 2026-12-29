@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "id": "power-bank",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "battery.100",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "runtime": {
+      "title": "RIVER 2 portable power station FAQs",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://www.ecoflow.com/us/blog/river-2-portable-power-station-faqs",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Power banks and phone charging",
+    "ru": "Пауэрбанки и безопасная зарядка телефона"
+  },
+  "scope": {
+    "en": "For a phone and its portable battery.",
+    "ru": "Для телефона и внешней батареи."
+  },
+  "terms": {
+    "en": "power bank USB phone charger portable battery capacity",
+    "ru": "пауэрбанк повербанк телефон зарядка кабель внешний аккумулятор ёмкость"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not charge a damaged, swollen or hot battery. If it hisses, gives off fumes or gets very hot, move away, get outside and call emergency services.",
+        "ru": "Не заряжайте повреждённую, вздутую или горячую батарею. Если она шипит, выделяет газ или сильно нагревается, отойдите, выйдите и вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
+        }
+      ],
+      "links": [
+        "battery-warning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use an intact cable and a charger approved for the device. Charge on a hard, uncovered surface away from exits, bedding, water and heat.",
+        "ru": "Используйте целый кабель и одобренную для устройства зарядку. Заряжайте на твёрдой открытой поверхности вдали от выходов, постели, воды и тепла."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging, storage and signs of failure"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay awake and nearby. Disconnect after charging. Store away from sunlight and heat within the temperature limits in the manual.",
+        "ru": "Не засыпайте и оставайтесь рядом. После зарядки отключите питание. Храните вдали от солнца и тепла в пределах температур из инструкции."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging, storage and signs of failure"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check actual charge. Allow for conversion losses. Agree which family phone must stay available for emergency calls.",
+        "ru": "Проверьте фактический заряд. Учтите потери при зарядке. Решите, какой телефон семьи должен оставаться доступным для экстренных звонков."
+      },
+      "support": [
+        {
+          "source": "runtime",
+          "passage": "How long the unit can power appliances"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ],
+      "links": [
+        "outage-communications"
+      ]
+    }
+  ]
+}

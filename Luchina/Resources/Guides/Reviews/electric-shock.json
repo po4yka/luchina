@@ -1,5 +1,5 @@
 {
-  "content": "15ef707fc78a3b35",
+  "content": "751e8a4c6d98c763",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -47,7 +47,7 @@
         },
         {
           "text": "Step 3, both, low: Sources give different distances for a fallen line. bhc: more than 8-10 metres; hd: at least 6 metres. Kept bhc ({line} = 10), the same as the card \"Fallen power line\". Applying it to objects that touch the line is the cautious choice. Owner decides.",
-          "resolution": null
+          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
         },
         {
           "text": "Step 4, both, 2 high, 1 medium: The assessment needed the electricity to be off, gave no response check and no airway check.",
@@ -71,7 +71,7 @@
         },
         {
           "text": "Step 5, both, medium: The sources differ on when to call for an ambulance. bhc, First aid: call for an ambulance as a general step; rcuk: call for help early; hd, When should I call: listed signs, otherwise see a doctor. Kept hd (step 7) plus step 10 for everybody. Owner decides.",
-          "resolution": null
+          "resolution": "The first step now calls emergency services for any suspected electrical injury, as in Better Health Channel. Symptoms do not gate that call."
         },
         {
           "text": "Step 5, both, 2 medium, 2 low: The call step missed fast or slow breathing, had an unclear heartbeat limit, did not ask for an ambulance and was hard to read in Russian.",
@@ -140,7 +140,7 @@
         },
         {
           "text": "Step 3, both, low: The card selects more than 10 metres as a single minimum. Better Health Channel says more than 8–10 metres and Healthdirect says at least 6 metres, so the card adopts the more conservative end of the differing recommendations. As in the first check: the sources give different distances. The card keeps more than 10 metres.",
-          "resolution": null
+          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
         },
         {
           "text": "Step 3, 5, both, 1 medium, 1 low: Clearance for objects near the line; end of CPR.",
@@ -172,7 +172,7 @@
         },
         {
           "text": "Step 7, both, medium: The card requires a very fast or very slow heartbeat. This matches Healthdirect's detailed list but is narrower than its opening warning, which calls for an ambulance for a slow or fast heartbeat without the qualifier 'very'. As in the first check: the sources differ on when to call for an ambulance.",
-          "resolution": null
+          "resolution": "The first step now calls emergency services for any suspected electrical injury, as in Better Health Channel. Symptoms do not gate that call."
         },
         {
           "text": "Step 7, both, low: The phrase 'fell from a height' may suggest a substantial height, whereas Healthdirect includes anyone who fell from above ground level without specifying a minimum height.",
@@ -245,7 +245,7 @@
         },
         {
           "text": "Step 3, both, low: The card uses the conservative upper end of Better Health's 8–10 metre range, while Healthdirect specifies at least 6 metres. Neither passage explicitly sets a separate 10-metre exclusion distance around every object touching the line. Better Health and Healthdirect give different distances, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
         },
         {
           "text": "Step 3, both, high: Neither passage instructs someone already near a fallen line to shuffle away with tiny steps. The only specific escape movement described is jumping with feet close together when an immediate hazard forces someone to leave a vehicle.",
@@ -285,7 +285,7 @@
         },
         {
           "text": "Step 6, both, medium: The card gives a conditional list for calling an ambulance, consistent with Healthdirect's approach. Better Health gives an unqualified instruction to call an ambulance during electric shock first aid, so the passages differ on when a call is necessary. Better Health calls an ambulance for each shock and Healthdirect lists signs, listed in the owner notes.",
-          "resolution": null
+          "resolution": "The first step now calls emergency services for any suspected electrical injury, as in Better Health Channel. Symptoms do not gate that call."
         },
         {
           "text": "Step 6, 7, both, 3 low: Wider triggers for heartbeat, burn and fall.",
@@ -330,7 +330,7 @@
       "findings": [
         {
           "text": "Step 3, both, low: The card selects more than 10 metres as a single minimum distance. Better Health Channel says more than 8–10 metres and Healthdirect says at least 6 metres. The card uses the more conservative end of the available guidance. Better Health and Healthdirect give different distances, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
         },
         {
           "text": "Step 3, both, high: The instruction to shuffle away with tiny steps is unsupported by the supplied passages. The only specific escape technique given is to jump with feet close together when an immediate hazard forces someone to leave a vehicle.",
@@ -350,7 +350,7 @@
         },
         {
           "text": "Step 6, both, medium: The card makes the ambulance call conditional on listed symptoms or circumstances. Healthdirect gives conditional criteria, but Better Health Channel includes an ambulance call in its general first-aid sequence without those restrictions. Better Health calls an ambulance for each shock and Healthdirect lists signs, listed in the owner notes.",
-          "resolution": null
+          "resolution": "The first step now calls emergency services for any suspected electrical injury, as in Better Health Channel. Symptoms do not gate that call."
         },
         {
           "text": "Step 7, both, high: The card permits movement to keep the airway open but gives no warning to keep the neck stable and aligned or to get help when rolling an unresponsive person from face down onto their back. These precautions matter if the reader must move someone after a fall.",
@@ -418,6 +418,95 @@
         {
           "text": "Step 3, both, low: \"If you are nearer on foot, shuffle away with tiny steps\" is in none of the passages; the only foot-movement advice is to jump away with feet together when leaving a vehicle. The advice may be correct but is unsupported here (uncertain).",
           "resolution": "No change, the card already covers this. The card for a fallen line gives this advice with its source, and the step names that card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "866cd58ec3de88c2",
+      "findings": [
+        {
+          "text": "Шаг 1, средний. Категорический запрет приближаться при неизвестном напряжении прямо не установлен приведёнными выдержками CDC и Healthdirect.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2, высокий. Отдельно открытый шаг допускает подход к сухому щитку через воду. CDC прямо запрещает это.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2, высокий. Не названы признаки опасности щитка. Electrical Safety First требует помощи электрика при искрении, перегреве или воде внутри.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2, высокий. Абсолютный запрет использовать предмет противоречит рекомендациям Healthdirect, BHC и CDC о сухом непроводящем предмете при невозможности отключения.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2, высокий. При невозможности отключения предлагается ждать без вызова помощи. CDC требует вызвать экстренную службу.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3, средний. «Не ближе 10 метров» допускает ровно 10. Указанный источник BHC требует большего расстояния, BC Hydro допускает 10.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3, высокий. Не указано, что при скользящих шагах нельзя отрывать ступни от земли. Это условие BC Hydro.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4, критический. «Когда безопасно» недостаточно перед касанием плеча. BHC требует убедиться, что питание отключено.",
+          "resolution": "Step four now requires disconnection and a safe scene before touching the person. See bhc."
+        },
+        {
+          "text": "Шаг 4, высокий. Пропущена проверка проходимости дыхательных путей перед оценкой дыхания, предусмотренная BHC и RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4, высокий. Сильное кровотечение упомянуто после СЛР. RCUK требует выявлять угрожающее жизни кровотечение сразу при первичной оценке.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4, высокий. Отсутствует указание следовать инструкциям диспетчера при СЛР, прямо предусмотренное RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5, высокий. RCUK рекомендует боковое положение также при сниженной реакции без показаний к СЛР. Текст ограничен полным отсутствием реакции.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5, высокий. Не разъяснено, что агональные вдохи исключают восстановительное положение. RCUK прямо предупреждает об этом.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7, высокий. При необходимости повернуть лежащего лицом вниз пропущены помощь других людей и сохранение положения шеи согласно RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8, высокий. Отдельный запуск таймера может задержать экстренный вызов. NHS требует немедленной помощи при любом электрическом ожоге.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8, средний. Пропущено указанное NHS трёхчасовое окно начала охлаждения. Продолжительность минимум 20 минут подтверждает Healthdirect.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8, средний. Нет варианта без проточной воды. NHS допускает прохладную бутилированную воду или влажное полотенце.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8, средний. Обязательные условия сохранённой реакции и ровного дыхания для охлаждения прямо не установлены приведёнными выдержками об ожогах.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 9, высокий. Общий выбор между врачом и приёмным отделением не исключает опасные симптомы, при которых Healthdirect требует скорую.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 9, высокий. Для электрического ожога пропущен запрет NHS самостоятельно вести машину в приёмное отделение.",
+          "resolution": null
         }
       ]
     }

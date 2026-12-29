@@ -1,5 +1,5 @@
 {
-  "content": "eff8a07e2c5b7b96",
+  "content": "e8c264f6bcf1cc4c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,7 +249,7 @@
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, although Ready.gov allows at least 20 feet from windows and doors and Health Canada allows at least 6 metres from buildings. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
-          "resolution": null
+          "resolution": "The new step separates the Health Canada building setback from the stricter CDC opening distance. Both conditions apply."
         },
         {
           "text": "Step 6, ru, medium: «Не держите включённым» can be understood as prohibiting prolonged running only. The NHS identifies starting engines in enclosed spaces as a risk, and Health Canada explicitly prohibits even turning on gas-powered equipment in a garage or shed.",
@@ -295,11 +295,11 @@
       "findings": [
         {
           "text": "Card, both, medium: For suspected poisoning, the card goes straight to evacuation. The NHS first advises stopping suspected appliances if possible, while Health Canada calls for immediate evacuation without searching for the source when an alarm sounds. The step follows Health Canada: everyone goes out at once.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, while Ready.gov permits at least 20 feet from windows and doors and Health Canada permits at least 6 metres from buildings. The step follows Ready.gov and Health Canada.",
-          "resolution": null
+          "resolution": "The new step separates the Health Canada building setback from the stricter CDC opening distance. Both conditions apply."
         },
         {
           "text": "Step 5, ru, medium: «Берите только комнатные» is vague about what makes a heater or lamp suitable. The source requires equipment specifically designed for indoor use.",
@@ -334,6 +334,79 @@
         {
           "text": "Step 5, ru, low: Uncertain: «Обогреватели и лампы на керосине, пропане и жидком топливе берите только комнатные» can be read as any room (space) heater. The English and the source require heaters and lamps made for indoor use (for example «предназначенные для помещений»).",
           "resolution": "No change, left out on purpose. The word means made for a room; the wording is in the list for the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "52f0a237b5b4ed9b",
+      "findings": [
+        {
+          "text": "Step 1 — High: Suspected poisoning need not occur near an appliance. CPSC requires immediate evacuation for suspected symptoms even without alarms.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Medium: “On time” lacks actionable replacement criteria. CDC specifies manufacturer instructions or five years. Health Canada also requires battery replacement.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: Chimney maintenance frequency is unclear. CDC and Health Canada specify annual checks or cleaning.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: Russian requires the same specialist for appliances and chimneys. Supplied passages do not establish that qualification equivalence.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: Massachusetts requires both an extinguished fire and cold embers before closing the damper. The first condition is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — High: Ready.gov requires grills and camping stoves outdoors at least 20 feet from windows. The clearance is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 5–6 — Medium: Supplied passages do not explicitly establish a blanket balcony prohibition for generators, grills or camping stoves.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — High: Standalone placement instructions omit outdoor-only operation and working battery-backed home alarms required by CDC.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — High: English “Direct exhaust away” lacks a target. Health Canada specifies open windows and doors.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — Medium: Health Canada requires keeping people and pets away from operating generators and automatic shutdown at high CO concentrations.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 — Medium: Russian requires a chimney, omitting the English ventilation alternative. CDC requires effective venting.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — Medium: HSE excerpt specifies frequent pilot failures and yellow/brown staining. The guide broadens both and adds unsupported window condensation.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — High: Suspected gas leakage needs immediate emergency escalation under HSE guidance. Routine engineer contact alone could delay intervention.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10 — High: Opening another card precedes the gas emergency call. NHS requires immediate contact when appliance CO leakage is suspected.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — High: Label ventilation as prevention only. During an alarm, Health Canada requires immediate evacuation without investigating the source.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — Medium: Health Canada specifies checking exhaust outlets during and after snowstorms. The timing is missing.",
+          "resolution": null
         }
       ]
     }

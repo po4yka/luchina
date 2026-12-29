@@ -166,6 +166,20 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(any("settings.tour").appears())
     }
 
+    func testLockedOutagePlanner() {
+        for (locale, title) in [("en-GE", "Power outage"), ("ru-GE", "Нет электричества")] {
+            launch(locale, large: locale == "ru-GE")
+            XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+            tap(app.buttons["now.mode"])
+            tap(app.buttons[title])
+            tap(any("outage.planner"))
+            XCTAssertTrue(any("outage.unknown").appears())
+            XCTAssertFalse(any("outage.save").exists)
+            capture("Outage-" + locale)
+            app.terminate()
+        }
+    }
+
     /// A locked plan shows only public lines in the mode that the user selected. The simple view keeps Urgent and asks to unlock for the plan.
     func testLockedModeAndSimpleView() {
         launch("en-GE", arguments: ["-showHiddenGuides"])

@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "id": "power-budget",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "gauge",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "runtime": {
+      "title": "RIVER 2 portable power station FAQs",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://www.ecoflow.com/us/blog/river-2-portable-power-station-faqs",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "station": {
+      "title": "RIVER Gen4 portable power station user manual",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://manuals.ecoflow.com/us/product/river-gen4-portable-power-station?lang=en_US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wh": {
+      "title": "Secondary Energy Infobook",
+      "publisher": "US Department of Energy",
+      "region": "US",
+      "url": "https://www1.eere.energy.gov/education/pdfs/basics_secondaryenergyinfobook.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Estimate backup runtime",
+    "ru": "Как рассчитать запас электроэнергии"
+  },
+  "scope": {
+    "en": "For planning. A calculated time cannot guarantee medical power.",
+    "ru": "Для планирования. Расчёт не гарантирует питание медицинского прибора."
+  },
+  "terms": {
+    "en": "watts watt hours amp hours consumption runtime surge capacity",
+    "ru": "ватт ватт-час ампер-час Вт Втч Ач напряжение сколько хватит расход мощность"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Watts measure power. Watt-hours measure energy. Multiply watts by hours of use per day. Add the results for the devices you need.",
+        "ru": "Ватты показывают мощность. Ватт-часы показывают запас или расход энергии. Умножьте мощность в ваттах на часы работы в сутки. Сложите результаты для нужных приборов."
+      },
+      "support": [
+        {
+          "source": "wh",
+          "passage": "Measuring electricity and electrical energy"
+        },
+        {
+          "source": "runtime",
+          "passage": "How long the unit can power appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For amp-hours use the nominal voltage of the same battery. Multiply amp-hours by volts to get watt-hours. If the voltage is unknown, look for watt-hours on the label.",
+        "ru": "Для ампер-часов нужно номинальное напряжение той же батареи. Умножьте ампер-часы на вольты, чтобы получить ватт-часы. Если напряжение неизвестно, ищите ватт-часы на этикетке."
+      },
+      "support": [
+        {
+          "source": "wh",
+          "passage": "Measuring electricity and electrical energy"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check combined running power and the possible peak at startup separately. A motor can need much more power to start. Check how long the source can supply a peak.",
+        "ru": "Отдельно проверьте суммарную рабочую мощность и возможный пик при запуске. Двигателю при пуске бывает нужно намного больше. Уточните допустимую длительность пика."
+      },
+      "support": [
+        {
+          "source": "watts",
+          "passage": "Starting and running wattage, power management"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Allow for current charge, a reserve and conversion losses. Divide usable watt-hours by average watts for an estimate in hours. Actual load, temperature and battery wear change the result.",
+        "ru": "Учтите текущий заряд, резерв и потери преобразования. Разделите доступные ватт-часы на среднюю мощность в ваттах, чтобы оценить время в часах. Оно зависит от нагрузки, температуры и износа."
+      },
+      "support": [
+        {
+          "source": "runtime",
+          "passage": "How long the unit can power appliances"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Do not treat an average as a deadline. Check actual charge often. Move anyone who needs power to a safe location in advance.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Среднее время не задаёт точного срока. Регулярно проверяйте заряд. Заранее перевезите зависимого от питания человека в безопасное место."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    }
+  ]
+}

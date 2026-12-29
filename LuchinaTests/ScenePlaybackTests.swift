@@ -206,7 +206,8 @@ import UIKit
                             .supportChoices,
                             .lateSymptoms,
                             .listeningPause, .offerChoices, .supportRemains,
-                            .imageFingerprint, .otherDevice]
+                            .imageFingerprint, .otherDevice,
+                            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
         #expect(all.filter(\.firstAidStudy).count == 149)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
@@ -222,7 +223,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 81)
+        #expect(home.count == 90)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -247,14 +248,14 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 267)
+        #expect(additional.count == 276)
         // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
         let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
         if !hiddenStudies.isEmpty {
             Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
         }
-        // All steps of the 45th guide, after-sexual-assault, keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 44)
+        // All steps of another guide, after-sexual-assault, keep the text first.
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 53)
         for scene in current.filter({ $0.homeStudy || $0.outdoorStudy || $0.protectionStudy }) {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

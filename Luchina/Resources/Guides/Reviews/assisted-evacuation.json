@@ -1,5 +1,5 @@
 {
-  "content": "c739697db2039c95",
+  "content": "b058ff75d61ad2a2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -563,6 +563,91 @@
         {
           "text": "Step 10, both, low: The condition refers to any device at home that needs electricity. The source limits this advice to medical equipment used at home that requires electricity.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0bc1139f9cbff893",
+      "findings": [
+        {
+          "text": "High — Steps 1–3: The guide omits the instruction to evacuate or seek medical treatment immediately when specifically directed by authorities. The supplied disability preparedness passage states this explicitly. A reader facing an active order could start planning instead.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1: The support plan relies on nearby helpers and omits a backup contact outside the affected area. The supplied disability and older-adult passages recommend a contact elsewhere in case local support or communications fail.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1: Practising the exit route omits a destination, meeting place if separated, check-in arrangements and a communication plan. The supplied Ready.gov passages explicitly cover these measures.",
+          "resolution": null
+        },
+        {
+          "text": "High — Steps 1–3: No fallback is given if evacuation is impossible. The older-adult guide, page 13, describes selecting a hazard-appropriate safe location, notifying the support network when possible and receiving official updates.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 2: 'Give a key' and 'Дайте ключ' omit that this is a spare home key for a designated support-network member. The supplied disability passage specifies an extra key to the home.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: The instruction to teach helpers how to give medicines is broader than the supplied direction to teach emergency use of lifesaving equipment or medicine. The step gives no reference to the person's prescription or dosage instructions when opened alone.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3: Asking which transport is suitable stops short of arranging transportation and allowing extra travel time in advance. The supplied disability passage explicitly requires advance arrangements.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 3: The supplied disability passage is truncated at the local emergency management section. It does not establish that the proposed evacuation-assistance registry exists or describe how to register. Asking about a list alone leaves the assistance arrangement incomplete.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: 'Several days' weakens the supplied olderready passage's minimum of at least one week of daily medicines and medical supplies. The source also says to keep as much as possible and consult a pharmacist or doctor if a week is unavailable.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: The guide omits daily medical supplies, copies of prescriptions and treatment instructions. The supplied Ready.gov passages explicitly include these, along with physician contact information. A list of doctors alone may not enable contact.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 5: The supplied excerpts support extra glasses, hearing aids and chargers, but do not substantiate the specific instructions on hearing-aid batteries, canes, walkers or large-print and Braille supply labels. The cited disability-specific sections are absent.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6: The charged spare battery and lightweight manual wheelchair recommendations are not present in the supplied passages. The excerpts support chargers and teaching helpers to use a wheelchair, but do not establish these backup requirements.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6: Teaching helpers to dismantle and reassemble a wheelchair exceeds the supplied instruction to demonstrate its use. No model-specific procedure, suitability condition or safety limit is supplied.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 7: The cited excerpts do not contain the specific communication-card and pen-and-paper instructions. They support written descriptions of disability and support needs, which the guide omits in favor of communication preferences alone.",
+          "resolution": null
+        },
+        {
+          "text": "Critical — Step 8: None of the supplied passages contains the cited dementia section or supports continuous supervision, the blanket or pillow instruction, or shelter placement away from exits. The last instruction could impede rapid evacuation and has no stated exception for safe egress or official directions.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 9: The step omits coordinating with the current provider to establish backup providers both locally and at evacuation destinations. The supplied passages also cover regular home services, oxygen and transport, which 'regular treatment' may exclude.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 10: The backup plan omits consultation with the healthcare provider and checking battery or generator compatibility with the device instructions, distributor or manufacturer. The supplied disability passage and FDA line 81 specify these checks.",
+          "resolution": null
+        },
+        {
+          "text": "Critical — Step 10: The emergency call follows planning instructions and is conditional on power having failed. A standalone reader may start planning or wait for backup failure. FDA General Safety, line 72, requires immediate emergency assistance for life-dependent users and recommends advance evacuation when possible.",
+          "resolution": "Step ten starts with the FDA emergency action even on backup power."
+        },
+        {
+          "text": "Medium — Steps 1–10, source traceability: The supplied disabready and olderready material consists of partial excerpts from several PDFs rather than the named web-page sections. The specific mobility, hearing, vision and dementia headings used as evidence cannot be verified from these excerpts.",
+          "resolution": null
         }
       ]
     }

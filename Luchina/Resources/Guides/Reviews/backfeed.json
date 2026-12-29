@@ -1,0 +1,43 @@
+{
+  "content": "9549dc8edcfdda30",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9549dc8edcfdda30",
+      "findings": [
+        {
+          "text": "Step 1 — Medium: Neither cited excerpt explicitly addresses double-plug cables or main-breaker isolation. CPSC directly supports the wall-outlet prohibition.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–4 — High: Generator-specific evidence is extended to all inverters and battery stations. The EcoFlow excerpt does not establish equivalent wiring requirements.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Medium: CPSC also warns that backfeeding bypasses household circuit protection. This independent hazard is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High: 'Check each load' omits combined load limits. EcoFlow identifies excessive total output as an overload requiring disconnection.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High: Generic cord checks omit CPSC's outdoor rating, capacity above combined wattage, damage inspection and intact plug requirements.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: CDC requires approved automatic interruption. Asking about generic transfer equipment does not specify the necessary isolation function.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — Medium: Qualified installation is supported by the supplied Canadian passage, but neither cited excerpt explicitly establishes that requirement.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

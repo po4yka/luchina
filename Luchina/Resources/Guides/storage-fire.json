@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "id": "storage-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pv": {
+      "title": "Solar power and battery storage safety",
+      "publisher": "Energex",
+      "region": "AU",
+      "url": "https://www.energex.com.au/outages/be-prepared-for-outages/solar-power-and-battery-storage-safety",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Home battery fire or damage",
+    "ru": "Пожар или повреждение домашнего накопителя"
+  },
+  "scope": {
+    "en": "For a home battery or large power station, including after flooding.",
+    "ru": "Для домашней батареи или крупной станции, в том числе после затопления."
+  },
+  "terms": {
+    "en": "battery energy storage BESS solar smoke flood garage vapour",
+    "ru": "накопитель энергии домашняя батарея станция гараж дым пожар затопление солнечная"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke, fire, fumes, hissing or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Tell them where the battery is.",
+        "ru": "При дыме, огне, выделении газа, шипении или сильном нагреве сразу выведите всех. Избегайте испарений. Снаружи вызовите экстренную службу. Скажите, где батарея."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep clear of the building. Do not open the case, disconnect cables, move the unit or fight the fire. Gases can be toxic or explode.",
+        "ru": "Отойдите от здания. Не открывайте корпус, не отсоединяйте кабели, не переносите батарею и не тушите пожар сами. Газы могут быть ядовитыми или взорваться."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Even without smoke, stay away from damaged or flooded systems. Do not enter water or restart equipment. Contact the installer and electricity company from safety.",
+        "ru": "Даже без дыма держитесь вдали от повреждённой или затопленной системы. Не входите в воду и не запускайте оборудование. Из безопасного места свяжитесь с установщиком и сетевой компанией."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "pv",
+          "passage": "Damaged solar panels and battery systems after severe weather"
+        }
+      ],
+      "links": [
+        "solar-outage"
+      ]
+    },
+    {
+      "text": {
+        "en": "A battery can catch fire again. Do not go back until emergency responders allow it. Arrange specialist inspection before any reuse.",
+        "ru": "Батарея может загореться снова. Не возвращайтесь без разрешения спасателей. До повторного использования нужна проверка специалистом."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        }
+      ]
+    }
+  ]
+}

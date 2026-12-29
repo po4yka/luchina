@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "electricity-water",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "drop.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "hd": {
+      "title": "Electric shocks and burns",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
+      "region": "AU",
+      "published": "2025-09-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pv": {
+      "title": "Solar power and battery storage safety",
+      "publisher": "Energex",
+      "region": "AU",
+      "url": "https://www.energex.com.au/outages/be-prepared-for-outages/solar-power-and-battery-storage-safety",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Water near electricity",
+    "ru": "Электричество и вода"
+  },
+  "scope": {
+    "en": "For water near an appliance, outlet, panel, solar equipment or cable.",
+    "ru": "Если вода рядом с прибором, розеткой, щитком, солнечной установкой или проводом."
+  },
+  "terms": {
+    "en": "flood wet switch plug bath hairdryer live pool puddle",
+    "ru": "вода ток лужа ванна фен щиток мокрая розетка затопило провод"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay out of the water. Do not touch the person, appliance, cable or water. For any suspected shock call emergency services immediately from safety.",
+        "ru": "Не входите в воду. Не касайтесь человека, прибора, провода и воды. При любом подозрении на удар током сразу вызовите экстренную службу из безопасного места."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If an appliance falls in a bath, do not reach in or use an object to pull anyone out. Call emergency services. Only after power is cut and the scene is safe, check response and breathing. If unresponsive and not breathing normally, start CPR as directed by the dispatcher.",
+        "ru": "Если в ванну упал прибор, не лезьте в воду и не вытаскивайте человека предметом. Вызовите экстренную службу. Только после обесточивания и устранения опасности проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните реанимацию по командам диспетчера."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "First Aid Guidelines 2025"
+        }
+      ],
+      "links": [
+        "electric-shock"
+      ]
+    },
+    {
+      "text": {
+        "en": "Switch off only at a dry, undamaged main switch from dry ground with dry hands. Never cross water to reach it. If unsure, stay away and call an electrician.",
+        "ru": "Отключайте ввод только сухими руками с сухого места на сухом исправном щитке. Не идите к нему через воду. При сомнениях не подходите и вызовите электрика."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A power cut does not make solar panels, batteries or fallen lines safe. Keep away. Wait for the electricity company or a qualified specialist to confirm safety.",
+        "ru": "При отключении сети панели, аккумуляторы и упавшие провода могут оставаться под напряжением. Держитесь подальше. Дождитесь подтверждения безопасности сетевой компанией или специалистом."
+      },
+      "support": [
+        {
+          "source": "pv",
+          "passage": "Damaged solar panels and battery systems after severe weather"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ],
+      "links": [
+        "power-line-down",
+        "solar-outage"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not reconnect wet equipment. Have a qualified electrician inspect the installation and affected appliances before use.",
+        "ru": "Не подключайте намокшие приборы. До включения электрик должен проверить проводку и пострадавшее оборудование."
+      },
+      "support": [
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    }
+  ]
+}

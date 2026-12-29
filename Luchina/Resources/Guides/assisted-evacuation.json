@@ -1,13 +1,22 @@
 {
   "format": 1,
   "id": "assisted-evacuation",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "figure.roll",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
     "disabready": {
       "title": "People with Disabilities",
       "publisher": "US Ready.gov",
@@ -187,14 +196,21 @@
     },
     {
       "text": {
-        "en": "If a device at home needs electricity, use the card “Medical devices and medicines without power”.",
-        "ru": "Если дома есть прибор, которому нужно электричество, посмотрите карточку «Медицинские приборы и лекарства без электричества»."
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan backup power and transport in advance.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Заранее подготовьте резерв питания и транспорт."
       },
       "support": [
         {
           "source": "disabready",
-          "passage": "Make a Plan"
+          "passage": "People with Disabilities"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
         }
+      ],
+      "links": [
+        "medical-devices-without-power"
       ]
     }
   ]

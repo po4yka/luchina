@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "stuck-in-lift",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "arrow.up.arrow.down.square.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "lift": {
-      "title": "Stuck in an Elevator? 3 Things You Must Know",
-      "publisher": "Technical Safety BC",
-      "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
-      "region": "CA",
-      "published": "2019-08-28",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "escape": {
       "title": "Escape",
       "publisher": "Fire Kills, UK Government",
@@ -25,6 +16,15 @@
       "published": "2026-03-25",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lift": {
+      "title": "Stuck in an Elevator? 3 Things You Must Know",
+      "publisher": "Technical Safety BC",
+      "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
+      "region": "CA",
+      "published": "2019-08-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -43,13 +43,17 @@
   "steps": [
     {
       "text": {
-        "en": "Press the alarm or call button and wait for an answer.",
-        "ru": "Нажмите тревожную кнопку или кнопку вызова диспетчера и ждите ответа."
+        "en": "For a fire or medical emergency, call emergency services now. Say you are trapped in a lift and give the location. Otherwise press the alarm or call button. If there is no answer, call emergency services.",
+        "ru": "При пожаре или угрозе здоровью сразу вызовите экстренную службу. Скажите, что застряли в лифте, и укажите адрес. Иначе нажмите кнопку тревоги или вызова диспетчера. Нет ответа — вызовите экстренную службу."
       },
       "support": [
         {
           "source": "lift",
-          "passage": "Press the Call Button"
+          "passage": "Press the call button and do not try to escape"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
         }
       ]
     },
@@ -66,18 +70,6 @@
         {
           "source": "escape",
           "passage": "If you’re older or have mobility issues"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If nobody answers, call the emergency number.",
-        "ru": "Если никто не отвечает, звоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "lift",
-          "passage": "Press the Call Button"
         }
       ]
     },

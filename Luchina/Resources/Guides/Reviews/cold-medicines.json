@@ -1,0 +1,51 @@
+{
+  "content": "c03d2b703acbd443",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "777a1ab36e1044fb",
+      "findings": [
+        {
+          "text": "Critical — Steps 1 and 4: The guide omits Ready.gov's explicit default instruction to discard medicines requiring refrigeration after an outage lasting more than one day unless the drug label says otherwise, and to consult a doctor or pharmacist immediately for replacement.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        },
+        {
+          "text": "High — Step 1: Seeking help before skipping or discarding a life-critical medicine is not an explicit instruction in the cited passages. Ready.gov calls for product-specific guidance and immediate replacement consultation, while the FDA device passage concerns equipment. The guide gives no fallback if advice is unavailable before the next dose.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        },
+        {
+          "text": "Medium — Step 2: 'Keep the refrigerator closed' omits Canada's exception for absolutely necessary access. Opened alone, the instruction could discourage retrieving a needed medicine.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 2: Recording outage time, temperature and time outside refrigeration is not explicitly supported as a medication procedure by the cited excerpts. Ready.gov's thermometer and numerical temperature guidance appears under food storage.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3: The standalone insulin precaution addresses contact with ice but omits the explicit FDA prohibition on using insulin that has frozen. A link to another guide does not provide that warning when this step is read alone.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 3: The Russian wording prohibits applying food storage periods only, while the English prohibits applying food storage rules generally. Ready.gov also gives food-specific temperature and disposal criteria that should not be mistaken for medicine limits.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 3: Ready.gov identifies a medical provider, doctor or pharmacist. The supplied passages do not establish the manufacturer as a general source of replacement and cooling advice for every refrigerated medicine.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: 'If storage limits may have been exceeded' depends on users already knowing those limits and does not address unknown exposure or unavailable labeling. Ready.gov provides a specific outage-duration fallback and requires immediate consultation.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: A standalone reader receives no warning about the urgency of an unavailable life-critical medicine. Arranging replacement and asking before the next dose may delay the immediate help described in step 1.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

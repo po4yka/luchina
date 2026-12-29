@@ -1,5 +1,5 @@
 {
-  "content": "c8d8e8a4fcbecf45",
+  "content": "00a07c8c3cecb300",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -229,7 +229,7 @@
         },
         {
           "text": "Step 2, both, medium: The card permits exactly 20 feet from windows, doors and vents. CDC requires more than 20 feet, although Ready.gov and Health Canada use an inclusive minimum for some distances. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
-          "resolution": null
+          "resolution": "The new step separates the Health Canada building setback from the stricter CDC opening distance. Both conditions apply."
         },
         {
           "text": "Step 4, both, high: The card omits the instruction to switch off power at the main breaker or fuse when household circuits or equipment are wet or in or near water. It also omits the warning against entering standing water to reach the switch and the instruction to call an electrician if access is unsafe.",
@@ -296,6 +296,107 @@
         {
           "text": "Step 3, both, low: 'In each room with a fuel appliance' is not supported by the passages, which say near sleeping areas and on every level (uncertain whether another source outside these passages backs it).",
           "resolution": "No change, left out on purpose. NHS gives the room with the appliance in the card for prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "dd66a3d66f77e2c7",
+      "findings": [
+        {
+          "text": "Step 1 — Critical: Requiring proximity to a fuel appliance can delay evacuation. CPSC requires immediate fresh air for suspected CO symptoms.",
+          "resolution": "Removed the proximity condition. CPSC directs immediate evacuation for suspected exposure."
+        },
+        {
+          "text": "Step 1 — High: Name dizziness, weakness and nausea as immediate evacuation triggers, even without an alarm, per CPSC.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High: CPSC requires a headcount after calling and responder permission before reentry. Both conditions are missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High: CPSC prohibits restarting an identified faulty appliance until trained personnel service it. This restriction is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — Medium: CPSC requires renewed evacuation and professional investigation if the alarm reactivates within 24 hours. Follow-up is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High: English 'Direct exhaust away' lacks a target. Health Canada specifies open windows and doors.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High: Health Canada requires keeping people and pets away from running generators. Both languages omit this precaution.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: Health Canada recommends automatic shutdown at high CO levels. Neither language includes this equipment requirement.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: The cited excerpts do not explicitly prohibit every balcony. Supply direct evidence for the categorical ban.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: FDA prohibits connecting a wet medical device or cord. Supplier compatibility alone does not establish safe connection.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: FDA requires checking medical-device settings after power returns because devices can reset. This check is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — Medium: English 'Ask its supplier' omits what to verify. Russian and FDA specify generator compatibility.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — High: CDC specifies approved automatic interruption. Generic transfer equipment wording leaves the required isolation function unclear.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 — Medium: Testing lacks a schedule and replacement instructions. CPSC specifies monthly battery tests. Health Canada requires expiry checks.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 — High: CDC prohibits operating equipment while standing in water. Dry hands alone do not address this hazard.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 — High: English omits qualified electrician inspection. Both languages omit complete drying before reuse, required by CDC.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 — High: CPSC requires a dry surface where water cannot reach or drain beneath the generator. Avoiding puddles is insufficient.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — High: CPSC prohibits fuel storage anywhere in the home and requires labelled, non-glass safety containers. Both versions omit safeguards.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — High: Russian narrows ignition sources to fire. CPSC specifically warns against storage near fuel-burning appliances.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — High: CPSC requires heavy-duty cords, full-length damage checks and intact three-prong plugs. Generic intact outdoor cords omit these checks.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — High: CPSC requires sufficient cord length to maintain generator clearance and protection against window pinching. Both precautions are missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — High: Unqualified extension-cord advice risks connecting major appliances. USFA explicitly prohibits extension cords for these appliances.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10 — Medium: CPSC supports the wall-outlet prohibition. Neither cited excerpt explicitly addresses double-plug cables or main-breaker isolation.",
+          "resolution": null
         }
       ]
     }

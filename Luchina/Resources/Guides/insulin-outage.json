@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "id": "insulin-outage",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "daily": {
+      "title": "HUMULIN N prescribing information",
+      "publisher": "DailyMed",
+      "region": "US",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "humalog": {
+      "title": "HUMALOG (insulin lispro) prescribing and patient information",
+      "publisher": "DailyMed, US National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-28",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "insulin": {
+      "title": "Information Regarding Insulin Storage and Switching Between Products in an Emergency",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "hot": {
+      "amount": 37,
+      "unit": "celsius",
+      "source": "humalog",
+      "quote": "if it has been exposed to temperatures higher than 98.6°F (37°C)"
+    },
+    "hot-f": {
+      "amount": 98.6,
+      "unit": "fahrenheit",
+      "source": "insulin",
+      "quote": "If the pump insulin is exposed to temperatures above 98.6°F, throw it away"
+    },
+    "set": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "insulin",
+      "quote": "should be thrown away after 48 hours"
+    }
+  },
+  "title": {
+    "en": "Insulin and pumps in a power cut",
+    "ru": "Инсулин и помпа без электричества"
+  },
+  "scope": {
+    "en": "For insulin users. Storage limits depend on the product, container and use.",
+    "ru": "Для тех, кто использует инсулин. Условия зависят от препарата, упаковки и начала использования."
+  },
+  "terms": {
+    "en": "insulin pump cartridge vial pen diabetes fridge frozen",
+    "ru": "инсулин помпа картридж флакон шприц ручка диабет замёрз холодильник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the pump stops or you have no usable insulin, seek urgent medical help now. For immediate danger call emergency services. Do not change products or doses on your own.",
+        "ru": "Если помпа остановилась или нет пригодного инсулина, срочно получите медицинскую помощь. При угрозе жизни вызовите экстренную службу. Не меняйте препарат или дозу самостоятельно."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Insulin for injection, extreme temperatures and special storage for pumps"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the exact label for your vial, cartridge or pen. Check both unopened and in-use limits. Record when it left the fridge and when you first used it. There is no single storage period for all insulins.",
+        "ru": "Сверьтесь с инструкцией именно вашего флакона, картриджа или ручки. Проверьте сроки до и после начала использования. Запишите, когда достали препарат из холодильника и начали использовать. Единого срока нет."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Insulin for injection, extreme temperatures and special storage for pumps"
+        },
+        {
+          "source": "daily",
+          "passage": "Storage and handling of vials and pens"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For injection outside a pump only. Keep insulin away from direct heat, sunlight and ice. Do not use insulin that has frozen. If overheated, it may work less well. Ask a clinician urgently about a replacement and what to do if none is available.",
+        "ru": "Только для инъекций без помпы. Берегите инсулин от нагрева, солнца и льда. Замерзавший инсулин не используйте. После перегрева действие может ослабнуть. Срочно спросите врача о замене и действиях, если её нет."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Insulin for injection, extreme temperatures and special storage for pumps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a pump, follow the exact insulin label and pump instructions. Unless they specify otherwise, discard insulin in the infusion set after {set} hours of use. Reservoir and tubing limits can differ. Count from filling or fitting, not from the outage.",
+        "ru": "Для помпы следуйте инструкциям к конкретному инсулину и помпе. Если иного не указано, через {set} часов использования выбросьте инсулин из инфузионного набора. У резервуара и трубки сроки могут отличаться. Отсчёт идёт от заполнения или установки, а не от отключения света."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Special Storage: Insulin Pumps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard pump insulin exposed to temperatures above {hot} °C ({hot-f} °F). Seek urgent help if you have no replacement. Check glucose more often during disruption. Heat or moisture can affect the meter or strips.",
+        "ru": "Инсулин в помпе, нагревшийся выше {hot} °C ({hot-f} °F), выбросьте. Если замены нет, срочно получите помощь. При сбое чаще проверяйте сахар. Жара или влага могут повлиять на глюкометр или полоски."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Insulin for injection, extreme temperatures and special storage for pumps"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "speech": {
+        "en": "Discard pump insulin exposed to temperatures above {hot} degrees Celsius ({hot-f} degrees Fahrenheit). Seek urgent help if you have no replacement. Check glucose more often during disruption. Heat or moisture can affect the meter or strips.",
+        "ru": "Инсулин в помпе, нагревшийся выше {hot} градусов Цельсия ({hot-f} градуса Фаренгейта), выбросьте. Если замены нет, срочно получите помощь. При сбое чаще проверяйте сахар. Жара или влага могут повлиять на глюкометр или полоски."
+      }
+    }
+  ]
+}

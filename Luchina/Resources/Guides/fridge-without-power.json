@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "fridge-without-power",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "refrigerator.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "foodpower": {
-      "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
-      "region": "US",
-      "published": "2024-03-05",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
     "foodafter": {
       "title": "Keep Food Safe After a Disaster or Emergency",
       "publisher": "US CDC",
@@ -44,6 +35,33 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "ice": {
+      "title": "Do not be left in the dark",
+      "publisher": "Broome County",
+      "region": "US",
+      "url": "https://broomecountyny.gov/wp-content/uploads/dept/e911/pdfs/flood_power_outages.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "outage": {
       "title": "Power Outages",
       "publisher": "US Ready.gov",
@@ -53,14 +71,14 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "foodhot": {
-      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+    "time": {
+      "title": "Food Safety in a Disaster or Emergency",
+      "publisher": "FoodSafety.gov",
       "region": "US",
-      "published": "2018-09-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
+      "url": "https://www.foodsafety.gov/keep-food-safe/food-safety-in-disaster-or-emergency",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -166,79 +184,86 @@
     },
     {
       "text": {
-        "en": "If the power can stay off for more than {fridge} hours, move perishable food from the fridge (such as meat, fish, milk, eggs, leftovers, cut fruit and vegetables, soft cheese, yoghurt, opened infant formula) to a cool box with ice or frozen gel packs before that time ends. Add ice as it melts.",
-        "ru": "Если света может не быть дольше {fridge} часов, до конца этого срока переложите скоропортящееся из холодильника (например, мясо, рыбу, молоко, мягкий сыр, йогурт, яйца, остатки блюд, нарезанные фрукты и овощи, открытую детскую смесь) в сумку-холодильник со льдом или замороженными гелевыми пакетами. Добавляйте лёд, когда он тает."
+        "en": "Before {fridge} hours pass, move perishables to an ice-filled cooler if the outage may last longer. Add ice as needed. Use separate guidance for infant feeds.",
+        "ru": "Если отключение может затянуться, пока не прошло {fridge} часа переложите скоропортящееся в сумку-холодильник со льдом. Пополняйте лёд. Для питания младенцев действуют отдельные правила."
       },
       "support": [
         {
           "source": "foodafter",
-          "passage": "Steps to take during a power outage"
-        },
-        {
-          "source": "foodpower",
-          "passage": "Prepare Yourself Before Power Emergencies"
-        },
-        {
-          "source": "foodfsis",
-          "passage": "During a Power Outage"
-        },
-        {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
+          "passage": "Steps to take during and after a power outage"
         },
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
         }
+      ],
+      "links": [
+        "infant-feeding"
       ]
     },
     {
       "text": {
-        "en": "Check the temperature with a thermometer. Keep food at {cold} °C ({cold-f} °F) or below.",
-        "ru": "Держите еду не теплее {cold} °C ({cold-f} °F), проверяйте термометром."
+        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} °C ({cold-f} °F). Keep frozen food frozen.",
+        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при {cold} °C ({cold-f} °F) или холоднее. Замороженная еда должна оставаться замороженной."
       },
       "support": [
         {
           "source": "foodafter",
-          "passage": "Steps to take during a power outage"
+          "passage": "Steps to take during and after a power outage"
         },
         {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
+          "source": "time",
+          "passage": "Refrigerated food and time above the safe temperature"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} degrees Celsius ({cold-f} degrees Fahrenheit). Keep frozen food frozen.",
+        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) или холоднее. Замороженная еда должна оставаться замороженной."
+      }
     },
     {
       "text": {
-        "en": "Throw away perishable food that was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more, or for {heat} hour in heat above {hot} °C ({hot-f} °F). Without ice or gel packs, after {fridge} hours without power throw away all perishable food in the fridge. Cooking does not make it safe.",
-        "ru": "Выбросьте скоропортящееся, если оно {warm} часа или дольше было при {cold} °C ({cold-f} °F) или теплее; в жару выше {hot} °C ({hot-f} °F) — {heat} час. Если льда и гелевых пакетов нет, после {fridge} часов без света выбросьте всё скоропортящееся из холодильника. Тепловая обработка такую еду не спасёт."
+        "en": "After {fridge} hours without power or extra cooling discard refrigerated perishables. In an ice-filled cooler, discard perishables if warmer than {cold} °C ({cold-f} °F).",
+        "ru": "Через {fridge} часа без электричества и дополнительного охлаждения выбросьте скоропортящиеся продукты из холодильника. Из сумки со льдом выбросьте скоропортящееся теплее {cold} °C ({cold-f} °F)."
       },
       "support": [
         {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
-        },
-        {
-          "source": "outage",
-          "passage": "Returning After A Power Outage"
+          "source": "foodafter",
+          "passage": "Steps to take during and after a power outage"
         },
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
-        },
+        }
+      ],
+      "speech": {
+        "en": "After {fridge} hours without power or extra cooling discard refrigerated perishables. In an ice-filled cooler, discard perishables if warmer than {cold} degrees Celsius ({cold-f} degrees Fahrenheit).",
+        "ru": "Через {fridge} часа без электричества и дополнительного охлаждения выбросьте скоропортящиеся продукты из холодильника. Из сумки со льдом выбросьте скоропортящееся теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта)."
+      }
+    },
+    {
+      "text": {
+        "en": "Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте."
+      },
+      "support": [
         {
-          "source": "foodpower",
-          "passage": "Once Power is Restored"
+          "source": "time",
+          "passage": "Refrigerated food and time above the safe temperature"
         },
         {
           "source": "foodafter",
-          "passage": "Steps to take after a power outage"
+          "passage": "Steps to take during and after a power outage"
         },
         {
-          "source": "foodhot",
-          "passage": "Check Time and Temperatures"
+          "source": "foodchart",
+          "passage": "Refrigerated and frozen food tables"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градуса Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
+      }
     },
     {
       "text": {
@@ -274,14 +299,34 @@
     },
     {
       "text": {
-        "en": "For medicines from the fridge, use the card “Medical devices and medicines without power”.",
-        "ru": "О лекарствах из холодильника — карточка «Медицинские приборы и лекарства без электричества»."
+        "en": "For dry ice, use a well-ventilated area. Use insulated gloves or tongs, never bare hands. Do not put dry ice directly on food.",
+        "ru": "Работайте с сухим льдом в хорошо проветриваемом месте. Используйте теплоизолирующие перчатки или щипцы. Не трогайте голыми руками и не кладите прямо на продукты."
+      },
+      "support": [
+        {
+          "source": "ice",
+          "passage": "Dry ice safety, page 18"
+        },
+        {
+          "source": "foodfsis",
+          "passage": "During a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check refrigerated medicines separately.",
+        "ru": "Отдельно проверьте лекарства из холодильника."
       },
       "support": [
         {
           "source": "outage",
-          "passage": "Know Your Medical Needs"
+          "passage": "During a power outage"
         }
+      ],
+      "links": [
+        "cold-medicines",
+        "insulin-outage"
       ]
     }
   ]

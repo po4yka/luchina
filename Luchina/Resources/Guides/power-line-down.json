@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "power-line-down",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bolt.trianglebadge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "line": {
-      "title": "Motor vehicle accidents involving power lines",
-      "publisher": "BC Hydro",
-      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
-      "region": "CA",
-      "published": "2026-11-18",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "electric": {
       "title": "What to Do to Protect Yourself From Electrical Hazards",
       "publisher": "US CDC",
@@ -25,6 +16,15 @@
       "published": "2026-08-26",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "shuffle": {
       "title": "National Electrical Safety Month: Downed Power Lines",
@@ -55,8 +55,8 @@
     "ru": "Упала линия электропередачи"
   },
   "scope": {
-    "en": "For a power line that lies on the ground or on a car, hangs low or is damaged, or a vehicle that has hit a power pole. If someone got a shock, do not go to them. Use the card “Electric shock” only when the electricity company says that the place is safe.",
-    "ru": "Когда провод лежит на земле или на машине, низко висит или повреждён либо машина врезалась в столб линии. Если человека ударило током, не подходите к нему. Карточку «Удар током» используйте, только когда электросетевая компания скажет, что место безопасно."
+    "en": "For a fallen line or a vehicle that hit a power pole.",
+    "ru": "Если упал провод или машина врезалась в столб линии."
   },
   "terms": {
     "en": "power line fallen wire cable car storm electricity pole down",
@@ -65,17 +65,17 @@
   "steps": [
     {
       "text": {
-        "en": "Stay at least {line} metres ({line-feet} feet) from the line and from a vehicle that it touches or that hit a power pole: the line is live even without sparks or buzzing. If you are in such a vehicle, stay inside and follow the car steps below.",
-        "ru": "Держитесь не ближе {line} метров ({line-feet} футов) от провода и от машины, которой он касается или которая врезалась в столб: провод под напряжением, даже без искр и гудения. Если вы в такой машине, оставайтесь внутри и выполняйте шаги о машине ниже."
+        "en": "Stay at least {line} metres ({line-feet} feet) from a fallen line, a person or a vehicle it touches. In the car, stay inside unless there is immediate danger such as fire. Call emergency services from safety.",
+        "ru": "Держитесь не ближе {line} метров ({line-feet} футов) от упавшего провода, человека или машины в контакте с ним. В машине оставайтесь внутри, кроме непосредственной угрозы, например пожара. Из безопасного места вызовите экстренную службу."
       },
       "support": [
         {
           "source": "line",
-          "passage": "Electricity can energize vehicles and objects in car accidents"
+          "passage": "Vehicle occupants and bystanders"
         },
         {
-          "source": "line",
-          "passage": "If your vehicle contacts a power pole"
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     },
@@ -93,7 +93,11 @@
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
         }
-      ]
+      ],
+      "choice": {
+        "en": "I am on foot",
+        "ru": "Я пешком"
+      }
     },
     {
       "text": {
@@ -117,8 +121,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number and the electricity company. Keep people away. Tell people in a car that the line touches, or that hit a pole, to stay in. If the car burns, they get out as described below. Do not use water or an extinguisher on it.",
-        "ru": "Звоните в экстренную службу и электросетевую компанию. Не подпускайте людей. Тем, кто в машине, которой касается провод или которая врезалась в столб, скажите не выходить. Если машина горит, пусть выходят, как описано ниже. Не тушите её водой или огнетушителем."
+        "en": "Call emergency services and the electricity company. Warn people to keep away. Occupants must stay in unless forced out by danger such as fire. Then jump clear, never touching car and ground together. Land with feet together and shuffle away. Do not fight a vehicle fire.",
+        "ru": "Вызовите экстренную службу и сетевую компанию. Не подпускайте людей. Из машины не выходить. Только при непосредственной угрозе, например пожаре, выпрыгните, не касаясь машины и земли одновременно. Приземлитесь на сомкнутые стопы и уходите скользящими шажками. Не тушите машину."
       },
       "support": [
         {
@@ -133,7 +137,11 @@
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
         }
-      ]
+      ],
+      "choice": {
+        "en": "I am a witness",
+        "ru": "Я очевидец"
+      }
     },
     {
       "text": {
@@ -153,13 +161,13 @@
     },
     {
       "text": {
-        "en": "If the line is on your car or you have hit a pole, stay in. If you can safely drive away, go at least {line} metres from the line and pole, then call. If the engine stalls, do not switch off the ignition.",
-        "ru": "Если провод лежит на вашей машине или вы врезались в столб, оставайтесь внутри. Если можно безопасно отъехать, отъезжайте не меньше чем на {line} метров от провода и столба и звоните. Если двигатель заглох, не выключайте зажигание."
+        "en": "Stay inside unless there is immediate danger such as fire. Only drive away if you can do so safely, without obstacles or injury. Stop at least {line} metres away and call emergency services. If the engine stalls, leave the ignition on. Warn others to stay away.",
+        "ru": "Если нет прямой угрозы, например пожара, действуйте так. Оставайтесь внутри. Отъезжайте только при отсутствии травм и препятствий, если это безопасно. Остановитесь не ближе {line} метров и вызовите экстренную службу. Если двигатель заглох, не выключайте зажигание. Не подпускайте других."
       },
       "support": [
         {
           "source": "line",
-          "passage": "If your vehicle contacts a power pole"
+          "passage": "Vehicle occupants and bystanders"
         },
         {
           "source": "electric",
@@ -169,8 +177,8 @@
     },
     {
       "text": {
-        "en": "If you cannot drive away, stay in, call the emergency number and the electricity company, and wait. Warn people not to touch the car or line; let only rescuers near.",
-        "ru": "Если отъехать нельзя, оставайтесь внутри, звоните в экстренную службу и электросетевую компанию и ждите. Предупреждайте людей, чтобы не трогали машину и провод; подойти могут только спасатели."
+        "en": "If you cannot drive away and there is no immediate danger such as fire, stay in, call the emergency number and the electricity company, and wait. Warn people not to touch the car or line; let only rescuers near.",
+        "ru": "Если нет прямой угрозы, например пожара, действуйте так. Если отъехать нельзя, оставайтесь внутри, звоните в экстренную службу и электросетевую компанию и ждите. Предупреждайте людей, чтобы не трогали машину и провод; подойти могут только спасатели."
       },
       "support": [
         {
@@ -193,17 +201,21 @@
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
         }
-      ]
+      ],
+      "choice": {
+        "en": "The car is on fire",
+        "ru": "Машина горит"
+      }
     },
     {
       "text": {
-        "en": "Open the door by the handle. Keep your elbows against your stomach and your hands close to your chest, and jump clear. Land with your feet together and do not stumble.",
-        "ru": "Откройте дверь за ручку. Прижмите локти к животу, кисти держите у груди и выпрыгните, не касаясь машины. Приземлитесь, держа ступни вместе, и постарайтесь не споткнуться."
+        "en": "Only if forced out by immediate danger such as fire. Otherwise stay in. Open the door by the handle. Stand in the doorway with elbows in and hands near your chest. Jump clear without touching the car as you land. Land with feet together.",
+        "ru": "Только если оставаться опасно, например при пожаре. В остальных случаях не выходите. Откройте дверь за ручку. Встаньте в проёме, прижмите локти, держите кисти у груди. Выпрыгните, не касаясь машины при приземлении. Приземлитесь на сомкнутые ступни."
       },
       "support": [
         {
           "source": "line",
-          "passage": "If your vehicle contacts a power pole"
+          "passage": "Vehicle occupants and bystanders"
         }
       ]
     },

@@ -40,6 +40,8 @@ struct GuideDocument: Decodable {
 
         let text: [String: String]
         let speech: [String: String]?
+        let links: [String]?
+        let choice: [String: String]?
         let support: [Support]?
         let illustration: Illustration?
         let timer: String?
@@ -85,6 +87,8 @@ struct GuideDocument: Decodable {
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+        if let choice = step.choice, !readable(choice) { return false }
+        if let links = step.links, Set(links).count != links.count || links.contains(id) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }
@@ -183,10 +187,10 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
-        "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
+        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "electrical-fire", "storage-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
+        "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "medical-devices-without-power", "recovery-position", "power-line-down", "electricity-water",
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
+        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.

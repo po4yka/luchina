@@ -90,6 +90,23 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_each_reference_and_following_title_needs_approval(self):
+        for language, text in (("en", "Use the cards “First” or “Second”."),
+                               ("ru", "Откройте карточку «First» или «Second».")):
+            guides = {name: {"title": {"en": name, "ru": name}, "steps": []} for name in ("First", "Second", "Start")}
+            step = {"text": {language: text}}
+            guides["Start"]["steps"].append(step)
+            with self.assertRaisesRegex(ValueError, "hidden card Second"):
+                verifier["check_references"](guides, {"Start", "First"})
+            step["links"] = ["First"]
+            with self.assertRaisesRegex(ValueError, "missing link to Second"):
+                verifier["check_references"](guides, set())
+            step["links"] = ["Second", "First"]
+            verifier["check_references"](guides, set(guides))
+            step["links"].append("missing")
+            with self.assertRaisesRegex(ValueError, "invalid guide link"):
+                verifier["check_references"](guides, set())
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
@@ -106,7 +123,7 @@ class GuideTests(unittest.TestCase):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
-            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C|degrees Celsius|градус(?:а|ов) Цельсия", "fahrenheit": "°F|degrees Fahrenheit|градус(?:а|ов) Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }

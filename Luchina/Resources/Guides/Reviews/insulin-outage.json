@@ -1,0 +1,91 @@
+{
+  "content": "a2a918693dc1edbd",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36ff77989ce6587a",
+      "findings": [
+        {
+          "text": "High — Step 1: The Russian emergency threshold 'при угрозе жизни' is narrower than the English 'for immediate danger'. A Russian reader could delay calling until the danger is explicitly life-threatening.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1: The cited passages do not explicitly establish urgent medical help for every pump stoppage or loss of usable insulin. FDA device guidance addresses life dependence, and the supplied insulin passage does not include a pump-failure response protocol.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1: The categorical prohibition on changing products omits FDA Switching Insulin, line 102, which acknowledges an emergency exception when a doctor cannot be reached. The supplied excerpt cuts off the actual switching instructions and cannot support a substitute regimen.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: Checking unopened and in-use limits separately can suggest that opening starts a new storage allowance. HUMULIN N Table 2 specifies combined room-temperature totals of 31 days for vials and 14 days for KwikPens. FDA also specifies a combined 12-week limit for Awiqli.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: The guide omits the distinction between permitted refrigeration and prohibited re-refrigeration. HUMULIN N Table 2 prohibits refrigeration of an in-use KwikPen, while FDA permits refrigeration of an in-use Awiqli pen within its 12-week limit.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: No fallback is provided when the exact label is unavailable offline. FDA lines 71–72 give qualified storage conditions for manufacturer-supplied vials and cartridges, including 59–86°F for up to 28 days, while the supplied product labels demonstrate important exceptions.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2: Diluted insulin and insulin removed from its original manufacturer vial are omitted. FDA line 72 specifies disposal within two weeks for these preparations.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3: The guide omits the FDA emergency qualification that insulin stored above 86°F may still be necessary when properly stored insulin is unavailable. Asking a clinician gives no usable fallback if contact fails.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3: FDA lines 75–77 address both extreme heat and extreme cold, increasing exposure duration, and prompt disposal and replacement of exposed vials once correctly stored insulin becomes available. The guide mentions reduced effectiveness only after overheating and omits the disposal condition.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 3: 'Keep insulin away from ... ice' is broader than FDA line 76, which permits using ice while preventing freezing. This could discourage available cooling during an outage.",
+          "resolution": null
+        },
+        {
+          "text": "Critical — Steps 3 and 5: Step 3 gives general overheating advice without excluding pump insulin. Opened alone, it can suggest seeking advice before discarding pump insulin exposed above 98.6°F, which FDA line 97 explicitly directs users to discard.",
+          "resolution": "Step three now excludes pump use. Steps four and five give the separate FDA pump rules, including label exceptions."
+        },
+        {
+          "text": "High — Step 4: The FDA default disposal limit of 48 hours for insulin in the infusion set is missing, including the qualification that device instructions may differ. The guide gives no actionable limit when instructions are unavailable.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: Reservoir exceptions and their scope are missing. FDA line 96 gives up to 6–7 days for specified products and 4 days for Fiasp PumpCart in the reservoir. These exceptions cannot automatically be applied to tubing or catheters.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 4: Catheters are omitted, and 'from filling the reservoir or fitting the set' leaves the starting event ambiguous when components were changed at different times. FDA line 96 includes reservoir, tubing and catheters, but the supplied excerpt does not establish the proposed timing rule for each component.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 5, Russian text and speech: 'нагревшийся выше' describes insulin itself reaching the threshold. FDA line 97 and the English wording use exposure to temperatures above the threshold. The Russian wording could lead readers to retain insulin when only ambient exposure is known.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 5, numerical provenance: 37°C and 98.6°F are equivalent, and FDA line 97 supports the strict above-threshold rule. However, the quoted 37°C statement attributed to HUMALOG is absent from the supplied HUMALOG passage, so that attribution cannot be verified.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 5: The instruction to check glucose more often during any disruption exceeds the supplied evidence. FDA line 102 supports close monitoring during insulin switching. The supplied device excerpt contains only a heading for glucose-meter advice.",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 5: The claim about heat or moisture affecting meters or strips lacks supporting text in the supplied passages. The guide also gives no action if readings are unreliable, despite directing users to monitor more frequently.",
+          "resolution": null
+        },
+        {
+          "text": "Medium — Step 5, Russian text and speech: 'При сбое' does not identify whether the trigger is a power outage, pump malfunction or another disruption. The monitoring instruction is ambiguous when opened alone.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

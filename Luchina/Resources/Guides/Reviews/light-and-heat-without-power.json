@@ -1,5 +1,5 @@
 {
-  "content": "09c7b1093c337e1d",
+  "content": "970f51f8cde77339",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 2, both, medium: The card permits candles as a last resort, consistent with the Scottish guidance. The US Fire Administration gives stricter advice to use flashlights instead of candles during a power outage. US Fire Administration: use flashlights, not candles, in a power outage. Scottish FRS, Lighting: if you must use candles, follow these rules. The card says torches and not candles (as card \"Power cut\" does) and keeps the fallback. The owner decides.",
-          "resolution": null
+          "resolution": "USFA battery lighting comes first. The conditional candle precautions from Fire Kills apply only if there is no alternative. No flame near oxygen."
         },
         {
           "text": "Step 2, both, medium: “Far from” and “подальше” replace the specified minimum candle clearance of 12 inches. Readers have no measurable minimum distance to follow.",
@@ -345,7 +345,7 @@
         },
         {
           "text": "Step 8, both, low: The card permits outdoor grill use at the stated distance. The Scottish passage says never to use outdoor cooking items such as barbecues during a power cut, although Ready.gov permits outdoor grill use with precautions. The Scottish service excludes barbecues, Ready.gov permits them outdoors.",
-          "resolution": null
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 8, both, high: Distance alone does not convey the instruction to direct generator exhaust away from open windows and doors and close nearby or downwind windows and doors. Readers following this card before opening the generator card could allow exhaust into the building.",
@@ -399,11 +399,11 @@
         },
         {
           "text": "Step 9, both, high: The card makes any listed symptom alone a reason to evacuate and call the emergency number, without requiring suspected carbon monoxide exposure. The NHS distinguishes suspected mild symptoms requiring urgent medical advice from specified emergency symptoms, while Health Canada requires an emergency call when an alarm sounds. The step follows Health Canada and calls in both cases, which is the safer side.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 9, both, medium: For suspected poisoning without an alarm, the NHS advises stopping suspected appliances if possible before going outside. The card applies the immediate alarm-evacuation sequence to both situations and omits this conditional step. The step follows Health Canada: everyone goes out at once.",
-          "resolution": null
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 17 medium, 26 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -438,6 +438,91 @@
         {
           "text": "Step 2, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a56bafda5e20d0e6",
+      "findings": [
+        {
+          "text": "Step 1 — High: Suspected poisoning need not occur near an appliance. CPSC requires immediate evacuation for suspected symptoms even without alarms.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High: During outages, UK guidance says switch off electric heaters. Unqualified instructions to plug them in risk unexpected restart.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: USFA explicitly prohibits extension cords for major appliances. Neither language names them, and Russian lists only splitters and filters.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Medium: The socket excerpt does not establish unconditional heater restrictions. Gloucestershire recommends direct connection where possible and gives extension precautions.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — High: USFA specifies at least 12 inches between candles and combustibles. “Away” loses the measurable minimum.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 — Critical: Standalone candle permission omits the medical oxygen exception. FDA specifies battery lighting when oxygen is in use.",
+          "resolution": "Steps one, four and nine now cover suspicion alone, the oxygen exception and immediate precautions for a gas leak. See carbon, devices and gasleak."
+        },
+        {
+          "text": "Step 7 — High: Ready.gov requires battery-backed CO detectors on every level. Room and sleeping-area placement alone may leave floors uncovered.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — High: Standalone fuel-heater guidance omits CO alarms. Scottish Fire and Rescue requires them in every gas or paraffin heater room.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — Medium: Three feet equals 0.9144 metres. The source rounds these distances, but the displayed alternatives permit less than one metre.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — Medium: Supplied passages specify numerical clearance for heaters, not lamps. Scottish guidance requires lamps away from curtains and fabrics.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — High: Gloucestershire requires unobstructed air grilles, ventilation openings and flues. General room ventilation does not establish these conditions.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — High: Gloucestershire requires keeping the replacement cylinder valve closed until properly connected. Outdoor replacement alone omits this safeguard.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — Critical: Gas-smell instructions require navigating another card before giving immediate precautions. Gloucestershire prohibits operating electrical switches.",
+          "resolution": "Steps one, four and nine now cover suspicion alone, the oxygen exception and immediate precautions for a gas leak. See carbon, devices and gasleak."
+        },
+        {
+          "text": "Step 9 — High: Scottish guidance specifies emergency gas contact, no smoking and ventilation. These actions depend entirely on unavailable linked passages.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10 — High: Ready.gov requires grills and camping stoves outdoors at least 20 feet from windows. The clearance is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 10–11 — Medium: Supplied passages do not explicitly establish a blanket balcony prohibition for generators, grills or camping stoves.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — High: Standalone generator placement omits outdoor-only operation and working battery-backed home alarms required by CDC.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — High: English “Direct exhaust away” lacks a target. Health Canada specifies open windows and doors.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — Medium: Health Canada requires keeping people and pets away from operating generators and automatic shutdown at high CO concentrations.",
+          "resolution": null
         }
       ]
     }

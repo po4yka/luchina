@@ -1,5 +1,5 @@
 {
-  "content": "b2eecd52be0c2883",
+  "content": "0b22f21a28432203",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, low: The card includes exactly four hours in the discard rule. FDA says refrigerated food should be safe after an outage of no more than four hours if the doors stayed closed, while CDC and FoodSafety.gov advise discarding perishables after four hours. FDA: safe after no more than 4 hours with doors closed. CDC: throw out after 4 hours without power. The card keeps 4 hours or more, the stricter limit.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 2, both, 1 high, 1 medium, 2 low: The food list was incomplete, soft cheese unexplained, and cooked food too broad.",
@@ -46,11 +46,11 @@
         },
         {
           "text": "Step 3, both, low: The card includes exactly two hours. Ready.gov supports this limit, but both FoodSafety.gov charts specify more than two hours. Ready.gov: two hours or more. FoodSafety.gov: more than 2 hours. The card keeps the stricter Ready.gov limit.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The card applies a single two-hour rule to refrigerated food above 40 °F without acknowledging the different FDA rule of four hours at refrigerator temperatures above 40 °F. FDA also gives separate advice for perishables measured at 45 °F or below. FDA: discard refrigerated perishables above 40 °F for 4 hours; 45 °F or below can be cooked soon. Ready.gov and FoodSafety.gov: 2 hours. The card keeps 2 hours. The owner decides.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, high: For coolers and refrigerators with an added cold source, CDC directs readers to discard food that has thawed or is above 40 °F. The card instead permits a waiting period and omits thawing as a discard condition in this setting.",
@@ -143,7 +143,7 @@
         },
         {
           "text": "Step 3, both, low: The card requires disposal at exactly four hours without power or additional cooling. The FDA says refrigerated food should be safe for up to and including four hours if the doors stayed closed, although the CDC and FoodSafety.gov support disposal after four hours. Same decision as before: 4 hours or more.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The long list may appear exhaustive and omits several foods explicitly marked for disposal, including soy meat substitutes, soy milk, sour cream, fresh pasta, refrigerated dough, cheesecake, cream-filled pastries, opened creamy dressings, opened spaghetti sauce, opened vegetable juice, packaged pre-washed greens and commercial garlic in oil. An untrained reader may not recognize these as perishable.",
@@ -159,15 +159,15 @@
         },
         {
           "text": "Step 4, both, high: The two-hour allowance for food in a cool box or refrigerator with added ice conflicts with the CDC instruction to discard food in those locations if it is above 40 °F. The CDC gives no two-hour allowance for that check. CDC: discard cooled food above 40 °F. FoodSafety.gov and Ready.gov: 2 hours. The card keeps 2 hours and now says to discard food when the warm time is not known. Owner decides.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, both, high: For food in a cool box or refrigerator with added cooling, the card limits the thawing rule to food without ice crystals and exempts frozen fruit and vegetables. The CDC says to discard food in those locations that has thawed or is above 40 °F, without specifying these exceptions. CDC names no exception for thawed fruit and vegetables; the FoodSafety.gov chart does. The card keeps the chart.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, 6, both, 2 medium, 2 low: Thresholds differ between sources. Same decisions as before: Ready.gov, FoodSafety.gov and FDA give different thresholds; the card keeps 4 °C for 2 hours or more.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, 5, both, 3 medium: The fruit exception was circular and the keep list contradicted step 1 and the low-fat rule.",
@@ -236,7 +236,7 @@
         },
         {
           "text": "Step 3, both, 2 high: CDC and the FoodSafety.gov charts differ for cooled and thawed food. Same decision as before; open owner point.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The discard threshold includes exactly 4 °C (40 °F), while step 4 permits refreezing at that temperature. Ready.gov supports the inclusive discard threshold, but CDC and FDA describe 40 °F or below as safe for refreezing, leaving conflicting instructions for food held at the boundary.",
@@ -248,7 +248,7 @@
         },
         {
           "text": "Step 3, both, low: The sources disagree on the exact two-hour boundary. The card follows Ready.gov's 'two hours or more', while both FoodSafety.gov charts specify 'more than 2 hours'. Ready.gov and FoodSafety.gov differ at the exact boundary; the stricter one is kept.",
-          "resolution": null
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, low: The one-hour rule does not explicitly identify 32 °C (90 °F) as the surrounding or outdoor temperature. Because the preceding instruction concerns food temperatures, a reader could apply the higher threshold to the food itself.",
@@ -335,6 +335,91 @@
         {
           "text": "Step 4, both, low: Step 3 sends frozen fruit and vegetables to step 4, but step 4 gives no clear keep or discard action for thawed fruit warmer than 4 °C, or for vegetables warm for less than 6 hours; the chart allows refreezing both.",
           "resolution": "No change, left out on purpose. The step before throws away doubtful food; the table of the source is long."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0b22f21a28432203",
+      "findings": [
+        {
+          "text": "Шаг 1 — высокая. Пропущены повреждённые и вздутые бутылки. NHS распространяет запрет также на них.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — высокая. Не указано, что четырёхчасовой ориентир предполагает закрытую дверцу. FDA требует проверить температуру после восстановления питания.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — средняя. Английское «or» допускает выбрасывание при работающем дополнительном охлаждении. Русское «и» и шаг 3 задают другое условие.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — средняя. Мягкий сыр отсутствует в предоставленном фрагменте таблицы. Принадлежность к указанной группе отдельно не подтверждена.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — высокая. Не указано измерить температуру самих продуктов. CDC требует проверять продукты, хранившиеся с дополнительным охлаждением.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — средняя. Утверждение о невозможности обезопасить пищу нагреванием отсутствует в указанном отрывке CDC.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 3–4 — высокая. Не объяснён приоритет немедленного выбрасывания из сумки со льдом над общим двухчасовым правилом.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. FDA требует проверить термометр сразу после восстановления питания, иначе каждую упаковку отдельно. Порядок проверки пропущен.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — высокая. Не сказано прямо, что без кристаллов льда при температуре выше 4 °C повторная заморозка не разрешена.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 5 — средняя. Безусловное выбрасывание мороженого и замороженного йогурта не подтверждено предоставленным фрагментом foodchart.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 6 — высокая. Обычные вид и запах представлены достаточным условием сохранения еды, вопреки предупреждению CDC и шагу 1.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 6 — высокая. Предоставленный фрагмент foodchart не содержит перечисленных разрешений сохранять продукты и исключения для нежирного сыра.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 5–6 — высокая. Пропущено исключение USDA для продуктов, загрязнённых соком сырого мяса, которые не будут готовить.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — высокая. Пропущены изменившийся плач и снижение активности ребёнка. NHS выделяет их отдельно от слабого плача и сонливости.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — средняя. Пропущены сухость во рту и запор как возможные признаки ботулизма по NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — средняя. Любое затруднение дыхания самостоятельно требует вызова. NHS отдельно указывает тяжёлое затруднение либо подозрение на ботулизм.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8 — высокая. Предоставленный отрывок FDA содержит только заголовки разделов. Симптомы, сроки в несколько недель и срочность обращения не подтверждены.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8 — высокая. При сочетании рвоты с нарушением глотания шаг направляет к врачу без экстренного приоритета, предусмотренного NHS.",
+          "resolution": null
         }
       ]
     }

@@ -1,21 +1,21 @@
 {
   "format": 1,
   "id": "carbon-monoxide-prevention",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "sensor.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "cobasics": {
-      "title": "Carbon Monoxide Poisoning Basics",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
       "region": "US",
-      "published": "2026-10-26",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     },
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -26,6 +26,15 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
     "cohome": {
       "title": "Carbon monoxide: Preventing exposure",
       "publisher": "Health Canada",
@@ -34,24 +43,6 @@
       "published": "2024-11-12",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
-      "region": "US",
-      "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "gas": {
-      "title": "Domestic gas: frequently asked questions",
-      "publisher": "UK Health and Safety Executive",
-      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
-      "region": "GB",
-      "published": "2023-03-16",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "damper": {
       "title": "Fireplace, Wood Stove, and Chimney Safety",
@@ -62,12 +53,30 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "outageko": {
-      "title": "정전 (Power Outages, Korean edition)",
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
       "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/ko/power-outages",
+      "url": "https://www.ready.gov/power-outages",
       "region": "US",
-      "published": "2025-10-28",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
       "checked": "2026-12-26",
       "license": "US public domain"
     }
@@ -76,14 +85,14 @@
     "away": {
       "amount": 6,
       "unit": "metre",
-      "source": "outageko",
-      "quote": "창문에서 최소 20피트(6미터)"
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
     },
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "outageko",
-      "quote": "창문에서 최소 20피트(6미터)"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -91,14 +100,37 @@
     "ru": "Как не отравиться угарным газом"
   },
   "scope": {
-    "en": "For a home with a stove, a fireplace, a boiler or another appliance that burns fuel. If a carbon monoxide alarm sounds or you think that someone has poisoning from this gas, get everyone into the fresh air at once, then use the card “Carbon monoxide”.",
-    "ru": "Для дома с печью, камином, котлом или другим прибором, который сжигает топливо. Если сработал датчик угарного газа или вы думаете, что кто-то им отравился, сразу выведите всех на свежий воздух, затем действуйте по карточке «Угарный газ»."
+    "en": "For a home with fuel-burning equipment.",
+    "ru": "Для дома с приборами, сжигающими топливо."
   },
   "terms": {
     "en": "carbon monoxide alarm detector stove chimney boiler fireplace service prevention damper embers",
     "ru": "угарный газ датчик извещатель печь дымоход котёл камин колонка проверка трубочист заслонка вьюшка задвижка угли"
   },
   "steps": [
+    {
+      "text": {
+        "en": "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.",
+        "ru": "Если сработал датчик угарного газа или есть подозрение на отравление, немедленно выведите всех наружу. Снаружи вызовите экстренную службу. Не ищите источник и не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
     {
       "text": {
         "en": "Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Test them and replace them on time. A smoke alarm does not detect it.",
@@ -165,33 +197,41 @@
     },
     {
       "text": {
-        "en": "Never use a grill, camping stove or generator in a home, garage, shed, vehicle, camper or tent, even with open windows. Outdoors, keep them at least {away} metres ({away-feet} feet) from windows and doors, a generator also from vents, buildings and garages. Never burn charcoal indoors. See the card “Use a generator safely”.",
-        "ru": "Не пользуйтесь мангалом, грилем, туристической горелкой и генератором в доме, гараже, сарае, машине, кемпере и палатке, даже с открытыми окнами. На улице — не ближе {away} метров ({away-feet} футов) от окон и дверей, а генератор — и от отдушин, зданий и гаражей. Не жгите древесный уголь в помещении. О генераторе читайте в карточке «Как безопасно пользоваться генератором»."
+        "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.",
+        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте двигатель в гараже даже с открытыми воротами."
       },
       "support": [
-        {
-          "source": "co",
-          "passage": "How to prevent carbon monoxide poisoning"
-        },
-        {
-          "source": "cobasics",
-          "passage": "Portable generators"
-        },
-        {
-          "source": "cobasics",
-          "passage": "Chimneys, charcoal, and portable appliances"
-        },
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
         },
         {
           "source": "outage",
-          "passage": "Using Appliances During Power Outages"
+          "passage": "During a power outage"
+        }
+      ],
+      "links": [
+        "generator-safety",
+        "cook-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Запрещены балкон и подача тока через розетку."
+      },
+      "support": [
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
         },
         {
-          "source": "outageko",
-          "passage": "정전 시 가전제품 사용"
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     },
@@ -273,6 +313,9 @@
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         }
+      ],
+      "links": [
+        "carbon-monoxide"
       ]
     },
     {

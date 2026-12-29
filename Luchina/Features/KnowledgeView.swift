@@ -6,6 +6,8 @@ struct Guide: Identifiable {
     struct Step {
         let text: String
         var speech: String?
+        var links: [String] = []
+        var choice: String?
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
@@ -34,6 +36,17 @@ struct Guide: Identifiable {
     var updated: String?
     var version = 0
     var bundledContent: String?
+
+    func reading(at index: Int) -> String {
+        let instruction = steps[index].speech ?? steps[index].text
+        guard let scope, steps[index].choice != nil || !steps[index].links.isEmpty || index == 0 else { return instruction }
+        return instruction + " " + scope
+    }
+
+    /// Resolve only against the current, approved catalog. Never read raw files here.
+    func related(at index: Int, catalog: [Guide]) -> [Guide] {
+        steps[index].links.compactMap { id in catalog.first { $0.id == id && id != self.id } }
+    }
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -86,6 +99,8 @@ extension Guide {
         steps = guide.steps.map { step in
             Step(text: guide.render(step.text, language),
                  speech: step.speech.map { guide.render($0, language) },
+                 links: step.links ?? [],
+                 choice: step.choice.map { guide.render($0, language) },
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
                  rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
@@ -315,9 +330,11 @@ struct GuideView: View {
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
         .onChange(of: place, initial: true) { session?.guide = place }
+        .onAppear { if !isWithdrawn { session?.guide = place } }
         .onDisappear {
             stopReading()
             rhythm.stop()
+            guard session?.guide?.id == guide.id || guide.discreet else { return }
             session?.guide = nil
             session?.leaveGuide()
         }
@@ -350,7 +367,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = guide.reading(at: step)
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -381,7 +398,7 @@ struct GuideView: View {
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.reading(at: step))"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
@@ -390,6 +407,24 @@ struct GuideView: View {
                     if step > 0 { scope }
                 }
                 .padding(.vertical, 8)
+                if step == 0 {
+                    ForEach(guide.steps.indices, id: \.self) { target in
+                        if let title = guide.steps[target].choice, target > 0 {
+                            Button(title) { place.step = target }
+                                .accessibilityIdentifier("guide.choice.\(target)")
+                        }
+                    }
+                }
+                if !guide.steps[step].links.isEmpty {
+                    ForEach(guide.related(at: step, catalog: Guide.catalog(app))) { target in
+                        NavigationLink {
+                            GuideView(guide: target)
+                        } label: {
+                            Label(target.title, systemImage: target.icon)
+                        }
+                        .accessibilityIdentifier("guide.link.\(target.id)")
+                    }
+                }
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })

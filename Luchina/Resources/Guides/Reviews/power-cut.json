@@ -1,5 +1,5 @@
 {
-  "content": "3d3e0d9326089744",
+  "content": "2995a88534cbc438",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -454,6 +454,131 @@
         {
           "text": "Step 12, ru, low: Uncertain: 'Проверьте соседей' is a calque that reads as 'inspect the neighbours'; 'Проведайте соседей' or 'Узнайте, всё ли в порядке у соседей' matches 'Check on neighbours'.",
           "resolution": "No change, left out on purpose. A language error that does not change the action. It is in the list for the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3efbc1b06c6513db",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. При одновременной утечке газа и зависимости от прибора первый призыв звонить опасен. gasleak запрещает телефон рядом с утечкой.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 1 — критично. Пропущено подозрение на отравление CO без сигнала датчика. carbon и co требуют немедленного выхода и медицинской помощи.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 1 — высокая. Не запрещено возвращаться после эвакуации. carbon требует разрешения спасателей, escape запрещает возвращение при пожаре.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — высокая. При сигнале CO пропущены запрет искать источник и проверка присутствия всех после звонка, указанные carbon.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 1 — средняя. Русский текст распространяет рекомендацию FDA на любой электроприбор. devices говорит о жизнеобеспечивающем медицинском оборудовании.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — критично. Исключение при пожаре допускает обычный выход из машины. line требует выпрыгнуть, не касаясь одновременно машины и земли.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 2 — критично. После вынужденного выхода line требует приземлиться на сомкнутые стопы и удалиться скользящими шагами минимум на 10 метров.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 2 — высокая. Пропущена возможность безопасно отъехать на 10 метров до остановки и звонка, предусмотренная line и electric.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — высокая. Не указана дистанция 10 метров для окружающих. line требует считать машину и оборванные провода под напряжением.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 2 — высокая. Пропущены предупреждение окружающих не касаться машины и сообщение сетевой компании, предусмотренные electric.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — высокая. Для мангалов и походных горелок пропущено расстояние минимум 20 футов от окон, установленное outage.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 3 — средняя. Русское «не запускайте» не запрещает оставлять работающий двигатель в гараже. cohome запрещает и холостой ход.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — критично. Отдельно открытый шаг не требует работы исключительно на открытом воздухе. cobasics прямо запрещает помещения и гаражи.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущен работающий домашний датчик CO с батарейным питанием или резервом, обязательный по cobasics при использовании генератора.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — высокая. Не указано, от чего направить выхлоп в английском тексте. cohome указывает открытые окна и двери.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущены защита генератора от воды и охлаждение перед заправкой. outage предупреждает об ударе током и возгорании.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 4 — критично. Нет запрета подключения генератора к домашней сети без защитного переключателя. electric предупреждает об угрозе ремонтникам.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 4 — средняя. cohome требует держать людей и животных подальше и предусмотреть автоматическое отключение при высоком CO.",
+          "resolution": null
+        },
+        {
+          "text": "Шаги 6–7 — высокая. Не исключены мокрые руки при работе с щитком и мокрые электрические соединения при отключении приборов. См. canada, electric.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 6 — высокая. Запрет ограничен искрами. wet также требует обращения к электрику при перегреве, треске или воде внутри щитка.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — критично. Запрет при утечке газа и грозе касается только вилок. gasleak и nwslightin запрещают также управление электроприборами.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 7 — высокая. Безусловное требование оставить медицинский прибор включённым не подтверждено devices. FDA требует проверить влажность, повреждения и совместимость резервного питания.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 7 — высокая. Русское «отключите электронику» шире английского «sensitive electronics» и может привести к отключению медицинского оборудования до прочтения исключения.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 8 — высокая. Не указан момент начала отсчёта и четырёхчасовой предел холодильника. foodafter рекомендует затем перенести скоропортящиеся продукты в холод.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 11 — средняя. outage советует уточнить у местных властей работающие места обогрева или охлаждения. Электричество само по себе этого не гарантирует.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 13 — критично. Внешней сухости недостаточно после затопления. electric и wet требуют профессиональной проверки до повторного включения.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 13 — высокая. Не указано, что проверять у нагревателей и плит. restore предписывает включать необходимые приборы по одному.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 13 — высокая. Пропущена проверка настроек медицинского оборудования после восстановления питания. devices предупреждает о возврате заводских значений.",
+          "resolution": null
+        },
+        {
+          "text": "Шаг 13 — средняя. Указанные выдержки не подтверждают критерий стабильности питания и порядок действий при продолжающемся мигании. Не указан получатель сообщения.",
+          "resolution": null
         }
       ]
     }
