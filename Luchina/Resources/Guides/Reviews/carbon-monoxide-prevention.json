@@ -438,6 +438,35 @@
           "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3ae585bf9218917d",
+      "findings": [
+        {
+          "text": "Step 6 (cohome): Omits checking that the generator automatically shuts down when carbon monoxide levels become high.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (cobasics): Omits the prohibition on burning charcoal indoors, regardless of its colour or whether it appears extinguished.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (gasleak): The gas-leak branch omits avoiding flames, lifts and appliance controls, and keeping others away until the area is safe.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (gasleak): 'Call for help' does not identify the gas company or emergency services as the required contact.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 (cohome): Checking exhaust vents only after snowstorms misses the required checks during storms, when blockages can already cause poisoning.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

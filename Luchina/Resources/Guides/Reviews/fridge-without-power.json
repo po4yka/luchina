@@ -368,6 +368,35 @@
           "resolution": "Step five and its spoken variant now include thawed food and the fridge with added ice. Step nine requires open vents. See foodafter and ice."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f9c3c62510dec68",
+      "findings": [
+        {
+          "text": "Step 2 (foodfsis): The 48-hour and 24-hour estimates omit the warning that refrigerator freezer compartments may keep food frozen for less time.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (foodafter, foodpower): Omits monitoring the freezer with an appliance thermometer, which supports safe decisions when power returns.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (foodafter): Omits unusual texture as an independent reason to discard food, even when appearance and smell remain normal.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodfsis): The supplied extracts do not establish the snow-storage prohibition or the recommendation to freeze water outdoors. Evidence is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (foodstock): The glove instruction omits keeping protective gloves dry when handling dry ice.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

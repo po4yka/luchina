@@ -359,6 +359,27 @@
           "resolution": "Both vehicle steps allow for any immediate threat. The driving step excludes water with fallen lines. The exit step includes the utility report from safety."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "24a13e877dfba623",
+      "findings": [
+        {
+          "text": "Steps 2 and 10 (line) imply continuous heel-to-toe contact, whereas the source specifies contact when beginning to move the other foot.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (line) omits warning occupants that clothing must also avoid simultaneous contact with the vehicle and ground during forced exit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (electric) warns against touching the vehicle or line but omits preventing bystanders from approaching the energized vehicle.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

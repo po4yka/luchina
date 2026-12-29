@@ -459,6 +459,31 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "74064a38082e0b36",
+      "findings": [
+        {
+          "text": "Step 5 (foodchart): The supplied extract lacks the ice cream and frozen yoghurt rows needed to verify unconditional disposal, including the spoken variants.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (foodchart): The supplied chart omits the listed food-specific retention rules, leaving the permission to keep these foods unverified.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (botsigns): Omits an unusually changed cry and reduced activity as possible childhood botulism signs requiring immediate emergency assessment.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodpower): The supplied extract lacks the cited illness and action sections, leaving the symptom list, delayed onset and immediate consultation advice unverified.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

@@ -1348,6 +1348,31 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1c6e59936bc2c012",
+      "findings": [
+        {
+          "text": "Step 2 (devices, lines 85–89) omits generator exhaust precautions when considering backup power, risking carbon monoxide exposure.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (wet, canada) omits dry hands and panel arcing or overheating as reasons to avoid operating the main breaker.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (devices, lines 92–99) omits contaminated-water precautions for cleaning and maintenance, which also require safe water.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 Russian (devices, line 72) places waiting for electrical clearance before the immediate emergency call, potentially delaying lifesaving assistance.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

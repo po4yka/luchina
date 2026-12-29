@@ -103,6 +103,35 @@
           "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "79f5389b8a5e2247",
+      "findings": [
+        {
+          "text": "Step 1 (fires, escape) omits checking the door and handle for heat before opening and using another exit if unsafe.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 (escape) omits blocking door gaps against smoke and avoiding jumps from upper floors when trapped.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (electric) does not specify immediate shutdown at the main breaker for burning odors without visible fire.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (wet, electric) ambiguously prohibits approaching the panel when arcing occurs anywhere, potentially preventing safe isolation of a distant faulty outlet.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (wet, socket) lacks explicit source evidence for the repeated-breaker-reset prohibition, although the extracts identify tripping as a warning sign.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

@@ -562,6 +562,35 @@
           "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "47ae1e1320e5cfa6",
+      "findings": [
+        {
+          "text": "Step 4 (candle): 'Away from anything that can burn' omits the minimum candle clearance of 12 inches in both languages.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 8–9 (cuts): Indoor-rated heaters are permitted without excluding portable gas-cylinder heaters in high-rise flats, which the source expressly prohibits.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (heaters): Omits keeping heater air grilles and gas-appliance vents unobstructed. General room ventilation does not ensure these openings remain clear.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (gasleak): 'Call from outside' does not identify the gas company or emergency services as the required contact.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 (cohome): Omits checking that the generator automatically shuts down when carbon monoxide levels become high.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null
