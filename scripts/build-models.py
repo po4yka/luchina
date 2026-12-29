@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the files and the manifests of the packages for speech recognition and for the language model. See docs/MODELS.md."""
+"""Makes the files and the manifests of the packages for speech recognition and for the language models. See docs/MODELS.md."""
 
 import argparse
 import gzip
@@ -27,6 +27,65 @@ GEMMA = {
     "sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
 }
 LANGUAGE_MODEL = "model.gemma-4-e2b"
+# Models in the MLX format. The app needs only these files. The licenses must go with the weights.
+MLX_MODELS = {
+    "model.bonsai-8b": {
+        "name": "Bonsai 8B",
+        "address": "https://huggingface.co/prism-ml/Ternary-Bonsai-8B-mlx-2bit",
+        "revision": "9260b24298e4211e804663e9f519962cf59f34be",
+        "published": "2026-04-18",
+        "license": "Apache-2.0",
+        "attribution": "Created using Bonsai by Prism ML. Built from Qwen3-8B, Alibaba Cloud.",
+        "memory": 8,
+        "files": {
+            "config.json": "c9a8bbb4b2b682d0e2d2bf4f537d699e1a569d757b2918c480e82a0c77b060ba",
+            "model.safetensors": "f43270cbae86830b7eecb25bb8a0a0a005a81f180b68868dc39c755cebfff362",
+            "model.safetensors.index.json": "178ab2bf39b603d669f730e569045e69886e117a392f4c75cd148f1733add0b4",
+            "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "tokenizer_config.json": "579073f506a3f85caed232bb91617cfb93028408d1f43ffaf66f3fc1aee9a9af",
+            "chat_template.jinja": "30a75d10e60b57e2f260420163dd59720dacf9f63b9a8de070d65dd80a7b30f7",
+            "LICENSE": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+            "NOTICE.txt": "7334e66ce48a4ee267ee936c7d2a4f16bd865c766c60ba56b9e04526fae33e0b",
+        },
+    },
+    "model.bonsai-27b": {
+        "name": "Bonsai 27B",
+        "address": "https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit",
+        "revision": "ef22f239c670078e1507f9769bcaa66657332b96",
+        "published": "2026-07-14",
+        "license": "Apache-2.0",
+        "attribution": "Created using Bonsai by Prism ML. Built from Qwen3.6-27B, Alibaba Cloud.",
+        "memory": 12,
+        "files": {
+            "config.json": "cbda96bcc09d6c3333810093d20b394cd15393eee3cd5be22da1f87d1720eee7",
+            "model.safetensors": "7e464b0ae06d249026fb9e81d183cdc0de5b998ea1aa243f9b09a244835643a5",
+            "model.safetensors.index.json": "90cf4963944951462c8b647fdf6a76b91e337148d0a8b2f26c9bfb68ea29b15e",
+            "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+            "tokenizer_config.json": "83febe739ecefd99f984f546dfdc10149cedf293b9ee0291b99894341188b613",
+            "chat_template.jinja": "e84f32a23fdda27689f868aa4a1a5621f41133e51a48d7f3efcbea2839574259",
+            "LICENSE.txt": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+            "NOTICE.txt": "cef33f95425f9802de78b7b22db0faca84d2216661432a9afcf9620949c21f7e",
+        },
+    },
+    "model.lfm3-omni-2b": {
+        "name": "LFM3 Omni 2B",
+        "address": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-8bit",
+        "revision": "e9c83fbc175e559fd3692cb1bf7e372a05659fc2",
+        "published": "2026-12-23",
+        "license": "LFM Open License v1.0",
+        "attribution": "LFM3-Omni-2B, Liquid AI.",
+        "memory": 8,
+        "files": {
+            "config.json": "4e2803b6c2738b3a3d5081bf29282a4533c2c414ca0ace6ae2ef2b9831286a27",
+            "model.safetensors": "3a6b0836c6c84caa6e479ce650389bea27cb4dba2f56e593e4f78f294bdeba97",
+            "model.safetensors.index.json": "b358abc8010ac593d58cf89ee63a130b748db8db7597ed2b7c85f616182056bc",
+            "tokenizer.json": "41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+            "tokenizer_config.json": "ee4860abad5b84284f816d2812fc23a7477ce827ed6b4708af9a02c68ed00c7c",
+            "chat_template.jinja": "b7d180820051154eac8587b02c4044665bf8b6acef9984a559f1139bce8605e8",
+            "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        },
+    },
+}
 
 
 def unpack(data, sha256):
@@ -47,13 +106,42 @@ def download(name, sha256):
     return unpack(subprocess.run(["curl", "-fsSL", "--retry", "3", address], check=True, capture_output=True).stdout, sha256)
 
 
-def download_gemma(target):
-    """The file has 2.5 GB, so it does not go through the memory. A second start continues an interrupted download."""
-    address = f"{GEMMA['address']}/resolve/{GEMMA['revision']}/{GEMMA['file']}"
+def has_hash(path, sha256):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest() == sha256
+
+
+def download_large(model, name, sha256, target):
+    """A file has up to 5 GB, so it does not go through the memory. A second start continues an interrupted download."""
+    if target.exists() and has_hash(target, sha256):
+        return
+    address = f"{model['address']}/resolve/{model['revision']}/{name}"
     subprocess.run(["curl", "-fL", "--retry", "3", "-C", "-", "-o", target, address], check=True)
-    with target.open("rb") as file:
-        if hashlib.file_digest(file, "sha256").hexdigest() != GEMMA["sha256"]:
-            raise ValueError("The language model does not have the expected hash")
+    if not has_hash(target, sha256):
+        raise ValueError(f"The file {name} of the language model does not have the expected hash")
+
+
+def fill_mlx(files, model):
+    for name, sha256 in model["files"].items():
+        download_large(model, name, sha256, files / name)
+
+
+def mlx_manifest(name, version):
+    model = MLX_MODELS[name]
+    return {
+        "format": 1,
+        "id": name,
+        "type": "model",
+        "version": version,
+        # The first version of the app with MLX.
+        "minimumApp": "0.10.0",
+        "name": {"en": model["name"]},
+        "published": model["published"],
+        "license": model["license"],
+        "attribution": model["attribution"],
+        "source": f"{model['address']}/tree/{model['revision']}",
+        "memory": model["memory"],
+    }
 
 
 def gemma_manifest(version):
@@ -112,7 +200,7 @@ def manifest(model, version):
 
 
 def main():
-    names = [f"speech.{model}" for model in PACKAGES] + [LANGUAGE_MODEL]
+    names = [f"speech.{model}" for model in PACKAGES] + [LANGUAGE_MODEL, *MLX_MODELS]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="the folder for the packages")
     parser.add_argument("packages", nargs="*", metavar="package", help=f"all packages, or some of: {', '.join(names)}")
@@ -122,7 +210,9 @@ def main():
         parser.error(f"unknown package: {', '.join(sorted(unknown))}")
     for name in options.packages or names:
         if name == LANGUAGE_MODEL:
-            write(options.output, gemma_manifest(options.version), lambda files: download_gemma(files / "model.litertlm"))
+            write(options.output, gemma_manifest(options.version), lambda files: download_large(GEMMA, GEMMA["file"], GEMMA["sha256"], files / "model.litertlm"))
+        elif name in MLX_MODELS:
+            write(options.output, mlx_manifest(name, options.version), lambda files: fill_mlx(files, MLX_MODELS[name]))
         else:
             model = name.removeprefix("speech.")
             write(options.output, manifest(model, options.version), lambda files: fill_speech(files, model))

@@ -1,5 +1,5 @@
 {
-  "content": "41f820b5452a01b1",
+  "content": "66736c6da25b7e90",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 2, both, medium: The carbon monoxide page has two levels of urgency. As in the first check: the card keeps the stricter general poisoning rule (NHS Poisoning; NHS CO).",
-          "resolution": null
+          "resolution": "The NHS poisoning instructions govern a suspected poisoning. Step 1 asks for urgent assessment from safety, with the separate CO guide available for its specific signs."
         },
         {
           "text": "Step 2, both, 2 low: Speaker wording.",
@@ -297,7 +297,7 @@
         },
         {
           "text": "Step 6, both, medium: The card gives the general eye-washing minimum of 20 minutes without addressing the chemical burns passage's instruction to rinse the affected area for about an hour. That passage includes eye exposure and does not explicitly limit the longer duration to skin. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
-          "resolution": null
+          "resolution": "Step 6 uses the NHS eye injury minimum for a splash and continues irrigation until medical help takes over. The minimum is not a stop time. Step 7 uses the NHS chemical burn duration for the skin. No upper time limit for eye irrigation is inferred."
         },
         {
           "text": "Step 6, both, medium: The immediate rinsing instruction omits holding the eye open, using plenty of water and avoiding an excessively strong flow. Readers who start rinsing before opening the linked card could rinse ineffectively or use too much pressure.",
@@ -346,7 +346,7 @@
         },
         {
           "text": "Step 6, both, medium: The supplied passages give different rinsing durations that may apply to chemical eye burns. The eye injuries passage specifies at least 20 minutes, while the chemical burns passage includes eyes and gives about 1 hour for the affected area without an explicit eye exception. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
-          "resolution": null
+          "resolution": "Step 6 uses the NHS eye injury minimum for a splash and continues irrigation until medical help takes over. The minimum is not a stop time. Step 7 uses the NHS chemical burn duration for the skin. No upper time limit for eye irrigation is inferred."
         },
         {
           "text": "Step 6, ru, medium: «Пока помощь не примут медики» reverses the intended meaning by making medical staff the recipients of help. «Пока медики не возьмут оказание помощи на себя» would convey the English instruction.",
@@ -444,6 +444,14 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "41f820b5452a01b1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "66736c6da25b7e90",
       "findings": []
     }
   ],

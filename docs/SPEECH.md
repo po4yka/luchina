@@ -10,7 +10,7 @@ The user can speak in place of typing. The iPhone writes the speech as text with
 | Guides | Interface | The search words. An urgent word shows the same first card as a typed word. |
 | Translation | The language "From" | The text to translate. The user starts the translation. |
 
-For a talk with another person, use "Swap the languages" between the sentences. The translation uses the framework of iOS, see [Translation](TRANSLATION.md), and an installed language model for pairs that iOS does not have, for example from Georgian. Into Georgian, only the [phrasebook](TRANSLATION.md#pairs-without-ios) is available.
+For a talk with another person, use "Swap the languages" between the sentences. The translation uses the framework of iOS, see [Translation](TRANSLATION.md). For Georgian, only the [phrasebook](TRANSLATION.md#georgian) is available.
 
 The urgent screen, the emergency cards and the fields for medicines have no speech input. The app never listens without a tap.
 
