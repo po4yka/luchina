@@ -10,7 +10,7 @@ enum WaterSearch {
     /// Use complete expressions for short reports. Do not let a single shared noun decide the role.
     private static let expressions: [String: String] = {
         var result = [String: String]()
-        let ids = WaterSection.allCases.flatMap(\.ids)
+        let ids = WaterSafetySection.allCases.flatMap(\.ids)
         for id in ids {
             for item in SearchTerms.bundled[id, default: [:]].values {
                 if let names = item.names { result[words(names).joined(separator: " ")] = id }

@@ -8,13 +8,15 @@ import Testing
 
     @Test(arguments: [AppLanguage.russian, .english])
     func spokenInstructionsAndRoutes(_ language: AppLanguage) throws {
-        for id in WaterSection.allCases.flatMap(\.ids) {
+        for id in WaterSafetySection.allCases.flatMap(\.ids) {
             let document = try #require(Self.all.destination(id))
-            #expect(document.format == 2)
+            #expect(document.format == (id == "sinking-car" ? 1 : 2))
             let guide = Guide(document, language)
             let first = try #require(guide.steps.first)
             let scope = try #require(guide.scope)
-            #expect(guide.urgency == .immediate ? first.spoken.hasSuffix(scope) : first.spoken.hasPrefix(scope))
+            let spoken = OpenGuide(guide: guide).spoken
+            #expect(guide.actionFirst ? spoken.hasSuffix(scope) : spoken.hasPrefix(scope))
+            #expect(spoken.contains(first.spoken))
             for (index, step) in guide.steps.enumerated() {
                 #expect(!step.spoken.isEmpty && !step.spoken.contains("{"))
                 for target in step.links + step.choices.compactMap(\.guide) {
@@ -102,7 +104,7 @@ import Testing
         let shown = GuideSearch(app, library: Self.all)
         let hidden = GuideSearch(app, library: Self.publicOnly)
         let unknownRegion = GuideSearch(AppLocale(language: language, region: "001"), library: Self.publicOnly)
-        for id in WaterSection.allCases.flatMap(\.ids) where GuideLibrary.urgentOrder.contains(id) {
+        for id in WaterSafetySection.allCases.flatMap(\.ids) where GuideLibrary.urgentOrder.contains(id) {
             let query = try #require(SearchTerms.bundled[id]?[language.rawValue]?.names)
             #expect(shown.find(query).first?.id == id, "\(language) \(query)")
             #expect(hidden.find(query).map(\.id) == [SearchTerms.call])

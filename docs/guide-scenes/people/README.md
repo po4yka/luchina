@@ -59,7 +59,7 @@ Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examp
 | older-fall/6 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
 | assisted-evacuation/1 | Exit rehearsal | Check each foot at the threshold and count the people on the far side. |
 | assisted-evacuation/8 | Quiet corner | The two people keep pace. Follow the blanket on the forearms from the opening to the mat. |
-| pets/1 | Leaving with pets | Follow the lead from hand to collar. Locate both animals after the crossing. |
+| pets/2 | Leaving with pets | Follow the lead from hand to collar. Locate both animals after the crossing. |
 | no-running-water/11 | A neighbour’s offer | The question comes first. The speaker then gestures towards the container. The water stays in place. |
 
 ### First aid studies
@@ -184,7 +184,7 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | Guide and step | Study | Contact or change to inspect |
 | --- | --- | --- |
 | allergic-reaction/1 | Lip contour | Compare the lips with their fixed outline. The face stays still. |
-| chemical-release/12 | Eyes, nose and throat | Follow the marks from the eyes to the nose and throat. No exposure test. |
+| chemical-release/2 | Eyes, nose and throat | The marks identify possible irritation sites. Do not wait for symptoms before calling after exposure. |
 | stroke/1 | Holding both arms up | Compare both wrists with the same level. The trunk does not lean to compensate. |
 | stroke/5 | One side of the body | Follow the marks down one side of a seated figure. No walking test. |
 | sudden-confusion/3 | Corners of the mouth | Compare both mouth corners with the fixed line. The eyes stay level. |
@@ -212,7 +212,7 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 
 | Guide and step | Study | Contact or change to inspect |
 | --- | --- | --- |
-| chemical-release/11 | Glasses beside the basin | Glasses stay on a separate tray. Follow the wrists under the tap. Only the handwashing phase is shown. |
+| chemical-release/3 | Glasses beside the basin | Glasses stay on a separate tray as the hands turn under the tap. This detail sets no order for eye care. Start eye rinsing immediately. |
 | poisoning/7 | First water contact | The stream reaches the eye before the guide symbol appears. The symbol has no effect on the water. |
 | eye-injury/1 | The open eye | Follow the stream between the lids. No pressure, duration or result is shown. |
 | eye-injury/5 | No rubbing | For dust only. Check that the hand stays clear of the eye. The example excludes chemicals. |
@@ -239,7 +239,8 @@ Checks on 27 December 2026 apply to the regions below. They do not give medical 
 
 - **US and Canada.** Compare the support under the table with the [US CDC earthquake guidance](https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html). For the separate case in which a person must leave a vehicle, check the order of contacts against [BC Hydro guidance for British Columbia](https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html).
 - **UK.** Compare the conditions for getting up with [NHS guidance on falls](https://www.nhs.uk/conditions/falls/). Check the stationary neck against [RCUK first aid guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). Compare visible changes with NHS examples for [head injury](https://www.nhs.uk/conditions/head-injury-and-concussion/), [stroke](https://www.nhs.uk/conditions/stroke/symptoms/), [dehydration](https://www.nhs.uk/conditions/dehydration/) and [fever in children](https://www.nhs.uk/symptoms/fever-in-children/). Check the water contact and the fixed fabric against NHS guidance on [eye injuries](https://www.nhs.uk/conditions/eye-injuries/) and [burns](https://www.nhs.uk/conditions/burns-and-scalds/).
-- **US.** The [National Weather Service](https://www.weather.gov/safety/heat-illness) includes both dry and damp skin. The [UK NHS example](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/) describes hot skin without sweating. The model cannot establish the presence or absence of heatstroke. For `chemical-release/12`, the [bundled Ready.gov reference](https://www.ready.gov/chemical) was unavailable during this check. [CDC guidance for chlorine](https://wwwn.cdc.gov/TSp/MMG/MMGDetails.aspx?mmgid=198&toxid=36) supports the three locations for that example only. Check the original reference before release.
+- **US.** The [National Weather Service](https://www.weather.gov/safety/heat-illness) includes both dry and damp skin. The [UK NHS example](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/) describes hot skin without sweating. The model cannot establish the presence or absence of heatstroke.
+- **US and UK, checked on 29 December 2026.** For `chemical-release/2`, compare the irritation sites with the [City of Raleigh guidance](https://raleighnc.gov/fire/services/ready-raleigh-guide-emergency-preparedness/chemical-biological-radiological-and). For `chemical-release/3`, compare the hand wash with the [CDC cleanup instructions](https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html). The [NHS eye guidance](https://www.nhs.uk/conditions/eye-injuries/) requires continued rinsing for strong chemicals while waiting for help.
 
 ### Hands and objects
 
@@ -257,7 +258,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
 | cook-without-power/5 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
-| infant-feeding/6 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
+| infant-feeding/9 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 
 #### Skin and dressings
 
@@ -289,7 +290,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | hygiene-without-water/2 | Between the fingers | — | Watch the back of each hand, finger gaps and nail edges before water runs. The guide timer is independent. |
 | hygiene-without-water/4 | Gel on both hands | — | With no water, track the gel from one palm to the backs and tips. Watch the wet highlights fade on both hands. |
 | hygiene-without-water/5 | Past the dispenser | Chemical contact | The hands pass the unused dispenser. Visible dirt and reported chemical contact both lead to soap and water. |
-| tap-water-notice/8 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
+| tap-water-notice/6 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
 | toilet-without-water/8 | After using the toilet | Without water | Compare the soap rinse with the waterless sequence. The wipe moves away before gel reaches the palm. |
 
 #### Cleaning and laundry
@@ -299,7 +300,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | flood-at-home/9 | After contact with floodwater | — | Follow the soap from the exposed wrist to both hands. The floodwater stays behind a partition. |
 | after-flood/12 | After cleanup | Swelling near a wound | Check the gap between the used tools and the wash. The separate skin example stays marked. |
 | child-dehydration/8 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
-| sewage-spill/10 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
+| sewage-spill/13 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
 
 #### Source checks for the hand studies
 

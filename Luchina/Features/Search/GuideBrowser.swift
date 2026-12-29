@@ -99,11 +99,29 @@ struct GuideBrowser: View {
             empty
         } else if group == .waterSafety {
             let visible = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
-            ForEach(WaterSection.allCases, id: \.self) { section in
+            ForEach(WaterSafetySection.allCases) { section in
                 let matches = section.ids.compactMap { visible[$0] }
                 if !matches.isEmpty {
                     Section(section.title(app)) {
                         ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
+        } else if group == .wash {
+            ForEach(WaterSection.allCases) { section in
+                let matches = section.guides(in: cards)
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { guide in
+                            if section == .situations {
+                                NavigationLink(value: SearchTarget.guide(guide)) {
+                                    rowTitle(guide.title, symbol: guide.icon)
+                                }
+                                .accessibilityIdentifier("water.quick.\(guide.id)")
+                            } else {
+                                GuideLink(guide: guide)
+                            }
+                        }
                     }
                 }
             }
@@ -147,7 +165,7 @@ struct GuideLink: View {
 
     var body: some View {
         NavigationLink(value: SearchTarget.guide(guide)) {
-            DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
+            DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon,
                         color: guide.urgency == .immediate ? .red : .blue)
         }
         .accessibilityIdentifier("guide.\(guide.id)")

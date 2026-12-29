@@ -69,7 +69,7 @@ struct GuideSearch: Sendable {
         }
         // The first of two equal results wins.
         // A general seizure must precede the more specific seizure in water on a tie.
-        let specialized = Set(WaterSection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
+        let specialized = Set(WaterSafetySection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
         let ranked = guides.filter { !specialized.contains($0.id) } + guides.filter { specialized.contains($0.id) }
         index = SearchIndex(entries: subjects + calls + ranked.map { guide in
             let isCall = guide.id == SearchTerms.call

@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 1,
   "id": "sinking-car",
   "version": 1,
   "urgency": "immediate",
@@ -8,162 +8,101 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "car": {
-      "title": "My car is sinking: automobile submersion, lessons in vehicle escape",
-      "publisher": "Giesbrecht and McDonald, Aviation, Space, and Environmental Medicine",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/20681239/",
+    "driver": {
+      "title": "Driver’s Handbook – Vehicle in water",
+      "publisher": "Manitoba Public Insurance",
+      "url": "https://www.mpi.mb.ca/Documents/CompleteHandbook.pdf#page=108",
       "region": "CA",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "rac": {
-      "title": "How to escape from a car that’s sinking",
-      "publisher": "RAC Western Australia",
-      "url": "https://rac.com.au/horizons/drive/escape-from-a-sinking-car",
-      "region": "AU",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
+      "license": "Facts only. Text in our own words."
     },
     "glass": {
-      "title": "AAA: Vehicle Escape Tools can Save Lives – Depending on the Vehicle’s Glass",
-      "publisher": "AAA Oregon/Idaho",
-      "url": "https://info.oregon.aaa.com/aaa-vehicle-escape-tools-can-save-lives-depending-on-the-vehicles-glass/",
+      "title": "Turn Around Don’t Drown",
+      "publisher": "Houston Police Department",
+      "url": "https://www.houstontx.gov/police/pdfs/brochures/english/turn_around_dont_drown.pdf#page=2",
       "region": "US",
       "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "A car is sinking",
+    "en": "Car sinking in deep water",
     "ru": "Машина тонет"
   },
   "scope": {
-    "en": "If you are inside a vehicle that has just gone into deep water.",
-    "ru": "Если вы в машине, которая только что упала в глубокую воду."
+    "en": "The vehicle is sinking in deep water.",
+    "ru": "Машина погружается в глубокую воду."
   },
   "terms": {
-    "en": "vehicle submerged car sinking lake underwater seat belt window flooded river trapped escape",
-    "ru": "авто автомобиль упал в воду машина тонет под водой в реке озере затопило окно стекло ремень выбраться"
+    "en": "sinking submerged car escape window seatbelt underwater child",
+    "ru": "тонет машина под водой выбраться окно дверь не открывается автокресло салон уходит под воду"
   },
   "steps": [
     {
       "text": {
-        "en": "Unbuckle your seat belt. Open a front side window immediately, even if it is electric. Get out before you call for help. Do not wait for the car to fill.",
-        "ru": "Отстегните ремень. Сразу опустите переднее боковое стекло, даже если стеклоподъёмник электрический. Звоните спасателям после выхода. Не ждите, пока салон заполнится водой."
-      },
-      "speech": {
-        "en": "If your car is sinking, unbuckle now. Open a front side window immediately. Try the electric switch. Escape before you call. Do not wait for the car to fill.",
-        "ru": "Если машина тонет, отстегнитесь. Сразу опустите переднее боковое стекло. Попробуйте и электрический стеклоподъёмник. Сначала выберитесь, затем звоните спасателям. Не ждите, пока вода заполнит салон."
+        "en": "Undo your belt and open a side window immediately. Free children and others needing help. Cut jammed belts with an escape tool if available. Help children out first, up toward the surface. Get out immediately. Do not wait for the car to fill.",
+        "ru": "Отстегнитесь и сразу откройте боковое окно. Освободите детей и тех, кому нужна помощь. Заклинивший ремень по возможности перережьте аварийным резаком. Первыми выведите детей через окно, помогите им подняться к поверхности и сразу выбирайтесь сами. Не ждите заполнения салона."
       },
       "support": [
         {
-          "source": "car",
-          "passage": "Conclusions, escape sequence and floating phase"
-        },
-        {
-          "source": "rac",
-          "passage": "Escape through a side window"
+          "source": "driver",
+          "passage": "Vehicle in water, belts, windows and children"
         },
         {
           "source": "glass",
-          "passage": "Escape before calling"
-        }
-      ],
-      "choices": [
-        {
-          "label": {
-            "en": "The window is open",
-            "ru": "Окно открыто"
-          },
-          "step": 3
-        },
-        {
-          "label": {
-            "en": "The window will not open",
-            "ru": "Окно не открывается"
-          },
-          "step": 2
+          "passage": "Escape through a window"
         }
       ]
     },
     {
       "text": {
-        "en": "If it will not open, try another side window. Use a glass breaker on a tempered side window if necessary. It will not cut through laminated glass. Do not waste time on the windscreen.",
-        "ru": "Если окно не открывается, попробуйте другое боковое окно. При необходимости разбейте закалённое боковое стекло аварийным стеклобоем. Многослойное стекло он не пробьёт. Не тратьте время на лобовое стекло."
+        "en": "If the window is jammed, use an escape tool on tempered side glass. Without a tool, strike or kick the edge nearest the front of the car. Laminated glass may resist breaking. Try another opening.",
+        "ru": "Если окно заклинило, используйте аварийный стеклобой на закалённом боковом стекле. Без него ударьте по краю стекла ближе к передней части машины, например ногой. Многослойное стекло может не разбиться. Ищите другой выход."
       },
       "support": [
         {
           "source": "glass",
-          "passage": "Tempered and laminated glass, escape tools"
+          "passage": "Escape tool and laminated glass"
         },
         {
-          "source": "rac",
-          "passage": "Front and rear side windows"
-        }
-      ],
-      "choices": [
-        {
-          "label": {
-            "en": "The exit is open",
-            "ru": "Выход через окно открыт"
-          },
-          "step": 3
-        },
-        {
-          "label": {
-            "en": "No window exit",
-            "ru": "Через окно выйти невозможно"
-          },
-          "step": 4
+          "source": "driver",
+          "passage": "Open or break windows"
         }
       ]
     },
     {
       "text": {
-        "en": "Once the window is open, free children from their restraints and bring them close. Help children out through the window first, then get out yourself. Call emergency services as soon as you are out.",
-        "ru": "Как только откроете окно, отстегните детей от ремней и детских кресел. Держите их рядом с собой. Сначала помогите детям выбраться через окно, затем выбирайтесь сами. Сразу после выхода вызовите спасателей."
+        "en": "Water pressure can block the doors. Use the open window, swim to the surface and get to safety. Call emergency services as soon as you are out.",
+        "ru": "Давление воды может заблокировать двери. Выбирайтесь через открытое окно, всплывайте и добирайтесь до безопасного места. Как только выберетесь, звоните в экстренную службу."
       },
       "support": [
         {
-          "source": "car",
-          "passage": "Conclusions, release children and exit"
-        },
-        {
-          "source": "rac",
-          "passage": "Child restraints and exit order"
+          "source": "driver",
+          "passage": "Water pressure and escape"
         },
         {
           "source": "glass",
-          "passage": "Call after escape"
+          "passage": "Swim to safety"
+        },
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
         }
       ],
-      "end": true,
       "links": [
-        "ice-self-rescue",
-        "cold-water",
-        "after-drowning"
-      ]
-    },
-    {
-      "text": {
-        "en": "Only if no window exit is possible, move to the remaining air pocket. As the pressure inside and outside equalizes, try to open a door and get out. The door may still be stuck.",
-        "ru": "Только если выхода через окно нет, переместитесь туда, где остался воздух. Когда давление внутри и снаружи выровняется, попробуйте открыть дверь и выбраться. Дверь может остаться заблокированной."
-      },
-      "support": [
-        {
-          "source": "glass",
-          "passage": "If no window will open or break, air pocket and pressure"
-        }
-      ],
-      "end": true,
-      "links": [
-        "ice-self-rescue",
-        "cold-water",
-        "after-drowning"
+        "cold-water"
       ]
     }
   ]

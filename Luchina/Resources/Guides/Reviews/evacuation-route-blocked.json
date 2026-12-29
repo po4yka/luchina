@@ -1,0 +1,52 @@
+{
+  "content": "941b4fe56df293a8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4aa6631fe35e4cf5",
+      "findings": [
+        {
+          "text": "Step 1 (nws): Russian 'не заходите в паводковую воду' primarily addresses walking. It does not clearly prohibit driving into floodwater or driving around a barricade, both explicit source warnings.",
+          "resolution": "Both languages prohibit walking or driving into floodwater or around barriers."
+        },
+        {
+          "text": "Steps 1 and 2 (nws): For people trapped by moving floodwater, both languages omit moving to the highest possible point and give only the emergency call instruction.",
+          "resolution": "Added the highest reachable point when trapped by moving water."
+        },
+        {
+          "text": "Step 3 (nj, evacready): Both languages discourage shortcuts only when suggested by a map. The sources prohibit shortcuts generally and direct evacuees to follow officially recommended routes.",
+          "resolution": "Prohibited shortcuts regardless of navigation tools."
+        },
+        {
+          "text": "Step 4 (home): Avoiding a closed area is weaker than the source's requirement to wait for official confirmation that returning home is safe. An area without a visible closure is not necessarily cleared for return.",
+          "resolution": "Required clearance before going home."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "941b4fe56df293a8",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "941b4fe56df293a8",
+      "findings": [
+        {
+          "text": "Step 4 (home): \"Return home only when officials say it is safe\" (and RU \"только с разрешения властей\", shifting \"safe\" to \"permission\") omits home's warning that even after authorities say it is safe, do not enter if there is obvious damage such as downed power lines, downed trees, or cracks in walls or the foundation.",
+          "resolution": "This guide covers a blocked route. It requires official clearance to return home and does not give permission to enter a damaged building. The return guide covers building inspection."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

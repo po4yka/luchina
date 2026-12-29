@@ -1,0 +1,109 @@
+{
+  "content": "1b25b7514e1e6527",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5eff169a1ecc91a6",
+      "findings": [
+        {
+          "text": "Step 1 (gecall): Both languages put shelter and route checks before calling for urgent rescue or medical help. Make the emergency call the first action when immediate assistance is vital.",
+          "resolution": "Moved the urgent call ahead of route and shelter checks."
+        },
+        {
+          "text": "Step 3 (evacready, shelter, disabready): Both languages defer checking pet accommodation until arrival. Many public shelters admit only service animals. Check pet arrangements before travelling when possible.",
+          "resolution": "Added a pet check before travel when possible."
+        },
+        {
+          "text": "Step 3 (access, shelter): Russian narrows assistance animals to assistance dogs. The supplied guidance covers service animals without that restriction.",
+          "resolution": "Russian now includes assistance animals generally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ea53698d095b3f95",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ea53698d095b3f95",
+      "findings": [
+        {
+          "text": "Step 1 (pets, evacready, shelter): 'If possible, check pet arrangements before you go.' omits the reminder not to leave pets behind if arrangements cannot be confirmed first; pets ('Make a Plan'), evacready ('During an Evacuation'), and shelter ('Can I bring my pets to a Red Cross shelter?') emphasize evacuating pets too.",
+          "resolution": "Added taking pets if safe even when arrangements cannot be confirmed before leaving."
+        },
+        {
+          "text": "Step 3 (shelter, register, evacready, pets): 'Confirm where pets will stay. They may need separate housing.' generalizes US American Red Cross policy (shelter, register) and implies shelters will accommodate pets, whereas evacready ('Before/During an Evacuation') and pets ('Make a Plan') warn that many public shelters allow only service animals and do not accept pets at all.",
+          "resolution": "Added the possibility of refusal as well as separate housing for pets."
+        },
+        {
+          "text": "Step 5 (evacready, privacy): evacready ('After an Evacuation') addresses notifying contacts when returning home rather than arriving at a shelter ('During an Evacuation' covers contacting someone while evacuating), and privacy ('Steps to Increase Privacy') covers domestic-abuse privacy rather than shelter check-ins.",
+          "resolution": "Cited the evacuation contact instructions for a private update to a trusted person when safe."
+        },
+        {
+          "text": "Step 6 (home): 'Return only when local authorities say it is safe.' omits home's ('Make sure your home is safe to enter.') caution that even after authorities say it is safe, you still must be careful and stay out if there is obvious damage.",
+          "resolution": "Added a separate safety check for damaged buildings after official clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1b25b7514e1e6527",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5eff169a1ecc91a6",
+      "findings": [
+        {
+          "text": "Step 1 (evacready): Advises checking for a 'safe route' but omits the passage's route-safety warnings to avoid shortcuts, washed-out roads or bridges, and downed power lines, and not to drive into flooded areas.",
+          "resolution": "Kept open shelter and safe route checks first. Detailed road safety belongs in the route and driving guides."
+        },
+        {
+          "text": "Step 2 (disabready): Cites 'Make a Plan' to support requesting power for a medical device or medicines on arrival, but that passage addresses pre-disaster preparation and home power/refills rather than on-arrival shelter requests.",
+          "resolution": "The Red Cross shelter and registration passages support reporting specific needs on arrival. The disability source identifies power and medicine needs only."
+        },
+        {
+          "text": "Step 3 (shelter, evacready, access): EN says 'assistance animal', while RU narrows it to 'собакой-помощником' ('helper dog'); the cited sources say 'service animal(s)'.",
+          "resolution": "Russian now covers assistance animals."
+        },
+        {
+          "text": "Step 5 (privacy): Cites 'Steps to Increase Privacy', a US domestic-violence technology safety guide about hiding your address and limiting personal data; it does not support telling a trusted contact you arrived and omits its warning not to let contacts share your address if safety is a concern.",
+          "resolution": "Removed the privacy source and cited the evacuation contact instructions. Disclosure remains conditional on safety."
+        },
+        {
+          "text": "Step 6 (home): States 'Return only when local authorities say it is safe' (RU: 'только с разрешения местных властей') but omits the warning in 'Make sure your home is safe to enter.' that even after official clearance you must stay out if there is obvious damage (downed power lines, downed trees, or wall/foundation cracks) until a professional inspects it.",
+          "resolution": "Added professional clearance before entering a damaged building."
+        },
+        {
+          "text": "Steps 1-6 (evacready, shelter, register, disabready, access, privacy, home, gecall): Jurisdiction mismatch; mixes seven US sources (including American Red Cross-specific shelter policies in shelter and register) with Georgia's 112 FAQ (gecall) without noting that shelter rules, registration, pet policies, and available help vary by country and operator.",
+          "resolution": "The card asks local staff about registration, available help and restrictions. It gives no regional number or guarantee of admission."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1b25b7514e1e6527",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
