@@ -1,0 +1,132 @@
+{
+  "format": 2,
+  "id": "industrial-incident",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "building.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "plant": {
+      "title": "Chemical Emergency",
+      "publisher": "Charleston County LEPC",
+      "url": "https://lepc.charlestoncounty.gov/chemical_emergency.php",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdcact": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdcwash": {
+      "title": "About Getting Chemicals Off Your Body",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Accident at a nearby plant",
+    "ru": "Авария на предприятии рядом"
+  },
+  "scope": {
+    "en": "For neighbours who hear a warning or see a cloud from an industrial site.",
+    "ru": "Для жителей рядом с предприятием при оповещении или появлении облака."
+  },
+  "terms": {
+    "en": "industrial accident factory siren toxic plume refinery chemical leak plant",
+    "ru": "завод предприятие промзона авария сирена облако выброс химзавод"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not go to the site. Outside near a release, move away and upwind if possible. Check official alerts now for the hazard and the area affected. If exposed, get clean and seek medical help.",
+        "ru": "Не идите к месту аварии. На улице у выброса удаляйтесь, по возможности против ветра. Сразу уточните по официальным оповещениям вид угрозы и границы опасной зоны. При контакте смойте загрязнение и обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "plant",
+          "passage": "Shelter, school and evacuation"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        },
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        }
+      ],
+      "links": [
+        "chemical-release",
+        "radiation-emergency",
+        "building-explosion",
+        "chemical-decontamination"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Shelter order",
+            "ru": "Велено укрыться"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Evacuation order",
+            "ru": "Объявлена эвакуация"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If told to shelter from an outside chemical release, go indoors. Close windows and doors and stop outside air intake. Do not leave to collect children from school.",
+        "ru": "Если велено укрыться от выброса химикатов снаружи, зайдите в здание. Закройте окна и двери, отключите приток воздуха с улицы. Не выходите за детьми в школу."
+      },
+      "support": [
+        {
+          "source": "plant",
+          "passage": "Shelter, school and evacuation"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        }
+      ],
+      "links": [
+        "chemical-release"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "If ordered to evacuate, follow the official route and destination. Keep listening for updates. Return only after the all-clear.",
+        "ru": "При приказе об эвакуации следуйте указанным маршрутом к назначенному месту. Следите за сообщениями. Возвращайтесь только после отбоя угрозы."
+      },
+      "support": [
+        {
+          "source": "plant",
+          "passage": "Shelter, school and evacuation"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        }
+      ]
+    }
+  ]
+}

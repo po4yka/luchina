@@ -5,6 +5,7 @@ struct GuideBrowser: View {
     enum Page: Hashable {
         case index
         case collection(GuideGroup)
+        case incidents
     }
 
     @Environment(\.appLocale) private var app
@@ -20,6 +21,16 @@ struct GuideBrowser: View {
             switch page {
             case .index:
                 collections(index, hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
+            case .incidents:
+                if index.incidents.isEmpty { empty }
+                if app.guides.language != app.language {
+                    LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+                }
+                ForEach(index.incidents) { section in
+                    Section(app.text(String.LocalizationValue(stringLiteral: section.id), table: "GuideBrowser")) {
+                        ForEach(section.guides) { GuideLink(guide: $0) }
+                    }
+                }
             case let .collection(group):
                 guides(index[group], in: group)
             }
@@ -60,6 +71,15 @@ struct GuideBrowser: View {
                     .menuRow()
                 }
                 .accessibilityIdentifier("browse.grouping")
+            }
+            if selected == .topic, !index.incidents.isEmpty {
+                Section {
+                    NavigationLink(value: Page.incidents) {
+                        rowTitle(app.text("Industrial and transport emergencies", table: "GuideBrowser"), symbol: "car.side")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("browse.incidents")
+                }
             }
             Section {
                 if selected == .topic, hasWeather { WeatherLink() }

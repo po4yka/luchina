@@ -1,0 +1,155 @@
+{
+  "format": 2,
+  "id": "building-explosion",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "tx": {
+      "title": "Explosions",
+      "publisher": "Texas Department of State Health Services",
+      "url": "https://www.texasready.gov/be-informed/industrial-disasters/explosions.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "nyc": {
+      "title": "Building Collapses and Explosions",
+      "publisher": "NYC Emergency Management",
+      "url": "https://www.nyc.gov/site/em/ready/building-collapses-explosions.page",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdceqafter": {
+      "title": "Safety Guidelines: After an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Explosion or building collapse",
+    "ru": "Взрыв или обрушение здания"
+  },
+  "scope": {
+    "en": "For people who can move after an explosion or collapse.",
+    "ru": "Если после взрыва или обрушения вы можете двигаться."
+  },
+  "terms": {
+    "en": "explosion blast building collapsed falling debris walls smoke",
+    "ru": "взрыв дом рухнул обрушение трещины падают обломки завал"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Protect your head and neck from falling debris. As soon as you can move safely, get out of an unstable building. Use safe stairs. Do not take a lift. Move away from walls, glass and falling objects.",
+        "ru": "Защитите голову и шею от обломков. Как только сможете безопасно двигаться, покиньте неустойчивое здание. Используйте безопасную лестницу. Не пользуйтесь лифтом. Отойдите от стен, стекла и падающих предметов."
+      },
+      "support": [
+        {
+          "source": "tx",
+          "passage": "After an explosion"
+        },
+        {
+          "source": "nyc",
+          "passage": "Trapped in debris and after a collapse"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        },
+        {
+          "source": "escape",
+          "passage": "Escaping through smoke"
+        }
+      ],
+      "links": [
+        "trapped-under-rubble"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you suspect a gas leak, do not use flames, switches or a phone nearby. From safety call emergency services. Give the location, damage, hazards and last known positions of missing people.",
+        "ru": "При подозрении на утечку газа не пользуйтесь рядом огнём, выключателями и телефоном. Из безопасного места вызовите экстренные службы. Назовите место, повреждения, опасности и где в последний раз видели пропавших."
+      },
+      "support": [
+        {
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Damaged buildings, trapped people and gas leaks"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ],
+      "links": [
+        "gas-smell",
+        "rubble-witness"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from debris. Do not go back for belongings. Listen for official instructions about further hazards, shelter or evacuation.",
+        "ru": "Не входите в зону завала. Не возвращайтесь за вещами. Следите за сообщениями служб о новых угрозах, укрытии или эвакуации."
+      },
+      "support": [
+        {
+          "source": "nyc",
+          "passage": "Trapped in debris and after a collapse"
+        },
+        {
+          "source": "tx",
+          "passage": "After an explosion"
+        }
+      ],
+      "links": [
+        "industrial-incident"
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, call away from the leak.",
+    "ru": "При возможной утечке газа звоните вдали от неё."
+  }
+}
