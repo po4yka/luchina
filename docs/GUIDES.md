@@ -28,7 +28,7 @@ Open **First aid** from the guide list, also when the plan is locked. The first 
 
 A shortcut opens a step. **Back** returns to the step that had the shortcut. The reader keeps up to 64 previous steps in memory. It does not link to or from discreet guides. A timer belongs to one guide version and step. Select the time that has already passed before starting it. Select the countdown to see active timers and their instructions. Timers have no sound.
 
-In a Debug build with `-showHiddenGuides`, a step can show a study with the same content code and step number. Check the scope, the text and the image together. Keep studies separate from public scenes. See [the review records](../Luchina/Resources/Guides/Reviews) for the exact text that each model checked.
+The gallery shows a study only for a guide with the same content code and step number. Check the scope, the text and the image together. See [the review records](../Luchina/Resources/Guides/Reviews) for the exact text that each model checked.
 
 ### Maintain the collections
 
