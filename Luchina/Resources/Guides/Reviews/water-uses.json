@@ -1,0 +1,60 @@
+{
+  "content": "9866d62f4cfb600d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0fa86ba6e866e54a",
+      "findings": [
+        {
+          "text": "Step 1, medium: Omits the prohibition on using water and ice from connected appliances during every type of drinking water advisory (CDC cdcadvisory, Do not use water or ice from your fridge).",
+          "resolution": "Step 1 rules out water and ice from connected appliances during every advisory (CDC, Do not use water or ice from your fridge)."
+        },
+        {
+          "text": "Step 3, high: Does not distinguish a do-not-drink advisory from an ordinary outage. CDC requires commercially bottled water for consumption, formula, ice, teeth and pets during that advisory, whereas the guide also offers a protected drinking supply (CDC cdcadvisory, Do not drink water advisory).",
+          "resolution": "Step 3 now requires commercial bottled water under a do-not-drink notice and reserves the stored supply option for outages without restrictions (CDC, Do not drink water advisory)."
+        },
+        {
+          "text": "Step 4, medium: Omits avoiding swallowing water or getting it in the eyes when bathing is permitted despite drinking restrictions (CDC cdchandemerg, Bathe in safe water).",
+          "resolution": "Step 4 avoids swallowing and eye exposure during permitted bathing (CDC, Bathe in safe water)."
+        },
+        {
+          "text": "Step 4, medium: Omits keeping open wounds away from floodwater, salt water and brackish water, and seeking immediate care for redness, swelling or discharge (CDC cdchandemerg, Protect wounds).",
+          "resolution": "Step 4 covers wound exposure and urgent signs of infection (CDC, Protect wounds)."
+        },
+        {
+          "text": "Step 7, medium: Does not warn that ordinary filtration alone cannot purify natural water. Filtration must be followed by boiling or appropriate disinfection (NPS nps, Step 2: Filter the water).",
+          "resolution": "Step 7 now follows filtration with boiling or appropriate disinfection (NPS, Step 2)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "213e190d0528699d",
+      "findings": [
+        {
+          "text": "Step 4, high: The bathing warning omits non-floodwater contaminated with sewage or animal waste, which could lead users to bathe in contaminated rivers or lakes. CDC personal hygiene, Bathe in safe water.",
+          "resolution": "Step 4 now excludes water that may contain sewage, animal waste or toxic chemicals, even without flooding (CDC, Bathe in safe water)."
+        },
+        {
+          "text": "Step 4, medium: Cleaning wounds with safe water alone omits soap and waterproof covering, increasing infection risk after exposure. CDC personal hygiene, Protect wounds.",
+          "resolution": "Step 8 now covers wound washing with soap and safe water followed by a waterproof dressing, with urgent signs of infection (CDC, Protect wounds)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9866d62f4cfb600d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

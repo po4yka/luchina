@@ -1,0 +1,65 @@
+{
+  "content": "17e4c633feb16e23",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f2bd6e3c3559ea14",
+      "findings": [
+        {
+          "text": "Step 1, medium: A separate or different toilet could still discharge into the failed system. Specify a temporary toilet or one connected to a functioning independent system (systems, After an emergency; kctoilet).",
+          "resolution": "Step 1 now specifies a temporary toilet or a working toilet on a separate system."
+        },
+        {
+          "text": "Step 2, high: Electrical contact precautions end at wet equipment. CDC requires septic electrical devices to be both dry and clean before contact (systems, After an emergency).",
+          "resolution": "Step 2 now prohibits contact with electrical parts until they are both dry and clean."
+        },
+        {
+          "text": "Step 3, high: Missing the explicit post-flood limit against pumping out more than half the tank. Russian wording also restricts only self-pumping, leaving professional overpumping unaddressed (systems, After an emergency).",
+          "resolution": "Step 3 now applies the CDC post-flood pumping limit to everyone, including the service contractor, and warns of tank flotation."
+        },
+        {
+          "text": "Step 4, high: Russian limits the warning to possible sewage entry, while English covers any suspected contamination. Flooding alone warrants testing private well water before use (cdcreenter, Use safe water; wells, Overview).",
+          "resolution": "Step 4 now requires testing after flooding or any suspected contamination in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a79131494cb17148",
+      "findings": [
+        {
+          "text": "Step 2, high: The warning covers only yard contamination, leaving users without instructions to avoid sewage backing up indoors. EPA, What to do if your home floods, explicitly requires avoiding contact with indoor sewage.",
+          "resolution": "Step 2 now covers indoor and outdoor sewage, including backups inside the home, as EPA advises."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3f8a6adda727f824",
+      "findings": [
+        {
+          "text": "Step 3, high: Russian permits removing half the tank's total capacity even when partly full, potentially leaving it below half full and risking flotation. CDC, Before an emergency and After an emergency, specifies keeping the tank at least half full and avoiding pumping it below halfway.",
+          "resolution": "Both versions of Step 3 now specify the minimum remaining level, at least half full, rather than an amount that may be removed. CDC gives this level to prevent flotation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "17e4c633feb16e23",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
