@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "blizzard",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "wind.snow",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nhshypo": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2023-06-09",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "noca": {
+      "title": "Plan for Safety",
+      "publisher": "US National Park Service, North Cascades",
+      "url": "https://www.nps.gov/noca/planyourvisit/wtp-plan-for-safety.htm",
+      "region": "US",
+      "published": "2026-10-14",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwssurvival": {
+      "title": "What To Do If You're Caught in a Winter Storm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "yose": {
+      "title": "Wilderness Safety",
+      "publisher": "US National Park Service, Yosemite",
+      "url": "https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm",
+      "region": "US",
+      "published": "2026-09-04",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Caught outside in a blizzard",
+    "ru": "Метель застала на улице"
+  },
+  "scope": {
+    "en": "For people on foot in wind and blowing snow.",
+    "ru": "Для тех, кто идёт пешком в метель."
+  },
+  "terms": {
+    "en": "blizzard on foot outdoors lost snowstorm shelter whiteout",
+    "ru": "метель пурга буран пешком заблудился снегопад укрытие замерзаю"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get out of the wind. Take shelter nearby. Keep your clothes dry. Cover all exposed skin, including your head, face and hands.",
+        "ru": "Укройтесь от ветра в ближайшем безопасном месте. Берегите одежду от влаги. Закройте всю открытую кожу, включая голову, лицо и руки."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Outside"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Dress warmly and stay dry"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot find a building, make a barrier against the wind. Put dry material between you and the cold ground.",
+        "ru": "Если здания рядом нет, сделайте заслон от ветра. Подложите под себя сухой материал, чтобы не лежать на холодной земле."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "When There Is No Shelter Nearby"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia, ground isolation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If lost in poor visibility, stay in a safe sheltered spot. Call emergency services. Give your name, callback number and location. Signal with a mirror or another reflective object if you have one.",
+        "ru": "Если вы потерялись и видимость плохая, оставайтесь в безопасном укрытии. Позвоните в экстренную службу. Назовите имя, номер для обратного звонка и место. Если есть зеркало или другой отражающий предмет, подавайте им сигналы."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Outside"
+        },
+        {
+          "source": "yose",
+          "passage": "If you become disoriented or lost"
+        },
+        {
+          "source": "noca",
+          "passage": "If calling via cell"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Move your fingers and toes regularly. Avoid heavy work and sweating. Watch each other for confusion, slurred speech or extreme tiredness.",
+        "ru": "Регулярно шевелите пальцами рук и ног. Избегайте тяжёлой работы и пота. Следите друг за другом. Опасны спутанность сознания, невнятная речь и сильная усталость."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Exercise"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Hypothermia"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Suspect hypothermia? Call emergency services now. Watch for shivering, confusion, drowsiness, exhaustion, slurred speech or slow breathing. Shelter from wind. Replace wet clothes with dry insulation. Cover the head and insulate from the ground. Stay with the person and talk to keep them awake. See the card “Hypothermia”.",
+        "ru": "Подозреваете переохлаждение? Срочно звоните в экстренную службу. Признаки включают дрожь, спутанность сознания, сонливость, истощение, невнятную речь или редкое дыхание. Укройтесь от ветра. Смените мокрую одежду на сухую и тёплую. Укройте голову, изолируйте от холодной земли. Оставайтесь рядом и разговаривайте с человеком, чтобы он не заснул. См. карточку «Переохлаждение»."
+      },
+      "support": [
+        {
+          "source": "nhshypo",
+          "passage": "Symptoms and immediate action"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "What to do while waiting for help"
+        }
+      ]
+    }
+  ]
+}

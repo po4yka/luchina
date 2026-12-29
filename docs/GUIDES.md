@@ -10,6 +10,12 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+### Extreme weather
+
+[WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
+
+Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -44,7 +50,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
+| `scope` | The people and conditions that the guide applies to. Weather guides show it below the instruction. Other guides show it above the first instruction and below later instructions. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |

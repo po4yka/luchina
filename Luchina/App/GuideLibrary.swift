@@ -182,8 +182,9 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "swept-away", "lightning-strike", "under-attack", "allergic-reaction",
+        "armed-attack", "violence-at-home-now", "earthquake", "tornado", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
+        "flash-flood", "storm-surge", "snow-squall", "flood-warning", "strong-wind",
         "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",

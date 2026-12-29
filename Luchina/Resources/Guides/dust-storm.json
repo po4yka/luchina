@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "id": "dust-storm",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "sun.dust.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dust": {
+      "title": "Dust Storms and Haboobs",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-dust-storm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwswindduring": {
+      "title": "During a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-during",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nswdust": {
+      "title": "Dust storms",
+      "publisher": "NSW Health",
+      "url": "https://www.health.nsw.gov.au/environment/factsheets/Pages/dust-storms.aspx",
+      "region": "AU",
+      "published": "2023-10-30",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dust or sand storm",
+    "ru": "Пыльная или песчаная буря"
+  },
+  "scope": {
+    "en": "For blowing dust or sand that reduces visibility.",
+    "ru": "Если пыль или песок резко ухудшают видимость."
+  },
+  "terms": {
+    "en": "dust storm sandstorm haboob blowing dust",
+    "ru": "пыльная буря песчаная буря песок пыль дорога видимость"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not drive into blowing dust. On foot, go indoors. Close doors and windows. If exposed, cover your nose and mouth with a well-fitting mask. Avoid exertion.",
+        "ru": "Не въезжайте в облако пыли. Если вы пешком, зайдите в помещение. Закройте двери и окна. На пыльном воздухе закройте нос и рот плотно прилегающей маской. Избегайте нагрузки."
+      },
+      "support": [
+        {
+          "source": "dust",
+          "passage": "Avoid a dust storm"
+        },
+        {
+          "source": "nwswindduring",
+          "passage": "During a Dust Storm"
+        },
+        {
+          "source": "nswdust",
+          "passage": "Precautions during a dust storm"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If driving, pull as far off the roadway as safely possible. Never stop in a traffic lane.",
+        "ru": "За рулём съезжайте как можно дальше от проезжей части, насколько это безопасно. Никогда не останавливайтесь на полосе движения."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "During a Dust Storm, driving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only after you stop fully off the roadway, set the parking brake. Turn off all lights where permitted. Release the brake pedal so drivers do not follow your brake lights.",
+        "ru": "Только после полной остановки вне проезжей части затяните стояночный тормоз. Если разрешено, выключите все огни. Уберите ногу с педали тормоза, чтобы другие водители не поехали за вашими стоп-сигналами."
+      },
+      "support": [
+        {
+          "source": "dust",
+          "passage": "Lights Out and driving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot pull off, turn on your lights. Slow down to suit visibility. Follow the painted centre line and look for a safe exit. Sound the horn occasionally where permitted. Never stop in a traffic lane.",
+        "ru": "Если съехать нельзя, включите фары. Снизьте скорость с учётом видимости. Ориентируйтесь по осевой разметке и ищите безопасный съезд. Изредка подавайте звуковой сигнал, если это разрешено. Не останавливайтесь в полосе движения."
+      },
+      "support": [
+        {
+          "source": "dust",
+          "passage": "If you cannot pull off the roadway"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have a breathing condition and symptoms start, follow your prescribed plan. If they persist, seek medical help.",
+        "ru": "При заболевании дыхательных путей и появлении симптомов следуйте назначенному врачом плану. Если симптомы сохраняются, обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "nswdust",
+          "passage": "Precautions, asthma or respiratory disease"
+        }
+      ]
+    }
+  ]
+}

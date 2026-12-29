@@ -254,10 +254,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("sewage-spill", ["dry": 24]),
     ("earthquake-prepare", ["days": 3]),
     ("after-flood", ["air": 30, "low": 24, "high": 48]),
-    ("heatstroke", ["rest": 30, "fan": 35]),
-    ("hot-weather", ["fan": 35, "low": 2, "high": 3]),
-    ("car-in-snow", ["run": 10]),
-    ("extreme-cold", ["infant": 1]),
+    ("heat-exhaustion", ["rest": 30, "prolonged": 1]),
+    ("hot-weather", ["low": 2, "high": 3, "rest": 30, "prolonged": 1]),
+    ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
+    ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
+    ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
     ("missing-relative", ["wait": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
@@ -271,7 +272,10 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
-    ("lightning", ["wait": 30]),
+    ("lightning", ["wait": 30, "first-breaths": 5]),
+    ("lightning-strike", ["first-breaths": 5, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
+                          "child-depth": 5, "infant-depth": 4, "compressions": 30, "breaths": 2, "trained-compressions": 15]),
+    ("strong-wind", ["line": 10, "away-feet": 20]), ("weather-prepare", ["days": 3]),
     ("mercury-spill", ["air": 24]),
     ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
     ("radiation-emergency", ["arrive": 10, "stay": 24]),
@@ -520,4 +524,74 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Suite struct WeatherGuideTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test func groupsAndLinksUseOnlyVisibleGuides() throws {
+        let ids = WeatherGuides.groups.flatMap(\.ids)
+        #expect(ids.count == 27 && Set(ids).count == 27)
+        #expect(Set(ids) == Set(WeatherGuides.related.keys))
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let visible = Set(catalog.map(\.id))
+            #expect(Set(ids + WeatherGuides.related.values.flatMap { $0 }).isSubset(of: visible))
+            let sections = WeatherGuides.sections(catalog, situation: nil)
+            #expect(sections.map(\.group.id) == ["storm", "heat", "cold", "water", "visibility", "planning"])
+            #expect(sections.flatMap(\.guides).map(\.id) == ids)
+            for filter in WeatherGuides.Situation.allCases {
+                let filtered = WeatherGuides.sections(catalog, situation: filter)
+                #expect(Set(filtered.flatMap(\.guides).map(\.id)) == filter.ids)
+                #expect(!filtered.contains { $0.guides.isEmpty })
+            }
+            let lightning = try #require(catalog.first { $0.id == "lightning" })
+            let strike = try #require(catalog.first { $0.id == "lightning-strike" })
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: catalog).first?.id == strike.id)
+            #expect(WeatherGuides.links(from: strike, step: 2, in: catalog).prefix(2).map(\.id) == ["cpr-adult", "cpr-child"])
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: [lightning]).isEmpty)
+            #expect(WeatherGuides.sections([lightning], situation: .injured).isEmpty)
+            #expect(WeatherGuides.sections([], situation: nil).isEmpty)
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let available = GuideSearch(app, library: library)
+        let limited = GuideSearch(app, library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals))
+        let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
+        var tested = 0
+        for id in WeatherGuides.ids {
+            let guide = try #require(library.guides.first { $0.id == id })
+            for alias in SearchTerms.bundled[id]?[language.rawValue]?.exact ?? [] {
+                let query = "  \(alias.uppercased())? "
+                #expect(available.find(query).first?.id == id, "\(query)")
+                #expect(available.near(query).first?.guide.id == id)
+                #expect(available.subjects(query).first?.subject.isCertain == true)
+                #expect(limited.find(query).map(\.id) == (guide.urgency == .immediate ? ["emergency-call"] : []))
+                #expect(noCall.find(query).isEmpty)
+                tested += 1
+            }
+        }
+        #expect(tested >= 16)
+    }
+
+    @Test func safetyPassagesStartWithPrerequisites() throws {
+        let app = AppLocale(language: .russian, region: "GE")
+        let catalog = Guide.catalog(app, library: library)
+        for id in ["frostbite", "car-in-snow", "car-in-flood", "heat-exhaustion", "heatstroke"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let passages = AnswerFinder.steps([guide], app)
+            #expect(passages.count == guide.steps.count)
+            for passage in passages {
+                let entry = passage.safeEntry
+                #expect(entry.text == guide.steps.first?.text && !entry.isForModel)
+                #expect(entry.target.id == SearchTarget.step(guide, 0).id)
+            }
+            let timers = guide.steps.compactMap(\.timer)
+            #expect(timers == (id == "heat-exhaustion" ? [1800] : []))
+        }
+    }
 }

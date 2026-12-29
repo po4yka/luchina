@@ -1,0 +1,71 @@
+{
+  "content": "e6001a33d20f04d9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9cfed822c71dbb61",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Omits shortness of breath and slurred speech as emergency signs, potentially delaying heatstroke treatment. Medium, step 1, EN/RU: Treats hot skin alone as an emergency criterion. NHS specifies absent sweating, while NWS describes hot, red, dry or damp skin. High, step 1, EN/RU: The separate instruction to give nothing to drink can be mistaken for general heat-exhaustion advice, contradicting step 3. High, step 1, EN/RU: Evidence gap. The referenced Heatstroke card and navigation are absent, preventing verification of emergency cooling and unconsciousness instructions. Medium, step 2, EN/RU: Unqualified fanning omits the NWS warning that airflow can increase heating at very high heat indices. High, step 4, EN/RU: Immediate escalation for vomiting or worsening appears after routine treatment instructions, potentially delaying recognition of these urgent conditions. Medium, step 4, EN/RU: Omits urgent medical advice when symptoms are difficult to manage, even before the 30-minute threshold. High, step 4, EN/RU: Starting a full 30-minute timer at step 4 could extend the treatment interval beyond 30 minutes from initial cooling. Medium, step 4, EN/RU: Evidence gap. Interface strings do not establish whether the timer accounts for elapsed cooling time or displays the silent-timer warning.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2ff2fb41cbf94ebe",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Requiring redness alongside hot skin misses the NHS emergency sign of hot, non-sweating skin without visible redness. High, step 1, EN/RU: Suspected heatstroke directs users to a potentially unavailable card without explaining how to check breathing or respond to cardiac arrest. High, step 2, EN/RU: Missing NHS urgent-help instruction when treatment is difficult, including inability to drink safely. The 30-minute rule assumes fluids are possible. Medium, step 3, EN/RU: The scope includes heat cramps, but NWS says to stop water if nausea occurs, even before vomiting.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "74e4ced295b2922b",
+      "findings": [
+        {
+          "text": "Medium, step 3, EN/RU: The nausea-based instruction to stop drinking comes from NWS guidance for heat cramps. Its application to heat exhaustion lacks supplied evidence.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f15d5b7a72c34319",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Starting a fresh 30-minute cooling period can delay immediate medical attention when symptoms have already lasted over an hour. Medium, step 3, RU: The instruction stops drinking only when nausea develops, potentially allowing water despite pre-existing nausea with heat cramps.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b55bb69202d2c5c0",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: CPR instructions follow an optional card referral. Assess responsiveness and breathing before directing users elsewhere. Medium, step 1, EN/RU: NWS requires immediate medical attention for vomiting, worsening or symptoms exceeding one hour, without universally requiring emergency services. Medium, step 4, EN/RU: Mandatory emergency calls for vomiting or worsening alone exceed the cited NWS recommendation for immediate medical attention.",
+          "resolution": "NHS sets the 30-minute limit from the start of cooling, rest and fluids. NWS requires prompt medical attention for worsening, vomiting or prolonged symptoms. The text separates this from emergency signs and CPR, limits drinking and states when the timer must not start."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

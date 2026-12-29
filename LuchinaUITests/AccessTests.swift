@@ -2,6 +2,37 @@ import XCTest
 
 @MainActor
 final class AccessTests: XCTestCase {
+    func testWeatherFromLockedScreen() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15))
+            urgent.tap()
+            open(app.buttons["weather.open"], in: app)
+            let card = app.buttons["guide.lightning"]
+            XCTAssertTrue(card.appears(timeout: 10))
+            attach(app, "Weather-\(locale)")
+            open(card, in: app)
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(next.appears(timeout: 10))
+            attach(app, "Lightning-\(locale)")
+            if locale == "ru-GE" {
+                next.tap()
+                let link = app.buttons["guide.related.lightning-strike"]
+                open(link, in: app)
+                XCTAssertTrue(app.buttons["guide.related.cpr-adult"].appears(timeout: 10))
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(link.appears(timeout: 10))
+                XCTAssertTrue(app.buttons["Предыдущий шаг"].exists)
+            }
+            app.terminate()
+        }
+    }
+
     func testUrgentBeforeSetup() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "setup", "-AppleLanguages", "(en)"]

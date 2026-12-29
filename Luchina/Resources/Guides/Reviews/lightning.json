@@ -1,5 +1,5 @@
 {
-  "content": "57d4fae78b5fc4c2",
+  "content": "61b0ee64d6f6a8ee",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -70,7 +70,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: A cabin that cannot be entered has no instruction; the source for this case speaks of diving.",
-          "resolution": null
+          "resolution": "NWS places this advice under Scuba Divers. The boat section covers a boat without a cabin. Do not tell passengers to dive."
         },
         {
           "text": "Step 6, both, 1 medium: Porches and open garages may seem to be indoors.",
@@ -157,7 +157,7 @@
       "findings": [
         {
           "text": "Step 2, both, 1 medium: 'Move with the person to a safe place as soon as you can' comes before the breathing check and CPR, and 'do not delay CPR' then conflicts with it: the card does not say whether to start CPR first or move first.",
-          "resolution": null
+          "resolution": "The new step and the lightning injury guide distinguish immediate exposure from a safe scene. CDC First Aid Recommendations require a scene check. RCUK Cardiac arrest requires prompt CPR and dispatcher guidance."
         },
         {
           "text": "Step 2, ru, 1 low: 'переберитесь с ним' suggests the injured person moves too and is unclear for an unconscious person; 'переместите его и уйдите в безопасное место' is clearer.",
@@ -198,7 +198,7 @@
         },
         {
           "text": "Step 2, both, 2 high: The passages do not give the order of a move to a safe place and CPR.",
-          "resolution": null
+          "resolution": "The new step and the lightning injury guide distinguish immediate exposure from a safe scene. CDC First Aid Recommendations require a scene check. RCUK Cardiac arrest requires prompt CPR and dispatcher guidance."
         },
         {
           "text": "Step 2, both, 1 high: The instructions of the call handler are not named.",
@@ -223,6 +223,71 @@
         {
           "text": "Step 6, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aab66ca83450df66",
+      "findings": [
+        {
+          "text": "High | Step 2 | EN/RU | Omits moving victims away from continuing danger when safe, except those bleeding or with suspected fractures. High | Step 2 | EN/RU | Omits trained rescue breaths for nonbreathing victims and instructions to continue resuscitation until help takes over. Medium | Step 2 | EN/RU | Omits checking normally breathing victims for burns, shock and other injuries. Medium | Step 2 | EN/RU | Missing evidence: the referenced lightning-strike card was not supplied, so its first-aid instructions cannot be verified. High | Step 4 | EN/RU | Restricting the warning to small overhangs implies larger overhangs are acceptable. CDC excludes all rocky overhangs and cliffs. High | Step 5 | EN/RU | Omits the CDC instruction to move at least 100 yards away from shore after landing. High | Step 5 | EN/RU | Cabin precautions omit avoiding electrical components other than the radio. Medium | Step 6 | RU | «Не включайте воду» only prohibits turning water on. The sources advise avoiding all contact with plumbing and running water.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3d88a56d593d3073",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Omits trained rescuers’ immediate rescue breaths for absent breathing and chest compressions if breaths cannot be given. High, step 2, EN/RU: Does not explain that gasping is abnormal breathing, risking delayed CPR if the linked card is unavailable. High, step 5, EN/RU: Omits CDC instruction to move at least 100 yards away from shore after landing.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2f5ae4da5bcd178c",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: CPR is named without explaining chest compressions or trained rescue breaths. The linked strike card may be unavailable. High, step 4, EN/RU: Omits the CDC instruction to get out of water immediately, particularly important for swimmers. Medium, step 5, EN/RU: Replaces the CDC minimum distance of 100 yards from shore after landing with an unspecified distance. High, step 6, EN/RU: Mobile phone permission lacks the condition that it must not be connected to an electrical outlet. Medium, step 7, EN/RU: The manual timer cannot detect renewed thunder. Explicitly restart the 30-minute wait after every new rumble.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e9098c738af9d50",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: CPR is named without explaining chest compressions or trained rescue breaths. The linked strike card may be unavailable. Medium, step 5, EN/RU: CDC specifies moving at least 100 yards from shore after landing. The draft omits this minimum distance.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4402b0aa53c6cea0",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Adult compression-first instructions cover children and infants without the five initial rescue breaths recommended by paediatric guidelines. High, step 2, EN/RU: Omits using an AED as soon as available. The separate lightning-strike card may be unavailable. High, step 2, EN/RU: Gives no airway protection or breathing monitoring instructions for an unresponsive person breathing normally. Medium, step 5, EN/RU: Omits the CDC minimum distance of 100 yards from shore after returning to land.",
+          "resolution": "NWS requires immediate shelter and a new wait after each rumble. The boat fallback is for an open boat when return is impossible. CDC supports prompt exit from water, avoiding connected phones and checking scene safety. RCUK supplies lay CPR, initial child breaths, AED and airway actions."
         }
       ]
     }

@@ -154,6 +154,9 @@ struct KnowledgeView: View {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
+                if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
+                    WeatherLink()
+                }
                 if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
@@ -274,6 +277,8 @@ struct GuideView: View {
     @AccessibilityFocusState private var reading: Bool
     private var guide: Guide { place.guide }
     private var step: Int { place.step }
+    private var weather: Bool { WeatherGuides.ids.contains(guide.id) }
+
     private var isWithdrawn: Bool {
         _ = PackageStore.shared.guideRevision
         return GuideLibrary.bundled.withdrawals.contains(guide.id, guide.version)
@@ -324,10 +329,13 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onChange(of: place, initial: true) { session?.guide = place }
+        .onAppear { session?.guide = place }
+        .onChange(of: place) { session?.guide = place }
         .onDisappear {
             stopReading()
             rhythm.stop()
+            // A related guide can already be on top of this one.
+            guard session?.guide?.id == guide.id || guide.discreet else { return }
             session?.guide = nil
             session?.leaveGuide()
         }
@@ -385,8 +393,8 @@ struct GuideView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    // Weather steps state the condition in the action, including in speech.
+                    if step == 0 && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
@@ -397,7 +405,7 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || weather { scope }
                 }
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
@@ -414,6 +422,14 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                }
+                if weather {
+                    ForEach(WeatherGuides.links(from: guide, step: step, in: Guide.catalog(app))) { target in
+                        NavigationLink { GuideView(guide: target) } label: {
+                            Label(target.title, systemImage: target.icon).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .accessibilityIdentifier("guide.related.\(target.id)")
+                    }
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)

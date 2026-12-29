@@ -1,0 +1,53 @@
+{
+  "content": "7ff23eb1c09a90d4",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2b6fd93614e645c6",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: The supplied Met Office excerpt contains only navigation text. Footwear, walking pace and treated-path recommendations cannot be verified. Medium, step 2, EN/RU: The rain warning omits the subsequent temperature drop below freezing and the heightened early-morning risk. High, step 3, EN/RU: The supplied Met Office excerpt lacks the cited driving guidance. Braking technique and following-distance advice cannot be verified against it. Medium, step 4, EN/RU: The supplied Met Office excerpt lacks the cited guidance on checking older people and collecting supplies.",
+          "resolution": "Met Office and NWS support the route, grip, timing and smooth driving advice. The revision removes the shopping instruction and keeps a check on older neighbours."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "641633b962e0477d",
+      "findings": [
+        {
+          "text": "Low, step 4, EN/RU: Evidence gap. The supplied Met Office excerpt supports checking on older people but does not mention fetching essential supplies.",
+          "resolution": "Met Office and NWS support the route, grip, timing and smooth driving advice. The revision removes the shopping instruction and keeps a check on older neighbours."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "641633b962e0477d",
+      "findings": [
+        {
+          "text": "Medium, step 4, EN/RU: The supplied Met Office excerpt supports checking on older people but contains no evidence for the specific shopping recommendation.",
+          "resolution": "Met Office and NWS support the route, grip, timing and smooth driving advice. The revision removes the shopping instruction and keeps a check on older neighbours."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7ff23eb1c09a90d4",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

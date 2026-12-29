@@ -6,26 +6,8 @@
   "medical": true,
   "symbol": "car.rear.waves.up.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "cdcfloodwater": {
-      "title": "Safety Guidelines: Floodwater",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
-      "region": "US",
-      "published": "2026-08-24",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "beflood": {
-      "title": "Flooding",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
-      "region": "GB",
-      "published": "2026-10-12",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "lfbflood": {
       "title": "Flood water is coming into my home",
       "publisher": "London Fire Brigade",
@@ -42,6 +24,33 @@
       "region": "US",
       "published": "2026-12-14",
       "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "floats": {
+      "title": "Flooding safety advice",
+      "publisher": "National Water Safety Forum",
+      "url": "https://www.shropshirefire.gov.uk/wp-content/uploads/2026/01/nwsf-flooding-safety-advice-document-v2-1.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    },
+    "flood": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "fema": {
+      "title": "Kentucky Survivors: Tornado and Flood Safety Information",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/print/pdf/node/693974",
+      "region": "US",
+      "published": "2025-04-02",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -61,76 +70,76 @@
   "steps": [
     {
       "text": {
-        "en": "If water covers the road ahead, turn around and find another route. Never drive into it or around a barrier: even shallow fast water can carry a car away.",
-        "ru": "Если дорога впереди под водой, развернитесь и найдите другой путь. Никогда не въезжайте в воду и не объезжайте ограждения: даже неглубокий быстрый поток может унести машину."
+        "en": "Road flooded ahead? Turn back. Do not bypass barriers. Trapped in fast water with no safe exit? Stay inside. If there is no safe exit and water rises inside, get onto the roof. If trapped, call emergency services now.",
+        "ru": "Впереди вода? Развернитесь. Не объезжайте заграждения. Быстрый поток отрезал безопасный выход? Оставайтесь в машине. Если безопасного выхода нет и вода поднимается в салоне, выбирайтесь на крышу. Если вы в ловушке, сразу звоните в экстренную службу."
       },
       "support": [
         {
-          "source": "cdcfloodwater",
-          "passage": "Don't drive in flooded areas."
-        },
-        {
-          "source": "beflood",
-          "passage": "Actions you can take if you are about to be flooded or during a flood"
-        },
-        {
-          "source": "lfbflood",
-          "passage": "Driving in flood waters"
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         },
         {
           "source": "floodready",
-          "passage": "During a Flood"
+          "passage": "Trapped in a vehicle"
+        },
+        {
+          "source": "floats",
+          "passage": "Page three, trapped vehicle"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, vehicle trapped in rapidly moving water"
         }
       ]
     },
     {
       "text": {
-        "en": "If the car stops in water, unfasten all the seat belts.",
-        "ru": "Если машина остановилась в воде, отстегните все ремни безопасности."
+        "en": "If stopped in floodwater, release seat belts. If the wheels are on the ground and there is a safe dry exit, get everyone out now. If trapped, call emergency services. If trapped in fast flow with no safe exit, stay inside unless water rises inside. Then get onto the roof. Follow the dispatcher.",
+        "ru": "Если машина остановилась в воде, отстегните ремни. Если колёса на земле и выход сухой и безопасный, сразу выведите всех. В ловушке звоните в экстренную службу. Если быстрый поток отрезал безопасный выход, оставайтесь внутри. Если выхода нет и вода поднимается в салоне, выбирайтесь на крышу. Следуйте указаниям оператора."
       },
       "support": [
         {
           "source": "lfbflood",
-          "passage": "If your vehicle gets caught in flood waters"
+          "passage": "In a vehicle"
+        },
+        {
+          "source": "floodready",
+          "passage": "Trapped in a vehicle"
+        },
+        {
+          "source": "floats",
+          "passage": "Page three, trapped vehicle"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, vehicle trapped in rapidly moving water"
         }
       ]
     },
     {
       "text": {
-        "en": "If that water does not flow fast and you can reach dry ground safely, get everybody out at once. Never swim. Never walk through fast water.",
-        "ru": "Если эта вода не течёт быстро и до сухого места можно безопасно добраться, сразу выведите всех. Никогда не плывите. Никогда не идите через быстрый поток."
+        "en": "Never wade or swim through floodwater to leave the car. Water can hide damage or live wires.",
+        "ru": "Не покидайте машину вплавь или вброд через паводковую воду. Вода может скрывать повреждения дороги или провода под напряжением."
       },
       "support": [
         {
-          "source": "lfbflood",
-          "passage": "If your vehicle gets caught in flood waters"
-        },
-        {
-          "source": "floodready",
-          "passage": "During a Flood"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If fast water surrounds the car, or you cannot get to dry ground safely, stay in the car. If water rises inside it, get onto the roof.",
-        "ru": "Если вокруг быстрый поток или до сухого места безопасно не добраться, оставайтесь в машине. Если вода внутри поднимается, выбирайтесь на крышу."
-      },
-      "support": [
-        {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "source": "floats",
+          "passage": "Page three, wheels on ground"
         },
         {
           "source": "lfbflood",
-          "passage": "If your vehicle gets caught in flood waters"
+          "passage": "In a vehicle"
+        },
+        {
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         }
       ]
     },
     {
       "text": {
         "en": "If you cannot leave the car, turn on all lights and hazard lights. Sound the horn and shout for help.",
-        "ru": "Если выйти из машины нельзя, включите все фары и аварийную сигнализацию. Подавайте сигналы гудком и зовите на помощь."
+        "ru": "Если выйти из машины нельзя, включите все огни и аварийную сигнализацию. Подавайте сигналы гудком и зовите на помощь."
       },
       "support": [
         {
@@ -141,13 +150,17 @@
     },
     {
       "text": {
-        "en": "Call the emergency number as soon as you are out, or from the car if you cannot get out. Do what the operator says.",
-        "ru": "Звоните в экстренную службу, как только выберетесь, или из машины, если выбраться нельзя. Делайте, что скажет оператор."
+        "en": "Call emergency services if trapped or anyone is in danger. If you get out first and still need emergency help, call from safety. Follow the dispatcher.",
+        "ru": "Если вы в ловушке или кому-то грозит опасность, звоните в экстренную службу. Если вы уже выбрались и нужна экстренная помощь, звоните из безопасного места. Следуйте указаниям оператора."
       },
       "support": [
         {
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "floats",
+          "passage": "Page three, emergency assistance"
         }
       ]
     }

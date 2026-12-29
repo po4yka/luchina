@@ -1,0 +1,71 @@
+{
+  "content": "82974671593d0922",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "86f94b287b86d98f",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Omits evacuation before water rises when home flooding is likely, even without an evacuation order. High, step 5, EN/RU: Unconditionally directs evacuation during tsunami warnings. People outside hazard zones should stay unless officials instruct otherwise. High, step 5, EN/RU: Omits natural tsunami warnings requiring immediate evacuation when safe, without waiting for official instructions. High, step 5, EN/RU: Omits inland evacuation when high ground is inaccessible and the requirement to remain outside hazard zones until officially cleared.",
+          "resolution": "NWS and FEMA support early evacuation inland or uphill, the trapped-building exception and safe return. NWS tsunami guidance distinguishes local instructions from natural signs and the beach exception. It gives protection during shaking before rapid movement to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8e5c893a7f26b9c7",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Evacuation triggers exclude people away from home in threatened low-lying areas, including campers, unless officials order evacuation. High, step 3, EN/RU: Highest-level advice omits the closed-attic entrapment warning documented in the supplied FEMA flood guidance. High, step 5, EN/RU: Limits natural tsunami warnings to hazard zones, excluding evacuation zones and low-lying coastal areas explicitly covered by NWS. High, step 5, EN/RU: Omits immediate evacuation after any earthquake near water or on beaches, regardless of strength or duration. High, step 5, EN/RU: Omits dropping, taking cover and holding on during earthquake shaking and aftershocks before evacuating. High, step 5, RU: “И” connects earthquake and unusual sea movement, implying both are required. Either sign independently warrants immediate action.",
+          "resolution": "NWS and FEMA support early evacuation inland or uphill, the trapped-building exception and safe return. NWS tsunami guidance distinguishes local instructions from natural signs and the beach exception. It gives protection during shaking before rapid movement to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7197f4b9da66e414",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: Omits FEMA's last resort when rising water threatens the highest floor. Reach the roof only if necessary and signal for help. High, step 4, EN/RU: Official return permission alone does not establish safe entry. Avoid buildings surrounded by floodwater, damaged by fire or smelling of gas. High, step 5, EN/RU: Omits the beach and waterside exception. Any earthquake, regardless of strength or duration, requires evacuation as soon as safely possible. High, step 5, RU: The conjunction «и» suggests both earthquake and unusual sea movement are required. Either sign independently warrants immediate action. High, step 5, EN/RU: Omits a loud roar from the ocean as an independent natural tsunami warning. High, step 5, EN/RU: Omits immediate earthquake protection before evacuation. Drop, cover and hold on during shaking and aftershocks. High, step 5, EN/RU: Official tsunami warnings without natural signs lack actionable guidance to avoid beaches and waterways and follow evacuation instructions promptly.",
+          "resolution": "NWS and FEMA support early evacuation inland or uphill, the trapped-building exception and safe return. NWS tsunami guidance distinguishes local instructions from natural signs and the beach exception. It gives protection during shaking before rapid movement to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7fca6c135397b3b4",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: Calling before climbing can delay escape. Reach the highest safe level immediately and call if possible. High, step 5, EN/RU: The earthquake threshold omits the beach exception. Near water, any felt earthquake warrants evacuation as soon as movement is safe. High, step 5, RU: «И» suggests both an earthquake and unusual sea movement are required. Either warning sign independently warrants evacuation.",
+          "resolution": "NWS and FEMA support early evacuation inland or uphill, the trapped-building exception and safe return. NWS tsunami guidance distinguishes local instructions from natural signs and the beach exception. It gives protection during shaking before rapid movement to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "228982d5321d5da5",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Conflates official tsunami warnings with natural warnings. Official warnings require following local evacuation directions, while natural warnings require immediate evacuation. High, step 5, EN/RU: Limits tsunami triggers to low coastal ground, omitting designated hazard and evacuation zones outside that description. High, step 5, EN/RU: Omits staying in place outside tsunami hazard or evacuation zones unless officials direct otherwise.",
+          "resolution": "NWS and FEMA support early evacuation inland or uphill, the trapped-building exception and safe return. NWS tsunami guidance distinguishes local instructions from natural signs and the beach exception. It gives protection during shaking before rapid movement to safety."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "8c7959cde7a74f85",
+  "content": "050c928acdca9f99",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -579,6 +579,71 @@
         {
           "text": "Step 9, ru, low: «Паводковую воду» can suggest water from a river flood specifically. The English term and the sources cover flooding from other causes, including rain and coastal storms.",
           "resolution": "No change. The title and the scope are about water in the home, so the word covers each cause."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb5b723478decdbf",
+      "findings": [
+        {
+          "text": "High | Step 1 | EN/RU | Immediate evacuation is linked only to official orders. NWS also calls for evacuation when water rises, provided escape is safe. High | Step 1 | EN/RU | Omits the London Fire Brigade instruction to follow the emergency operator’s advice. High | Steps 1–3 | EN/RU | Evidence missing for attic restrictions. Ready.gov is inaccessible, and the supplied London Fire Brigade excerpt lacks the cited trapped-person guidance. High | Step 4 | EN/RU | Evidence missing for roof access as a last resort and signaling from there. The sole cited Ready.gov source is inaccessible. High | Steps 5–6 | EN/RU | Omits NWS warnings against entering rooms with submerged outlets or cords and remaining near sparks or electrical noises. Medium | Step 7 | EN/RU | Evidence missing for avoiding bridges over fast water. The supplied accessible excerpts do not establish this instruction. Medium | Step 8 | EN/RU | Generalizes rescue prioritization without the London Fire Brigade’s condition of widespread flooding and multiple simultaneous rescues. Medium | Step 9 | EN/RU | Omits CDC’s instruction to wash exposed skin as soon as possible and use alcohol-based wipes or sanitizer when washing is unavailable.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "144b13863e3961a1",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Moving away from sparks understates FEMA's instruction to leave immediately. Buzzing, crackling, snapping and popping are omitted warning signs. Medium, step 7, EN/RU: Evidence missing for avoiding bridges over fast water. Ready.gov is inaccessible, and supplied alternatives do not establish this advice.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "519ffd983bf6f9e5",
+      "findings": [
+        {
+          "text": "Medium, step 2, EN/RU, The supplied sources do not establish the instruction to take pets and a phone upstairs when trapped. High, step 6, EN/RU, Utility shutdown lacks the explicit condition that sufficient time remains without delaying immediate evacuation, as FEMA requires. Medium, step 7, EN/RU, Evidence missing for avoiding bridges over fast water. The supplied Ready.gov extract is inaccessible.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f54ac29834ff96e7",
+      "findings": [
+        {
+          "text": "High, step 1, RU: “Уходите выше” does not clearly distinguish evacuating to higher ground from moving upstairs when trapped. High, step 2, EN/RU: Taking pets and a phone upstairs lacks a safety condition. Do not delay reaching safety to retrieve them. Medium, step 7, EN/RU: Evidence gap. Ready.gov is inaccessible, and no other supplied excerpt supports the specific warning about bridges over fast water.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "89a19ac22bdf24b5",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Omits snapping and popping sounds as electrical danger signs requiring immediate departure, explicitly listed by FEMA and NWS. Medium, step 5, EN/RU: Evidence gap. Ready.gov is inaccessible, and the other supplied excerpts do not explicitly cover touching wet appliances.",
+          "resolution": "FEMA and NWS distinguish dry evacuation to higher ground, the highest safe floor when trapped and a roof as a last resort. LFB and CDC cover electrical and hygiene precautions. Retrieval must not delay escape. FEMA CERT FL-6 covers bridges over fast water."
         }
       ]
     }

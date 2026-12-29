@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "black-ice",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "snowflake",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "ice": {
+      "title": "Ice Storms",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-ice-frost",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "metice": {
+      "title": "Tips for staying safe in ice",
+      "publisher": "UK Met Office",
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/stay-safe-in-ice",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Ice on paths and roads",
+    "ru": "Гололёд на улице и дороге"
+  },
+  "scope": {
+    "en": "For pedestrians and drivers on slippery surfaces.",
+    "ru": "Для пешеходов и водителей на скользкой дороге."
+  },
+  "terms": {
+    "en": "black ice icy road slippery pavement pedestrian slipping",
+    "ru": "гололёд гололед гололедица скользко тротуар дорога чёрный лёд"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Avoid driving on ice if you can. On foot, wear shoes with a good grip. Do not rush. Choose treated paths.",
+        "ru": "По возможности отложите поездку по льду. Пешком идите без спешки в обуви с нескользкой подошвой. Выбирайте обработанные тротуары."
+      },
+      "support": [
+        {
+          "source": "metice",
+          "passage": "Driving and walking on ice"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An apparently wet road may hide clear ice. Bridges freeze early. Be especially careful in the morning and when temperatures fall below freezing after rain or a thaw.",
+        "ru": "На вид мокрая дорога может быть покрыта прозрачным льдом. Мосты замерзают раньше. Будьте особенно осторожны утром и при заморозках после дождя или оттепели."
+      },
+      "support": [
+        {
+          "source": "ice",
+          "passage": "Black Ice and bridges"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If driving is essential, slow down. Look well ahead. Accelerate, steer and brake smoothly.",
+        "ru": "Если ехать необходимо, снизьте скорость. Смотрите далеко вперёд. Плавно разгоняйтесь, поворачивайте и тормозите."
+      },
+      "support": [
+        {
+          "source": "metice",
+          "passage": "How to drive safely on ice"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check on older neighbours or relatives who may have difficulty leaving home on ice.",
+        "ru": "Свяжитесь с пожилыми соседями и близкими, которым трудно выйти из дома в гололёд."
+      },
+      "support": [
+        {
+          "source": "metice",
+          "passage": "Look out for elderly relatives or neighbours"
+        }
+      ]
+    }
+  ]
+}

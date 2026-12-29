@@ -1,5 +1,5 @@
 {
-  "content": "dacecc2a08b6df21",
+  "content": "047ab5bfd667b700",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -436,6 +436,71 @@
         {
           "text": "Step 8, both, 6 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "67513b7e36bc63c1",
+      "findings": [
+        {
+          "text": "High | Step 1 | EN/RU | Omits choosing the lowest safe level for hurricane shelter and avoiding skylights. High | Step 1 | EN/RU | Shelter advice omits immediate evacuation when floodwater rises, even without an evacuation order. Medium | Step 1 | EN/RU | Missing evidence: the cited Ready.gov hurricane source was not supplied. High | Step 4 | EN/RU | Stopping instructions omit tornado precautions when shelter is unreachable, including getting low and protecting the head. High | Step 6 | EN/RU | Omits calling emergency services when trapped by moving floodwater. Medium | Step 6 | EN/RU | Missing evidence: the supplied flood source supports reaching high ground but does not establish the closed-attic restriction. Medium | Step 8 | EN/RU | Missing evidence: the cited Ready.gov passage supporting the wet electrical equipment warning was not supplied. Medium | Step 8 | EN/RU | Missing evidence: the referenced generator safety card was not supplied, preventing verification of its carbon monoxide precautions.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8347e227a45bbd62",
+      "findings": [
+        {
+          "text": "High, step 4, EN/RU: Tornado fallback depends on a potentially unavailable card. Omits getting low and covering the head when shelter is unreachable. High, step 5, EN/RU: Omits staying inside a vehicle touching a fallen wire unless immediate danger requires escape. The linked card may be unavailable. High, step 6, EN/RU: Applies building-specific flood instructions universally. FEMA advises staying inside vehicles trapped in swift water unless water rises inside. High, step 8, EN/RU: Generator safety depends on a potentially unavailable card. Omits outdoor-only operation at least 20 feet from windows, doors and vents.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b80edeb15b5c3f62",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Urgency is marked soon despite NWS instructions to shelter immediately during high wind or severe thunderstorm warnings. High, step 1, EN/RU: Waiting for rising water before seeking higher ground overlooks flood-prone locations where evacuation is necessary before water rises. Medium, step 4, EN/RU: Evidence gap. The supplied tornado source is another guide, not the cited NWS publication. Vehicle advice cannot be independently verified. High, step 5, EN/RU: Omits the 10-metre clearance and instructions to remain inside a vehicle touching a power line. The linked card may be unavailable. High, step 6, EN/RU: Omits FEMA's last resort when rising water threatens the highest floor. Reach the roof only if necessary and signal for help. Medium, step 8, EN/RU: Evidence gap. The cited CDC excerpt lacks the claimed passage about touching electrical equipment while standing in water. High, step 8, EN/RU: Generator safety depends entirely on an optional card. Include outdoor use only, at least 20 feet from windows, doors and vents.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "968a5b864c578a9f",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: “Otherwise” can direct people under evacuation orders to shelter indoors when water is not rising. Shelter only without evacuation orders. High, step 5, EN/RU: The fire exception omits jumping clear without simultaneous vehicle-ground contact, landing feet together and shuffling at least 10 metres away. Medium, step 5, EN/RU: Safe driving clearance is unspecified. BC Hydro requires driving approximately 10 metres from the electrical source before stopping. High, step 8, EN/RU: Generator safety depends entirely on an optional card. State outdoor use only, at least 20 feet from windows, doors and vents.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c8a43326a810071",
+      "findings": [
+        {
+          "text": "High, step 5, EN/RU: Restricts vehicle precautions to visible wire contact. BC Hydro also treats vehicles involved in power-pole collisions as energized. High, step 5, RU: «Машин под ними» means vehicles beneath wires, excluding vehicles touching wires from the side. High, step 5, EN/RU: Emergency exit instructions omit removing loose clothing and preventing clothing from simultaneously touching the vehicle and ground. High, step 5, EN/RU: Shuffling instructions omit keeping both feet on the ground throughout the escape. Medium, step 8, EN/RU: Generator placement omits protection from rain and snow. CDC requires a dry outdoor location.",
+          "resolution": "NWS and FEMA put evacuation and flooding ahead of indoor wind shelter and exclude tornadoes from the vehicle fallback. BC Hydro supplies clearance, staying inside, and emergency exit without simultaneous contact. CDC requires dry outdoor generator placement away from openings."
         }
       ]
     }

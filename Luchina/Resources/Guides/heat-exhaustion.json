@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "heat-exhaustion",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "thermometer.sun.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "rest": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nhsheat",
+      "quote": "still being unwell after 30 minutes of resting in a cool place"
+    },
+    "prolonged": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "nwsheatill",
+      "quote": "symptoms worsen or last longer than 1 hour"
+    }
+  },
+  "title": {
+    "en": "Heat exhaustion",
+    "ru": "Тепловое истощение"
+  },
+  "scope": {
+    "en": "For weakness, thirst, headache, dizziness, heavy sweating or cramps after heat or exertion.",
+    "ru": "При слабости, жажде, головной боли, головокружении, сильном потоотделении или спазмах после жары или нагрузки."
+  },
+  "terms": {
+    "en": "heat exhaustion sweating dizzy thirsty overheated cramps",
+    "ru": "тепловое истощение перегрелся пот слабость жажда судороги от жары"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop activity and start cooling now. Call emergency services for suspected heatstroke, confusion, slurred speech, poor coordination, seizures, fainting, fast or difficult breathing, rapid pulse, very high temperature or hot skin. Give nothing to drink for suspected heatstroke. If unresponsive and not breathing normally, start CPR immediately. Get medical help now for vomiting, worsening or symptoms lasting over {prolonged} hour. See the card “Heatstroke”.",
+        "ru": "Прекратите нагрузку и сразу начните охлаждение. При подозрении на тепловой удар, спутанности сознания, невнятной речи, нарушении координации, судорогах, обмороке, частом или затруднённом дыхании, учащённом пульсе, очень высокой температуре или горячей коже вызовите экстренную помощь. При подозрении на тепловой удар не давайте пить. Нет реакции и нормального дыхания? Сразу начните СЛР. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. См. карточку «Тепловой удар»."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Symptoms of heatstroke and immediate action"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For heat exhaustion alone, rest in a cool place. Remove excess clothing. Wet the skin with cool water. Stay with the person. If still unwell after {rest} minutes of rest, cooling and fluids, call emergency services. Count from the start of cooling. Start the timer only if cooling starts now. Never wait if worse. If symptoms have lasted over {prolonged} hour, get medical help immediately.",
+        "ru": "Только при тепловом истощении без опасных признаков отдыхайте в прохладе. Снимите лишнюю одежду. Смачивайте кожу прохладной водой. Оставайтесь рядом. Если через {rest} минут отдыха, охлаждения и питья всё ещё плохо, звоните в экстренную службу. Считайте от начала охлаждения. Запускайте таймер, только если начинаете охлаждение сейчас. При ухудшении не ждите. Если симптомы длятся более {prolonged} часа, срочно обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat exhaustion, first aid"
+        }
+      ],
+      "timer": "rest"
+    },
+    {
+      "text": {
+        "en": "Only for heat exhaustion, if fully alert, able to swallow and not vomiting, take small sips of water. If heatstroke is possible, give nothing to drink and call emergency services now. For heat cramps with nausea, do not drink. Seek urgent help if care is difficult.",
+        "ru": "Только при тепловом истощении, если человек в полном сознании, может глотать и его не рвёт, давайте воду маленькими глотками. При подозрении на тепловой удар не давайте пить и срочно звоните в экстренную службу. Если при мышечных спазмах от жары есть тошнота, не пейте. Если трудно оказать помощь, срочно обратитесь к медикам."
+      },
+      "support": [
+        {
+          "source": "nwsheatill",
+          "passage": "Heat exhaustion and heat stroke first aid"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Cooling and fluids"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat cramps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call emergency services now for suspected heatstroke. Seek immediate medical help for vomiting or worsening. Do not wait for a timer. For heat exhaustion alone, call if still unwell after {rest} minutes of rest, cooling and fluids. Count from the start of cooling.",
+        "ru": "При возможном тепловом ударе вызовите экстренную помощь. При рвоте или ухудшении срочно обратитесь за медицинской помощью. Не ждите таймера. Только при тепловом истощении без этих признаков звоните, если через {rest} минут отдыха, охлаждения и питья всё ещё плохо. Считайте от начала охлаждения."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat exhaustion, when to seek help"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sun.max.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
     "whoheat": {
       "title": "Heat and health",
@@ -43,15 +43,54 @@
       "published": "2026-07-20",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "clean": {
+      "title": "Create a Clean Room to Protect Indoor Air Quality During a Wildfire",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "petheat": {
+      "title": "Heat Preparedness",
+      "publisher": "US National Weather Service, La Crosse",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain",
+      "url": "https://www.weather.gov/arx/heat"
     }
   },
   "values": {
-    "fan": {
-      "amount": 35,
-      "unit": "celsius",
-      "source": "nhshot",
-      "quote": "Electric fans can help if the temperature is below 35 degrees"
-    },
     "low": {
       "amount": 2,
       "unit": "hour",
@@ -63,6 +102,18 @@
       "unit": "hour",
       "source": "whoheat",
       "quote": "Spend 2–3 hours during the day in a cool place"
+    },
+    "rest": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nhsheat",
+      "quote": "still being unwell after 30 minutes of resting in a cool place"
+    },
+    "prolonged": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "nwsheatill",
+      "quote": "symptoms worsen or last longer than 1 hour"
     }
   },
   "title": {
@@ -89,27 +140,35 @@
           "passage": "Protect infants and children"
         },
         {
-          "source": "heatready",
-          "passage": "During Extreme Heat"
+          "source": "petheat",
+          "passage": "Vehicles and shade and water for animals"
         }
       ]
     },
     {
       "text": {
-        "en": "If somebody becomes ill in the heat, use the card “Heatstroke and heat exhaustion”.",
-        "ru": "Если кому-то стало плохо на жаре, действуйте по карточке «Тепловой удар и перегрев»."
+        "en": "Confusion, slurred speech, poor coordination, seizure, collapse, shortness of breath, rapid breathing or pulse, very high temperature or hot skin? Call emergency services. If unresponsive and not breathing normally, start CPR. Otherwise cool immediately. Give nothing to drink for suspected heatstroke. See the card “Heatstroke”.",
+        "ru": "Спутанность сознания, невнятная речь, нарушение координации, судороги, обморок, одышка, частое дыхание или сердцебиение, очень высокая температура или горячая кожа? Звоните в экстренную службу. Нет реакции и нормального дыхания? Сразу начните СЛР. Иначе сразу охлаждайте. При подозрении на тепловой удар не давайте пить. См. карточку «Тепловой удар»."
       },
       "support": [
         {
-          "source": "nhshot",
-          "passage": "Watch out for signs of heat-related illness"
+          "source": "nhsheat",
+          "passage": "Signs and immediate action"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke and heat exhaustion"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
         }
       ]
     },
     {
       "text": {
-        "en": "Drink water often. Avoid alcohol.",
-        "ru": "Часто пейте воду. Не пейте алкоголь."
+        "en": "To prevent overheating, drink water regularly. Avoid alcohol. Do not give a drink to someone with suspected heatstroke.",
+        "ru": "Для профилактики перегрева регулярно пейте воду. Избегайте алкоголя. Если у человека возможен тепловой удар, не давайте ему пить."
       },
       "support": [
         {
@@ -117,8 +176,8 @@
           "passage": "Keep your body cool and hydrated"
         },
         {
-          "source": "nhshot",
-          "passage": "Tips for coping in hot weather"
+          "source": "nwsheatill",
+          "passage": "Heat stroke"
         }
       ]
     },
@@ -140,8 +199,8 @@
     },
     {
       "text": {
-        "en": "While it is hotter outside than inside, close the windows and curtains. When it is cooler outside, for example at night, open the windows.",
-        "ru": "Пока на улице жарче, чем дома, держите окна и шторы закрытыми. Когда на улице прохладнее, например ночью, открывайте окна."
+        "en": "Close windows and curtains while it is hotter outdoors. Open windows only when it is cooler outside and the air is clean. For wildfire smoke use the card “Extreme heat and wildfire smoke”. If the room gets too hot, seek cooler, cleaner air elsewhere.",
+        "ru": "Если на улице жарче, закройте окна и шторы. Открывайте окна, только когда снаружи прохладнее и воздух чистый. При дыме от природных пожаров откройте карточку «Жара и дым одновременно». Если в комнате слишком жарко, найдите место с более прохладным и чистым воздухом."
       },
       "support": [
         {
@@ -149,51 +208,47 @@
           "passage": "Keep your home cool"
         },
         {
-          "source": "nhshot",
-          "passage": "Tips for coping in hot weather"
+          "source": "clean",
+          "passage": "When to use a clean room"
+        },
+        {
+          "source": "clean",
+          "passage": "When to find another shelter"
         }
       ]
     },
     {
       "text": {
-        "en": "Turn off lights and appliances that give heat. Use the oven less.",
-        "ru": "Выключите свет и приборы, которые греются. Реже включайте духовку."
+        "en": "Turn off unnecessary lights and appliances that give off heat.",
+        "ru": "Выключите ненужное освещение и приборы, которые выделяют тепло."
       },
       "support": [
         {
           "source": "whoheat",
           "passage": "Keep your home cool"
-        },
-        {
-          "source": "heatready",
-          "passage": "During Extreme Heat"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not use a fan if the room is at {fan} °C or hotter: it can heat the body.",
-        "ru": "Не включайте вентилятор, если в комнате {fan} °C или жарче: он может усилить перегрев."
+        "en": "A fan alone cannot protect you and can increase overheating in very hot air. Wet your skin and move somewhere cooler.",
+        "ru": "Вентилятор сам по себе не защитит от жары, а при очень горячем воздухе может усилить перегрев. Смочите кожу и перейдите в более прохладное место."
       },
       "support": [
         {
-          "source": "nhshot",
-          "passage": "Tips for coping in hot weather"
-        },
-        {
           "source": "whoheat",
-          "passage": "Keep your home cool"
+          "passage": "Keep your home cool, keep your body cool"
         },
         {
           "source": "cdcheatabout",
-          "passage": "Stay Cool"
+          "passage": "Stay cool"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot cool the home, spend {low}–{high} hours a day in a cool place, for example a library or a shopping centre.",
-        "ru": "Если дома не удаётся охладиться, проводите {low}–{high} часа в день в прохладном месте, например в библиотеке или торговом центре."
+        "en": "Spend {low}–{high} hours during the day in a cool place.",
+        "ru": "Днём проведите {low}–{high} часа в прохладном месте."
       },
       "support": [
         {
@@ -224,8 +279,8 @@
     },
     {
       "text": {
-        "en": "Do not cover a pram with a dry cloth: it gets hotter inside. Use a thin wet cloth and wet it again when it dries. Dress a child in light, loose clothes.",
-        "ru": "Не накрывайте детскую коляску сухой тканью: внутри станет ещё жарче. Возьмите тонкую влажную ткань и смачивайте её снова, когда высохнет. Одевайте ребёнка в лёгкую свободную одежду."
+        "en": "Never cover a pram with dry fabric. It traps heat. If using a thin damp cloth, keep it wet. Dress children in light, loose clothing that covers the skin.",
+        "ru": "Не накрывайте коляску сухой тканью. Под ней становится жарче. Если используете тонкую влажную ткань, не давайте ей высохнуть. Оденьте ребёнка в лёгкую свободную одежду, закрывающую кожу."
       },
       "support": [
         {
@@ -277,8 +332,28 @@
       },
       "support": [
         {
-          "source": "heatready",
-          "passage": "During Extreme Heat"
+          "source": "petheat",
+          "passage": "Vehicles and shade and water for animals"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Weak or thirsty without emergency signs? Rest in a cool place. Wet the skin. Sip water only if fully alert, able to swallow and not vomiting. Avoid drinking with cramps and nausea. Seek immediate medical help for vomiting, worsening or symptoms over {prolonged} hour. Call emergency services if still unwell after {rest} minutes of cooling, rest and fluids. See the card “Heat exhaustion”.",
+        "ru": "Слабость или жажда без опасных признаков? Отдыхайте в прохладе. Смачивайте кожу. Пейте воду маленькими глотками только в полном сознании, если можете глотать и нет рвоты. При спазмах с тошнотой не пейте. При рвоте, ухудшении или симптомах дольше {prolonged} часа срочно обратитесь за медицинской помощью. Если через {rest} минут охлаждения, отдыха и питья всё ещё плохо, вызовите экстренную помощь. См. карточку «Тепловое истощение»."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required and cooling"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat exhaustion"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat cramps and heat exhaustion"
         }
       ]
     }

@@ -173,7 +173,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// No guide is about these accidents, so the call is first and not a guide about another subject.
-    @Test(arguments: ["My wife is giving birth", "Our house is flooding"])
+    @Test(arguments: ["My wife is giving birth", "My wife is in labor"])
     func theCallIsFirstWithoutAGuide(_ question: String) async throws {
         // Not each region has a guide for the call. Then the screen has only the numbers or the text that none is verified.
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
@@ -264,10 +264,25 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first
         #expect(other?.guide.id == id && other?.isDanger == false, "\(plain.text)")
     }
-    /// The app has no guide for a tornado, and the guide for strong wind is wrong there.
-    @Test(arguments: ["en", "ru"]) func aTornadoHasNoAnswer(_ language: String) async throws {
+    @Test(arguments: ["GE", "US"]) func aFloodedHomeIsNotAStormSurge(_ region: String) async throws {
+        let app = AppLocale(language: .english, region: region)
+        let question = "Our house is flooding"
+        let full = try await ask(question, app, books: [], library: everyGuide)
+        #expect(full.isUrgent && full.urgent?.id == "flood-at-home")
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let limited = try await ask(question, app, books: [], library: hidden)
+        #expect(limited.isUrgent && limited.urgent?.id == (region == "GE" ? SearchTerms.call : nil))
+        #expect(limited.danger.isEmpty)
+    }
+
+    @Test(arguments: ["en", "ru"]) func aTornadoNeverRoutesToOrdinaryWind(_ language: String) async throws {
         let question = language == "en" ? "What should I do if a tornado is coming?" : "Что делать, если идёт торнадо?"
-        #expect(try await !ask(question, language == "en" ? english : russian, books: [book(language)], library: everyGuide).isEnough)
+        let app = AppLocale(language: language == "en" ? .english : .russian, region: "GE")
+        let full = try await ask(question, app, books: [book(language)], library: everyGuide)
+        #expect(full.isUrgent && full.urgent?.id == "tornado" && full.evidence.isEmpty)
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let limited = try await ask(question, app, books: [], library: hidden)
+        #expect(limited.isUrgent && limited.urgent?.id == "emergency-call" && limited.danger.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
     @Test(arguments: AppLanguage.allCases) func anEmergencyIsUrgentInEachLanguage(_ language: AppLanguage) throws {

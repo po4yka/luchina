@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "after-storm",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "Natural Disasters",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    },
+    "hurricaneafter": {
+      "title": "After a Hurricane",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-after",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwswindafter": {
+      "title": "After a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-after",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cdcstranded",
+      "quote": "at least 20 feet from any window, door, or vent"
+    }
+  },
+  "title": {
+    "en": "After a severe storm",
+    "ru": "Безопасность после сильного шторма"
+  },
+  "scope": {
+    "en": "For a damaged neighbourhood or the return home after evacuation.",
+    "ru": "Если район пострадал от шторма или вы возвращаетесь после эвакуации."
+  },
+  "terms": {
+    "en": "storm damage return safe home debris fallen trees wires",
+    "ru": "после шторма ураган закончился возвращение дом обломки деревья провода"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Wait for official permission to return. Keep away from fallen wires, trees, loose debris, floodwater and unstable walls. Avoid damaged roads, bridges and pavements.",
+        "ru": "Возвращайтесь только с разрешения властей. Обходите упавшие провода, деревья, обломки, затопленные участки и неустойчивые стены. Избегайте повреждённых дорог, мостов и тротуаров."
+      },
+      "support": [
+        {
+          "source": "hurricaneafter",
+          "passage": "Returning home and fallen objects"
+        },
+        {
+          "source": "nwswindafter",
+          "passage": "Downed power lines and debris"
+        },
+        {
+          "source": "hurricaneafter",
+          "passage": "Road hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the building from a safe distance. Stay out if you smell gas, see damage, know there has been a fire, or water still surrounds it. Report danger from a safe place. Wait for clearance to enter any building. Stay clear of loose or damaged power lines, even overhead.",
+        "ru": "Осмотрите здание с безопасного расстояния. Не входите, если пахнет газом, видны повреждения, известно о пожаре или вокруг ещё стоит вода. Сообщите об опасности из безопасного места. Дождитесь разрешения войти в здание. Держитесь подальше от провисших и повреждённых проводов, даже если они не касаются земли."
+      },
+      "support": [
+        {
+          "source": "hurricaneafter",
+          "passage": "Check for leaks and structural damage"
+        },
+        {
+          "source": "ge",
+          "passage": "Hurricane, damaged buildings"
+        },
+        {
+          "source": "hurricaneafter",
+          "passage": "Returning home"
+        },
+        {
+          "source": "nwswindafter",
+          "passage": "Damaged power lines"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a battery torch, not candles. Switch the torch on outside, away from any possible gas leak. Never enter a building that smells of gas.",
+        "ru": "Пользуйтесь фонариком на батарейках вместо свечей. Включите его заранее на улице вдали от возможной утечки газа. Не входите туда, где пахнет газом."
+      },
+      "support": [
+        {
+          "source": "hurricaneafter",
+          "passage": "Battery-powered flashlights"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never run a generator inside a home or garage. Keep clear of wet electrical equipment.",
+        "ru": "Никогда не запускайте генератор в доме или гараже. Не приближайтесь к мокрому электрооборудованию."
+      },
+      "support": [
+        {
+          "source": "hurricaneafter",
+          "passage": "Carbon monoxide"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Use generators safely"
+        },
+        {
+          "source": "ge",
+          "passage": "After flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before using a generator, install a battery-powered carbon monoxide alarm in the hall outside sleeping areas. If it sounds, get everyone out into fresh air immediately. Do not look for the source. Call emergency services from outside. Do not return until professionals say it is safe.",
+        "ru": "До запуска генератора установите датчик угарного газа на батарейках в коридоре рядом со спальнями. При сигнале сразу выведите всех на свежий воздух. Не ищите источник газа. Снаружи вызовите экстренную помощь. Не возвращайтесь, пока специалисты не подтвердят, что это безопасно."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Carbon monoxide prevention"
+        },
+        {
+          "source": "cohome",
+          "passage": "Where to install a carbon monoxide alarm"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a generator only outdoors, at least {away} metres from buildings and at least {away-feet} feet from every window, door or vent. Point exhaust away from them. Close nearby and downwind doors and windows. Keep people and pets away. Protect against rain and snow. Never run wet equipment. Before use, make sure the unit shuts off automatically at high carbon monoxide levels.",
+        "ru": "Генератор используйте только на улице, минимум в {away} м от зданий и минимум в {away-feet} футах от всех окон, дверей и вентиляционных отверстий. Направьте выхлоп от них. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Защитите от дождя и снега. Не включайте мокрое оборудование. Перед запуском убедитесь, что при высокой концентрации угарного газа генератор отключается автоматически."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Portable generators"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Protect yourself from carbon monoxide poisoning"
+        }
+      ]
+    }
+  ]
+}

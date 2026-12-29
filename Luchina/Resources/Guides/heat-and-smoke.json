@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "id": "heat-and-smoke",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "smoke.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "clean": {
+      "title": "Create a Clean Room to Protect Indoor Air Quality During a Wildfire",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "whoheat": {
+      "title": "Heat and health",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
+      "region": "001",
+      "published": "2026-07-31",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Extreme heat and wildfire smoke",
+    "ru": "Жара и дым одновременно"
+  },
+  "scope": {
+    "en": "When it is hot indoors and there is wildfire smoke outside.",
+    "ru": "Когда дома жарко, а на улице дым от природного пожара."
+  },
+  "terms": {
+    "en": "heat smoke air quality cool room air conditioner window",
+    "ru": "жара дым смог гарь духота проветрить кондиционер открыть окна"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Follow evacuation orders immediately. If it is safe to stay, close windows and doors against smoke. Leave for a cooler place with cleaner air if you cannot keep cool. Keep exits clear.",
+        "ru": "При приказе об эвакуации уходите сразу. Если оставаться безопасно, закройте окна и двери от дыма. Если охладиться не удаётся, перейдите в прохладное место с более чистым воздухом. Не загромождайте выходы."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "When to create a clean room and when to seek shelter elsewhere"
+        },
+        {
+          "source": "clean",
+          "passage": "Keep smoke out of the room"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use recirculation. Close outside-air intakes on central and window air conditioners. Limit exhaust fans, cooker hoods and single-hose portable air conditioners. They can draw smoke inside. Run a correctly sized air cleaner without ozone continuously. Do not smoke, fry food or burn candles.",
+        "ru": "Включите рециркуляцию. Закройте забор уличного воздуха у центральных и оконных кондиционеров. Ограничьте работу вытяжных вентиляторов, кухонных вытяжек и мобильных кондиционеров с одним шлангом. Они могут затянуть дым. Постоянно используйте подходящий по площади очиститель без выделения озона. Не курите, не жарьте еду и не зажигайте свечи."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Stay cool and filter the air"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Prevent overheating with water and rest. For suspected heatstroke, confusion, slurred speech, poor coordination, seizures, rapid pulse, fast or difficult breathing, collapse, very high temperature or hot skin, call emergency services. If unresponsive and not breathing normally, start CPR. If CPR is not needed and heatstroke is suspected, cool immediately with water. Give nothing to drink for suspected heatstroke.",
+        "ru": "Для профилактики перегрева пейте воду и отдыхайте. При подозрении на тепловой удар, спутанности сознания, невнятной речи, нарушении координации, судорогах, частом сердцебиении, учащённом дыхании, одышке, обмороке, очень высокой температуре или горячей коже звоните в экстренную службу. Если нет реакции и нормального дыхания, начните СЛР. Если СЛР не нужна и возможен тепловой удар, сразу охлаждайте водой. При подозрении на тепловой удар не давайте пить."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Stay hydrated"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat stroke"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If power fails or too much smoke enters, seek a safe place with cooling and filtration. Air out only when the outdoor air is cleaner and cooler. Close windows if smoke returns.",
+        "ru": "При отключении электричества или сильном задымлении ищите безопасное место с охлаждением и фильтрацией воздуха. Проветривайте, только когда снаружи чище и прохладнее. Если дым вернётся, закройте окна."
+      },
+      "support": [
+        {
+          "source": "clean",
+          "passage": "Seek shelter elsewhere and air out the room"
+        },
+        {
+          "source": "whoheat",
+          "passage": "Keep your home cool"
+        }
+      ]
+    }
+  ]
+}
