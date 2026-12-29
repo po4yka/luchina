@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -20,18 +19,13 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let knee = V3(hip.x + side * 0.226, 0.139, -0.576)
             kneelingLeg(hip + [side * 0.143, 0, 0], knee, floor: 0)
-            let shoulder = hip + lean.act([0.29 * side, 0.622, 0])
             let wrist = knee + V3(0.049 * side, 0.172, -0.139)
-            let delta = wrist - shoulder
-            let axis = simd_normalize(delta)
-            let outside = V3(side, 0, -1)
-            let bend = simd_normalize(outside - axis * simd_dot(outside, axis))
-            let along = (0.415 * 0.415 - 0.37 * 0.37 + simd_length_squared(delta)) / (2 * simd_length(delta))
-            let elbow = shoulder + axis * along + bend * sqrt(max(0, 0.415 * 0.415 - along * along))
-            limb(shoulder, elbow, width: 0.2, overlap: 0.149, profile: .sleeve, tint: .blue)
-            limb(elbow, wrist, width: 0.142, overlap: 0.063, profile: .forearm, tint: .skin)
+            let shoulder = reachingShoulder(hip + lean.act([AdultFigure.shoulder * side, 0.622, 0]), wrist)
+            let elbow = recoveryElbow(shoulder, wrist, [side, 0, -1])
+            limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.149, profile: .sleeve, tint: .blue)
+            limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.063, profile: .forearm, tint: .skin)
             ball(shoulder, V3(repeating: 0.184), .blue)
-            ball(elbow, V3(repeating: 0.147), .skin)
+            ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
             fingers(wrist: wrist, forward: [0, -0.24254, 0.97014], palm: [0, -0.97014, -0.24254], side: side, flex: 0.17)
         }
         // A question from the helper. The static model does not signal a diagnosis.
@@ -67,7 +61,7 @@ extension SceneDrawing {
             helper.rotated(turn) { hands in
                 hands.heelPair(surface: 0.517 - drop, lowerGap: 0.19 * (1 - first), upperGap: 0.201 * (1 - other),
                                link: phase(t, 0.78, 0.99)) { side in
-                    turn.act(hip + lean.act([-0.29 * side, 0.685, 0]))
+                    turn.act(hip + lean.act([-AdultFigure.shoulder * side, 0.685, 0]))
                 }
             }
             helper.kneelingTorso(hip, lean, look: look, stature: 1.07, onePieceFace: true)
@@ -103,7 +97,7 @@ private extension SceneDrawing {
         let chest = point(0.38), head = point(0.926)
         face(at: head, look: look, tiedHair: true, onePiece: onePieceFace)
         rod(chest, head, radius: 0.086, .skin)
-        turned(chest, [0.628, 0.756 * stature, 0.403], .jacket, .blue, rotation: lean)
+        turned(chest, [AdultFigure.jacket, 0.756 * stature, 0.403], .jacket, .blue, rotation: lean)
         turned(point(0.728), [0.284, 0.083, 0.259], .knuckle, .fabric, rotation: lean)
         ball(hip, [0.498, 0.28, 0.388], .graphite)
     }
@@ -160,11 +154,11 @@ private extension SceneDrawing {
                           surface + lowerGap + 0.039 + (upper ? 0.078 + upperGap : 0), 0)
             let wrist = base + V3(0.046 * side, 0.062, upper ? -0.018 : 0.035)
             let above = wrist + V3(0.088 * side, 0.374, 0)
-            let shoulder = shoulders?(side) ?? above + V3(0.104 * side, 0.401, 0)
+            let shoulder = shoulders.map { reachingShoulder($0(side), wrist) } ?? above + V3(0.09 * side, 0.348, 0)
             let elbow = !hasBody ? above : recoveryElbow(shoulder, wrist, [side, 0, 0.6])
-            limb(elbow, wrist, width: 0.145, overlap: 0.047, profile: .forearm, tint: .skin)
-            limb(shoulder, elbow, width: 0.194, overlap: 0.129, profile: .sleeve, tint: .blue)
-            ball(elbow, V3(repeating: 0.148), .skin)
+            limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.047, profile: .forearm, tint: .skin)
+            limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.129, profile: .sleeve, tint: .blue)
+            ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
             rod(elbow + aidUp * 0.044, elbow + aidUp * 0.075, radius: 0.081, .fabric)
             ball(wrist, [0.099, 0.128, 0.109], .skin)
             ball(base, [0.145, 0.078, 0.114], .skin)
@@ -195,4 +189,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 @testable import Luchina
@@ -21,7 +20,7 @@ import Testing
     }
 
     @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInBothLanguages() throws {
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let available = Set(VisualScene.studies(in: library))
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         struct Source: Decodable { let guide: String }
@@ -327,4 +326,3 @@ import Testing
         }
     }
 }
-#endif
