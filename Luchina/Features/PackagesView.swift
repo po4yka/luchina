@@ -7,6 +7,7 @@ struct PackagesView: View {
     var store = PackageStore.shared
     @State private var removal: Removal?
     @State private var path: NWPath?
+    @State private var query = ""
 
     private struct Removal: Identifiable {
         let id: String
@@ -42,9 +43,10 @@ struct PackagesView: View {
                     }
                 }
             }
-            if !store.installed.isEmpty || !store.unreadable.isEmpty {
+            let installed = store.installed.values.map(\.manifest).filter { $0.matches(query, app) }
+            if !installed.isEmpty || !store.unreadable.isEmpty {
                 Section(app.text("Installed", table: "Packages")) {
-                    ForEach(sorted(store.installed.values.map(\.manifest))) { manifest in
+                    ForEach(sorted(installed)) { manifest in
                         link(manifest, detail: app.text("Installed. Works offline.", table: "Packages"), symbol: "checkmark.circle.fill", color: .green)
                             .swipeActions { removeButton(manifest.id, manifest.title(app)) }
                     }
@@ -60,6 +62,7 @@ struct PackagesView: View {
         .navigationTitle(app.text("Offline packages", table: "Packages"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .searchable(text: $query, prompt: app.text("Country or package", table: "Packages"))
         .confirmationDialog(removal.map { app.text("Remove \($0.name)?", table: "Packages") } ?? "", isPresented: Binding(get: { removal != nil }, set: { if !$0 { removal = nil } }),
                             titleVisibility: .visible, presenting: removal) { item in
             Button(app.text("Remove"), role: .destructive) {
@@ -88,18 +91,23 @@ struct PackagesView: View {
             case .none, .done:
                 EmptyView()
             }
-            let available = store.available
-            ForEach(sorted(available)) { manifest in
-                link(manifest, detail: store.installed[manifest.id] == nil ? app.text("Available", table: "Packages") : app.text("Update available", table: "Packages"), symbol: "arrow.down.circle", color: .blue)
-            }
-            if store.check == .done, available.isEmpty {
+            if store.check == .done, store.available.isEmpty {
                 Text(app.text("There are no new packages.", table: "Packages")).foregroundStyle(.secondary)
+            } else if !query.isEmpty, groups.isEmpty {
+                Text(app.text("No results")).foregroundStyle(.secondary)
             }
             if store.refused > 0 {
                 Text(app.text("Refused because the signature or the content is not correct — \(store.refused)", table: "Packages")).foregroundStyle(.secondary)
             }
             if store.needNewerApp > 0 {
                 Text(app.text("Need a newer version of the app — \(store.needNewerApp)", table: "Packages")).foregroundStyle(.secondary)
+            }
+        }
+        ForEach(groups) { group in
+            Section(group.title(app)) {
+                ForEach(sorted(group.manifests)) { manifest in
+                    link(manifest, detail: store.installed[manifest.id] == nil ? app.text("Available", table: "Packages") : app.text("Update available", table: "Packages"), symbol: "arrow.down.circle", color: .blue)
+                }
             }
         }
         Section {
@@ -110,6 +118,8 @@ struct PackagesView: View {
             Text(app.text("When this is off, downloads use only Wi-Fi. They continue after you leave the app. The server can see your IP address and the selected package.", table: "Packages"))
         }
     }
+
+    private var groups: [PackageGroup] { PackageGroup.all(store.available.filter { $0.matches(query, app) }, app) }
 
     private func sorted(_ manifests: [PackageManifest]) -> [PackageManifest] {
         manifests.sorted { $0.title(app).localizedStandardCompare($1.title(app)) == .orderedAscending }
@@ -263,6 +273,32 @@ private struct PackageDetail: View {
 
 extension PackageManifest: Identifiable {
     func title(_ app: AppLocale) -> String { name[app.language.rawValue] ?? name["en"] ?? id }
+}
+
+extension PackageManifest {
+    func matches(_ query: String, _ app: AppLocale) -> Bool {
+        let query = query.trimmingCharacters(in: .whitespaces)
+        return query.isEmpty || ([title(app)] + (regions ?? []).map(app.regionName)).contains { $0.localizedStandardContains(query) }
+    }
+}
+
+/// The packages of the same countries. The map and the images of a country belong together.
+struct PackageGroup: Identifiable {
+    let regions: [String]
+    let manifests: [PackageManifest]
+
+    var id: String { regions.joined(separator: "+") }
+
+    func title(_ app: AppLocale) -> String {
+        regions.isEmpty ? app.text("For all countries", table: "Packages") : regions.map(app.regionName).joined(separator: ", ")
+    }
+
+    /// The country of the user is first, then the packages for all countries, and then the other countries by name.
+    static func all(_ manifests: [PackageManifest], _ app: AppLocale) -> [Self] {
+        func rank(_ group: Self) -> Int { group.regions.contains(app.region) ? 0 : group.regions.isEmpty ? 1 : 2 }
+        return Dictionary(grouping: manifests) { ($0.regions ?? []).sorted() }.map { Self(regions: $0, manifests: $1) }
+            .sorted { rank($0) == rank($1) ? $0.title(app).localizedStandardCompare($1.title(app)) == .orderedAscending : rank($0) < rank($1) }
+    }
 }
 
 extension AppLocale {
