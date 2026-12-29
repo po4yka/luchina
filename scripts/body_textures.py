@@ -13,7 +13,7 @@ SKIN, CLOTH = 1024, 1024
 # Open skin is darker than white, so that nails can be paler than it. SceneBody.openSkin in the app has the same values.
 OPEN = np.array([0.97, 0.90, 0.86])
 # The tints of the app for skin and hair. Brows and the short crop use their ratio, so they keep the color of the hair.
-TINTS = {"skin": 0xF4C9B0, "helperSkin": 0xE3AE8A, "grayHair": 0xA4A2A0, "chestnut": 0x7A5238, "darkHair": 0x4A352B}
+TINTS = {"skin": 0xF4C9B0, "helperSkin": 0xEDBD9F, "grayHair": 0xA4A2A0, "chestnut": 0x7A5238, "darkHair": 0x4A352B}
 ANGLES = [0, 25, 45, 60, 75, 100, 130, 180]
 # `edge` is the hairline in meters above the eyes for the angles in ANGLES, from the face to the nape. `crop` is the lower end of
 # the short hair that is painted on the skin below it. `cap` is the thickness of the hair and `lock` the height of each lock.
@@ -177,7 +177,7 @@ PLACES = {"head": (0.004, 0.004, 1.4), "hand": (0.508, 0.004, 2.5), "body": (0.5
 
 class Layout:
     """New places for the islands of the source texture map. The head and the hands get most of the picture. Both hands use one place."""
-    def __init__(self, body):
+    def __init__(self, body, enlarge):
         s = body.source
         parent, corner = [], {}
 
@@ -225,6 +225,8 @@ class Layout:
             for f in mine:
                 c = np.array(s.uvs[f])
                 local = np.stack([high[0] - c[:, 0] if mirror else c[:, 0] - low[0], c[:, 1] - low[1]], 1)
+                if kind == "head":
+                    local = enlarge(local / (high - low)) * (high - low)
                 self.uvs[f] = local * scale + [x, y]
                 if s.is_eye[s.faces[f]].all():
                     self.uvs[f] = eye_place(body, s.faces[f])
@@ -261,10 +263,10 @@ def near(p, center, radius):
     return np.exp(-(((p - center) / np.asarray(radius)) ** 2).sum(-1))
 
 
-def skin(body, layout, masks, folder, person):
+def skin(body, layout, masks, folder, person, name, faces):
+    """`faces` is body_faces. It paints the face and the eyes."""
     s, k = body.source, body.scale
     style, hair = STYLES[person["style"]], tint_ratio(person["hair"], person["skin"])
-    woman, old = person["style"] == "bun", person["style"] == "grey"
     hollow = cavity(body)
     values = np.concatenate([body.points, body.normal, hollow[:, None]], 1)
     corners, data = [], []
@@ -288,16 +290,7 @@ def skin(body, layout, masks, folder, person):
     color = blend(color, color * [0.82, 0.62, 0.58], np.where(trunk, 0.25, 0.7) * hollow)
 
     # Warm places, where the blood is near the surface.
-    left, right = body.at("eye.L"), body.at("eye.R")
     warm = np.zeros(height.shape)
-    face = p - (left + right) / 2
-    front = ramp(n[..., 2], 0.0, 0.5)
-    for side in (-1, 1):
-        warm += 0.34 * near(face, [side * 0.043 * k, -0.038 * k, 0.03 * k], np.array([0.022, 0.018, 0.05]) * k) * front
-        warm += 0.55 * near(face, [side * 0.078 * k, -0.008 * k, -0.07 * k], np.array([0.017, 0.036, 0.03]) * k)
-    warm += 0.55 * near(face, [0, -0.036 * k, 0.07 * k], np.array([0.016, 0.014, 0.05]) * k)
-    warm += 0.25 * near(face, [0, -0.105 * k, 0.05 * k], np.array([0.02, 0.012, 0.05]) * k)
-    warm *= head
     for finger in "12345":
         for joint, reach in (("2", 0.010), ("3", 0.008)) if finger != "1" else (("2", 0.011), ("3", 0.010)):
             warm += 0.30 * near(p, body.at(f"finger{finger}-{joint}.R"), reach * k) * hand
@@ -309,33 +302,8 @@ def skin(body, layout, masks, folder, person):
         warm += 0.4 * near(p, body.at(f"lowerarm01.{side}") - [0, 0, 0.03 * k], 0.032 * k) * trunk
     color = blend(color, color * [1.0, 0.82, 0.84], warm.clip(0, 1))
 
-    # Lips
-    lips = ramp(sample(masks["lips"], place_old), 0.30, 0.95) * head * (1 - 0.7 * ramp(abs(p[..., 0]) / k, 0.018, 0.027))
-    color = blend(color, color * ([0.90, 0.62, 0.66] if woman else [0.95, 0.78, 0.77]), 0.8 * lips)
-    height -= 0.00010 * k * lips * (0.5 + 0.5 * np.sin(p[..., 0] / k * 2600 + 2 * strands(p * 300 / k)))
-    color[inside] = np.where(p[inside][:, 1:2] > left[1] - 0.03 * k, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
-
-    # Brows of short strokes, and the line of the lashes along each lid.
-    edge = lid_edges(body, layout)
-    for side, eyeball in ((1, left), (-1, right)):
-        across = side * p[..., 0] / k
-        t = (across - 0.0125) / 0.038
-        rise = (p[..., 1] - left[1]) / k - (0.0204 + 0.0097 * np.sin(np.pi * (0.10 + 0.65 * t.clip(0, 1))) - 0.003 * t)
-        half = (0.0030 if woman else 0.0048 if old else 0.0042) * (0.62 + 0.38 * np.sin(np.pi * (0.25 + 0.6 * t.clip(0, 1)))) * (1 - 0.72 * t.clip(0, 1) ** 2.5)
-        stroke = strands(np.stack([(across * 0.75 - rise * 0.9) * 1150, (rise + across * 0.4) * 130, 0 * t + side], 2))
-        shape = ramp(half - abs(rise) + 0.0009 * stroke, -0.0006, 0.0014) * ramp(t, -0.06, 0.10) * ramp(1.04 - t, 0, 0.12)
-        shape *= head * (n[..., 2] > 0.1)
-        color = blend(color, color * (hair * 0.82), (0.80 + 0.2 * stroke).clip(0, 1) * shape * (0.75 if old else 1))
-        height += 0.0004 * k * shape * (0.5 + 0.5 * stroke)
-        line = edge[side]
-        away = np.full(height.shape, 1.0)
-        close = head & (np.linalg.norm(p - eyeball, axis=2) < 0.035 * k)
-        distance = np.linalg.norm(p[close][:, None] - line[None], axis=2)
-        away[close] = distance.min(1) / k
-        upper = np.zeros(height.shape)
-        upper[close] = ramp(line[distance.argmin(1), 1] - eyeball[1], -0.0035 * k, 0.001 * k)
-        lash = 0.0019 if woman else 0.0011
-        color = blend(color, color * [0.26, 0.20, 0.18], (1 - ramp(away, 0.0006, 0.0011 + lash * upper)) * (0.25 + 0.75 * upper))
+    color, height = faces.paint(body, layout, name, p, n, head, color, height)
+    color[inside] = np.where(p[inside][:, 1:2] > body.at("eye.L")[1] - 0.03 * k, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
 
     # Nails: a pink plate, a pale edge and a groove around it.
     nail = sample(masks["nails"], place_old) * hand
@@ -382,31 +350,6 @@ def skin(body, layout, masks, folder, person):
         height += 0.0002 * k * tendon
         color = blend(color, color * [1.0, 0.93, 0.92], 0.5 * bump)
 
-    # Age: lines on the forehead, beside the eyes and from the nose to the mouth, and a short beard shadow.
-    if old:
-        eyes_middle = (left + right) / 2
-        face = (p - eyes_middle) / k
-        front = head * ramp(n[..., 2], 0.1, 0.5)
-        lines = np.zeros(height.shape)
-        for level in (0.038, 0.049, 0.060):
-            lines += np.exp(-(((face[..., 1] - level - 0.0016 * np.sin(face[..., 0] * 120 + level * 900)) / 0.0011) ** 2)) * (1 - ramp(abs(face[..., 0]), 0.025, 0.045))
-        for side in (-1, 1):
-            x, y = side * face[..., 0] - 0.052, face[..., 1]
-            for slope in (0.45, 0.0, -0.45):
-                lines += 0.8 * np.exp(-(((y - slope * x) / 0.0009) ** 2)) * ramp(x, 0, 0.006) * (1 - ramp(x, 0.012, 0.022))
-            a, b = np.array([0.020, -0.036]), np.array([0.033, -0.074])
-            flat = np.stack([side * face[..., 0], face[..., 1]], 2)
-            share = np.clip(((flat - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
-            lines += 1.2 * np.exp(-((np.linalg.norm(flat - a - share[..., None] * (b - a), axis=2) / 0.0018) ** 2))
-            lines += 0.7 * np.exp(-(((face[..., 1] + 0.013 - 6 * (side * face[..., 0] - 0.033) ** 2) / 0.0013) ** 2)) * np.exp(-(((side * face[..., 0] - 0.033) / 0.013) ** 2))
-        lines = lines.clip(0, 1) * front * (1 - lips)
-        color = blend(color, color * [0.88, 0.78, 0.76], 0.36 * lines)
-        height -= 0.0003 * k * lines
-        beard = near(face, [0, -0.088, 0.06], [0.050, 0.030, 0.07]) + 0.8 * near(face, [0, -0.052, 0.09], [0.024, 0.007, 0.05])
-        beard = (beard * 1.5).clip(0, 1) * front * (1 - lips)
-        grain = ramp(strands(p * 900 / k), -0.1, 0.5)
-        color = blend(color, color * [0.80, 0.80, 0.82], beard * (0.35 + 0.45 * grain))
-
     # Short hair at the sides and the back, and a soft hairline that fades into the skin.
     line = scalp(p, body, style)
     ragged = line + 0.0030 * strands(p * [420, 60, 420] / k) + 0.0015 * strands(p * [900, 200, 900] / k)
@@ -421,27 +364,9 @@ def skin(body, layout, masks, folder, person):
 
     place = np.where(canvas.filled[..., None], p, 0)
     color = canvas.spread(np.where(canvas.filled[..., None], color, 0.9))
-    eyes(color)
+    faces.eyes(color, name)
     save(folder / "skin", color[::-1], jpeg=90)
     save(folder / "skin_bumps", canvas.bumps(height, place)[::-1], jpeg=92)
-
-
-def lid_edges(body, layout):
-    """The points where the skin of the face turns into the eye socket, for each side."""
-    outer, inner = set(), set()
-    for f, face in enumerate(body.source.faces):
-        if layout.kind[f] == "head":
-            outer.update(face)
-        elif layout.kind[f] == "inside" and body.points[face, 1].mean() > body.at("eye.L")[1] - 0.03 * body.scale:
-            inner.update(face)
-    edge = body.points[sorted(outer & inner)]
-    out = {}
-    for side, name in ((1, "eye.L"), (-1, "eye.R")):
-        mine = edge[np.sign(edge[:, 0]) == side] - body.at(name)
-        mine = mine[np.argsort(np.arctan2(mine[:, 1], mine[:, 0]))]
-        steps = np.linspace(0, 1, 12)[:, None]
-        out[side] = np.concatenate([a + steps * (b - a) for a, b in zip(mine, np.roll(mine, -1, 0))]) + body.at(name)
-    return out
 
 
 def eye_place(body, face):
@@ -451,33 +376,6 @@ def eye_place(body, face):
     flat = way[:, :2] / np.maximum(np.linalg.norm(way[:, :2], axis=1, keepdims=True), 1e-9)
     size = np.where(way[:, 2] > 0, np.linalg.norm(way[:, :2], axis=1) / np.sin(np.radians(EYE_REACH)), 1).clip(0, 1)
     return np.array(EYE[:2]) + flat * size[:, None] * EYE[2]
-
-
-def eyes(picture):
-    """A round iris with a dark ring, a pupil and small reflections of two lamps. The first row is at the bottom."""
-    size = len(picture)
-    y, x = np.mgrid[:size, :size]
-    flat = np.stack([(x + 0.5) / size - EYE[0], (y + 0.5) / size - EYE[1]], 2) / EYE[2]
-    reach = np.linalg.norm(flat, axis=2)
-    chosen = reach < 1.12
-    flat = flat[chosen] * np.sin(np.radians(EYE_REACH)) * np.minimum(1, 1 / np.maximum(reach[chosen], 1e-9))[:, None]
-    way = np.concatenate([flat, np.sqrt(1 - (flat**2).sum(1, keepdims=True))], 1)
-    angle = np.degrees(np.arccos(way[:, 2].clip(-1, 1)))
-    color = np.full(way.shape, 1.0) * [0.965, 0.96, 0.955]
-    color = blend(color, color * [0.95, 0.86, 0.84], ramp(angle, 42, 62))
-    ray = 0.5 + 0.5 * np.sin(np.arctan2(way[:, 1], way[:, 0]) * 22)
-    iris = blend(np.full(way.shape, 1.0) * [0.34, 0.23, 0.14], [0.62, 0.45, 0.27], ramp(angle, 29, 14) * (0.7 + 0.3 * ray))
-    # The lower half of an iris is lighter, because the light comes from above.
-    iris = iris * (1.08 - 0.45 * way[:, 1:2])
-    iris = blend(iris, [0.13, 0.09, 0.065], ramp(angle, 26, 31))
-    color = blend(color, iris, 1 - ramp(angle, 31.0, 33.5))
-    color = blend(color, [0.02, 0.018, 0.018], 1 - ramp(angle, 12.5, 14.5))
-    # The upper lid has a soft shadow on the eye.
-    color = color * (1 - 0.22 * ramp(way[:, 1], 0.12, 0.42))[:, None]
-    for lamp, wide, share in (([-0.20, 0.22, 1.0], 7.5, 1.0), ([0.20, -0.20, 1.0], 4.5, 0.45)):
-        away = np.degrees(np.arccos((way @ unit(np.array(lamp))).clip(-1, 1)))
-        color = blend(color, [1, 1, 1], share * (1 - ramp(away, 0.75 * wide, wide)))
-    picture[chosen] = color
 
 
 def scalp(p, body, style):

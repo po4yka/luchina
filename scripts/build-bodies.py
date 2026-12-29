@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+import body_faces
 from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
 
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
@@ -30,23 +31,12 @@ AGES = ["newborn", "baby", "child", "young", "old"]
 # The face moves with the head. These joints of the source rig join their parent.
 MERGED = ("breast", "jaw", "levator", "oculi", "orbicularis", "oris", "risorius", "special", "temporalis", "tongue")
 # People of one figure share its skeleton. Only the face, the hair, the soft shape of the body and the pictures differ.
-# `face` is the MakeHuman mix of the head, `units` are Face Units expressions and `shape` are detail targets of MakeHuman.
-CALM = {"mouthSmile": 0.55, "eyeWide": 0.20, "browOuterUp": 0.10}
-CLEAR = {"eyes/eye-scale-incr": 0.55, "eyes/eye-height2-incr": 0.35, "eyes/eye-bag-decr": 0.5, "mouth/mouth-angles-up": 0.5}
+# body_faces.py has the recipes of the faces.
 PEOPLE = {
-    "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin", "units": CALM | {"mouthSmile": 0.3},
-              "face": {"age": 0.95, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 1}},
-              "shape": CLEAR | {"head/head-rectangular": 0.5, "chin/chin-width-incr": 0.3, "eyes/eye-scale-incr": 0.35}},
-    "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin", "units": CALM,
-               "face": {"age": 0.667, "sex": {"male": 0, "female": 1}, "race": {"caucasian": 0.7, "asian": 0.3}},
-               "shape": CLEAR | {"eyes/eye-scale-incr": 0.9, "head/head-oval": 0.7, "chin/chin-width-decr": 0.6, "chin/chin-triangle": 0.4,
-                                 "cheek/cheek-bones-incr": 0.3, "eyebrows/eyebrows-trans-up": 0.4, "mouth/mouth-scale-horiz-decr": 0.4,
-                                 "nose/nose-width3-decr": 0.5}},
-    "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin", "units": CALM | {"mouthSmile": 0.65},
-               "face": {"age": 0.667, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 0.6, "african": 0.2, "asian": 0.2}},
-               "shape": CLEAR | {"head/head-square": 0.35, "chin/chin-prominent-incr": 0.3, "chin/chin-width-incr": 0.2}},
-    "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin", "units": CALM, "face": {},
-              "shape": CLEAR | {"head/head-round": 0.3}},
+    "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin"},
+    "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin"},
+    "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin"},
+    "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin"},
 }
 SOLE = 0.018
 # The color and the pictures of each material. The app sets its own tones on the pictures.
@@ -93,7 +83,7 @@ class Smoother:
 class Source:
     """The neutral MakeHuman mesh, blended to an age and height, with the joints of the default rig."""
 
-    def __init__(self, root, figure, units=None, shape=None):
+    def __init__(self, root, figure, units=None, shape=None, expressions=None):
         data = root / "src/anny/data/mpfb2"
         vertices, uvs, groups, group = [], [], {}, None
         for line in (data / "3dobjs/base.obj").read_text().splitlines():
@@ -121,29 +111,18 @@ class Source:
                     vertices[int(p[0])] += weight * np.array(p[1:], float)
         for name, weight in (shape or {}).items():
             folder, target = name.split("/")
-            pair = [f"{side}-{target}" for side in "lr"] if folder in ("eyes", "cheek") else [target]
+            pair = [f"{side}-{target}" for side in "lr"] if folder in ("eyes", "cheek", "ears") else [target]
             for one in pair:
                 for line in gzip.decompress((data / f"targets/{folder}/{one}.target.gz").read_bytes()).decode().splitlines():
                     p = line.split()
                     if len(p) == 4 and p[0][0] != "#":
                         vertices[int(p[0])] += weight * np.array(p[1:], float)
         vertices *= 0.1
-        def unit_shape(name):
-            out = np.zeros_like(vertices)
-            for line in (data.parent / f"faceunits01/targets/faceunits/{name}.target").read_text().splitlines():
-                p = line.split()
-                if len(p) == 4 and p[0][0] != "#":
-                    out[int(p[0])] += 0.1 * np.array(p[1:], float)
-            return out
-        blink, lift = np.zeros_like(vertices), np.zeros_like(vertices)
-        for side in ("Left", "Right"):
-            blink += unit_shape(f"eyeBlink{side}")
-            for name, weight in (units or {}).items():
-                shape = weight * unit_shape(name + side)
-                vertices += shape
-                lift += shape * (name == "eyeWide")
-        # Closed eyes must close from the widened lids.
-        blink -= lift
+        def shapes(weights):
+            return body_faces.units(data.parent, len(vertices), weights)
+        vertices += shapes(units or {})
+        blink = shapes({"eyeBlink": 1})
+        moves = {name: shapes(weights) for name, weights in (expressions or {}).items()}
         rig = json.loads((data / "rigs/standard/rig.default.json").read_text())
         rig = rig.get("bones", rig)
         self.heads = {name: self.joint(bone["head"], vertices, groups) for name, bone in rig.items()}
@@ -164,30 +143,23 @@ class Source:
             return self.index[name]
         self.parents = [-1] + [owner(rig[name]["parent"]) for name in self.names[1:]]
         self.joints = np.array([self.heads[name] for name in self.names])
-
-        def moves_with_jaw(name):
-            while name and name != "jaw":
-                name = rig[name]["parent"]
-            return name == "jaw"
         weights = json.loads((data / "rigs/standard/weights.default.json").read_text())
         weights = weights.get("weights", weights)
-        dense, jaw = np.zeros((len(vertices), len(self.names))), np.zeros(len(vertices))
+        dense = np.zeros((len(vertices), len(self.names)))
         for name, entries in weights.items():
             if name not in rig:
                 continue
             for vertex, value in entries:
                 dense[int(vertex), owner(name)] += value
-                if moves_with_jaw(name):
-                    jaw[int(vertex)] += value
         faces = [f for key in ("body", "helper-l-eye", "helper-r-eye") for f in groups[key]]
         used = sorted({corner[0] for f in faces for corner in f})
         renumber = {v: i for i, v in enumerate(used)}
         self.points, self.blink = vertices[used], blink[used]
+        self.expressions = {name: move[used] for name, move in moves.items()}
         self.faces = [[renumber[c[0]] for c in f] for f in faces]
         uvs = np.array(uvs)
         self.uvs = [[uvs[c[1]] for c in f] for f in faces]
         self.weights = dense[used] / dense[used].sum(1, keepdims=True)
-        self.jaw = jaw[used].clip(0, 1)
         self.is_eye = np.zeros(len(used), bool)
         for key in ("helper-l-eye", "helper-r-eye"):
             self.is_eye[[renumber[c[0]] for f in groups[key] for c in f]] = True
@@ -231,15 +203,16 @@ class Part:
 
 
 class Body:
-    def __init__(self, source, style=None, other=None):
+    def __init__(self, source, person=None, plain=None, other=None):
         s = self.source = source
-        self.blink, self.eyes, self.style = s.blink, {}, style
+        self.blink, self.eyes, self.expressions = s.blink, {}, {}
+        self.look = PEOPLE.get(person, {})
+        style = self.style = self.look.get("style")
         self.faces = s.faces
         self.tri = triangles(s.faces)
         self.smooth = Smoother(s.faces, len(s.points))
         shift = np.array([0, SOLE - s.points[:, 1].min(), -self.middle_of_feet()])
         self.points, self.joints = s.points + shift, s.joints + shift
-        self.jaw_joint = s.heads["jaw"] + shift
         self.height = np.ptp(self.points[:, 1])
         self.scale = self.height / 1.66
         self.main = np.array(s.names)[s.weights.argmax(1)]
@@ -250,7 +223,7 @@ class Body:
         self.flatten_chest()
         self.soften_shoulders()
         if other is not None:
-            self.reshape_head(other)
+            body_faces.reshape(self, plain, other, person in body_faces.PATIENTS)
         if style == "bun":
             self.soften_figure()
         self.normal = normals(self.points, self.tri)
@@ -276,37 +249,6 @@ class Body:
         for _ in range(10):
             x += 0.5 * amount[:, None] * (self.smooth(x) - x)
         self.points = x
-
-    def reshape_head(self, other):
-        """Take the head of another mix. The mouth, nose and chin stay within 2 mm of the figure, because hands and rescue breaths
-        touch them in the scenes. The forehead of the patient stays too, for the hand that tilts the head."""
-        s, k = self.source, self.scale
-        head = np.array([m in ("head", "neck03", "neck02") or m.startswith("eye") for m in self.main]) | s.is_eye
-        eyes = (self.at("eye.L") + self.at("eye.R")) / 2
-        front = head & (self.points[:, 2] > eyes[2])
-        away = np.linalg.norm((self.points - eyes - [0, -0.068 * k, 0.02 * k]) / [1.0, 1.3, 1.6], axis=1)
-        touched = front & (away < 0.03 * k)
-        size = np.ptp(self.points[head, 1]) / np.ptp(other.points[head, 1])
-        shift = self.points[touched].mean(0) - size * other.points[touched].mean(0)
-        amount = ramp(self.points[:, 1], self.at("head")[1] - 0.06 * k, self.at("head")[1] + 0.01 * k) * head
-        delta = (size * other.points + shift - self.points) * amount[:, None]
-        limit = np.where(front, 0.0019 + 0.03 * ramp(away, 0.040 * k, 0.066 * k), 1)
-        if self.style == "grey":
-            brow = np.linalg.norm((self.points - eyes - [0, 0.078 * k, 0.03 * k]) / [1.4, 1.5, 1.6], axis=1)
-            limit = np.minimum(limit, np.where(head, 0.0019 + 0.03 * ramp(brow, 0.040 * k, 0.065 * k), 1))
-        else:
-            # The corners of the mouth of a helper are free, so there is room for a smile.
-            limit = limit + 0.002 * ramp(abs(self.points[:, 0]), 0.012 * k, 0.022 * k)
-        # Near the limit the change must fade out. A sudden end there makes a step in the profile.
-        near = (head & (limit < 0.0315))[:, None]
-        for _ in range(40):
-            delta = delta * np.minimum(1, limit / np.maximum(np.linalg.norm(delta, axis=1), 1e-9))[:, None]
-            delta = np.where(near & ~s.is_eye[:, None], 0.5 * delta + 0.5 * self.smooth(delta), delta)
-        delta *= np.minimum(1, limit / np.maximum(np.linalg.norm(delta, axis=1), 1e-9))[:, None]
-        self.moved = np.linalg.norm(delta[touched], axis=1).max()
-        self.eyes = {f"eye.{side}": size * other.at(f"eye.{side}") + shift for side in "LR"}
-        self.blink = size * other.source.blink * head[:, None]
-        self.points = self.points + delta
 
     def soften_figure(self):
         """A woman's trunk under loose clothes: narrower shoulders and waist, wider hips and a modest bust. The hands, arms
@@ -435,8 +377,7 @@ class Body:
             self.bend(f"ShoulderRaise{side}", f"upperarm01.{side}", ("upperarm", "shoulder", "clavicle", "spine01", "spine02"),
                       np.cross(elbow - shoulder, [0, 0, 1]), 80, around(shoulder, 0.13 * self.scale))
         self.add_chest()
-        self.add_mouth()
-        self.deltas["EyesClosed"] = self.blink * ~self.source.is_eye[:, None]
+        self.deltas |= {name: move * ~self.source.is_eye[:, None] for name, move in ({"EyesClosed": self.blink} | self.expressions).items()}
 
     def add_chest(self):
         """The press of the compressions and the rise of a rescue breath. Both change only the front."""
@@ -454,10 +395,6 @@ class Body:
         self.deltas["ChestPress"] = field(0.13, 0.13, 0.22)[:, None] * [0, 0, -depth]
         self.deltas["ChestRise"] = field(0.16, 0.17, 0.3)[:, None] * [0, 0.004 * k, 0.015 * k]
         self.press = {"center": [round(float(c), 5) for c in center], "depth": depth}
-
-    def add_mouth(self):
-        opened = (self.points - self.jaw_joint) @ turn([1, 0, 0], np.radians(16)).T + self.jaw_joint
-        self.deltas["MouthOpen"] = self.source.jaw[:, None] * (opened - self.points)
 
 
 def top_four(weights):
@@ -1043,10 +980,12 @@ def record(body, parts):
 def build(name, root):
     person = PEOPLE[name]
     figure = FIGURES[person["figure"]]
-    face = Body(Source(root, figure | person["face"], person["units"], person["shape"]))
-    body = Body(Source(root, figure), person["style"], face)
+    face = body_faces.FACES[name]
+    plain = Body(Source(root, figure | face["mix"]))
+    other = Body(Source(root, figure | face["mix"], face["units"], face["shape"], body_faces.expressions(name)))
+    body = Body(Source(root, figure), name, plain, other)
     body.add_shapes()
-    layout = Layout(body)
+    layout = Layout(body, body_faces.enlarge)
     parts, hems = assemble(body, layout, person["style"])
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
@@ -1054,8 +993,8 @@ def build(name, root):
         text.write_text(scene(body, merge(parts)))
         pictures = Path(folder)
         textures = root / "src/anny/data/mpfb2/textures"
-        masks = {"lips": read_mask(textures / "mpfb_lips.jpg", pictures), "nails": read_mask(textures / "mpfb_fingernails.jpg", pictures)}
-        skin(body, layout, masks, pictures, person)
+        masks = {"nails": read_mask(textures / "mpfb_fingernails.jpg", pictures)}
+        skin(body, layout, masks, pictures, person, name, body_faces)
         cloth(body, layout, hems, pictures)
         Hair(body, person["style"]).paint(pictures)
         subprocess.run(["usdcat", text, "-o", binary], check=True)
