@@ -1,18 +1,27 @@
 {
   "format": 1,
   "id": "robbery",
-  "version": 1,
-  "urgency": "soon",
+  "version": 2,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bag.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "toronto": {
-      "title": "Street Robbery Safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
-      "region": "CA",
+    "aid": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "longbeach": {
+      "title": "Robbery Safety Tips",
+      "publisher": "Long Beach Police Department",
+      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
+      "region": "US",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -26,11 +35,11 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "longbeach": {
-      "title": "Robbery Safety Tips",
-      "publisher": "Long Beach Police Department",
-      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
-      "region": "US",
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -68,6 +77,10 @@
           "source": "psni",
           "passage": "How to protect yourself from street robbery"
         }
+      ],
+      "links": [
+        "weapon-threat",
+        "forced-unlock"
       ]
     },
     {
@@ -84,8 +97,8 @@
     },
     {
       "text": {
-        "en": "If you are not safe, first get to a safe place. Then call the emergency number at once and ask for the police and, if someone is injured, for an ambulance. If your phone was stolen, ask other people to call. Say what happened and who is injured. Wait for help in a safe place.",
-        "ru": "Если вы в опасности, сначала доберитесь до безопасного места. Затем сразу позвоните в экстренную службу и попросите прислать полицию, а если есть пострадавшие, то и скорую помощь. Если телефон отобрали, попросите других людей позвонить. Скажите, что случилось и кто пострадал. Ждите помощь в безопасном месте."
+        "en": "Get to safety and call the emergency services immediately. Give the location. Tell the operator about injuries, heavy bleeding and weapons before describing the robber.",
+        "ru": "Уйдите в безопасное место и сразу вызовите экстренные службы. Назовите место. Сообщите о травмах, сильном кровотечении и оружии до описания нападавшего."
       },
       "support": [
         {
@@ -95,19 +108,34 @@
         {
           "source": "toronto",
           "passage": "If You Are a Victim"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
       "text": {
-        "en": "If you or another person is bleeding severely, use the card “Severe bleeding” at once. Get medical help for any injury. Do not put this off because of the police.",
-        "ru": "Если у вас или у другого человека сильное кровотечение, сразу откройте карточку «Сильное кровотечение» и действуйте по ней. При любой травме обратитесь за медицинской помощью. Не откладывайте это из-за полиции."
+        "en": "For severe external bleeding, get emergency help and apply firm direct pressure to the wound. If an object is embedded, press around it. Follow the dispatcher’s instructions.",
+        "ru": "При сильном наружном кровотечении вызовите экстренную помощь и сильно прижмите рану. Если в ней застрял предмет, давите вокруг него. Выполняйте указания диспетчера."
       },
       "support": [
         {
           "source": "toronto",
           "passage": "If You Are a Victim"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "severe-bleeding",
+        "after-assault"
       ]
     },
     {
@@ -124,7 +152,11 @@
           "source": "longbeach",
           "passage": "After a robbery"
         }
-      ]
+      ],
+      "part": {
+        "en": "After the robbery",
+        "ru": "После ограбления"
+      }
     },
     {
       "text": {
@@ -136,7 +168,11 @@
           "source": "toronto",
           "passage": "If You Are a Victim"
         }
+      ],
+      "links": [
+        "stolen-phone"
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

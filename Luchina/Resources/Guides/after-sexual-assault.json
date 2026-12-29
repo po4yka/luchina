@@ -1,14 +1,23 @@
 {
   "format": 1,
   "id": "after-sexual-assault",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "clock.badge.checkmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "hivgov": {
+      "title": "Post-Exposure Prophylaxis",
+      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
+      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
+      "region": "US",
+      "published": "2026-10-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "ifas": {
       "title": "Information for Victims of Strangulation",
       "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
@@ -36,14 +45,23 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "hivgov": {
-      "title": "Post-Exposure Prophylaxis",
-      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
-      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
-      "region": "US",
-      "published": "2026-10-28",
+    "nzassault": {
+      "title": "What can I do if I have been sexually assaulted?",
+      "publisher": "New Zealand Police",
+      "url": "https://www.police.govt.nz/advice-services/sexual-assault-and-consent/what-can-i-do-if-i-have-been-sexually-assaulted",
+      "region": "NZ",
+      "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "spiking": {
+      "title": "Spiking: advice and support",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "whoec": {
       "title": "Emergency contraception",
@@ -51,15 +69,6 @@
       "url": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
       "region": "001",
       "published": "2021-11-09",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nzassault": {
-      "title": "What can I do if I have been sexually assaulted?",
-      "publisher": "New Zealand Police",
-      "url": "https://www.police.govt.nz/advice-services/sexual-assault-and-consent/what-can-i-do-if-i-have-been-sexually-assaulted",
-      "region": "NZ",
-      "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -93,8 +102,8 @@
   "steps": [
     {
       "text": {
-        "en": "What happened is not your fault. If you are in danger, call the emergency number and, if you can, go to a safe place.",
-        "ru": "Вы не виноваты в том, что произошло. Если вам угрожает опасность, звоните в экстренную службу и, если можете, идите в безопасное место."
+        "en": "If still in danger or seriously injured, call emergency services from safety. Seek medical care now, especially after pressure on the neck or suspected spiking. You are not to blame.",
+        "ru": "При продолжающейся опасности или тяжёлой травме вызовите экстренную помощь из безопасного места. Обратитесь за медицинской помощью сейчас, особенно после сдавления шеи или при подозрении на отравление. Вы не виноваты."
       },
       "support": [
         {
@@ -108,6 +117,58 @@
         {
           "source": "nzassault",
           "passage": "If it has just happened"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
+        },
+        {
+          "source": "spiking",
+          "passage": "What to do if you think you have been spiked"
+        }
+      ],
+      "links": [
+        "after-strangulation",
+        "spiked-drink"
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask at once about medicine that helps to prevent HIV. If no clinic is open, go to a hospital. The medicine must start within {hiv} hours after the assault. The sooner it starts, the better. The doctor helps you to decide if you need it. Take the full course, also if you feel well.",
+        "ru": "Сразу спросите о лекарствах, которые помогают предотвратить ВИЧ. Если поликлиника закрыта, обратитесь в больницу. Приём лекарств нужно начать в течение {hiv} часов после насилия. Чем раньше, тем лучше. Врач поможет решить, нужны ли они вам. Пройдите весь курс, даже если чувствуете себя хорошо."
+      },
+      "support": [
+        {
+          "source": "hivgov",
+          "passage": "Summary"
+        },
+        {
+          "source": "hivgov",
+          "passage": "Where Can You Get PEP?"
+        },
+        {
+          "source": "nhshiv",
+          "passage": "Urgent advice: Go to a sexual health clinic"
+        }
+      ],
+      "part": {
+        "en": "Time-sensitive care",
+        "ru": "Помощь, для которой важны сроки"
+      }
+    },
+    {
+      "text": {
+        "en": "If pregnancy is possible, ask about emergency contraception. Use it as early as possible, within {contraception} hours after the assault. Ask which method is suitable after an assault.",
+        "ru": "Если возможна беременность, спросите об экстренной контрацепции. Её применяют как можно раньше, в течение {contraception} часов после насилия. Спросите, какой метод подходит после насилия."
+      },
+      "support": [
+        {
+          "source": "whoec",
+          "passage": "Emergency contraception pills: Effectiveness"
+        },
+        {
+          "source": "whoec",
+          "passage": "Copper-bearing intrauterine devices: Medical eligibility criteria"
         }
       ]
     },
@@ -133,6 +194,22 @@
     },
     {
       "text": {
+        "en": "Tell the clinician if you may have been given a drug or if someone squeezed your neck. Even without marks you need urgent care after neck pressure.",
+        "ru": "Сообщите врачу, если вам могли дать какое-то вещество или сдавили шею. После сдавления шеи срочная помощь нужна даже без следов."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "If your drink has been spiked"
+        },
+        {
+          "source": "ifas",
+          "passage": "Forensic medical examination"
+        }
+      ]
+    },
+    {
+      "text": {
         "en": "If you may want an investigation, try not to wash or change your clothes. Keep the clothes and do not wash them. Ask for a forensic examination as soon as possible, also if some days have passed or if you have not decided about the police. If you already washed, you can still go to the police.",
         "ru": "Если вы, возможно, захотите расследования, постарайтесь не мыться и не переодеваться. Одежду сохраните и не стирайте. Как можно скорее попросите о судебно-медицинском осмотре, даже если прошло несколько дней или вы ещё не решили, обращаться ли в полицию. Если вы уже помылись, обратиться в полицию всё равно можно."
       },
@@ -149,59 +226,11 @@
           "source": "nzassault",
           "passage": "If it has just happened"
         }
-      ]
-    },
-    {
-      "text": {
-        "en": "Ask at once about medicine that helps to prevent HIV. If no clinic is open, go to a hospital. The medicine must start within {hiv} hours after the assault. The sooner it starts, the better. The doctor helps you to decide if you need it. Take the full course, also if you feel well.",
-        "ru": "Сразу спросите о лекарствах, которые помогают предотвратить ВИЧ. Если поликлиника закрыта, обратитесь в больницу. Приём лекарств нужно начать в течение {hiv} часов после насилия. Чем раньше, тем лучше. Врач поможет решить, нужны ли они вам. Пройдите весь курс, даже если чувствуете себя хорошо."
-      },
-      "support": [
-        {
-          "source": "hivgov",
-          "passage": "Summary"
-        },
-        {
-          "source": "hivgov",
-          "passage": "Where Can You Get PEP?"
-        },
-        {
-          "source": "nhshiv",
-          "passage": "Urgent advice: Go to a sexual health clinic"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If pregnancy is possible, ask about emergency contraception. Use it as early as possible, within {contraception} hours after the assault. Ask which method is suitable after an assault.",
-        "ru": "Если возможна беременность, спросите об экстренной контрацепции. Её применяют как можно раньше, в течение {contraception} часов после насилия. Спросите, какой метод подходит после насилия."
-      },
-      "support": [
-        {
-          "source": "whoec",
-          "passage": "Emergency contraception pills: Effectiveness"
-        },
-        {
-          "source": "whoec",
-          "passage": "Copper-bearing intrauterine devices: Medical eligibility criteria"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "See a doctor also if more time has passed. You can still get tests, treatment and support.",
-        "ru": "Обратитесь к врачу, даже если прошло больше времени. Обследование, лечение и поддержка всё ещё возможны."
-      },
-      "support": [
-        {
-          "source": "nhshiv",
-          "passage": "Non-urgent advice"
-        },
-        {
-          "source": "nhsassault",
-          "passage": "About sexual assault referral centres (SARCs)"
-        }
-      ]
+      ],
+      "part": {
+        "en": "Examination and evidence",
+        "ru": "Осмотр и доказательства"
+      }
     },
     {
       "text": {
@@ -225,19 +254,23 @@
     },
     {
       "text": {
-        "en": "Tell the doctor if you think that someone gave you a drug or if someone squeezed your neck. Pressure on the neck needs medical help as soon as possible, even if you see no marks. Open the card “Something in a drink” or the card “Pressure on the neck”.",
-        "ru": "Скажите врачу, если думаете, что вам дали или ввели какое-то вещество, или если вам сдавили шею. После сдавливания шеи медицинская помощь нужна как можно скорее, даже если следов не видно. Откройте карточку «Что-то подмешали» или карточку «Сдавили шею»."
+        "en": "See a doctor also if more time has passed. You can still get tests, treatment and support.",
+        "ru": "Обратитесь к врачу, даже если прошло больше времени. Обследование, лечение и поддержка всё ещё возможны."
       },
       "support": [
         {
-          "source": "nhsassault",
-          "passage": "If your drink has been spiked"
+          "source": "nhshiv",
+          "passage": "Non-urgent advice"
         },
         {
-          "source": "ifas",
-          "passage": "Forensic medical examination"
+          "source": "nhsassault",
+          "passage": "About sexual assault referral centres (SARCs)"
         }
-      ]
+      ],
+      "part": {
+        "en": "More time has passed",
+        "ru": "Если прошло больше времени"
+      }
     },
     {
       "text": {
@@ -249,7 +282,11 @@
           "source": "nhsassault",
           "passage": "Supporting someone who has been sexually assaulted"
         }
-      ]
+      ],
+      "part": {
+        "en": "Supporting someone",
+        "ru": "Как поддержать человека"
+      }
     }
   ]
 }

@@ -43,6 +43,21 @@ struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let phrases: PhraseIndex?
+    // Full questions can have no lexical match. Never treat a merely similar phrase as an exact request.
+    private static func normalized(_ text: String) -> String {
+        text.lowercased().split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    private static let exact: [String: [String: String]] = GuidePhrases.bundled.mapValues { entries in
+        var result: [String: String] = [:]
+        for (id, phrases) in entries {
+            for phrase in phrases {
+                result[normalized(phrase.text)] = id.hasPrefix("call.") ? SearchTerms.call : id
+            }
+        }
+        return result
+    }
+    private let phraseLanguages: [String]
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
@@ -51,6 +66,7 @@ struct GuideSearch: Sendable {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
+        phraseLanguages = languages.map(\.rawValue)
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
@@ -121,6 +137,11 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        let key = Self.normalized(text)
+        if let id = phraseLanguages.lazy.compactMap({ Self.exact[$0]?[key] }).first {
+            if hidden.contains(id) || id == SearchTerms.call { return guides[SearchTerms.call].map { [$0] } ?? [] }
+            if let guide = guides[id] { return [guide] }
+        }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

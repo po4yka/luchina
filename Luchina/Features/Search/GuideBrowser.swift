@@ -9,6 +9,7 @@ struct GuideBrowser: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var expanded: Set<SafetySection> = [.now]
     @State private var grouping = GuideGrouping.topic
     let page: Page
 
@@ -20,7 +21,7 @@ struct GuideBrowser: View {
             case .index:
                 collections(index)
             case let .collection(group):
-                guides(index[group], in: group)
+                guides(index, in: group)
             }
         }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
@@ -62,7 +63,7 @@ struct GuideBrowser: View {
             Section {
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
-                    let count = index[group].count
+                    let count = index.count(in: group)
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -80,7 +81,7 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup) -> some View {
+    @ViewBuilder private func guides(_ index: GuideTopics, in group: GuideGroup) -> some View {
         let label = group.label(app)
         Section {
             rowTitle(label.title, symbol: label.symbol)
@@ -90,7 +91,29 @@ struct GuideBrowser: View {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
         }
-        if cards.isEmpty {
+        let cards = index[group]
+        if group == .safety {
+            ForEach(SafetySection.allCases) { section in
+                let guides = index.safetyGuides(in: section)
+                if !guides.isEmpty {
+                    Section {
+                        DisclosureGroup(isExpanded: Binding {
+                            expanded.contains(section)
+                        } set: { value in
+                            if value { expanded.insert(section) } else { expanded.remove(section) }
+                        }) {
+                            ForEach(guides) { GuideLink(guide: $0) }
+                        } label: {
+                            Text(section.title(app)).font(.headline)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                                .accessibilityIdentifier("safety.\(section.id.rawValue)")
+                        }
+                    }
+                }
+            }
+            if index.count(in: .safety) == 0 { empty }
+        } else if cards.isEmpty {
             empty
         } else {
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in

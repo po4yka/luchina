@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "de-escalation",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Leave a conflict safely",
+    "ru": "Как выйти из конфликта"
+  },
+  "scope": {
+    "en": "Plan how to get away if a disagreement becomes threatening.",
+    "ru": "Заранее продумайте, как уйти, если спор станет опасным."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lmpd": {
+      "title": "What To Do If You Are Attacked",
+      "publisher": "Louisville Metro Police Department",
+      "url": "https://www.lmpd.gov/407/What-To-Do-If-You-Are-Attacked",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Notice when a disagreement turns into threats. Look for a way out and put space between you and the other person.",
+        "ru": "Заметьте, когда спор переходит в угрозы. Найдите путь к выходу и увеличьте расстояние между вами."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "threat-now"
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is safe to speak, keep your voice calm. Avoid an argument. You can leave without settling the dispute.",
+        "ru": "Если говорить безопасно, говорите спокойно. Не вступайте в спор. Можно уйти, даже если вы не договорились."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "lmpd",
+          "passage": "What to do if you are attacked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you feel unsafe, stop the conversation. Get to other people and ask for help. Call the emergency services if danger is immediate and it is safe to call.",
+        "ru": "Если вам страшно, прервите разговор. Идите к людям и попросите помощи. При непосредственной опасности звоните в экстренную службу, когда это безопасно."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ]
+    }
+  ],
+  "terms": {
+    "en": "deescalation angry argument distance shouting",
+    "ru": "деэскалация ссора спор агрессия дистанция"
+  }
+}

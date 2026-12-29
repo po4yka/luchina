@@ -163,3 +163,13 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):
             verifier["check_withdrawals"]({"format": 1, "withdrawn": [
                 {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})
+
+    def test_sections_and_optional_routes(self):
+        self.reject("common first step", lambda g: g["steps"][0].update(region="GE"))
+        self.reject("country code", lambda g: g["steps"][1].update(region="ge"))
+        self.reject("missing or unknown language", lambda g: g["steps"][1].update(part={"ru": "Помощь"}))
+        self.reject("invalid links", lambda g: g["steps"][0].update(links=["burns"]))
+        self.reject("invalid links", lambda g: g["steps"][0].update(links=["other", "other"]))
+        self.guide["steps"][0]["links"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "links to unknown guide"):
+            verifier["check_references"]({"burns": self.guide}, set())

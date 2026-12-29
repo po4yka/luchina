@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "threats-family",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone threatens my family",
+    "ru": "Угрожают моим близким"
+  },
+  "scope": {
+    "en": "Someone threatens to hurt a relative or a child to control you.",
+    "ru": "Вам угрожают расправой над близким или ребёнком, чтобы заставить вас что-то сделать."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "fbihelp": {
+      "title": "Virtual kidnapping",
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/news/stories/virtual-kidnapping",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "leaving": {
+      "title": "Leaving an abusive relationship",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
+      "region": "US",
+      "published": "2026-12-07",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stalk": {
+      "title": "What to do now if you are being stalked or harassed",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/advice/advice-and-information/beta-stalking-and-harassment/what-to-do-if-youre-being-stalked-or-harassed/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If someone may be in danger now, contact the police immediately when safe. Give the person’s name and likely location, the threat and any weapon mentioned.",
+        "ru": "Если кому-то сейчас может грозить опасность, сразу свяжитесь с полицией, как только безопасно. Назовите имя, вероятное место, суть угрозы и любое упомянутое оружие."
+      },
+      "support": [
+        {
+          "source": "leaving",
+          "passage": "Plan for your safety before and after leaving"
+        },
+        {
+          "source": "fbihelp",
+          "passage": "Contact local law enforcement immediately"
+        }
+      ],
+      "links": [
+        "ransom-demand",
+        "missing-child"
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, warn the person through a trusted channel. Agree where to seek help. If a child is at risk, alert those responsible for the child’s safety and collection.",
+        "ru": "Если безопасно, предупредите близкого через надёжный канал связи. Договоритесь, где искать помощь. При угрозе ребёнку сообщите тем, кто отвечает за его безопасность и передачу взрослым."
+      },
+      "support": [
+        {
+          "source": "leaving",
+          "passage": "Plan for your safety before and after leaving"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep messages and call details if safe. Do not meet the person to negotiate. Tell police if the threat changes or the person approaches.",
+        "ru": "Если безопасно, сохраните сообщения и сведения о звонках. Не встречайтесь с угрожающим для переговоров. Сообщите полиции, если угроза изменилась или человек приблизился."
+      },
+      "support": [
+        {
+          "source": "evidence",
+          "passage": "Screen capture and safe storage"
+        },
+        {
+          "source": "stalk",
+          "passage": "Stay safe and keep a record"
+        }
+      ],
+      "links": [
+        "stalking",
+        "danger-at-home"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "blackmail family threats relatives harm",
+    "ru": "шантаж родственникам угрожают расправа семье"
+  }
+}

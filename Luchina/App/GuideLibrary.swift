@@ -40,6 +40,9 @@ struct GuideDocument: Decodable {
 
         let text: [String: String]
         let speech: [String: String]?
+        let part: [String: String]?
+        let region: String?
+        let links: [String]?
         let support: [Support]?
         let illustration: Illustration?
         let timer: String?
@@ -73,7 +76,7 @@ struct GuideDocument: Decodable {
     }
 
     private var valid: Bool {
-        guard format == 1, version > 0, !steps.isEmpty, !license.isEmpty,
+        guard format == 1, version > 0, !steps.isEmpty, steps.first?.region == nil, !license.isEmpty,
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
@@ -85,6 +88,9 @@ struct GuideDocument: Decodable {
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+        if let part = step.part, !readable(part) { return false }
+        if let region = step.region, !region.contains(/^[A-Z]{2}$/) { return false }
+        if let links = step.links, links.contains(id) || Set(links).count != links.count { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }
@@ -191,6 +197,9 @@ struct GuideLibrary {
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "kidnapped", "ransom-demand",
+        "silent-help", "weapon-threat", "abduction-attempt", "break-free", "blocked-exit", "robbery", "fight-back",
+        "threat-now", "witness-attack", "sexual-coercion", "threats-family", "unsafe-ride", "followed-driving",
+        "confined-space", "forced-unlock", "aggressive-person", "public-harassment",
     ]
 
     let guides: [GuideDocument]

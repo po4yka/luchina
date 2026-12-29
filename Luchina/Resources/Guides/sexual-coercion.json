@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "id": "sexual-coercion",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone is pressuring me into sex",
+    "ru": "Меня принуждают к сексу"
+  },
+  "scope": {
+    "en": "Someone ignores your refusal or uses pressure, threats or guilt to get sex.",
+    "ru": "Человек игнорирует отказ, угрожает или заставляет вас чувствовать вину, добиваясь секса."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rainn": {
+      "title": "If someone is pressuring or coercing you",
+      "publisher": "RAINN",
+      "url": "https://rainn.org/strategies-to-reduce-risk-increase-safety/how-to-respond-if-someone-is-pressuring-you/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you can, leave for a place with people you trust. If there is immediate danger, call the emergency services when safe. You do not have to explain why you are leaving.",
+        "ru": "Если можете, уйдите к людям, которым доверяете. При непосредственной опасности вызовите экстренные службы, когда безопасно. Объяснять свой уход не обязательно."
+      },
+      "support": [
+        {
+          "source": "rainn",
+          "passage": "Consent, leaving the situation and reaching a trusted person"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "silent-help",
+        "blocked-exit"
+      ]
+    },
+    {
+      "text": {
+        "en": "You can change your mind at any time. If it feels safe, say you want to stop. Freezing or going silent does not mean you consented.",
+        "ru": "Вы можете передумать в любой момент. Если безопасно, скажите, что хотите остановиться. Если вы замерли или молчали, это не означает согласия."
+      },
+      "support": [
+        {
+          "source": "rainn",
+          "passage": "Consent, leaving the situation and reaching a trusted person"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask someone you trust to stay with you. If an assault may have happened, seek medical care as soon as possible. It was not your fault.",
+        "ru": "Попросите надёжного человека побыть с вами. Если могло произойти насилие, как можно скорее обратитесь за медицинской помощью. Вы не виноваты."
+      },
+      "support": [
+        {
+          "source": "rainn",
+          "passage": "Consent, leaving the situation and reaching a trusted person"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
+        }
+      ],
+      "links": [
+        "after-sexual-assault",
+        "spiked-drink"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "consent pressure coercion unwanted touching",
+    "ru": "согласие давление принуждение секс трогает"
+  }
+}

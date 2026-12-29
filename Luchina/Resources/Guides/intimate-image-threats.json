@@ -1,14 +1,23 @@
 {
   "format": 1,
   "id": "intimate-image-threats",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "photo.badge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "leaving": {
       "title": "Leaving an abusive relationship",
       "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
@@ -18,12 +27,30 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
+    "minor": {
+      "title": "Guide to responding to image-based abuse",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/sites/default/files/2025-07/Respond-4-Guide-to-responding-to-image-based-abuse-15July.pdf",
+      "region": "AU",
+      "published": "2025-07-15",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "nca": {
       "title": "Financially Motivated Sexual Extortion (Sextortion)",
       "publisher": "National Crime Agency",
       "url": "https://www.nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
       "region": "GB",
       "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -36,6 +63,15 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
+    "stop": {
+      "title": "Frequently Asked Questions",
+      "publisher": "StopNCII.org",
+      "url": "https://stopncii.org/faq/?lang=en-gb",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "stopncii": {
       "title": "How StopNCII.org Works",
       "publisher": "StopNCII.org",
@@ -44,9 +80,25 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "take": {
+      "title": "Take It Down – Frequently Asked Questions",
+      "publisher": "National Center for Missing & Exploited Children",
+      "url": "https://takeitdown.ncmec.org/faq/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "age": {
+      "amount": 18,
+      "unit": "year",
+      "source": "take",
+      "quote": "If you were under age 18"
+    }
+  },
   "title": {
     "en": "Online blackmail",
     "ru": "Шантаж в интернете"
@@ -78,8 +130,8 @@
     },
     {
       "text": {
-        "en": "Tell a person whom you trust. If you are in danger or think about harming yourself, get help at once: call the emergency number or a crisis line. If the person who threatens you can look at your phone, read the last step first.",
-        "ru": "Расскажите тому, кому доверяете. Если вам угрожает опасность или появились мысли причинить себе вред, сразу обратитесь за помощью: позвоните в экстренную службу или на линию психологической помощи. Если тот, кто угрожает, может заглянуть в ваш телефон, сначала прочитайте последний шаг."
+        "en": "If the person can monitor your device, use a safer one before seeking help or saving anything. Tell someone you trust. If you are in immediate danger or may hurt yourself, seek emergency help now.",
+        "ru": "Если человек может следить за устройством, используйте более безопасное, прежде чем искать помощь или сохранять сведения. Расскажите тому, кому доверяете. При непосредственной опасности или риске навредить себе срочно вызовите помощь."
       },
       "support": [
         {
@@ -93,7 +145,14 @@
         {
           "source": "scot",
           "passage": "How to report sextortion"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
         }
+      ],
+      "links": [
+        "phone-surveillance"
       ]
     },
     {
@@ -114,8 +173,8 @@
     },
     {
       "text": {
-        "en": "Save evidence before you block the person. Make screenshots of the messages, the profile and its address, phone numbers and payment details. Do not delete anything.",
-        "ru": "Сохраните доказательства до того, как заблокируете этого человека. Сделайте снимки экрана с перепиской, профилем и ссылкой на него, номерами телефонов и платёжными данными. Ничего не удаляйте."
+        "en": "If safe, record usernames, links, threats and times. Do not download, copy, screenshot or forward intimate images of anyone who may have been under {age} years old when the images were made.",
+        "ru": "Если безопасно, запишите имена аккаунтов, ссылки, угрозы и время. Не скачивайте, не копируйте, не пересылайте и не снимайте с экрана интимные изображения тех, кому на момент съёмки могло быть меньше {age} лет."
       },
       "support": [
         {
@@ -125,6 +184,18 @@
         {
           "source": "scot",
           "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "minor",
+          "passage": "Collecting evidence, page 6"
+        },
+        {
+          "source": "evidence",
+          "passage": "Screen capture and safe storage"
+        },
+        {
+          "source": "take",
+          "passage": "Age at capture and images not on your device"
         }
       ]
     },
@@ -166,8 +237,8 @@
     },
     {
       "text": {
-        "en": "Ask the app or the site to remove the images. Adults can also use StopNCII.org, even if the images are not published yet. It makes a digital fingerprint of the image, and the image stays on your device. Write down the case number and the PIN. The service works only on the sites and apps that take part.",
-        "ru": "Попросите приложение или сайт удалить изображения. Взрослые могут также обратиться на StopNCII.org, даже если изображения ещё не опубликованы. Сервис создаёт цифровой отпечаток изображения, а само изображение остаётся на вашем устройстве. Запишите номер обращения и PIN-код. Сервис действует только на площадках, которые в нём участвуют."
+        "en": "If you were {age} years old or older in the image, ask the site to remove it. If you still have the file, StopNCII can create a digital fingerprint on your device for participating platforms. It cannot remove every copy.",
+        "ru": "Если в момент съёмки вам было {age} лет или больше, попросите сайт удалить материал. Если файл у вас есть, StopNCII может создать его цифровой отпечаток на устройстве для платформ-участниц. Сервис не может удалить все копии."
       },
       "support": [
         {
@@ -181,13 +252,21 @@
         {
           "source": "scot",
           "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "stop",
+          "passage": "Who can use this service?"
         }
-      ]
+      ],
+      "part": {
+        "en": "At least {age} years old at the time",
+        "ru": "На момент съёмки {age} лет или больше"
+      }
     },
     {
       "text": {
-        "en": "If you are a child or a teenager, tell an adult whom you trust, and the police. Take It Down is a service that helps to remove images of children and teenagers.",
-        "ru": "Если вы ребёнок или подросток, расскажите взрослому, которому доверяете, и полиции. Удалить изображения детей и подростков помогает сервис Take It Down."
+        "en": "Under {age} years old when it was made, even if you are an adult now? Report it to the site. Take It Down can help if the file is already on your device. Do not request or download it. If you are a child, tell a trusted adult.",
+        "ru": "В момент съёмки вам было меньше {age} лет, даже если сейчас вы взрослый? Сообщите сайту. Если файл уже на устройстве, может помочь Take It Down. Не просите прислать файл и не скачивайте его. Если вы ребёнок, расскажите взрослому, которому доверяете."
       },
       "support": [
         {
@@ -197,8 +276,16 @@
         {
           "source": "scot",
           "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "take",
+          "passage": "Age at capture and images not on your device"
         }
-      ]
+      ],
+      "part": {
+        "en": "Under {age} years old at the time",
+        "ru": "На момент съёмки меньше {age} лет"
+      }
     },
     {
       "text": {

@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "public-harassment",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Harassment on the street or on public transport",
+    "ru": "Домогательства на улице или в транспорте"
+  },
+  "scope": {
+    "en": "Someone is touching you without consent, following you or making unwanted sexual comments.",
+    "ru": "Вас трогают без согласия, преследуют или отпускают нежелательные сексуальные замечания."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "btp": {
+      "title": "Speak up, interrupt",
+      "publisher": "British Transport Police",
+      "url": "https://www.btp.police.uk/police-forces/british-transport-police/areas/campaigns/Railway-Guardian/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move near other people or staff if you can. On a bus or train, tell the driver, guard or another member of staff what is happening.",
+        "ru": "По возможности перейдите ближе к людям или сотрудникам. В автобусе или поезде скажите водителю, проводнику или другому сотруднику, что происходит."
+      },
+      "support": [
+        {
+          "source": "avon",
+          "passage": "On foot"
+        },
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is immediate danger, call the emergency services as soon as it is safe or ask another passenger to call. You do not have to confront the person.",
+        "ru": "При непосредственной опасности вызовите экстренные службы, как только это безопасно, или попросите другого пассажира позвонить. Вы не обязаны вступать в спор."
+      },
+      "support": [
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ],
+      "links": [
+        "under-attack"
+      ]
+    },
+    {
+      "text": {
+        "en": "You can report what happened to the police. If you experienced sexual assault, get medical care as soon as possible. It was not your fault.",
+        "ru": "О случившемся можно сообщить в полицию. После сексуального насилия как можно скорее обратитесь за медицинской помощью. Вы не виноваты."
+      },
+      "support": [
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
+        }
+      ],
+      "links": [
+        "after-sexual-assault"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "harassment groping bus train unwanted touching",
+    "ru": "домогаются пристаёт трогает автобус метро поезд"
+  }
+}

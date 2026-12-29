@@ -1,47 +1,29 @@
 {
   "format": 1,
   "id": "violence-at-home-now",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "door.left.hand.open",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "govuk": {
+      "title": "Domestic abuse: how to get help",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+      "region": "GB",
+      "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
     "ifas": {
       "title": "Information for Victims of Strangulation",
       "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
       "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
       "region": "GB",
       "published": "2023-03-16",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ojd": {
-      "title": "Domestic Violence Safety Plan",
-      "publisher": "Oregon Judicial Department",
-      "url": "https://www.courts.oregon.gov/programs/family/domestic-violence/Documents/DVSafetyPlan.pdf",
-      "region": "US",
-      "published": "2020-04-17",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "mnpd": {
-      "title": "Domestic Violence Separation Safety Plan",
-      "publisher": "Metropolitan Nashville Police Department",
-      "url": "https://www.nashville.gov/departments/police/investigative-services/interpersonal-crimes-branch/domestic-violence/separation-safety-plan",
-      "region": "US",
-      "published": "2021-08-10",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "paovs": {
-      "title": "Safety Planning",
-      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
-      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
-      "region": "US",
-      "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -54,14 +36,32 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "govuk": {
-      "title": "Domestic abuse: how to get help",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
-      "region": "GB",
-      "published": "2026-11-25",
+    "mnpd": {
+      "title": "Domestic Violence Separation Safety Plan",
+      "publisher": "Metropolitan Nashville Police Department",
+      "url": "https://www.nashville.gov/departments/police/investigative-services/interpersonal-crimes-branch/domestic-violence/separation-safety-plan",
+      "region": "US",
+      "published": "2021-08-10",
       "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ojd": {
+      "title": "Domestic Violence Safety Plan",
+      "publisher": "Oregon Judicial Department",
+      "url": "https://www.courts.oregon.gov/programs/family/domestic-violence/Documents/DVSafetyPlan.pdf",
+      "region": "US",
+      "published": "2020-04-17",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "paovs": {
+      "title": "Safety Planning",
+      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
+      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -108,7 +108,11 @@
           "source": "mnpd",
           "passage": "Step 1: Safety during a violent incident"
         }
-      ]
+      ],
+      "part": {
+        "en": "Cannot leave",
+        "ru": "Не могу уйти"
+      }
     },
     {
       "text": {
@@ -140,6 +144,9 @@
           "source": "govuk",
           "passage": "How to call the police when you can’t speak"
         }
+      ],
+      "links": [
+        "silent-help"
       ]
     },
     {
@@ -152,7 +159,11 @@
           "source": "paovs",
           "passage": "Plan with your children and identify a safe place for them"
         }
-      ]
+      ],
+      "part": {
+        "en": "Children at home",
+        "ru": "Дома дети"
+      }
     },
     {
       "text": {
@@ -176,8 +187,8 @@
     },
     {
       "text": {
-        "en": "If you are injured, go to a hospital or a doctor. You can ask the doctor to write down your injuries. If someone squeezed your neck, get medical help as soon as possible, even if you see no marks, and open the card “Pressure on the neck”.",
-        "ru": "Если вы получили травму, обратитесь в больницу или к врачу. Можно попросить врача записать травмы. Если вам сдавили шею, как можно скорее обратитесь за медицинской помощью, даже если следов не видно, и откройте карточку «Сдавили шею»."
+        "en": "If you are injured, go to a hospital or a doctor. You can ask the doctor to write down your injuries. If someone squeezed your neck, get medical help as soon as possible, even if you see no marks.",
+        "ru": "Если вы получили травму, обратитесь в больницу или к врачу. Можно попросить врача записать травмы. Если вам сдавили шею, как можно скорее обратитесь за медицинской помощью, даже если следов не видно."
       },
       "support": [
         {
@@ -188,6 +199,9 @@
           "source": "ifas",
           "passage": "When to seek help?"
         }
+      ],
+      "links": [
+        "after-strangulation"
       ]
     },
     {

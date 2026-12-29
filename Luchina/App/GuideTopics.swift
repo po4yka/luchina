@@ -44,7 +44,7 @@ enum GuideGroup: String, CaseIterable, Identifiable {
         case .supplies: (app.text("Water, food and self-sufficiency", table: "GuideBrowser"), "drop")
         case .disasters: (app.text("Natural disasters", table: "GuideBrowser"), "cloud.bolt.rain")
         case .outdoors: (app.text("Nature and survival", table: "GuideBrowser"), "mountain.2")
-        case .safety: (app.text("Personal safety", table: "GuideBrowser"), "shield")
+        case .safety: (app.text("Personal safety and self-defence", table: "GuideBrowser"), "shield")
         case .civil: (app.text("Civil protection", table: "GuideBrowser"), "building.2")
         case .travel: (app.text("Transport and travel", table: "GuideBrowser"), "car")
         case .digital: (app.text("Communication, money and digital safety", table: "GuideBrowser"), "antenna.radiowaves.left.and.right")
@@ -88,11 +88,14 @@ enum GuideGroup: String, CaseIterable, Identifiable {
 /// Index only the public catalog supplied by the caller. Keep the regional call above the browser.
 /// A new guide from a package can arrive before this version of the app knows its subject.
 struct GuideTopics {
+    private var safety: [String: Guide] = [:]
     private var rows: [GuideGroup: [Guide]] = [:]
 
     init(_ catalog: [Guide]) {
+        let related = Set(SafetySection.allCases.flatMap(\.ids))
         for guide in catalog where guide.id != SearchTerms.call {
             var groups = Self.membership[guide.id] ?? [.other]
+            if related.contains(guide.id) { safety[guide.id] = guide }
             switch guide.urgency {
             case .immediate: groups.insert(.danger)
             case .plan: groups.insert(.prepare)
@@ -106,18 +109,31 @@ struct GuideTopics {
 
     subscript(group: GuideGroup) -> [Guide] { rows[group] ?? [] }
 
+    // A related guide keeps its primary topic. Never look up an ID outside the supplied catalog.
+    func safetyGuides(in section: SafetySection) -> [Guide] {
+        section.ids.compactMap { safety[$0] }
+    }
+
+    func count(in group: GuideGroup) -> Int {
+        group == .safety ? safety.count : self[group].count
+    }
+
     func groups(in grouping: GuideGrouping) -> [GuideGroup] {
-        grouping.groups.filter { rows[$0] != nil }
+        grouping.groups.filter { $0 == .safety ? !safety.isEmpty : rows[$0] != nil }
     }
 
     /// One topic per guide. Add tags only for situations that the guide covers.
     static let membership: [String: Set<GuideGroup>] = [
+        "abduction-attempt": [.safety, .street, .car, .myself, .child],
         "abuse-warning-signs": [.safety, .home, .myself],
         "after-assault": [.safety, .hours, .recovery, .myself],
         "after-earthquake": [.disasters, .hours, .day, .recovery, .home, .street],
         "after-flood": [.disasters, .recovery, .home, .noWater],
+        "after-leaving": [.safety, .home, .work, .child, .recovery, .myself],
         "after-sexual-assault": [.safety, .hours, .day, .recovery, .myself],
         "after-strangulation": [.health, .pregnancy, .myself],
+        "after-trauma": [.safety, .recovery, .myself, .adult],
+        "aggressive-person": [.safety, .work, .street, .transit, .myself],
         "allergic-reaction": [.health, .adult, .child, .pregnancy],
         "altitude-sickness": [.outdoors, .hours, .wilderness, .myself],
         "animal-bite": [.health, .hours, .street, .wilderness],
@@ -127,6 +143,7 @@ struct GuideTopics {
         "avalanche": [.disasters, .wilderness],
         "battery-fire": [.utilities, .home, .work],
         "being-followed": [.safety, .street, .car, .myself],
+        "blocked-exit": [.safety, .street, .transit, .myself],
         "break-free": [.safety, .myself],
         "broken-bone": [.health, .hours, .adult, .child],
         "burns": [.health, .hours, .home, .child, .adult],
@@ -140,19 +157,23 @@ struct GuideTopics {
         "carbon-monoxide-prevention": [.utilities, .home, .noPower],
         "chemical-release": [.civil, .home, .street, .work, .shelter],
         "child-dehydration": [.family, .hours, .child, .infant],
+        "child-disclosure": [.safety, .home, .school, .child, .hours],
         "child-fever": [.family, .hours, .child, .infant],
         "choking": [.health, .adult, .child, .pregnancy],
         "choking-infant": [.health, .infant],
         "clothes-on-fire": [.utilities, .myself],
         "cold-water": [.outdoors, .water, .myself],
+        "confined-space": [.safety, .home, .street, .car, .myself],
         "contact-plan": [.digital, .home, .school, .abroad, .noSignal],
         "cook-without-power": [.supplies, .extended, .home, .noPower],
         "cooking-fire": [.utilities, .home],
         "cpr-adult": [.health, .adult],
         "cpr-child": [.health, .child, .infant],
         "danger-at-home": [.safety, .home, .myself],
+        "de-escalation": [.safety, .street, .work, .myself],
         "dehydration": [.health, .hours, .day, .adult, .child],
         "distress-signals": [.outdoors, .hours, .wilderness, .noSignal],
+        "doxing": [.safety, .home, .work, .school, .hours, .myself],
         "earthquake": [.disasters, .home, .street, .car, .work, .school],
         "earthquake-prepare": [.disasters, .home],
         "electric-shock": [.health, .home, .work],
@@ -165,11 +186,13 @@ struct GuideTopics {
         "fight-back": [.safety, .myself],
         "flood-at-home": [.disasters, .home],
         "flood-warning": [.disasters, .hours, .home],
+        "followed-driving": [.safety, .car, .myself],
         "food-after-flood": [.supplies, .recovery, .home],
         "food-after-power-cut": [.supplies, .hours, .day, .home, .noPower],
         "food-supply": [.supplies, .extended, .home],
         "forced-labour": [.safety, .hours, .work, .abroad, .myself, .noDocuments],
         "forced-marriage": [.safety, .hours, .abroad, .home, .myself],
+        "forced-unlock": [.safety, .street, .home, .myself],
         "fridge-without-power": [.supplies, .hours, .day, .home, .noPower],
         "frostbite": [.health, .hours, .street, .wilderness, .noCare],
         "gas-cylinder": [.utilities, .home],
@@ -188,7 +211,8 @@ struct GuideTopics {
         "infant-feeding": [.family, .day, .extended, .infant, .noWater, .shelter],
         "intimate-image-threats": [.digital, .hours, .myself],
         "intruder-at-home": [.safety, .home, .myself],
-        "kidnap-prevention": [.safety, .street, .school, .abroad, .child, .myself],
+        "kidnap-prevention": [.safety, .street, .school, .child],
+        "kidnap-travel": [.safety, .abroad, .car, .myself],
         "kidnapped": [.safety, .abroad, .myself],
         "landslide": [.disasters, .home, .street, .wilderness],
         "light-and-heat-without-power": [.utilities, .hours, .extended, .home, .noPower, .noHeat],
@@ -210,6 +234,7 @@ struct GuideTopics {
         "poisoning": [.health, .home, .child, .adult],
         "power-cut": [.utilities, .hours, .home, .noPower],
         "power-line-down": [.utilities, .street, .car],
+        "public-harassment": [.safety, .street, .transit, .myself],
         "radiation-emergency": [.civil, .hours, .shelter, .home, .street],
         "ransom-demand": [.safety],
         "recovery-position": [.health, .adult, .child, .infant],
@@ -219,18 +244,25 @@ struct GuideTopics {
         "robbery": [.safety, .hours, .street, .myself, .noDocuments],
         "safer-meeting": [.safety, .street, .car, .myself],
         "safer-water": [.supplies, .extended, .home, .noWater, .pregnancy],
+        "safety-tools": [.safety, .street, .myself],
         "seizure": [.health, .adult, .child, .pregnancy],
         "self-defence-law": [.safety],
         "severe-bleeding": [.health, .adult, .child, .noSignal],
         "sewage-spill": [.utilities, .hours, .recovery, .home],
+        "sexual-coercion": [.safety, .myself, .home, .street],
         "share-status": [.digital, .hours],
+        "silent-help": [.safety, .myself, .disability, .home, .street],
         "snake-bite": [.health, .wilderness],
         "spiked-drink": [.safety, .hours, .myself],
+        "stalking": [.safety, .home, .street, .work, .hours, .myself],
+        "stolen-phone": [.safety, .street, .hours, .myself],
         "stroke": [.health, .adult],
         "strong-wind": [.disasters, .hours, .home, .street],
         "stuck-in-lift": [.utilities, .hours, .home, .work, .myself],
         "sudden-confusion": [.health, .adult, .older],
         "tap-water-notice": [.supplies, .hours, .day, .home, .noWater],
+        "threat-now": [.safety, .street, .home, .myself],
+        "threats-family": [.safety, .home, .school, .child, .adult],
         "tick-bite": [.health, .hours, .wilderness],
         "toilet-without-water": [.supplies, .day, .extended, .home, .noWater],
         "trapped-by-fire": [.utilities, .home, .work, .myself],
@@ -239,11 +271,43 @@ struct GuideTopics {
         "under-attack": [.safety, .street, .myself],
         "unexploded-device": [.civil, .street, .wilderness],
         "unsafe-cans": [.supplies, .hours, .home],
+        "unsafe-ride": [.safety, .car, .transit, .myself],
         "violence-at-home-now": [.safety, .home, .myself],
         "water-containers": [.supplies, .extended, .home],
         "water-supply": [.supplies, .extended, .home, .pregnancy, .noWater],
+        "weapon-threat": [.safety, .street, .myself],
         "wildfire-near-home": [.disasters, .home, .car],
         "wildfire-smoke": [.disasters, .hours, .day, .home, .street, .pregnancy, .child, .older],
+        "witness-attack": [.safety, .street, .transit, .work, .adult],
         "wood-stove": [.utilities, .extended, .home, .noHeat],
     ]
+}
+
+enum SafetySection: String, CaseIterable, Identifiable {
+    case now, street, violence, tracking, defence, help, after
+    var id: Self { self }
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .now: app.text("Immediate danger", table: "GuideBrowser")
+        case .street: app.text("Street and transport", table: "GuideBrowser")
+        case .violence: app.text("Violence and coercion", table: "GuideBrowser")
+        case .tracking: app.text("Stalking and digital safety", table: "GuideBrowser")
+        case .defence: app.text("Self-defence and conflict prevention", table: "GuideBrowser")
+        case .help: app.text("Children and helping others", table: "GuideBrowser")
+        case .after: app.text("After an incident", table: "GuideBrowser")
+        }
+    }
+
+    var ids: [String] {
+        switch self {
+        case .now: ["under-attack", "threat-now", "weapon-threat", "armed-attack", "robbery", "intruder-at-home", "silent-help", "blocked-exit", "abduction-attempt", "violence-at-home-now", "after-strangulation"]
+        case .street: ["being-followed", "followed-driving", "unsafe-ride", "public-harassment", "confined-space", "aggressive-person", "safer-meeting", "kidnap-travel"]
+        case .violence: ["violence-at-home-now", "sexual-coercion", "abuse-warning-signs", "danger-at-home", "forced-labour", "forced-marriage", "threats-family", "kidnapped", "ransom-demand", "after-leaving"]
+        case .tracking: ["stalking", "hidden-tracker", "phone-surveillance", "intimate-image-threats", "doxing", "forced-unlock", "stolen-phone"]
+        case .defence: ["break-free", "fight-back", "de-escalation", "safety-tools", "self-defence-law"]
+        case .help: ["witness-attack", "child-disclosure", "kidnap-prevention", "missing-child", "missing-relative", "help-someone-abused"]
+        case .after: ["after-strangulation", "after-assault", "after-sexual-assault", "spiked-drink", "after-trauma"]
+        }
+    }
 }

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "armed-attack",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "figure.run.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "protectuk": {
       "title": "RUN HIDE TELL",
@@ -17,21 +17,21 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "staysafe": {
-      "title": "Stay Safe: Weapons and firearms attack",
-      "publisher": "ProtectUK",
-      "url": "https://www.protectuk.police.uk/advice-and-guidance/security/stay-safe-weapons-and-firearms-attack",
-      "region": "GB",
-      "published": "2024-03-26",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "staysafe": {
+      "title": "Stay Safe: Weapons and firearms attack",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/security/stay-safe-weapons-and-firearms-attack",
+      "region": "GB",
+      "published": "2024-03-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -60,6 +60,9 @@
           "source": "protectuk",
           "passage": "If you can, get away from the danger."
         }
+      ],
+      "links": [
+        "weapon-threat"
       ]
     },
     {
@@ -104,6 +107,9 @@
           "source": "protectuk",
           "passage": "When it is safe to do so, tell the police"
         }
+      ],
+      "links": [
+        "silent-help"
       ]
     },
     {
@@ -158,5 +164,6 @@
         }
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

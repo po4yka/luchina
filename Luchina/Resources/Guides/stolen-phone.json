@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "stolen-phone",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "My phone was stolen or taken",
+    "ru": "Телефон украли или отобрали"
+  },
+  "scope": {
+    "en": "Your phone is missing after theft or robbery. Someone may have seen the passcode.",
+    "ru": "После кражи или ограбления у вас нет телефона. Другой человек мог видеть код."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "bank": {
+      "title": "Protect your phone",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lost": {
+      "title": "If your iPhone or iPad has been stolen",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/120837",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety. Do not chase anyone or go to a location shown on a map to retrieve the phone. Ask to borrow a phone to contact police.",
+        "ru": "Уйдите в безопасное место. Не преследуйте человека и не идите за телефоном по метке на карте. Попросите телефон для связи с полицией."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        }
+      ],
+      "links": [
+        "robbery"
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe device, use the official device finder to lock the phone if available. For an iPhone, use Lost Mode in Find My. Do not remove it from Find My.",
+        "ru": "С безопасного устройства заблокируйте телефон через официальный сервис поиска, если он доступен. Для iPhone включите режим пропажи в «Локаторе». Не удаляйте устройство из «Локатора»."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact your bank and mobile provider urgently using verified numbers. Ask them to protect your accounts and suspend the stolen SIM. Tell them if anyone saw the passcode.",
+        "ru": "Срочно свяжитесь с банком и оператором по проверенным номерам. Попросите защитить счета и заблокировать украденную сим-карту. Скажите, если кто-то видел код."
+      },
+      "support": [
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check your email and account security on a safe device. Change compromised passwords. Ignore messages asking for codes or passwords to return the phone.",
+        "ru": "На безопасном устройстве проверьте защиту почты и учётных записей. Смените раскрытые пароли. Не сообщайте коды или пароли в ответ на обещание вернуть телефон."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ],
+      "links": [
+        "forced-unlock"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "theft stolen mobile lost mode sim",
+    "ru": "кража украли вырвали телефон симкарта"
+  }
+}

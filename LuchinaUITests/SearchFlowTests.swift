@@ -60,6 +60,27 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testPersonalSafetyRoutes() {
+        for locale in ["en-GB", "ru-GE", "de-DE", "es-ES", "fr-FR", "it-IT", "ka-GE", "pl-PL", "uk-UA"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.group.safety"))
+            tap(any("guide.intruder-at-home"))
+            XCTAssertTrue(any("guide.quickClose").appears())
+            tap(any("guide.part.2"))
+            tap(any("guide.return"))
+            tap(any("guide.link.silent-help"))
+            XCTAssertTrue(any("guide.quickClose").appears())
+            capture("Safety \(locale)")
+            tap(any("guide.return"))
+            XCTAssertTrue(app.reach(any("guide.part.2")))
+            tap(any("guide.quickClose"))
+            XCTAssertFalse(any("guide.instruction").exists)
+            app.terminate()
+        }
+    }
+
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)

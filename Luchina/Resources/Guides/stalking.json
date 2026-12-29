@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "stalking",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Repeated unwanted contact or stalking",
+    "ru": "Меня постоянно преследуют"
+  },
+  "scope": {
+    "en": "Someone keeps appearing near you, contacting you or asking others about you against your wishes.",
+    "ru": "Человек снова и снова появляется рядом, связывается с вами или расспрашивает о вас против вашей воли."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nistalking": {
+      "title": "Stalking",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/stalking",
+      "region": "GB",
+      "published": "2026-12-17",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stalk": {
+      "title": "What to do now if you are being stalked or harassed",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/advice/advice-and-information/beta-stalking-and-harassment/what-to-do-if-youre-being-stalked-or-harassed/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If someone is following you now, go to a busy place if you can. If you are in danger, call the emergency services when it is safe.",
+        "ru": "Если за вами идут прямо сейчас, по возможности идите в людное место. При опасности позвоните в экстренную службу, когда это безопасно."
+      },
+      "support": [
+        {
+          "source": "stalk",
+          "passage": "Stay safe and keep a record"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ],
+      "links": [
+        "being-followed",
+        "followed-driving"
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the police. Do not wait to collect proof. Tell people you trust at home or work and ask them not to give out information about you.",
+        "ru": "Обратитесь в полицию. Не откладывайте обращение ради сбора доказательств. Расскажите тем, кому доверяете дома или на работе. Попросите не сообщать другим сведения о вас."
+      },
+      "support": [
+        {
+          "source": "stalk",
+          "passage": "Stay safe and keep a record"
+        },
+        {
+          "source": "nistalking",
+          "passage": "if you are in immediate danger call 999"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, record each incident with the date, time, place and any witnesses. Save messages where the person cannot see them. Use a safer device if necessary.",
+        "ru": "Если безопасно, записывайте дату, время, место каждого случая и сведения о свидетелях. Храните сообщения там, где преследователь их не увидит. При необходимости используйте другое безопасное устройство."
+      },
+      "support": [
+        {
+          "source": "stalk",
+          "passage": "Stay safe and keep a record"
+        },
+        {
+          "source": "evidence",
+          "passage": "Screen capture and safe storage"
+        }
+      ],
+      "links": [
+        "hidden-tracker",
+        "phone-surveillance"
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid contact with the person. If a change in contact or location sharing could put you at risk, make a safety plan with a support service first.",
+        "ru": "Избегайте общения с преследователем. Если изменение общения или доступа к геопозиции может усилить опасность, сначала составьте план безопасности со службой поддержки."
+      },
+      "support": [
+        {
+          "source": "nistalking",
+          "passage": "if you are in immediate danger call 999"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        }
+      ],
+      "links": [
+        "after-leaving"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "stalking stalker unwanted repeated contact",
+    "ru": "сталкинг сталкер навязчивые звонки караулит бывший"
+  }
+}

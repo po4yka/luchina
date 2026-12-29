@@ -1,29 +1,29 @@
 {
   "format": 1,
   "id": "danger-at-home",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "discreet": true,
   "symbol": "key.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "owh": {
-      "title": "Leaving an abusive relationship",
-      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
-      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
-      "region": "US",
-      "published": "2026-12-07",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "govuk": {
       "title": "Domestic abuse: how to get help",
       "publisher": "GOV.UK",
       "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
       "region": "GB",
       "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "owh": {
+      "title": "Leaving an abusive relationship",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
+      "region": "US",
+      "published": "2026-12-07",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -44,8 +44,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you or your children are in danger now, call the emergency number at once and ask for the police. If you cannot call safely but can get out safely, leave first, together with the children and without your things, and call from a safe place. Your life and the lives of your children are more important than your things. If you cannot speak in the United Kingdom, listen to the operator and answer with a cough or a tap on the handset. On a mobile phone there, also press five twice when you are told to. In other countries, the rules can be different.",
-        "ru": "Если вы или ваши дети в опасности прямо сейчас, сразу звоните в экстренную службу и просите прислать полицию. Если звонить опасно, но можно безопасно выйти, сначала уходите вместе с детьми и без вещей, а звоните из безопасного места. Ваша жизнь и жизнь детей важнее вещей. Если говорить нельзя, в Великобритании слушайте оператора и отвечайте кашлем или стуком по трубке. На мобильном там нужно ещё дважды нажать пять, когда об этом попросят. В других странах правила могут быть другими."
+        "en": "In immediate danger, call for police when safe. If you can leave safely, take the children and go without stopping for belongings. If calling is unsafe, ask a trusted person to call for you when safe.",
+        "ru": "При непосредственной опасности вызовите полицию, как только безопасно. Если можете безопасно уйти, возьмите детей и не задерживайтесь ради вещей. Если звонить опасно, при первой возможности попросите надёжного человека вызвать помощь."
       },
       "support": [
         {
@@ -64,6 +64,10 @@
           "source": "govuk",
           "passage": "How to call the police when you can’t speak"
         }
+      ],
+      "links": [
+        "violence-at-home-now",
+        "silent-help"
       ]
     },
     {
@@ -84,12 +88,15 @@
           "source": "govuk",
           "passage": "Recognise domestic abuse"
         }
+      ],
+      "links": [
+        "phone-surveillance"
       ]
     },
     {
       "text": {
-        "en": "The violence is not your fault. If you are not in danger now, you do not have to leave today or do everything at once. A plan helps even before you decide. But violence usually becomes worse over time, so ask for help as soon as you can. It can be dangerous if the person who hurts you learns that you think about leaving. Try to tell only people who will not tell that person, for example a friend, a doctor or someone at your child’s school, and speak with them alone. Violence often becomes even worse after you leave, so agree with people whom you trust on a plan that helps to keep you and your children safe after you leave.",
-        "ru": "В насилии нет вашей вины. Если прямо сейчас опасности нет, не обязательно уходить сегодня или делать всё сразу. План полезен ещё до того, как вы решите. Но со временем насилие обычно усиливается, поэтому просите о помощи как можно скорее. Если обидчик узнает, что вы думаете об уходе, это может быть опасно. Старайтесь говорить об этом только с теми, кто не расскажет обидчику, например с другом, врачом или сотрудником школы вашего ребёнка, и говорите с ними наедине. После ухода насилие часто становится ещё сильнее, поэтому договоритесь с теми, кому доверяете, о плане, который поможет вам и детям быть в безопасности после ухода."
+        "en": "You are not to blame. If there is no immediate danger, take time to plan. Leaving can increase danger. Ask a domestic abuse service to help you plan without telling the person.",
+        "ru": "Вы не виноваты. Если немедленной угрозы нет, дайте себе время на подготовку. При уходе опасность может усилиться. Попросите службу помощи при домашнем насилии помочь составить план втайне от обидчика."
       },
       "support": [
         {
@@ -112,8 +119,8 @@
     },
     {
       "text": {
-        "en": "Choose a safe place to go, for example with friends or in a shelter for victims of violence, if there is one that can take you. Choose friends, family or neighbours who will not tell the person who hurts you, and agree with them on a secret code word. It tells them that you are in danger. Agree also on what they do then. If possible, agree on a secret place where they can pick you up.",
-        "ru": "Выберите безопасное место, например у друзей или в убежище для пострадавших от насилия, если есть такое, где вас могут принять. Выберите друзей, родных или соседей, которые ничего не расскажут обидчику, и договоритесь с ними о тайном слове. Оно сообщит им, что вы в опасности. Договоритесь и о том, что они тогда сделают. Если можно, договоритесь и о тайном месте, где вас смогут забрать."
+        "en": "Choose a safe destination and a route. Agree on a signal with someone you trust. Decide what they should do when they receive it. Include the children in the plan without asking them to intervene.",
+        "ru": "Выберите безопасное место и путь к нему. Договоритесь с надёжным человеком о сигнале и о том, что делать при его получении. Обсудите с детьми их безопасность. Не просите их вмешиваться."
       },
       "support": [
         {
@@ -124,12 +131,16 @@
           "source": "owh",
           "passage": "Where can I go if I decide to leave?"
         }
-      ]
+      ],
+      "part": {
+        "en": "Plan to leave",
+        "ru": "План ухода"
+      }
     },
     {
       "text": {
-        "en": "Learn the phone numbers of friends, family or a shelter for victims of violence by heart, because your phone can be taken from you. If it is safe, keep near you a second mobile phone that the person who hurts you does not know about. When you call for help, try not to use a home phone or a shared phone: that person can possibly find out whom you called. But if you are in danger now, call the emergency number from any phone that you can reach safely.",
-        "ru": "Выучите наизусть номера друзей, родных или убежища для пострадавших от насилия: телефон у вас могут отобрать. Если это безопасно, держите рядом второй мобильный телефон, о котором обидчик не знает. Когда звоните за помощью, старайтесь не пользоваться домашним или общим телефоном: обидчик, возможно, узнает, кому вы звонили. Но если вы в опасности прямо сейчас, звоните в экстренную службу с любого телефона, до которого можете безопасно добраться."
+        "en": "Memorise the numbers of people you trust and a shelter if available. Think about how to contact them if your phone is taken. Keep a spare phone only if safe.",
+        "ru": "Запомните номера близких и доступного убежища. Продумайте, как с ними связаться, если телефон отберут. Храните запасной телефон, только если это безопасно."
       },
       "support": [
         {
@@ -144,8 +155,8 @@
     },
     {
       "text": {
-        "en": "If you can prepare safely, put documents or their copies, money, medicines and clothes for you and your children where the person who hurts you will not find them, for example outside your home. The most important are money and identity documents, birth certificates and immigration papers. Write down important phone numbers and addresses on paper, and hide it too. If you can, hide spare car keys in case your usual keys are taken. If it is safe, take evidence of the violence with you, for example photos of injuries or damage, or threatening notes. Ask a doctor in private how to get extra medicines and spare glasses or hearing aids for you and your children.",
-        "ru": "Если можно подготовиться безопасно, соберите для себя и детей документы или их копии, деньги, лекарства и одежду там, где обидчик их не найдёт, например вне дома. Важнее всего деньги и удостоверения личности, свидетельства о рождении и миграционные документы. Запишите на бумаге важные телефоны и адреса и тоже спрячьте её. Если можете, спрячьте запасные ключи от машины на случай, если обычные отберут. Если это безопасно, возьмите с собой доказательства насилия, например фотографии травм и повреждений или записки с угрозами. Спросите врача наедине, как получить запас лекарств и запасные очки или слуховые аппараты для вас и детей."
+        "en": "Only if safe, leave copies of documents, money, medicine, keys and clothes for you and the children with someone you trust. Never delay escape to pack or collect them.",
+        "ru": "Только если безопасно, оставьте у надёжного человека копии документов, деньги, лекарства, ключи и одежду для себя и детей. Не задерживайтесь ради сборов и вещей."
       },
       "support": [
         {
@@ -164,8 +175,8 @@
     },
     {
       "text": {
-        "en": "On a safe phone or computer, look for a domestic violence helpline for the country where you are now. It can possibly help you to make a plan and find a shelter for victims of violence. Also find out how to contact the police in this country from a mobile phone and from a landline if you cannot speak, and how to do it if you cannot make calls. If one of these ways needs registration, register in advance when it is safe.",
-        "ru": "С безопасного телефона или компьютера поищите линию помощи при домашнем насилии в стране, где вы сейчас находитесь. Там, возможно, помогут составить план и найти убежище для пострадавших от насилия. Узнайте также, как в этой стране вызвать полицию с мобильного и со стационарного телефона, если вы не можете говорить, и как это сделать, если вы не можете звонить. Если для какого-то из этих способов нужна регистрация, пройдите её заранее, когда это безопасно."
+        "en": "Use a safer device to find a local domestic abuse service. Ask about shelter availability, children and safe transport. If you cannot go home safely, tell someone you trust.",
+        "ru": "С безопасного устройства найдите местную службу помощи при домашнем насилии. Спросите о свободных местах, приёме с детьми и безопасной дороге. Если возвращаться домой опасно, скажите об этом тому, кому доверяете."
       },
       "support": [
         {
@@ -192,6 +203,9 @@
           "source": "owh",
           "passage": "Where can I go if I decide to leave?"
         }
+      ],
+      "links": [
+        "after-leaving"
       ]
     }
   ]

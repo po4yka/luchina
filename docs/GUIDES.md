@@ -10,9 +10,12 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+**Personal safety and self-defence** has seven sections. Immediate danger opens first. The other sections cover the street and transport, violence and coercion, stalking and digital safety, self-defence and conflict prevention, children and helping others, and help after an incident. A section can also show a related guide from health, family, psychology or digital safety. The topic count includes each visible ID once. A section with no visible guide stays hidden.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
+- For a safety guide, also add its ID to at least one list in `SafetySection.ids`. Put urgent action first. Keep the primary topic of a related guide.
 - The catalog supplies **Immediate danger** for `immediate` and **Prepare in advance** for `plan`. Select at least one applicable stage for a `soon` guide. A stage helps people find a guide. It must not change the urgency or the order of the instructions.
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
 - Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the published subset and the full list separately. Use `-showHiddenGuides` only for the full list in Debug.
@@ -46,10 +49,15 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
+| `part` | Optional step title in both guide languages. A button on the first step goes directly to this step. Keep the first action complete without a jump. |
+| `region` | Optional uppercase country code on a later step. Only the selected country gets this step. The first step must work worldwide. Check every numbered position again before attaching a scene. |
+| `links` | Optional list of related guide IDs. Each target must exist. The app shows only visible targets and keeps the return step in memory. Do not put required instructions behind an optional link. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+The guide language controls the step text and the title of each part. The region controls which local steps appear in the guide, search and answers. The review code covers these fields. In a discreet guide, speech and answer excerpts include the scope after the action. A link from a discreet guide keeps quick close and speech confirmation active until the reader returns. The app does not save this route.
 
 ## Discreet guides
 

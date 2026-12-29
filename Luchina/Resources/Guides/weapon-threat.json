@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "id": "weapon-threat",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone threatens me with a weapon",
+    "ru": "Мне угрожают оружием"
+  },
+  "scope": {
+    "en": "Someone threatens you with a knife, a gun or another weapon.",
+    "ru": "Вам угрожают ножом, пистолетом или другим оружием."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "public": {
+      "title": "Personal safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/personal-safety/",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep your distance if you can. If the person wants your belongings, give them up. Do not fight for them or try to use a weapon.",
+        "ru": "По возможности держитесь на расстоянии. Если требуют вещи, отдайте. Не деритесь за них и не применяйте оружие."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "public",
+          "passage": "Personal safety in public places"
+        },
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        }
+      ],
+      "links": [
+        "robbery"
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone is shooting or attacking people, leave by a safe route if you can. If you cannot get away, hide and keep quiet. Silence your phone and turn off vibration.",
+        "ru": "Если стреляют или нападают на людей, по возможности уходите безопасным путём. Если уйти нельзя, спрячьтесь и не шумите. Выключите звук и вибрацию телефона."
+      },
+      "support": [
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        }
+      ],
+      "links": [
+        "armed-attack"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency services as soon as it is safe. Give your location and describe the weapon and the attacker. Do not approach to get a better look.",
+        "ru": "Когда это безопасно, позвоните в экстренную службу. Назовите место, опишите оружие и нападающего. Не приближайтесь, чтобы рассмотреть детали."
+      },
+      "support": [
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "knife gun pointed at me armed threat",
+    "ru": "ножом пистолетом угрожают оружие приставили"
+  }
+}

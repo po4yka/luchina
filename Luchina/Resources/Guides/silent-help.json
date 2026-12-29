@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "id": "silent-help",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "I cannot speak safely",
+    "ru": "Не могу говорить вслух"
+  },
+  "scope": {
+    "en": "Someone could hear you. Silent emergency services vary by country.",
+    "ru": "Вас могут услышать. Способы вызова помощи без голоса зависят от страны."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {
+    "prompt": {
+      "amount": 55,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "press 55"
+    }
+  },
+  "sources": {
+    "leaving": {
+      "title": "Leaving an abusive relationship",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
+      "region": "US",
+      "published": "2026-12-07",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "silent": {
+      "title": "Mobile application – 112Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=22696",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay out of sight if you are hiding. Silence sounds and vibration. If safe, show or send someone you trust your location and ask them to call the emergency services now.",
+        "ru": "Если прячетесь, оставайтесь вне поля зрения. Отключите звук и вибрацию. Если безопасно, покажите или отправьте надёжному человеку ваше местоположение и просьбу срочно вызвать помощь."
+      },
+      "support": [
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        },
+        {
+          "source": "leaving",
+          "passage": "Plan for your safety before and after leaving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In Georgia, if you already have the official emergency app, use chat to give your location. Silent SOS needs GPS and sends your location to the emergency centre for police dispatch. Use it only if safe.",
+        "ru": "В Грузии, если у вас уже есть официальное приложение экстренной службы, сообщите место в чате. Тихий сигнал SOS требует GPS и отправляет местоположение в экстренную службу для вызова полиции. Используйте его, только если безопасно."
+      },
+      "support": [
+        {
+          "source": "silent",
+          "passage": "Chat and Silent Alarm – SOS"
+        }
+      ],
+      "region": "GE"
+    },
+    {
+      "text": {
+        "en": "In the UK, call the emergency services from a mobile if safe. Listen. Only if prompted, press {prompt} to reach police. This does not identify your location.",
+        "ru": "В Великобритании, если безопасно, позвоните в экстренную службу с мобильного. Слушайте. Только по подсказке нажмите {prompt} для соединения с полицией. Это не определит ваше местоположение."
+      },
+      "support": [
+        {
+          "source": "ukcall",
+          "passage": "What to do on a mobile phone"
+        }
+      ],
+      "region": "GB"
+    },
+    {
+      "text": {
+        "en": "If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
+        "ru": "Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "leaving",
+          "passage": "Plan for your safety before and after leaving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A message can leave traces or fail to arrive. If help is still needed, try another safe way to reach people. Use another device if yours is monitored.",
+        "ru": "Сообщение может оставить следы или не дойти. Если помощь всё ещё нужна, попробуйте другой безопасный способ связаться с людьми. Если за вашим устройством следят, воспользуйтесь другим."
+      },
+      "support": [
+        {
+          "source": "leaving",
+          "passage": "Plan for your safety before and after leaving"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        }
+      ],
+      "links": [
+        "phone-surveillance"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "silent emergency whisper mute call",
+    "ru": "молча беззвучно шёпотом слышит вызвать"
+  }
+}

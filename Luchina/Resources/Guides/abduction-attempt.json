@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "abduction-attempt",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone is trying to take me away",
+    "ru": "Меня пытаются увести силой"
+  },
+  "scope": {
+    "en": "Someone is trying to move you against your will or force you into a vehicle.",
+    "ru": "Вас против воли пытаются куда-то увести или посадить в машину."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "fcdo": {
+      "title": "Kidnappings or hostages abroad",
+      "publisher": "UK Foreign, Commonwealth & Development Office",
+      "url": "https://www.gov.uk/guidance/kidnappings-or-hostages-abroad",
+      "region": "GB",
+      "published": "2024-05-20",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ncmec": {
+      "title": "KidSmartz",
+      "publisher": "US National Center for Missing and Exploited Children",
+      "url": "https://www.missingkids.org/education/kidsmartz",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "osac": {
+      "title": "Security Awareness Overseas: An Overview",
+      "publisher": "US Department of State, Overseas Security Advisory Council",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-LPS35931/pdf/GOVPUB-S-PURL-LPS35931.pdf",
+      "region": "US",
+      "published": "1994-11-01",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you can get away safely, go towards people or into an open shop. If safe, shout that you are being taken against your will and ask someone to call the police.",
+        "ru": "Если можете безопасно уйти, двигайтесь к людям или в открытый магазин. Если безопасно, крикните, что вас уводят силой, и попросите вызвать полицию."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "ncmec",
+          "passage": "KidSmartz safety rules"
+        }
+      ],
+      "links": [
+        "break-free"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency services as soon as it is safe. Give your location first. Mention any weapon. Describe the vehicle and direction only if you already know them.",
+        "ru": "Как только безопасно, вызовите экстренные службы. Сначала назовите место. Скажите об оружии. Опишите машину и направление, только если они вам уже известны."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are already held, avoid sudden movements and arguments. Do not risk injury to collect details or use the phone.",
+        "ru": "Если вас уже удерживают, избегайте резких движений и споров. Не рискуйте ради сбора сведений или звонка."
+      },
+      "support": [
+        {
+          "source": "fcdo",
+          "passage": "What the FCDO can do"
+        },
+        {
+          "source": "osac",
+          "passage": "Avoidance of Capture or Escape"
+        }
+      ],
+      "links": [
+        "kidnapped"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "abduction grabbing dragging van kidnapping",
+    "ru": "похищение тащат заталкивают увозят хватают"
+  }
+}

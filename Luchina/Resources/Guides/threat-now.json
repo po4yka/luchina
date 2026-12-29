@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "id": "threat-now",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone is threatening me",
+    "ru": "Мне угрожают"
+  },
+  "scope": {
+    "en": "Someone is threatening you or getting closer. You have not been hit.",
+    "ru": "Вам угрожают или подходят всё ближе. Вас ещё не ударили."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move away if you can. Go towards other people or into an open shop. Tell someone there what is happening.",
+        "ru": "Если можете, отойдите. Направляйтесь к людям или в открытый магазин. Скажите, что происходит."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ],
+      "links": [
+        "blocked-exit"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in immediate danger, call the emergency services as soon as it is safe. If you cannot call, ask someone nearby to call for you.",
+        "ru": "При непосредственной опасности вызовите экстренные службы, как только это безопасно. Если сами не можете, попросите кого-нибудь рядом позвонить."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not argue about belongings. If someone demands them by force, let them go. If you see a weapon, keep your distance.",
+        "ru": "Не спорьте из-за вещей. Если их отбирают силой, отдайте. Если видите оружие, держитесь на расстоянии."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        }
+      ],
+      "links": [
+        "weapon-threat",
+        "robbery",
+        "under-attack"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "threatening me closing in intimidation",
+    "ru": "угрожает мне приближается запугивает конфликт"
+  }
+}

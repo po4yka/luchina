@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "witness-attack",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "I see someone being attacked",
+    "ru": "Я вижу нападение"
+  },
+  "scope": {
+    "en": "You see violence or threats against someone else.",
+    "ru": "При вас нападают на человека или угрожают ему."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "btp": {
+      "title": "Speak up, interrupt",
+      "publisher": "British Transport Police",
+      "url": "https://www.btp.police.uk/police-forces/british-transport-police/areas/campaigns/Railway-Guardian/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety. Do not step between people or approach a weapon. Call the emergency services when safe. Give the exact location first.",
+        "ru": "Отойдите в безопасное место. Не вставайте между людьми и не приближайтесь к оружию. Когда безопасно, вызовите экстренные службы. Сначала назовите точное место."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        }
+      ],
+      "links": [
+        "armed-attack"
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the operator about weapons and injuries. Ask a specific bystander to alert staff. Do not pursue the attacker.",
+        "ru": "Сообщите оператору об оружии и раненых. Попросите конкретного очевидца позвать сотрудников. Не преследуйте нападающего."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When it is safe to approach, ask the person what they need. For heavy bleeding, call for an ambulance and follow the dispatcher’s instructions.",
+        "ru": "Когда подходить безопасно, спросите человека, что ему нужно. При сильном кровотечении вызовите скорую и выполняйте указания диспетчера."
+      },
+      "support": [
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ],
+      "links": [
+        "severe-bleeding",
+        "after-assault"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "bystander witness intervene victim",
+    "ru": "свидетель очевидец вмешаться избивают"
+  }
+}

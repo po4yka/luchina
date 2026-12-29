@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "id": "safety-tools",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Choosing a personal alarm and other safety aids",
+    "ru": "Как выбрать средство личной безопасности"
+  },
+  "scope": {
+    "en": "Plan what you can use to attract attention and leave safely.",
+    "ru": "Заранее решите, как привлечь внимание и безопасно уйти."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gbitems": {
+      "title": "Selling, buying and carrying knives and weapons",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/buying-carrying-knives",
+      "region": "GB",
+      "published": "2015-01-22",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Consider a personal alarm. Learn how it works before you need it. Check the battery and keep the device within reach. Plan where to go even if nobody responds.",
+        "ru": "Рассмотрите личную сирену. Заранее разберитесь, как она работает. Проверьте батарею и держите устройство под рукой. Решите, куда уйти, даже если никто не откликнется."
+      },
+      "support": [
+        {
+          "source": "avon",
+          "passage": "On foot"
+        },
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An alarm may attract attention while you leave. If you are hiding, noise can give away your position. Do not delay escape to find a device.",
+        "ru": "Сирена может привлечь внимание, пока вы уходите. Если прячетесь, звук может выдать вас. Не задерживайтесь ради поиска устройства."
+      },
+      "support": [
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "armed-attack"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the local rules before you carry any item for protection or take it across a border. Do not assume that owning it permits carrying or using it.",
+        "ru": "До ношения средства защиты или поездки с ним через границу проверьте местные правила. Разрешение владеть предметом само по себе не гарантирует права его носить или применять."
+      },
+      "support": [
+        {
+          "source": "gbitems",
+          "passage": "Carrying knives or weapons in public"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "self-defence-law"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "personal alarm whistle safety equipment",
+    "ru": "сирена свисток сигнализация средства защиты"
+  }
+}

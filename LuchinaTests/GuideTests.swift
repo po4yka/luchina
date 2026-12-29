@@ -284,6 +284,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
     ("spiked-drink", ["watch": 24, "trace": 12]),
+    ("intimate-image-threats", ["age": 18]), ("silent-help", ["prompt": 55]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)

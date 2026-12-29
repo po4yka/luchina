@@ -1,14 +1,41 @@
 {
   "format": 1,
   "id": "after-strangulation",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "person.bust.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "glos": {
+      "title": "Non-fatal strangulation: there is no safe way to strangle",
+      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
+      "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
+      "region": "GB",
+      "published": "2026-09-15",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "ifas": {
       "title": "Information for Victims of Strangulation",
       "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
@@ -27,30 +54,12 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "glos": {
-      "title": "Non-fatal strangulation: there is no safe way to strangle",
-      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
-      "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
-      "region": "GB",
-      "published": "2026-09-15",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "medsac": {
       "title": "Understanding strangulation and suffocation",
       "publisher": "MEDSAC",
       "url": "https://www.medsac.org.nz/support-for-individuals/understanding-strangulation-and-suffocation",
       "region": "NZ",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -87,8 +96,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, start CPR with the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, начинайте СЛР по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "Call emergency services now for breathing difficulty, weakness, speech changes, loss of consciousness or continued danger. Seek urgent medical care even without marks. If someone does not respond, call now and check breathing. If breathing is abnormal or absent, start CPR.",
+        "ru": "Срочно вызовите экстренную помощь при затруднении дыхания, слабости, нарушении речи, потере сознания или продолжающейся угрозе. Даже без следов срочно обратитесь к врачу. Если человек не реагирует, сразу вызовите помощь и проверьте дыхание. При отсутствии или ненормальном дыхании начните реанимацию."
       },
       "support": [
         {
@@ -102,7 +111,19 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "glos",
+          "passage": "When to seek help"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
@@ -123,7 +144,11 @@
           "source": "glos",
           "passage": "When to seek help"
         }
-      ]
+      ],
+      "part": {
+        "en": "Emergency symptoms",
+        "ru": "Опасные симптомы"
+      }
     },
     {
       "text": {
@@ -215,7 +240,11 @@
           "source": "glos",
           "passage": "Why this is a medical concern"
         }
-      ]
+      ],
+      "part": {
+        "en": "Symptoms that appear later",
+        "ru": "Поздние симптомы"
+      }
     },
     {
       "text": {
@@ -256,6 +285,26 @@
           "passage": "Reporting NFSS to the police"
         }
       ]
+    },
+    {
+      "text": {
+        "en": "If the person is unresponsive but breathing normally, keep their airway open and watch breathing continuously. Avoid moving the neck unless needed to keep the airway open or escape danger. Follow the dispatcher.",
+        "ru": "Если человек не реагирует, но дышит нормально, поддерживайте проходимость дыхательных путей и постоянно следите за дыханием. Не двигайте шею без необходимости для дыхания или спасения от опасности. Слушайте диспетчера."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        }
+      ],
+      "part": {
+        "en": "Helping an unresponsive person",
+        "ru": "Помогаю человеку без сознания"
+      }
     }
   ]
 }

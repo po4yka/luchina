@@ -119,6 +119,9 @@ def check_review(review, guide, code):
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
     for guide in guides.values():
+        for step in guide["steps"]:
+            for target in step.get("links", []):
+                require(target in guides, f"{guide['id']} links to unknown guide {target}")
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
@@ -153,8 +156,17 @@ def check_guide(guide, stem, resources=RESOURCES):
     for text in texts:
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
+    require("region" not in guide["steps"][0], f"{name} needs a common first step")
     for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+        if "part" in step:
+            check_text(guide, step["part"], used)
+        if "region" in step:
+            require(re.fullmatch("[A-Z]{2}", step["region"]), f"{name} needs a country code")
+        if "links" in step:
+            links = step["links"]
+            require(isinstance(links, list) and all(isinstance(link, str) for link in links)
+                    and name not in links and len(links) == len(set(links)), f"{name} has invalid links")
+        require({"text"} <= set(step) <= {"text", "speech", "part", "region", "links", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)

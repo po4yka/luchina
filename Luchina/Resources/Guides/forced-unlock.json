@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "forced-unlock",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone is forcing me to unlock my phone",
+    "ru": "Меня заставляют разблокировать телефон"
+  },
+  "scope": {
+    "en": "Someone demands access to your device or accounts under threat.",
+    "ru": "У вас под угрозой требуют доступ к устройству или аккаунтам."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "applecare": {
+      "title": "Safety considerations",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/safety-considerations-ips84b821dd3/web",
+      "region": "001",
+      "published": "2026-03-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bank": {
+      "title": "Protect your phone",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lost": {
+      "title": "If your iPhone or iPad has been stolen",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/120837",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Protect yourself first. Do not fight over the device or make sudden movements. If you can leave safely, go towards people and call for help.",
+        "ru": "Сначала позаботьтесь о своей безопасности. Не боритесь за устройство и не делайте резких движений. Если путь свободен, уйдите к людям и вызовите помощь."
+      },
+      "support": [
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "robbery",
+        "silent-help"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, use another trusted device to contact your bank and police. Tell the bank which codes, transfers or accounts were involved. Ask it to stop further access.",
+        "ru": "Когда окажетесь в безопасности, с другого надёжного устройства свяжитесь с банком и полицией. Скажите банку, какие коды, переводы или счета затронуты. Попросите закрыть посторонний доступ."
+      },
+      "support": [
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        }
+      ],
+      "links": [
+        "stolen-phone"
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person can return, plan for safety before changing settings. When safe, change exposed passwords and check which devices have access.",
+        "ru": "Если человек может вернуться, продумайте безопасность до изменения настроек. Когда безопасно, смените раскрытые пароли и проверьте, у каких устройств есть доступ."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        },
+        {
+          "source": "applecare",
+          "passage": "Consider your safety before making changes"
+        }
+      ],
+      "links": [
+        "phone-surveillance",
+        "danger-at-home"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "passcode PIN unlock transfer coercion",
+    "ru": "пинкод пароль разблокировка перевод принуждают"
+  }
+}

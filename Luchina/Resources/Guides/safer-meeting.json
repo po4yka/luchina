@@ -1,19 +1,37 @@
 {
   "format": 1,
   "id": "safer-meeting",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "discreet": true,
   "symbol": "cup.and.saucer.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "avon": {
       "title": "Staying safe in public places",
       "publisher": "Avon and Somerset Police",
       "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
       "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eps": {
+      "title": "Online Dating Safety",
+      "publisher": "Edmonton Police Service",
+      "url": "https://www.edmontonpolice.ca/CrimePrevention/PersonalFamilySafety/OnlineSafety/OnlineDating",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nzp": {
+      "title": "Safety advice",
+      "publisher": "New Zealand Police",
+      "url": "https://www.police.govt.nz/advice-services/sexual-assault-and-consent/safety-advice",
+      "region": "NZ",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -27,30 +45,12 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "nzp": {
-      "title": "Safety advice",
-      "publisher": "New Zealand Police",
-      "url": "https://www.police.govt.nz/advice-services/sexual-assault-and-consent/safety-advice",
-      "region": "NZ",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "vicpol": {
       "title": "Safety tips when meeting someone from online",
       "publisher": "Victoria Police",
       "url": "https://www.police.vic.gov.au/safety-tips-when-meeting-someone-from-online",
       "region": "AU",
       "published": "2025-04-17",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "eps": {
-      "title": "Online Dating Safety",
-      "publisher": "Edmonton Police Service",
-      "url": "https://www.edmontonpolice.ca/CrimePrevention/PersonalFamilySafety/OnlineSafety/OnlineDating",
-      "region": "CA",
-      "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -61,8 +61,8 @@
     "ru": "Первая встреча и поездка"
   },
   "scope": {
-    "en": "If you meet a person whom you know only from the internet, or go somewhere alone.",
-    "ru": "Если встречаетесь с тем, кого знаете только по интернету, или отправляетесь куда-то в одиночку."
+    "en": "A date or a sale with someone you know only online.",
+    "ru": "Свидание или сделка с человеком, которого вы знаете только по интернету."
   },
   "terms": {
     "en": "first date online dating meet stranger tinder trip taxi safety",
@@ -155,6 +155,13 @@
           "source": "spiking",
           "passage": "If you’ve been spiked"
         }
+      ],
+      "part": {
+        "en": "On a date",
+        "ru": "На свидании"
+      },
+      "links": [
+        "spiked-drink"
       ]
     },
     {
@@ -175,12 +182,16 @@
           "source": "avon",
           "passage": "In bars, pubs and clubs"
         }
+      ],
+      "links": [
+        "sexual-coercion",
+        "public-harassment"
       ]
     },
     {
       "text": {
-        "en": "Never send money to a person whom you met on the internet, even if you already met this person in real life. The reason does not matter.",
-        "ru": "Никогда не отправляйте деньги тому, с кем познакомились в интернете, даже если вы уже виделись лично. Причина не важна."
+        "en": "For a sale, arrange a handover in a busy public place. If the person insists on an isolated location, cancel. Do not send money in response to pressure.",
+        "ru": "Для сделки договоритесь о передаче вещи в людном общественном месте. Если человек настаивает на безлюдной встрече, отмените её. Не отправляйте деньги под давлением."
       },
       "support": [
         {
@@ -190,8 +201,16 @@
         {
           "source": "eps",
           "passage": "Protect yourself"
+        },
+        {
+          "source": "vicpol",
+          "passage": "Personal safety when meeting in person"
         }
-      ]
+      ],
+      "part": {
+        "en": "A sale or money request",
+        "ru": "Сделка или просьба о деньгах"
+      }
     },
     {
       "text": {
@@ -207,6 +226,13 @@
           "source": "avon",
           "passage": "Tips to stay safe using transport"
         }
+      ],
+      "part": {
+        "en": "Getting home",
+        "ru": "Дорога домой"
+      },
+      "links": [
+        "unsafe-ride"
       ]
     }
   ]

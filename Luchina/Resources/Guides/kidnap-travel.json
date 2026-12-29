@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "id": "kidnap-travel",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Reduce abduction risks on a trip",
+    "ru": "Как снизить риск похищения в поездке"
+  },
+  "scope": {
+    "en": "Before and during travel in an area with a kidnapping risk.",
+    "ru": "До и во время поездки в район с риском похищений."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "bka": {
+      "title": "Prevention and Coping Strategies: Kidnapping, Hostage Taking, Extortion, Attacks",
+      "publisher": "German Federal Criminal Police Office (BKA) and EuNAT, published by the UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
+      "region": "DE",
+      "published": "2017-06-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "canabroad": {
+      "title": "Kidnappings outside Canada",
+      "publisher": "Government of Canada",
+      "url": "https://travel.gc.ca/assistance/if-things-go-wrong/hijacking-kidnappings",
+      "region": "CA",
+      "published": "2026-10-02",
+      "checked": "2026-12-28",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "seattle": {
+      "title": "Personal Safety for Children and Youth",
+      "publisher": "Seattle Public Schools",
+      "url": "https://seattleschools.org/?p=115151",
+      "region": "US",
+      "published": "2024-01-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukabroad": {
+      "title": "Reduce your risk from terrorism while abroad",
+      "publisher": "UK Foreign, Commonwealth and Development Office",
+      "url": "https://www.gov.uk/guidance/reduce-your-risk-from-terrorism-while-abroad",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not post your travel plans or your location, and do not post that you are away from home.",
+        "ru": "Не публикуйте планы поездок и своё местонахождение и не пишите, что вас нет дома."
+      },
+      "support": [
+        {
+          "source": "ukabroad",
+          "passage": "avoid sharing your location or travel plans publicly on social media"
+        },
+        {
+          "source": "canabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "bka",
+          "passage": "Protect your information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before a trip, read the travel advice of your foreign ministry about the place. Avoid travel to places with an increased risk of kidnapping. Find out the emergency number of that country before you go.",
+        "ru": "Перед поездкой прочитайте рекомендации министерства иностранных дел своей страны об этом месте. Избегайте поездок туда, где риск похищения повышен. Заранее узнайте номер экстренной службы той страны."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "bka",
+          "passage": "Travelling safely"
+        },
+        {
+          "source": "ukabroad",
+          "passage": "find out the local emergency numbers for your destination"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give a trusted person your itinerary and return date. Agree when to check in and what they should do if you miss contact. Leave contact details for your accommodation and the relevant authorities.",
+        "ru": "Передайте надёжному человеку маршрут и дату возвращения. Договоритесь, когда выходить на связь и что делать при пропуске. Оставьте контакты места проживания и ответственных служб."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "canabroad",
+          "passage": "If someone you know has been kidnapped abroad"
+        },
+        {
+          "source": "ukabroad",
+          "passage": "tell someone you trust where you are going and when you plan to return"
+        },
+        {
+          "source": "canabroad",
+          "passage": "Engaging with media"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a driver meets you on a trip, agree with the driver on a code word in advance, but do not use the family word. The driver must say it first. If they do not know it, do not get into the car. Use only licensed taxis. On a trip to a place with a risk of kidnapping, change your usual routes and travel times.",
+        "ru": "Если в поездке вас встречает водитель, заранее договоритесь с ним о кодовом слове, но не используйте семейное. Водитель должен первым назвать это слово. Если не знает, не садитесь в машину. Пользуйтесь только такси с лицензией или разрешением. В поездке туда, где есть риск похищения, меняйте привычные маршруты и время поездок."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Travelling safely"
+        },
+        {
+          "source": "seattle",
+          "passage": "Family code word"
+        },
+        {
+          "source": "canabroad",
+          "passage": "While you are away"
+        },
+        {
+          "source": "ukabroad",
+          "passage": "vary regular journeys where possible"
+        }
+      ],
+      "part": {
+        "en": "On arrival",
+        "ru": "По прибытии"
+      },
+      "links": [
+        "unsafe-ride"
+      ]
+    },
+    {
+      "text": {
+        "en": "During the trip, do not go to isolated places with people you do not know or do not trust. Keep expensive things out of sight. Do not discuss your plans or room number where strangers can hear you. Let only people you know or can identify into your room.",
+        "ru": "В поездке не ходите в безлюдные места с теми, кого не знаете или кому не доверяете. Не держите дорогие вещи на виду. Не обсуждайте свои планы и номер комнаты там, где вас могут услышать посторонние. Впускайте в номер только тех, кого знаете или чью личность можете установить."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "canabroad",
+          "passage": "While you are away"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Where there is a risk of kidnapping, follow the local news and look out for unusual or suspicious activity around you. Tell the local authorities about it and follow their instructions. Use cash machines only during the day and only inside banks, hotels or shopping centres. Do not accept romantic or business offers from people you met online.",
+        "ru": "Там, где есть риск похищения, следите за местными новостями и замечайте всё необычное или подозрительное вокруг. Сообщайте об этом местным властям и выполняйте их указания. Пользуйтесь банкоматами только днём и только внутри банков, гостиниц и торговых центров. Не принимайте романтические или деловые предложения от людей, с которыми познакомились в интернете."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "canabroad",
+          "passage": "While you are away"
+        },
+        {
+          "source": "ukabroad",
+          "passage": "follow local news and check travel advice regularly"
+        }
+      ],
+      "links": [
+        "abduction-attempt"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "kidnapping travel itinerary driver hotel",
+    "ru": "похищение путешествие поездка водитель маршрут"
+  }
+}

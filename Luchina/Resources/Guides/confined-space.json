@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "id": "confined-space",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Danger in a lift, entrance or car park",
+    "ru": "Опасность в лифте, подъезде или на парковке"
+  },
+  "scope": {
+    "en": "Someone makes you feel unsafe near a door, a lift or a parked car.",
+    "ru": "Вам угрожает человек возле двери, лифта или машины на стоянке."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "public": {
+      "title": "Personal safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/personal-safety/",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you feel unsafe, stay away from the lift or car. Turn back towards people or staff while you have a clear route.",
+        "ru": "Если чувствуете опасность, не подходите к лифту или машине. Пока путь свободен, вернитесь к людям или персоналу."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "being-followed"
+      ]
+    },
+    {
+      "text": {
+        "en": "If inside a lift, use the alarm or intercom if safe. Leave at a floor where you can reach safety. Avoid pushing past the person.",
+        "ru": "В лифте воспользуйтесь сигналом тревоги или связью с диспетчером, если безопасно. Выйдите на этаже, где можно укрыться. Не пытайтесь протиснуться мимо человека."
+      },
+      "support": [
+        {
+          "source": "public",
+          "passage": "Personal safety in public places"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "blocked-exit"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency services when safe. Give the building address, entrance and floor or the car park level. Ask staff to meet you.",
+        "ru": "Когда безопасно, вызовите экстренные службы. Назовите адрес, подъезд и этаж или уровень парковки. Попросите персонал вас встретить."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "elevator lift garage parking stairs entrance",
+    "ru": "лифт подъезд гараж паркинг лестница"
+  }
+}

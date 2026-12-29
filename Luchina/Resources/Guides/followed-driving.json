@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "id": "followed-driving",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "A vehicle is following me",
+    "ru": "За мной едет машина"
+  },
+  "scope": {
+    "en": "You are driving and think another driver is following you.",
+    "ru": "Вы за рулём и подозреваете, что вас преследуют."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "psni": {
+      "title": "Protect yourself outdoors",
+      "publisher": "Police Service of Northern Ireland",
+      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep your eyes on the road. Put the phone down or give it to a passenger. Lock the doors. Do not drive home.",
+        "ru": "Следите за дорогой. Отложите телефон или передайте пассажиру. Заприте двери. Не езжайте домой."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        },
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drive normally to a busy staffed place or an open police station. Avoid isolated stops. Do not get out to confront the driver.",
+        "ru": "Соблюдайте правила движения. Направляйтесь к людному месту с персоналом или в открытый участок полиции. Избегайте безлюдных остановок. Не выходите выяснять отношения."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        },
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask a passenger to call the emergency services. If alone, call when safe. Give your location and direction. Do not follow the other car to read its plate.",
+        "ru": "Попросите пассажира вызвать экстренные службы. Если вы одни, звоните, когда безопасно. Назовите место и направление. Не преследуйте другую машину ради номера."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Travel and vehicle security"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "stalking"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "tailing car driving pursuit",
+    "ru": "погоня автомобиль преследование едет следом"
+  }
+}

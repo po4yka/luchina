@@ -1,55 +1,28 @@
 {
   "format": 1,
   "id": "ransom-demand",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "phone.badge.waveform.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "bka": {
-      "title": "Prevention and Coping Strategies: Kidnapping, Hostage Taking, Extortion, Attacks",
-      "publisher": "German Federal Criminal Police Office (BKA) and EuNAT, published by the UK National Crime Agency",
-      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
-      "region": "DE",
-      "published": "2017-06-01",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ic3": {
-      "title": "Criminals Using Altered Proof-of-Life Media to Extort Victims in Virtual Kidnapping for Ransom Scams",
-      "publisher": "US FBI Internet Crime Complaint Center",
-      "url": "https://www.ic3.gov/PSA/2025/PSA251205",
-      "region": "US",
-      "published": "2025-12-05",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "fbi": {
-      "title": "FBI El Paso Warns Public of an Increase of Kidnapping/Virtual Kidnapping Extortion Crimes in the Borderland",
-      "publisher": "US FBI, El Paso Field Office",
-      "url": "https://www.fbi.gov/contact-us/field-offices/albuquerque/news/fbi-el-paso-warns-public-of-an-increase-of-kidnappingvirtual-kidnapping-extortion-crimes-in-the-borderland",
-      "region": "US",
-      "published": "2022-02-04",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "rcmp": {
-      "title": "Richmond RCMP warns public of Virtual Kidnapping scams",
-      "publisher": "Royal Canadian Mounted Police",
-      "url": "https://rcmp.ca/en/bc/richmond/news/2026/05/4353455",
-      "region": "CA",
-      "published": "2026-05-25",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "apple": {
       "title": "Record and transcribe a call on iPhone",
       "publisher": "Apple Support",
       "url": "https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios",
       "region": "001",
       "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bka": {
+      "title": "Prevention and Coping Strategies: Kidnapping, Hostage Taking, Extortion, Attacks",
+      "publisher": "German Federal Criminal Police Office (BKA) and EuNAT, published by the UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
+      "region": "DE",
+      "published": "2017-06-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -60,6 +33,42 @@
       "region": "CA",
       "published": "2026-10-02",
       "checked": "2026-12-28",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fbi": {
+      "title": "FBI El Paso Warns Public of an Increase of Kidnapping/Virtual Kidnapping Extortion Crimes in the Borderland",
+      "publisher": "US FBI, El Paso Field Office",
+      "url": "https://www.fbi.gov/contact-us/field-offices/albuquerque/news/fbi-el-paso-warns-public-of-an-increase-of-kidnappingvirtual-kidnapping-extortion-crimes-in-the-borderland",
+      "region": "US",
+      "published": "2022-02-04",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "fbihelp": {
+      "title": "Virtual kidnapping",
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/news/stories/virtual-kidnapping",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ic3": {
+      "title": "Criminals Using Altered Proof-of-Life Media to Extort Victims in Virtual Kidnapping for Ransom Scams",
+      "publisher": "US FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2025/PSA251205",
+      "region": "US",
+      "published": "2025-12-05",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "rcmp": {
+      "title": "Richmond RCMP warns public of Virtual Kidnapping scams",
+      "publisher": "Royal Canadian Mounted Police",
+      "url": "https://rcmp.ca/en/bc/richmond/news/2026/05/4353455",
+      "region": "CA",
+      "published": "2026-05-25",
+      "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -79,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Take the threat seriously, but do not hurry. For now, do not agree to any demand and do not promise anything, even if you hear threats. Do not send money or gift cards, and do not give cash to anyone.",
-        "ru": "Отнеситесь к угрозе серьёзно, но не торопитесь. Пока не соглашайтесь ни на какие требования и ничего не обещайте, даже если слышите угрозы. Не переводите деньги, не отправляйте подарочные карты и никому не передавайте наличные."
+        "en": "Take the threat seriously. Contact police immediately when safe, even if this could be a scam. Do not wait for proof. Do not promise or send money.",
+        "ru": "Отнеситесь к угрозе серьёзно. Как только безопасно, сразу свяжитесь с полицией, даже если подозреваете обман. Не ждите доказательств. Не обещайте и не переводите деньги."
       },
       "support": [
         {
@@ -94,13 +103,17 @@
         {
           "source": "rcmp",
           "passage": "What you should do"
+        },
+        {
+          "source": "fbihelp",
+          "passage": "Contact local law enforcement immediately"
         }
       ]
     },
     {
       "text": {
-        "en": "Check where the person is and if they are safe. Call the person from another phone during the call, send a message, or ask people who may be with them. If you cannot check during the call, say that you need time, agree on the time of the next call, end the call and check immediately. If the person is safe, stop all contact with the caller and report the scam to the police.",
-        "ru": "Проверьте, где близкий человек и всё ли с ним в порядке. Во время разговора позвоните ему с другого телефона, напишите или спросите тех, кто может быть рядом с ним. Если во время разговора проверить нельзя, скажите, что вам нужно время, договоритесь, когда вам перезвонят, закончите разговор и сразу проверьте. Если близкий человек в безопасности, прекратите общение со звонящим и сообщите об обмане в полицию."
+        "en": "If another phone or a trusted helper is available, check on your relative through a known number in parallel. Do not delay the police call for this.",
+        "ru": "Если есть другой телефон или надёжный помощник, одновременно свяжитесь с близким по известному вам номеру. Не откладывайте ради этого звонок в полицию."
       },
       "support": [
         {
@@ -123,8 +136,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number or the police immediately from another phone. If you cannot, call as soon as the conversation ends. Do not wait until you reach the person. Do this even if the caller forbids it and even if you are not sure that the kidnapping is real. The police can help you without the knowledge of the kidnappers.",
-        "ru": "Немедленно позвоните по экстренному номеру или в полицию с другого телефона. Если это невозможно, позвоните сразу после разговора. Не ждите, пока свяжетесь с близким человеком. Сделайте это, даже если вам это запрещают и даже если вы не уверены, что похищение настоящее. Полиция может помогать вам незаметно для похитителей."
+        "en": "If you have only one phone, give priority to reaching police as soon as safely possible. Give them the caller’s details and what you know about your relative’s location. Follow their instructions.",
+        "ru": "Если телефон один, при первой безопасной возможности свяжитесь прежде всего с полицией. Передайте данные звонившего и всё, что знаете о местонахождении близкого. Следуйте указаниям полиции."
       },
       "support": [
         {
@@ -138,6 +151,10 @@
         {
           "source": "rcmp",
           "passage": "Report Fraud"
+        },
+        {
+          "source": "fbihelp",
+          "passage": "Contact local law enforcement immediately"
         }
       ]
     },
@@ -191,12 +208,16 @@
           "source": "ic3",
           "passage": "The scam; Tips to protect yourself; Report it"
         }
-      ]
+      ],
+      "part": {
+        "en": "Preserve details safely",
+        "ru": "Безопасно сохранить сведения"
+      }
     },
     {
       "text": {
-        "en": "Record the next calls if you can. Use a second device, such as a voice recorder. If you use the call recording of the iPhone, the caller hears a notice that the call is recorded. This function is not available in some countries.",
-        "ru": "По возможности записывайте следующие звонки. Используйте второе устройство, например диктофон. Если включить запись звонка на iPhone, звонящий услышит уведомление о записи. Эта функция есть не во всех странах."
+        "en": "Ask police about the safety and legality of recording. The built-in iPhone recording feature notifies everyone on the call. Do not risk alerting the caller.",
+        "ru": "Уточните у полиции, безопасна и законна ли запись. Встроенная запись звонка на iPhone уведомляет участников разговора. Не рискуйте насторожить звонящего."
       },
       "support": [
         {
@@ -259,7 +280,12 @@
           "source": "ic3",
           "passage": "Tips to protect yourself: a code word that only you and your loved ones know"
         }
-      ]
+      ],
+      "part": {
+        "en": "For the future",
+        "ru": "На будущее"
+      }
     }
-  ]
+  ],
+  "discreet": true
 }

@@ -1,31 +1,13 @@
 {
   "format": 1,
   "id": "kidnap-prevention",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "bka": {
-      "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
-      "publisher": "German Federal Criminal Police Office, published by the UK National Crime Agency",
-      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
-      "region": "DE",
-      "published": "2017-06-01",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ncmec": {
-      "title": "KidSmartz",
-      "publisher": "US National Center for Missing and Exploited Children",
-      "url": "https://www.missingkids.org/education/kidsmartz",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "alberta": {
       "title": "Child Safety: Preventing Child Abduction",
       "publisher": "MyHealth Alberta, Government of Alberta",
@@ -35,30 +17,12 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "weatherford": {
-      "title": "Child Safety for Parents",
-      "publisher": "City of Weatherford, Texas",
-      "url": "https://weatherfordtx.gov/825/Child-Safety-for-Parents",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "seattle": {
-      "title": "Personal Safety for Children and Youth",
-      "publisher": "Seattle Public Schools",
-      "url": "https://seattleschools.org/?p=115151",
-      "region": "US",
-      "published": "2024-01-26",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nswschool": {
-      "title": "Back to school social media safety",
-      "publisher": "New South Wales Government",
-      "url": "https://www.nsw.gov.au/education-and-training/digital-citizenship/parents-and-carers/back-to-school-socials-safety",
-      "region": "AU",
-      "published": "2026-09-28",
+    "bka": {
+      "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
+      "publisher": "German Federal Criminal Police Office, published by the UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
+      "region": "DE",
+      "published": "2017-06-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -71,37 +35,55 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "ukabroad": {
-      "title": "Reduce your risk from terrorism while abroad",
-      "publisher": "UK Foreign, Commonwealth and Development Office",
-      "url": "https://www.gov.uk/guidance/reduce-your-risk-from-terrorism-while-abroad",
-      "region": "GB",
-      "published": "2026-12-24",
+    "ncmec": {
+      "title": "KidSmartz",
+      "publisher": "US National Center for Missing and Exploited Children",
+      "url": "https://www.missingkids.org/education/kidsmartz",
+      "region": "US",
+      "published": "2026-12-27",
       "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "canabroad": {
-      "title": "Kidnappings outside Canada",
-      "publisher": "Government of Canada",
-      "url": "https://travel.gc.ca/assistance/if-things-go-wrong/hijacking-kidnappings",
-      "region": "CA",
-      "published": "2026-10-02",
-      "checked": "2026-12-28",
+    "nswschool": {
+      "title": "Back to school social media safety",
+      "publisher": "New South Wales Government",
+      "url": "https://www.nsw.gov.au/education-and-training/digital-citizenship/parents-and-carers/back-to-school-socials-safety",
+      "region": "AU",
+      "published": "2026-09-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "seattle": {
+      "title": "Personal Safety for Children and Youth",
+      "publisher": "Seattle Public Schools",
+      "url": "https://seattleschools.org/?p=115151",
+      "region": "US",
+      "published": "2024-01-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "weatherford": {
+      "title": "Child Safety for Parents",
+      "publisher": "City of Weatherford, Texas",
+      "url": "https://weatherfordtx.gov/825/Child-Safety-for-Parents",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Lower the risk of kidnapping",
-    "ru": "Как снизить риск похищения"
+    "en": "Protect a child from abduction",
+    "ru": "Как защитить ребёнка от похищения"
   },
   "scope": {
-    "en": "For families and for travel to a place with a risk of kidnapping. These steps lower the risk but do not remove it.",
-    "ru": "Для семей и для поездок туда, где есть риск похищения. Эти шаги снижают риск, но не исключают его."
+    "en": "Plan with the child, carers and school who can collect the child.",
+    "ru": "Заранее обсудите с ребёнком, школой и близкими, кто может его забирать."
   },
   "terms": {
-    "en": "kidnapping abduction prevention child school pick up code word stranger travel taxi social media",
-    "ru": "похищение профилактика ребёнок забрать из школы кодовое слово незнакомец поездка такси соцсети безопасность детей"
+    "en": "abduction prevention child pickup school stranger code word",
+    "ru": "похищение ребёнка школа незнакомец кодовое слово"
   },
   "steps": [
     {
@@ -138,8 +120,8 @@
     },
     {
       "text": {
-        "en": "Agree on a family code word in person. If someone comes for the child unexpectedly, this person must say the word first, and the child must not give it away. If this person does not know the word, the child must not go with them. If they know it, the child must still ask you or the adult who looks after them now, for example a teacher. If there is nobody to ask, the child must not go.",
-        "ru": "Договоритесь о семейном кодовом слове при личном разговоре. Если за ребёнком неожиданно пришёл кто-то другой, этот человек должен первым назвать слово, а ребёнок не должен его называть или подсказывать. Если этот человек не знает слова, ребёнку идти с ним нельзя. Если знает, ребёнок всё равно сначала спрашивает вас или взрослого, который сейчас за ним присматривает, например учителя. Если спросить некого, идти нельзя."
+        "en": "Agree on a private family code word in person. If someone unexpectedly comes to collect the child, they must say the word first. Teach the child to check with you before leaving, even if the person knows the word.",
+        "ru": "Лично договоритесь о секретном семейном слове. Если за ребёнком неожиданно пришли, пришедший должен назвать слово первым. Научите ребёнка проверять разрешение у вас, даже если человек знает слово."
       },
       "support": [
         {
@@ -158,7 +140,11 @@
           "source": "ncmec",
           "passage": "The Common Tricks: The emergency trick"
         }
-      ]
+      ],
+      "part": {
+        "en": "Family code word",
+        "ru": "Семейное кодовое слово"
+      }
     },
     {
       "text": {
@@ -178,8 +164,8 @@
     },
     {
       "text": {
-        "en": "Explain common tricks: a gift, a ride, a lost pet, a request for help, a false emergency, a threat to hurt the family or the words “your mother sent me”. The child must refuse, walk away and tell a trusted adult. They must also tell a trusted adult if anyone, even a person they know, asks them to keep a secret or makes them feel uncomfortable. When no adult is at home, the child must not open the door to anyone.",
-        "ru": "Объясните частые уловки: подарок, предложение подвезти, потерявшийся питомец, просьба помочь, выдуманная беда, угроза навредить семье, слова «меня прислала мама». Ребёнок должен отказаться, уйти и рассказать взрослому, которому доверяет. Рассказать нужно и тогда, когда кто угодно, даже знакомый, просит хранить секрет или ребёнку с ним не по себе. Когда дома нет взрослых, ребёнок никому не должен открывать дверь."
+        "en": "Practise saying no to a gift, ride or request to help find a pet. If someone says there is an emergency in the family, the child should check with a trusted adult before going anywhere.",
+        "ru": "Потренируйтесь отказываться от подарка, поездки или просьбы искать питомца. Если кто-то говорит, что с семьёй беда, ребёнку нужно всё проверить у надёжного взрослого, прежде чем куда-либо идти."
       },
       "support": [
         {
@@ -198,12 +184,16 @@
           "source": "seattle",
           "passage": "Family code word"
         }
-      ]
+      ],
+      "part": {
+        "en": "Practise with a child",
+        "ru": "Обсудить с ребёнком"
+      }
     },
     {
       "text": {
-        "en": "The child must not go up to a car that stops. If the car follows them or the driver gets out, the child must run away and shout. The child must also keep away from anyone who follows them on foot and go to people for help. If someone tries to take the child away, the child must shout and run at once to a place with people, for example a shop or a school, and tell an adult. If the child is held, they must shout, pull away and kick. After any such case, call the emergency number or the police yourself at once.",
-        "ru": "Ребёнку нельзя подходить к остановившейся машине. Если машина едет за ним или водитель из неё вышел, нужно убегать и кричать. Если кто-то идёт за ним, нужно держаться от этого человека подальше и идти за помощью туда, где есть люди. Если ребёнка пытаются увести или увезти, он должен сразу кричать и бежать туда, где есть люди, например в магазин или школу, и там рассказать всё взрослому. Если его держат, нужно кричать, вырываться и отбиваться ногами. После любого такого случая сами сразу позвоните в экстренную службу или полицию."
+        "en": "Teach the child to stay away from stopped cars. If someone follows or tries to grab them, they should move away towards people and call loudly for help if safe. Find a safe adult together in places the child visits.",
+        "ru": "Научите ребёнка не подходить к остановившимся машинам. Если его преследуют или пытаются схватить, нужно уходить к людям и громко звать на помощь, если безопасно. Вместе выберите взрослых, к которым можно обратиться в знакомых местах."
       },
       "support": [
         {
@@ -222,12 +212,15 @@
           "source": "seattle",
           "passage": "Outside Rules"
         }
+      ],
+      "links": [
+        "abduction-attempt"
       ]
     },
     {
       "text": {
-        "en": "Practise calmly and often. The child should know by heart the home address, your full name and phone number, and how to call the emergency number and tell the operator where they are and what is happening. Practise this without a real call. The child should not tell strangers their name, address, phone number or school. Exceptions: the emergency operator, the police, rescuers and, if the child is lost or in danger, the adult whom the child asks for help. Explain whom it is better to ask: a police officer in uniform, a shop assistant with a name badge or a parent with children.",
-        "ru": "Отрабатывайте всё это спокойно и регулярно. Ребёнок должен знать наизусть домашний адрес, ваши имя, фамилию и номер телефона и уметь позвонить в экстренную службу, сказать, где он находится и что происходит. Тренируйтесь без настоящего звонка. Посторонним ребёнок не должен сообщать своё имя, адрес, номер телефона и название школы. Исключения: оператор экстренной службы, полиция, спасатели и, если ребёнок потерялся или в опасности, взрослый, к которому он обратился за помощью. Объясните, к кому лучше обращаться: к полицейскому в форме, продавцу с бейджем или родителю с детьми."
+        "en": "Practise calmly. Help the child learn their address, your name and phone number, how to call emergency services and how to explain where they are. Use a pretend phone for practice.",
+        "ru": "Тренируйтесь спокойно. Помогите ребёнку запомнить адрес, ваше имя и телефон. Обсудите, как вызвать экстренные службы и объяснить, где он находится. Для тренировки используйте игрушечный телефон."
       },
       "support": [
         {
@@ -254,8 +247,8 @@
     },
     {
       "text": {
-        "en": "Know where the child is, who is with them and when they will be back. An adult should watch the child when they play outside and on the way to school and to friends. Agree on one route to school and back without shortcuts and show places on it where the child can ask for help. If no adult can go with the child, it is safer to walk in a group, for example with friends.",
-        "ru": "Знайте, где ребёнок, с кем он и когда вернётся. Когда ребёнок играет на улице, идёт в школу или к друзьям, за ним должен присматривать взрослый. Договоритесь об одной дороге в школу и обратно, чтобы ребёнок не срезал путь, и покажите, где по пути можно попросить о помощи. Если взрослый пойти не может, безопаснее ходить в компании, например с друзьями."
+        "en": "Know where the child is, who is with them and when they should return. Agree on safe routes, trusted adults and what to do if plans change. Arrange supervision appropriate for the child.",
+        "ru": "Знайте, где ребёнок, с кем и когда вернётся. Договоритесь о безопасном маршруте, надёжных взрослых и действиях при смене планов. Организуйте подходящий ребёнку присмотр."
       },
       "support": [
         {
@@ -274,7 +267,11 @@
           "source": "ncmec",
           "passage": "Teach Children to Take Action"
         }
-      ]
+      ],
+      "part": {
+        "en": "Contact and privacy",
+        "ru": "Связь и приватность"
+      }
     },
     {
       "text": {
@@ -310,131 +307,11 @@
           "source": "bka",
           "passage": "Children"
         }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not post your travel plans or your location, and do not post that you are away from home.",
-        "ru": "Не публикуйте планы поездок и своё местонахождение и не пишите, что вас нет дома."
-      },
-      "support": [
-        {
-          "source": "ukabroad",
-          "passage": "avoid sharing your location or travel plans publicly on social media"
-        },
-        {
-          "source": "canabroad",
-          "passage": "Before you go"
-        },
-        {
-          "source": "bka",
-          "passage": "Protect your information"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Before a trip, read the travel advice of your foreign ministry about the place. Avoid travel to places with an increased risk of kidnapping. Find out the emergency number of that country before you go.",
-        "ru": "Перед поездкой прочитайте рекомендации министерства иностранных дел своей страны об этом месте. Избегайте поездок туда, где риск похищения повышен. Заранее узнайте номер экстренной службы той страны."
-      },
-      "support": [
-        {
-          "source": "canabroad",
-          "passage": "Before you go"
-        },
-        {
-          "source": "bka",
-          "passage": "Travelling safely"
-        },
-        {
-          "source": "ukabroad",
-          "passage": "find out the local emergency numbers for your destination"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Give your route and return date to a person you trust and agree how often and when you will contact them. If you do not contact them as agreed, this person should contact the police or the foreign ministry of your country. Agree with this person on questions whose answers only you and this person know: in a kidnapping, these questions can help to check that it is really you. Ask this person not to write about a kidnapping on social media or speak to journalists without advice from the police: publicity can put you in more danger and make your release harder.",
-        "ru": "Оставьте маршрут и дату возвращения тому, кому доверяете, и договоритесь, как часто и когда будете выходить на связь. Если вы не выйдете на связь, как договорились, пусть этот человек обратится в полицию или министерство иностранных дел вашей страны. Договоритесь с этим человеком о вопросах, ответы на которые знаете только вы двое: при похищении такие вопросы могут помочь проверить, что это действительно вы. Попросите этого человека в случае похищения не писать о нём в соцсетях и не говорить с журналистами, не посоветовавшись с полицией: огласка может увеличить опасность для вас и затруднить ваше освобождение."
-      },
-      "support": [
-        {
-          "source": "canabroad",
-          "passage": "Before you go"
-        },
-        {
-          "source": "canabroad",
-          "passage": "If someone you know has been kidnapped abroad"
-        },
-        {
-          "source": "ukabroad",
-          "passage": "tell someone you trust where you are going and when you plan to return"
-        },
-        {
-          "source": "canabroad",
-          "passage": "Engaging with media"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a driver meets you on a trip, agree with the driver on a code word in advance, but do not use the family word. The driver must say it first. If they do not know it, do not get into the car. Use only licensed taxis. On a trip to a place with a risk of kidnapping, change your usual routes and travel times.",
-        "ru": "Если в поездке вас встречает водитель, заранее договоритесь с ним о кодовом слове, но не используйте семейное. Водитель должен первым назвать это слово. Если не знает, не садитесь в машину. Пользуйтесь только такси с лицензией или разрешением. В поездке туда, где есть риск похищения, меняйте привычные маршруты и время поездок."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "Travelling safely"
-        },
-        {
-          "source": "seattle",
-          "passage": "Family code word"
-        },
-        {
-          "source": "canabroad",
-          "passage": "While you are away"
-        },
-        {
-          "source": "ukabroad",
-          "passage": "vary regular journeys where possible"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "During the trip, do not go to isolated places with people you do not know or do not trust. Keep expensive things out of sight. Do not discuss your plans or room number where strangers can hear you. Let only people you know or can identify into your room.",
-        "ru": "В поездке не ходите в безлюдные места с теми, кого не знаете или кому не доверяете. Не держите дорогие вещи на виду. Не обсуждайте свои планы и номер комнаты там, где вас могут услышать посторонние. Впускайте в номер только тех, кого знаете или чью личность можете установить."
-      },
-      "support": [
-        {
-          "source": "canabroad",
-          "passage": "Before you go"
-        },
-        {
-          "source": "canabroad",
-          "passage": "While you are away"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Where there is a risk of kidnapping, follow the local news and look out for unusual or suspicious activity around you. Tell the local authorities about it and follow their instructions. Use cash machines only during the day and only inside banks, hotels or shopping centres. Do not accept romantic or business offers from people you met online.",
-        "ru": "Там, где есть риск похищения, следите за местными новостями и замечайте всё необычное или подозрительное вокруг. Сообщайте об этом местным властям и выполняйте их указания. Пользуйтесь банкоматами только днём и только внутри банков, гостиниц и торговых центров. Не принимайте романтические или деловые предложения от людей, с которыми познакомились в интернете."
-      },
-      "support": [
-        {
-          "source": "canabroad",
-          "passage": "Before you go"
-        },
-        {
-          "source": "canabroad",
-          "passage": "While you are away"
-        },
-        {
-          "source": "ukabroad",
-          "passage": "follow local news and check travel advice regularly"
-        }
+      ],
+      "links": [
+        "kidnap-travel"
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

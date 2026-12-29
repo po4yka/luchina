@@ -1,32 +1,14 @@
 {
   "format": 1,
   "id": "abuse-warning-signs",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "discreet": true,
   "symbol": "list.bullet.clipboard.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "ifas": {
-      "title": "Information for Victims of Strangulation",
-      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
-      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
-      "region": "GB",
-      "published": "2023-03-16",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "signs": {
-      "title": "Am I being abused?",
-      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
-      "url": "https://womenshealth.gov/relationships-and-safety/signs-abuse",
-      "region": "US",
-      "published": "2026-11-17",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "govuk": {
       "title": "Domestic abuse: how to get help",
       "publisher": "GOV.UK",
@@ -36,6 +18,15 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
+    "ifas": {
+      "title": "Information for Victims of Strangulation",
+      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
+      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "nhsabuse": {
       "title": "Getting help for domestic violence and abuse",
       "publisher": "NHS",
@@ -44,6 +35,15 @@
       "published": "2026-06-23",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "signs": {
+      "title": "Am I being abused?",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/signs-abuse",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -74,6 +74,10 @@
           "source": "govuk",
           "passage": "If you are in immediate danger"
         }
+      ],
+      "links": [
+        "violence-at-home-now",
+        "phone-surveillance"
       ]
     },
     {
@@ -162,8 +166,8 @@
     },
     {
       "text": {
-        "en": "Violence is also a push, a slap, a threat with a weapon or forced sex, also when a partner does it. Pressure on the neck is very dangerous: get medical help as soon as possible, even if you see no marks, and open the card “Pressure on the neck”.",
-        "ru": "Насилие — это и толчок, и пощёчина, и угроза оружием, и принуждение к сексу, в том числе со стороны партнёра. Сдавливание шеи очень опасно: как можно скорее обратитесь за медицинской помощью, даже если следов не видно, и откройте карточку «Сдавили шею»."
+        "en": "Violence is also a push, a slap, a threat with a weapon or forced sex, also when a partner does it. Pressure on the neck is very dangerous: get medical help as soon as possible, even if you see no marks.",
+        "ru": "Насилие — это и толчок, и пощёчина, и угроза оружием, и принуждение к сексу, в том числе со стороны партнёра. Сдавливание шеи очень опасно: как можно скорее обратитесь за медицинской помощью, даже если следов не видно."
       },
       "support": [
         {
@@ -182,6 +186,9 @@
           "source": "ifas",
           "passage": "When to seek help?"
         }
+      ],
+      "links": [
+        "after-strangulation"
       ]
     },
     {

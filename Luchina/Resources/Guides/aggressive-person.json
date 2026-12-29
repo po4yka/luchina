@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "aggressive-person",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "An aggressive person is nearby",
+    "ru": "Рядом агрессивный человек"
+  },
+  "scope": {
+    "en": "Someone is shouting, breaking things or behaving unpredictably nearby.",
+    "ru": "Кто-то рядом кричит, ломает вещи или ведёт себя непредсказуемо."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "btp": {
+      "title": "Speak up, interrupt",
+      "publisher": "British Transport Police",
+      "url": "https://www.btp.police.uk/police-forces/british-transport-police/areas/campaigns/Railway-Guardian/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move away and keep a clear route out. Do not approach to find out what is wrong. If danger is immediate, call the emergency services from safety.",
+        "ru": "Отойдите и оставьте себе путь к выходу. Не приближайтесь, чтобы выяснить причину поведения. При непосредственной опасности вызовите экстренные службы из безопасного места."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Alert staff or security. Avoid arguing or trying to restrain the person. If the person approaches you, leave towards other people if safe.",
+        "ru": "Предупредите персонал или охрану. Не спорьте и не пытайтесь удерживать человека. Если он приближается к вам, уходите к другим людям, если путь безопасен."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "btp",
+          "passage": "How to be an active bystander"
+        }
+      ],
+      "links": [
+        "threat-now",
+        "blocked-exit"
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the operator what you see, where the person is and whether anyone is hurt. Mention any weapon. You do not need to guess the cause of the behaviour.",
+        "ru": "Расскажите оператору, что вы видите, где человек и есть ли пострадавшие. Сообщите об оружии. Не нужно гадать о причинах поведения."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
+        }
+      ],
+      "links": [
+        "armed-attack",
+        "witness-attack"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "aggressive behaviour threatening shouting intoxicated",
+    "ru": "буянит агрессивный пьяный кричит"
+  }
+}

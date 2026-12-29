@@ -24,6 +24,9 @@ struct AnswerPassage: Identifiable, Equatable {
     /// VoiceOver reads the text with a voice for its language.
     var spoken: AttributedString {
         var value = AttributedString(text)
+        if case let .step(guide, _) = target, guide.discreet, let scope = guide.scope {
+            value += AttributedString(" " + scope)
+        }
         value.languageIdentifier = language
         return value
     }

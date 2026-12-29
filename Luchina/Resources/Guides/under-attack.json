@@ -1,37 +1,19 @@
 {
   "format": 1,
   "id": "under-attack",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "figure.run.square.stack.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "avon": {
       "title": "Staying safe in public places",
       "publisher": "Avon and Somerset Police",
       "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
       "region": "GB",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "qps": {
-      "title": "Personal safety",
-      "publisher": "Queensland Police Service",
-      "url": "https://www.police.qld.gov.au/sites/default/files/2023-12/Personal%20safety_2023_DIGITAL.pdf",
-      "region": "AU",
-      "published": "2023-12-04",
-      "checked": "2026-12-27",
-      "license": "CC BY 4.0. Facts only, in our own words."
-    },
-    "lmpd": {
-      "title": "What To Do If You Are Attacked",
-      "publisher": "Louisville Metro Police Department",
-      "url": "https://www.lmpd.gov/407/What-To-Do-If-You-Are-Attacked",
-      "region": "US",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -45,10 +27,10 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "paovs": {
-      "title": "Safety Planning",
-      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
-      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
+    "lmpd": {
+      "title": "What To Do If You Are Attacked",
+      "publisher": "Louisville Metro Police Department",
+      "url": "https://www.lmpd.gov/407/What-To-Do-If-You-Are-Attacked",
       "region": "US",
       "published": "2026-12-27",
       "checked": "2026-12-27",
@@ -62,6 +44,33 @@
       "published": "2024-11-06",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "paovs": {
+      "title": "Safety Planning",
+      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
+      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "qps": {
+      "title": "Personal safety",
+      "publisher": "Queensland Police Service",
+      "url": "https://www.police.qld.gov.au/sites/default/files/2023-12/Personal%20safety_2023_DIGITAL.pdf",
+      "region": "AU",
+      "published": "2023-12-04",
+      "checked": "2026-12-27",
+      "license": "CC BY 4.0. Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +79,8 @@
     "ru": "На вас напали"
   },
   "scope": {
-    "en": "For an attack by a person, in the street or in any other place. If someone shoots or attacks many people, use the card “Armed attack”.",
-    "ru": "Если на вас напал человек, на улице или в любом другом месте. Если стреляют или нападают на многих людей, откройте карточку «Вооружённое нападение»."
+    "en": "Someone is attacking you.",
+    "ru": "На вас нападают."
   },
   "terms": {
     "en": "attacked attacker assault grabbed hit fight self-defence self-defense",
@@ -80,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do what you think is safest for you. If you can, get away and run to other people or to an open business, such as a shop.",
-        "ru": "Делайте то, что считаете самым безопасным для себя. Если можете, убегайте к людям или в работающее заведение, например в магазин."
+        "en": "If you have a safe route, get away to people or into an open shop. If there is shooting or an attack on a crowd, escape if safe or hide out of sight.",
+        "ru": "Если путь свободен, уходите к людям или в открытый магазин. При стрельбе или нападении на толпу уходите, если безопасно, иначе спрячьтесь от нападающего."
       },
       "support": [
         {
@@ -95,13 +104,21 @@
         {
           "source": "avon",
           "passage": "On foot"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
         }
+      ],
+      "links": [
+        "armed-attack",
+        "weapon-threat"
       ]
     },
     {
       "text": {
-        "en": "Shout for help as loudly as you can and do not stop. Shout to people to call the police.",
-        "ru": "Зовите на помощь как можно громче и не переставайте. Кричите людям, чтобы вызвали полицию."
+        "en": "If it is safe to shout, ask someone to call the police. If hiding, stay quiet and silence sounds and vibration. Call the emergency services as soon as it is safe.",
+        "ru": "Если кричать безопасно, попросите вызвать полицию. В укрытии соблюдайте тишину, отключите звук и вибрацию. При первой безопасной возможности вызовите экстренные службы."
       },
       "support": [
         {
@@ -111,7 +128,14 @@
         {
           "source": "lmpd",
           "passage": "What To Do If You Are Attacked"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
         }
+      ],
+      "links": [
+        "silent-help"
       ]
     },
     {
@@ -128,6 +152,10 @@
           "source": "avon",
           "passage": "On foot"
         }
+      ],
+      "links": [
+        "robbery",
+        "forced-unlock"
       ]
     },
     {
@@ -144,6 +172,9 @@
           "source": "lmpd",
           "passage": "What To Do If You Are Attacked"
         }
+      ],
+      "links": [
+        "blocked-exit"
       ]
     },
     {
@@ -160,6 +191,10 @@
           "source": "lmpd",
           "passage": "What To Do If You Are Attacked"
         }
+      ],
+      "links": [
+        "break-free",
+        "fight-back"
       ]
     },
     {
@@ -180,8 +215,8 @@
     },
     {
       "text": {
-        "en": "If you are injured, get medical help. If someone squeezed your neck, get medical help as soon as possible, even if you see no marks, and open the card “Pressure on the neck”. After sexual violence, open the card “Medical help in the first days”.",
-        "ru": "Если вы получили травму, обратитесь за медицинской помощью. Если вам сдавили шею, сделайте это как можно скорее, даже если следов не видно, и откройте карточку «Сдавили шею». После сексуального насилия откройте карточку «Помощь врача в первые дни»."
+        "en": "Get medical help for injuries. After pressure on the neck, seek urgent care even without marks. After sexual assault, get medical help as soon as possible.",
+        "ru": "При травмах обратитесь за медицинской помощью. После сдавления шеи срочно обратитесь к врачу даже без следов. После сексуального насилия обратитесь за медицинской помощью как можно скорее."
       },
       "support": [
         {
@@ -196,6 +231,11 @@
           "source": "nhsassault",
           "passage": "Where to get help"
         }
+      ],
+      "links": [
+        "after-strangulation",
+        "after-sexual-assault",
+        "after-assault"
       ]
     }
   ]

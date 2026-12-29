@@ -1,32 +1,14 @@
 {
   "format": 1,
   "id": "spiked-drink",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "wineglass.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nhsassault": {
-      "title": "Help after rape and sexual assault",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
-      "region": "GB",
-      "published": "2024-11-06",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "hivgov": {
       "title": "Post-Exposure Prophylaxis",
       "publisher": "HIV.gov, U.S. Department of Health and Human Services",
@@ -36,12 +18,21 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "spiking": {
-      "title": "Spiking: advice and support",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
+    "needle": {
+      "title": "Drink and needle spiking",
+      "publisher": "Royal Cornwall Hospitals NHS Trust",
+      "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/PatientInformation/EmergencyDepartment/RCHT2187DrinkAndNeedleSpiking.pdf",
       "region": "GB",
-      "published": "2023-12-21",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
@@ -54,6 +45,15 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "southwark": {
       "title": "Tackling drink spiking: venue guide",
       "publisher": "Southwark Council",
@@ -62,6 +62,15 @@
       "published": "2025-08-04",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "spiking": {
+      "title": "Spiking: advice and support",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -93,8 +102,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, start CPR with the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, начинайте СЛР по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "Stop drinking it. Get to staff or someone you trust. Call emergency services now for danger, severe sleepiness, abnormal breathing or worsening symptoms. If someone does not respond, call now, check breathing and start CPR if breathing is not normal.",
+        "ru": "Перестаньте пить. Обратитесь к персоналу или тому, кому доверяете. При опасности, сильной сонливости, ненормальном дыхании или ухудшении сразу вызовите экстренную помощь. Если человек не реагирует, вызовите помощь, проверьте дыхание и при ненормальном дыхании начните реанимацию."
       },
       "support": [
         {
@@ -104,7 +113,19 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "spiking",
+          "passage": "What to do if you think you have been spiked"
+        },
+        {
+          "source": "southwark",
+          "passage": "Keep them safe"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
@@ -161,7 +182,11 @@
           "source": "spiking",
           "passage": "If you’re with someone who has been spiked"
         }
-      ]
+      ],
+      "part": {
+        "en": "Helping someone else",
+        "ru": "Помогаю другому человеку"
+      }
     },
     {
       "text": {
@@ -201,7 +226,11 @@
           "source": "southwark",
           "passage": "Help collect evidence"
         }
-      ]
+      ],
+      "part": {
+        "en": "Evidence and reporting",
+        "ru": "Доказательства и обращение в полицию"
+      }
     },
     {
       "text": {
@@ -229,8 +258,8 @@
     },
     {
       "text": {
-        "en": "If you think that there was a sexual assault, get medical help as soon as possible and open the card “Medical help in the first days”. Some help has a time limit.",
-        "ru": "Если думаете, что было сексуальное насилие, как можно скорее обратитесь за медицинской помощью и откройте карточку «Помощь врача в первые дни». Для части помощи важны сроки."
+        "en": "If sexual assault is possible, seek medical care immediately. Tell the clinician about memory gaps or suspected spiking. Some care has time limits. You can still ask for help later.",
+        "ru": "Если возможно сексуальное насилие, немедленно обратитесь за медицинской помощью. Расскажите врачу о провалах в памяти или подозрении на отравление. Для некоторых мер важны сроки. Позже тоже можно обратиться за помощью."
       },
       "support": [
         {
@@ -245,7 +274,46 @@
           "source": "hivgov",
           "passage": "Summary"
         }
+      ],
+      "links": [
+        "after-sexual-assault"
       ]
+    },
+    {
+      "text": {
+        "en": "If you think someone pricked you with a needle, seek urgent medical assessment. Tell staff when and where it happened. Do not wait for symptoms.",
+        "ru": "Если подозреваете укол иглой, срочно обратитесь за медицинской помощью. Скажите, когда и куда вас укололи. Не ждите симптомов."
+      },
+      "support": [
+        {
+          "source": "needle",
+          "passage": "Needle spiking and medical assessment"
+        }
+      ],
+      "part": {
+        "en": "Possible needle injury",
+        "ru": "Возможный укол иглой"
+      }
+    },
+    {
+      "text": {
+        "en": "If you only noticed later, seek care even if you feel better. Tell the clinician when you last felt well and what you remember. Do not delay care to look for evidence.",
+        "ru": "Если вы поняли это позже, обратитесь за помощью даже при улучшении. Скажите врачу, когда вы ещё чувствовали себя хорошо и что помните. Не откладывайте помощь ради поиска доказательств."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "What to do if you think you have been spiked"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
+        }
+      ],
+      "part": {
+        "en": "I noticed later",
+        "ru": "Я понял это позже"
+      }
     }
   ]
 }

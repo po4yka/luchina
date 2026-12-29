@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "child-disclosure",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "A child tells me about abuse",
+    "ru": "Ребёнок рассказал о насилии"
+  },
+  "scope": {
+    "en": "A child says someone hurt them or asks you to keep abuse secret.",
+    "ru": "Ребёнок говорит, что ему причинили вред, или просит скрыть насилие."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "values": {},
+  "sources": {
+    "child": {
+      "title": "Disclosure of abuse",
+      "publisher": "Buckinghamshire Council",
+      "url": "https://media.buckinghamshire.gov.uk/documents/nncee-a-guide-to-child-performance-licensing-august-2020.pdf",
+      "region": "GB",
+      "published": "2020-08-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nhsabuse": {
+      "title": "Getting help for domestic violence and abuse",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
+      "region": "GB",
+      "published": "2026-06-23",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure the child is safe from the person. In immediate danger or with serious injuries, call the emergency services now from a safe place.",
+        "ru": "Обеспечьте безопасность ребёнка вдали от этого человека. При непосредственной опасности или тяжёлой травме сразу вызовите экстренные службы из безопасного места."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        },
+        {
+          "source": "nhsabuse",
+          "passage": "Signs of domestic violence and abuse: Emotional abuse"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay calm. Say that you believe the child, that telling you was right and that it was not their fault. Listen without suggesting answers or making them repeat the story.",
+        "ru": "Сохраняйте спокойствие. Скажите, что верите ребёнку, что он правильно сделал, рассказав вам, и что он не виноват. Слушайте без наводящих вопросов и не просите повторять рассказ."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not promise secrecy. Explain whom you need to tell to protect the child. Contact local child protection services or police promptly. Do not confront the person yourself.",
+        "ru": "Не обещайте сохранить всё в тайне. Объясните, кому нужно сообщить, чтобы защитить ребёнка. Без промедления обратитесь в местную службу защиты детей или полицию. Не выясняйте отношения с обидчиком."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep a private note of the child’s own words, the date and time. Share it only with people responsible for protecting the child.",
+        "ru": "В безопасном месте запишите точные слова ребёнка, дату и время. Передайте запись только тем, кто отвечает за защиту ребёнка."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        }
+      ]
+    }
+  ],
+  "terms": {
+    "en": "disclosed abuse safeguarding trusted adult",
+    "ru": "признался рассказал насилие ребёнок взрослый"
+  }
+}
