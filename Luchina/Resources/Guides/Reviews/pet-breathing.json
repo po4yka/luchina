@@ -1,5 +1,5 @@
 {
-  "content": "b4c820013d3cd762",
+  "content": "f7041eae514c4e38",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -307,6 +307,52 @@
         {
           "text": "Step 4 (EN/RU): Both species-specific CPR passages direct two rescuers to switch roles every 2 minutes and minimize interruptions. Add this instruction at the 2-minute reassessment to limit fatigue and loss of compression quality.",
           "resolution": "Step 4 now gives a switch at each two-minute check with minimum interruption, as in both species-specific Red Cross CPR sources."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4c820013d3cd762",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The instruction to skip the obstruction screen during arrest can bypass removal of a visible airway blockage. Explicitly check the mouth and throat and safely remove any reachable obstruction before proceeding with CPR.",
+          "resolution": "Step 1 checks the mouth and throat and removes a visible accessible object before the arrest branch."
+        },
+        {
+          "text": "Step 1 (EN/RU): The rescue-breathing branch does not explicitly require unconsciousness, despite the bite warning. Restrict mouth-to-nose breathing to unconscious animals.",
+          "resolution": "Step 1 now restricts assisted ventilation to unconscious animals without breathing."
+        },
+        {
+          "text": "Step 2 (EN/RU): Back blows follow suspension without checking whether the object has come out. Recheck after lifting and give blows only if the obstruction remains.",
+          "resolution": "Step 2 adds the check after lifting. The blows require a persistent blockage."
+        },
+        {
+          "text": "Step 3 (EN): The flat- or barrel-chest exclusion grammatically applies to cats as well as small dogs, leaving some cats without compression instructions. Limit the exclusion to dogs, as in Russian.",
+          "resolution": "Step 3 now applies the chest shape exception only to dogs in both languages."
+        },
+        {
+          "text": "Step 4 (EN/RU): The CPR screen gives no action if rescue breaths fail to raise the chest, particularly after Step 1 directs users past the obstruction screen. Tell users to recheck the airway for blockage while minimizing interruptions to compressions.",
+          "resolution": "Step 4 adds the rapid airway check for ineffective breaths and retains the minimum pause instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7041eae514c4e38",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): The one-handed technique places the thumb on the sternum, which can misdirect compression. Wrap the hand around the lower chest at heart level, with the thumb on the upper side of the chest and fingers underneath.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (EN/RU): The instruction to return to the obstruction screen for complete blockage does not explicitly exclude cardiac arrest. If the heartbeat stops or cannot be confirmed, prioritize compressions immediately, as in steps 1 and 2.",
+          "resolution": null
         }
       ]
     }
