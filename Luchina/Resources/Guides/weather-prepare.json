@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "weather-prepare",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "cloud.sun.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "before": {
+      "title": "Before a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-before",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "Natural Disasters",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    },
+    "nwshur2": {
+      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-action",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwssurvival": {
+      "title": "What To Do If You're Caught in a Winter Storm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "prepflood": {
+      "title": "Before a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-before",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "winterbefore": {
+      "title": "Before a Winter Storm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-before",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "prepflood",
+      "quote": "last you at least 3 days"
+    }
+  },
+  "title": {
+    "en": "Prepare for severe weather",
+    "ru": "Как подготовиться к опасной погоде"
+  },
+  "scope": {
+    "en": "Before a storm, while it is still safe to prepare.",
+    "ru": "Заранее, пока готовиться безопасно."
+  },
+  "terms": {
+    "en": "weather alert warning storm preparation emergency plan forecast",
+    "ru": "штормовое предупреждение прогноз непогода подготовка запасы план погода"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check local alerts. Agree on a contact and meeting place. Choose a sturdy wind shelter and a dry escape route to higher ground for floods. Plan for pets too. For wind, choose an interior room away from windows. In a mobile home, plan to leave for a sturdy building before strong winds.",
+        "ru": "Следите за местными предупреждениями. Договоритесь, кому звонить и где встретиться. Выберите прочное укрытие от ветра и сухой путь на возвышенность на случай паводка. Учтите питомцев. Для защиты от ветра выберите внутреннюю комнату без окон. Если вы живёте в передвижном доме, заранее выберите прочное здание и перейдите туда до усиления ветра."
+      },
+      "support": [
+        {
+          "source": "prepflood",
+          "passage": "Communications plan, Know Your Risk and Prepare Your Family/Pets"
+        },
+        {
+          "source": "ge",
+          "passage": "Frequent threat of flood"
+        },
+        {
+          "source": "before",
+          "passage": "Identify a safe place"
+        },
+        {
+          "source": "nwshur2",
+          "passage": "If not ordered to evacuate"
+        },
+        {
+          "source": "before",
+          "passage": "Mobile home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack medicines, drinking water, food that needs no refrigeration, first aid supplies, a torch, a battery radio and spare batteries. Keep at least {days} days of food, water and medicines per person.",
+        "ru": "Подготовьте лекарства, питьевую воду, еду без необходимости охлаждения, аптечку, фонарик, радиоприёмник на батарейках и запасные батарейки. Запасите каждому еду, воду и лекарства минимум на {days} дня."
+      },
+      "support": [
+        {
+          "source": "prepflood",
+          "passage": "Assemble an Emergency Kit"
+        },
+        {
+          "source": "before",
+          "passage": "Update your emergency kit"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Charge phones and power banks. Only before the wind rises, bring in or secure loose objects outside.",
+        "ru": "Зарядите телефоны и внешние аккумуляторы. Только до усиления ветра уберите в дом или закрепите вещи, которые может унести."
+      },
+      "support": [
+        {
+          "source": "before",
+          "passage": "Secure loose objects and charge batteries"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before winter travel, check the lights, heater and wipers. Pack warm clothes and emergency supplies. Tell someone your route and expected arrival. Check road conditions, restrictions and fuel. Keep the fuel tank nearly full. Clear snow and ice from the car before departure. Do not travel in poor visibility. Avoid icy roads. Ask your contact to notify authorities if you are late.",
+        "ru": "Перед зимней поездкой проверьте фары, отопитель и дворники. Возьмите тёплые вещи и аварийный запас. Сообщите близким маршрут и ожидаемое время прибытия. Проверьте состояние дорог, ограничения и запас топлива. Держите бак почти полным. Перед выездом очистите машину от снега и льда. Не выезжайте при плохой видимости. Избегайте обледенелых дорог. Попросите близких сообщить в службы, если вы задержитесь."
+      },
+      "support": [
+        {
+          "source": "winterbefore",
+          "passage": "In Vehicles"
+        },
+        {
+          "source": "nwssurvival",
+          "passage": "In Vehicles"
+        },
+        {
+          "source": "winterbefore",
+          "passage": "Prepare your vehicle"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Before driving"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Travel safely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If ordered to leave or if flooding threatens your home, evacuate immediately by a safe dry route. Do not delay to finish packing.",
+        "ru": "При приказе об эвакуации или угрозе затопления дома сразу уходите по безопасному сухому пути. Не задерживайтесь ради сборов."
+      },
+      "support": [
+        {
+          "source": "nwshur2",
+          "passage": "Leave immediately if ordered"
+        },
+        {
+          "source": "prepflood",
+          "passage": "Evacuation before flooding"
+        }
+      ]
+    }
+  ]
+}

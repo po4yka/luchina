@@ -43,8 +43,8 @@ extension SceneDrawing {
                 ball(p, [0.025, 0.025, 0.025], .slate)
             }
         }
-        // Hold both readings. The dial and the dotted lines share the point on the long edge.
-        let sweep = min(1, max(0, (t - 0.055) / 0.89))
+        // The dial and the dotted lines share the point on the long edge.
+        let sweep = t * t * (3 - 2 * t)
         let destination = target(0.15 + 2.25 * sweep)
         let tilt = simd_quatf(from: [1, 0, 0], to: simd_normalize(destination - origin))
         phone(at: origin, tilt: tilt)
@@ -186,11 +186,12 @@ extension SceneDrawing {
             return u * u * (3 - 2 * u)
         }
         let axis = simd_quatf(angle: -.pi / 2, axis: [0, 0, 1])
-        let lens: Float = -1.084 - 1.01 * travel(0, 0.76)
-        let reflector: Float = -0.773 - 0.51 * travel(0.2, 0.94)
-        let cell: Float = 1.115 * travel(0.27, 1)
-        let cap: Float = 0.576 + 1.45 * travel(0, 0.77)
-        let twist = travel(0, 0.32)
+        // The rear opens first. Then the parts of the lamp come off the front.
+        let cap: Float = 0.576 + 1.45 * travel(0, 0.385)
+        let twist = travel(0, 0.16)
+        let cell: Float = 1.115 * travel(0.135, 0.5)
+        let lens: Float = -1.084 - 1.01 * travel(0.5, 0.88)
+        let reflector: Float = -0.773 - 0.51 * travel(0.6, 0.97)
         let body = V3(-0.018, 1.35, 0)
         turned(body, [0.7, 1.004, 0.7], .torchSleeve, .graphite, rotation: axis)
         turned([-0.349, 1.35, 0], [0.683, 0.044, 0.683], .fineRim, .brass, rotation: axis)
@@ -202,7 +203,7 @@ extension SceneDrawing {
         }
         turned([-0.328, 1.691, 0], [0.231, 0.091, 0.231], .machinedDisc, .ink)
         turned([-0.328, 1.746, 0], [0.161, 0.043, 0.161], .machinedDisc, .amber)
-        let seal = -1.045 - 0.76 * travel(0.1, 0.86)
+        let seal = -1.045 - 0.76 * travel(0.55, 0.93)
         lampOptics(lens: lens, seal: seal, reflector: reflector, axis: axis)
         torchBattery(cell: cell, cap: cap, twist: twist, axis: axis)
         contact([0, 0.806, 0], width: 1.49, depth: 0.83, strength: 0.23)
@@ -289,8 +290,8 @@ private extension SceneProfile {
 extension SceneDrawing {
     mutating func compass(_ t: Float) {
         // Pause with the case one quarter turn away from the stationary pointer.
-        let quarter = min(1, t / 0.48)
-        let remainder = min(1, max(0, (t - 0.61) / 0.39))
+        let quarter = min(1, 2 * t)
+        let remainder = max(0, 2 * t - 1)
         let turn: Float = .pi * (0.5 * quarter * quarter * (3 - 2 * quarter)
                                  + 0.25 * remainder * remainder * (3 - 2 * remainder))
         let axis: V3 = [0, 1, 0]

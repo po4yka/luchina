@@ -255,6 +255,17 @@ import UIKit
         #expect(guide.destinations(at: 0, in: [guide]).isEmpty)
     }
 
+    @Test func dangerInANonUrgentGuideDoesNotDependOnAvailableNumbers() {
+        let question = "she passed out at the club and i think her drink was drugged"
+        for region in ["GE", AppLocale.worldwide] {
+            let app = AppLocale(language: .english, region: region)
+            let search = GuideSearch(app, library: library)
+            #expect(search.isNearDanger(question))
+            #expect(search.subjects(question).isEmpty)
+            #expect(search.find(question).first?.id == (region == "GE" ? SearchTerms.call : nil))
+        }
+    }
+
     @Test func exactQuestionsRespectVisibilityAndTheRegionalCall() {
         for (language, query, id) in [(AppLanguage.english, "A man is attacking me!", "under-attack"),
                                       (.russian, "Меня тащат к машине!", "abduction-attempt")] {

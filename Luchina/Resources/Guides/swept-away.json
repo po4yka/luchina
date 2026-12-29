@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "swept-away",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "floats": {
+      "title": "Flooding safety advice",
+      "publisher": "National Water Safety Forum",
+      "url": "https://www.shropshirefire.gov.uk/wp-content/uploads/2026/01/nwsf-flooding-safety-advice-document-v2-1.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    },
+    "flood": {
+      "title": "During a Flood",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swept away by floodwater",
+    "ru": "Человека уносит паводковым потоком"
+  },
+  "scope": {
+    "en": "For a person already in floodwater or a witness on land.",
+    "ru": "Для человека, уже попавшего в поток, и для очевидца на берегу."
+  },
+  "terms": {
+    "en": "swept away flood current carried off floating rescue",
+    "ru": "уносит паводковым потоком сносит водой унесло течением наводнение спасение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Swept away? Float on your back, feet up and downstream. Do not swim until breathing settles. On shore? Call emergency services now. Give the exact location of the person in danger. Stay out of the water.",
+        "ru": "Вас уносит? Лягте на спину, поднимите ноги и направьте их по течению. Не плывите, пока дыхание не выровняется. На берегу? Сразу звоните в экстренную службу. Укажите точное место, где человек в опасности. В воду не входите."
+      },
+      "support": [
+        {
+          "source": "floats",
+          "passage": "Page four, falling into fast-moving flood water"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In the current, keep your feet up to push away from obstacles. Once you can breathe steadily, call for help.",
+        "ru": "В потоке держите ноги у поверхности, чтобы отталкиваться от препятствий. Когда дыхание выровняется, зовите на помощь."
+      },
+      "support": [
+        {
+          "source": "floats",
+          "passage": "Page four, float on your back"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Float to live"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When breathing settles, swim on your back towards the side. Keep feet and hips up. Do not put your feet down until you reach the edge. Take time to get out safely and call emergency services.",
+        "ru": "Когда дыхание выровняется, плывите на спине к берегу. Держите ноги и таз у поверхности. Не опускайте ноги на дно до самого берега. Без спешки выберитесь в безопасное место и звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "floats",
+          "passage": "Page four, back stroke and exit"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe place on land, give rescuers the exact location of the emergency. Shout to the person to stay calm and float on their back.",
+        "ru": "С безопасного места на берегу сообщите спасателям точное место происшествия. Крикните человеку, чтобы он сохранял спокойствие и держался на воде на спине."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Call, give a precise location, shout"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay on firm ground. Shout to the person to float. If it is safe, throw something that floats, such as a lifebuoy. Never enter floodwater to rescue someone. Wait for help before lifting anyone out.",
+        "ru": "Оставайтесь на твёрдом берегу. Крикните человеку, чтобы он держался на воде на спине. Если безопасно, бросьте плавучий предмет, например спасательный круг. Не входите в поток за человеком. Прежде чем поднимать человека из воды, дождитесь помощи."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Wait for assistance"
+        }
+      ]
+    }
+  ]
+}
