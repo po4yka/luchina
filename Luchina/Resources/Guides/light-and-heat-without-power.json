@@ -223,13 +223,17 @@
     },
     {
       "text": {
-        "en": "Plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.",
-        "ru": "Крупную бытовую технику и переносные электрообогреватели подключайте прямо к подходящей настенной розетке. Не используйте для них тройник или фильтр."
+        "en": "During an outage leave these off. Once power is safely restored, plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.",
+        "ru": "Во время отключения оставьте эти приборы выключенными. После безопасного восстановления питания действуйте так. Крупную бытовую технику и переносные электрообогреватели подключайте прямо к подходящей настенной розетке. Не используйте для них тройник или фильтр."
       },
       "support": [
         {
           "source": "socket",
           "passage": "Outlets, power strips, extension cords and appliances"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
         }
       ]
     },
@@ -287,8 +291,8 @@
     },
     {
       "text": {
-        "en": "Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.",
-        "ru": "Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит."
+        "en": "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.",
+        "ru": "На каждом этаже нужны исправные датчики угарного газа с резервным питанием. Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит."
       },
       "support": [
         {
@@ -347,8 +351,8 @@
     },
     {
       "text": {
-        "en": "If you smell gas, leave now without using switches, phones or flames. Call for help outside. Do not move a lit gas or oil heater. Change gas cylinders outdoors. No portable cylinder heaters in high-rise flats. If you smell gas, use the card “Gas cylinder leak or fire” or, for mains gas, “Smell of gas”.",
-        "ru": "Если пахнет газом, сразу выйдите. Внутри не трогайте выключатели, не пользуйтесь телефоном и огнём. Вызовите помощь снаружи. Не двигайте работающий обогреватель на газе или жидком топливе. Баллон меняйте на улице. В высотном доме не пользуйтесь обогревателем с газовым баллоном. Если пахнет газом, действуйте по карточке «Утечка или пожар у газового баллона», а если газ из сети, по карточке «Пахнет газом»."
+        "en": "If you smell gas, leave at once. Do not move equipment or use switches, phones, flames or lifts. Call from outside and stay out. During normal use, never move a lit heater. Change cylinders only outdoors, with the valve closed until securely connected.",
+        "ru": "При запахе газа сразу выйдите. Не двигайте оборудование, не трогайте выключатели, не пользуйтесь телефоном, огнём и лифтом. Звоните снаружи и не возвращайтесь. При обычной работе не двигайте зажжённый обогреватель. Меняйте баллоны только снаружи. До надёжного подключения держите вентиль закрытым."
       },
       "support": [
         {
@@ -362,6 +366,10 @@
         {
           "source": "gasleak",
           "passage": "What To Do If You Smell Natural Gas"
+        },
+        {
+          "source": "heaters",
+          "passage": "Heating safety"
         }
       ],
       "links": [
@@ -391,8 +399,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Запрещены балкон и подача тока через розетку."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку."
       },
       "support": [
         {

@@ -1,5 +1,5 @@
 {
-  "content": "090c74191097505d",
+  "content": "259c6579a21dee9d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -62,6 +62,39 @@
         },
         {
           "text": "Medium · Step 4 — Russian narrows conversion losses to charging losses. Neither version explains how to account for losses when planning emergency capacity.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "090c74191097505d",
+      "findings": [
+        {
+          "text": "Step 1 (lithium, signs): Neither version explicitly directs users seeing smoke or flames to evacuate immediately, stay outside and avoid firefighting.",
+          "resolution": "The first two steps now name smoke, flames, evacuation and emergency services and prohibit covering the equipment. See lithium and signs."
+        },
+        {
+          "text": "Step 1 (signs): Russian says to call for help without specifying emergency services.",
+          "resolution": "The first two steps now name smoke, flames, evacuation and emergency services and prohibit covering the equipment. See lithium and signs."
+        },
+        {
+          "text": "Step 1 (signs, charging): Both versions omit switching off and disconnecting a failing device when safe without approaching it.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 (charging, lithium): Slow or incomplete charging is omitted as a reason to discontinue use and charging.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 (lithium): An uncovered surface does not prevent users from covering the charging device, battery or charger.",
+          "resolution": "The first two steps now name smoke, flames, evacuation and emergency services and prohibit covering the equipment. See lithium and signs."
+        },
+        {
+          "text": "Step 4 (runtime): The supplied extract does not establish conversion losses for phone power banks.",
           "resolution": null
         }
       ]

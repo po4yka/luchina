@@ -1,5 +1,5 @@
 {
-  "content": "5f1406c9076337ae",
+  "content": "221c9b367a6156ed",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,6 +50,35 @@
         },
         {
           "text": "Шаг 4, средняя. CPSC рассматривает обратную подачу от генератора, Ford — автомобильную розетку. Прямое обоснование правил для инвертора в выдержках отсутствует.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5f1406c9076337ae",
+      "findings": [
+        {
+          "text": "Step 1 (devices): Both versions omit avoiding engine operation near open windows or doors where exhaust could enter buildings.",
+          "resolution": "The new text covers exhaust near openings, a roll call, the emergency service and early battery warning signs. See devices, carbon and signs."
+        },
+        {
+          "text": "Step 1 (carbon): Both versions omit accounting for everyone after calling emergency services.",
+          "resolution": "The new text covers exhaust near openings, a roll call, the emergency service and early battery warning signs. See devices, carbon and signs."
+        },
+        {
+          "text": "Step 1 (carbon): Russian asks users to call for help without specifying emergency services.",
+          "resolution": "The new text covers exhaust near openings, a roll call, the emergency service and early battery warning signs. See devices, carbon and signs."
+        },
+        {
+          "text": "Step 2 (charging): Neither version explains what to do if the charging phone itself swells, overheats, hisses or smokes.",
+          "resolution": "The new text covers exhaust near openings, a roll call, the emergency service and early battery warning signs. See devices, carbon and signs."
+        },
+        {
+          "text": "Step 4 (auto, cpsc): Neither extract specifically establishes vehicle inverter socket limits or addresses inverter backfeeding. The latter extract concerns generators.",
           "resolution": null
         }
       ]

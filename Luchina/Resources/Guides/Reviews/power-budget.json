@@ -45,6 +45,31 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "81bf79395bce5bec",
+      "findings": [
+        {
+          "text": "Step 2 (wh, station): Supplied extracts do not explicitly establish the nominal-voltage conversion from amp-hours to watt-hours.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (watts, station): Supplied extracts distinguish starting and running power but do not establish permissible peak duration.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (runtime, station): Supplied extracts do not establish how conversion losses, temperature and battery wear affect usable energy.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (devices L72, canada): Advance relocation of everyone requiring power exceeds the supplied guidance on life-dependent evacuation and individual medical planning.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

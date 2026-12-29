@@ -1,5 +1,5 @@
 {
-  "content": "0e2b12df7a70bedd",
+  "content": "f279763216f2736f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -42,6 +42,43 @@
         },
         {
           "text": "Шаг 4, средняя. EcoFlow описывает переносную станцию. Проверка стационарного накопителя перед использованием этими выдержками не обоснована.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0e2b12df7a70bedd",
+      "findings": [
+        {
+          "text": "Step 1 (bess): The evacuation trigger omits visible flames, making the response ambiguous when a battery burns without the listed warning signs.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Russian asks users to call for help without specifying emergency services.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Both versions omit seeking medical assistance after smoke or chemical exposure.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Both versions omit cooling burns with water for 20 minutes and calling emergency services.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–3 (pv): Neither version directs users to arrange professional shutdown before approaching floodwater reaches inverters or cables.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (bess): Both versions omit following the shutdown procedure when a damaged battery system remains operating and shutdown is safe.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (bess): English does not specify professional inspection, potentially allowing users to assess damaged equipment themselves.",
           "resolution": null
         }
       ]

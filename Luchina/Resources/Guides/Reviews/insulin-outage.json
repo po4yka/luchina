@@ -1,5 +1,5 @@
 {
-  "content": "a2a918693dc1edbd",
+  "content": "910c98a25c99f4e9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -83,6 +83,39 @@
         {
           "text": "Medium — Step 5, Russian text and speech: 'При сбое' does not identify whether the trigger is a power outage, pump malfunction or another disruption. The monitoring instruction is ambiguous when opened alone.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a2a918693dc1edbd",
+      "findings": [
+        {
+          "text": "Step 2 (daily, insulin L92): Omits cumulative room-temperature limits across unopened and opened storage. Opening a product must not restart its allowance.",
+          "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
+        },
+        {
+          "text": "Step 2 (insulin L72): Omits the two-week discard limit for diluted insulin or insulin removed from its original manufacturer vial.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (insulin L75–77): Omits replacing and discarding temperature-damaged vials once properly stored insulin becomes available.",
+          "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
+        },
+        {
+          "text": "Step 3 (insulin L75–76): Omits reduced effectiveness after extreme cold exposure without freezing.",
+          "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
+        },
+        {
+          "text": "Step 5 Russian text and speech (insulin L97): Requires insulin itself to exceed 37°C, whereas FDA specifies exposure to temperatures above 37°C.",
+          "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
+        },
+        {
+          "text": "Step 5 (devices L68–69, insulin L102): Supplied extracts lack evidence for meter or strip damage and increased monitoring during every disruption.",
+          "resolution": "The revision counts time before opening, includes extreme cold and subsequent disposal per FDA Extreme Temperatures, applies the exposure rule in Russian text and speech, and removes the meter advice."
         }
       ]
     }

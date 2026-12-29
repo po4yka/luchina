@@ -52,6 +52,24 @@
       "published": "2007-04-01",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the carbon monoxide alarm sounds or you suspect poisoning, get everyone outside now and call emergency services from outside. Do not search or return. Never run an engine in a garage or other enclosed space, even with doors open.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление сразу выведите всех наружу и вызовите помощь снаружи. Не ищите причину и не возвращайтесь. Не оставляйте двигатель работающим в гараже или другом закрытом помещении даже при открытых дверях."
+        "en": "For a carbon monoxide alarm or suspected poisoning, get out at once. Call emergency services outside, account for everyone and stay out. Never run an engine in a garage or enclosed space, even with doors open, or near openings where exhaust can enter.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление сразу выйдите. Снаружи вызовите экстренную службу, проверьте, все ли вышли, не возвращайтесь. Не оставляйте двигатель работающим в гараже или помещении даже при открытых дверях и рядом с проёмами, куда может попасть выхлоп."
       },
       "support": [
         {
@@ -81,6 +99,10 @@
         {
           "source": "carbon",
           "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
         }
       ],
       "links": [
@@ -89,8 +111,8 @@
     },
     {
       "text": {
-        "en": "Use a built-in charging port or a compatible adapter. Check the socket rating and the charger instructions. Stop if the plug gets hot.",
-        "ru": "Используйте штатный разъём или совместимый адаптер. Проверьте предел нагрузки розетки и инструкцию зарядного устройства. При нагреве вилки прекратите зарядку."
+        "en": "For battery swelling, smoke or hissing, move away and call emergency services from safety. Use a built-in charging port or a compatible adapter. Check the socket rating and the charger instructions. Stop if the plug gets hot.",
+        "ru": "При вздутии батареи, дыме или шипении отойдите и вызовите экстренную службу из безопасного места. Используйте штатный разъём или совместимый адаптер. Проверьте предел нагрузки розетки и инструкцию зарядного устройства. При нагреве вилки прекратите зарядку."
       },
       "support": [
         {
@@ -100,7 +122,14 @@
         {
           "source": "charging",
           "passage": "Charging, storage and signs of failure"
+        },
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
         }
+      ],
+      "links": [
+        "battery-warning"
       ]
     },
     {

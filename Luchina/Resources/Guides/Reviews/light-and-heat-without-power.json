@@ -1,5 +1,5 @@
 {
-  "content": "d18b921ffc9d29cf",
+  "content": "47ae1e1320e5cfa6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -523,6 +523,43 @@
         {
           "text": "Step 11 — Medium: Health Canada requires keeping people and pets away from operating generators and automatic shutdown at high CO concentrations.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "d18b921ffc9d29cf",
+      "findings": [
+        {
+          "text": "Step 3 (outage, powercut): Plugging in appliances during an outage conflicts with switching them off or disconnecting them before power returns.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 4 (candle): The candle fallback omits the specified minimum clearance of 12 inches from combustible materials.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (outage): Alarm placement omits every level of the home, potentially leaving floors without sleeping areas or fuel appliances unprotected.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 9 (gasleak): Routine cylinder-changing instructions interrupt the gas-leak branch and could prompt handling leaking equipment before clearance.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 9 (heaters): Cylinder replacement omits keeping the new cylinder valve closed until the connection is secure.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 11 (cohome): Generator instructions omit keeping people and pets away during operation.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 11 EN (cohome, heaters): Closing all nearby openings could obstruct essential ventilation. The generator guidance specifies windows and doors.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "eceeeadbf27c7ae7",
+  "content": "0f83c608d1a5fe22",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,6 +54,39 @@
         },
         {
           "text": "Шаг 5 — высокая. FDA запрещает подключать мокрый прибор или кабель и требует проверить настройки после восстановления питания. Оба действия пропущены.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eceeeadbf27c7ae7",
+      "findings": [
+        {
+          "text": "Step 1 (bess): Omits staying outside until authorities permit re-entry after a battery emergency.",
+          "resolution": "Step one now cites signs for hissing and includes the BESS evacuation, medical help, inspection and disposal conditions."
+        },
+        {
+          "text": "Step 1 (bess): Omits seeking medical assistance following smoke or chemical exposure.",
+          "resolution": "Step one now cites signs for hissing and includes the BESS evacuation, medical help, inspection and disposal conditions."
+        },
+        {
+          "text": "Step 1 (bess): Omits contacting the manufacturer or technician for inspection and disposal of a damaged station.",
+          "resolution": "Step one now cites signs for hissing and includes the BESS evacuation, medical help, inspection and disposal conditions."
+        },
+        {
+          "text": "Step 1 (bess, station): Supplied extracts do not identify hissing as an emergency warning sign.",
+          "resolution": "Step one now cites signs for hissing and includes the BESS evacuation, medical help, inspection and disposal conditions."
+        },
+        {
+          "text": "Step 3 (station): Stopping after overload protection activates omits disconnecting equipment to reduce the load before resuming.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 4–5 (station): Omits checking automatic AC shutdown settings for continuous loads. Idle outlets can switch off despite remaining battery charge.",
           "resolution": null
         }
       ]

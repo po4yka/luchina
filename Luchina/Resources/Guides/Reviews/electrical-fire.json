@@ -1,5 +1,5 @@
 {
-  "content": "570cbff856d15720",
+  "content": "803e3ecdcab15c00",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -47,6 +47,35 @@
         {
           "text": "Шаг 4 — средняя. wet называет срабатывание автомата тревожным признаком. Ни wet, ни socket не устанавливают допустимое число повторных включений.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "570cbff856d15720",
+      "findings": [
+        {
+          "text": "Step 1 (escape, fires): The smoke escape branch omits crawling low and avoiding hot doors or doors with smoke coming around them.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 (escape): The trapped branch omits blocking door gaps and warning occupants on upper floors against jumping.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2–3 (gasleak): The gas branch omits avoiding lifts and powered equipment and staying outside until the gas company confirms safety.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (electric, canada): A dry panel and dry hands do not establish dry footing. Explicitly prohibit switching while standing on damp ground.",
+          "resolution": "Step three now excludes wet footing and panel noise in both languages. See wet and canada."
+        },
+        {
+          "text": "Step 3 (wet): Russian 'искры' excludes audible arcing without visible sparks. Buzzing or crackling at the panel also warrants staying away.",
+          "resolution": "Step three now excludes wet footing and panel noise in both languages. See wet and canada."
         }
       ]
     }

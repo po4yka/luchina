@@ -1,5 +1,5 @@
 {
-  "content": "751e8a4c6d98c763",
+  "content": "5cdd0f0142a37d59",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -507,6 +507,39 @@
         {
           "text": "Шаг 9, высокий. Для электрического ожога пропущен запрет NHS самостоятельно вести машину в приёмное отделение.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "751e8a4c6d98c763",
+      "findings": [
+        {
+          "text": "Step 2 (hd, bhc, electric): Blanket prohibition on nonconductive separation contradicts all three extracts for dry household incidents when power cannot be disconnected.",
+          "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
+        },
+        {
+          "text": "Step 2 (electric, canada): A dry panel alone is insufficient. Require dry hands and dry footing before operating the mains switch.",
+          "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
+        },
+        {
+          "text": "Step 3 (bhc, line): The attributed numerical quotation specifies more than 8–10 metres. BC Hydro supports the stated 10-metre minimum, but attribution differs.",
+          "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
+        },
+        {
+          "text": "Step 4 (rcuk): Life-threatening bleeding appears after CPR instructions instead of receiving immediate attention alongside safety and responsiveness assessment.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 7–8 (bhc, burns): Running-water cooling could prompt moving someone with suspected spinal injury. Provide the bottled-water alternative without moving them.",
+          "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
+        },
+        {
+          "text": "Step 9 (burns): General advice to see a doctor could downgrade electrical burns requiring emergency assessment. Preserve the emergency pathway and prohibit self-driving.",
+          "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
         }
       ]
     }

@@ -178,6 +178,15 @@
       "published": "2024-03-05",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "shuffle": {
+      "title": "National Electrical Safety Month: Downed Power Lines",
+      "publisher": "Seattle City Light",
+      "url": "https://powerlines.seattle.gov/2018/05/08/national-electrical-safety-month-downed-power-lines/",
+      "region": "US",
+      "published": "2018-05-08",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -221,8 +230,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, suspected gas or carbon monoxide poisoning, or a carbon monoxide alarm, get out now. Do not use switches or phones inside. Call emergency services from safety. If life depends on a device, call immediately from safety, even on backup.",
-        "ru": "При дыме, подозрении на утечку газа или отравление угарным газом, сигнале датчика угарного газа немедленно выйдите. Внутри не трогайте выключатели и телефон. Вызовите помощь снаружи. Если от прибора зависит жизнь, звоните сразу из безопасного места, даже при работающем резерве."
+        "en": "For smoke, suspected gas or carbon monoxide, or an alarm, get out and stay out. For gas, avoid switches and phones inside. Call emergency services from safety. Report anyone missing. If trapped by fire, close the door and call now. If life depends on a device, call immediately from safety.",
+        "ru": "При дыме, подозрении на утечку газа или угарный газ, сигнале тревоги выйдите и не возвращайтесь. При утечке газа внутри не трогайте выключатели и телефон. Снаружи вызовите помощь. Сообщите, кто остался внутри. Если пожар отрезал выход, закройте дверь и звоните сразу. Если от прибора зависит жизнь, сразу звоните из безопасного места."
       },
       "support": [
         {
@@ -263,8 +272,8 @@
     },
     {
       "text": {
-        "en": "Stay at least {line} metres from fallen lines and what they touch. Call for help. Inside a car, stay in. Only if forced out by danger such as fire, jump clear without touching car and ground together. Land with feet together and shuffle away.",
-        "ru": "Держитесь минимум в {line} м от упавших проводов и всего, чего они касаются. Вызовите помощь. В машине оставайтесь внутри. Только при прямой угрозе, например пожаре, выпрыгните, не касаясь одновременно машины и земли. Приземлитесь на сомкнутые стопы и уходите скользящими шажками."
+        "en": "Stay at least {line} metres from fallen lines and what they touch. If closer on foot, shuffle away with feet touching the ground and each other. Stay in a vehicle unless forced out by fire. Then jump clear, land feet together and shuffle away. Call emergency services and the utility.",
+        "ru": "Держитесь минимум в {line} м от упавших проводов и всего, чего они касаются. Если уже ближе, уходите скользящими шажками, не размыкая стоп и не отрывая их от земли. В машине оставайтесь внутри. Если пожар вынуждает выйти, выпрыгните, приземлитесь на сомкнутые стопы и так же отойдите. Вызовите экстренную службу и сетевую компанию."
       },
       "support": [
         {
@@ -274,6 +283,10 @@
         {
           "source": "line",
           "passage": "Vehicle occupants and bystanders"
+        },
+        {
+          "source": "shuffle",
+          "passage": "National Electrical Safety Month: Downed Power Lines"
         }
       ],
       "links": [
@@ -302,8 +315,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Запрещены балкон и подача тока через розетку."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку."
       },
       "support": [
         {
@@ -498,7 +511,7 @@
     },
     {
       "text": {
-        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report persistent flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.",
+        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.",
         "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники."
       },
       "support": [

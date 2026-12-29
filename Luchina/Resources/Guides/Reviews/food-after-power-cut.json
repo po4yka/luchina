@@ -1,5 +1,5 @@
 {
-  "content": "5018c919e15aaeec",
+  "content": "74064a38082e0b36",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -419,6 +419,43 @@
         },
         {
           "text": "Шаг 8 — высокая. При сочетании рвоты с нарушением глотания шаг направляет к врачу без экстренного приоритета, предусмотренного NHS.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5018c919e15aaeec",
+      "findings": [
+        {
+          "text": "Step 4, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (foodpower, foodfsis): Check temperatures when power returns and assess each package individually. Later cooling can conceal earlier warming.",
+          "resolution": "Check packages as soon as power returns. Discard food contaminated by raw meat juices before refreezing. See foodfsis and foodafter."
+        },
+        {
+          "text": "Step 5 (foodchart): The supplied table excerpt does not establish the specific discard exceptions for ice cream and frozen yoghurt.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 5–6 (foodfsis): Refreezing and keeping food omit discarding items contaminated by raw meat juices that will not be cooked.",
+          "resolution": "Check packages as soon as power returns. Discard food contaminated by raw meat juices before refreezing. See foodfsis and foodafter."
+        },
+        {
+          "text": "Step 6 (foodchart): The supplied extract lacks the listed food-specific retention rules. Normal appearance and smell alone cannot establish safety.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (botsigns): The emergency branch extends isolated poor feeding, quietness or sleepiness to children generally, without the source's age and suspected-botulism context.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodpower): The supplied extract lacks the illness and treatment passages supporting immediate medical advice for every listed symptom weeks after eating.",
           "resolution": null
         }
       ]

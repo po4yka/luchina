@@ -190,13 +190,13 @@
   },
   "food-after-power-cut": {
     "version": 2,
-    "content": "5018c919e15aaeec",
+    "content": "74064a38082e0b36",
     "steps": [
       ["decision", "Never taste food to check it: unsafe food can look and smell normal. Throw away food that looks, smells or feels unusual, is past its use-by date or is in a bulging or damaged can or jar. If you are not sure, throw it away.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "After 4 hours without power or extra cooling, discard refrigerated perishables such as meat, fish, eggs, milk, soft cheese, cut produce and leftovers. Check infant feeds separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "In a cooler or refrigerator with added ice, discard perishables warmer than 4 °C (40 °F) or frozen food that has thawed. Do not use cooking to rescue unsafe food.", "Text first. Compare spoken units and limits with the displayed quantities."],
       ["decision", "Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it.", "Text first. Compare spoken units and limits with the displayed quantities."],
-      ["decision", "For frozen food still in the freezer, check for ice crystals or a temperature at or below 4 °C (40 °F) before refreezing. Discard ice cream and frozen yoghurt. If unsure, discard the food.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "When power returns, check each package at once. Discard food contaminated by raw meat juices. For frozen food still in the freezer, check for ice crystals or a temperature at or below 4 °C (40 °F) before refreezing. Discard ice cream and frozen yoghurt. If unsure, discard the food.", "Text first. Compare spoken units and limits with the displayed quantities."],
       ["decision", "You can keep hard cheese in a block (not low-fat), butter, bread, whole fresh fruit and vegetables, jam and mustard, if they look and smell normal.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Call the emergency number at once for double or blurred vision, drooping eyelids, weak muscles, a part of the body that cannot move, trouble speaking, swallowing or breathing, or suspected botulism. Also call for a baby or child who is floppy, cries weakly, feeds badly or is unusually quiet or sleepy. Do not drive yourself. Use the card “Unsafe canned food and botulism”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "If food may have caused vomiting, diarrhoea, stomach pain, fever, headache or body aches, get medical advice at once, even days or weeks after the meal. For vomiting or diarrhoea, use the card “Diarrhoea, vomiting and dehydration”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
@@ -204,17 +204,17 @@
   },
   "fridge-without-power": {
     "version": 2,
-    "content": "ef7199c1e27c706b",
+    "content": "8f9c3c62510dec68",
     "steps": [
       ["equipment", "Keep the door closed to retain cold air.", "Rotate to the hinge side and check the door seals against the cabinet without passing through it."],
       ["decision", "A closed fridge keeps food cold for up to 4 hours. A closed freezer keeps it cold for about 48 hours if full and 24 hours if half full.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Before 4 hours pass, move perishables to an ice-filled cooler if the outage may last longer. Add ice as needed. Use separate guidance for infant feeds.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below 4 °C (40 °F). Keep frozen food frozen.", "Text first. Compare spoken units and limits with the displayed quantities."],
-      ["decision", "After 4 hours without power or extra cooling discard refrigerated perishables. In an ice-filled cooler, discard perishables if warmer than 4 °C (40 °F).", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "After 4 hours without power or extra cooling, discard refrigerated perishables. In an ice-filled cooler or fridge with added ice, discard thawed frozen food and perishables above 4 °C (40 °F).", "Text first. Compare spoken units and limits with the displayed quantities."],
       ["decision", "Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it.", "Text first. Compare spoken units and limits with the displayed quantities."],
       ["decision", "Also throw away food that juice of raw meat, poultry or fish dripped onto, food with an unusual look or smell, and food that you are not sure about. Never taste it to check.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Do not put food out in the snow. In frost, freeze water outside in containers and use this ice.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "For dry ice, use a well-ventilated area. Use insulated gloves or tongs, never bare hands. Do not put dry ice directly on food.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Leave air vents open so gas can escape. For dry ice, use a well-ventilated area. Use insulated gloves or tongs, never bare hands. Do not put dry ice directly on food.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check refrigerated medicines separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
@@ -286,19 +286,19 @@
   },
   "light-and-heat-without-power": {
     "version": 2,
-    "content": "d18b921ffc9d29cf",
+    "content": "47ae1e1320e5cfa6",
     "steps": [
       ["decision", "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Use battery or wind-up lights, not candles. Where medical oxygen is in use, only battery lights: no flame.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "Plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "During an outage leave these off. Once power is safely restored, plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Never light a candle near medical oxygen. If you must use a candle, put it in a stable holder on a heat-resistant surface, away from anything that can burn or knock it over. No candles in bedrooms, bathrooms or sleeping places. Do not carry it.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Put out candles when you leave the room and before you sleep. Never leave a candle without an adult, or a child alone near a flame, heater or stove. Keep matches and lighters away from children.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Wear layers, use blankets, close curtains and unused rooms.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Use only an indoor heater or lamp, in a well-ventilated room. Stand it firmly, 1 metre (3 feet) or more from anything that can burn. No cloth on lamps or laundry on heaters. Turn the heater off when you leave the room and before you sleep.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "If you smell gas, leave now without using switches, phones or flames. Call for help outside. Do not move a lit gas or oil heater. Change gas cylinders outdoors. No portable cylinder heaters in high-rise flats. If you smell gas, use the card “Gas cylinder leak or fire” or, for mains gas, “Smell of gas”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If you smell gas, leave at once. Do not move equipment or use switches, phones, flames or lifts. Call from outside and stay out. During normal use, never move a lit heater. Change cylinders only outdoors, with the valve closed until securely connected.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "If you cannot get warm or it is very cold, go to an open heated public place. Babies, young children, older people and people with long-term illness are most likely to become ill from cold.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   },
@@ -362,12 +362,12 @@
   },
   "power-cut": {
     "version": 2,
-    "content": "2995a88534cbc438",
+    "content": "399219b4d9f91c40",
     "steps": [
-      ["decision", "For smoke, suspected gas or carbon monoxide poisoning, or a carbon monoxide alarm, get out now. Do not use switches or phones inside. Call emergency services from safety. If life depends on a device, call immediately from safety, even on backup.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Stay at least 10 metres from fallen lines and what they touch. Call for help. Inside a car, stay in. Only if forced out by danger such as fire, jump clear without touching car and ground together. Land with feet together and shuffle away.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For smoke, suspected gas or carbon monoxide, or an alarm, get out and stay out. For gas, avoid switches and phones inside. Call emergency services from safety. Report anyone missing. If trapped by fire, close the door and call now. If life depends on a device, call immediately from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay at least 10 metres from fallen lines and what they touch. If closer on foot, shuffle away with feet touching the ground and each other. Stay in a vehicle unless forced out by fire. Then jump clear, land feet together and shuffle away. Call emergency services and the utility.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind openings. Never use a balcony or feed a wall outlet.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Use a battery torch (flashlight), not candles. Save the phone battery: if you have a torch, do not use the phone as one.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Stay clear of wet equipment. Switch off only at a dry, intact panel from dry ground with dry hands. Stay away in a thunderstorm or if there is gas, heat, arcing, noise or water damage. If unsure, call an electrician.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Do not touch switches or plugs in a thunderstorm, near a gas leak or if wet. Only when safe, turn off heaters, irons and cookers and unplug sensitive electronics. For medical equipment follow the emergency plan.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -376,7 +376,7 @@
       ["decision", "If water stops or is unsafe, use the card “No running water” or “Warning about tap water”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "In the cold, wear layers. In great cold or heat, go to a public building that is open and has power.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check on neighbours, especially older people, babies, young children and people with long-term illness.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "After flooding, wait for an electrician’s inspection even if everything looks dry. Report persistent flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+      ["decision", "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "sewage-spill": {
@@ -662,21 +662,21 @@
   },
   "local-outage": {
     "version": 1,
-    "content": "b80c7d200e2b6016",
+    "content": "7de25e9b26b9faa0",
     "steps": [
-      ["decision", "For smoke, fire or suspected gas, leave immediately. Do not use switches, phones or lifts inside. Call emergency services outside. Stay back from sparks and water. Do not search for a fault.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For smoke, fire or suspected gas, leave and stay out. Never use a lift. For gas, avoid switches and phones indoors. Call emergency services outside. If trapped by fire, close the door and call immediately. Stay back from sparks and water.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Look only at the outside of a dry, intact panel. Do not remove covers, replace fuses or reset a tripped breaker. If it trips, crackles, heats up or shows water damage, stay away and call an electrician.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Contact building maintenance or the network operator. In Georgia, use the emergency line for immediate danger, not for outage information.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "power-restored": {
     "version": 1,
-    "content": "da58f80835eec2ae",
+    "content": "a3fd05757652e2a4",
     "steps": [
-      ["decision", "For smoke or fire leave now and call outside. For sparks, damaged wires or a burning smell without fire, switch off immediately only if the main panel, your hands and footing are dry and safe. Otherwise stay back. Call an electrician before use.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Check that essential medical equipment works with the prescribed settings. A restart can restore defaults. If life support is at risk, call emergency services now.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "After flooding, wait for an electrician’s inspection even if everything looks dry. Report persistent flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For smoke or fire, leave, call outside and stay out. If trapped, close the door and call now. For sparks, damaged wires or a burning smell without fire, switch off immediately only at a safe, dry, intact panel with dry hands and footing. Never approach a hot or arcing panel. Wait for an electrician’s clearance.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life support is at risk call emergency services now. Do not connect a wet or damaged device, cord or battery. After flooding wait for a professional inspection. Once safe, check operation and prescribed settings. They can reset.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
@@ -692,13 +692,13 @@
   },
   "insulin-outage": {
     "version": 1,
-    "content": "a2a918693dc1edbd",
+    "content": "910c98a25c99f4e9",
     "steps": [
       ["decision", "If the pump stops or you have no usable insulin, seek urgent medical help now. For immediate danger call emergency services. Do not change products or doses on your own.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "Check the exact label for your vial, cartridge or pen. Check both unopened and in-use limits. Record when it left the fridge and when you first used it. There is no single storage period for all insulins.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "For injection outside a pump only. Keep insulin away from direct heat, sunlight and ice. Do not use insulin that has frozen. If overheated, it may work less well. Ask a clinician urgently about a replacement and what to do if none is available.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check the specific label for each vial, cartridge or pen. Record all time outside refrigeration, including before first use. Opening does not restart the total storage period. Ask a pharmacist about diluted or transferred insulin.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Outside a pump, protect insulin from heat, sunlight and direct ice contact. Never use frozen insulin. Extreme heat or cold can reduce effectiveness. Get urgent advice if no replacement is available. Discard affected vials once properly stored insulin is available.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "For a pump, follow the exact insulin label and pump instructions. Unless they specify otherwise, discard insulin in the infusion set after 48 hours of use. Reservoir and tubing limits can differ. Count from filling or fitting, not from the outage.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "Discard pump insulin exposed to temperatures above 37 °C (98.6 °F). Seek urgent help if you have no replacement. Check glucose more often during disruption. Heat or moisture can affect the meter or strips.", "Text first. Compare spoken units and limits with the displayed quantities."]
+      ["decision", "Discard pump insulin exposed to temperatures above 37 °C (98.6 °F). Seek urgent medical help if you have no replacement.", "Text first. Compare spoken units and limits with the displayed quantities."]
     ]
   }
 }

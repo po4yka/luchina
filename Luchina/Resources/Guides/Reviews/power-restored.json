@@ -1,5 +1,5 @@
 {
-  "content": "da58f80835eec2ae",
+  "content": "a3fd05757652e2a4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -55,6 +55,35 @@
         {
           "text": "Шаг 4 — средняя. Английское «backup batteries» и русское «батареи» не уточняют возможность перезарядки. Приведённые выдержки не устанавливают порядок зарядки.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da58f80835eec2ae",
+      "findings": [
+        {
+          "text": "Step 1 (escape): The fire branch omits staying outside and calling for help from inside if trapped.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Step 1 (wet): Dryness alone does not exclude panel arcing or overheating. Explicitly prohibit operating a panel showing either hazard.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Steps 1–3 (electric, wet): Calling an electrician does not establish safety. Require clearance before reusing damaged wiring or equipment.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Steps 2–3 (devices, wet): Medical equipment checks precede flood clearance and omit checking cords and devices for water damage before connection.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Step 3 (restore, wet): The supplied extracts do not establish persistent flicker as the threshold for leaving appliances off. Russian applies this to any flicker.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
         }
       ]
     }

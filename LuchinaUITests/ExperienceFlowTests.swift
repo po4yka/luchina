@@ -166,9 +166,31 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(any("settings.tour").appears())
     }
 
+    func testOutageLinksAndVehicleChoice() {
+        launch("en-GE", arguments: ["-showHiddenGuides"])
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+        tap(app.buttons["now.mode"])
+        tap(app.buttons["Power outage"])
+        tap(any("now.guide.power-line-down"))
+        tap(any("guide.choice.5"))
+        XCTAssertTrue(any("guide.instruction").label.contains("Drive clear"))
+        capture("Inside the vehicle")
+        back()
+        tap(any("now.guide.power-cut"))
+        tap(any("guide.link.medical-devices-without-power"))
+        XCTAssertTrue(any("guide.instruction").label.contains("life depends"))
+        back()
+        XCTAssertTrue(any("guide.link.medical-devices-without-power").appears())
+    }
+
     func testLockedOutagePlanner() {
-        for (locale, title) in [("en-GE", "Power outage"), ("ru-GE", "Нет электричества")] {
-            launch(locale, large: locale == "ru-GE")
+        let languages = [
+            ("en-GE", "Power outage"), ("ru-GE", "Нет электричества"), ("ru-KZ", "Нет электричества"),
+            ("de-DE", "Stromausfall"), ("fr-FR", "Coupure de courant"), ("es-ES", "Apagón"),
+            ("it-IT", "Blackout"), ("pl-PL", "Brak prądu"), ("uk-UA", "Без світла"), ("ka-GE", "უშუქობა"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, large: locale != "en-GE")
             XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
             tap(app.buttons["now.mode"])
             tap(app.buttons[title])

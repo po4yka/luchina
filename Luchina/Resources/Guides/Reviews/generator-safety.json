@@ -1,5 +1,5 @@
 {
-  "content": "c472b83f42f56074",
+  "content": "700001826a630d3b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -397,6 +397,47 @@
         {
           "text": "Step 10 — Medium: CPSC supports the wall-outlet prohibition. Neither cited excerpt explicitly addresses double-plug cables or main-breaker isolation.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c472b83f42f56074",
+      "findings": [
+        {
+          "text": "Step 1 (carbon): If a malfunctioning generator caused the alarm, do not operate it again until trained personnel have serviced it.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (cohome): Both versions omit keeping people and pets away from the running generator.",
+          "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
+        },
+        {
+          "text": "Step 3 (cohome, canada): Both versions omit selecting a generator that automatically shuts down at high carbon monoxide levels.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (canada): Consulting an electrician is insufficient. A qualified electrician must install the approved transfer panel and switch.",
+          "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
+        },
+        {
+          "text": "Step 7 (electric, wet): Russian instructs users to dry wet equipment themselves without first ensuring safe electrical isolation.",
+          "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
+        },
+        {
+          "text": "Step 8 (cpsc): Russian narrows ignition sources to fire sources, potentially overlooking sparks and other ignition hazards.",
+          "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
+        },
+        {
+          "text": "Step 9 (cpsc): Both versions omit checking that extension cords are heavy-duty and that all three plug prongs are present.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (cpsc): Both versions mention doors but omit protecting cords against crushing where they pass through windows.",
+          "resolution": "The revision adds separation from people and pets, professional installation, isolation before drying, ignition sources and window protection. See cohome, canada, electric and cpsc."
         }
       ]
     }

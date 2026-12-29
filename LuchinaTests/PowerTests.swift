@@ -42,6 +42,29 @@ import Testing
     }
 
     #if DEBUG
+    @Test(arguments: [AppLanguage.english, .russian])
+    func separateMedicalQuestionsAndWithdrawnTargets(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let search = GuideSearch(app, library: library)
+        for id in ["medical-devices-without-power", "cold-medicines", "insulin-outage"] {
+            let example = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
+            let best = try #require(search.near(example.text).first)
+            #expect(best.guide.id == id)
+            #expect(best.isDanger == (id == "medical-devices-without-power"))
+        }
+        let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"insulin-outage","versions":[1]}]}"#.utf8)
+        let limited = GuideLibrary(files: files, withdrawals: withdrawn, showHidden: true)
+        let catalog = Guide.catalog(app, library: limited)
+        let main = try #require(catalog.first { $0.id == "power-cut" })
+        let step = try #require(main.steps.firstIndex { $0.links.contains("insulin-outage") })
+        let available = main.related(at: step, catalog: catalog).map(\.id)
+        #expect(available.contains("cold-medicines"))
+        #expect(!available.contains("insulin-outage"))
+        #expect(!GuideTopics(catalog)[.noPower].contains { $0.id == "insulin-outage" })
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func allSectionsUseOnlyVisibleGuides(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")

@@ -1,5 +1,5 @@
 {
-  "content": "be8eea3217f0d666",
+  "content": "f0905a7eda8604b9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,6 +50,43 @@
         },
         {
           "text": "Шаг 4, высокая. Практика с резервным оборудованием не исключает опасный запуск генератора. Canada требует улицу и минимум 6 метров от зданий.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be8eea3217f0d666",
+      "findings": [
+        {
+          "text": "Step 1 (canada, outage): English 'cold medicines' commonly means cold remedies, obscuring the need to plan refrigeration for temperature-sensitive medicines.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 1 (canada): Both versions identify lift-dependent people but omit planning an evacuation route that does not require a lift.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 1 (canada, powercut): Neither version directs medically dependent users to establish an outage plan with their care provider.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 2 (canada, kitready): Neither version specifies a battery-powered or hand-cranked radio, leaving mains-only equipment as a possible choice.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 2 (kitready, powercut): Food requiring no cooking may still require refrigeration. Both versions omit the requirement for non-perishable supplies.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 3 (canada): Testing alarms alone does not establish that smoke and carbon monoxide alarms have working battery backup.",
+          "resolution": "The revision now calls for a medical plan, refrigerated medicines, a route without a lift, battery radio, shelf-stable food and alarm backup. See canada, kitready and outage."
+        },
+        {
+          "text": "Step 4 (powercut, canada): Neither version checks whether emergency calling or connected medical alarms will function during an outage.",
           "resolution": null
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "content": "2995a88534cbc438",
+  "content": "399219b4d9f91c40",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -579,6 +579,71 @@
         {
           "text": "Шаг 13 — средняя. Указанные выдержки не подтверждают критерий стабильности питания и порядок действий при продолжающемся мигании. Не указан получатель сообщения.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "2995a88534cbc438",
+      "findings": [
+        {
+          "text": "Step 1 (escape): The blanket prohibition on indoor phone use prevents trapped occupants from calling emergency services when escape is impossible.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 1 (carbon, cohome, gasleak, escape): Missing stay-out instruction allows premature re-entry to perform subsequent household tasks.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 1 (carbon, escape): After evacuation, account for everyone and report missing people to responders.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (line, electric): 'Call for help' does not specify emergency services and the electricity company for fallen lines.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (shuffle, line): Pedestrians already within the danger zone receive no instruction to shuffle away with feet together instead of walking.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (line): Vehicle escape instructions omit keeping both feet touching and grounded throughout the shuffle to safety.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 3 (outage): Outdoor grills and camping stoves also require at least 20 feet of clearance from windows.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (cobasics, cohome): Generator operation omits the precaution to use working battery-powered or battery-backed carbon monoxide alarms indoors.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (electric, canada): Prohibiting wall-outlet backfeeding omits the required approved transfer equipment for any connection to household wiring.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (outage): Generator instructions omit protection from rain and flooding and cooling the engine before refueling.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (electric, wet): The guide gives conditions for switching off the mains without identifying which hazards warrant disconnection during an ordinary outage.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodafter): Planning extra cooling omits transferring refrigerated perishables to an iced cooler at four hours when available.",
+          "resolution": null
+        },
+        {
+          "text": "Step 13 (electric): Restoration instructions omit immediate safe mains disconnection for sparks, frayed wiring or a burning smell without visible fire.",
+          "resolution": null
+        },
+        {
+          "text": "Step 13 (restore, wet): The supplied extracts do not establish persistent flicker as the threshold for leaving appliances off. Russian applies this to any flicker.",
+          "resolution": "Both versions now use flicker without an additional duration threshold."
         }
       ]
     }

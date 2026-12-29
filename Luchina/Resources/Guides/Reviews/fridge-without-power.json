@@ -1,5 +1,5 @@
 {
-  "content": "ef7199c1e27c706b",
+  "content": "8f9c3c62510dec68",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -333,6 +333,39 @@
         {
           "text": "Шаг 10 — высокая. Пропущены правило Ready.gov при отключении дольше суток, исключение по маркировке и срочное обращение за заменой.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "ef7199c1e27c706b",
+      "findings": [
+        {
+          "text": "Step 2 (foodfsis): The 48-hour and 24-hour estimates omit that a refrigerator's freezer compartment may lose cold sooner than a standalone freezer.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (foodafter, foodpower): Freezer monitoring omits the appliance thermometer and target of 0°F or below.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, text and speech (foodafter): The ice-cooled storage branch omits thawed food and refrigerators with added ice.",
+          "resolution": "Step five and its spoken variant now include thawed food and the fridge with added ice. Step nine requires open vents. See foodafter and ice."
+        },
+        {
+          "text": "Step 6, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (foodfsis): The supplied extract does not establish outdoor snow storage restrictions or the outdoor ice-making procedure.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 (ice): Room ventilation alone is insufficient. The source also requires leaving air vents open so dry-ice gas can escape.",
+          "resolution": "Step five and its spoken variant now include thawed food and the fridge with added ice. Step nine requires open vents. See foodafter and ice."
         }
       ]
     }

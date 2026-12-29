@@ -1,5 +1,5 @@
 {
-  "content": "11d1d67cae33f0e5",
+  "content": "fbe64d80fe45f6d3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -42,6 +42,27 @@
         },
         {
           "text": "Step 4 — Medium: English discourages refuelling during outages. Russian warns about petrol-station availability, consistent with Ready.gov's closure warning.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "11d1d67cae33f0e5",
+      "findings": [
+        {
+          "text": "Step 1 (cpsc): Neither version explicitly excludes storage near fuel-burning appliances, including garage water heaters that may ignite fuel vapours.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (cpsc): Russian instructs users to eliminate fire sources rather than avoid ignition sources, potentially encouraging unsafe intervention near spilled fuel.",
+          "resolution": "Step three now directs people away from ignition sources. It does not ask them to remove a source near spilled fuel."
+        },
+        {
+          "text": "Step 3 (cpsc, fires): The extracts establish ignition risk but provide no specific spill-response procedure supporting the instructions.",
           "resolution": null
         }
       ]

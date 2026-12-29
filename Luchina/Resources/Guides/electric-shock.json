@@ -70,14 +70,23 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
     "line": {
       "amount": 10,
       "unit": "metre",
-      "source": "bhc",
-      "quote": "stay more than 8-10 metres away"
+      "source": "line",
+      "quote": "stay back 10 metres (33 feet)"
     },
     "cooling": {
       "amount": 20,
@@ -121,8 +130,8 @@
     },
     {
       "text": {
-        "en": "For household power only, switch off at a dry, intact panel if safe. Otherwise stay back and wait for help. Do not touch the person or the conductor with an object.",
-        "ru": "Только для бытовой сети и если безопасно отключите ввод на сухом целом щитке. Иначе отойдите и ждите помощи. Не касайтесь человека или проводника никаким предметом."
+        "en": "For household power, switch off only at a dry, intact panel from dry ground with dry hands. If you cannot safely disconnect the power, stay back and follow the emergency dispatcher’s instructions.",
+        "ru": "При бытовом напряжении отключите ввод только на сухом исправном щитке с сухого места сухими руками. Если безопасно обесточить нельзя, не приближайтесь и следуйте указаниям диспетчера экстренной службы."
       },
       "support": [
         {
@@ -136,6 +145,10 @@
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
         }
       ]
     },
@@ -236,8 +249,8 @@
     },
     {
       "text": {
-        "en": "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least {cooling} minutes. Then use the card “Burns and scalds”.",
-        "ru": "Охлаждайте ожог, только когда ток отключён, а человек реагирует и ровно дышит. Как можно скорее держите ожог под прохладной проточной водой не меньше {cooling} минут. Затем действуйте по карточке «Ожоги»."
+        "en": "For an electrical burn, call emergency services. Only after isolation, with the person responsive and breathing normally, cool the burn under cool running water for at least {cooling} minutes. Use cool bottled water if necessary. Do not move a person with a suspected spinal injury for cooling.",
+        "ru": "При электрическом ожоге вызовите экстренную службу. Только после обесточивания, если человек в сознании и нормально дышит, охлаждайте ожог прохладной проточной водой не менее {cooling} минут. При необходимости используйте прохладную воду из бутылки. Не перемещайте человека с возможной травмой позвоночника ради охлаждения."
       },
       "support": [
         {
@@ -251,6 +264,10 @@
         {
           "source": "burns",
           "passage": "What to do if you have a burn or scald"
+        },
+        {
+          "source": "rcuk",
+          "passage": "First Aid Guidelines 2025"
         }
       ],
       "timer": "cooling",
@@ -260,8 +277,8 @@
     },
     {
       "text": {
-        "en": "After any shock, see a doctor or go to an emergency department as soon as possible, even if you feel well. The heart must be checked.",
-        "ru": "После удара током как можно скорее обратитесь к врачу или в приёмное отделение, даже при хорошем самочувствии. Надо проверить сердце."
+        "en": "After any shock, get medical assessment as soon as possible even if you feel well. Your heart needs checking. For burns or other emergency signs call an ambulance. Do not drive yourself.",
+        "ru": "После любого удара током как можно скорее пройдите медицинский осмотр, даже при хорошем самочувствии. Нужно проверить сердце. При ожоге или других опасных признаках вызовите скорую помощь. Не садитесь за руль."
       },
       "support": [
         {
@@ -275,6 +292,10 @@
         {
           "source": "hd",
           "passage": "What are the complications of electric shocks or burns?"
+        },
+        {
+          "source": "burns",
+          "passage": "Burns and scalds"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "4166f446ab6fdea0",
+  "content": "791aff1e7dec2a62",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -459,6 +459,43 @@
         },
         {
           "text": "Шаг 9 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4166f446ab6fdea0",
+      "findings": [
+        {
+          "text": "Step 2 (foodstock): Disinfection is extended to every intact can before opening. The supplied procedure specifically concerns heating food in its can.",
+          "resolution": "The can procedure now applies only before heating in the can. The Russian pan step now requires a very small fire. See foodstock and pan."
+        },
+        {
+          "text": "Step 5 (outageko): The supplied Korean extract establishes 20 feet, without the attributed six-metre quotation. The combined distance remains protective.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 (escape): A large fire or blocked exit lacks an explicit immediate escape or shelter branch. Evacuation is conditional on persistence or uncertainty.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 RU (escape): «Небольшом пламени» permits intervention for a small flame, weakening the source's restriction to a very small fire.",
+          "resolution": "The can procedure now applies only before heating in the can. The Russian pan step now requires a very small fire. See foodstock and pan."
+        },
+        {
+          "text": "Step 7 (pan, escape): Neither supplied extract establishes the prohibition on water for pan fires. This is an evidence gap.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 8–9 (foodpower, time): Cooking precedes checking whether perishables remained safe. Establish storage safety before cooking, including the four-hour refrigerator limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
           "resolution": null
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "content": "588e63a5fb667040",
+  "content": "a236758354afefc0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -386,6 +386,39 @@
         {
           "text": "Medium · Step 8 — Lithium prohibits overloaded sockets and unsuitable extension leads, requiring correctly rated, fully uncoiled leads. These precautions are missing.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "588e63a5fb667040",
+      "findings": [
+        {
+          "text": "Steps 1–4 (escape): The trapped-person branch follows repeated instructions to call outside, potentially delaying an emergency call when escape is impossible.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
+        },
+        {
+          "text": "Steps 1–6 (signs): Users with warning signs but no visible fire encounter five fire-response steps before receiving applicable evacuation instructions.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
+        },
+        {
+          "text": "Step 5 (rcuk): Recovery positioning is restricted to completely unresponsive people, excluding those with reduced responsiveness who do not require CPR.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (signs, charging): Both versions omit switching off and disconnecting a failing device when possible without approaching the hazard.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (lithium): Slow or incomplete charging is omitted as a reason to stop using and charging the battery.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 (lithium): Both versions omit unplugging the charger when charging finishes and following manufacturer charging-time limits.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
         }
       ]
     }

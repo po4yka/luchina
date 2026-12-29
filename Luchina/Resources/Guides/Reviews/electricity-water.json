@@ -1,5 +1,5 @@
 {
-  "content": "adf69d6de2d2b9fc",
+  "content": "3bacef284aeb0cc0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,6 +54,31 @@
         },
         {
           "text": "Шаг 5 — высокая. Не указан запрет восстанавливать питание всей установки до разрешения специалиста. electric и wet требуют этого после затопления.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "adf69d6de2d2b9fc",
+      "findings": [
+        {
+          "text": "Steps 2–3 (electric, hd): The bath branch describes assessment and CPR before explaining safe mains disconnection, delaying the action needed to permit rescue.",
+          "resolution": "The bath instruction now includes safe disconnection before the assessment. The restriction on objects is limited to possible live current, as in hd and electric."
+        },
+        {
+          "text": "Steps 2–3 (hd, electric): The supplied extracts do not establish an absolute prohibition on using an object for bath rescue after confirmed electrical isolation.",
+          "resolution": "The bath instruction now includes safe disconnection before the assessment. The restriction on objects is limited to possible live current, as in hd and electric."
+        },
+        {
+          "text": "Step 4 (pv): The supplied Energex extract establishes continuing solar generation but does not specifically establish the battery hazard claimed.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (line): Fallen lines require a 10-metre exclusion distance and utility clearance. Generic specialist confirmation is insufficiently specific.",
           "resolution": null
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "content": "5a05c6d506cda49f",
+  "content": "3ae585bf9218917d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -407,6 +407,35 @@
         {
           "text": "Step 11 — Medium: Health Canada specifies checking exhaust outlets during and after snowstorms. The timing is missing.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5a05c6d506cda49f",
+      "findings": [
+        {
+          "text": "Step 3 (cobasics, co): Annual servicing does not explicitly require a qualified technician. The qualification requirement applies only to installation.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 6 (cohome): Generator placement instructions omit keeping people and pets away while the generator runs.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 6 EN (cohome): Closing all nearby openings could include essential ventilation. The source specifies windows and doors.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 9 (gasleak): The gas-leak branch omits avoiding flames, appliance controls and elevators, and keeping others away until the area is safe.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 (carbon, cohome): Ventilation instructions immediately follow alarm evacuation and could prompt premature re-entry. Separate routine prevention from emergency actions.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
         }
       ]
     }

@@ -70,6 +70,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -88,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, fire or suspected gas, leave immediately. Do not use switches, phones or lifts inside. Call emergency services outside. Stay back from sparks and water. Do not search for a fault.",
-        "ru": "При дыме, пожаре или подозрении на утечку газа сразу выйдите. Внутри не трогайте выключатели, не пользуйтесь телефоном и лифтом. Снаружи вызовите экстренную службу. Не подходите к искрам и воде. Не ищите неисправность."
+        "en": "For smoke, fire or suspected gas, leave and stay out. Never use a lift. For gas, avoid switches and phones indoors. Call emergency services outside. If trapped by fire, close the door and call immediately. Stay back from sparks and water.",
+        "ru": "При дыме, огне или подозрении на утечку газа выйдите и не возвращайтесь. Не пользуйтесь лифтом. При утечке газа внутри не трогайте выключатели и телефон. Вызовите помощь снаружи. Если пожар отрезал выход, закройте дверь и звоните сразу. Не подходите к искрам и воде."
       },
       "support": [
         {
@@ -117,13 +126,17 @@
     },
     {
       "text": {
-        "en": "Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.",
-        "ru": "Из безопасного места посмотрите, есть ли свет в подъезде и соседних домах. Спросите соседей. Проверьте сообщения сетевой компании."
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Из безопасного места посмотрите, есть ли свет в подъезде и соседних домах. Спросите соседей. Проверьте сообщения сетевой компании."
       },
       "support": [
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
         }
       ]
     },

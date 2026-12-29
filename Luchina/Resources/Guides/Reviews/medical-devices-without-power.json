@@ -1,5 +1,5 @@
 {
-  "content": "030707f9d61da4cb",
+  "content": "801f385c08cb0d35",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1279,6 +1279,35 @@
         },
         {
           "text": "High — Scope and steps 4–5: Home dialysis is explicitly searchable, yet the guide omits the safe-water issue for water-dependent devices after contamination. FDA Water Contamination, lines 92–99, identifies dialyzers and requires attention to water safety and official announcements.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "030707f9d61da4cb",
+      "findings": [
+        {
+          "text": "Steps 2–4 (devices L75, L83): Backup use precedes the instruction to check for water and damage before connecting equipment.",
+          "resolution": "FDA General Safety now precedes connection with moisture and damage checks. The water step asks the care team and no longer gives a dialysis-specific procedure."
+        },
+        {
+          "text": "Step 4 (devices L75, wet): Omits switching off the main electricity supply when safe after circuits or equipment become wet.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 (wet): Flooded wiring inspection alone omits waiting for professional clearance before using mains-powered equipment again.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (devices L90–99): The supplied extract does not establish the specific instruction to contact a dialysis centre immediately.",
+          "resolution": "FDA General Safety now precedes connection with moisture and damage checks. The water step asks the care team and no longer gives a dialysis-specific procedure."
+        },
+        {
+          "text": "Step 6 (canada): Transport planning omits an evacuation route that does not require elevators.",
           "resolution": null
         }
       ]

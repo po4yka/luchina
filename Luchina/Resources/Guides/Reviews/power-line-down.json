@@ -1,5 +1,5 @@
 {
-  "content": "36d1c7d3c9633437",
+  "content": "531708981dda1feb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -315,6 +315,27 @@
         {
           "text": "Шаг 9, высокий. Пропущено предупреждение BC Hydro не оступиться при приземлении и сразу продолжать движение сомкнутыми ступнями.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "36d1c7d3c9633437",
+      "findings": [
+        {
+          "text": "Step 4 (line): The witness branch shifts to direct jumping instructions without clearly identifying occupants as the intended actors, particularly in Russian.",
+          "resolution": "The witness tells the occupants what to do. The last shuffle is conditional on an emergency jump. See BC Hydro instructions for occupants and witnesses."
+        },
+        {
+          "text": "Steps 6–7 (line): The vehicle branch directs occupants to call and wait despite immediate danger, without explicitly routing them to the emergency exit sequence.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 9–10 (line): The unconditional shuffle instruction follows a conditional stay-inside instruction. Specify that shuffling applies only after an unavoidable emergency exit.",
+          "resolution": "The witness tells the occupants what to do. The last shuffle is conditional on an emergency jump. See BC Hydro instructions for occupants and witnesses."
         }
       ]
     }

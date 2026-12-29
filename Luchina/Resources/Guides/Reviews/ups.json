@@ -49,6 +49,27 @@
           "resolution": null
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4216cb5bb3e1db66",
+      "findings": [
+        {
+          "text": "Step 2 (ups, watts): Supplied extracts do not establish separate volt-ampere limits or the specific heater and motor restriction.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 (ups): Omits replacing a battery that fails the prescribed self-test again after recharging.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (devices L81): Supplier verification is supported, but the supplied extract does not establish a categorical prohibition on computer UPS life-support use.",
+          "resolution": null
+        }
+      ]
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "b82f85d7bbae2064",
+  "content": "361ae0349f369bd5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -287,6 +287,31 @@
         },
         {
           "text": "Step 6 — High: CPSC requires renewed evacuation, emergency contact and comprehensive equipment inspection if the alarm recurs within 24 hours.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b82f85d7bbae2064",
+      "findings": [
+        {
+          "text": "Step 1 (carbon): Missing an explicit head count after calling emergency services could leave an absent person unnoticed.",
+          "resolution": "Step one includes a roll call. Step two now includes the trauma exception to recovery positioning. See carbon and rcuk."
+        },
+        {
+          "text": "Step 2 (rcuk): The recovery-position branch omits the trauma exception. A person injured during collapse must not automatically be turned onto their side.",
+          "resolution": "Step one includes a roll call. Step two now includes the trauma exception to recovery positioning. See carbon and rcuk."
+        },
+        {
+          "text": "Step 5 (co): The extract requires hospital assessment for poisoning but does not establish mandatory hospital attendance for every suspected exposure.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 (carbon): A repeat alarm within 24 hours requires professional investigation of all fuel-burning equipment, beyond servicing an already suspected appliance.",
           "resolution": null
         }
       ]
