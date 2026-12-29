@@ -428,6 +428,9 @@ const BLOOD: [(&str, [&str; 4]); 9] = [
 ];
 /// Ordinary words that look like another form of a word in the names of a guide: "chess" and "chest", "closed" and "a person close to you", "паром" (a ferry) and "пароль", "кровать" (a bed) and "кровь", "attente" (a queue) or "attention" and "attentat".
 const OTHER_WORDS: &str = "chess closed паром кровать кровати кроватью кровле кровля attente attentes attention attentif attentive attento attenta attenti attente atento atenta atentos atentas sanguin sanguine sangria sangrias";
+/// "Take the key with you" has a word of the phrase "to kill oneself" in Russian and Ukrainian. Only a word of `CARRY` near it makes it ordinary.
+const ONESELF: &str = "собой собою";
+const CARRY: &str = "взять возьми возьмите возьмем берите берем дайте кофе взяти візьми візьміть візьмемо беріть беремо каву кава";
 /// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
 const EVERYDAY: [&str; 11] = [
     "keine kaltes after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
@@ -606,6 +609,8 @@ struct Vocabulary {
     breath: Vec<Word>,
     stopped: Vec<Word>,
     other_words: Vec<Word>,
+    oneself: Vec<Word>,
+    carry: Vec<Word>,
     blood: Vec<Blood>,
 }
 
@@ -627,6 +632,8 @@ static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
     breath: words(&format!("{BREATH} {BREATHED}")),
     stopped: words(&format!("{NOT} {STOPPED}")),
     other_words: words(OTHER_WORDS),
+    oneself: words(ONESELF),
+    carry: words(CARRY),
     blood: BLOOD
         .iter()
         .map(|(language, [blood, ordinary, phrases, danger])| Blood {
@@ -671,6 +678,12 @@ impl Vocabulary {
     fn has_no_breath(&self, words: &[Word], index: usize) -> bool {
         let near = &words[index.saturating_sub(3)..words.len().min(index + 3)];
         is_in(&self.breath, &words[index]) && near.iter().any(|word| is_in(&self.stopped, word))
+    }
+
+    /// "With you" near "take". The exact words: "he took and did it to himself" is not ordinary.
+    fn is_carried(&self, words: &[Word], index: usize) -> bool {
+        let near = &words[index.saturating_sub(3)..words.len().min(index + 4)];
+        self.oneself.contains(&words[index]) && near.iter().any(|word| self.carry.contains(word))
     }
 
     /// The state of a word in this language or in English.
@@ -1101,6 +1114,7 @@ impl SearchIndex {
             .iter()
             .enumerate()
             .zip(MEANINGS.find(&all))
+            .filter(|((index, _), _)| !VOCABULARY.is_carried(&all, *index))
             .map(|((index, word), mut meanings)| {
                 if !meanings.contains(&NO_BREATH) && VOCABULARY.has_no_breath(&all, index) {
                     meanings.push(NO_BREATH);
@@ -1724,6 +1738,32 @@ mod tests {
             "Mia sorella ha smesso di respirare in spiaggia",
             "The sea is suddenly pulling back from the beach",
             "Das Meer zieht sich plötzlich zurück",
+        ] {
+            assert!(is_certain(text), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_thing_to_take_with_you_is_no_suicide() {
+        let index = SearchIndex::new(vec![SearchEntry {
+            names: "самоубийство покончить собой покінчити собою".into(),
+            ..entry("suicide", "", "умереть", true)
+        }]);
+        let is_certain = |text: &str| index.subjects(text, "ru").iter().any(|s| s.is_certain);
+        for text in [
+            "Дверь ночью запирается, возьмите ключ с собой.",
+            "Можно взять собаку с собой?",
+            "Сделайте, пожалуйста, кофе с собой",
+            "Візьміть із собою паспорт.",
+        ] {
+            assert!(!is_certain(text), "{text}");
+        }
+        for text in [
+            "Он хочет покончить с собой",
+            "Боюсь, что он может сделать что-то плохое с собой",
+            "Она взяла и сделала что-то с собой",
+            "Он кончает с собой",
+            "Він щось робить із собою",
         ] {
             assert!(is_certain(text), "{text}");
         }

@@ -88,7 +88,7 @@ struct PackagesView: View {
             case .none, .done:
                 EmptyView()
             }
-            let available = store.available
+            let available = store.available.filter { AnswerRelease.offers($0, app.language) }
             ForEach(sorted(available)) { manifest in
                 link(manifest, detail: store.installed[manifest.id] == nil ? app.text("Available", table: "Packages") : app.text("Update available", table: "Packages"), symbol: "arrow.down.circle", color: .blue)
             }
