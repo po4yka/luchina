@@ -82,11 +82,15 @@ final class MapModel {
 
     var area: SavedArea? { if case let .ready(area, _) = state { area } else { nil } }
 
-    /// The images of this area, also if the map does not show them. The package that covers most of the area wins, and then the latest date.
+    /// The images of this area, also if the map does not show them. A package of the same country wins, then the one that covers most of the area, and then the latest date.
+    /// The box of a large country can cover a neighbor where the archive has no images.
     var areaImages: SavedImages? {
-        guard let header = area?.header else { return nil }
-        return savedImages.map { ($0, $0.header.overlap(header)) }.filter { $0.1 > 0 }
-            .max { ($0.1, $0.0.manifest.published, $0.0.manifest.id) < ($1.1, $1.0.manifest.published, $1.0.manifest.id) }?.0
+        guard let area else { return nil }
+        let regions = Set(area.manifest.regions ?? [])
+        func rank(_ images: SavedImages) -> (Int, Double, String, String) {
+            (regions.isDisjoint(with: images.manifest.regions ?? []) ? 0 : 1, images.header.overlap(area.header), images.manifest.published, images.manifest.id)
+        }
+        return savedImages.filter { $0.header.overlap(area.header) > 0 }.max { rank($0) < rank($1) }
     }
 
     var images: SavedImages? { showsImages ? areaImages : nil }
