@@ -475,7 +475,7 @@
    "terms": "Asthma Asthmaanfall Inhalator Atemnot Pfeifen keuchen Atmung Spray Salbutamol"
   },
   "en": {
-   "names": "asthma"
+   "names": "asthma inhaler"
   },
   "es": {
    "names": "asma asmática",
@@ -498,7 +498,7 @@
    "terms": "astma atak astmy inhalator duszność świszczący oddech oddychanie salbutamol"
   },
   "ru": {
-   "names": "астма"
+   "names": "астма астматический"
   },
   "uk": {
    "names": "астма астми",
@@ -1597,7 +1597,10 @@
  "cpr-adult": {
   "de": {
    "names": "Wiederbelebung Reanimation",
-   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein ohnmächtig"
+   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein ohnmächtig",
+   "exact": [
+    "mein Vater atmet nicht"
+   ]
   },
   "en": {
    "names": "cpr resuscitation",
@@ -2603,7 +2606,10 @@
   },
   "en": {
    "names": "through ice",
-   "terms": "fell"
+   "terms": "fell",
+   "exact": [
+    "fell through ice"
+   ]
   },
   "es": {
    "names": "se rompió el hielo",
@@ -2626,7 +2632,10 @@
    "terms": "lód załamał wpadł zamarznięte jezioro przerębel"
   },
   "ru": {
-   "names": "провалился под лёд"
+   "names": "провалился под лёд",
+   "exact": [
+    "провалился под лед"
+   ]
   },
   "uk": {
    "names": "провалився під лід",
@@ -3299,10 +3308,10 @@
    "terms": "uraz głowy głowa wstrząśnienie mózgu szyja kręgosłup upadek uderzenie guz czaszka"
   },
   "ru": {
-   "names": "голова сотрясение шея удар"
+   "names": "голова сотрясение шея удар ударпоголове ударилголову ударилпоголове"
   },
   "uk": {
-   "names": "струс голова голови",
+   "names": "струс голова голови ударпоголові",
    "terms": "травма голови голова струс мозку шия хребет впав вдарився гуля череп"
   }
  },
@@ -4226,15 +4235,15 @@
    "names": "missing child lost child"
   },
   "es": {
-   "names": "niño desaparecido niño perdido",
+   "names": "niño desaparecido perdido niñodesaparecido",
    "terms": "niño desaparecido perdido fugado"
   },
   "fr": {
-   "names": "enfant disparu enfant perdu",
+   "names": "enfant disparu perdu enfantdisparu",
    "terms": "enfant disparu perdu fugue"
   },
   "it": {
-   "names": "bambino scomparso bambino smarrito",
+   "names": "bambino scomparso smarrito bambinoscomparso",
    "terms": "bambino scomparso smarrito fuga"
   },
   "ka": {
@@ -4498,7 +4507,10 @@
    "terms": "ertrinkt ertrinken Wasser Rettungsring See Fluss Seil"
   },
   "en": {
-   "names": "drowning drown"
+   "names": "drowning drown",
+   "exact": [
+    "fell in the river drowning"
+   ]
   },
   "es": {
    "names": "se ahoga en el agua ahogamiento",
@@ -4521,7 +4533,10 @@
    "terms": "tonie topi woda koło ratunkowe rzeka jezioro morze lina"
   },
   "ru": {
-   "names": "тонет тонущий"
+   "names": "тонет тонущий",
+   "exact": [
+    "человек тонет"
+   ]
   },
   "uk": {
    "names": "тоне потопає",
@@ -5451,7 +5466,10 @@
   },
   "ka": {
    "names": "კრუნჩხვა გულყრა ეპილეფსია",
-   "terms": "კრუნჩხვა კრუნჩხვები გულყრა ეპილეფსია შეტევა კანკალებს ქაფი"
+   "terms": "კრუნჩხვა კრუნჩხვები გულყრა ეპილეფსია შეტევა კანკალებს ქაფი",
+   "exact": [
+    "კრუნჩხვა"
+   ]
   },
   "pl": {
    "names": "drgawki padaczka epilepsja",
@@ -5463,7 +5481,10 @@
   },
   "uk": {
    "names": "судоми епілепсія",
-   "terms": "судоми напад епілепсія епілептичний трясе конвульсії смикається піна"
+   "terms": "судоми напад епілепсія епілептичний трясе конвульсії смикається піна",
+   "exact": [
+    "судоми"
+   ]
   }
  },
  "self-defence-law": {
@@ -5547,7 +5568,10 @@
   },
   "en": {
    "names": "bleeding bleed blood tourniquet stab stabbed wound",
-   "terms": "knife"
+   "terms": "knife",
+   "exact": [
+    "my husband hit me and i am bleeding"
+   ]
   },
   "es": {
    "names": "hemorragia sangrado sangra sangre torniquete pérdida apuñalado puñalada herida",
@@ -5570,7 +5594,7 @@
    "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
   },
   "ru": {
-   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули",
+   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение",
    "terms": "удар ударили ножом"
   },
   "uk": {
@@ -6354,7 +6378,7 @@
    "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
    "terms": "побиття погрожує"
   }
  },
@@ -6836,31 +6860,65 @@
  },
  "after-drowning": {
   "de": {
-   "names": "nach Ertrinken wiederbeleben"
+   "names": "nachErtrinkenwiederbeleben",
+   "exact": [
+    "nach Ertrinken wiederbeleben"
+   ],
+   "terms": "Ertrinken wiederbeleben"
   },
   "en": {
-   "names": "resuscitation after drowning"
+   "names": "resuscitationafterdrowning",
+   "exact": [
+    "resuscitation after drowning"
+   ]
   },
   "es": {
-   "names": "reanimación tras ahogamiento"
+   "names": "reanimacióntrasahogamiento",
+   "exact": [
+    "reanimación tras ahogamiento"
+   ],
+   "terms": "reanimación tras ahogamiento"
   },
   "fr": {
-   "names": "réanimation après noyade"
+   "names": "réanimationaprèsnoyade",
+   "exact": [
+    "réanimation après noyade"
+   ],
+   "terms": "réanimation après noyade"
   },
   "it": {
-   "names": "rianimazione dopo annegamento"
+   "names": "rianimazionedopoannegamento",
+   "exact": [
+    "rianimazione dopo annegamento"
+   ],
+   "terms": "rianimazione dopo annegamento"
   },
   "ka": {
-   "names": "წყლიდან ამოიყვანეს"
+   "names": "წყლიდანამოიყვანეს",
+   "exact": [
+    "წყლიდან ამოიყვანეს"
+   ],
+   "terms": "წყლიდან ამოიყვანეს"
   },
   "pl": {
-   "names": "resuscytacja po podtopieniu"
+   "names": "resuscytacjapopodtopieniu",
+   "exact": [
+    "resuscytacja po podtopieniu"
+   ],
+   "terms": "resuscytacja podtopieniu"
   },
   "ru": {
-   "names": "вытащили из воды"
+   "names": "вытащилиизводы",
+   "exact": [
+    "вытащили из воды"
+   ]
   },
   "uk": {
-   "names": "витягли з води"
+   "names": "витяглизводи",
+   "exact": [
+    "витягли з води"
+   ],
+   "terms": "витягли води"
   }
  },
  "bath-safety": {
@@ -6984,7 +7042,10 @@
    "names": "Eis knackt unter mir"
   },
   "en": {
-   "names": "ice cracking underfoot"
+   "names": "icecracking icecracks",
+   "exact": [
+    "ice cracking underfoot"
+   ]
   },
   "es": {
    "names": "hielo se agrieta bajo mis pies"
@@ -7068,31 +7129,65 @@
  },
  "diving-injury": {
   "de": {
-   "names": "Kopfsprung Nackenverletzung"
+   "names": "KopfsprungNackenverletzung",
+   "exact": [
+    "Kopfsprung Nackenverletzung"
+   ],
+   "terms": "Kopfsprung Nackenverletzung"
   },
   "en": {
-   "names": "diving neck injury"
+   "names": "divingneckinjury",
+   "exact": [
+    "diving neck injury"
+   ]
   },
   "es": {
-   "names": "lesión cervical al zambullirse"
+   "names": "zambullirsecervical zambullidacabeza",
+   "exact": [
+    "lesión cervical al zambullirse"
+   ],
+   "terms": "lesión cervical zambullirse"
   },
   "fr": {
-   "names": "plongeon blessure cervicale"
+   "names": "plongeonblessurecervicale",
+   "exact": [
+    "plongeon blessure cervicale"
+   ],
+   "terms": "plongeon blessure cervicale"
   },
   "it": {
-   "names": "trauma cervicale tuffo"
+   "names": "traumacervicaletuffo",
+   "exact": [
+    "trauma cervicale tuffo"
+   ],
+   "terms": "trauma cervicale tuffo"
   },
   "ka": {
-   "names": "თავით გადახტომა კისრის ტრავმა"
+   "names": "თავითგადახტომა",
+   "exact": [
+    "თავით გადახტომა კისრის ტრავმა"
+   ],
+   "terms": "თავით გადახტომა კისრის ტრავმა"
   },
   "pl": {
-   "names": "uraz szyi po skoku do wody"
+   "names": "skokudowody",
+   "exact": [
+    "uraz szyi po skoku do wody"
+   ],
+   "terms": "uraz szyi skoku wody"
   },
   "ru": {
-   "names": "нырнул ударился головой шея"
+   "names": "нырнулударился",
+   "exact": [
+    "нырнул ударился головой шея"
+   ]
   },
   "uk": {
-   "names": "пірнув ударився головою шия"
+   "names": "пірнувударився",
+   "exact": [
+    "пірнув ударився головою шия"
+   ],
+   "terms": "пірнув ударився головою шия"
   }
  },
  "drifting-ice": {
@@ -7126,31 +7221,65 @@
  },
  "drowning-symptoms": {
   "de": {
-   "names": "Husten nach Baden Wasser geschluckt"
+   "names": "HustennachBaden Wassergeschluckt",
+   "exact": [
+    "Husten nach Baden Wasser geschluckt"
+   ],
+   "terms": "Husten Baden Wasser geschluckt"
   },
   "en": {
-   "names": "cough after swimming swallowed water"
+   "names": "coughafterswimming swallowedwater",
+   "exact": [
+    "cough after swimming swallowed water"
+   ]
   },
   "es": {
-   "names": "tos después de nadar tragó agua"
+   "names": "tragóagua",
+   "exact": [
+    "tos después de nadar tragó agua"
+   ],
+   "terms": "tos después nadar tragó agua"
   },
   "fr": {
-   "names": "toux après baignade bu la tasse"
+   "names": "bulatasse",
+   "exact": [
+    "toux après baignade bu la tasse"
+   ],
+   "terms": "toux après baignade tasse"
   },
   "it": {
-   "names": "tosse dopo il bagno acqua ingerita"
+   "names": "acquaingerita",
+   "exact": [
+    "tosse dopo il bagno acqua ingerita"
+   ],
+   "terms": "tosse dopo bagno acqua ingerita"
   },
   "ka": {
-   "names": "ხველა ცურვის შემდეგ წყალი გადაყლაპა"
+   "names": "წყალიგადაყლაპა",
+   "exact": [
+    "ხველა ცურვის შემდეგ წყალი გადაყლაპა"
+   ],
+   "terms": "ხველა ცურვის შემდეგ წყალი გადაყლაპა"
   },
   "pl": {
-   "names": "kaszel po kąpieli zachłysnął się"
+   "names": "kaszelpokąpieli",
+   "exact": [
+    "kaszel po kąpieli zachłysnął się"
+   ],
+   "terms": "kaszel kąpieli zachłysnął"
   },
   "ru": {
-   "names": "кашель после купания наглотался воды"
+   "names": "наглоталсяводы",
+   "exact": [
+    "кашель после купания наглотался воды"
+   ]
   },
   "uk": {
-   "names": "кашель після купання наковтався води"
+   "names": "наковтавсяводи",
+   "exact": [
+    "кашель після купання наковтався води"
+   ],
+   "terms": "кашель після купання наковтався води"
   }
  },
  "ice-fishing": {
@@ -7213,89 +7342,188 @@
  },
  "ice-self-rescue": {
   "de": {
-   "names": "ich bin ins Eis eingebrochen"
+   "names": "ichbineingebrochen",
+   "exact": [
+    "ich bin ins Eis eingebrochen"
+   ],
+   "terms": "Eis eingebrochen"
   },
   "en": {
-   "names": "I fell through the ice"
+   "names": "icepicks",
+   "exact": [
+    "I fell through the ice"
+   ]
   },
   "es": {
-   "names": "caí al romperse el hielo"
+   "names": "salirdelhielo",
+   "exact": [
+    "caí al romperse el hielo"
+   ],
+   "terms": "caí romperse hielo"
   },
   "fr": {
-   "names": "je suis tombé sous la glace"
+   "names": "troudeglace",
+   "exact": [
+    "je suis tombé sous la glace"
+   ]
   },
   "it": {
-   "names": "sono caduto sotto il ghiaccio"
+   "names": "usciredalghiaccio",
+   "exact": [
+    "sono caduto sotto il ghiaccio"
+   ]
   },
   "ka": {
-   "names": "ყინულში ჩავვარდი"
+   "names": "ყინულშიჩავვარდი",
+   "exact": [
+    "ყინულში ჩავვარდი"
+   ],
+   "terms": "ყინულში ჩავვარდი"
   },
   "pl": {
-   "names": "wpadłem pod lód"
+   "names": "wpadłempodlód",
+   "exact": [
+    "wpadłem pod lód"
+   ],
+   "terms": "wpadłem pod lód"
   },
   "ru": {
-   "names": "я провалился под лёд"
+   "names": "выбратьсяизполыньи",
+   "exact": [
+    "я провалился под лёд"
+   ]
   },
   "uk": {
-   "names": "я провалився під лід"
+   "names": "вибратисязополонки",
+   "exact": [
+    "я провалився під лід"
+   ],
+   "terms": "провалився під лід"
   }
  },
  "life-jacket": {
   "de": {
-   "names": "Rettungsweste Größe"
+   "names": "RettungswesteGröße",
+   "exact": [
+    "Rettungsweste Größe"
+   ],
+   "terms": "Rettungsweste Größe"
   },
   "en": {
-   "names": "life jacket fit"
+   "names": "lifejacketfit",
+   "exact": [
+    "life jacket fit"
+   ]
   },
   "es": {
-   "names": "talla chaleco salvavidas"
+   "names": "tallachalecosalvavidas",
+   "exact": [
+    "talla chaleco salvavidas"
+   ],
+   "terms": "talla chaleco salvavidas"
   },
   "fr": {
-   "names": "taille gilet de sauvetage"
+   "names": "giletdesauvetage",
+   "exact": [
+    "taille gilet de sauvetage"
+   ],
+   "terms": "taille gilet sauvetage"
   },
   "it": {
-   "names": "taglia giubbotto salvagente"
+   "names": "tagliagiubbottosalvagente",
+   "exact": [
+    "taglia giubbotto salvagente"
+   ],
+   "terms": "taglia giubbotto salvagente"
   },
   "ka": {
-   "names": "სამაშველო ჟილეტის ზომა"
+   "names": "სამაშველოჟილეტისზომა",
+   "exact": [
+    "სამაშველო ჟილეტის ზომა"
+   ],
+   "terms": "სამაშველო ჟილეტის ზომა"
   },
   "pl": {
-   "names": "rozmiar kamizelki ratunkowej"
+   "names": "rozmiarkamizelkiratunkowej",
+   "exact": [
+    "rozmiar kamizelki ratunkowej"
+   ],
+   "terms": "rozmiar kamizelki ratunkowej"
   },
   "ru": {
-   "names": "спасательный жилет размер"
+   "names": "спасательныйжилетразмер",
+   "exact": [
+    "спасательный жилет размер"
+   ]
   },
   "uk": {
-   "names": "розмір рятувального жилета"
+   "names": "розміррятувальногожилета",
+   "exact": [
+    "розмір рятувального жилета"
+   ],
+   "terms": "розмір рятувального жилета"
   }
  },
  "man-overboard": {
   "de": {
-   "names": "Mensch über Bord"
+   "names": "MenschüberBord",
+   "exact": [
+    "Mensch über Bord"
+   ],
+   "terms": "Mensch über Bord"
   },
   "en": {
-   "names": "man overboard"
+   "names": "manoverboard",
+   "exact": [
+    "man overboard"
+   ]
   },
   "es": {
-   "names": "hombre al agua"
+   "names": "hombrealagua",
+   "exact": [
+    "hombre al agua"
+   ]
   },
   "fr": {
-   "names": "homme à la mer"
+   "names": "chutedubateau",
+   "exact": [
+    "homme à la mer"
+   ],
+   "terms": "homme mer"
   },
   "it": {
-   "names": "uomo in mare"
+   "names": "uomoinmare",
+   "exact": [
+    "uomo in mare"
+   ],
+   "terms": "uomo mare"
   },
   "ka": {
-   "names": "ადამიანი ბორტს მიღმა"
+   "names": "ადამიანიბორტსმიღმა",
+   "exact": [
+    "ადამიანი ბორტს მიღმა"
+   ],
+   "terms": "ადამიანი ბორტს მიღმა"
   },
   "pl": {
-   "names": "człowiek za burtą"
+   "names": "człowiekzaburtą",
+   "exact": [
+    "człowiek za burtą"
+   ],
+   "terms": "człowiek burtą"
   },
   "ru": {
-   "names": "человек за бортом"
+   "names": "человекзабортом",
+   "exact": [
+    "человек за бортом"
+   ]
   },
   "uk": {
-   "names": "людина за бортом"
+   "names": "людиназабортом",
+   "exact": [
+    "людина за бортом"
+   ],
+   "terms": "людина бортом"
   }
  },
  "marine-injury": {
@@ -7329,31 +7557,64 @@
  },
  "pet-in-water": {
   "de": {
-   "names": "Hund ins Wasser gefallen"
+   "names": "HundimWasser",
+   "exact": [
+    "Hund ins Wasser gefallen"
+   ]
   },
   "en": {
-   "names": "dog fell in water"
+   "names": "doginwater",
+   "exact": [
+    "dog fell in water"
+   ]
   },
   "es": {
-   "names": "perro cayó al agua"
+   "names": "perroseahoga",
+   "exact": [
+    "perro cayó al agua"
+   ],
+   "terms": "perro cayó agua"
   },
   "fr": {
-   "names": "chien tombé à l’eau"
+   "names": "chiensenoie",
+   "exact": [
+    "chien tombé à l’eau"
+   ],
+   "terms": "chien tombé l’eau"
   },
   "it": {
-   "names": "cane caduto in acqua"
+   "names": "caneinacqua",
+   "exact": [
+    "cane caduto in acqua"
+   ],
+   "terms": "cane caduto acqua"
   },
   "ka": {
-   "names": "ძაღლი წყალში ჩავარდა"
+   "names": "ძაღლიწყალშიჩავარდა",
+   "exact": [
+    "ძაღლი წყალში ჩავარდა"
+   ],
+   "terms": "ძაღლი წყალში ჩავარდა"
   },
   "pl": {
-   "names": "pies wpadł do wody"
+   "names": "piestonie",
+   "exact": [
+    "pies wpadł do wody"
+   ],
+   "terms": "pies wpadł wody"
   },
   "ru": {
-   "names": "собака провалилась в воду"
+   "names": "собакатонет",
+   "exact": [
+    "собака провалилась в воду"
+   ]
   },
   "uk": {
-   "names": "собака впала у воду"
+   "names": "собакатоне",
+   "exact": [
+    "собака впала у воду"
+   ],
+   "terms": "собака впала воду"
   }
  },
  "quarry-swimming": {
@@ -7387,31 +7648,65 @@
  },
  "river-rescue": {
   "de": {
-   "names": "Person im Fluss mitgerissen"
+   "names": "Flussmitgerissen",
+   "exact": [
+    "Person im Fluss mitgerissen"
+   ],
+   "terms": "Person Fluss mitgerissen"
   },
   "en": {
-   "names": "someone swept away in river"
+   "names": "sweptdownriver",
+   "exact": [
+    "someone swept away in river"
+   ]
   },
   "es": {
-   "names": "persona arrastrada por el río"
+   "names": "llevaelrío",
+   "exact": [
+    "persona arrastrada por el río"
+   ],
+   "terms": "persona arrastrada río"
   },
   "fr": {
-   "names": "personne emportée par la rivière"
+   "names": "larivièreemporte",
+   "exact": [
+    "personne emportée par la rivière"
+   ],
+   "terms": "personne emportée rivière"
   },
   "it": {
-   "names": "persona trascinata dal fiume"
+   "names": "trascinatadalfiume",
+   "exact": [
+    "persona trascinata dal fiume"
+   ],
+   "terms": "persona trascinata fiume"
   },
   "ka": {
-   "names": "ადამიანი მდინარემ წაიღო"
+   "names": "ადამიანიმდინარემწაიღო",
+   "exact": [
+    "ადამიანი მდინარემ წაიღო"
+   ],
+   "terms": "ადამიანი მდინარემ წაიღო"
   },
   "pl": {
-   "names": "człowiek porwany przez nurt"
+   "names": "nurtporwał",
+   "exact": [
+    "człowiek porwany przez nurt"
+   ],
+   "terms": "człowiek porwany nurt"
   },
   "ru": {
-   "names": "человека уносит рекой"
+   "names": "человекауноситрекой",
+   "exact": [
+    "человека уносит рекой"
+   ]
   },
   "uk": {
-   "names": "людину відносить річкою"
+   "names": "людинувідноситьрічкою",
+   "exact": [
+    "людину відносить річкою"
+   ],
+   "terms": "людину відносить річкою"
   }
  },
  "safe-swimming": {
@@ -7445,31 +7740,61 @@
  },
  "self-rescue-water": {
   "de": {
-   "names": "ich ertrinke"
+   "names": "ichertrinke",
+   "exact": [
+    "ich ertrinke"
+   ],
+   "terms": "ertrinke"
   },
   "en": {
-   "names": "I am drowning"
+   "names": "amdrowning",
+   "exact": [
+    "I am drowning"
+   ]
   },
   "es": {
-   "names": "me estoy ahogando"
+   "names": "meestoyahogando",
+   "exact": [
+    "me estoy ahogando"
+   ],
+   "terms": "estoy ahogando"
   },
   "fr": {
-   "names": "je me noie"
+   "names": "jemenoie",
+   "exact": [
+    "je me noie"
+   ],
+   "terms": "noie"
   },
   "it": {
-   "names": "sto annegando"
+   "names": "stoannegando",
+   "exact": [
+    "sto annegando"
+   ],
+   "terms": "sto annegando"
   },
   "ka": {
-   "names": "ვიხრჩობი წყალში"
+   "names": "ვიხრჩობიწყალში",
+   "exact": [
+    "ვიხრჩობი წყალში"
+   ],
+   "terms": "ვიხრჩობი წყალში"
   },
   "pl": {
    "names": "tonę"
   },
   "ru": {
-   "names": "я тону"
+   "names": "ятону",
+   "exact": [
+    "я тону"
+   ]
   },
   "uk": {
-   "names": "я тону"
+   "names": "ятону",
+   "exact": [
+    "я тону"
+   ],
+   "terms": "тону"
   }
  },
  "spot-drowning": {
@@ -7532,60 +7857,128 @@
  },
  "submerged-person": {
   "de": {
-   "names": "untergegangen nicht aufgetaucht"
+   "names": "nichtaufgetaucht",
+   "exact": [
+    "untergegangen nicht aufgetaucht"
+   ],
+   "terms": "untergegangen aufgetaucht"
   },
   "en": {
-   "names": "did not resurface"
+   "names": "didnotresurface",
+   "exact": [
+    "did not resurface"
+   ]
   },
   "es": {
-   "names": "desapareció bajo el agua"
+   "names": "bajoelagua",
+   "exact": [
+    "desapareció bajo el agua"
+   ],
+   "terms": "desapareció bajo agua"
   },
   "fr": {
-   "names": "disparu sous l’eau"
+   "names": "neremontepas",
+   "exact": [
+    "disparu sous l’eau"
+   ],
+   "terms": "disparu sous l’eau"
   },
   "it": {
-   "names": "scomparso sott’acqua"
+   "names": "nonriemerge",
+   "exact": [
+    "scomparso sott’acqua"
+   ],
+   "terms": "scomparso sott’acqua"
   },
   "ka": {
-   "names": "წყალში გაუჩინარდა"
+   "names": "წყალშიგაუჩინარდა",
+   "exact": [
+    "წყალში გაუჩინარდა"
+   ],
+   "terms": "წყალში გაუჩინარდა"
   },
   "pl": {
-   "names": "zniknął pod wodą"
+   "names": "zniknąłpodwodą",
+   "exact": [
+    "zniknął pod wodą"
+   ],
+   "terms": "zniknął pod wodą"
   },
   "ru": {
-   "names": "нырнул не всплывает"
+   "names": "невсплывает",
+   "exact": [
+    "нырнул не всплывает"
+   ]
   },
   "uk": {
-   "names": "пірнув не випливає"
+   "names": "пірнувневипливає",
+   "exact": [
+    "пірнув не випливає"
+   ],
+   "terms": "пірнув випливає"
   }
  },
  "swept-downstream": {
   "de": {
-   "names": "Fluss reißt mich mit"
+   "names": "Flussreißtmich",
+   "exact": [
+    "Fluss reißt mich mit"
+   ],
+   "terms": "Fluss reißt"
   },
   "en": {
-   "names": "swept downstream river"
+   "names": "sweptdownstreamriver",
+   "exact": [
+    "swept downstream river"
+   ]
   },
   "es": {
-   "names": "me arrastra el río"
+   "names": "mearrastra",
+   "exact": [
+    "me arrastra el río"
+   ],
+   "terms": "arrastra río"
   },
   "fr": {
-   "names": "emporté par le courant du fleuve"
+   "names": "courantdufleuve",
+   "exact": [
+    "emporté par le courant du fleuve"
+   ],
+   "terms": "emporté courant fleuve"
   },
   "it": {
-   "names": "mi trascina il fiume"
+   "names": "mitrascina",
+   "exact": [
+    "mi trascina il fiume"
+   ],
+   "terms": "trascina fiume"
   },
   "ka": {
-   "names": "მდინარის დინებამ წამიღო"
+   "names": "მდინარისდინებამწამიღო",
+   "exact": [
+    "მდინარის დინებამ წამიღო"
+   ],
+   "terms": "მდინარის დინებამ წამიღო"
   },
   "pl": {
-   "names": "porwał mnie nurt rzeki"
+   "names": "porwałmnienurt",
+   "exact": [
+    "porwał mnie nurt rzeki"
+   ],
+   "terms": "porwał nurt rzeki"
   },
   "ru": {
-   "names": "меня сносит течением реки"
+   "names": "уноситрекой уноситрека сноситтечением",
+   "exact": [
+    "меня сносит течением реки"
+   ]
   },
   "uk": {
-   "names": "мене несе течія річки"
+   "names": "несерічка",
+   "exact": [
+    "мене несе течія річки"
+   ],
+   "terms": "несе течія річки"
   }
  },
  "swept-off-rocks": {
@@ -7619,31 +8012,63 @@
  },
  "water-seizure": {
   "de": {
-   "names": "Krampfanfall im Wasser"
+   "names": "WasserKrampfanfall",
+   "exact": [
+    "Krampfanfall im Wasser"
+   ],
+   "terms": "Krampfanfall Wasser"
   },
   "en": {
-   "names": "seizure while swimming"
+   "names": "seizureinwater swimmingseizure",
+   "exact": [
+    "seizure while swimming"
+   ]
   },
   "es": {
-   "names": "convulsión en el agua"
+   "names": "aguaconvulsión",
+   "exact": [
+    "convulsión en el agua"
+   ],
+   "terms": "convulsión agua"
   },
   "fr": {
-   "names": "crise épileptique dans l’eau"
+   "names": "eauconvulsions",
+   "exact": [
+    "crise épileptique dans l’eau"
+   ],
+   "terms": "crise épileptique l’eau"
   },
   "it": {
-   "names": "crisi epilettica in acqua"
+   "names": "acquaconvulsioni",
+   "exact": [
+    "crisi epilettica in acqua"
+   ]
   },
   "ka": {
-   "names": "კრუნჩხვა წყალში"
+   "names": "წყალშიკრუნჩხვა",
+   "exact": [
+    "კრუნჩხვა წყალში"
+   ],
+   "terms": "კრუნჩხვა წყალში"
   },
   "pl": {
-   "names": "napad padaczki w wodzie"
+   "names": "wodziepadaczka",
+   "exact": [
+    "napad padaczki w wodzie"
+   ]
   },
   "ru": {
-   "names": "приступ судороги в воде"
+   "names": "водесудороги",
+   "exact": [
+    "приступ судороги в воде"
+   ]
   },
   "uk": {
-   "names": "судоми у воді"
+   "names": "водісудоми",
+   "exact": [
+    "судоми у воді"
+   ],
+   "terms": "судоми воді"
   }
  }
 }
