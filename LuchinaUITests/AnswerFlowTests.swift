@@ -43,6 +43,8 @@ final class AnswerFlowTests: XCTestCase {
         let book = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "answers-en", withExtension: "zim")))
         server.publish(TestPackage(id: "book.valley", type: "book", files: ["book.zim": book], changes: ["name": ["en": "Valley handbook"], "languages": ["en"]]))
         server.publish(TestPackage(id: "model.test", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Stand-in model"], "memory": 1]))
+        // MLX does not run in the simulator, so an answer comes only from the selected stand-in.
+        server.publish(TestPackage(id: "model.other", type: "model", files: ["config.json": Data("{}".utf8)], changes: ["name": ["en": "Other model"], "memory": 1]))
         server.publish(TestPackage(id: "model.large", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Large model"], "memory": 64]))
         let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[2]}]}"#.utf8)
         server.publish(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list]))
@@ -58,11 +60,20 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertFalse(any("package.download").isEnabled)
         capture("unsupported model")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        for id in ["book.valley", "model.test"] {
+        for id in ["book.valley", "model.other", "model.test"] {
             tap(any("package.\(id)"))
             tap(any("package.download"))
             XCTAssertTrue(any("package.download").disappears(timeout: 30))
             if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        }
+        for id in ["model.other", "model.test"] {
+            tap(any("package.\(id)"))
+            XCTAssertTrue(app.reach(any("package.remove")))
+            // An earlier run can leave the selection of the first model.
+            if id == "model.test" || any("package.select").exists { tap(any("package.select")) }
+            XCTAssertTrue(any("package.selected").appears())
+            capture("selected \(id)")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
         }
         tap(any("package.guides"))
         tap(any("package.download"))

@@ -26,13 +26,13 @@ import Testing
 
     @Test func faceStaysAboveWaterAsHipsRiseAndLimbsOpen() throws {
         for scene in [VisualScene.coldRecline, .iceScull, .iceVoice, .bankVoice] {
-            let start = pose(scene, 0)
-            let finish = pose(scene, 1)
+            let start = pose(scene, 0, alternate: scene == .iceVoice)
+            let finish = pose(scene, 1, alternate: scene == .iceVoice)
             let firstHip = try #require(start.last { $0.tint == .graphite && $0.size.x == 0.515 })
             let lastHip = try #require(finish.last { $0.tint == .graphite && $0.size.x == 0.515 })
             #expect(lastHip.center.y > firstHip.center.y + 0.43)
             for i in 0 ... 32 {
-                let parts = pose(scene, Float(i) / 32)
+                let parts = pose(scene, Float(i) / 32, alternate: scene == .iceVoice)
                 let face = try #require(parts.last { $0.shape == .turned(.face) })
                 for feature in [V3(0, -0.077, 0.152), V3(0, -0.033, 0.174)] {
                     #expect((face.center + face.rotation.act(feature)).y > 0)
@@ -43,19 +43,35 @@ import Testing
         }
     }
 
+    @Test func theCallerStaysOnTheBankWhileThePersonSlidesOutOrFloats() throws {
+        func hip(_ t: Float, _ floating: Bool) throws -> V3 {
+            let parts = pose(.iceVoice, t, alternate: floating)
+            #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+            let hips = parts.filter { $0.tint == .graphite && $0.size.x == 0.515 }
+            try #require(hips.count == 2)
+            #expect(hips[0].center.x < -3.02)
+            return hips[1].center
+        }
+        for floating in [false, true] {
+            let start = try hip(0, floating)
+            #expect(try hip(0.22, floating) == start)
+            let end = try hip(1, floating)
+            #expect(floating ? end.x > 0 : end.x < -1)
+            #expect(end.y > start.y + 0.43)
+        }
+    }
+
     @Test func onlyTheShallowSectionHasFootSupport() throws {
-        for scene in [VisualScene.iceVoice, .bankVoice] {
-            let deep = pose(scene, 1)
-            #expect(!deep.contains { $0.tint == .sand && $0.center.y < -1 })
-            for i in 0 ... 24 {
-                let shallow = pose(scene, Float(i) / 24, alternate: true)
-                let bottom = try #require(shallow.first { $0.tint == .sand && $0.center.y < -1 })
-                let feet = shallow.filter { $0.shape == .turned(.outsole) && $0.center.y < 0 }
-                try #require(feet.count == 2)
-                for sole in feet {
-                    let gap = sole.center.y - sole.size.z / 2 - bottom.center.y - bottom.size.y / 2
-                    #expect(abs(gap) < 0.0001)
-                }
+        let deep = pose(.bankVoice, 1)
+        #expect(!deep.contains { $0.tint == .sand && $0.center.y < -1 })
+        for i in 0 ... 24 {
+            let shallow = pose(.bankVoice, Float(i) / 24, alternate: true)
+            let bottom = try #require(shallow.first { $0.tint == .sand && $0.center.y < -1 })
+            let feet = shallow.filter { $0.shape == .turned(.outsole) && $0.center.y < 0 }
+            try #require(feet.count == 2)
+            for sole in feet {
+                let gap = sole.center.y - sole.size.z / 2 - bottom.center.y - bottom.size.y / 2
+                #expect(abs(gap) < 0.0001)
             }
         }
     }

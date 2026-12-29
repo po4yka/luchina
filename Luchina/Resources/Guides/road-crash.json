@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "road-crash",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "car.side.rear.and.collision.and.car.side.front",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "highway": {
       "title": "The Highway Code, Annex 7: First aid on the road",
@@ -14,17 +14,35 @@
       "url": "https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road",
       "region": "GB",
       "published": "2025-10-22",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "roadcode": {
+      "title": "The Highway Code. Breakdowns and incidents",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
       "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hvb": {
+      "title": "Interim Guidance for Electric and Hybrid-Electric Vehicles",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/811575-interimguidehev-hv-batt_lawenforce-ems-firedept-v2.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -32,14 +50,54 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "burncare": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     }
   },
-  "values": {},
+  "values": {
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
+    },
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "burncare",
+      "quote": "under cool running water for 20 minutes"
+    }
+  },
   "title": {
-    "en": "Road crash",
-    "ru": "Авария на дороге"
+    "en": "I witnessed a road crash",
+    "ru": "Я свидетель ДТП"
   },
   "scope": {
     "en": "For people who are first at a crash with injured people.",
@@ -52,76 +110,125 @@
   "steps": [
     {
       "text": {
-        "en": "Protect yourself first. The main dangers are another crash and fire. If a person is on fire, put out the flames, but do not put yourself in danger. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass. Switch off all engines. Do not let anyone smoke.",
-        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Если на человеке горит одежда, потушите огонь, но берегите себя. Включите аварийные огни и, если можете, предупредите других водителей. Подходите осторожно: там могут быть масло и битое стекло. Заглушите все двигатели. Не давайте никому курить."
+        "en": "Stay clear of traffic, fire, spills, unstable vehicles and fallen wires. Call now from safety. Avoid exposed electrical parts. If safe, put out burning clothes and control severe bleeding. Press around embedded objects. Leave chest wounds open and press only on the bleeding point. Warn traffic safely. No smoking.",
+        "ru": "Остерегайтесь движения, огня, разлива, неустойчивых машин и упавших проводов. Сразу вызовите помощь из безопасного места. Не трогайте оголённые провода. Если безопасно, потушите горящую одежду и прижмите место сильного кровотечения. Давите вокруг застрявшего предмета. Рану груди не закрывайте, прижимайте только кровящий участок. По возможности безопасно предупредите водителей. Не курите."
       },
       "support": [
         {
           "source": "highway",
-          "passage": "1. Deal with danger"
+          "passage": "Deal with danger and get help"
         },
         {
-          "source": "highway",
-          "passage": "Put out any flames, taking care for your own safety"
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        },
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        },
+        {
+          "source": "hvb",
+          "passage": "Electric and hybrid-electric vehicle considerations"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
         }
+      ],
+      "links": [
+        "crash-occupant",
+        "hazardous-spill",
+        "power-line-down",
+        "vehicle-fire",
+        "electric-vehicle-crash",
+        "severe-bleeding"
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number as soon as possible, or ask somebody to do it. Say the exact place and the direction of the traffic, and how many vehicles there are. Say if somebody is trapped, bleeds heavily, finds it hard to breathe or does not respond.",
-        "ru": "Как можно скорее позвоните в экстренную службу или попросите кого-нибудь. Назовите точное место, направление движения и сколько транспортных средств попало в аварию. Скажите, если кто-то не может выбраться из машины, сильно истекает кровью, если кому-то трудно дышать или он не отвечает."
+        "en": "Send someone to call or use speakerphone. Give location, direction, vehicles, hazards, injuries and trapped people. Alone without signal? Shout for help and check breathing. Keep pressure on severe bleeding. If no help will come for an unresponsive adult, go to call and return quickly. For a child who needs CPR, give {alone} minute of CPR before leaving to call.",
+        "ru": "Поручите звонок другому или включите громкую связь. Назовите место, направление, машины, угрозы, травмы и кто зажат. Одни без связи? Зовите на помощь и проверьте дыхание. При сильном кровотечении продолжайте давить на рану. Если к взрослому без сознания никто не придёт, как можно быстрее сходите за помощью и вернитесь. Если ребёнку нужна СЛР, проводите её {alone} минуту, затем сходите за помощью и вернитесь."
       },
       "support": [
         {
           "source": "highway",
-          "passage": "2. Get help"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Take an injured person out of a vehicle only if there is danger there, for example fire, or if the person does not respond and does not breathe normally. The neck may be injured: move it as little as possible. Ask a person who is awake to keep the neck still in a comfortable position. Do not take the helmet off a motorcyclist unless this is essential.",
-        "ru": "Вытаскивайте пострадавшего из машины, только если ему там угрожает опасность, например пожар, или он не отвечает и не дышит нормально. Возможна травма шеи: двигайте её как можно меньше. Попросите того, кто в сознании, держать шею неподвижно в удобном положении. Не снимайте шлем с мотоциклиста без крайней необходимости."
-      },
-      "support": [
-        {
-          "source": "highway",
-          "passage": "3. Help those involved"
-        },
-        {
-          "source": "highway",
-          "passage": "1. Deal with danger"
+          "passage": "Deal with danger and get help"
         },
         {
           "source": "abls",
-          "passage": "CPR is most effective when performed on a firm surface."
+          "passage": "Recognising cardiac arrest and alerting emergency services"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support. Calling for help when alone"
         },
         {
           "source": "rcuk",
-          "passage": "If the person is unresponsive and not breathing normally, start CPR."
-        },
-        {
-          "source": "rcuk",
-          "passage": "Minimise movement of the neck. If the person is awake and alert, encourage them to self-maintain their neck in a comfortable, stable position"
+          "passage": "Life-threatening bleeding"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "severe-bleeding"
       ]
     },
     {
       "text": {
-        "en": "Shake the person gently by the shoulders and ask loudly if everything is all right. If there is no response, lift the chin and check the breathing: look at the chest, listen, and feel for breath on your cheek. If the person does not breathe normally, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person breathes normally, use the card “Unconscious but breathing”.",
-        "ru": "Осторожно потрясите человека за плечи и громко спросите, всё ли в порядке. Если он не отвечает, поднимите ему подбородок и проверьте дыхание: смотрите на грудь, слушайте, почувствуйте его щекой. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
+        "en": "Speak loudly. If no response, open the airway and check for normal breathing now. Gasping is abnormal. Only move them out for immediate danger or necessary CPR, if safe. Minimise neck movement. Keep a helmet on unless removal is essential for lifesaving care.",
+        "ru": "Громко обратитесь к человеку. Если нет реакции, откройте дыхательные пути и сразу проверьте нормальное дыхание. Судорожные вздохи не норма. Извлекайте человека только при прямой угрозе или для необходимой СЛР, если безопасно. Берегите шею от смещения. Шлем снимайте только при крайней необходимости для спасения жизни."
       },
       "support": [
         {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and alerting emergency services"
+        },
+        {
           "source": "highway",
-          "passage": "4. Provide emergency care"
+          "passage": "Deal with danger and get help"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
       "text": {
-        "en": "Look for bleeding. Put on gloves if you have them. If an object is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. Do not cover an open chest wound; if necessary, press only on the place that bleeds. On any other wound without an object, press firmly with the cleanest material that you have. Use the card “Severe bleeding”.",
-        "ru": "Проверьте, нет ли кровотечения. Наденьте перчатки, если есть. Если в ране застрял предмет, не вынимайте его и не давите на него: обложите с обеих сторон мягким. Открытую рану груди не закрывайте; если нужно, прижмите только кровящее место. Другую рану без предмета сильно прижмите самым чистым материалом. Откройте карточку «Сильное кровотечение»."
+        "en": "No response to your voice and a gentle shoulder tap? Lift the chin and check breathing. If breathing is abnormal or absent, start CPR now and follow the dispatcher. With normal breathing after trauma, maintain the airway and monitor breathing. Do not routinely turn onto the side. Airway takes priority over keeping the neck still.",
+        "ru": "Нет реакции на голос и лёгкое касание плеча? Поднимите подбородок и проверьте дыхание. Нет нормального дыхания — сразу начните СЛР и слушайте диспетчера. При нормальном дыхании после травмы поддерживайте проходимость дыхательных путей и следите за дыханием. Без необходимости не поворачивайте на бок. Проходимость дыхательных путей важнее неподвижности шеи."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and alerting emergency services"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support. Calling for help when alone"
+        },
+        {
+          "source": "highway",
+          "passage": "Response, airway and breathing"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child"
+      ]
+    },
+    {
+      "text": {
+        "en": "Look for bleeding. Put on gloves if you have them. If an object is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. Do not cover an open chest wound; if necessary, press only on the place that bleeds. On any other wound without an object, press firmly with the cleanest material that you have.",
+        "ru": "Проверьте, нет ли кровотечения. Наденьте перчатки, если есть. Если в ране застрял предмет, не вынимайте его и не давите на него: обложите с обеих сторон мягким. Открытую рану груди не закрывайте; если нужно, прижмите только кровящее место. Другую рану без предмета сильно прижмите самым чистым материалом."
       },
       "support": [
         {
@@ -136,6 +243,9 @@
           "source": "rcuk",
           "passage": "Leave an open chest wound exposed to freely communicate with the external environment. Do not apply a dressing or cover the wound"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
@@ -156,15 +266,26 @@
     },
     {
       "text": {
-        "en": "For burns, use the card “Burns and scalds”.",
-        "ru": "При ожогах откройте карточку «Ожоги»."
+        "en": "For a heat burn, cool it under cool running water for {cooling} minutes as soon as safe. Keep the rest of the person warm. Leave anything stuck to the burn in place.",
+        "ru": "При термическом ожоге, как только безопасно, охлаждайте место ожога прохладной проточной водой {cooling} минут. Согревайте остальные части тела. Не отрывайте то, что прилипло к ожогу."
       },
       "support": [
+        {
+          "source": "burncare",
+          "passage": "First aid for a burn"
+        },
         {
           "source": "highway",
           "passage": "Burns"
         }
+      ],
+      "links": [
+        "burns"
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "Move away from fuel or gas vapours before calling.",
+    "ru": "Перед звонком отойдите от паров топлива или газа."
+  }
 }

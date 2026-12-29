@@ -68,7 +68,7 @@ The road tiles have a fixed grid, so they can cover more than the map. The app r
 
 ## Satellite images
 
-Images are a separate [package](PACKAGES.md) of the type `images` with one file, `images.pmtiles`. The user downloads them separately, because they have their own date and license, and a new map must not repeat their download. An image package adds a layer to a map. Without a map of the same area, the app does not show it. If the box of an image package overlaps the open map, the map has a button that shows and hides the images. The options of the map have the same switch. At accessibility text sizes, only the options have it, because the map has no space for the button. If more than one package overlaps the map, the one that covers most of it wins, and then the latest date. The app stores this choice.
+Images are a separate [package](PACKAGES.md) of the type `images` with one file, `images.pmtiles`. The user downloads them separately, because they have their own date and license, and a new map must not repeat their download. An image package adds a layer to a map. Without a map of the same area, the app does not show it. If the box of an image package overlaps the open map, the map has a button that shows and hides the images. The options of the map have the same switch. At accessibility text sizes, only the options have it, because the map has no space for the button. If more than one package overlaps the map, a package with the same country in `regions` wins, then the one that covers most of the map, and then the latest date. The country is first, because the box of a large country can cover a neighbor where its archive has no images. The app stores this choice.
 
 The images replace the colors of the ground, water and vegetation. Streets, buildings, names, places and routes stay on top, in the light colors also in the dark appearance, because the dark streets have too little contrast on forest. While the images are visible, the map shows their attribution, the last day of their period and a text that they do not show the present situation. An image has 10 m for each pixel. It shows forest, fields, snow, lakes and large rivers, but no houses and no paths. It is sharp up to zoom 13. Below zoom 5, the map shows no images.
 
@@ -89,7 +89,30 @@ The script prints the size and the share of pixels without data. Look at the res
 
 The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. The colors change a little at the edge of two mosaics. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 258 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. In the parts that were examined, the edges of the mosaics are visible on the sea, but not on the land. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. Georgia is the largest area that was built. The simulator installed this file from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
 
-Run the test of the script with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
+### Images of a country
+
+`build-country-images.py` does all steps for a country in [image-countries.json](../scripts/image-countries.json): it finds the mosaics, downloads their three bands, makes `files/images.pmtiles` and writes `manifest.json`. It signs and publishes nothing. A second start downloads only the files that are missing.
+
+```sh
+./scripts/build-country-images.py cyprus --folder /Volumes/Disk/images --list
+./scripts/build-country-images.py cyprus --folder /Volumes/Disk/images
+```
+
+`--list` shows the number of mosaics and tiles, and needs no account. The download needs `aws` and the profile `copernicus` with [S3 keys](https://documentation.dataspace.copernicus.eu/APIs/S3.html) of a free Copernicus account. An account can load 12 TB in 30 days with four connections, so set `s3.max_concurrent_requests` of the profile to 4. A mosaic has about 0.5 GB in three bands. Delete the folder `mosaics` after you accept the result.
+
+The outline is the `.poly` file of the [Geofabrik](https://download.geofabrik.de) extract that also supplies the places of the map. The archive has the complete tiles that touch the outline, so the images continue for some kilometers after the border. Without the outline, the archive of a country has all images of its box. An outline with a border at 180 degrees east does not work, so Russia needs parts.
+
+Select a quarter with few clouds and no snow: the third quarter in the north, the first in the south and the dry season near the equator.
+
+| Country | Mosaics | Download | Tiles of zoom 13 | Archive | Total time |
+| --- | --- | --- | --- | --- | --- |
+| Armenia | 11 | 5.5 GB | 2,422 | 58 MB | 15 minutes |
+| Cyprus | 8 | 3.1 GB | 2,356 | 35 MB | 12 minutes |
+| France | 116 | 53 GB | 70,307 | 1.6 GB | 3 hours 6 minutes |
+
+These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The colors of two adjacent mosaics can be different, because the script does not balance them. The difference is visible as a line on the sea, and on the land of Cyprus.
+
+Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
 
 ## Display
 

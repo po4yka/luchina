@@ -1,0 +1,150 @@
+{
+  "format": 2,
+  "id": "crash-occupant",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "roadcode": {
+      "title": "The Highway Code. Breakdowns and incidents",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "vehicle": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "highway": {
+      "title": "The Highway Code, Annex 7: First aid on the road",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I was in a crash",
+    "ru": "Я попал в ДТП"
+  },
+  "scope": {
+    "en": "For drivers and passengers after a collision.",
+    "ru": "Для водителя и пассажиров после столкновения."
+  },
+  "terms": {
+    "en": "we crashed hit my car accident injured passenger rollover",
+    "ru": "мы попали в ДТП врезался столкнулись моя машина перевернулась пассажир авария"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop as safely as possible. Switch on hazard lights if safe. Fire? Get out immediately if safe. Power line on the car? Stay inside unless there is immediate danger. Never touch the car and ground together when escaping.",
+        "ru": "Остановитесь в максимально безопасном месте. Если безопасно, включите аварийную сигнализацию. Пожар? Сразу выходите, если это безопасно. Провод на машине? Оставайтесь внутри, кроме прямой угрозы жизни. При выходе не касайтесь одновременно машины и земли."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        },
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        },
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "roadcode",
+          "passage": "Rule 285, flammable loads"
+        }
+      ],
+      "links": [
+        "power-line-down",
+        "vehicle-fire",
+        "hazardous-spill"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you suspect a neck injury, keep still unless in danger. If safe to leave, exit away from traffic and move behind a barrier if available and safe. If traffic prevents a safe exit, stay belted, keep hazards on and call for help now.",
+        "ru": "При возможной травме шеи не двигайтесь, если нет прямой угрозы. Если выход безопасен, выходите со стороны, противоположной потоку, и по возможности укройтесь за ограждением. Если выйти мешает движение, оставайтесь пристёгнутыми с включённой аварийкой и сразу вызовите помощь."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        },
+        {
+          "source": "highway",
+          "passage": "Deal with danger and get help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        }
+      ],
+      "links": [
+        "road-breakdown"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call emergency services for injuries or danger. Give the location, direction of travel, number of vehicles, trapped people and hazards. If safe, check response, breathing and severe bleeding immediately. Follow the dispatcher’s instructions.",
+        "ru": "При травмах или опасности вызовите экстренные службы. Назовите место, направление движения, число машин, заблокированных людей и опасности. Если безопасно, сразу проверьте реакцию, дыхание и сильное кровотечение. Слушайте диспетчера."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "Deal with danger and get help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        }
+      ],
+      "links": [
+        "road-crash",
+        "severe-bleeding",
+        "cpr-adult",
+        "cpr-child"
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "If fuel or gas is leaking, call from a safe place away from vapours.",
+    "ru": "Если вытекает топливо или есть утечка газа, звоните из безопасного места вдали от паров."
+  }
+}

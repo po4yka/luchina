@@ -1,33 +1,4 @@
 {
- "abduction-attempt": {
-  "de": {
-   "names": "Entführungsversuch"
-  },
-  "en": {
-   "names": "abducting abducted"
-  },
-  "es": {
-   "names": "intento de secuestro"
-  },
-  "fr": {
-   "names": "tentative enlèvement"
-  },
-  "it": {
-   "names": "tentato rapimento"
-  },
-  "ka": {
-   "names": "გატაცების მცდელობა"
-  },
-  "pl": {
-   "names": "próba porwania"
-  },
-  "ru": {
-   "names": "похищают заталкивают"
-  },
-  "uk": {
-   "names": "спроба викрадення"
-  }
- },
  "abuse-warning-signs": {
   "de": {
    "names": "toxische Beziehung",
@@ -175,35 +146,6 @@
    "terms": "повернення повінь електрика пліснява прибирання мул"
   }
  },
- "after-leaving": {
-  "de": {
-   "names": "nach Trennung"
-  },
-  "en": {
-   "names": "separation abuse"
-  },
-  "es": {
-   "names": "tras separación"
-  },
-  "fr": {
-   "names": "après séparation"
-  },
-  "it": {
-   "names": "dopo separazione"
-  },
-  "ka": {
-   "names": "განშორების შემდეგ"
-  },
-  "pl": {
-   "names": "po rozstaniu"
-  },
-  "ru": {
-   "names": "уход от агрессора"
-  },
-  "uk": {
-   "names": "після розставання"
-  }
- },
  "after-sexual-assault": {
   "de": {
    "names": "Vergewaltigung",
@@ -337,62 +279,33 @@
    "terms": "стиснули шию придушив"
   }
  },
- "after-trauma": {
+ "aircraft-emergency": {
   "de": {
-   "names": "Traumafolgen"
+   "names": "Flugzeug Notlandung Evakuierung"
   },
   "en": {
-   "names": "traumatic stress"
+   "names": "aircraft emergency landing evacuation"
   },
   "es": {
-   "names": "estrés postraumático"
+   "names": "avión aterrizaje emergencia evacuación"
   },
   "fr": {
-   "names": "stress post-traumatique"
+   "names": "avion atterrissage urgence évacuation"
   },
   "it": {
-   "names": "stress post-traumatico"
+   "names": "aereo atterraggio emergenza evacuazione"
   },
   "ka": {
-   "names": "პოსტტრავმული სტრესი"
+   "names": "თვითმფრინავის ავარიული დაშვება"
   },
   "pl": {
-   "names": "stres pourazowy"
+   "names": "samolot awaryjne lądowanie ewakuacja"
   },
   "ru": {
-   "names": "посттравматический стресс"
+   "names": "аварийная посадка самолёта эвакуация"
   },
   "uk": {
-   "names": "посттравматичний стрес"
-  }
- },
- "aggressive-person": {
-  "de": {
-   "names": "aggressiv Aggression"
-  },
-  "en": {
-   "names": "aggression aggressive"
-  },
-  "es": {
-   "names": "persona agresiva"
-  },
-  "fr": {
-   "names": "personne agressive"
-  },
-  "it": {
-   "names": "persona aggressiva"
-  },
-  "ka": {
-   "names": "აგრესიული ადამიანი"
-  },
-  "pl": {
-   "names": "agresywna osoba"
-  },
-  "ru": {
-   "names": "буянит агрессия"
-  },
-  "uk": {
-   "names": "агресивна людина"
+   "names": "аварійна посадка літака"
   }
  },
  "algae-water": {
@@ -437,7 +350,7 @@
    "terms": "Allergie allergischer Schock Anaphylaxie Bienenstich Wespe Nüsse Schwellung Hals Zunge Adrenalin Ausschlag Quaddeln"
   },
   "en": {
-   "names": "allergic allergy anaphylaxis anaphylactic sting"
+   "names": "allergic allergy anaphylaxis anaphylactic sting reaction"
   },
   "es": {
    "names": "alergia alérgico anafilaxia picadura",
@@ -691,7 +604,7 @@
    "terms": "Lawine Schnee verschüttet LVS Sonde Schaufel Hang Ski"
   },
   "en": {
-   "names": "avalanche"
+   "names": "avalanche buried"
   },
   "es": {
    "names": "avalancha alud",
@@ -714,7 +627,7 @@
    "terms": "lawina śnieg przysypany narty sonda łopata stok detektor"
   },
   "ru": {
-   "names": "лавина"
+   "names": "лавина засыпало лавиной"
   },
   "uk": {
    "names": "лавина",
@@ -723,31 +636,64 @@
  },
  "avalanche-caught": {
   "de": {
-   "names": "Lawine reißt mich mit"
+   "names": "Lawinemitgerissen",
+   "exact": [
+    "Lawine reißt mich mit"
+   ]
   },
   "en": {
-   "names": "caught in avalanche"
+   "names": "caughtinavalanche",
+   "exact": [
+    "caught in avalanche",
+    "caught in an avalanche",
+    "i am caught in an avalanche"
+   ]
   },
   "es": {
-   "names": "me arrastra una avalancha"
+   "names": "arrastraavalancha",
+   "exact": [
+    "me arrastra una avalancha"
+   ]
   },
   "fr": {
-   "names": "emporté par une avalanche"
+   "names": "emportéavalanche",
+   "exact": [
+    "emporté par une avalanche"
+   ]
   },
   "it": {
-   "names": "travolto da valanga"
+   "names": "travoltovalanga",
+   "exact": [
+    "travolto da valanga",
+    "travolto da una valanga"
+   ]
   },
   "ka": {
-   "names": "ზვავი მიმათრევს"
+   "names": "ზვავიმიმათრევს",
+   "exact": [
+    "ზვავი მიმათრევს"
+   ]
   },
   "pl": {
-   "names": "porwała mnie lawina"
+   "names": "porwałalawina",
+   "exact": [
+    "porwała mnie lawina"
+   ]
   },
   "ru": {
-   "names": "меня несёт лавина попал в лавину"
+   "names": "несётлавина тащитлавина",
+   "exact": [
+    "меня несёт лавина",
+    "попал в лавину",
+    "я попал в лавину",
+    "меня захватила лавина"
+   ]
   },
   "uk": {
-   "names": "мене несе лавина"
+   "names": "неселавина",
+   "exact": [
+    "мене несе лавина"
+   ]
   }
  },
  "battery-fire": {
@@ -792,7 +738,7 @@
    "terms": "folgt mir Stalker"
   },
   "en": {
-   "names": "followed stalker"
+   "names": "followed stalker someoneisfollowing"
   },
   "es": {
    "names": "me siguen perseguido",
@@ -950,35 +896,6 @@
    "names": "хуртовина заметіль"
   }
  },
- "blocked-exit": {
-  "de": {
-   "names": "Ausgang blockiert"
-  },
-  "en": {
-   "names": "cornered surrounded"
-  },
-  "es": {
-   "names": "salida bloqueada"
-  },
-  "fr": {
-   "names": "sortie bloquée"
-  },
-  "it": {
-   "names": "uscita bloccata"
-  },
-  "ka": {
-   "names": "გასასვლელი ჩაკეტილია"
-  },
-  "pl": {
-   "names": "zablokowane wyjście"
-  },
-  "ru": {
-   "names": "окружили заблокировали"
-  },
-  "uk": {
-   "names": "перекрили вихід"
-  }
- },
  "break-free": {
   "de": {
    "names": "Befreiungsgriff losreißen",
@@ -1054,6 +971,35 @@
    "terms": "перелом зламав кістка рука зап'ястя нога стегно шина косинка вивих розтягнення"
   }
  },
+ "building-explosion": {
+  "de": {
+   "names": "Explosion Gebäudeeinsturz"
+  },
+  "en": {
+   "names": "building collapse explosion"
+  },
+  "es": {
+   "names": "explosión derrumbe edificio"
+  },
+  "fr": {
+   "names": "explosion effondrement bâtiment"
+  },
+  "it": {
+   "names": "esplosione crollo edificio"
+  },
+  "ka": {
+   "names": "აფეთქება შენობის ჩამონგრევა"
+  },
+  "pl": {
+   "names": "wybuch zawalenie budynku"
+  },
+  "ru": {
+   "names": "взрыв обрушение здания рухнул дом"
+  },
+  "uk": {
+   "names": "вибух обвал будівлі"
+  }
+ },
  "burns": {
   "de": {
    "names": "Verbrennung Verbrühung",
@@ -1088,6 +1034,64 @@
   "uk": {
    "names": "опік",
    "terms": "опік обпікся окріп пара шкіра пухир охолодити кислота луг хімічний"
+  }
+ },
+ "bus-emergency": {
+  "de": {
+   "names": "Busunfall Busbrand"
+  },
+  "en": {
+   "names": "bus crash fire coach"
+  },
+  "es": {
+   "names": "accidente incendio autobús"
+  },
+  "fr": {
+   "names": "accident incendie bus autocar"
+  },
+  "it": {
+   "names": "incidente incendio autobus"
+  },
+  "ka": {
+   "names": "ავტობუსის ავარია ხანძარი"
+  },
+  "pl": {
+   "names": "wypadek pożar autobusu"
+  },
+  "ru": {
+   "names": "авария пожар автобус маршрутка"
+  },
+  "uk": {
+   "names": "аварія пожежа автобуса"
+  }
+ },
+ "cable-car": {
+  "de": {
+   "names": "Seilbahn Sessellift steckt fest"
+  },
+  "en": {
+   "names": "cable car chairlift stuck gondola"
+  },
+  "es": {
+   "names": "teleférico telesilla parado"
+  },
+  "fr": {
+   "names": "téléphérique télésiège bloqué"
+  },
+  "it": {
+   "names": "funivia seggiovia bloccata"
+  },
+  "ka": {
+   "names": "საბაგირო გაჩერდა"
+  },
+  "pl": {
+   "names": "kolejkalinowa kolejkilinowej wyciąg"
+  },
+  "ru": {
+   "names": "канатная дорога подъёмник застрял"
+  },
+  "uk": {
+   "names": "канатна дорога зупинилась"
   }
  },
  "call.birth": {
@@ -1324,24 +1328,27 @@
    "names": "impossible d’évacuer seul fauteuil roulant"
   },
   "it": {
-   "names": "non riesco a evacuare da solo sedia a rotelle"
+   "names": "evacuare sedia a rotelle",
+   "exact": [
+    "non riesco a evacuare da solo"
+   ]
   },
   "ka": {
    "names": "დამოუკიდებლად ვერ გავდივარ ეტლი კიბე"
   },
   "pl": {
-   "names": "nie mogę się ewakuować bez pomocy wózek"
+   "names": "ewakuować bez pomocy wózek"
   },
   "ru": {
-   "names": "не могу эвакуироваться самостоятельно коляска лестница"
+   "names": "эвакуироваться самостоятельно коляска лестница"
   },
   "uk": {
-   "names": "не можу евакуюватися самостійно візок сходи"
+   "names": "евакуюватися самостійно візок сходи"
   }
  },
  "car-in-flood": {
   "de": {
-   "names": "Auto im Hochwasser",
+   "names": "Auto Hochwasser überflutete Straße im",
    "terms": "Auto Hochwasser überflutete Straße Fenster gefangen"
   },
   "en": {
@@ -1349,26 +1356,26 @@
     "water rising in my car",
     "car in flood water"
    ],
-   "names": "car in flood water"
+   "names": "car in flood flooded road water"
   },
   "es": {
    "names": "coche inundación inundada",
    "terms": "coche inundación carretera inundada ventanilla atrapado"
   },
   "fr": {
-   "names": "voiture dans l'eau",
+   "names": "voiture inondation route inondée dans l'eau",
    "terms": "voiture inondation route inondée vitre coincé"
   },
   "it": {
-   "names": "auto nell'acqua",
+   "names": "auto alluvione strada allagata nell'acqua",
    "terms": "auto alluvione strada allagata finestrino intrappolato"
   },
   "ka": {
-   "names": "მანქანა წყალში",
+   "names": "მანქანა წყალდიდობა დატბორილი გზა წყალში",
    "terms": "მანქანა წყალდიდობა დატბორილი გზა ფანჯარა"
   },
   "pl": {
-   "names": "samochód w wodzie",
+   "names": "samochód powódź zalana droga w wodzie",
    "terms": "auto powódź zalana droga szyba uwięziony"
   },
   "ru": {
@@ -1384,10 +1391,10 @@
     "машину затопило",
     "вода в салоне автомобиля"
    ],
-   "names": "машина в воде затопленная дорога"
+   "names": "машина в воде паводок затопило дорогу затопленная дорога"
   },
   "uk": {
-   "names": "машина у воді",
+   "names": "авто повінь затоплена дорога машина у воді",
    "terms": "авто повінь затоплена дорога вікно"
   }
  },
@@ -1491,6 +1498,35 @@
   },
   "uk": {
    "terms": "чадний газ датчик запобігання піч димохід котел камін колонка перевірка сажотрус"
+  }
+ },
+ "chemical-decontamination": {
+  "de": {
+   "names": "Chemikalien auf Haut Kleidung"
+  },
+  "en": {
+   "names": "chemical contamination skin clothes decontamination"
+  },
+  "es": {
+   "names": "químicos piel ropa"
+  },
+  "fr": {
+   "names": "produit chimique peau vêtements"
+  },
+  "it": {
+   "names": "sostanze chimiche pelle vestiti"
+  },
+  "ka": {
+   "names": "ქიმიური ნივთიერება კანზე ტანსაცმელზე"
+  },
+  "pl": {
+   "names": "chemikalia na skórze ubraniu"
+  },
+  "ru": {
+   "names": "химикаты на коже одежде смыть"
+  },
+  "uk": {
+   "names": "хімікати на шкірі одязі"
   }
  },
  "chemical-exposure": {
@@ -1646,35 +1682,6 @@
    "terms": "дитина немовля малюк пронос діарея блювання зневоднення підгузок регідратація"
   }
  },
- "child-disclosure": {
-  "de": {
-   "names": "Kind berichtet Missbrauch"
-  },
-  "en": {
-   "names": "child disclosure"
-  },
-  "es": {
-   "names": "menor revela abuso"
-  },
-  "fr": {
-   "names": "enfant révèle violences"
-  },
-  "it": {
-   "names": "bambino racconta abusi"
-  },
-  "ka": {
-   "names": "ბავშვი ძალადობაზე საუბრობს"
-  },
-  "pl": {
-   "names": "dziecko ujawnia przemoc"
-  },
-  "ru": {
-   "names": "насилие над ребёнком"
-  },
-  "uk": {
-   "names": "дитина розповіла про насильство"
-  }
- },
  "child-fever": {
   "de": {
    "names": "Fieber",
@@ -1793,7 +1800,7 @@
    "terms": "Kleidung brennt Person brennt Flammen wälzen stehenbleiben hinlegen rollen"
   },
   "en": {
-   "names": "clothes fire"
+   "names": "clothes fire clothescaughtfire"
   },
   "es": {
    "names": "ropa llamas",
@@ -1813,7 +1820,7 @@
   },
   "pl": {
    "names": "ubranie pali",
-   "terms": "ubranie pali odzież płonie człowiek płomienie turlać"
+   "terms": "ubranie pali odzież płonie płomienie turlać"
   },
   "ru": {
    "names": "одежда горит"
@@ -1857,69 +1864,6 @@
   "uk": {
    "names": "холодна вода за бортом",
    "terms": "холодна вода впав за борт човен перекинувся триматися на воді"
-  }
- },
- "confined-space": {
-  "de": {
-   "names": "GefahrAufzug",
-   "terms": "Gefahr Aufzug Parkhaus",
-   "exact": [
-    "Gefahr Aufzug"
-   ]
-  },
-  "en": {
-   "names": "elevatorentrapment",
-   "exact": [
-    "elevator entrapment"
-   ]
-  },
-  "es": {
-   "names": "peligroascensor",
-   "terms": "peligro ascensor garaje",
-   "exact": [
-    "peligro ascensor"
-   ]
-  },
-  "fr": {
-   "names": "dangerascenseur",
-   "terms": "danger ascenseur parking",
-   "exact": [
-    "danger ascenseur"
-   ]
-  },
-  "it": {
-   "names": "pericoloascensore",
-   "terms": "pericolo ascensore garage",
-   "exact": [
-    "pericolo ascensore"
-   ]
-  },
-  "ka": {
-   "names": "საფრთხელიფტში",
-   "exact": [
-    "საფრთხე ლიფტში"
-   ],
-   "terms": "საფრთხე ლიფტში"
-  },
-  "pl": {
-   "names": "zagrożeniewwindzie",
-   "exact": [
-    "zagrożenie w windzie"
-   ],
-   "terms": "zagrożenie windzie"
-  },
-  "ru": {
-   "names": "опасностьвлифте",
-   "exact": [
-    "опасность в лифте"
-   ]
-  },
-  "uk": {
-   "names": "небезпекавліфті",
-   "exact": [
-    "небезпека в ліфті"
-   ],
-   "terms": "небезпека ліфті"
   }
  },
  "contact-plan": {
@@ -2006,7 +1950,7 @@
    "terms": "ხანძარი სამზარეულოში ზეთი ცხიმი ტაფა ქურა იწვის ტოსტერი მიკროტალღური"
   },
   "pl": {
-   "names": "kuchnia olej patelnia pożar",
+   "names": "kuchnia olej patelnia pożar palisięolej",
    "terms": "pożar w kuchni olej tłuszcz patelnia kuchenka frytownica toster mikrofalówka"
   },
   "ru": {
@@ -2093,33 +2037,82 @@
    "terms": "не дихає немає пульсу СЛР реанімація дитина немовля не дихає непритомна масаж серця штучне дихання впав серце зупинилося помирає непритомний зупинка компресії дефібрилятор без свідомості втратив свідомість знепритомнів"
   }
  },
+ "crash-occupant": {
+  "de": {
+   "names": "verunglückt",
+   "exact": [
+    "wir sind verunglückt"
+   ]
+  },
+  "en": {
+   "names": "wecrashed icrashed",
+   "exact": [
+    "we crashed",
+    "i was in a crash"
+   ]
+  },
+  "es": {
+   "names": "hemos chocado"
+  },
+  "fr": {
+   "names": "accidentés",
+   "exact": [
+    "nous avons eu un accident"
+   ]
+  },
+  "it": {
+   "names": "scontrati",
+   "exact": [
+    "ci siamo scontrati"
+   ]
+  },
+  "ka": {
+   "names": "ავარიაში მოვყევი"
+  },
+  "pl": {
+   "names": "mieliśmy kolizję"
+  },
+  "ru": {
+   "names": "врезались",
+   "exact": [
+    "я попал в ДТП",
+    "мы врезались"
+   ]
+  },
+  "uk": {
+   "names": "врізалися",
+   "exact": [
+    "я потрапив у ДТП"
+   ]
+  }
+ },
  "dam-failure": {
   "de": {
    "names": "Dammbruch Deichbruch"
   },
   "en": {
-   "names": "dam failure burst dam levee breach"
+   "names": "dam levee dambreach leveebreach"
   },
   "es": {
-   "names": "rotura de presa"
+   "names": "presa dique"
   },
   "fr": {
-   "names": "rupture de barrage"
+   "names": "barrage digue"
   },
   "it": {
-   "names": "cedimento diga"
+   "names": "diga argine"
   },
   "ka": {
-   "names": "კაშხლის გარღვევა"
+   "names": "კაშხლის"
   },
   "pl": {
-   "names": "przerwanie tamy"
+   "names": "tamy wału"
   },
   "ru": {
-   "names": "прорыв дамбы прорвало плотину"
+   "names": "дамбы плотины дамбу плотину"
   },
   "uk": {
-   "names": "прорив дамби"
+   "names": "греблі дамби"
   }
  },
  "danger-at-home": {
@@ -2156,35 +2149,6 @@
   "uk": {
    "names": "домашнє насильство",
    "terms": "б'є погрожує піти"
-  }
- },
- "de-escalation": {
-  "de": {
-   "names": "Streit entschärfen"
-  },
-  "en": {
-   "names": "de-escalation"
-  },
-  "es": {
-   "names": "desescalar conflicto"
-  },
-  "fr": {
-   "names": "désamorcer conflit"
-  },
-  "it": {
-   "names": "evitare lite"
-  },
-  "ka": {
-   "names": "კონფლიქტის განმუხტვა"
-  },
-  "pl": {
-   "names": "załagodzić konflikt"
-  },
-  "ru": {
-   "names": "деэскалация"
-  },
-  "uk": {
-   "names": "залагодити конфлікт"
   }
  },
  "debris-flow": {
@@ -2422,35 +2386,6 @@
    "terms": "сигнал лиха свисток ліхтарик дзеркало гелікоптер"
   }
  },
- "doxing": {
-  "de": {
-   "names": "Adresse veröffentlicht Doxing"
-  },
-  "en": {
-   "names": "doxxing doxing"
-  },
-  "es": {
-   "names": "doxing dirección filtrada"
-  },
-  "fr": {
-   "names": "doxing adresse publiée"
-  },
-  "it": {
-   "names": "doxing indirizzo diffuso"
-  },
-  "ka": {
-   "names": "დოქსინგი"
-  },
-  "pl": {
-   "names": "doksing ujawnienie adresu"
-  },
-  "ru": {
-   "names": "доксинг деанон"
-  },
-  "uk": {
-   "names": "доксинг оприлюднили адресу"
-  }
- },
  "drought": {
   "de": {
    "names": "Dürre"
@@ -2648,6 +2583,35 @@
   "uk": {
    "names": "удар струмом вдарило",
    "terms": "удар струмом вдарило струмом розетка дріт кабель напруга"
+  }
+ },
+ "electric-vehicle-crash": {
+  "de": {
+   "names": "Elektroauto Unfall Hybrid"
+  },
+  "en": {
+   "names": "damaged electric car hybrid EV crash"
+  },
+  "es": {
+   "names": "accidente coche eléctrico híbrido"
+  },
+  "fr": {
+   "names": "accident voiture électrique hybride"
+  },
+  "it": {
+   "names": "incidente auto elettrica ibrida"
+  },
+  "ka": {
+   "names": "ელექტრომობილის ავარია ჰიბრიდი"
+  },
+  "pl": {
+   "names": "wypadek auta elektrycznego hybryda"
+  },
+  "ru": {
+   "names": "авария электромобиля гибрид ДТП"
+  },
+  "uk": {
+   "names": "аварія електромобіля гібрид"
   }
  },
  "emergency-call": {
@@ -2973,7 +2937,7 @@
    "names": "Notunterkunft Evakuierung Anmeldung"
   },
   "en": {
-   "names": "evacuation shelter reception registration"
+   "names": "evacuation shelter registration"
   },
   "es": {
    "names": "refugio evacuación registro alojamiento"
@@ -3214,6 +3178,35 @@
   "uk": {
    "names": "провалився під лід",
    "terms": "лід провалився ополонка замерзле озеро"
+  }
+ },
+ "ferry-emergency": {
+  "de": {
+   "names": "Fähre Schiff sinkt"
+  },
+  "en": {
+   "names": "ferry ship sinking evacuation"
+  },
+  "es": {
+   "names": "ferri barco se hunde"
+  },
+  "fr": {
+   "names": "ferry navire naufrage"
+  },
+  "it": {
+   "names": "traghetto nave affonda"
+  },
+  "ka": {
+   "names": "ბორანი გემი იძირება"
+  },
+  "pl": {
+   "names": "prom statek tonie"
+  },
+  "ru": {
+   "names": "тонет судно паром корабль"
+  },
+  "uk": {
+   "names": "пором судно тоне"
   }
  },
  "field-toilet": {
@@ -3524,39 +3517,6 @@
    "terms": "колодязь свердловина повінь насос аналіз води проба лабораторія"
   }
  },
- "followed-driving": {
-  "de": {
-   "names": "Verfolgungsfahrt",
-   "terms": "Verfolgung beim Fahren"
-  },
-  "en": {
-   "names": "tailgating tailing"
-  },
-  "es": {
-   "names": "me siguen conduciendo"
-  },
-  "fr": {
-   "names": "poursuite",
-   "terms": "suivi en voiture"
-  },
-  "it": {
-   "names": "inseguito alla guida"
-  },
-  "ka": {
-   "names": "მანქანით მომდევენ"
-  },
-  "pl": {
-   "names": "pościg",
-   "terms": "jadą za mną"
-  },
-  "ru": {
-   "names": "автопогоня"
-  },
-  "uk": {
-   "names": "автопереслідування",
-   "terms": "переслідують за кермом"
-  }
- },
  "food-after-flood": {
   "de": {
    "terms": "Hochwasser Überschwemmung Lebensmittel Konserven verunreinigt wegwerfen Geschirr"
@@ -3689,35 +3649,6 @@
   },
   "uk": {
    "terms": "примусовий шлюб весілля проти волі змушують вийти заміж одружитися за кордон паспорт посольство"
-  }
- },
- "forced-unlock": {
-  "de": {
-   "names": "Entsperren erzwungen"
-  },
-  "en": {
-   "names": "forced unlock"
-  },
-  "es": {
-   "names": "desbloqueo forzado"
-  },
-  "fr": {
-   "names": "déverrouillage forcé"
-  },
-  "it": {
-   "names": "sblocco forzato"
-  },
-  "ka": {
-   "names": "იძულებითი განბლოკვა"
-  },
-  "pl": {
-   "names": "wymuszone odblokowanie"
-  },
-  "ru": {
-   "names": "вымогают пароль"
-  },
-  "uk": {
-   "names": "змушують розблокувати"
   }
  },
  "fridge-without-power": {
@@ -4010,6 +3941,35 @@
   "uk": {
    "names": "переносний рукомийник",
    "terms": "каністра кран мило відро брудна вода"
+  }
+ },
+ "hazardous-spill": {
+  "de": {
+   "names": "Gefahrgut Benzin ausgelaufen"
+  },
+  "en": {
+   "names": "fuel spill tanker leaking hazardous cargo"
+  },
+  "es": {
+   "names": "derrame combustible mercancías peligrosas"
+  },
+  "fr": {
+   "names": "fuite carburant matières dangereuses"
+  },
+  "it": {
+   "names": "perdita carburante merci pericolose"
+  },
+  "ka": {
+   "names": "საწვავის დაღვრა საშიში ტვირთი"
+  },
+  "pl": {
+   "names": "wyciek paliwa ładunek niebezpieczny"
+  },
+  "ru": {
+   "names": "разлив топлива опасный груз цистерна"
+  },
+  "uk": {
+   "names": "витік пального небезпечний вантаж"
   }
  },
  "head-injury": {
@@ -4351,6 +4311,9 @@
   "uk": {
    "names": "трекер AirTag маячок",
    "terms": "трекер AirTag маячок GPS прихований сумка машина стеження сталкінг"
+  },
+  "en": {
+   "names": "tracker"
   }
  },
  "home-fire": {
@@ -4387,6 +4350,38 @@
   "uk": {
    "names": "пожежа пожар вогонь",
    "terms": "пожежа вогонь горить дим будинок квартира евакуація сигналізація полум'я"
+  }
+ },
+ "hot-car": {
+  "de": {
+   "names": "Kind im heißen Auto"
+  },
+  "en": {
+   "names": "child locked hot car infant"
+  },
+  "es": {
+   "names": "niño coche calor encerrado"
+  },
+  "fr": {
+   "names": "enfant enfermé voiture chaleur"
+  },
+  "it": {
+   "names": "bambino chiuso auto caldo"
+  },
+  "ka": {
+   "names": "ბავშვი ჩაკეტილ მანქანაში",
+   "exact": [
+    "ბავშვი ჩაკეტილ მანქანაში სიცხე"
+   ]
+  },
+  "pl": {
+   "names": "dziecko w nagrzanym aucie"
+  },
+  "ru": {
+   "names": "ребёнок заперт в машине жара"
+  },
+  "uk": {
+   "names": "дитина у спекотній машині"
   }
  },
  "hot-weather": {
@@ -4609,6 +4604,35 @@
    "names": "крижаний дощ"
   }
  },
+ "industrial-incident": {
+  "de": {
+   "names": "Industrieunfall Fabrik Sirene"
+  },
+  "en": {
+   "names": "industrial accident factory siren"
+  },
+  "es": {
+   "names": "accidente industrial fábrica sirena"
+  },
+  "fr": {
+   "names": "accident industriel usine sirène"
+  },
+  "it": {
+   "names": "incidente industriale fabbrica sirena"
+  },
+  "ka": {
+   "names": "ქარხნის ავარია სირენა"
+  },
+  "pl": {
+   "names": "awaria przemysłowa fabryka syrena"
+  },
+  "ru": {
+   "names": "авария на заводе предприятии сирена"
+  },
+  "uk": {
+   "names": "аварія на заводі сирена"
+  }
+ },
  "infant-feeding": {
   "de": {
    "terms": "Baby Säugling füttern Milchpulver Fläschchen stillen Säuglingsnahrung Wasser"
@@ -4727,35 +4751,6 @@
    "terms": "запобігти викраденню забрати дитину школа кодове слово незнайомець поїздка"
   }
  },
- "kidnap-travel": {
-  "de": {
-   "names": "Entführungsrisiko Reise"
-  },
-  "en": {
-   "names": "abduction prevention abroad"
-  },
-  "es": {
-   "names": "secuestro viaje"
-  },
-  "fr": {
-   "names": "enlèvement voyage"
-  },
-  "it": {
-   "names": "rapimento viaggio"
-  },
-  "ka": {
-   "names": "გატაცება მოგზაურობისას"
-  },
-  "pl": {
-   "names": "porwanie w podróży"
-  },
-  "ru": {
-   "names": "похищение за рубежом"
-  },
-  "uk": {
-   "names": "викрадення в подорожі"
-  }
- },
  "kidnapped": {
   "de": {
    "names": "entführt Geisel Geiselnahme",
@@ -4858,7 +4853,10 @@
    "names": "срочно покинуть дом немедленно выходить"
   },
   "uk": {
-   "names": "терміново залишити дім негайно виходити"
+   "names": "терміново покинути дім негайно виходити",
+   "exact": [
+    "терміново залишити дім"
+   ]
   }
  },
  "light-and-heat-without-power": {
@@ -4940,7 +4938,7 @@
     "vom Blitz getroffen",
     "Blitzschlag"
    ],
-   "names": "Blitzschlag vom Blitz getroffen"
+   "names": "Blitzschlag Blitz"
   },
   "en": {
    "exact": [
@@ -4954,7 +4952,7 @@
     "lightning hit me",
     "lightning strike"
    ],
-   "names": "lightning struck by hit"
+   "names": "lightning"
   },
   "es": {
    "exact": [
@@ -4962,20 +4960,20 @@
     "golpeado por un rayo",
     "me golpeó un rayo"
    ],
-   "names": "rayo le cayó un golpeado por me golpeó"
+   "names": "rayo"
   },
   "fr": {
    "exact": [
     "personne foudroyée",
     "frappé par la foudre"
    ],
-   "names": "foudroyé frappé par la foudre coup de"
+   "names": "foudroyé foudre"
   },
   "it": {
    "exact": [
     "colpito da un fulmine"
    ],
-   "names": "fulmine colpito da un"
+   "names": "fulmine"
   },
   "ka": {
    "exact": [
@@ -4983,7 +4981,7 @@
     "მეხი დაეცა",
     "ელვამ დაარტყა"
    ],
-   "names": "მეხი დაეცა ელვამ დაარტყა"
+   "names": "მეხი ელვამ"
   },
   "pl": {
    "exact": [
@@ -4992,7 +4990,7 @@
     "uderzenie pioruna",
     "uderzył mnie piorun"
    ],
-   "names": "piorunem uderzył piorun uderzenie pioruna mnie"
+   "names": "piorunem piorun pioruna"
   },
   "ru": {
    "exact": [
@@ -5008,7 +5006,7 @@
     "в меня попала молния",
     "ударило молнией что делать"
    ],
-   "names": "молнией удар молнии ударила молния в человека"
+   "names": "молнией молния молнии"
   },
   "uk": {
    "exact": [
@@ -5016,36 +5014,76 @@
     "вдарила блискавка",
     "удар блискавки"
    ],
-   "names": "блискавкою вдарила блискавка удар блискавки"
+   "names": "блискавкою блискавка блискавки"
   }
  },
  "lost-child": {
   "de": {
-   "names": "ich habe meine Eltern verloren"
+   "names": "Elternverloren",
+   "exact": [
+    "ich habe meine Eltern verloren"
+   ]
   },
   "en": {
-   "names": "i lost my parents cannot find mum"
+   "names": "lostmyparents lostmymum lostmymom",
+   "exact": [
+    "i lost my parents",
+    "i cannot find my mum",
+    "cannot find mum"
+   ]
   },
   "es": {
-   "names": "me perdí no encuentro a mis padres"
+   "names": "perdímispadres",
+   "exact": [
+    "me perdí no encuentro a mis padres",
+    "no encuentro a mis padres"
+   ]
   },
   "fr": {
-   "names": "je suis perdu je ne trouve plus mes parents"
+   "names": "perdumesparents",
+   "exact": [
+    "je suis perdu je ne trouve plus mes parents",
+    "je ne trouve plus mes parents"
+   ]
   },
   "it": {
-   "names": "mi sono perso non trovo i genitori"
+   "names": "persoigenitori",
+   "exact": [
+    "mi sono perso non trovo i genitori",
+    "non trovo i genitori"
+   ]
   },
   "ka": {
-   "names": "დავიკარგე მშობლებს ვერ ვპოულობ"
+   "names": "მშობლებიდავკარგე",
+   "exact": [
+    "დავიკარგე",
+    "მშობლებს ვერ ვპოულობ"
+   ]
   },
   "pl": {
-   "names": "zgubiłem się nie widzę rodziców"
+   "names": "zgubiłemrodziców zgubiłamrodziców",
+   "exact": [
+    "zgubiłem się nie widzę rodziców",
+    "nie widzę rodziców"
+   ]
   },
   "ru": {
-   "names": "я потерял родителей потерялась не вижу маму"
+   "names": "потерялродителей потерялародителей",
+   "exact": [
+    "я потерял родителей",
+    "я потеряла родителей",
+    "я потерялся",
+    "я потерялась",
+    "не вижу маму"
+   ]
   },
   "uk": {
-   "names": "я загубився не бачу батьків"
+   "names": "загубивбатьків загубилабатьків",
+   "exact": [
+    "я загубився",
+    "я загубилася",
+    "не бачу батьків"
+   ]
   }
  },
  "lost-outdoors": {
@@ -5236,6 +5274,35 @@
   "uk": {
    "names": "ртуть розбився градусник",
    "terms": "ртуть градусник термометр розбився кульки зібрати"
+  }
+ },
+ "metro-emergency": {
+  "de": {
+   "names": "U-Bahn Rauch Brand"
+  },
+  "en": {
+   "names": "metro subway smoke fire stopped"
+  },
+  "es": {
+   "names": "humo incendio metro"
+  },
+  "fr": {
+   "names": "fumée incendie métro"
+  },
+  "it": {
+   "names": "fumo incendio metropolitana"
+  },
+  "ka": {
+   "names": "მეტროში კვამლი ხანძარი"
+  },
+  "pl": {
+   "names": "dym pożar w metrze"
+  },
+  "ru": {
+   "names": "метро застрял дым пожар"
+  },
+  "uk": {
+   "names": "дим пожежа в метро"
   }
  },
  "missed-check-in": {
@@ -5469,13 +5536,42 @@
    "terms": "кров з носа носова кровотеча"
   }
  },
+ "nuclear-blast": {
+  "de": {
+   "names": "Atomexplosion Atombombe"
+  },
+  "en": {
+   "names": "nuclear explosion nuclear blast flash"
+  },
+  "es": {
+   "names": "explosión nuclear"
+  },
+  "fr": {
+   "names": "explosion nucléaire"
+  },
+  "it": {
+   "names": "esplosione nucleare"
+  },
+  "ka": {
+   "names": "ბირთვული აფეთქება"
+  },
+  "pl": {
+   "names": "wybuch jądrowy"
+  },
+  "ru": {
+   "names": "ядерный взрыв вспышка ударная волна"
+  },
+  "uk": {
+   "names": "ядерний вибух"
+  }
+ },
  "older-fall": {
   "de": {
    "names": "gestürzt gefallen hingefallen aufstehen heruntergefallen Treppe Leiter",
    "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "names": "fall fell fallen down stairs ladder",
+   "names": "fall fell fallen down stairs ladder floor",
    "terms": "grandma grandpa granny fell down"
   },
   "es": {
@@ -5578,6 +5674,62 @@
    "terms": "тоне потопає вода рятувальний круг річка озеро море мотузка"
   }
  },
+ "person-on-tracks": {
+  "de": {
+   "names": "Gleis Bahnsteig",
+   "exact": [
+    "Person im Gleis"
+   ]
+  },
+  "en": {
+   "names": "traintracks subwaytracks platform",
+   "exact": [
+    "person fell onto train tracks"
+   ]
+  },
+  "es": {
+   "names": "vías andén",
+   "exact": [
+    "persona cayó a las vías"
+   ]
+  },
+  "fr": {
+   "names": "voies quai",
+   "exact": [
+    "personne tombée sur les voies"
+   ]
+  },
+  "it": {
+   "names": "binari banchina",
+   "exact": [
+    "persona caduta sui binari"
+   ]
+  },
+  "ka": {
+   "names": "ლიანდაგზე ლიანდაგი",
+   "exact": [
+    "ადამიანი ლიანდაგზე დაეცა"
+   ]
+  },
+  "pl": {
+   "names": "torach tory peron",
+   "exact": [
+    "człowiek na torach"
+   ]
+  },
+  "ru": {
+   "names": "рельсы рельсах путях платформа",
+   "exact": [
+    "человек упал на пути"
+   ]
+  },
+  "uk": {
+   "names": "колії коліях платформа",
+   "exact": [
+    "людина впала на колії"
+   ]
+  }
+ },
  "pets": {
   "de": {
    "names": "Haustier Hund Katze",
@@ -5642,31 +5794,31 @@
  },
  "phone-unavailable": {
   "de": {
-   "names": "Handy verloren Akku leer"
+   "names": "Handyverloren Akkuleer"
   },
   "en": {
-   "names": "phone lost flat battery"
+   "names": "phonelost lostphone flatbattery deadbattery"
   },
   "es": {
-   "names": "teléfono perdido sin batería"
+   "names": "teléfonoperdido sinbatería"
   },
   "fr": {
-   "names": "téléphone perdu batterie vide"
+   "names": "téléphoneperdu batterievide"
   },
   "it": {
-   "names": "telefono perso batteria scarica"
+   "names": "telefonoperso batteriascarica"
   },
   "ka": {
-   "names": "ტელეფონი დავკარგე ელემენტი დაჯდა"
+   "names": "ტელეფონიდავკარგე ელემენტიდაჯდა"
   },
   "pl": {
-   "names": "zgubiony telefon rozładowana bateria"
+   "names": "zgubionytelefon rozładowanabateria"
   },
   "ru": {
-   "names": "потерял телефон разрядился сел аккумулятор"
+   "names": "потерялтелефон разрядился аккумулятор"
   },
   "uk": {
-   "names": "загубив телефон розрядилась батарея"
+   "names": "загубивтелефон розрядилась батарея"
   }
  },
  "place.clinic": {
@@ -6040,74 +6192,101 @@
    "terms": "впав дріт лінія електропередачі ЛЕП обірвався кабель стовп буря висока напруга"
   }
  },
- "public-harassment": {
-  "de": {
-   "names": "Belästigung"
-  },
-  "en": {
-   "names": "harassment groping"
-  },
-  "es": {
-   "names": "acoso callejero"
-  },
-  "fr": {
-   "names": "harcèlement",
-   "terms": "harcèlement de rue"
-  },
-  "it": {
-   "names": "molestie",
-   "terms": "molestie in strada"
-  },
-  "ka": {
-   "names": "შევიწროება",
-   "terms": "შევიწროება ქუჩაში"
-  },
-  "pl": {
-   "names": "molestowanie",
-   "terms": "molestowanie w autobusie"
-  },
-  "ru": {
-   "names": "домогательства пристают"
-  },
-  "uk": {
-   "names": "домагання",
-   "terms": "домагання у транспорті"
-  }
- },
  "radiation-emergency": {
   "de": {
-   "names": "Atomexplosion Strahlung Reaktorunfall",
+   "names": "Reaktorunfall Strahlung",
    "terms": "Atombombe Strahlung radioaktiv Fallout Kernkraftwerk Reaktor"
   },
   "en": {
-   "names": "radiation nuclear fallout"
+   "names": "nuclearreactor reactoraccident nuclear radiation fallout"
   },
   "es": {
-   "names": "explosión nuclear radiación",
+   "names": "accidente central nuclear radiación",
    "terms": "bomba nuclear radiación radiactivo central nuclear reactor"
   },
   "fr": {
-   "names": "explosion nucléaire radiation",
+   "names": "accident nucléaire centrale radiation",
    "terms": "bombe nucléaire radiation radioactif centrale nucléaire réacteur"
   },
   "it": {
-   "names": "esplosione nucleare radiazioni",
+   "names": "incidente centrale nucleare radiazioni",
    "terms": "bomba nucleare radiazioni radioattivo centrale nucleare reattore"
   },
   "ka": {
-   "names": "ბირთვული აფეთქება რადიაცია",
+   "names": "რეაქტორის ავარია რადიაცია",
    "terms": "ატომური ბომბა რადიაცია რადიოაქტიური რეაქტორი"
   },
   "pl": {
-   "names": "wybuch jądrowy promieniowanie",
+   "names": "awaria reaktora promieniowanie",
    "terms": "bomba atomowa promieniowanie radioaktywny elektrownia jądrowa reaktor"
   },
   "ru": {
-   "names": "радиация ядерный взрыв"
+   "names": "авария на АЭС радиация реактор"
   },
   "uk": {
-   "names": "радіація ядерний вибух",
+   "names": "аварія на АЕС радіація",
    "terms": "атомна бомба радіація радіоактивний АЕС реактор"
+  }
+ },
+ "radioactive-dust": {
+  "de": {
+   "names": "radioaktiver Staub Kleidung"
+  },
+  "en": {
+   "names": "radioactive dust fallout clothing"
+  },
+  "es": {
+   "names": "polvo radiactivo ropa"
+  },
+  "fr": {
+   "names": "poussière radioactive vêtements"
+  },
+  "it": {
+   "names": "polvere radioattiva vestiti"
+  },
+  "ka": {
+   "names": "რადიოაქტიური მტვერი"
+  },
+  "pl": {
+   "names": "pył radioaktywny ubranie"
+  },
+  "ru": {
+   "names": "радиоактивная пыль дезактивация"
+  },
+  "uk": {
+   "names": "радіоактивний пил одяг"
+  }
+ },
+ "rail-crossing": {
+  "de": {
+   "names": "Bahnübergang festgefahren"
+  },
+  "en": {
+   "names": "stuck level railroad crossing"
+  },
+  "es": {
+   "names": "paso a nivel bloqueado"
+  },
+  "fr": {
+   "names": "niveau bloqué",
+   "exact": [
+    "passage à niveau bloqué"
+   ]
+  },
+  "it": {
+   "names": "passaggio a livello bloccato"
+  },
+  "ka": {
+   "names": "რკინიგზის გადასასვლელი"
+  },
+  "pl": {
+   "names": "utknął przejazd przejazdkolejowy przejeździekolejowym"
+  },
+  "ru": {
+   "names": "застрял на переезде"
+  },
+  "uk": {
+   "names": "застряг на переїзді"
   }
  },
  "ransom-demand": {
@@ -6284,6 +6463,35 @@
    "terms": "річка брід переправа течія"
   }
  },
+ "road-breakdown": {
+  "de": {
+   "names": "Panne Autobahn"
+  },
+  "en": {
+   "names": "breakdown motorway highway stalled"
+  },
+  "es": {
+   "names": "avería autopista"
+  },
+  "fr": {
+   "names": "panne autoroute"
+  },
+  "it": {
+   "names": "guasto autostrada"
+  },
+  "ka": {
+   "names": "მანქანა გაჩერდა გზატკეცილზე"
+  },
+  "pl": {
+   "names": "awaria autostrada"
+  },
+  "ru": {
+   "names": "заглох на трассе поломка автострада"
+  },
+  "uk": {
+   "names": "поломка на трасі"
+  }
+ },
  "road-crash": {
   "de": {
    "names": "Autounfall Verkehrsunfall",
@@ -6318,6 +6526,35 @@
   "uk": {
    "names": "ДТП аварія автомобіля",
    "terms": "ДТП аварія машина мотоцикл шолом дорога траса"
+  }
+ },
+ "road-tunnel": {
+  "de": {
+   "names": "Brand Panne Straßentunnel"
+  },
+  "en": {
+   "names": "road tunnel fire breakdown"
+  },
+  "es": {
+   "names": "incendio avería túnel"
+  },
+  "fr": {
+   "names": "incendie panne tunnel routier"
+  },
+  "it": {
+   "names": "incendio guasto galleria"
+  },
+  "ka": {
+   "names": "ხანძარი გვირაბში"
+  },
+  "pl": {
+   "names": "pożar awaria w tunelu"
+  },
+  "ru": {
+   "names": "авария пожар в автотоннеле туннель"
+  },
+  "uk": {
+   "names": "пожежа аварія у тунелі"
   }
  },
  "robbery": {
@@ -6361,28 +6598,72 @@
    "names": "Steinschlag Felssturz"
   },
   "en": {
-   "names": "rockfall falling rocks"
+   "names": "rockfall rocks"
   },
   "es": {
-   "names": "caída de rocas"
+   "names": "desprendimiento rocas",
+   "exact": [
+    "caída de rocas"
+   ]
   },
   "fr": {
-   "names": "chute de pierres"
+   "names": "éboulement pierres",
+   "exact": [
+    "chute de pierres"
+   ]
   },
   "it": {
-   "names": "caduta massi"
+   "names": "massi",
+   "exact": [
+    "caduta massi"
+   ]
   },
   "ka": {
    "names": "ქვათაცვენა"
   },
   "pl": {
-   "names": "spadające skały"
+   "names": "skały",
+   "exact": [
+    "spadające skały"
+   ]
   },
   "ru": {
-   "names": "камнепад падают камни"
+   "names": "камнепад камни",
+   "exact": [
+    "падают камни"
+   ]
   },
   "uk": {
    "names": "каменепад"
+  }
+ },
+ "rubble-witness": {
+  "de": {
+   "names": "verschüttet Klopfen"
+  },
+  "en": {
+   "names": "rubble tapping"
+  },
+  "es": {
+   "names": "escombros"
+  },
+  "fr": {
+   "names": "décombres"
+  },
+  "it": {
+   "names": "macerie"
+  },
+  "ka": {
+   "names": "ნანგრევებში"
+  },
+  "pl": {
+   "names": "gruzami gruzach"
+  },
+  "ru": {
+   "names": "завалом завалами слышустук"
+  },
+  "uk": {
+   "names": "завалами завалом"
   }
  },
  "safe-location-sharing": {
@@ -6484,35 +6765,6 @@
   "uk": {
    "names": "вода кип'ятити",
    "terms": "вода питна пити кип'ятити хлор знезараження фільтр таблетки мікроби"
-  }
- },
- "safety-tools": {
-  "de": {
-   "names": "Taschenalarm"
-  },
-  "en": {
-   "names": "personal alarm"
-  },
-  "es": {
-   "names": "alarma personal"
-  },
-  "fr": {
-   "names": "alarme personnelle"
-  },
-  "it": {
-   "names": "allarme personale"
-  },
-  "ka": {
-   "names": "პირადი სიგნალიზაცია"
-  },
-  "pl": {
-   "names": "alarm osobisty"
-  },
-  "ru": {
-   "names": "личная сирена"
-  },
-  "uk": {
-   "names": "персональна сирена"
   }
  },
  "school-reunification": {
@@ -6766,35 +7018,6 @@
    "terms": "стоки йдуть назад злив унітаз засмічення раковина"
   }
  },
- "sexual-coercion": {
-  "de": {
-   "names": "sexueller Zwang"
-  },
-  "en": {
-   "names": "coercion coerced"
-  },
-  "es": {
-   "names": "coacción sexual"
-  },
-  "fr": {
-   "names": "contrainte sexuelle"
-  },
-  "it": {
-   "names": "coercizione sessuale"
-  },
-  "ka": {
-   "names": "სექსუალური იძულება"
-  },
-  "pl": {
-   "names": "przymus seksualny"
-  },
-  "ru": {
-   "names": "сексуальное принуждение"
-  },
-  "uk": {
-   "names": "сексуальний примус"
-  }
- },
  "share-status": {
   "de": {
    "terms": "Status SMS Nachricht teilen Angehörige"
@@ -6854,48 +7077,12 @@
    "terms": "пункт евакуації спільний туалет інфекція прихисток"
   }
  },
- "silent-help": {
-  "de": {
-   "names": "stiller Notruf"
-  },
-  "en": {
-   "names": "silent SOS"
-  },
-  "es": {
-   "names": "llamar sin hablar"
-  },
-  "fr": {
-   "names": "appel silencieux"
-  },
-  "it": {
-   "names": "chiamata silenziosa"
-  },
-  "ka": {
-   "names": "ჩუმი გამოძახება"
-  },
-  "pl": {
-   "names": "cichewezwanie",
-   "exact": [
-    "ciche wezwanie pomocy"
-   ],
-   "terms": "ciche wezwanie pomocy"
-  },
-  "ru": {
-   "names": "беззвучныйвызов",
-   "exact": [
-    "беззвучный вызов"
-   ]
-  },
-  "uk": {
-   "names": "не можу говорити"
-  }
- },
  "sinking-car": {
   "de": {
-   "names": "Auto sinkt"
+   "names": "Auto sinkt versunken"
   },
   "en": {
-   "names": "sinking car"
+   "names": "sinking car submerged"
   },
   "es": {
    "names": "coche se hunde"
@@ -6913,7 +7100,8 @@
    "names": "samochód tonie"
   },
   "ru": {
-   "names": "тонет машина тонущий автомобиль"
+   "names": "машина тонет автомобиль тонущий",
+   "terms": "mashina tonet dveri ne otkryvayutsya"
   },
   "uk": {
    "names": "машина тоне"
@@ -7051,68 +7239,6 @@
   "uk": {
    "names": "підмішали підсипали",
    "terms": "щось у напої наркотик бар клуб клофелін"
-  }
- },
- "stalking": {
-  "de": {
-   "names": "Stalking Nachstellung"
-  },
-  "en": {
-   "names": "stalking stalker"
-  },
-  "es": {
-   "names": "acecho reiterado"
-  },
-  "fr": {
-   "names": "harcèlementrépété",
-   "exact": [
-    "harcèlement répété"
-   ],
-   "terms": "harcèlement répété"
-  },
-  "it": {
-   "names": "atti persecutori"
-  },
-  "ka": {
-   "names": "ადევნება"
-  },
-  "pl": {
-   "names": "uporczywe nękanie"
-  },
-  "ru": {
-   "names": "сталкинг сталкер"
-  },
-  "uk": {
-   "names": "сталкінг"
-  }
- },
- "stolen-phone": {
-  "de": {
-   "names": "Handy gestohlen"
-  },
-  "en": {
-   "names": "stolen phone"
-  },
-  "es": {
-   "names": "móvil robado"
-  },
-  "fr": {
-   "names": "téléphone volé"
-  },
-  "it": {
-   "names": "telefono rubato"
-  },
-  "ka": {
-   "names": "მოპარული ტელეფონი"
-  },
-  "pl": {
-   "names": "skradziony telefon"
-  },
-  "ru": {
-   "names": "кража телефона"
-  },
-  "uk": {
-   "names": "вкрали телефон"
   }
  },
  "storm-surge": {
@@ -7274,6 +7400,9 @@
     "im Aufzug stecken geblieben"
    ]
   },
+  "en": {
+   "names": "trapped in lift stuck elevator"
+  },
   "es": {
    "terms": "ascensor atrapado atascado puertas"
   },
@@ -7293,6 +7422,9 @@
     "utknęłam w windzie"
    ],
    "terms": "winda utknęła zacięła uwięziony drzwi"
+  },
+  "ru": {
+   "names": "застрял в лифте лифт остановился"
   },
   "uk": {
    "terms": "ліфт застряг застрягли двері кабіна"
@@ -7332,6 +7464,35 @@
   "uk": {
    "names": "сплутаність марення",
    "terms": "сплутаність свідомості марення делірій не впізнає плутається галюцинації деменція"
+  }
+ },
+ "suspicious-item": {
+  "de": {
+   "names": "verdächtiges Paket herrenlose Tasche"
+  },
+  "en": {
+   "names": "suspicious package unattended bag"
+  },
+  "es": {
+   "names": "paquete sospechoso mochila abandonada"
+  },
+  "fr": {
+   "names": "colis suspect bagage abandonné"
+  },
+  "it": {
+   "names": "pacco sospetto borsa incustodita"
+  },
+  "ka": {
+   "names": "საეჭვო ნივთი უპატრონო ჩანთა"
+  },
+  "pl": {
+   "names": "podejrzany pakunek torba bez opieki"
+  },
+  "ru": {
+   "names": "подозрительный предмет бесхозная сумка пакет"
+  },
+  "uk": {
+   "names": "підозрілий предмет нічийна сумка"
   }
  },
  "swept-away": {
@@ -7431,64 +7592,6 @@
   "uk": {
    "names": "попередження водопровідна вода",
    "terms": "забруднена вода кип'ятити не пити не використовувати водопровід"
-  }
- },
- "threat-now": {
-  "de": {
-   "names": "Bedrohung"
-  },
-  "en": {
-   "names": "threatening threatened"
-  },
-  "es": {
-   "names": "amenaza directa"
-  },
-  "fr": {
-   "names": "menace directe"
-  },
-  "it": {
-   "names": "minaccia diretta"
-  },
-  "ka": {
-   "names": "მემუქრებიან"
-  },
-  "pl": {
-   "names": "grożą mi"
-  },
-  "ru": {
-   "names": "угрожают угроза"
-  },
-  "uk": {
-   "names": "залякування погрози"
-  }
- },
- "threats-family": {
-  "de": {
-   "names": "Familie bedroht"
-  },
-  "en": {
-   "names": "blackmail intimidation"
-  },
-  "es": {
-   "names": "amenazan familia"
-  },
-  "fr": {
-   "names": "menaces famille"
-  },
-  "it": {
-   "names": "minacce familiari"
-  },
-  "ka": {
-   "names": "ოჯახს ემუქრებიან"
-  },
-  "pl": {
-   "names": "grożą rodzinie"
-  },
-  "ru": {
-   "names": "шантаж расправа"
-  },
-  "uk": {
-   "names": "погрожують родині"
   }
  },
  "tick-bite": {
@@ -7629,6 +7732,35 @@
    "names": "смерч торнадо"
   }
  },
+ "train-emergency": {
+  "de": {
+   "names": "Zugunglück Entgleisung Zugbrand"
+  },
+  "en": {
+   "names": "train crash derailment fire"
+  },
+  "es": {
+   "names": "descarrilamiento incendio tren"
+  },
+  "fr": {
+   "names": "déraillement incendie train"
+  },
+  "it": {
+   "names": "deragliamento incendio treno"
+  },
+  "ka": {
+   "names": "მატარებლის ავარია ხანძარი"
+  },
+  "pl": {
+   "names": "wykolejenie pożar pociągu"
+  },
+  "ru": {
+   "names": "авария поезда пожар вагон сошёл с рельсов"
+  },
+  "uk": {
+   "names": "аварія пожежа поїзда"
+  }
+ },
  "trapped-by-fire": {
   "de": {
    "names": "eingeschlossen Feuer",
@@ -7763,7 +7895,7 @@
   },
   "pl": {
    "names": "atakuje napastnik",
-   "terms": "napad bije złapał bójka obrona"
+   "terms": "napadnięto pobił bije złapał bójka obrona"
   },
   "ru": {
    "names": "напали нападающий",
@@ -7835,33 +7967,33 @@
    "terms": "ботулізм консерви банка здулася закрутки гриби двоїться"
   }
  },
- "unsafe-ride": {
+ "vehicle-fire": {
   "de": {
-   "names": "Taxifahrer bedroht"
+   "names": "Autobrand Auto brennt"
   },
   "en": {
-   "names": "rideshare taxi"
+   "names": "car fire burning vehicle"
   },
   "es": {
-   "names": "taxi peligroso"
+   "names": "incendio coche"
   },
   "fr": {
-   "names": "taxi dangereux"
+   "names": "voiture en feu"
   },
   "it": {
-   "names": "taxi pericoloso"
+   "names": "auto in fiamme"
   },
   "ka": {
-   "names": "საფრთხე ტაქსიში"
+   "names": "მანქანას ცეცხლი გაუჩნდა"
   },
   "pl": {
-   "names": "niebezpieczna taksówka"
+   "names": "pożar samochodu"
   },
   "ru": {
-   "names": "опасное такси"
+   "names": "горит машина пожар автомобиля"
   },
   "uk": {
-   "names": "небезпека в таксі"
+   "names": "горить автомобіль"
   }
  },
  "violence-at-home-now": {
@@ -8073,7 +8205,7 @@
    "terms": "Warnung aufgehoben Leitung spülen Filter Eis braun"
   },
   "en": {
-   "names": "water restored boil notice lifted"
+   "names": "waterrestored boil notice lifted"
   },
   "es": {
    "names": "vuelve el agua",
@@ -8247,78 +8379,56 @@
    "terms": "пити басейн бачок унітаз готувати зуби мити посуд"
   }
  },
- "weapon-threat": {
-  "de": {
-   "names": "Waffenbedrohung"
-  },
-  "en": {
-   "names": "weapon gunpoint"
-  },
-  "es": {
-   "names": "amenaza armada"
-  },
-  "fr": {
-   "names": "menace armée"
-  },
-  "it": {
-   "names": "minaccia armata"
-  },
-  "ka": {
-   "names": "იარაღით მუქარა"
-  },
-  "pl": {
-   "names": "groźba bronią"
-  },
-  "ru": {
-   "names": "угрожают оружием"
-  },
-  "uk": {
-   "names": "погроза зброєю"
-  }
- },
  "weather-prepare": {
   "de": {
    "exact": [
     "Unwettervorsorge"
    ],
-   "names": "Unwettervorsorge"
+   "names": "Unwettervorsorge",
+   "terms": "Wetter Wettervorhersage"
   },
   "en": {
    "exact": [
     "prepare for severe weather",
     "storm preparation"
    ],
-   "names": "prepare for severe weather"
+   "names": "prepare for severe weather",
+   "terms": "weather forecast"
   },
   "es": {
    "exact": [
     "prepararse para el temporal"
    ],
-   "names": "prepararse para el temporal"
+   "names": "prepararse para el temporal",
+   "terms": "tiempo meteorología"
   },
   "fr": {
    "exact": [
     "préparation aux intempéries"
    ],
-   "names": "préparation aux intempéries"
+   "names": "préparation aux intempéries",
+   "terms": "météo temps"
   },
   "it": {
    "exact": [
     "prepararsi al maltempo"
    ],
-   "names": "prepararsi al maltempo"
+   "names": "prepararsi al maltempo",
+   "terms": "meteo previsioni"
   },
   "ka": {
    "exact": [
     "უამინდობისთვის მზადება"
    ],
-   "names": "უამინდობისთვის მზადება"
+   "names": "უამინდობისთვის მზადება",
+   "terms": "ამინდი პროგნოზი"
   },
   "pl": {
    "exact": [
     "przygotowanie do burzy"
    ],
-   "names": "przygotowanie do burzy"
+   "names": "przygotowanie do burzy",
+   "terms": "pogoda prognoza"
   },
   "ru": {
    "exact": [
@@ -8326,13 +8436,15 @@
     "штормовое предупреждение",
     "как подготовиться к опасной погоде"
    ],
-   "names": "подготовка к непогоде"
+   "names": "подготовка к непогоде",
+   "terms": "погода прогноз"
   },
   "uk": {
    "exact": [
     "підготовка до негоди"
    ],
-   "names": "підготовка до негоди"
+   "names": "підготовка до негоди",
+   "terms": "погода прогноз"
   }
  },
  "wildfire-near-home": {
@@ -8373,19 +8485,32 @@
  },
  "wildfire-outdoors": {
   "de": {
-   "names": "Waldbrand beim Wandern"
+   "names": "Wanderwaldbrand",
+   "exact": [
+    "Waldbrand beim Wandern"
+   ]
   },
   "en": {
    "names": "wildfire outdoors forest fire hiking"
   },
   "es": {
-   "names": "incendio forestal senderismo"
+   "names": "senderismoincendio",
+   "exact": [
+    "incendio forestal senderismo"
+   ]
   },
   "fr": {
-   "names": "feu de forêt randonnée"
+   "names": "randonnéefeu",
+   "exact": [
+    "feu de forêt randonnée",
+    "feu de forêt en randonnée"
+   ]
   },
   "it": {
-   "names": "incendio boschivo escursione"
+   "names": "escursioneincendio",
+   "exact": [
+    "incendio boschivo escursione"
+   ]
   },
   "ka": {
    "names": "ხანძარი ტყეში"
@@ -8429,35 +8554,6 @@
    "terms": "лісова пожежа дим смог гар якість повітря респіратор торф"
   }
  },
- "witness-attack": {
-  "de": {
-   "names": "Angriff beobachtet"
-  },
-  "en": {
-   "names": "bystander witness"
-  },
-  "es": {
-   "names": "presencio agresión"
-  },
-  "fr": {
-   "names": "témoin agression"
-  },
-  "it": {
-   "names": "testimone aggressione"
-  },
-  "ka": {
-   "names": "თავდასხმის მოწმე"
-  },
-  "pl": {
-   "names": "świadek napaści"
-  },
-  "ru": {
-   "names": "свидетель очевидец"
-  },
-  "uk": {
-   "names": "свідок нападу"
-  }
- },
  "wood-stove": {
   "de": {
    "names": "Holzofen Kaminofen",
@@ -8492,6 +8588,727 @@
   "uk": {
    "names": "піч камін",
    "terms": "піч камін дрова димохід попіл"
+  }
+ },
+ "abduction-attempt": {
+  "de": {
+   "names": "Entführungsversuch"
+  },
+  "en": {
+   "names": "abducting abducted"
+  },
+  "es": {
+   "names": "intento de secuestro"
+  },
+  "fr": {
+   "names": "tentative enlèvement"
+  },
+  "it": {
+   "names": "tentato rapimento"
+  },
+  "ka": {
+   "names": "გატაცების მცდელობა"
+  },
+  "pl": {
+   "names": "próba porwania"
+  },
+  "ru": {
+   "names": "похищают заталкивают"
+  },
+  "uk": {
+   "names": "спроба викрадення"
+  }
+ },
+ "after-leaving": {
+  "de": {
+   "names": "nach Trennung"
+  },
+  "en": {
+   "names": "separation abuse"
+  },
+  "es": {
+   "names": "tras separación"
+  },
+  "fr": {
+   "names": "après séparation"
+  },
+  "it": {
+   "names": "dopo separazione"
+  },
+  "ka": {
+   "names": "განშორების შემდეგ"
+  },
+  "pl": {
+   "names": "po rozstaniu"
+  },
+  "ru": {
+   "names": "уход от агрессора"
+  },
+  "uk": {
+   "names": "після розставання"
+  }
+ },
+ "after-trauma": {
+  "de": {
+   "names": "Traumafolgen"
+  },
+  "en": {
+   "names": "traumatic stress"
+  },
+  "es": {
+   "names": "estrés postraumático"
+  },
+  "fr": {
+   "names": "stress post-traumatique"
+  },
+  "it": {
+   "names": "stress post-traumatico"
+  },
+  "ka": {
+   "names": "პოსტტრავმული სტრესი"
+  },
+  "pl": {
+   "names": "stres pourazowy"
+  },
+  "ru": {
+   "names": "посттравматический стресс"
+  },
+  "uk": {
+   "names": "посттравматичний стрес"
+  }
+ },
+ "aggressive-person": {
+  "de": {
+   "names": "aggressiv Aggression"
+  },
+  "en": {
+   "names": "aggression aggressive"
+  },
+  "es": {
+   "names": "persona agresiva"
+  },
+  "fr": {
+   "names": "personne agressive"
+  },
+  "it": {
+   "names": "persona aggressiva"
+  },
+  "ka": {
+   "names": "აგრესიული ადამიანი"
+  },
+  "pl": {
+   "names": "agresywna osoba"
+  },
+  "ru": {
+   "names": "буянит агрессия"
+  },
+  "uk": {
+   "names": "агресивна людина"
+  }
+ },
+ "blocked-exit": {
+  "de": {
+   "names": "Ausgang blockiert"
+  },
+  "en": {
+   "names": "cornered surrounded"
+  },
+  "es": {
+   "names": "salida bloqueada"
+  },
+  "fr": {
+   "names": "sortie bloquée"
+  },
+  "it": {
+   "names": "uscita bloccata"
+  },
+  "ka": {
+   "names": "გასასვლელი ჩაკეტილია"
+  },
+  "pl": {
+   "names": "zablokowane wyjście"
+  },
+  "ru": {
+   "names": "окружили заблокировали"
+  },
+  "uk": {
+   "names": "перекрили вихід"
+  }
+ },
+ "child-disclosure": {
+  "de": {
+   "names": "Kind berichtet Missbrauch"
+  },
+  "en": {
+   "names": "child disclosure"
+  },
+  "es": {
+   "names": "menor revela abuso"
+  },
+  "fr": {
+   "names": "enfant révèle violences"
+  },
+  "it": {
+   "names": "bambino racconta abusi"
+  },
+  "ka": {
+   "names": "ბავშვი ძალადობაზე საუბრობს"
+  },
+  "pl": {
+   "names": "dziecko ujawnia przemoc"
+  },
+  "ru": {
+   "names": "насилие над ребёнком"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство"
+  }
+ },
+ "confined-space": {
+  "de": {
+   "names": "GefahrAufzug",
+   "terms": "Gefahr Aufzug Parkhaus",
+   "exact": [
+    "Gefahr Aufzug"
+   ]
+  },
+  "en": {
+   "names": "elevatorentrapment",
+   "exact": [
+    "elevator entrapment"
+   ]
+  },
+  "es": {
+   "names": "peligroascensor",
+   "terms": "peligro ascensor garaje",
+   "exact": [
+    "peligro ascensor"
+   ]
+  },
+  "fr": {
+   "names": "dangerascenseur",
+   "terms": "danger ascenseur parking",
+   "exact": [
+    "danger ascenseur"
+   ]
+  },
+  "it": {
+   "names": "pericoloascensore",
+   "terms": "pericolo ascensore garage",
+   "exact": [
+    "pericolo ascensore"
+   ]
+  },
+  "ka": {
+   "names": "საფრთხელიფტში",
+   "exact": [
+    "საფრთხე ლიფტში"
+   ],
+   "terms": "საფრთხე ლიფტში"
+  },
+  "pl": {
+   "names": "zagrożeniewwindzie",
+   "exact": [
+    "zagrożenie w windzie"
+   ],
+   "terms": "zagrożenie windzie"
+  },
+  "ru": {
+   "names": "опасностьвлифте",
+   "exact": [
+    "опасность в лифте"
+   ]
+  },
+  "uk": {
+   "names": "небезпекавліфті",
+   "exact": [
+    "небезпека в ліфті"
+   ],
+   "terms": "небезпека ліфті"
+  }
+ },
+ "de-escalation": {
+  "de": {
+   "names": "Streit entschärfen"
+  },
+  "en": {
+   "names": "de-escalation"
+  },
+  "es": {
+   "names": "desescalar conflicto"
+  },
+  "fr": {
+   "names": "désamorcer conflit"
+  },
+  "it": {
+   "names": "evitare lite"
+  },
+  "ka": {
+   "names": "კონფლიქტის განმუხტვა"
+  },
+  "pl": {
+   "names": "załagodzić konflikt"
+  },
+  "ru": {
+   "names": "деэскалация"
+  },
+  "uk": {
+   "names": "залагодити конфлікт"
+  }
+ },
+ "doxing": {
+  "de": {
+   "names": "Adresse veröffentlicht Doxing"
+  },
+  "en": {
+   "names": "doxxing doxing"
+  },
+  "es": {
+   "names": "doxing dirección filtrada"
+  },
+  "fr": {
+   "names": "doxing adresse publiée"
+  },
+  "it": {
+   "names": "doxing indirizzo diffuso"
+  },
+  "ka": {
+   "names": "დოქსინგი"
+  },
+  "pl": {
+   "names": "doksing ujawnienie adresu"
+  },
+  "ru": {
+   "names": "доксинг деанон"
+  },
+  "uk": {
+   "names": "доксинг оприлюднили адресу"
+  }
+ },
+ "followed-driving": {
+  "de": {
+   "names": "Verfolgungsfahrt",
+   "terms": "Verfolgung beim Fahren"
+  },
+  "en": {
+   "names": "tailgating tailing"
+  },
+  "es": {
+   "names": "me siguen conduciendo"
+  },
+  "fr": {
+   "names": "poursuite",
+   "terms": "suivi en voiture"
+  },
+  "it": {
+   "names": "inseguito alla guida"
+  },
+  "ka": {
+   "names": "მანქანით მომდევენ"
+  },
+  "pl": {
+   "names": "pościg",
+   "terms": "jadą za mną"
+  },
+  "ru": {
+   "names": "автопогоня"
+  },
+  "uk": {
+   "names": "автопереслідування",
+   "terms": "переслідують за кермом"
+  }
+ },
+ "forced-unlock": {
+  "de": {
+   "names": "Entsperren erzwungen"
+  },
+  "en": {
+   "names": "forced unlock"
+  },
+  "es": {
+   "names": "desbloqueo forzado"
+  },
+  "fr": {
+   "names": "déverrouillage forcé"
+  },
+  "it": {
+   "names": "sblocco forzato"
+  },
+  "ka": {
+   "names": "იძულებითი განბლოკვა"
+  },
+  "pl": {
+   "names": "wymuszone odblokowanie"
+  },
+  "ru": {
+   "names": "вымогают пароль"
+  },
+  "uk": {
+   "names": "змушують розблокувати"
+  }
+ },
+ "kidnap-travel": {
+  "de": {
+   "names": "Entführungsrisiko Reise"
+  },
+  "en": {
+   "names": "abduction prevention abroad"
+  },
+  "es": {
+   "names": "secuestro viaje"
+  },
+  "fr": {
+   "names": "enlèvement voyage"
+  },
+  "it": {
+   "names": "rapimento viaggio"
+  },
+  "ka": {
+   "names": "გატაცება მოგზაურობისას"
+  },
+  "pl": {
+   "names": "porwanie w podróży"
+  },
+  "ru": {
+   "names": "похищение за рубежом"
+  },
+  "uk": {
+   "names": "викрадення в подорожі"
+  }
+ },
+ "public-harassment": {
+  "de": {
+   "names": "Belästigung"
+  },
+  "en": {
+   "names": "harassment groping"
+  },
+  "es": {
+   "names": "acoso callejero"
+  },
+  "fr": {
+   "names": "harcèlement",
+   "terms": "harcèlement de rue"
+  },
+  "it": {
+   "names": "molestie",
+   "terms": "molestie in strada"
+  },
+  "ka": {
+   "names": "შევიწროება",
+   "terms": "შევიწროება ქუჩაში"
+  },
+  "pl": {
+   "names": "molestowanie",
+   "terms": "molestowanie w autobusie"
+  },
+  "ru": {
+   "names": "домогательства пристают"
+  },
+  "uk": {
+   "names": "домагання",
+   "terms": "домагання у транспорті"
+  }
+ },
+ "safety-tools": {
+  "de": {
+   "names": "Taschenalarm"
+  },
+  "en": {
+   "names": "personal alarm"
+  },
+  "es": {
+   "names": "alarma personal"
+  },
+  "fr": {
+   "names": "alarme personnelle"
+  },
+  "it": {
+   "names": "allarme personale"
+  },
+  "ka": {
+   "names": "პირადი სიგნალიზაცია"
+  },
+  "pl": {
+   "names": "alarm osobisty"
+  },
+  "ru": {
+   "names": "личная сирена"
+  },
+  "uk": {
+   "names": "персональна сирена"
+  }
+ },
+ "sexual-coercion": {
+  "de": {
+   "names": "sexueller Zwang"
+  },
+  "en": {
+   "names": "coercion coerced"
+  },
+  "es": {
+   "names": "coacción sexual"
+  },
+  "fr": {
+   "names": "contrainte sexuelle"
+  },
+  "it": {
+   "names": "coercizione sessuale"
+  },
+  "ka": {
+   "names": "სექსუალური იძულება"
+  },
+  "pl": {
+   "names": "przymus seksualny"
+  },
+  "ru": {
+   "names": "сексуальное принуждение"
+  },
+  "uk": {
+   "names": "сексуальний примус"
+  }
+ },
+ "silent-help": {
+  "de": {
+   "names": "stiller Notruf"
+  },
+  "en": {
+   "names": "silent SOS"
+  },
+  "es": {
+   "names": "llamar sin hablar"
+  },
+  "fr": {
+   "names": "appel silencieux"
+  },
+  "it": {
+   "names": "chiamata silenziosa"
+  },
+  "ka": {
+   "names": "ჩუმი გამოძახება"
+  },
+  "pl": {
+   "names": "cichewezwanie",
+   "exact": [
+    "ciche wezwanie pomocy"
+   ],
+   "terms": "ciche wezwanie pomocy"
+  },
+  "ru": {
+   "names": "беззвучныйвызов",
+   "exact": [
+    "беззвучный вызов"
+   ]
+  },
+  "uk": {
+   "names": "не можу говорити"
+  }
+ },
+ "stalking": {
+  "de": {
+   "names": "Stalking Nachstellung"
+  },
+  "en": {
+   "names": "stalking stalker"
+  },
+  "es": {
+   "names": "acecho reiterado"
+  },
+  "fr": {
+   "names": "harcèlementrépété",
+   "exact": [
+    "harcèlement répété"
+   ],
+   "terms": "harcèlement répété"
+  },
+  "it": {
+   "names": "atti persecutori"
+  },
+  "ka": {
+   "names": "ადევნება"
+  },
+  "pl": {
+   "names": "uporczywe nękanie"
+  },
+  "ru": {
+   "names": "сталкинг сталкер"
+  },
+  "uk": {
+   "names": "сталкінг"
+  }
+ },
+ "stolen-phone": {
+  "de": {
+   "names": "Handy gestohlen"
+  },
+  "en": {
+   "names": "stolen phone"
+  },
+  "es": {
+   "names": "móvil robado"
+  },
+  "fr": {
+   "names": "téléphone volé"
+  },
+  "it": {
+   "names": "telefono rubato"
+  },
+  "ka": {
+   "names": "მოპარული ტელეფონი"
+  },
+  "pl": {
+   "names": "skradziony telefon"
+  },
+  "ru": {
+   "names": "кража телефона"
+  },
+  "uk": {
+   "names": "вкрали телефон"
+  }
+ },
+ "threat-now": {
+  "de": {
+   "names": "Bedrohung"
+  },
+  "en": {
+   "names": "threatening threatened"
+  },
+  "es": {
+   "names": "amenaza directa"
+  },
+  "fr": {
+   "names": "menace directe"
+  },
+  "it": {
+   "names": "minaccia diretta"
+  },
+  "ka": {
+   "names": "მემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą mi"
+  },
+  "ru": {
+   "names": "угрожают угроза"
+  },
+  "uk": {
+   "names": "залякування погрози"
+  }
+ },
+ "threats-family": {
+  "de": {
+   "names": "Familie bedroht"
+  },
+  "en": {
+   "names": "blackmail intimidation"
+  },
+  "es": {
+   "names": "amenazan familia"
+  },
+  "fr": {
+   "names": "menaces famille"
+  },
+  "it": {
+   "names": "minacce familiari"
+  },
+  "ka": {
+   "names": "ოჯახს ემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą rodzinie"
+  },
+  "ru": {
+   "names": "шантаж расправа"
+  },
+  "uk": {
+   "names": "погрожують родині"
+  }
+ },
+ "unsafe-ride": {
+  "de": {
+   "names": "Taxifahrer bedroht"
+  },
+  "en": {
+   "names": "rideshare taxi"
+  },
+  "es": {
+   "names": "taxi peligroso"
+  },
+  "fr": {
+   "names": "taxi dangereux"
+  },
+  "it": {
+   "names": "taxi pericoloso"
+  },
+  "ka": {
+   "names": "საფრთხე ტაქსიში"
+  },
+  "pl": {
+   "names": "niebezpieczna taksówka"
+  },
+  "ru": {
+   "names": "опасное такси"
+  },
+  "uk": {
+   "names": "небезпека в таксі"
+  }
+ },
+ "weapon-threat": {
+  "de": {
+   "names": "Waffenbedrohung"
+  },
+  "en": {
+   "names": "weapon gunpoint"
+  },
+  "es": {
+   "names": "amenaza armada"
+  },
+  "fr": {
+   "names": "menace armée"
+  },
+  "it": {
+   "names": "minaccia armata"
+  },
+  "ka": {
+   "names": "იარაღით მუქარა"
+  },
+  "pl": {
+   "names": "groźba bronią"
+  },
+  "ru": {
+   "names": "угрожают оружием"
+  },
+  "uk": {
+   "names": "погроза зброєю"
+  }
+ },
+ "witness-attack": {
+  "de": {
+   "names": "Angriff beobachtet"
+  },
+  "en": {
+   "names": "bystander witness"
+  },
+  "es": {
+   "names": "presencio agresión"
+  },
+  "fr": {
+   "names": "témoin agression"
+  },
+  "it": {
+   "names": "testimone aggressione"
+  },
+  "ka": {
+   "names": "თავდასხმის მოწმე"
+  },
+  "pl": {
+   "names": "świadek napaści"
+  },
+  "ru": {
+   "names": "свидетель очевидец"
+  },
+  "uk": {
+   "names": "свідок нападу"
   }
  }
 }
