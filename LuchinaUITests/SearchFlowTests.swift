@@ -58,6 +58,41 @@ final class SearchFlowTests: XCTestCase {
         capture("changed query")
     }
 
+    /// The first letter built the index and stopped the screen. A Return key during this time left the keyboard open above the guide.
+    func testAGuideFromTheSearchClosesTheKeyboard() {
+        continueAfterFailure = false
+        for (locale, query, id) in [("ru-GE", "экстренный", "emergency-call"), ("en-GE", "kidnap", "kidnap-prevention")] {
+            // The isolated store turns off the animations, and then the keyboard always closes.
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides"]
+            app.launch()
+            app.openTab(4)
+            let field = app.searchFields.firstMatch, card = any("guide.\(id)")
+            tap(field)
+            field.typeText(query + "\n")
+            XCTAssertTrue(app.reach(card))
+            card.tap()
+            XCTAssertTrue(app.buttons["guide.next"].appears())
+            XCTAssertTrue(app.keyboards.firstMatch.disappears(timeout: 4), locale)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(card.appears())
+            XCTAssertEqual(field.value as? String, query)
+        }
+    }
+
+    /// The title and the scope filled the first screen.
+    func testTheLargestTextShowsTheFirstStepWithoutAScroll() {
+        for (locale, query) in [("ru-GE", "пожар"), ("en-GE", "fire")] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            search(query)
+            tap(any("guide.home-fire"))
+            let instruction = app.staticTexts["guide.instruction"].firstMatch, next = app.buttons["guide.next"]
+            XCTAssertTrue(instruction.appears() && next.appears())
+            XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
+            capture("largest text \(locale)")
+        }
+    }
+
     func testFindsPublicSourcesWithALockedPlan() throws {
         let server = try PackageServer()
         defer { server.stop() }
