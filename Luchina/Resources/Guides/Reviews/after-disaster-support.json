@@ -80,6 +80,19 @@
       "date": "2026-12-29",
       "content": "c08edc8c79447c67",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c08edc8c79447c67",
+      "findings": [
+        {
+          "text": "Scope says the immediate danger has passed, but step 1 tells the user to check for danger and call emergency services if a life is at risk, which conflicts with that scope.",
+          "resolution": "The scope refers to the original hazard. WHO Psychological first aid, section 3.3, Look, explains that conditions can change rapidly. A new hazard or a medical emergency can occur after the event. Check again before approaching."
+        }
+      ]
     }
   ],
   "decision": null

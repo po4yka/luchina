@@ -106,6 +106,23 @@
       "date": "2026-12-29",
       "content": "326a428d00e23487",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "326a428d00e23487",
+      "findings": [
+        {
+          "text": "Step 3 adds \"Do not assume panic\" (EN) and its RU equivalent, which is not stated in the cited chest pain or shortness of breath passages.",
+          "resolution": "NHS Panic disorder warns that other conditions can cause the same symptoms just before When to get help. That section explains how a doctor checks for other causes. Step 3 cites it in addition to the two symptom pages."
+        },
+        {
+          "text": "Step 4 advises consulting a doctor about \"new, different or unexplained symptoms\", a general claim not found in the cited chest pain or panic disorder passages.",
+          "resolution": "NHS Panic disorder, When to get help, recommends assessment and describes how to exclude other causes. The instruction applies this precaution to symptoms outside a familiar attack. The preceding steps identify urgent cases."
+        }
+      ]
     }
   ],
   "decision": null
