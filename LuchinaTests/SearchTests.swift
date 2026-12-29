@@ -46,7 +46,8 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
             let scope = try #require(guide.scope)
             #expect(guide.instruction(at: 0) == guide.steps[0].text + " " + scope)
             for index in guide.steps.indices {
-                let speech = guide.instruction(at: index)
+                let speech = OpenGuide(guide: guide, step: index).spoken
+                #expect(speech == guide.instruction(at: index))
                 #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
             }
             #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
