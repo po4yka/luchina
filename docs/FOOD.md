@@ -28,5 +28,5 @@ Use the sources in each [guide file](../Luchina/Resources/Guides) to check the s
 
 - Run `python3 scripts/verify-guides.py`, `python3 scripts/verify-regions.py` and `python3 -B -m unittest discover -s scripts/tests`.
 - Run `FoodGuideTests`, `GuideTopicsTests`, `GuideSearchTests` and `AnswerFinderTests`. Test the full catalog, unavailable guides and a withdrawal. Test Georgia and Worldwide separately.
-- Run `SearchFlowTests/testFoodSearchAndRelatedEmergencyGuide` on a simulator. Check the first instruction at the largest text size, the related guide and Back. Use Debug with `-showHiddenGuides` only for inspection.
+- Run `SearchFlowTests/testFoodSearchAndRelatedEmergencyGuide` on a simulator. Check the first instruction at the largest text size, the related guide and Back.
 - Recheck the review record whenever the content code changes. A successful test or a model check cannot set the owner decision.
