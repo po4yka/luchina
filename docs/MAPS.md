@@ -127,7 +127,7 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Cyprus | 8 | 3.1 GB | 2,356 | 35 MB | 12 minutes |
 | France | 116 | 53 GB | 70,307 | 1.6 GB | 3 hours 6 minutes |
 
-These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The colors of two adjacent mosaics can be different, because the script does not balance them. The difference is visible as a line on the sea, and on the land of Cyprus.
+These are the results of the third quarter of 2026 on one Mac. Less than 0.1% of the pixels of each archive have no data. The corrected archives (version 2) have no visible line on land. A weak straight line stays on the sea of France near Saint-Tropez.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
