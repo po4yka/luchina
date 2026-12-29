@@ -1,5 +1,5 @@
 {
-  "content": "10edc03497485302",
+  "content": "b97414baee3a23e0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 8, both, 1 medium: No warning or action when nobody knows the reader is missing.",
-          "resolution": null
+          "resolution": "Corrected. Step 8 now says that a search may not start when nobody knows about the trip, and to keep trying to call or text and to give signals. AdventureSmart says that if no one knows a person is missing, no one will look."
         }
       ]
     },
@@ -173,6 +173,47 @@
         {
           "text": "Step 7, both, 1 low: Saving the phone battery is not stated in the passages; they only say to charge it before the trip and to carry spare batteries.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62e17d092e74eac0",
+      "findings": [
+        {
+          "text": "Step 2, medium: Casualty name and sex and the kind of incident are missing, ages of all are asked, and the Russian words for the last known place are unclear.",
+          "resolution": "Corrected. Step 2 now asks for the last place where you knew your position, in both languages. The other details are asked by the call handler."
+        },
+        {
+          "text": "Step 2, medium: There is no order of actions for no signal with an injured person, and \"stay together\" does not fit that case.",
+          "resolution": "No change. This card is about being lost. Sending people away from an injured or lost group adds risk, and first aid is on other cards."
+        },
+        {
+          "text": "Step 3, medium: Finding your position comes after the call, and \"if you are not sure of the way\" can read as permission to walk on.",
+          "resolution": "No change. Step 2 says to stay in place after the call until the rescuers contact you. Step 3 helps also when there is no signal."
+        },
+        {
+          "text": "Step 5, high: Protection from wind and insulation from cold ground are missing.",
+          "resolution": "Corrected. Step 5 now says to stay out of the wind and not to sit or lie directly on cold ground. AdventureSmart calls insulation from the ground most important."
+        },
+        {
+          "text": "Step 6, medium: Visibility from the air, a mirror and signal patterns are missing.",
+          "resolution": "No change. Step 6 names the card \"Signal for help\" for the details."
+        },
+        {
+          "text": "Step 7, low: The cited passages do not mention saving the phone battery.",
+          "resolution": "No change. It is a cautious action with no risk, and the card \"Signal for help\" also says to save the battery."
+        },
+        {
+          "text": "Step 8, high: \"Keep calling or texting\" names no receiver, suggests that all emergency numbers accept texts, and can drain the battery.",
+          "resolution": "No change. Step 8 is for a person nobody is looking for, so trying to reach anyone is needed. The card \"Signal for help\", named in step 6, says that text to the emergency number does not work everywhere and may need registration."
+        },
+        {
+          "text": "Step 8, low: The trip plan omits start and end points, car, group, contacts and equipment.",
+          "resolution": "No change. Route and return time are the main points that start and guide a search."
         }
       ]
     }

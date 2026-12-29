@@ -13,7 +13,7 @@ SKIN, CLOTH = 1024, 1024
 # Open skin is darker than white, so that nails can be paler than it. SceneBody.openSkin in the app has the same values.
 OPEN = np.array([0.97, 0.90, 0.86])
 # The tints of the app for skin and hair. Brows and the short crop use their ratio, so they keep the color of the hair.
-TINTS = {"skin": 0xF4C9B0, "helperSkin": 0xEDBD9F, "grayHair": 0xA4A2A0, "chestnut": 0x7A5238, "darkHair": 0x4A352B}
+TINTS = {"skin": 0xF4C9B0, "helperSkin": 0xE6B08D, "grayHair": 0xA4A2A0, "chestnut": 0x7A5238, "darkHair": 0x4A352B}
 ANGLES = [0, 25, 45, 60, 75, 100, 130, 180]
 # `edge` is the hairline in meters above the eyes for the angles in ANGLES, from the face to the nape. `crop` is the lower end of
 # the short hair that is painted on the skin below it. `cap` is the thickness of the hair and `lock` the height of each lock.

@@ -55,20 +55,20 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 | Tools and guide | Local status | Align the entry with a slot on one phone. Seat it before the lock closes. Keep it on that phone. |
 | Tools and guide | SMS draft | Underline the text in sequence before attaching the recipient. The envelope stays in its tray. |
 | Tools and guide | Waiting for a reply | Keep the recipient's screen empty if delivery is unknown. In the second example, form the reply on that screen before it returns. |
-| Debug | Packing a backpack | Fold the front down to show the compartments. Retract the antenna before lowering the radio. Close the front after packing. |
-| Debug | Apartment | Fold the roof back and lower the front walls. Swing the door about its hinges to show the clearance. |
-| Debug | Water filter | Follow the drops through the cutaway to the bowl. A ripple starts at contact. The model cannot establish water safety. |
-| Debug | Hand | Follow the knuckles as the palm cups. The little finger starts to curl first. The thumb moves across the fingers last. |
-| Debug | Body movement | Compare the hip, knee and ankle from the side. The hips move back as the arms move forward. Keep both soles on the platform. |
-| Debug | Passing a case | Follow each wrist to its handle. Both people hold the case as it settles. Release the first grip only after the second grip closes. |
+| Tools | Packing a backpack | Fold the front down to show the compartments. Retract the antenna before lowering the radio. Close the front after packing. |
+| Tools | Apartment | Fold the roof back and lower the front walls. Swing the door about its hinges to show the clearance. |
+| Tools | Water filter | Follow the drops through the cutaway to the bowl. A ripple starts at contact. The model cannot establish water safety. |
+| Tools | Hand | Follow the knuckles as the palm cups. The little finger starts to curl first. The thumb moves across the fingers last. |
+| Tools | Body movement | Compare the hip, knee and ankle from the side. The hips move back as the arms move forward. Keep both soles on the platform. |
+| Tools | Passing a case | Follow each wrist to its handle. Both people hold the case as it settles. Release the first grip only after the second grip closes. |
 
 The player puts the model first. Under it are the caption of the current step, the slider with one dot for each still pose, and buttons for previous step, play, next step and slower playback. At accessibility text sizes the controls come before the caption. The description follows. One Liquid Glass menu floats over the model and holds each camera action: the viewpoints, zoom, highlight and reset. Controls in the scrolling content do not use glass. With Reduce Motion, the list of still poses replaces the slider and the buttons.
 
 All scenes use one soft studio: a picture of a bright room, a warm main light, a fill light and a cool point light behind. The shadow map is wider than the scene, so each shadow has a soft edge. A faint patch on the floor keeps a mat or a board from floating. Increase Contrast removes the patch.
 
-Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
+Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six examples **Objects and people**. The human movements illustrate joint motion and contact. They give no medical instructions.
 
-In Debug with `-showHiddenGuides`, group the [first 145 studies](docs/guide-scenes/people/README.md) into 29 hand studies, 55 body movements, 31 interactions, 18 first aid studies and 12 other movement studies. Show the review notice before the model. State that the first aid studies have no medical review and that playback cannot show the required speed or force. Keep studies out of the guide player. Match the study to the exact bundled guide and remove it if the guide changes or is withdrawn.
+Group the [first 145 studies](docs/guide-scenes/people/README.md) into 29 hand studies, 55 body movements, 31 interactions, 18 first aid studies and 12 other movement studies. Show the review notice before the model. State that the first aid studies have no medical review and that playback cannot show the required speed or force. Keep studies out of the guide player. Match the study to the exact bundled guide and remove it if the guide changes or is withdrawn.
 
 The [Safety examples](docs/guide-scenes/README.md) section adds 15 studies. Use a section view to expose contact inside an object. Keep a fixed reference in view when a route changes or water rises. Mark only the part of the path that the person has travelled. Compare conditions at the same point in the movement. Use fictional shapes for private details. Leave the decision to the reader when a model cannot verify an identity, a diagnosis or a safe outcome.
 

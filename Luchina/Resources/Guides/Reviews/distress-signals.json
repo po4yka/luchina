@@ -1,5 +1,5 @@
 {
-  "content": "3d0bf96437f3d6e6",
+  "content": "547a87eb7f424768",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,7 +14,7 @@
         },
         {
           "text": "Step 1, both, 1 high: No check for immediate danger although later steps say to stay.",
-          "resolution": null
+          "resolution": "Corrected. Step 1 now starts with a check for immediate danger and tells the reader to move to a safer place, as Mountaineering Scotland advises. Step 7 applies only after the rescuers know the position."
         },
         {
           "text": "Step 1, both, 1 medium: No first aid before communication.",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 2, both, 2 high, 1 low: Text to the emergency number is not available everywhere and the British service needs registration.",
-          "resolution": null
+          "resolution": "Corrected. Step 2 now says that not every country has emergency text messages, that some need registration before use, and that the reader must keep trying to call until a reply comes. The registration source is the British service."
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: The British message format, weak against no signal and the Russian wording.",
@@ -54,7 +54,7 @@
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: The sources give different signal patterns and intervals.",
-          "resolution": null
+          "resolution": "No change. Six signals in a minute with a minute pause is the signal that the British mountain rescue sources give. Some North American sources use groups of three; rescuers will also notice six repeated signals. One pattern is easier to follow than two."
         },
         {
           "text": "Step 4, both, 1 medium, 2 low: Use only when other contact fails, the word 'torch' and short Russian.",
@@ -144,7 +144,7 @@
       "findings": [
         {
           "text": "Step 2, both, 1 medium: The text-message advice comes from the UK service only. The card implies it works everywhere and needs registration only 'in some countries', and it does not say that the text may not arrive at all, so a reader may think help has been alerted and stop trying.",
-          "resolution": null
+          "resolution": "Corrected. Step 2 now says that not every country has emergency text messages, that some need registration before use, and that the reader must keep trying to call until a reply comes. The registration source is the British service."
         },
         {
           "text": "Step 1, both, 1 medium: When there is no signal, the advice to consider moving to another place to phone (such as higher ground) is missing.",
@@ -173,6 +173,51 @@
         {
           "text": "Card, both, 1 low: Keeping warm, dry and sheltered while waiting is not mentioned; help may take several hours.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "547a87eb7f424768",
+      "findings": [
+        {
+          "text": "Step 1, high: No check of airway, breathing and bleeding of the injured person before the call.",
+          "resolution": "No change. This card is about calling and signalling. The emergency operator asks about the injured, and first aid is in the first aid cards."
+        },
+        {
+          "text": "Step 1, medium: For Great Britain police and mountain rescue are not named; some details are not listed; the order of call and preparation is unclear.",
+          "resolution": "No change. The card serves many countries; step 1 ends with the call after a short preparation, and the operator asks for more details."
+        },
+        {
+          "text": "Step 1, medium: Use of another network has no condition; no advice to wait up to 60 seconds.",
+          "resolution": "No change. Step 1 says the phone can use another network, which does not promise it, and step 2 says to keep trying to call."
+        },
+        {
+          "text": "Step 2, high: The order says to send a text before the limits of the service.",
+          "resolution": "No change. The limits are in the same step, and step 2 says not to count on the text until there is a reply and to keep calling."
+        },
+        {
+          "text": "Step 2, medium: For Great Britain the text must name police; waiting for a reply is not confirmed.",
+          "resolution": "No change. To keep calling until a reply comes is the careful choice; the service details differ by country."
+        },
+        {
+          "text": "Step 3, low: Beacon registration is not mentioned.",
+          "resolution": "No change. Registration is preparation before a trip and must not delay a signal when a life is in danger."
+        },
+        {
+          "text": "Step 4, medium: The six-signal pattern has no region; a Canadian source uses three.",
+          "resolution": "No change. The card keeps one pattern, that of Mountain Rescue England and Wales; a repeated signal is noticed in other regions too."
+        },
+        {
+          "text": "Step 6, low: Three metres is a minimum for the whole sign, not for each letter; no contrast or mirror pattern.",
+          "resolution": "No change. Larger letters are easier to see and add no danger. Earlier checks decided to keep this size."
+        },
+        {
+          "text": "Step 7, medium: Stay where you are comes after the advice to go to an open place.",
+          "resolution": "No change. Step 7 keeps the Mountain Rescue rule with its condition; earlier checks decided the same."
         }
       ]
     }

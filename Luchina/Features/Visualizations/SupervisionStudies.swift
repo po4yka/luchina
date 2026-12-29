@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -142,4 +141,3 @@ private extension SceneDrawing {
         box(center + frame.act([0, 0, 0.018]), [0.132, 0.244, 0.009], .sky, radius: 0.004, rotation: frame)
     }
 }
-#endif

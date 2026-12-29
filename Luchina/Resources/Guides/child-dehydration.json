@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.child",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "dv": {
       "title": "Diarrhoea and vomiting",
@@ -78,6 +78,24 @@
       "unit": "day",
       "source": "dv",
       "quote": "vomiting for more than 2 days"
+    },
+    "water": {
+      "amount": 1,
+      "unit": "litre",
+      "source": "whoors",
+      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
+    },
+    "sugar": {
+      "amount": 6,
+      "unit": "teaspoon",
+      "source": "whoors",
+      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
+    },
+    "salt": {
+      "amount": 0.5,
+      "unit": "teaspoon",
+      "source": "whoors",
+      "quote": "half a teaspoon of salt"
     }
   },
   "title": {
@@ -127,8 +145,8 @@
     },
     {
       "text": {
-        "en": "Cholera is possible with a lot of watery diarrhoea, sometimes like rice water, or if there is cholera where you are. Give oral rehydration solution at once to replace the lost fluid, even if it comes back, and go to a health centre fast. Call the emergency number for drowsiness, confusion, weakness too great to sit up without help, or if the child cannot drink enough because of vomiting. With possible cholera, call also for severe diarrhoea, muscle cramps or dizziness.",
-        "ru": "Возможна холера, если обильный водянистый понос, иногда как рисовый отвар, или вокруг есть холера. Сразу давайте раствор для регидратации взамен потерянной жидкости, даже если он выходит обратно, и срочно везите ребёнка в медучреждение. Звоните в экстренную службу, если ребёнок сонный, сознание спутано, он не может от слабости сидеть сам или из-за рвоты пить достаточно. При возможной холере звоните и при сильном поносе, судорогах мышц, головокружении."
+        "en": "Cholera is possible with a lot of watery diarrhoea, sometimes like rice water, or if there is cholera where you are. If the child is awake and can drink, give oral rehydration solution at once to replace the lost fluid, even if it comes back, and go to a health centre fast. Call the emergency number for drowsiness, confusion, weakness too great to sit up without help, or if the child cannot drink enough because of vomiting. With possible cholera, call also for severe diarrhoea, muscle cramps or dizziness.",
+        "ru": "Возможна холера, если обильный водянистый понос, иногда как рисовый отвар, или вокруг есть холера. Если ребёнок в сознании и может пить, сразу давайте раствор для регидратации взамен потерянной жидкости, даже если он выходит обратно, и срочно везите ребёнка в медучреждение. Звоните в экстренную службу, если ребёнок сонный, сознание спутано, он не может от слабости сидеть сам или из-за рвоты пить достаточно. При возможной холере звоните и при сильном поносе, судорогах мышц, головокружении."
       },
       "support": [
         {
@@ -207,8 +225,8 @@
     },
     {
       "text": {
-        "en": "Water alone does not replace lost salts. Mix rehydration powder suitable for the child’s age with safe water as the packet says and give small sips. If you can, ask a pharmacist. Without the powder, continue feeds and water as above, and get medical help fast.",
-        "ru": "Одна вода не возвращает соли. Порошок для регидратации, подходящий по возрасту, разведите безопасной водой по инструкции и давайте маленькими глотками. Если можно, спросите фармацевта. Без порошка продолжайте кормить и поить, как выше, и скорее обратитесь за медицинской помощью."
+        "en": "Water alone does not replace lost salts. Mix rehydration powder suitable for the child’s age with safe water as the packet says and give small sips. If you can, ask a pharmacist. Without the powder, continue feeds and water as above, and get medical help fast. With possible cholera and no powder, also mix {water} litre of safe water, {sugar} level teaspoons of sugar and only {salt} of a level teaspoon (half a teaspoon) of salt, and give small sips. Never add more salt.",
+        "ru": "Одна вода не возвращает соли. Порошок для регидратации, подходящий по возрасту, разведите безопасной водой по инструкции и давайте маленькими глотками. Если можно, спросите фармацевта. Без порошка продолжайте кормить и поить, как выше, и скорее обратитесь за медицинской помощью. Если возможна холера, а порошка нет, смешайте ещё {water} литр безопасной воды, {sugar} чайных ложек сахара без горки и только {salt} чайной ложки соли без горки (половину чайной ложки) и давайте маленькими глотками. Больше соли не кладите."
       },
       "support": [
         {

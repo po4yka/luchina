@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -894,4 +893,3 @@ extension SceneDrawing {
         exclusion([-0.166, 0.693, 0.377], scale: 0.136 + 0.173 * blocked)
     }
 }
-#endif

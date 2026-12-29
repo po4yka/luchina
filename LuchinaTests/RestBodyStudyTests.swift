@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -115,4 +114,3 @@ import Testing
         #expect(try level(1, true) > level(1, false))
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -384,4 +383,3 @@ private extension SceneProfile {
         [0, 0.13], [0.035, 0.48], [0.14, 0.831], [0.316, 1], [0.479, 0.909], [0.8, 0.414], [1, 0.058],
     ])
 }
-#endif

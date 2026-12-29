@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 
 /// The poses of the adult CPR guide. The patient lies along X with the head at negative X. The helper kneels at negative Z.
@@ -713,8 +712,3 @@ enum CPRStories {
         return story
     }()
 }
-#else
-extension VisualScene {
-    var story: SceneStory? { nil }
-}
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -169,4 +168,3 @@ import Testing
         #expect(position.count == 1 && position == centers(.waterOffer, 1, .blue, jug))
     }
 }
-#endif

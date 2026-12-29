@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import RealityKit
 import simd
@@ -348,4 +347,3 @@ import Testing
         }
     }
 }
-#endif

@@ -120,39 +120,12 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     #expect(ShelterView.duration(50 * hour, app) == "50 hours")
 }
 
-@Test @MainActor func `the shelter card stays hidden until the review is complete`() throws {
+/// The app always shows the card, so an open finding or an unreviewed text must stop the change here.
+@Test @MainActor func `the shelter card has a complete review of the current text`() throws {
     let review = try #require(ShelterReview.bundled)
-    #expect(review.content == ShelterGuide.digest, "The card changed. Repeat the review, clear the approval and record \(ShelterGuide.digest)")
-    #expect(Tool.shelter.isAvailable() == review.isApproved)
-
-    let entry = { (vendor: GuideReview.Vendor, content: String?) in
-        ShelterReview.Entry(vendor: vendor, model: "Model", date: "2026-12-27", findings: "None", content: content)
-    }
-    let make = { (content: String, reviews: [ShelterReview.Entry], open: String?, approved: String?) in
-        ShelterReview(content: content, checked: review.checked, reviews: reviews, open: open, ownerApproved: approved).isApproved
-    }
-    let current = ShelterGuide.digest
-    let both = [entry(.anthropic, current), entry(.openAI, current)]
-    #expect(make(current, both, nil, "2026-12-27"))
-    #expect(!make(current, both, nil, nil), "The owner did not decide")
-    #expect(!make(current, both, nil, ""), "An empty decision is not a date")
-    #expect(!make(current, both, "A finding", "2026-12-27"), "A finding is open")
-    #expect(!make("old", both, nil, "2026-12-27"), "The content changed after the approval")
-    #expect(!make(current, [entry(.anthropic, current), entry(.anthropic, current)], nil, "2026-12-27"), "Only one vendor")
-    for draft in [nil, "old"] {
-        #expect(!make(current, [entry(.anthropic, current), entry(.openAI, draft)], nil, "2026-12-27"), "A review of a draft does not count")
-    }
-}
-
-@Test func `two spellings of one vendor do not approve the shelter card`() throws {
-    func review(_ vendors: String...) throws -> ShelterReview {
-        let entries = vendors.map { ["vendor": $0, "model": "Model", "date": "2026-12-27", "findings": "None", "content": ShelterGuide.digest] }
-        let record: [String: Any] = ["content": ShelterGuide.digest, "checked": "2026-12-27", "reviews": entries, "ownerApproved": "2026-12-27"]
-        return try JSONDecoder().decode(ShelterReview.self, from: JSONSerialization.data(withJSONObject: record))
-    }
-    #expect(try review("Anthropic", "OpenAI").isApproved)
-    #expect(try !review("OpenAI", "OpenAI").isApproved)
-    #expect(throws: DecodingError.self) { try review("OpenAI", "Open AI") }
+    #expect(review.content == ShelterGuide.digest, "The card changed. Repeat the review and record \(ShelterGuide.digest)")
+    #expect(review.open == nil)
+    #expect(Tool.shelter.isAvailable())
 }
 
 @Test func `the review digest covers the interface text in each language`() throws {

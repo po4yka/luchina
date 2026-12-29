@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -114,4 +113,3 @@ import Testing
         #expect(simd_distance(last, [1.08, 1.764, 0.14]) < tolerance)
     }
 }
-#endif

@@ -24,7 +24,6 @@ struct SceneViewpoint: Equatable {
         case .body: (1.02, 0.16)
         case .pair: (0.31, 0.28)
         case .filter: (0.24, 0.19)
-        #if DEBUG
         case .alarmPress: (0.76, 0.34)
         case .pipeTap: (0.42, 0.36)
         case .canOpener: (0.27, 0.96)
@@ -446,7 +445,6 @@ struct SceneViewpoint: Equatable {
         case .supportRemains: (-0.23, 0.59)
         case .imageFingerprint: (0.16, 0.9)
         case .otherDevice: (-0.24, 0.68)
-        #endif
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }
