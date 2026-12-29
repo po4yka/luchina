@@ -153,7 +153,8 @@ import UIKit
         #if DEBUG
         let all: [VisualScene] = [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
                             .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer,
-                            .adultResponse, .adultHeel, .adultRecoil,
+                            .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
+                            .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
                             .recoveryArm, .recoveryCheek, .recoveryRoll,
                             .childResponse, .childAirway, .childPalm, .childPads,
                             .infantSupport, .infantBack, .infantTurn, .infantHold,
@@ -263,7 +264,7 @@ import UIKit
                             .lateSymptoms,
                             .listeningPause, .offerChoices, .supportRemains,
                             .imageFingerprint, .otherDevice]
-        #expect(all.filter(\.firstAidStudy).count == 149)
+        #expect(all.filter(\.firstAidStudy).count == 158)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
@@ -307,7 +308,9 @@ import UIKit
         }
         #expect(studies == current)
         let restored: [(String, [(VisualScene, Int)])] = [
-            ("cpr-adult", [(.adultResponse, 1), (.adultHeel, 4), (.adultRecoil, 5)]),
+            ("cpr-adult", [(.adultResponse, 1), (.adultCall, 2), (.adultStart, 3), (.adultHeel, 4), (.adultRecoil, 5),
+                           (.adultBreaths, 6), (.adultBlocked, 7), (.adultDefibrillator, 8), (.adultPads, 9),
+                           (.adultClear, 10), (.adultResume, 11), (.adultUntil, 12)]),
             ("cpr-child", [(.childResponse, 1), (.childAirway, 3), (.breathingSeal, 5), (.visibleAtLip, 6),
                            (.childPalm, 7), (.ribReturn, 8), (.childPads, 12)]),
             ("recovery-position", [(.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),

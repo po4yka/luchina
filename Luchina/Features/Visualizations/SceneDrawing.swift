@@ -4,7 +4,7 @@ typealias V3 = SIMD3<Float>
 
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
-    case skin, nail, helperSkin, helperNail, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
+    case skin, nail, lips, helperSkin, helperNail, helperLips, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
 /// Each point is [height from the bottom, fraction of the outer radius].
@@ -43,6 +43,10 @@ struct SceneDrawing {
 
     private(set) var parts: [Part] = []
     private(set) var contacts: [Contact] = []
+    /// The people keep their order and look during a motion. The renderer reuses their models.
+    private(set) var people: [Figure] = []
+    /// The camera frames the whole motion if this is empty.
+    var focus: SceneFocus?
 
     struct Contact: Equatable {
         let center: V3
@@ -51,6 +55,8 @@ struct SceneDrawing {
         let strength: Float
         let yaw: Float
     }
+
+    mutating func person(_ person: ScenePerson) { people.append(Figure(person)) }
 
     /// Keep the same mesh slots in both branches of an interactive comparison.
     mutating func group(visible: Bool, draw: (inout SceneDrawing) -> Void) {
@@ -84,6 +90,13 @@ struct SceneDrawing {
             parts[index].center = turn.act(parts[index].center)
             parts[index].rotation = turn * parts[index].rotation
         }
+    }
+
+    /// Move everything in the closure from the origin to a place in the scene.
+    mutating func placed(_ turn: simd_quatf, at center: V3, draw: (inout SceneDrawing) -> Void) {
+        let start = parts.count
+        rotated(turn, draw: draw)
+        for index in start ..< parts.count { parts[index].center += center }
     }
 
     /// Place a soft footprint on a support surface. It must not affect framing or selection.

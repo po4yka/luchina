@@ -83,6 +83,8 @@ extension SceneTint {
         case .nail: 0xE9B599
         case .helperSkin: 0x7C4C33
         case .helperNail: 0xC08E74
+        case .lips: 0xBE7563
+        case .helperLips: 0x6B3A30
         case .grayHair: 0xA4A2A0
         case .bone: 0xF5E6CE
         case .fabric: 0x37658C
@@ -132,7 +134,7 @@ extension SceneTint {
         case .graphite, .ink, .slate:
             surface.metallic = 0.23
             surface.roughness = 0.46
-        case .bone, .skin, .helperSkin, .grayHair:
+        case .bone, .skin, .helperSkin, .lips, .helperLips, .grayHair:
             surface.roughness = 0.72
             surface.specular = 0.24
         case .nail, .helperNail:

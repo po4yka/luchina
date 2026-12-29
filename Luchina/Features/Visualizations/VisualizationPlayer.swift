@@ -226,8 +226,9 @@ private struct SceneSurface: View {
             let aspect = Float(proxy.size.width / max(1, proxy.size.height))
             let view = viewpoint.magnified(by: zoom)
             RealityView { content in
-                guard let session = try? SceneRenderer(scene) else {
-                    unavailable = true
+                guard let session = try? await SceneRenderer(scene) else {
+                    // A view that went away stops the load. The model itself is not at fault.
+                    unavailable = !Task.isCancelled
                     return
                 }
                 session.install(in: &content)
