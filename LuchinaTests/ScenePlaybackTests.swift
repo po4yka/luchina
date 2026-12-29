@@ -60,7 +60,7 @@ import UIKit
         let changed = GuideLibrary(files: [id: data + Data([32])], withdrawals: list)
         let replacement = try #require(changed.guides.first)
         #expect(VisualScene.guideScene(for: Guide(replacement, .english), step: 0, in: changed) == nil)
-        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
+        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(document.version)],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
         let removed = GuideLibrary(files: files, withdrawals: withdrawal, showHidden: true)
         #expect(removed.withdrawals.contains(id, document.version))
         for current in [changed, removed, GuideLibrary(files: files, withdrawals: Data())] {
@@ -261,13 +261,22 @@ import UIKit
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
             ("home-fire", [(.doorBackCheck, 3)]),
+            ("missing-child", [(.searchNoWait, 1), (.searchPriority, 2), (.searchTimes, 3), (.searchAlert, 4),
+                               (.roomSurvey, 5), (.searchThreshold, 6), (.searchCompanion, 7), (.searchFolder, 8)]),
+            ("chemical-release", [(.irritationSites, 2), (.eyewearAside, 3)]),
+            ("evacuation", [(.evacuationWear, 4), (.neighbourOffer, 6)]),
+            ("evacuation-plan", [(.routePartner, 8)]),
+            ("go-bag", [(.sealPouch, 4)]),
+            ("assisted-evacuation", [(.exitRehearsal, 1), (.keyPass, 2), (.quietCorner, 8)]),
+            ("contact-plan", [(.contactMatch, 7)]),
+            ("pets", [(.petExit, 2), (.petCarer, 3)]),
             ("water-supply", [(.separateWater, 2)]),
             ("heater-water", [(.waterCircuits, 4)]),
             ("handwashing-station", [(.washStation, 2)]),
             ("toilet-without-water", [(.linedBucket, 4), (.linerChange, 7), (.wipeAndGel, 8)]),
             ("sewage-spill", [(.cleanBoundary, 12), (.workClothes, 13)]),
             ("tap-water-notice", [(.spongeWash, 5), (.tapDecision, 6)]),
-            ("infant-feeding", [(.feedingPause, 1), (.wristDrops, 9)]),
+            ("infant-feeding", [(.feedingPause, 4), (.wristDrops, 16)]),
             ("hygiene-without-water", [(.gelCoverage, 4), (.waterproofPatch, 10)]),
         ]
         for (guide, steps) in restored {

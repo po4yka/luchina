@@ -25,16 +25,25 @@
       "published": "2025-12-24",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "ut": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "I cannot find my family",
-    "ru": "Я потерял родителей"
+    "en": "I am lost in a shop",
+    "ru": "Я потерялся в магазине"
   },
   "scope": {
-    "en": "For a child separated from the adult they came with.",
-    "ru": "Для ребёнка, который потерял из виду своего взрослого."
+    "en": "For a child apart from their adult in a shop. Elsewhere see “I lost my parents”.",
+    "ru": "Для ребёнка, который потерялся в магазине. В другом месте см. «Я потерял родителей»."
   },
   "terms": {
     "en": "lost parents child alone separated mum dad help",
@@ -43,13 +52,17 @@
   "steps": [
     {
       "text": {
-        "en": "If safe, stay here. Stay inside a safe building. Do not go looking for your family. Do not go with anyone without your caregiver’s permission.",
-        "ru": "Если здесь безопасно, оставайся на месте. Из безопасного здания не выходи. Не иди искать родных. Без разрешения родителей или того, кто за тобой присматривает, ни с кем не уходи."
+        "en": "Stay in a safe spot in the shop. If in danger, call emergency services or ask someone to call. Do not go looking for your family. Do not leave with a stranger.",
+        "ru": "Останься в безопасном месте в магазине. Если тебе грозит опасность, вызови экстренную помощь или попроси кого-нибудь позвонить. Не уходи искать родных. Не уходи с незнакомцем."
       },
       "support": [
         {
           "source": "lost",
           "passage": "Separated from a parent in a store or park"
+        },
+        {
+          "source": "ut",
+          "passage": "What to do during the call"
         }
       ]
     },

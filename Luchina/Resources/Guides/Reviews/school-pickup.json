@@ -1,5 +1,5 @@
 {
-  "content": "e2329e4adb9efe0e",
+  "content": "b0cece086e639497",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,6 +21,19 @@
       "date": "2026-12-29",
       "content": "e2329e4adb9efe0e",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "f75c9035f195b118",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Requiring staff confirmation in all cases removes the CDC alternative of waiting until the emergency is over. This could delay reunification if communications fail. Allow either condition, provided the route is safe and school instructions are followed.",
+          "resolution": "Step 1 includes both CDC alternatives and keeps the school procedure and safe route."
+        }
+      ]
     }
   ],
   "decision": null

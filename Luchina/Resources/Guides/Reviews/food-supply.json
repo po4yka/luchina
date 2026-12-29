@@ -1,5 +1,5 @@
 {
-  "content": "3b470b8fb769e044",
+  "content": "97e81c7ef540f4a3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -272,6 +272,23 @@
       "date": "2026-12-29",
       "content": "3b470b8fb769e044",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "628d3c1384360945",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): Ready-to-feed formula is listed without specifying single-serving containers. Larger opened containers may require refrigeration during an outage. Specify single-serving cans or bottles as recommended by CDC.",
+          "resolution": "Step 5 specifies single servings."
+        },
+        {
+          "text": "Step 7 (EN/RU): Annual household review is insufficient for infant formula supplies. CDC recommends checking monthly that the supply meets the growing baby's current needs for several days. Add this exception to the annual review.",
+          "resolution": "Step 7 adds the monthly check of formula needs from the CDC checklist."
+        }
+      ]
     }
   ],
   "decision": null

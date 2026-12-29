@@ -72,15 +72,6 @@
       ["terrain", "The view widens to show the stationary car and deep snow with pushing and heavy digging blocked.", "Circle the car and verify that neither the rear pushing position nor a heavy digging path becomes active."]
     ]
   },
-  "care-interrupted": {
-    "version": 1,
-    "content": "fc81577cc21698e7",
-    "steps": [
-      ["decision", "Loss of essential care", "Text first. Find emergency help before looking for a replacement carer."],
-      ["supplies", "The person and a helper check the essentials at the bedside.", "Compare what the person can reach alone and with help."],
-      ["decision", "Consent to share care instructions", "Text first. Identify the minimum information to give the new helper."]
-    ]
-  },
   "child-dehydration": {
     "version": 1,
     "content": "975c534f6b6b6743",
@@ -119,26 +110,6 @@
       ["decision", "Paracetamol restrictions", "Text first. Check weight and birth history as well as age. No dosing calculator appears."]
     ]
   },
-  "child-separated": {
-    "version": 1,
-    "content": "20009a3d47987c2d",
-    "steps": [
-      ["home", "The child stays in the safe building by a fixed landmark.", "Compare the safe waiting point with the exit."],
-      ["communication", "A worker with a name badge stays in public view.", "Identify the badge without following the person outside."],
-      ["decision", "Contact information for a helper", "Text first. Check which details let the helper contact the family."]
-    ]
-  },
-  "cup-feeding": {
-    "version": 1,
-    "content": "c49d44ee3feb0630",
-    "steps": [
-      ["decision", "Hand hygiene before feeding", "Text first. Identify the safe water requirement and the warning against pouring."],
-      ["supplies", "Milk stops below the fill limit of a disposable cup.", "Turn the cup in profile and locate the free space."],
-      ["decision", "Supported upright infant", "Text first. Find support for the head and neck before the cup moves."],
-      ["decision", "Milk touches the lower lip", "Text first. Check that the baby controls intake. A future study must show no pouring."],
-      ["supplies", "The used cup and remaining milk go to waste.", "Check that leftover milk never returns to the supply."]
-    ]
-  },
   "dehydration": {
     "version": 1,
     "content": "53c059fd6c45bc31",
@@ -152,39 +123,20 @@
       ["home", "A home cutaway links handwashing to toilet, tap and door surfaces. The kitchen view separates food for others where possible. The home timeline starts at the end of symptoms.", "Trace touched surfaces through the home, then locate the start of the symptom-free interval on the timeline."]
     ]
   },
-  "dementia-evacuation": {
-    "version": 1,
-    "content": "407c13e0030026b1",
-    "steps": [
-      ["decision", "Sudden change in behaviour", "Text first. Find the emergency call before travel planning."],
-      ["terrain", "The person and helper take the early exit together.", "Follow both figures through the transfer point."],
-      ["communication", "The helper reintroduces themself at a quieter place.", "Compare one short direction with many simultaneous signals."]
-    ]
-  },
   "evacuation": {
     "version": 1,
-    "content": "490c85024fd163e0",
+    "content": "da54aa6358d063d9",
     "steps": [
-      ["terrain", "An official order or visible threat starts the exit path. Near danger leaves belongings in place.", "Move the danger closer and compare the exit paths. Check that the near threat bypasses collection of the bag."],
-      ["terrain", "People and pets move together. A shelter that excludes pets reveals an alternative destination.", "Trace the pet and its owner from the doorway to a destination. Switch the shelter policy and check they remain together."],
+      ["decision", "A shelter order keeps the group inside. An evacuation order opens the official route.", "Switch orders. Check that packing never blocks a required exit."],
+      ["terrain", "People leave by the safe route. Pets already with them can leave too.", "Keep anyone still inside visible to rescuers. Nobody goes back into danger."],
       ["supplies", "The branch with time to spare gathers the bag, medicines, documents, phone and charger.", "Remove the time available for packing and check that the collection sequence disappears before the exit."],
-      ["body", "A figure turns as sturdy shoes, long trousers, long sleeves and a hat come into view.", "Turn the clothed figure and check coverage at the wrists, ankles and head as well as the footwear."],
-      ["home", "With time available, plugs separate. Flood risk changes the fridge branch and an official order controls the utility switches.", "Compare the fridge with the other plugs as flood risk changes. Check that the utility switches need the separate official order."],
+      ["body", "A figure in long sleeves, trousers and sturdy shoes turns in place.", "Check both shoes and the cuff. Dressing must not delay departure."],
+      ["home", "A suspected gas leak takes the person outside without touching switches or plugs.", "Inspect the exit path. No appliance or wet electrical equipment needs a touch."],
       ["pair", "If time permits, the departing person asks neighbours if they need help or a ride. Older neighbours and those with disabilities come into focus first.", "Replay the exchange from the neighbour's side. Identify who asks the question and who receives the offer first."],
-      ["home", "Windows and doors close and lock. A departure note opens to show the time and destination.", "Follow the figure past the last window and door. Check the locks, then find the departure time and destination on the note."],
+      ["communication", "An official alert changes the route or shelter on the map.", "Compare the radio and alert views. A superseded route stays closed."],
       ["terrain", "An official route passes clear of floodwater and fallen wires while a shortcut ends at a barrier.", "Trace the official road from above and identify where water, fallen wires and the shortcut prevent a crossing."],
-      ["communication", "A destination marker moves into a text draft addressed to a contact in another city.", "Follow the destination from the route into the draft and compare the recipient's city with the departure point."],
-      ["terrain", "A return route remains blocked until an official permission marker appears.", "Advance the timeline without official permission and verify that time alone never opens the return route."]
-    ]
-  },
-  "expressed-milk": {
-    "version": 1,
-    "content": "6c02d2bd0d138821",
-    "steps": [
-      ["home", "The refrigerator and freezer stay closed when power stops.", "Watch the door seals through the outage."],
-      ["supplies", "Clean hands and clean containers stay apart from used items.", "Trace the path from washing to storage."],
-      ["equipment", "An insulated cooler surrounds the milk with frozen packs.", "Remove the lid in section and inspect pack coverage."],
-      ["decision", "Milk after an outage or transport", "Text first. Separate ice crystals from fully thawed milk before selecting storage."]
+      ["communication", "A private draft goes to the selected contact outside the area. Location is optional.", "Remove the destination. Verify that the status still makes sense and no public note appears."],
+      ["terrain", "Official clearance opens the area. Damage can still block the entrance to the house.", "Check that area clearance alone does not unlock the damaged house."]
     ]
   },
   "extreme-cold": {
@@ -325,16 +277,20 @@
   },
   "infant-feeding": {
     "version": 1,
-    "content": "8da823d447e2e34a",
+    "content": "b35e6b605dd48004",
     "steps": [
+      ["decision", "Radiation exposure", "Text first. Find shelter and distinguish exposure outdoors from staying inside."],
       ["decision", "Unsafe water", "Text first. Identify contamination for which boiling cannot help."],
       ["decision", "Clean hands", "Text first. Find the fallback for hands only."],
       ["pair", "Breastfeeding during an outage", "Keep the caregiver and baby together. Identify the hand-expression alternative."],
       ["decision", "Flood exposure", "Text first. Separate affected supplies from cleanable items."],
+      ["decision", "Cleaning equipment", "Text first. Distinguish washing from extra sanitizing under a boil notice."],
       ["equipment", "Feeding equipment", "Locate the head support and the warning against pouring."],
       ["decision", "Refrigerator outage", "Text first. Check the time and temperature independently before using stored formula."],
+      ["decision", "Ready-to-feed formula", "Text first. Keep water out and check refrigeration after opening."],
       ["decision", "Formula types", "Text first. Distinguish concentrate from ready-to-feed liquid."],
       ["decision", "Safe water", "Text first. Check the local restriction and altitude before boiling."],
+      ["decision", "Check the risk group", "Text first. Identify when to use the timer and exclude special products."],
       ["decision", "Powder for high-risk babies", "Text first. Start the wait after boiling. It must not time the boil."],
       ["decision", "Other babies", "Text first. Keep the ordinary cooling path separate from high-risk preparation."],
       ["decision", "Measure and mix", "Text first. Follow water before powder and use the label quantities."],
@@ -372,26 +328,15 @@
       ["equipment", "As power returns, the settings panel moves into focus without assuming the values are unchanged.", "Replay the return of power and inspect the settings before and after. No automatic match should be shown."]
     ]
   },
-  "medicine-shortage": {
-    "version": 1,
-    "content": "2df118a34813be20",
-    "steps": [
-      ["decision", "Life at risk after interrupted treatment", "Text first. Find the emergency route before a refill request."],
-      ["communication", "A label and prescription go to the pharmacist.", "Identify the product without an on-screen dose calculation."],
-      ["decision", "Water and heat damage", "Text first. Distinguish damaged medicine from possible heat exposure."],
-      ["decision", "FDA exception after fire or unsafe water", "Text first. Check each condition for temporary use and replacement."],
-      ["decision", "Loss of refrigeration", "Text first. Find product advice and the limits of the outage exception."]
-    ]
-  },
   "missing-relative": {
     "version": 1,
-    "content": "0f0265b1babbd6a2",
+    "content": "9d561e8c4e89ee2e",
     "steps": [
-      ["communication", "A missing child or possible danger brings the emergency and police contacts forward immediately.", "Compare a missing child with possible danger to an adult. Both bring up emergency or police contacts without a delay."],
+      ["communication", "A missing child or a person at immediate risk brings emergency contacts forward.", "No search, clock or reply is required before the call."],
       ["terrain", "A search route stops at the danger boundary. A possible location marker moves to the rescuers' map.", "Trace the possible location to the rescuers' map. Check that the searching person's route stops before the danger area."],
-      ["decision", "Safe search area", "Text first. Exclude inaccessible locations and evacuated schools."],
-      ["communication", "School contact", "Wait for staff to confirm a safe collection point."],
-      ["communication", "When the location remains unknown, the police contact appears without a waiting period.", "Set the unknown location timeline to its start and find the police option before any time passes."],
+      ["communication", "A text draft appears beside the missing person's contact before the view moves to the agreed meeting point.", "Follow the addressee from the draft to the agreed meeting point without showing delivery or finding the person there."],
+      ["communication", "The family checks with the agreed contact, relatives, friends, school or workplace.", "Track the time of each inquiry separately from the last confirmed contact."],
+      ["communication", "Concern for safety opens the police contact at once.", "Remove all person details. The call remains available without a waiting period."],
       ["supplies", "A sample photo, names, familiar places and medical information move into a private folder.", "Open the sample folder and match the photo, people, habitual places and illness fields without exposing household data."],
       ["communication", "The disaster and war cases refer to the national Red Cross or Red Crescent society for a search request.", "Text first. A simulated tracing route could imply that a request reached the service or that the person was found."]
     ]
@@ -433,61 +378,14 @@
   },
   "overloaded-networks": {
     "version": 1,
-    "content": "a4ebb47899f3e32f",
+    "content": "4968d80be13a5837",
     "steps": [
       ["communication", "The call path is reserved for danger. The family contact view switches to a message draft when there is no danger.", "Compare the danger and routine contact branches. Check that the example places no call and shows no call queue."],
-      ["communication", "A family text draft comes forward as the call control recedes. Delivery stays unknown.", "Trace the family contact to the message draft instead of the voice channel and verify that no receipt appears."],
-      ["communication", "Safety status, current location and destination fit into a short draft beside the status guide.", "Separate the current place from the destination and check that both join the status in the short draft."],
-      ["communication", "An out-of-town contact joins the diagram as a possible relay between family members.", "Trace a possible relay through another city. Remove that contact and locate the gap between family members."],
-      ["communication", "A social post draft appears only on the connected branch and stays unconfirmed.", "Switch connectivity off and on. Check when a draft is possible and that the model never shows a published post."],
-      ["communication", "On departure, a note unfolds to show the time and destination.", "Follow the departing figure away from the note and locate the time and destination that remain behind."],
-      ["terrain", "Without a connection, the meeting route opens only with a clear path and official permission.", "Toggle route safety and permission separately during an outage. The meeting path must stay closed with either condition missing."]
-    ]
-  },
-  "pet-evacuate": {
-    "version": 1,
-    "content": "cb1cb71f1bbb50fd",
-    "steps": [
-      ["decision", "Fire in a building", "Text first. Find the instruction to stay out and tell responders."],
-      ["equipment", "An animal moves to a carrier or a lead before departure.", "Check the fastening before the door opens."],
-      ["equipment", "The carrier stays secured in the vehicle.", "Follow the restraint to its attachment point."],
-      ["communication", "The helper checks pet admission before travel.", "Switch to an alternative when the shelter cannot take pets."]
-    ]
-  },
-  "pet-lost": {
-    "version": 1,
-    "content": "1d9812c4afb9fe2b",
-    "steps": [
-      ["decision", "Unsafe return to the last location", "Text first. Find the ban on re-entry during a fire."],
-      ["communication", "A recent photograph accompanies a report to local animal services.", "Find each place to report a loss."],
-      ["communication", "The keeper checks contact details in the microchip record.", "Verify that the registry receives a loss report, not a location signal."]
-    ]
-  },
-  "pet-return": {
-    "version": 1,
-    "content": "75cac9ed927808ac",
-    "steps": [
-      ["equipment", "The animal stays secured as the surroundings change.", "Check the lead or carrier before opening the door."],
-      ["terrain", "The route stops before a fallen line and debris.", "Inspect for hazards from the safe side."],
-      ["decision", "Frightened or ill animal", "Text first. Find the veterinary route and avoid a bite."]
-    ]
-  },
-  "pet-shelter": {
-    "version": 1,
-    "content": "140fefc102734ac0",
-    "steps": [
-      ["home", "An interior room closes around a secure pet area.", "Check doors, windows and escape gaps."],
-      ["communication", "Staff identify a permitted area and an alternative.", "Compare the two routes before moving the animal."],
-      ["supplies", "Handwashing supplies stay separate from contaminated water.", "Trace the clean route after animal care."]
-    ]
-  },
-  "pet-supplies": {
-    "version": 1,
-    "content": "44e71f8a0747c3ee",
-    "steps": [
-      ["decision", "Essential medicine or a special diet", "Text first. Find veterinary advice before a substitution."],
-      ["supplies", "A clean water bowl stays out of the flooded area.", "Trace the water back to its safe source."],
-      ["communication", "Shelter staff identify a supply point.", "Find another source through local animal services."]
+      ["communication", "A monitored phone stays idle. A safer device can be used to ask for help.", "Switch to the unsafe branch. No automatic message or location leaves the phone."],
+      ["communication", "A short private draft shows status and the need for help. Location stays optional.", "Remove location and check the draft. Opening the status guide sends nothing."],
+      ["communication", "A text can pass through a busy network. A failed network can leave the message pending.", "Compare a busy connection with a lost connection. Neither proves delivery."],
+      ["communication", "The family checks the status and the audience before any update.", "Check that there is no default public post, destination or route."],
+      ["terrain", "The agreed route opens only when safe and consistent with official instructions.", "Keep the route closed during a shelter order even when the phone has no signal."]
     ]
   },
   "power-cut": {
@@ -1066,6 +964,111 @@
       ["decision", "Do not rely on toilet water for drinking. Never drink from the bowl. Clear tank water can still contain cleaning chemicals. Never take water from heating systems.", "Text first. Identify which use of water is permitted before continuing."],
       ["decision", "If only germs are a risk, treat water from natural sources even if it looks clear. Filtration alone is insufficient. Follow it with boiling or appropriate disinfection. See “Make water safer”.", "Text first. Identify which use of water is permitted before continuing."],
       ["decision", "Keep open wounds away from floodwater, salt water and brackish water. Wash them with soap and clean, safe water. Cover clean wounds with a waterproof dressing. Seek immediate medical care for redness, swelling or discharge.", "Text first. Identify which use of water is permitted before continuing."]
+    ]
+  },
+  "care-interrupted": {
+    "version": 1,
+    "content": "fc81577cc21698e7",
+    "steps": [
+      ["decision", "Loss of essential care", "Text first. Find emergency help before looking for a replacement carer."],
+      ["supplies", "The person and a helper check the essentials at the bedside.", "Compare what the person can reach alone and with help."],
+      ["decision", "Consent to share care instructions", "Text first. Identify the minimum information to give the new helper."]
+    ]
+  },
+  "child-separated": {
+    "version": 1,
+    "content": "69259b380b2ca4a7",
+    "steps": [
+      ["home", "The child stays in the safe building by a fixed landmark.", "Compare the safe waiting point with the exit."],
+      ["communication", "A worker with a name badge stays in public view.", "Identify the badge without following the person outside."],
+      ["decision", "Contact information for a helper", "Text first. Check which details let the helper contact the family."]
+    ]
+  },
+  "cup-feeding": {
+    "version": 1,
+    "content": "c49d44ee3feb0630",
+    "steps": [
+      ["decision", "Hand hygiene before feeding", "Text first. Identify the safe water requirement and the warning against pouring."],
+      ["supplies", "Milk stops below the fill limit of a disposable cup.", "Turn the cup in profile and locate the free space."],
+      ["decision", "Supported upright infant", "Text first. Find support for the head and neck before the cup moves."],
+      ["decision", "Milk touches the lower lip", "Text first. Check that the baby controls intake. A future study must show no pouring."],
+      ["supplies", "The used cup and remaining milk go to waste.", "Check that leftover milk never returns to the supply."]
+    ]
+  },
+  "dementia-evacuation": {
+    "version": 1,
+    "content": "407c13e0030026b1",
+    "steps": [
+      ["decision", "Sudden change in behaviour", "Text first. Find the emergency call before travel planning."],
+      ["terrain", "The person and helper take the early exit together.", "Follow both figures through the transfer point."],
+      ["communication", "The helper reintroduces themself at a quieter place.", "Compare one short direction with many simultaneous signals."]
+    ]
+  },
+  "expressed-milk": {
+    "version": 1,
+    "content": "6c02d2bd0d138821",
+    "steps": [
+      ["home", "The refrigerator and freezer stay closed when power stops.", "Watch the door seals through the outage."],
+      ["supplies", "Clean hands and clean containers stay apart from used items.", "Trace the path from washing to storage."],
+      ["equipment", "An insulated cooler surrounds the milk with frozen packs.", "Remove the lid in section and inspect pack coverage."],
+      ["decision", "Milk after an outage or transport", "Text first. Separate ice crystals from fully thawed milk before selecting storage."]
+    ]
+  },
+  "medicine-shortage": {
+    "version": 1,
+    "content": "2df118a34813be20",
+    "steps": [
+      ["decision", "Life at risk after interrupted treatment", "Text first. Find the emergency route before a refill request."],
+      ["communication", "A label and prescription go to the pharmacist.", "Identify the product without an on-screen dose calculation."],
+      ["decision", "Water and heat damage", "Text first. Distinguish damaged medicine from possible heat exposure."],
+      ["decision", "FDA exception after fire or unsafe water", "Text first. Check each condition for temporary use and replacement."],
+      ["decision", "Loss of refrigeration", "Text first. Find product advice and the limits of the outage exception."]
+    ]
+  },
+  "pet-evacuate": {
+    "version": 1,
+    "content": "cb1cb71f1bbb50fd",
+    "steps": [
+      ["decision", "Fire in a building", "Text first. Find the instruction to stay out and tell responders."],
+      ["equipment", "An animal moves to a carrier or a lead before departure.", "Check the fastening before the door opens."],
+      ["equipment", "The carrier stays secured in the vehicle.", "Follow the restraint to its attachment point."],
+      ["communication", "The helper checks pet admission before travel.", "Switch to an alternative when the shelter cannot take pets."]
+    ]
+  },
+  "pet-lost": {
+    "version": 1,
+    "content": "1d9812c4afb9fe2b",
+    "steps": [
+      ["decision", "Unsafe return to the last location", "Text first. Find the ban on re-entry during a fire."],
+      ["communication", "A recent photograph accompanies a report to local animal services.", "Find each place to report a loss."],
+      ["communication", "The keeper checks contact details in the microchip record.", "Verify that the registry receives a loss report, not a location signal."]
+    ]
+  },
+  "pet-return": {
+    "version": 1,
+    "content": "75cac9ed927808ac",
+    "steps": [
+      ["equipment", "The animal stays secured as the surroundings change.", "Check the lead or carrier before opening the door."],
+      ["terrain", "The route stops before a fallen line and debris.", "Inspect for hazards from the safe side."],
+      ["decision", "Frightened or ill animal", "Text first. Find the veterinary route and avoid a bite."]
+    ]
+  },
+  "pet-shelter": {
+    "version": 1,
+    "content": "140fefc102734ac0",
+    "steps": [
+      ["home", "An interior room closes around a secure pet area.", "Check doors, windows and escape gaps."],
+      ["communication", "Staff identify a permitted area and an alternative.", "Compare the two routes before moving the animal."],
+      ["supplies", "Handwashing supplies stay separate from contaminated water.", "Trace the clean route after animal care."]
+    ]
+  },
+  "pet-supplies": {
+    "version": 1,
+    "content": "44e71f8a0747c3ee",
+    "steps": [
+      ["decision", "Essential medicine or a special diet", "Text first. Find veterinary advice before a substitution."],
+      ["supplies", "A clean water bowl stays out of the flooded area.", "Trace the water back to its safe source."],
+      ["communication", "Shelter staff identify a supply point.", "Find another source through local animal services."]
     ]
   }
 }

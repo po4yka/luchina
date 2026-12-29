@@ -60,8 +60,8 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         let locale = app(language)
         let catalog = Guide.catalog(locale, library: complete)
         let guide = try #require(catalog.first { $0.id == "infant-feeding" })
-        let index = try #require(guide.steps.indices.first { guide.links(at: $0, in: locale, library: complete).contains { $0.id == "cup-feeding" } })
-        #expect(guide.links(at: index, in: locale, library: reviewed).isEmpty)
+        let index = try #require(guide.steps.indices.first { guide.related(at: $0, in: locale, library: complete).contains { $0.id == "cup-feeding" } })
+        #expect(guide.related(at: index, in: locale, library: reviewed).isEmpty)
         let scope = try #require(guide.scope)
         #expect(guide.spokenStep(index).contains(scope))
         let timed = try #require(guide.steps.first { $0.timer == 300 })
@@ -125,6 +125,29 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
             for person in queries.people {
                 #expect(search.find("\(person) \(condition)").first?.id == first, "\(person) \(condition)")
             }
+        }
+    }
+
+    @Test(arguments: [AppLanguage.english, .russian])
+    func familyAndChemicalEmergenciesKeepTheirOwnActions(_ language: AppLanguage) throws {
+        let full = GuideSearch(app(language), library: complete)
+        let pending = GuideSearch(app(language), library: reviewed)
+        let examples = [
+            ("chemical-release", "there is a yellow cloud coming from the factory", "на заводе взрыв и желтое облако идет на дома"),
+            ("chemical-indoors", "a chemical drum is leaking in the warehouse", "внутри склада потекла бочка с химикатами"),
+            ("chemical-exposure", "some liquid sprayed over us in the street after the blast", "на меня попала какая-то дрянь из бочки на улице чешется всё"),
+            ("missing-child", "i cant find my daughter in the shop", "не могу найти дочку в магазине"),
+            ("lost-child", "i lost my parents in the mall", "я потерял маму в магазине"),
+            ("missing-vulnerable-adult", "my father with dementia has wandered off", "отец с деменцией ушёл и его не найти"),
+            ("cannot-evacuate", "i cannot evacuate without help", "не могу эвакуироваться самостоятельно"),
+            ("leave-now", "we must leave home immediately", "нужно срочно покинуть дом"),
+            ("evacuate-or-shelter", "should we evacuate or shelter in place", "уходить или оставаться в укрытии"),
+        ]
+        for (id, en, ru) in examples {
+            let query = language == .russian ? ru : en
+            let match = try #require(full.near(query).first)
+            #expect(match.guide.id == id && match.isDanger, "\(query) → \(match.guide.id)")
+            #expect(pending.near(query).first?.guide.id == SearchTerms.call, "\(query)")
         }
     }
 

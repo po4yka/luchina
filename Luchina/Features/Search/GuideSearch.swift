@@ -18,7 +18,8 @@ struct SearchTerms {
     static let specific = Set(GuideTopics.membership.compactMap { id, groups in
         groups.contains(.family) ? id : nil
     }).subtracting(["child-fever", "child-dehydration", "older-fall", "infant-feeding", "pets",
-                    "sudden-confusion", "missing-child", "missing-relative"])
+                    "sudden-confusion", "missing-child", "missing-relative", "family-drill", "family-separated",
+                    "family-tracing", "lost-child", "missed-check-in", "missing-vulnerable-adult", "school-reunification"])
 
     /// The urgent subjects, also of the guides that wait for a review.
     static let urgent = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { $0.urgency == .immediate }

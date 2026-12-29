@@ -8,13 +8,49 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
+    "ncmec": {
+      "title": "Is Your Child Missing?",
+      "publisher": "US National Center for Missing & Exploited Children",
+      "url": "https://www.missingkids.org/gethelpnow/isyourchildmissing",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "avon": {
       "title": "Report a missing person",
       "publisher": "Avon and Somerset Police",
       "url": "https://www.avonandsomerset.police.uk/report/missing-people",
       "region": "GB",
       "published": "2026-12-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hours": {
+      "title": "Missing for hours",
+      "publisher": "Missing People (UK charity)",
+      "url": "https://www.missingpeople.org.uk/get-help/someone-i-know-is-missing/missing-for-hours",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "vulnerable": {
+      "title": "Families living with dementia urged to sign up to missing person scheme",
+      "publisher": "Staffordshire Police",
+      "url": "https://www.staffordshire.police.uk/news/staffordshire/news/2026/september/families-living-with-dementia-urged-to-sign-up-to-missing-person-scheme/",
+      "region": "GB",
+      "published": "2026-09-08",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ut": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cdceqafter": {
@@ -23,26 +59,17 @@
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "explosions": {
-      "title": "Explosions",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/explosions",
+    "ca": {
+      "title": "Communication Plan",
+      "publisher": "Sacramento County",
+      "url": "https://sacramentoready.saccounty.gov/us/en/prepare/communication-plan.html",
       "region": "US",
-      "published": "2025-07-17",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "femacall": {
-      "title": "What's the best way to communicate after a disaster?",
-      "publisher": "US FEMA",
-      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
-      "region": "US",
-      "published": "2025-06-18",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "ifrcrfl": {
       "title": "Reconnecting families",
@@ -53,89 +80,91 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "kidsready": {
-      "title": "Make a Plan",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/kids/make-a-plan",
-      "region": "US",
-      "published": "2026-04-29",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "missingorg": {
-      "title": "How to report someone missing",
-      "publisher": "Missing People (UK charity)",
-      "url": "https://www.missingpeople.org.uk/get-help/report-a-missing-person",
+    "found": {
+      "title": "When a missing person returns",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/advice/advice-and-information/missing-person/missing-persons/when-missing-person-returns/",
       "region": "GB",
-      "published": "2026-12-10",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "school": {
-      "title": "Before, During, and After an Emergency",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html",
-      "region": "US",
-      "published": "2025-12-24",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "ukmissing": {
-      "title": "Report or find a missing person",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/report-missing-person",
-      "region": "GB",
-      "published": "2015-09-08",
-      "checked": "2026-12-29",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {
-    "wait": {
-      "amount": 24,
-      "unit": "hour",
-      "source": "ukmissing",
-      "quote": "You do not have to wait 24 hours before contacting the police"
-    }
-  },
+  "values": {},
   "title": {
     "en": "Missing relative",
     "ru": "Пропал близкий человек"
   },
   "scope": {
-    "en": "For a child or an adult whom you cannot find or reach after an emergency.",
-    "ru": "Если после ЧС вы не можете найти близкого человека, взрослого или ребёнка, либо связаться с ним."
+    "en": "For lost contact with an adult after a disaster when there is no sign of immediate danger.",
+    "ru": "Если после бедствия вы потеряли связь со взрослым и нет признаков непосредственной опасности."
   },
   "terms": {
-    "en": "missing person child lost separated police search red cross",
-    "ru": "пропал человек потерялся ребёнок разыскать полиция поиск красный крест разлучились"
+    "en": "missing person adult relative lost separated police search red cross",
+    "ru": "пропал человек взрослый родственник потерялся разыскать полиция поиск красный крест разлучились"
   },
   "steps": [
     {
       "text": {
-        "en": "If a child is missing or the person may be in danger, call the emergency number or the police at once.",
-        "ru": "Если пропал ребёнок или если взрослому может грозить опасность, сразу звоните в экстренную службу или полицию (милицию)."
+        "en": "For a missing child or an adult who cannot stay safe alone, contact police immediately. If there is immediate danger, call emergency services now. If someone is missing and you fear for their safety, report it to police without waiting for news or finishing a search.",
+        "ru": "Если пропал ребёнок или взрослый, которому опасно быть одному, сразу обратитесь в полицию. При непосредственной опасности сразу звоните в экстренную службу. Если не знаете, где близкий, и тревожитесь за него, сообщите в полицию, не дожидаясь вестей или окончания поисков."
       },
       "support": [
         {
-          "source": "missingorg",
-          "passage": "You don’t have to wait 24 hours before you report someone missing."
+          "source": "ncmec",
+          "passage": "What to do if your child is missing"
         },
         {
           "source": "avon",
           "passage": "Step 3: Report a missing person"
+        },
+        {
+          "source": "hours",
+          "passage": "If someone has just gone missing"
+        },
+        {
+          "source": "hours",
+          "passage": "Steps you can take"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not go into a dangerous area to search. Tell the rescuers where the person can be.",
-        "ru": "Не ходите искать в опасную зону. Скажите спасателям, где может быть человек."
+        "en": "If you call emergency services, give your location and landmarks first. Say what happened, where the person may be and whether anyone is hurt. Stay on the line until told to hang up. Do not search in dangerous places or enter damaged buildings.",
+        "ru": "Если звоните в экстренную службу, сначала назовите своё местоположение и ориентиры. Скажите, что случилось, где может быть человек и есть ли пострадавшие. Не кладите трубку, пока диспетчер не разрешит. Не ищите в опасных местах и не входите в повреждённые здания."
       },
       "support": [
         {
-          "source": "explosions",
-          "passage": "During or Immediately After an Explosion"
+          "source": "ut",
+          "passage": "What to do during the call"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Outside the home"
+        },
+        {
+          "source": "hours",
+          "passage": "Look after yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check for messages. Try a short text. Only if it is safe, check the home, the place where the person was last seen and your meeting place.",
+        "ru": "Проверьте, не оставил ли человек сообщение. Попробуйте написать ему. Только если это безопасно, проверьте дом, место, где его видели в последний раз, и точку встречи."
+      },
+      "support": [
+        {
+          "source": "avon",
+          "passage": "Step 1: Before reporting someone missing"
+        },
+        {
+          "source": "ut",
+          "passage": "Family communication plans"
+        },
+        {
+          "source": "ca",
+          "passage": "Reuniting with family members"
         },
         {
           "source": "cdceqafter",
@@ -145,80 +174,72 @@
     },
     {
       "text": {
-        "en": "Look in the home and in the place where the person was last seen, also in small spaces. Send the person a text message and check your agreed meeting place. Check only safe, accessible places. Leave dangerous areas to rescuers. Do not go to an evacuated school.",
-        "ru": "Осмотрите дом и место, где человека видели в последний раз, в том числе тесные места. Отправьте ему текстовое сообщение и проверьте условленное место встречи. Проверяйте только доступные и безопасные места. Опасные участки оставьте спасателям. Не идите в эвакуированную школу."
+        "en": "Ask the person outside your area who agreed to relay family news. Ask relatives, friends, school staff or colleagues. Record whom you asked, when and where you looked and the last confirmed contact.",
+        "ru": "Спросите того, с кем вы договорились передавать вести семье из другого района. Расспросите родных, друзей, сотрудников школы или коллег. Запишите, кого спросили, когда и где искали и когда человек в последний раз точно был на связи."
       },
       "support": [
         {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
-        },
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        },
-        {
-          "source": "ukmissing",
-          "passage": "Report or find a missing person"
-        },
-        {
-          "source": "school",
-          "passage": "School emergency"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Ask your contact in another city, relatives, friends, neighbours and the school if they know where the person is. Follow school instructions. Wait for confirmation that pickup is safe. See “Collect a child after a school emergency”.",
-        "ru": "Спросите человека в другом городе, которого вы выбрали для связи, родных, друзей, соседей и школу, не знают ли они, где пропавший. Следуйте указаниям школы. Дождитесь подтверждения, что ребёнка безопасно забрать. См. «Как забрать ребёнка из школы при ЧС»."
-      },
-      "support": [
-        {
-          "source": "ukmissing",
-          "passage": "Report or find a missing person"
-        },
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        },
-        {
-          "source": "school",
-          "passage": "School emergency"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you still do not know, contact the police. You do not have to wait {wait} hours.",
-        "ru": "Если так и не узнали, где человек, обратитесь в полицию (милицию). Ждать {wait} часа не нужно."
-      },
-      "support": [
-        {
-          "source": "ukmissing",
-          "passage": "Report or find a missing person"
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
         },
         {
           "source": "avon",
-          "passage": "Report a missing person"
+          "passage": "Step 1: Before reporting someone missing"
+        },
+        {
+          "source": "hours",
+          "passage": "Keep a record"
+        },
+        {
+          "source": "avon",
+          "passage": "Step 2: Gather detailed information"
+        },
+        {
+          "source": "ut",
+          "passage": "Organize your family/household plan"
         }
       ]
     },
     {
       "text": {
-        "en": "Prepare a photo, the names of friends and relatives, the places where the person often goes, and any illness and medicines of the person.",
-        "ru": "Подготовьте фотографию, имена друзей и родных, места, где человек часто бывает, и сведения о его болезнях и лекарствах."
+        "en": "If you now have cause for concern, report the person missing to police. You do not need to wait for a set time or gather every detail first.",
+        "ru": "Если появились причины для тревоги, сообщите о пропаже в полицию. Не ждите определённого срока и не откладывайте обращение ради сбора сведений."
       },
       "support": [
         {
-          "source": "ukmissing",
-          "passage": "Report or find a missing person"
+          "source": "avon",
+          "passage": "Report a missing person"
+        },
+        {
+          "source": "hours",
+          "passage": "If someone has just gone missing"
+        },
+        {
+          "source": "avon",
+          "passage": "Step 2: Gather detailed information"
         }
       ]
     },
     {
       "text": {
-        "en": "If the family lost each other in a disaster or a war, ask the national Red Cross or Red Crescent society to search. They work in almost all countries.",
-        "ru": "Если семью разлучили бедствие или война, попросите национальное общество Красного Креста или Красного Полумесяца помочь с розыском. Такие общества есть почти во всех странах."
+        "en": "Give police a recent photo, full name, date of birth, description and clothing. Say when and where the person was last seen, their likely route, health risks and whether they have the medicine they need with them.",
+        "ru": "Передайте полиции свежее фото, полное имя и дату рождения. Опишите приметы и одежду. Скажите, где и когда человека видели в последний раз, куда он мог пойти, что угрожает его здоровью и есть ли при нём нужные лекарства."
+      },
+      "support": [
+        {
+          "source": "avon",
+          "passage": "Step 2: Gather detailed information"
+        },
+        {
+          "source": "vulnerable",
+          "passage": "Herbert Protocol: required medication, places previously located and recent photograph"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a disaster or war separated you, ask the local Red Cross or Red Crescent about family tracing. When the person is found, tell the police if you reported them missing and inform everyone helping with the search.",
+        "ru": "Если вас разлучили бедствие или война, узнайте о розыске родных в местном обществе Красного Креста или Красного Полумесяца. Когда человек найдётся, сообщите в полицию, если заявляли о пропаже, и всем, кто помогал искать."
       },
       "support": [
         {
@@ -227,7 +248,15 @@
         },
         {
           "source": "ifrcrfl",
-          "passage": "Restoring family links during emergencies"
+          "passage": "Search methods"
+        },
+        {
+          "source": "found",
+          "passage": "Tell the police"
+        },
+        {
+          "source": "found",
+          "passage": "Tell other people"
         }
       ]
     }

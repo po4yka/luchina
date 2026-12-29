@@ -1,5 +1,5 @@
 {
-  "content": "8da823d447e2e34a",
+  "content": "b35e6b605dd48004",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1085,6 +1085,84 @@
         {
           "text": "Step 9: The high-risk question has no explicit negative branch on the timer screen. Direct caregivers who answer no to step 10 before presenting the hot-water instructions and timer, and identify the remaining instructions as applying only to those who answer yes.",
           "resolution": "Step 9 now routes a negative answer to the next step before the timer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "8da823d447e2e34a",
+      "findings": [
+        {
+          "text": "Step 3: The radiation exception comes after instructions to breastfeed and express milk. Put exposure assessment and sheltering first. Confirm that continued breastfeeding is safe for those who stayed indoors with doors and windows closed.",
+          "resolution": "Step 3 starts with shelter and exposure, then covers closed windows and doors."
+        },
+        {
+          "text": "Step 3: After outdoor radiation exposure, washing hands and breasts alone misses contamination on clothing, skin and the infant. Wash the caregiver, change clothes, clean the infant and isolate contaminated clothing and towels before feeding.",
+          "resolution": "Step 3 points to the radiation guide for removal of contamination before feeding."
+        },
+        {
+          "text": "Step 3: Having powdered formula without safe mixing water does not provide a safe alternative. If no safe feed is available, stay sheltered, wash hands, nipples and breasts with soap and warm water, and continue breastfeeding. Do not leave shelter to obtain formula.",
+          "resolution": "Step 3 requires a safe feed on hand and gives the sheltered fallback with soap and warm water."
+        },
+        {
+          "text": "Step 5: The cleaning instructions omit scrubbing with a dedicated clean brush and flushing teat holes, which can leave milk residue. Include both actions and require washing the basin and brush after every use for high-risk infants.",
+          "resolution": "Step 5 specifies the brush, teat holes, basin and cleaning schedule."
+        },
+        {
+          "text": "Step 5: Both languages require sanitizing after every use for all infants, potentially ruling out usable equipment during outages. Distinguish cleaning after every use from at least daily sanitizing for high-risk infants and optional sanitizing for older healthy infants.",
+          "resolution": "Step 5 distinguishes daily sanitizing by risk. See CDC on feeding items."
+        },
+        {
+          "text": "Steps 7–8: Concentrate preparation appears before the warning against water from connected appliances. Move that warning to step 1 so caregivers cannot select refrigerator water during an advisory before seeing the restriction.",
+          "resolution": "Step 1 excludes connected appliances before water selection."
+        },
+        {
+          "text": "Step 8: Neither language explicitly requires boiling tap water under a boil-water advisory, even after household filtration. State that requirement before giving boiling times, with commercially bottled water as the alternative.",
+          "resolution": "Step 8 now covers filtered tap water under a boil notice."
+        },
+        {
+          "text": "Steps 9–10: A full-term infant with low birth weight who is at least 2 months old and has normal immunity can be directed to room-temperature mixing despite the Health Canada risk guidance. Keep low-birth-weight infants out of the routine branch unless their care team specifically directs it.",
+          "resolution": "Steps 9 and 10 exclude low birth weight from routine mixing and defer to the care team."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "d86aca9503cdd978",
+      "findings": [
+        {
+          "text": "Steps 1–3: Radiation sheltering and decontamination come after preparation instructions. Direct exposed caregivers indoors and through decontamination before handling feeding supplies or preparing feeds.",
+          "resolution": "Step 1 gives radiation shelter and decontamination before preparation."
+        },
+        {
+          "text": "Step 3: The instruction to switch to stored milk or formula precedes the sheltered-indoor exception. Separate the exposure branches first so caregivers who remained indoors with doors and windows closed can continue breastfeeding immediately.",
+          "resolution": "The indoor case comes before the exposed case."
+        },
+        {
+          "text": "Step 5: Routine sanitizing is described as optional for older healthy infants without distinguishing a boil-water advisory. Specify that all baby bottles must be sanitized during that advisory.",
+          "resolution": "Step 6 requires sanitizing every bottle under a boil notice."
+        },
+        {
+          "text": "Step 5: The hand-cleaning sequence omits the initial rinse and hot soapy wash. Rinse disassembled parts first, then scrub in hot safe water with soap and rinse again with fresh safe water.",
+          "resolution": "Step 6 includes rinsing and hot safe water."
+        },
+        {
+          "text": "Step 7: Opened liquid formula lacks an explicit immediate refrigeration instruction. Cover and refrigerate unused opened liquid formula promptly. Without refrigeration, use single-serving containers and discard unused portions.",
+          "resolution": "Step 9 now specifies prompt refrigeration or disposal and single servings."
+        },
+        {
+          "text": "Steps 9–11: The blanket requirement for clinician authorization before using powder for low-birth-weight infants removes Health Canada's fallback when suitable sterile liquid formula is unavailable. Provide the applicable high-risk preparation instructions while preserving product-specific exceptions.",
+          "resolution": "Steps 12 and 13 cover the fallback for standard powder, with a separate rule for heat-sensitive products."
+        },
+        {
+          "text": "Steps 9 and 11: The final mixing screen permits any unmixed standard powder, potentially bypassing the earlier high-risk and low-birth-weight restrictions. Explicitly restrict it to infants eligible for the ordinary mixing route.",
+          "resolution": "Step 15 now applies only outside the risk groups and only before mixing."
         }
       ]
     }

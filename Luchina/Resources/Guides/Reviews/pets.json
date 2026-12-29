@@ -1,5 +1,5 @@
 {
-  "content": "eb4b481dc8f98453",
+  "content": "59a15e1731713d00",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -235,23 +235,27 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "f391ee0f449ff901",
+      "content": "d0c8b655a2540742",
       "findings": [
         {
-          "text": "Step 1: Neither language says to call the fire service once outside. Add this explicitly because animal guides have no emergency button.",
-          "resolution": "Step 1 follows USFA. Exit, stay outside, call the fire service and tell responders the animal's location. Step 6 is practice away from a fire."
+          "text": "Step 1 (usfire, petfire): Both languages omit calling the fire department from outside and reporting any people still inside as well as pets.",
+          "resolution": "Added an outside call to firefighters and locations of people and animals left behind."
         },
         {
-          "text": "Step 3: The supplied passages do not establish the two-kit distinction or the several-day pet supply target. Obtain supporting evidence or remove those specifics.",
-          "resolution": "Step 3 follows the emergency kits section of Ready.gov Pets and preserves the original packaging and storage instructions for medicines."
+          "text": "Step 2 (shelter, cdcpets): 'Local rules vary' obscures the explicit American Red Cross guarantee that service animals are welcome and are distinct from pets. Ordinary pets may be housed separately.",
+          "resolution": "Separated assistance animals from ordinary pets and added separate housing. A United States shelter policy cannot guarantee admission in other regions."
         },
         {
-          "text": "Step 3: Waterproof storage alone does not preserve all medicines. Keep them in their original labelled containers and follow their temperature and storage requirements.",
-          "resolution": "Step 3 follows the emergency kits section of Ready.gov Pets and preserves the original packaging and storage instructions for medicines."
+          "text": "Step 5 (cdcpets, pets): Both languages omit registering the microchip with the manufacturer and keeping the address current. Implantation alone does not establish the required registration.",
+          "resolution": "Added manufacturer registration and current contact details including address."
         },
         {
-          "text": "Step 4: Implantation alone does not enable microchip recovery. Explicitly register the chip with the manufacturer and keep the registered contact details current.",
-          "resolution": "Step 4 includes chip registration and a current contact, as required for identification."
+          "text": "Steps 5–6 (cdcpets, petfire): The preparation instructions omit keeping the carrier or leash near the exit and practising evacuation with the whole household and pets. Carrier familiarization alone does not cover rapid evacuation.",
+          "resolution": "Added placement near the exit and household evacuation practice with pets."
+        },
+        {
+          "text": "Step 7 (pets): The livestock plan omits suitable vehicles and trailers for each animal type, experienced drivers and handling equipment at the destination. It also gives no advance contingency decision if evacuation is impossible.",
+          "resolution": "Added suitable trailers, drivers, equipment and advance shelter planning if transport fails."
         }
       ]
     },
@@ -260,11 +264,19 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "c9a757f71ceb0c8f",
+      "content": "18c1c9356f26eb98",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18c1c9356f26eb98",
       "findings": [
         {
-          "text": "Step 1: Both languages put notifying firefighters before calling them and repeat the call instruction. Get outside, stay outside, call the fire service immediately, then report the pet’s possible location.",
-          "resolution": "Step 1 follows USFA. Exit, stay outside, call the fire service and tell responders the animal's location. Step 6 is practice away from a fire."
+          "text": "Step 2 (pets, cdcpets): States only that shelters 'may house them separately' / 'могут разместить отдельно', omitting that many shelters do not accept pets at all (unlike evacuation-shelter Step 3).",
+          "resolution": "Explicitly included refusal as well as separate housing."
         }
       ]
     },
@@ -273,7 +285,7 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "eb4b481dc8f98453",
+      "content": "59a15e1731713d00",
       "findings": []
     }
   ],

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "meeting-point",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": false,
   "symbol": "mappin.and.ellipse",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "sources": {},
   "values": {},
   "title": {
@@ -21,20 +21,24 @@
   "steps": [
     {
       "text": {
-        "en": "In Family, add a meeting point and a landmark. Agree on a second meeting point.",
-        "ru": "В разделе «Семья» укажите место встречи и заметный ориентир. Договоритесь о запасной точке."
+        "en": "Unlock the plan. In Family, open Meeting points. Add a primary point, an alternate point and an out-of-town point. Enter a landmark for each. Coordinates are optional.",
+        "ru": "Разблокируйте план. В разделе «Семья» найдите «Места встречи». Добавьте основную точку, запасную и точку за городом. Для каждой укажите ориентир. Координаты необязательны."
       }
     },
     {
       "text": {
-        "en": "Write down your check-in time. Include the time zone and a contact in another region.",
-        "ru": "Запишите, когда выходите на связь. Укажите часовой пояс и контакт в другом регионе."
+        "en": "Use Contact times and rules to set the check-in time, time zone and what to do after a missed check-in. Agree when to switch to the alternate point. Add a contact in another region to Trusted contacts.",
+        "ru": "В разделе «Время связи и правила» задайте время, часовой пояс и действия при пропуске связи. Договоритесь, когда перейти к запасной точке. В «Доверенные контакты» добавьте человека из другого региона."
       }
     },
     {
       "text": {
-        "en": "Decide how long to wait and what to do if someone misses a check-in. Give everyone a copy of the plan.",
-        "ru": "Решите вместе, сколько времени ждать ответа и что делать дальше. Передайте копию плана каждому."
+        "en": "Use Print or share PDF to preview a plan or wallet card. Check what it includes. Give each person a copy. After a change, use Plan confirmation to record who confirmed the new version.",
+        "ru": "Выберите «Напечатать или отправить PDF». Проверьте содержимое плана или карманной карточки. Дайте каждому копию. После изменений в разделе «Подтверждение плана» отметьте, кто подтвердил новую версию."
+      },
+      "speech": {
+        "en": "Use Print or share P D F to preview a plan or wallet card. Check what it includes. Give each person a copy. After a change, use Plan confirmation to record who confirmed the new version.",
+        "ru": "Выберите «Напечатать или отправить пэ дэ эф». Проверьте содержимое плана или карманной карточки. Дайте каждому копию. После изменений в разделе «Подтверждение плана» отметьте, кто подтвердил новую версию."
       }
     }
   ]

@@ -1,24 +1,15 @@
 {
-  "accessible-alerts": {
-    "version": 1,
-    "content": "fd74dac25a9ce90f",
-    "steps": [
-      ["communication", "The listener selects a warning format and a helper.", "Switch from speech to text and check that the helper follows the selected channel."],
-      ["equipment", "A text alert and a flashing light work without sound.", "Mute the device and find the backup batteries."],
-      ["equipment", "A warning plays beside a route with spoken directions.", "Hide the screen and follow the direction changes by sound."]
-    ]
-  },
   "assisted-evacuation": {
     "version": 1,
-    "content": "c3afdbe2b5f61277",
+    "content": "a937a5379818c3bd",
     "steps": [
       ["pair", "Several agreed helpers meet the person at home and rehearse the route through the exit together.", "Trace the route from above and check that the person and helpers pass through the exit together."],
       ["hand", "A trusted helper takes the key, locates supplies and watches the owner demonstrate the device controls.", "Switch to the helper's view and locate the key, supplies and device controls in the order shown."],
-      ["communication", "The questions for local officials about registration and suitable transport stay open until the reader has local information.", "Text first. A model cannot establish whether a local register or suitable transport exists."],
-      ["supplies", "A sample list unfolds beside regular medicines for several days. Each pack lines up with its entry, separate from allergies and doctors.", "Lift the list and match the example packs to its entries. Find the separate allergy and doctor fields."],
+      ["communication", "A diagram shows an accessible ride, a backup and a shelter with room for equipment.", "Check each arrangement separately. An inquiry gives no guarantee of assistance."],
+      ["supplies", "The person checks the written medicine list and storage plan with the care provider.", "No calculated dose or automatic reserve duration appears."],
       ["supplies", "Glasses, hearing aid batteries, a cane or walker and chargers form a daily set. The low vision view compares large print and Braille labels.", "Compare the same supply in both label views and locate the raised dots on the container."],
       ["equipment", "A charged spare battery and an optional light manual chair appear beside a power wheelchair. Helpers watch the chair come apart, go back together and move.", "Reverse the assembly view and match each removed part to its seat on the same chair."],
-      ["communication", "For difficulty speaking or hearing, a card turns to show how to communicate with the person. A pen and paper remain beside it.", "Turn the card over and locate the person's preferred communication method beside the writing tools."],
+      ["communication", "A communication aid, a paper card and a pen remain available as separate options.", "Remove the working device and check that the person can still explain their needs."],
       ["pair", "A companion stays beside the person with dementia as they carry a familiar blanket or pillow to a quiet shelter corner away from exits.", "Rotate the shelter view to check that the companion stays beside the person throughout the move to the quiet corner."],
       ["terrain", "For regular treatment, the example map separates the usual clinic from a possible alternative that still needs confirmation.", "Compare the regular and alternate site views and identify which location still needs confirmation."],
       ["equipment", "A cutaway follows the power cable from a home device to the outlet and links the device to the power cut guide.", "Trace the cable back from the outlet and identify which device opens the power cut example."]
@@ -39,32 +30,14 @@
       ["home", "A cutaway compares clear vents, flues and chimneys with openings blocked by snow or ice after heavy snow.", "Rotate from the outer wall to the roof and locate snow or ice at each opening in section."]
     ]
   },
-  "child-coping": {
-    "version": 1,
-    "content": "913f43af8eef50cd",
-    "steps": [
-      ["decision", "Listening without pressure", "Text first. Find the invitation to talk and the option to stay silent."],
-      ["home", "The news screen switches off as a family returns to its routine.", "Identify an ordinary activity away from the news."],
-      ["decision", "Worsening distress", "Text first. Check that worsening symptoms need help before the time limit."]
-    ]
-  },
-  "child-support": {
-    "version": 1,
-    "content": "3d9742855f220026",
-    "steps": [
-      ["decision", "Planning with the child and the care team", "Text first. Identify who knows how to meet the support need."],
-      ["supplies", "Communication aids and essential medical equipment go into the travel kit.", "Disconnect mains power and identify the backup."],
-      ["communication", "A helper gives a short explanation and waits for a gesture.", "Find the pause for the child to respond."]
-    ]
-  },
   "contact-plan": {
     "version": 1,
-    "content": "f52dbb6a1fa1c29c",
+    "content": "2974ed74d65c5649",
     "steps": [
       ["communication", "Family contact lines converge on a person in another city without showing a completed call.", "Follow each family line across the city boundary and check that all end at the same contact without a delivery mark."],
-      ["terrain", "A map expands from a meeting place near home to another in the district and a third outside the city. The meeting guide stays available.", "Zoom out in stages and locate the three distinct meeting places relative to home, district and city boundaries."],
+      ["terrain", "An exact spot outside the home and a backup outside the area appear with accessible paths.", "Block the return path. Check that the backup remains distinct from home."],
       ["communication", "Paper copies with phone numbers and meeting places pass to each person. A child can put a copy in a school bag.", "Open the school bag and compare the child's paper copy with the family's numbers and meeting places."],
-      ["communication", "Separate example phones open their address books to show matching saved contacts.", "Switch between example phones and match each name and number across both address books."],
+      ["communication", "The contact time, time zone and missed check-in plan appear together.", "Compare the local clocks. A missed check-in does not confirm harm."],
       ["decision", "The family contact path opens a text draft instead of a call. Immediate danger reveals a separate emergency call example.", "Compare the two paths and identify which opens a family text draft and which shows an emergency call."],
       ["communication", "The school or kindergarten emergency plan, pickup location and release procedure remain questions for the institution.", "Text first. An invented pickup route or release procedure could conflict with the school's actual plan."],
       ["pair", "The rehearsal links each relative living alone, with hearing loss or without a smartphone to the person who agreed to contact them.", "Select each relative and identify who is responsible for contact, including when no smartphone is in use."],
@@ -102,12 +75,12 @@
   },
   "evacuation-plan": {
     "version": 1,
-    "content": "25d0592564d98309",
+    "content": "a3ae90ceba9c0e22",
     "steps": [
       ["terrain", "The local hazards, warning methods, routes and shelters stay as questions for officials. No example map supplies real directions.", "Text first. A fictional route, warning or shelter could be mistaken for official local information."],
       ["terrain", "A map keeps home fixed while several possible destinations appear in different directions.", "Rotate the map around home and check which destinations lie in different directions."],
       ["terrain", "For each destination, the map overlays the main route, an alternate route and a path on foot from the same starting point.", "Select each destination and trace where the main, alternate and walking routes separate."],
-      ["equipment", "For a household with a car, the gauge highlights the minimum fuel level on the card. A nearby filling station shows a possible closure.", "Compare the gauge with the stated minimum when the filling station is open and when it is closed."],
+      ["equipment", "The US fuel target and the range check for the actual route appear separately. The driver checks local options before departure.", "Hide a filling station or charger. No operational station is assumed."],
       ["decision", "A household without a car compares a prearranged ride with another person and a transport plan to confirm with local officials.", "Switch off the car option and identify which ride needs a personal agreement and which needs confirmation from officials."],
       ["terrain", "A pet carrier stops at a restricted entrance and moves to a destination that accepts pets.", "Follow the carrier from the restricted entrance to the example destination that accepts animals."],
       ["communication", "Family paths converge on the agreed meeting place. A separate layer traces communication to a shared contact and links to the family contact plan.", "Trace the meeting routes and the contact lines separately. Identify the shared place and the shared person."],
@@ -116,18 +89,9 @@
       ["terrain", "Each part of the written plan opens onto the corresponding stretch of the route the family practises together.", "Step through the written plan and locate each corresponding stop in the family practice route."]
     ]
   },
-  "fall-prevention": {
-    "version": 1,
-    "content": "b36a8ec55cbc4737",
-    "steps": [
-      ["decision", "Review after a fall", "Text first. Identify the check even when there is no visible injury."],
-      ["home", "Loose cables and rugs move out of a lit path.", "Follow the full path from the bed to the door."],
-      ["equipment", "A shoe rests flat with the tread visible.", "Compare the fit and grip before the person moves."]
-    ]
-  },
   "food-supply": {
     "version": 1,
-    "content": "3b470b8fb769e044",
+    "content": "97e81c7ef540f4a3",
     "steps": [
       ["decision", "Food reserve", "Text first. Check the UK power-cut planning scope."],
       ["decision", "Familiar food", "Text first. Confirm that the chosen supplies can be eaten without cooking."],
@@ -155,93 +119,46 @@
   },
   "go-bag": {
     "version": 1,
-    "content": "ec04042e2ef6b986",
+    "content": "886d3b52037e11c9",
     "steps": [
-      ["supplies", "The same figure walks with a backpack and a bag carried by hand in separate examples. The packing view shows the period on the card.", "Switch between the two bags. Follow the walking figure and compare the packing period with the card."],
+      ["supplies", "The home supply stays on a shelf. A person takes a separate light bag.", "Check that the home reserve does not move into the bag."],
       ["supplies", "Water and long-lasting food that needs no cooking enter the bag. A can opener follows only if the bag contains cans.", "Add and remove the cans in the example. Check when the opener joins the food and water."],
       ["supplies", "A cutaway reveals regular medicines next to their list, a separate first aid kit and spare glasses.", "Open the medical compartment and match the regular medicines to the list without confusing them with the first aid kit."],
       ["hand", "Document copies and cash slide into a waterproof pouch that closes around them.", "Pause before the pouch closes and verify that both copies and cash lie inside its waterproof boundary."],
-      ["supplies", "The equipment pocket opens in layers to reveal a torch, a radio with batteries, spare batteries, a whistle, a phone charger and a power bank.", "Remove the top layer and locate the spare batteries separately from those in the radio. Match the phone to its charger and power bank."],
+      ["supplies", "The equipment pocket opens onto a flashlight, radio, spare batteries, whistle, phone charger, power bank and map.", "Identify the light, radio and paper map when the example phone has no power."],
       ["supplies", "The clothing layer changes with the season. Sturdy shoes and a folded warm blanket remain in the bag.", "Switch seasons and compare the change of clothes while locating the sturdy shoes and warm blanket in both bags."],
       ["supplies", "An example pouch unfolds to show soap, hand sanitizer, wet wipes, rubbish bags and personal hygiene items.", "Unfold the pouch and identify the wet wipes, rubbish bags and hygiene items behind the soap and hand sanitizer."],
-      ["supplies", "The infant example adds formula, bottles, nappies and wipes. The child example adds a book or game. The pet example adds food and water.", "Switch among infant, older child and pet examples. Identify what changes in the bag for each."],
+      ["supplies", "The infant kit changes with the feeding method. Nappies and wipes stay in both views.", "Inspect the example for a family that does not use formula."],
       ["communication", "As the example phone loses power, a paper list unfolds to show the family numbers and meeting place.", "Turn off the example phone display and locate both the family numbers and the meeting place on paper."],
-      ["home", "A person shows the family the bag beside the exit. The room view changes while the bag stays in place.", "Compare views from different rooms and locate the same bag relative to the exit."],
-      ["supplies", "At the annual check, expired items leave the bag for replacement and new family needs change the contents.", "Advance to the annual check and distinguish replacements for expired items from additions for changed family needs."]
-    ]
-  },
-  "infant-sleep": {
-    "version": 1,
-    "content": "092cce3432893a0e",
-    "steps": [
-      ["home", "A baby lies on the back on a flat sleep surface.", "Inspect the head and the surface from the side."],
-      ["home", "The cot stands beside the adult bed.", "Check that the two sleep surfaces stay separate."],
-      ["home", "Toys and loose bedding move out of the cot.", "Check the full perimeter for remaining soft objects."]
+      ["home", "The assigned person takes the bag on a practice walk and adjusts the load.", "Replay the exit with the lighter bag. Verify that the carry route stays clear."],
+      ["supplies", "A regular check separates items near expiry from supplies that still match the household.", "Move the inspection date and compare the replacement lists."]
     ]
   },
   "meeting-point": {
-    "version": 1,
-    "content": "c0598d4c77454259",
+    "version": 2,
+    "content": "cccc8ea4f420a81e",
     "steps": [
       ["terrain", "Markers change at the clock tower and the fountain. The buildings stay in place.", "Scrub from start to end. Identify the first landmark and the alternative by their shapes."],
       ["communication", "A clock, globe and contact settle on different parts of the same plan. A meridian turns into view.", "Pause after the clock lands. Find the time zone reference and the contact that still have to join it."],
       ["communication", "Copies with the same wait and decision symbols move from a stack to three people.", "Look down on the table. Check that every person ends with the same plan and neither decision symbol is lost."]
     ]
   },
-  "older-weather": {
-    "version": 1,
-    "content": "c39195b7aa7b9915",
-    "steps": [
-      ["decision", "Sudden confusion or exposure to heat or cold", "Text first. Find the emergency action and initial protection from cold."],
-      ["decision", "Heat symptoms in an older adult", "Text first. Check the action for mild symptoms and the emergency route."],
-      ["communication", "A helper and a backup arrange visits on a heat warning day.", "Find the second visit and the backup contact."],
-      ["decision", "Water during heat", "Text first. Identify both reasons to ask a doctor about fluid intake."],
-      ["home", "A helper checks heating, warm clothes and the route outside.", "Separate prevention from first aid for suspected hypothermia."]
-    ]
-  },
-  "pet-livestock": {
-    "version": 1,
-    "content": "b61a85ec1f889402",
-    "steps": [
-      ["supplies", "Identification and health records go into a travel folder.", "Match each record to its animal without real personal data."],
-      ["terrain", "A trailer moves along a primary and a backup route.", "Block the first route and locate a trained helper."],
-      ["supplies", "Feed and drinking water stay separate by species.", "Find the supply for each group."],
-      ["decision", "Evacuation is impossible", "Text first. Find the local hazard plan before selecting shelter."]
-    ]
-  },
-  "pet-small": {
-    "version": 1,
-    "content": "6a090483eeb8e719",
-    "steps": [
-      ["equipment", "A bird travel cage closes before transport.", "Inspect the door and the housing at the destination."],
-      ["equipment", "A reptile enclosure fits in a secure travel space.", "Compare transport and longer stays."],
-      ["equipment", "A small mammal carrier closes with ventilation clear.", "Inspect the gaps and fastening from both sides."]
-    ]
-  },
   "pets": {
     "version": 1,
-    "content": "eb4b481dc8f98453",
+    "content": "59a15e1731713d00",
     "steps": [
-      ["decision", "Fire escape", "Text first. Check that nobody goes back inside and the fire service gets the last known location."],
-      ["pair", "Backup caregiver", "Follow the agreed helper in the care and evacuation alternatives."],
-      ["decision", "Two supply kits", "Text first. Distinguish the travel kit from the home reserve."],
-      ["decision", "Identification", "Text first. Check that registration follows microchipping."],
-      ["equipment", "Carrier practice", "Identify familiar hiding places before an evacuation."],
-      ["pair", "Rehearsal", "Track the dog on its lead and the cat in its carrier across the threshold. This is a rehearsal outside a fire."]
-    ]
-  },
-  "school-pickup": {
-    "version": 1,
-    "content": "e2329e4adb9efe0e",
-    "steps": [
-      ["decision", "An emergency at school", "Text first. Find the instruction to wait for school directions."],
-      ["communication", "Staff confirm the collection point before departure.", "Compare the school address and the designated pickup site."],
-      ["communication", "The family names a backup adult for pickup.", "Check that the school knows who can collect the child."]
+      ["decision", "In a fire, the person leaves immediately and alerts firefighters to anyone still inside.", "No search or return for a pet can delay the exit."],
+      ["pair", "In a planned evacuation the person and pets cross the doorway together.", "Follow the dog and the cat. This example is for a safe departure without a fire."],
+      ["pair", "When the owner is unavailable, a neighbour, friend or relative takes the agreed role of caring for the pet or taking it away.", "Remove the owner from the rehearsal and identify who can care for or transport the pet."],
+      ["supplies", "Pet food and regular medicine enter waterproof containers with visible dates. Food and water span several days beside a bowl and litter or bags.", "Lift each waterproof lid and check which supplies are inside. Locate the dates and the separate water supply."],
+      ["supplies", "Each pet has a carrier. A closer view separates the spare leash, tagged collar, document copies, photo with the owner and current phone contact for the microchip.", "Add a pet and check the carrier count. Compare the collar tag, shared photo and current chip contact."],
+      ["home", "The pet gets used to the carrier before the household practises leaving together.", "Compare a familiar carrier and the usual hiding places during preparation only."],
+      ["terrain", "The livestock plan links an appropriate vehicle, experienced handlers and a safe destination.", "Check the alternative when transport is unavailable."]
     ]
   },
   "share-status": {
-    "version": 1,
-    "content": "1b5502e52cb97b8e",
+    "version": 2,
+    "content": "28c3f5c45ab48c23",
     "steps": [
       ["communication", "The entry moves onto the local phone before its padlock closes. No other phone is involved.", "Seek to the end and rotate the phone. Confirm that the entry stays on the device."],
       ["communication", "The written message slips into the envelope. The recipient tag joins the draft before confirmation.", "Pause before the tag settles. Identify the missing recipient and check that the completed draft stays in its tray."],
@@ -426,6 +343,90 @@
       ["decision", "Before extreme heat or frost, move the supply indoors if the car or garage cannot stay cool and above freezing. Water expands as it freezes and can damage containers.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
       ["decision", "Keep a usable supply of liquid water. If you use melted ice, use only ice made from safe water and protected from contamination.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
       ["decision", "Check the container and seal. Discard water from a cracked, leaking or contaminated container. If bottled water has an unusual smell, discard it even if the seal was intact. Replace it with safe water.", "Text first. Identify the storage hazard and the condition of the container before continuing."]
+    ]
+  },
+  "accessible-alerts": {
+    "version": 1,
+    "content": "fd74dac25a9ce90f",
+    "steps": [
+      ["communication", "The listener selects a warning format and a helper.", "Switch from speech to text and check that the helper follows the selected channel."],
+      ["equipment", "A text alert and a flashing light work without sound.", "Mute the device and find the backup batteries."],
+      ["equipment", "A warning plays beside a route with spoken directions.", "Hide the screen and follow the direction changes by sound."]
+    ]
+  },
+  "child-coping": {
+    "version": 1,
+    "content": "913f43af8eef50cd",
+    "steps": [
+      ["decision", "Listening without pressure", "Text first. Find the invitation to talk and the option to stay silent."],
+      ["home", "The news screen switches off as a family returns to its routine.", "Identify an ordinary activity away from the news."],
+      ["decision", "Worsening distress", "Text first. Check that worsening symptoms need help before the time limit."]
+    ]
+  },
+  "child-support": {
+    "version": 1,
+    "content": "3d9742855f220026",
+    "steps": [
+      ["decision", "Planning with the child and the care team", "Text first. Identify who knows how to meet the support need."],
+      ["supplies", "Communication aids and essential medical equipment go into the travel kit.", "Disconnect mains power and identify the backup."],
+      ["communication", "A helper gives a short explanation and waits for a gesture.", "Find the pause for the child to respond."]
+    ]
+  },
+  "fall-prevention": {
+    "version": 1,
+    "content": "b36a8ec55cbc4737",
+    "steps": [
+      ["decision", "Review after a fall", "Text first. Identify the check even when there is no visible injury."],
+      ["home", "Loose cables and rugs move out of a lit path.", "Follow the full path from the bed to the door."],
+      ["equipment", "A shoe rests flat with the tread visible.", "Compare the fit and grip before the person moves."]
+    ]
+  },
+  "infant-sleep": {
+    "version": 1,
+    "content": "092cce3432893a0e",
+    "steps": [
+      ["home", "A baby lies on the back on a flat sleep surface.", "Inspect the head and the surface from the side."],
+      ["home", "The cot stands beside the adult bed.", "Check that the two sleep surfaces stay separate."],
+      ["home", "Toys and loose bedding move out of the cot.", "Check the full perimeter for remaining soft objects."]
+    ]
+  },
+  "older-weather": {
+    "version": 1,
+    "content": "c39195b7aa7b9915",
+    "steps": [
+      ["decision", "Sudden confusion or exposure to heat or cold", "Text first. Find the emergency action and initial protection from cold."],
+      ["decision", "Heat symptoms in an older adult", "Text first. Check the action for mild symptoms and the emergency route."],
+      ["communication", "A helper and a backup arrange visits on a heat warning day.", "Find the second visit and the backup contact."],
+      ["decision", "Water during heat", "Text first. Identify both reasons to ask a doctor about fluid intake."],
+      ["home", "A helper checks heating, warm clothes and the route outside.", "Separate prevention from first aid for suspected hypothermia."]
+    ]
+  },
+  "pet-livestock": {
+    "version": 1,
+    "content": "b61a85ec1f889402",
+    "steps": [
+      ["supplies", "Identification and health records go into a travel folder.", "Match each record to its animal without real personal data."],
+      ["terrain", "A trailer moves along a primary and a backup route.", "Block the first route and locate a trained helper."],
+      ["supplies", "Feed and drinking water stay separate by species.", "Find the supply for each group."],
+      ["decision", "Evacuation is impossible", "Text first. Find the local hazard plan before selecting shelter."]
+    ]
+  },
+  "pet-small": {
+    "version": 1,
+    "content": "6a090483eeb8e719",
+    "steps": [
+      ["equipment", "A bird travel cage closes before transport.", "Inspect the door and the housing at the destination."],
+      ["equipment", "A reptile enclosure fits in a secure travel space.", "Compare transport and longer stays."],
+      ["equipment", "A small mammal carrier closes with ventilation clear.", "Inspect the gaps and fastening from both sides."]
+    ]
+  },
+  "school-pickup": {
+    "version": 1,
+    "content": "b0cece086e639497",
+    "steps": [
+      ["decision", "An emergency at school", "Text first. Find the instruction to wait for school directions."],
+      ["communication", "Staff confirm the collection point before departure.", "Compare the school address and the designated pickup site."],
+      ["communication", "The family names a backup adult for pickup.", "Check that the school knows who can collect the child."]
     ]
   }
 }
