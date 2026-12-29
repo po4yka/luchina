@@ -98,11 +98,11 @@ import Testing
             #expect(centers(scene, at: t, size: sole) == feet)
             #expect(centers(scene, at: t, size: pelvis) == hips)
             let parts = scene.drawing(at: t).parts
-            let arms = parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == 0.202 }
-            let forearms = parts.filter { $0.shape == .turned(.forearm) && $0.size.x == 0.145 }
+            let arms = parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == AdultFigure.sleeve }
+            let forearms = parts.filter { $0.shape == .turned(.forearm) && $0.size.x == AdultFigure.forearmWidth }
             try #require(arms.count == 2 && forearms.count == 2)
-            #expect(arms.allSatisfy { abs($0.size.y - 0.538) < 0.0001 })
-            #expect(forearms.allSatisfy { abs($0.size.y - 0.411) < 0.0001 })
+            #expect(arms.allSatisfy { abs($0.size.y - AdultFigure.upperArm - 0.123) < 0.0001 })
+            #expect(forearms.allSatisfy { abs($0.size.y - AdultFigure.forearm - 0.041) < 0.0001 })
         }
     }
 

@@ -106,9 +106,9 @@ import Testing
             let wrists = points(drawing, .skin, V3(repeating: 0.085))
             #expect(wrists.contains { simd_distance($0, wrist) < 0.0001 })
             let shoulder = helper.shoulder(side: -1, reach: 0.22)
-            let elbows = points(drawing, .skin, V3(repeating: 0.152))
-            #expect(elbows.contains { abs(simd_distance($0, wrist) - 0.37) < 0.0001
-                && abs(simd_distance($0, shoulder) - 0.415) < 0.0001 })
+            let elbows = points(drawing, .skin, V3(repeating: AdultFigure.elbow))
+            #expect(elbows.contains { abs(simd_distance($0, wrist) - AdultFigure.forearm) < 0.0001
+                && abs(simd_distance($0, shoulder) - AdultFigure.upperArm) < 0.0001 })
             let gap = simd_dot(helper.headCenter - phone.center, helper.right)
             #expect(gap > 0.19)
             #expect(simd_distance(shoulder, wrist) > 0.24)

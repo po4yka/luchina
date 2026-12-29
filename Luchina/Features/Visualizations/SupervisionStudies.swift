@@ -23,9 +23,8 @@ extension SceneDrawing {
         box(basin + [0, 0.058, 0], [1.025, 0.017, 0.764], .sky, radius: 0.008)
         for side: Float in [-1, 1] {
             let wrist = basin + [side * 0.568, 0.09, -0.198]
-            let shoulder = hip + tilt.act([side * 0.298, 0.632, 0])
-            let elbow = recoveryElbow(shoulder, wrist, [side, -0.38, -1])
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            let shoulder = hip + tilt.act([side * AdultFigure.shoulder, 0.632, 0])
+            recoveryArm(shoulder, wrist, pole: [side, -0.38, -1], .teal)
             fingers(wrist: wrist, forward: towardsCamera, palm: -higher, side: side, flex: 0.01)
         }
         let spout = eye + [0.314, 0.102, 0.165]
@@ -129,7 +128,7 @@ private extension SceneDrawing {
             * simd_quatf(angle: 1.15 * (1 - rise), axis: [1, 0, 0])
         let ear = helper.headCenter + simd_quatf(angle: -0.74, axis: higher).act([-0.19, -0.075, 0.041])
         let origin = helper.hip + helper.forward * 0.496 + higher * 0.37 - helper.right * 0.15
-        let arc = (towardsCamera * 0.12 - helper.right * 0.28) * sin(.pi * rise)
+        let arc = (towardsCamera * 0.2 - helper.right * 0.2) * sin(.pi * rise)
         let phone = origin + (ear - origin) * rise + arc
         let grip = tilt.act(higher)
         let wrist = phone - grip * 0.106 - tilt.act([0, 0, 0.051])

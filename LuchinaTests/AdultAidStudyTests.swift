@@ -97,11 +97,11 @@ import Testing
             let forearms = parts.filter { $0.shape == .turned(.forearm) }
             try #require(sleeves.count == 2 && forearms.count == 2)
             for (sleeve, forearm) in zip(sleeves, forearms) {
-                #expect(abs(sleeve.size.y - 0.544) < 0.0001 && abs(forearm.size.y - 0.417) < 0.0001)
-                let (shoulder, elbow) = ends(sleeve, 0.415), (joint, wrist) = ends(forearm, 0.37)
+                #expect(abs(sleeve.size.y - AdultFigure.upperArm - 0.129) < 0.0001 && abs(forearm.size.y - AdultFigure.forearm - 0.047) < 0.0001)
+                let (shoulder, elbow) = ends(sleeve, AdultFigure.upperArm), (joint, wrist) = ends(forearm, AdultFigure.forearm)
                 #expect(simd_distance(elbow, joint) < 0.0001)
                 if i == 50 {
-                    #expect(simd_distance(shoulder, wrist) > 0.98 * 0.785)
+                    #expect(simd_distance(shoulder, wrist) > 0.98 * AdultFigure.reach)
                     shoulders.append(shoulder)
                 }
             }
