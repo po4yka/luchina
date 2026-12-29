@@ -5,7 +5,7 @@ typealias V3 = SIMD3<Float>
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
     case mat, still
-    case skin, nail, helperSkin, helperNail, grayHair, chestnut, darkHair, fairHair, bone, fabric, rubber, brass, aluminum, leather, glass
+    case skin, nail, helperSkin, helperNail, grayHair, chestnut, darkHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
 /// Each point is [height from the bottom, fraction of the outer radius].

@@ -1,6 +1,23 @@
 import Foundation
 import simd
 
+/// What a face shows. Each weight belongs to one shape of the model, so one expression can change into another.
+struct SceneExpression: Equatable {
+    /// The names of the shapes in `scripts/body_faces.py`. The patient only has the last one.
+    static let shapes = ["Attention", "Effort", "Speech", "RescueBreath", "Relaxed"]
+    var weights = SIMD8<Float>()
+
+    static let calm = Self(), attention = only(0), effort = only(1), speech = only(2), rescueBreath = only(3), relaxed = only(4)
+
+    private static func only(_ index: Int) -> Self {
+        var face = Self()
+        face.weights[index] = 1
+        return face
+    }
+
+    subscript(_ shape: String) -> Float? { Self.shapes.firstIndex(of: shape).map { weights[$0] } }
+}
+
 /// A person with a skinned body. The renderer sets the joints, the clothes and the shape of the chest.
 struct ScenePerson {
     enum Look { case patient, helper, second }
@@ -13,6 +30,7 @@ struct ScenePerson {
     var breath: Float = 0
     /// From 0 to 1. At 1 both eyes are closed.
     var eyesClosed: Float = 0
+    var expression = SceneExpression.calm
     var bareChest = false
 }
 
@@ -184,6 +202,7 @@ struct SceneStage {
             stage.people[index].press = simd_mix(a.people[index].press, b.people[index].press, t)
             stage.people[index].breath = simd_mix(a.people[index].breath, b.people[index].breath, t)
             stage.people[index].eyesClosed = simd_mix(a.people[index].eyesClosed, b.people[index].eyesClosed, t)
+            stage.people[index].expression.weights = simd_mix(a.people[index].expression.weights, b.people[index].expression.weights, SIMD8(repeating: t))
         }
         for index in a.props.indices {
             stage.props[index].open = simd_mix(a.props[index].open, b.props[index].open, t)
@@ -407,6 +426,8 @@ extension SceneStage {
             }
             pose.head = simd_quatf(angle: 0.014 * wave(5.7), axis: [0, 1, 0]) * pose.head
             people[index].pose = pose
+            // Who speaks opens and closes the mouth slowly.
+            people[index].expression.weights[2] *= 0.6 + 0.4 * wave(0.9)
             // A blink takes 0.16 seconds.
             let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
             people[index].eyesClosed = max(people[index].eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))

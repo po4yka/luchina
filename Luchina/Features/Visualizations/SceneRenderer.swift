@@ -589,9 +589,15 @@ extension VisualScene {
     /// The color of open skin in the picture. The nails are paler than it. `OPEN` in scripts/body_textures.py has the same values.
     private static let openSkin: [CGFloat] = [0.97, 0.90, 0.86]
 
-    /// Load the file once. Each person gets a clone, which shares the mesh.
-    static func load() async throws -> Entity {
-        guard let url = Bundle.main.url(forResource: "adult", withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
+    /// Each person has a model with its own face, hair and clothes on the same skeleton. Load each file once.
+    /// People with the same look get clones, which share the mesh.
+    static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity {
+        let name = switch look {
+        case .patient: "adult"
+        case .helper: "helper"
+        case .second: "second"
+        }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
         return try await Entity(contentsOf: url)
     }
 
@@ -637,13 +643,15 @@ extension VisualScene {
         let local = figure.joints.local
         model.jointTransforms = order.map { Transform(scale: .one, rotation: local[$0].rotation, translation: local[$0].translation) }
         guard var shapes = model.components[BlendShapeWeightsComponent.self] else { return }
+        // The upper lids go down with the eyes. Without this, a person who looks down shows only the white of the eyes.
+        let down = max(0, -figure.joints.turn("head").inverse.act(figure.joints.turn("eye_L").act([0, 0, 1])).y)
         for set in shapes.weightSet.indices {
             for (index, name) in shapes.weightSet[set].weightNames.enumerated() {
                 shapes.weightSet[set].weights[index] = switch name {
                 case "ChestPress": figure.person.press
                 case "ChestRise": figure.person.breath
-                case "EyesClosed": figure.person.eyesClosed
-                default: BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
+                case "EyesClosed": max(figure.person.eyesClosed, 1.3 * down)
+                default: figure.person.expression[name] ?? BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
                 }
             }
         }
@@ -684,7 +692,7 @@ extension VisualScene {
                 }
                 return skin
             case "Hair":
-                let hair: SceneTint = look == .patient ? .chestnut : look == .helper ? .darkHair : .fairHair
+                let hair: SceneTint = look == .patient ? .grayHair : look == .helper ? .chestnut : .darkHair
                 return surface(mark == nil ? hair : .graphite, roughness: 0.55)
             case "Shirt": return cloth(look == .patient ? .sage : look == .helper ? .blue : .teal)
             case "Trousers": return cloth(look == .patient ? .slate : .graphite)
@@ -742,12 +750,15 @@ extension VisualScene {
             model.addChild(joints.root)
         }
         if !pose.people.isEmpty {
-            let source = try await SceneBody.load()
-            var meshes: [Bool: MeshResource] = [:]
-            bodies = try pose.people.map { figure in
-                let bare = figure.person.bareChest, mesh = try meshes[bare] ?? SceneBody.mesh(source, bareChest: bare)
-                meshes[bare] = mesh
-                return try SceneBody(source, mesh: mesh)
+            var sources: [ScenePerson.Look: Entity] = [:]
+            var meshes: [ScenePerson.Look: [Bool: MeshResource]] = [:]
+            for figure in pose.people {
+                let look = figure.person.look, bare = figure.person.bareChest
+                if sources[look] == nil { sources[look] = try await SceneBody.load(look) }
+                guard let source = sources[look] else { continue }
+                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare)
+                meshes[look, default: [:]][bare] = mesh
+                bodies.append(try SceneBody(source, mesh: mesh))
             }
             for body in bodies { model.addChild(body.root) }
         }

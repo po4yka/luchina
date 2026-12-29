@@ -387,7 +387,10 @@ struct BodyJoints {
     private mutating func look(at point: V3) {
         let head = turn("head")
         for name in ["eye_L", "eye_R"] {
-            let local = head.inverse.act(simd_normalize(point - position(name)))
+            var local = head.inverse.act(simd_normalize(point - position(name)))
+            // Lower than this, the lower lid would hide the iris.
+            local.y = max(local.y, -0.26 * simd_length(V3(local.x, 0, local.z)))
+            local = simd_normalize(local)
             let full = simd_quatf(from: [0, 0, 1], to: local)
             set(name, head * simd_slerp(BodyPose.level, full, min(1, 0.45 / max(0.001, full.angle))))
         }
