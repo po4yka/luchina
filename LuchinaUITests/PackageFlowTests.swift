@@ -147,7 +147,7 @@ final class PackageFlowTests: XCTestCase {
 
     func testWithdrawalReplacesAnOpenGuide() throws {
         let server = try PackageServer()
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1]}]}"#.utf8)
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[2]}]}"#.utf8)
         server.publish(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list]))
         server.hold("/guides/1/withdrawals.json", 1)
         open(server)

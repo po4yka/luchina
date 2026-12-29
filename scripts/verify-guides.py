@@ -131,8 +131,9 @@ def check_review(review, guide, code):
     return True
 
 
-def check_references(guides, approved):
+def check_references(guides, approved, withdrawn=frozenset()):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
+    visible = (approved | APP_GUIDES) - withdrawn
     patterns = {"en": r"cards? (“[^”]+”(?: (?:or|and) “[^”]+”)*)",
                 "ru": r"карточ\w+ («[^»]+»(?: (?:или|и) «[^»]+»)*)"}
     for language, pattern in patterns.items():
@@ -159,13 +160,13 @@ def check_references(guides, approved):
                         targets.add(titles[title])
                 for target in targets:
                     require(target in guides and target != name, f"{name} links to an unknown card or itself: {target}")
-                    require(name not in approved or target in approved,
+                    require(name not in visible or target in visible,
                             f"{name} is approved, but it sends the reader to the hidden card {target}")
 
 
 def check_guide(guide, stem, resources=RESOURCES):
     name = guide.get("id")
-    fields = set(guide) - {"discreet", "digitalSection"}
+    fields = set(guide) - {"discreet", "callWarning", "digitalSection"}
     if "digitalSection" in guide:
         require(guide.get("discreet") is True and guide["digitalSection"] in {"tracking", "accounts", "threats", "fraud", "protection"},
                 f"{stem} needs a discreet digital guide with a known section")
@@ -175,6 +176,12 @@ def check_guide(guide, stem, resources=RESOURCES):
     require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
     require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")
     require(guide["medical"] is (name not in APP_GUIDES), f"{name} must use the reviewed format")
+    if "callWarning" in guide:
+        warning = guide["callWarning"]
+        require(guide.get("discreet") and guide["medical"] and isinstance(warning, dict)
+                and set(warning) == set(INTERFACE_LANGUAGES)
+                and all(isinstance(value, str) and value.strip() and not re.search(r"[\d{}]", value) for value in warning.values()),
+                f"{name} needs a discreet call warning in every interface language")
     require(guide["symbol"] and guide["license"], f"{name} needs a symbol and a license")
     date.fromisoformat(guide["updated"])
     for key, source in guide["sources"].items():
@@ -286,7 +293,7 @@ def main():
             state = "approved" if name in approved else "hidden, no approval by the owner"
         print(f"{name} version {guide['version']}, content {code}: {state}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, approved - withdrawn)
+    check_references(guides, approved, withdrawn)
 
 
 if __name__ == "__main__":
