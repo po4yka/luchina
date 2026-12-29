@@ -23,16 +23,20 @@ import Testing
     @Test func noseContactStaysAboveTheNostrilsAndTheMouthStaysOpen() throws {
         let pose = simd_quatf(angle: 0.173, axis: [1, 0, 0])
         let expected = V3(0, 0.36, 0) + pose.act([0, -0.03, 0.182])
+        // The hand leans with the forearm, so the thumb is a little higher than the index finger.
+        let across = simd_quatf(angle: 0.21, axis: [0, 0, 1]).act([1, 0, 0])
         for t: Float in [1, 0.83, 0.75, 0.94] {
             let model = parts(.noseContact, t)
             let mouth = try #require(model.first { $0.tint == .ink && $0.size.x == 0.057 })
+            let nostrils = model.filter { $0.tint == .leather && $0.size.x == 0.014 }
             #expect(mouth.center.y < expected.y && mouth.size.y > 0.03)
             for i in [0, 4] {
                 let radius = (WorkingHand.widths[i] - 0.012) * 0.204 / 2
-                let target = expected + V3((i == 4 ? 1 : -1) * (0.023 + radius), 0, 0)
+                let target = expected + across * (i == 4 ? 1 : -1) * (0.023 + radius)
                 #expect(model.contains {
                     $0.tint == .skin && $0.shape == .ball && simd_distance($0.center, target) < 0.0001
                 })
+                #expect(nostrils.count == 2 && nostrils.allSatisfy { $0.center.y < target.y - radius })
             }
         }
     }
