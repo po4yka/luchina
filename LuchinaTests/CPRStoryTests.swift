@@ -125,9 +125,8 @@ import Testing
 
     /// The renderer finds the clothes and the shapes by name, so a new model file must keep all names.
     @Test @MainActor func theModelKeepsItsSkeletonClothesAndShapesWithAndWithoutTheShirt() async throws {
-        let source = try await SceneBody.load()
-        for bare in [false, true] {
-            let mesh = try SceneBody.mesh(source, bareChest: bare), body = try SceneBody(source, mesh: mesh)
+        for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.helper, false), (.second, false)] {
+            let source = try await SceneBody.load(look), mesh = try SceneBody.mesh(source, bareChest: bare), body = try SceneBody(source, mesh: mesh)
             #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers", "Shoes", "Soles"]))
             #expect(body.shapeNames.isSuperset(of: ["ChestPress", "ChestRise", "EyesClosed"]))
             #expect(body.shapeNames.isSuperset(of: BodyRig.adult.shapes.keys))
@@ -142,8 +141,21 @@ import Testing
         #expect(looks.contains(.patient) == (scene == .adultUntil))
     }
 
-    @Test @MainActor func theHighlightMarksTheSkinAndTheClothesAreMatte() async throws {
-        let source = try await SceneBody.load(), body = try SceneBody(source, mesh: SceneBody.mesh(source, bareChest: false))
+    /// The people share the skeleton, so each movement fits each of them. The models are different, so each person has another face.
+    @Test @MainActor func eachPersonHasAnotherModelOnTheSameSkeleton() async throws {
+        var skeletons = Set<[String]>(), sizes = Set<Int>()
+        for look in [ScenePerson.Look.patient, .helper, .second] {
+            let mesh = try SceneBody.mesh(try await SceneBody.load(look), bareChest: false)
+            let skeleton = try #require(mesh.contents.skeletons.first { $0.joints.count == BodyRig.adult.names.count })
+            skeletons.insert(skeleton.joints.map { "\($0.name) \($0.restPoseTransform.translation)" })
+            sizes.insert(mesh.contents.models.flatMap(\.parts).reduce(0) { $0 + $1.positions.count })
+        }
+        #expect(skeletons.count == 1)
+        #expect(sizes.count == 3)
+    }
+
+    @Test(arguments: [ScenePerson.Look.patient, .helper, .second]) @MainActor func theHighlightMarksTheSkinAndTheClothesAreMatte(_ model: ScenePerson.Look) async throws {
+        let source = try await SceneBody.load(model), body = try SceneBody(source, mesh: SceneBody.mesh(source, bareChest: false))
         func tints(_ look: ScenePerson.Look, mark: SceneTint?) -> Set<SceneTint> {
             var used = Set<SceneTint>()
             body.paint(ScenePerson(look: look, pose: CPRPoses.patient()), mark: mark) { tint in
@@ -156,7 +168,7 @@ import Testing
         for look in looks {
             #expect(!tints(look, mark: nil).contains(.amber), "\(look)")
             let marked = tints(look, mark: .amber)
-            #expect(marked.isSuperset(of: [.amber, .ink]) && marked.isDisjoint(with: [.skin, .helperSkin, .sage, .blue, .teal, .chestnut, .darkHair, .fairHair]), "\(look)")
+            #expect(marked.isSuperset(of: [.amber, .ink]) && marked.isDisjoint(with: [.skin, .helperSkin, .sage, .blue, .teal, .grayHair, .chestnut, .darkHair]), "\(look)")
         }
         #expect(Set(looks.map { tints($0, mark: nil).intersection([.sage, .blue, .teal]) }).count == 3)
         #expect(body.materials.allSatisfy { ($0 as? PhysicallyBasedMaterial)?.metallic.scale ?? 0 == 0 })

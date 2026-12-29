@@ -589,9 +589,15 @@ extension VisualScene {
     /// The color of open skin in the picture. The nails are paler than it. `OPEN` in scripts/body_textures.py has the same values.
     private static let openSkin: [CGFloat] = [0.97, 0.90, 0.86]
 
-    /// Load the file once. Each person gets a clone, which shares the mesh.
-    static func load() async throws -> Entity {
-        guard let url = Bundle.main.url(forResource: "adult", withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
+    /// Each person has a model with its own face, hair and clothes on the same skeleton. Load each file once.
+    /// People with the same look get clones, which share the mesh.
+    static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity {
+        let name = switch look {
+        case .patient: "adult"
+        case .helper: "helper"
+        case .second: "second"
+        }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
         return try await Entity(contentsOf: url)
     }
 
@@ -684,7 +690,7 @@ extension VisualScene {
                 }
                 return skin
             case "Hair":
-                let hair: SceneTint = look == .patient ? .chestnut : look == .helper ? .darkHair : .fairHair
+                let hair: SceneTint = look == .patient ? .grayHair : look == .helper ? .chestnut : .darkHair
                 return surface(mark == nil ? hair : .graphite, roughness: 0.55)
             case "Shirt": return cloth(look == .patient ? .sage : look == .helper ? .blue : .teal)
             case "Trousers": return cloth(look == .patient ? .slate : .graphite)
@@ -737,12 +743,15 @@ extension VisualScene {
             model.addChild(joints.root)
         }
         if !pose.people.isEmpty {
-            let source = try await SceneBody.load()
-            var meshes: [Bool: MeshResource] = [:]
-            bodies = try pose.people.map { figure in
-                let bare = figure.person.bareChest, mesh = try meshes[bare] ?? SceneBody.mesh(source, bareChest: bare)
-                meshes[bare] = mesh
-                return try SceneBody(source, mesh: mesh)
+            var sources: [ScenePerson.Look: Entity] = [:]
+            var meshes: [ScenePerson.Look: [Bool: MeshResource]] = [:]
+            for figure in pose.people {
+                let look = figure.person.look, bare = figure.person.bareChest
+                if sources[look] == nil { sources[look] = try await SceneBody.load(look) }
+                guard let source = sources[look] else { continue }
+                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare)
+                meshes[look, default: [:]][bare] = mesh
+                bodies.append(try SceneBody(source, mesh: mesh))
             }
             for body in bodies { model.addChild(body.root) }
         }

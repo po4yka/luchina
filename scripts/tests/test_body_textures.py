@@ -17,6 +17,18 @@ class BodyTexturesTests(unittest.TestCase):
         self.assertEqual(len(colors[0]), 3)
         self.assertEqual(colors[0], colors[1])
 
+    def test_the_painted_hair_and_skin_have_the_colors_of_the_app(self):
+        """The hair on the skin and the brows are painted for one hair color and one skin color of the app."""
+        app = (ROOT / "Luchina/Features/Visualizations/SceneMaterials.swift").read_text()
+        body = (ROOT / "Luchina/Features/Visualizations/SceneRenderer.swift").read_text()
+        painted = dict(re.findall(r'"(\w+)": 0x([0-9A-F]{6})', re.search(r"TINTS = \{.*\}", (ROOT / "scripts/body_textures.py").read_text()).group()))
+        self.assertEqual(len(painted), 5)
+        for name, color in painted.items():
+            self.assertIn(f"case .{name}: 0x{color}", app)
+        people = dict(re.findall(r'"(adult|helper|second)": \{[^\n]*"hair": "(\w+)"', (ROOT / "scripts/build-bodies.py").read_text()))
+        tints = re.search(r"look == \.patient \? \.(\w+Hair) : look == \.helper \? \.(\w+) : \.(\w+)", body).groups()
+        self.assertEqual((people["adult"], people["helper"], people["second"]), tints)
+
 
 if __name__ == "__main__":
     unittest.main()
