@@ -6,52 +6,52 @@
   "medical": true,
   "symbol": "person.2.wave.2.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "kidsready": {
+    "ut": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
       "title": "Make a Plan",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/kids/make-a-plan",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/make-a-plan.html",
       "region": "US",
-      "published": "2026-04-29",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "femacall": {
-      "title": "What's the best way to communicate after a disaster?",
-      "publisher": "US FEMA",
-      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
+    "ca": {
+      "title": "Communication Plan",
+      "publisher": "Sacramento County",
+      "url": "https://sacramentoready.saccounty.gov/us/en/prepare/communication-plan.html",
       "region": "US",
-      "published": "2025-06-18",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "cdceq": {
-      "title": "Preparing for Earthquakes",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/earthquakes/safety/index.html",
-      "region": "US",
-      "published": "2026-08-21",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "ge": {
+      "title": "FAQ",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
-    "planready": {
-      "title": "Make A Plan",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/plan",
+    "school": {
+      "title": "Reunify – SRM Specific Action",
+      "publisher": "Nebraska Department of Education",
+      "url": "https://www.education.ne.gov/safety/reunify-srm-specific-action/",
       "region": "US",
-      "published": "2026-09-01",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "olderready": {
-      "title": "Older Adults",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/older-adults",
-      "region": "US",
-      "published": "2026-03-26",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,109 +70,169 @@
   "steps": [
     {
       "text": {
-        "en": "Choose one person in another city whom everybody in the family contacts. It can be easier to reach than a person nearby.",
-        "ru": "Выберите человека в другом городе, которому сообщат о себе все в семье. С ним может быть проще связаться, чем с теми, кто рядом."
+        "en": "Ask a friend or relative in another region to pass on family news in an emergency. If separated, each person should contact them when safe. A message may get through even if local lines are busy.",
+        "ru": "Попросите друга или родственника из другого региона передавать вести семье при бедствии. Если вас разлучит, пусть каждый свяжется с ним, как только это будет безопасно. Сообщение может пройти даже при перегрузке местных линий."
       },
       "support": [
         {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Agree on places to meet: near the home, in your district and outside the city. The card “Agree on a meeting point” helps.",
-        "ru": "Договоритесь, где встретиться: рядом с домом, в своём районе и за городом. Поможет карточка «Как договориться о встрече»."
-      },
-      "support": [
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Write the phone numbers and the meeting places on paper. Give a copy to everybody. A child can keep it in a school bag.",
-        "ru": "Запишите телефоны и места встречи на бумаге. Дайте копию каждому. Ребёнок может держать её в рюкзаке."
-      },
-      "support": [
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Save the same contacts in every phone.",
-        "ru": "Сохраните те же контакты в каждом телефоне."
-      },
-      "support": [
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Agree to text each other in an emergency and not to call: messages get through more easily. If there is danger, call the emergency number.",
-        "ru": "Договоритесь, что в ЧС будете писать друг другу сообщения, а не звонить: сообщения доходят легче. При опасности звоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "kidsready",
-          "passage": "Make a Plan"
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
         },
         {
-          "source": "femacall",
-          "passage": "What's the best way to communicate after a disaster?"
+          "source": "plan",
+          "passage": "Plan what to do in case you are separated during an emergency"
         }
       ]
     },
     {
       "text": {
-        "en": "Ask the school or kindergarten what it does in an emergency, and where and how you can collect your child.",
-        "ru": "Узнайте в школе или детском саду, что там делают в ЧС и где и как можно забрать ребёнка."
+        "en": "For danger at home, choose an exact safe spot outside nearby. For small children, pick the same side of the street. Teach them to wait there for a parent or trusted adult. For evacuation or unsafe return, choose an accessible backup outside the neighborhood, within walking distance if possible. See the card “Agree on a meeting point”.",
+        "ru": "На случай опасности дома выберите точное безопасное место на улице рядом с домом. С малышами выберите свою сторону улицы. Научите их ждать там родителя или взрослого, которому доверяете. На случай эвакуации или если возвращаться опасно, выберите доступную всем запасную точку за пределами своего района, по возможности в пешей доступности. Поможет карточка «Как договориться о встрече»."
       },
       "support": [
         {
-          "source": "cdceq",
-          "passage": "Plan and practice what to do if an earthquake strikes."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Think of relatives who live alone, do not hear well or do not use a smartphone. Agree who contacts them.",
-        "ru": "Подумайте о родных, которые живут одни, плохо слышат или не пользуются смартфоном. Решите, кто с ними свяжется."
-      },
-      "support": [
-        {
-          "source": "planready",
-          "passage": "Step 2: Assess Your Household Needs"
+          "source": "plan",
+          "passage": "Plan what to do in case you are separated during an emergency"
         },
         {
-          "source": "olderready",
-          "passage": "Plan Ahead"
+          "source": "ca",
+          "passage": "Reuniting with family members"
+        },
+        {
+          "source": "ut",
+          "passage": "Family reunification plans"
         }
       ]
     },
     {
       "text": {
-        "en": "Practise the plan with the family and change it when phone numbers, a school or a job change.",
-        "ru": "Отработайте план всей семьёй и обновляйте его, когда меняются номера телефонов, школа или работа."
+        "en": "Give everyone a paper copy of the phone numbers and meeting places. Put a copy in each child’s school bag. Save the numbers in each phone too.",
+        "ru": "Дайте каждому бумажный список телефонов и мест встречи. Положите копию в школьный рюкзак каждого ребёнка. Сохраните номера и в телефонах."
       },
       "support": [
         {
-          "source": "kidsready",
-          "passage": "Make a Plan"
+          "source": "ca",
+          "passage": "Contact information"
         },
         {
-          "source": "planready",
-          "passage": "Step 4: Practice Your Plan"
+          "source": "ut",
+          "passage": "Emergency contact information"
+        },
+        {
+          "source": "plan",
+          "passage": "Plan what to do in case you are separated during an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree when to check in and write down the time zone. Decide who will try to reach someone who misses a check-in, what other method to use and how to get news from your contact in the other region.",
+        "ru": "Договоритесь, когда выходить на связь, и укажите часовой пояс. Решите, кто попробует связаться с тем, от кого нет вестей, каким ещё способом это сделать и как узнать новости у вашего помощника из другого региона."
+      },
+      "support": [
+        {
+          "source": "ut",
+          "passage": "Out-of-area emergency contact"
+        },
+        {
+          "source": "ut",
+          "passage": "Organize your family/household plan"
+        },
+        {
+          "source": "ut",
+          "passage": "Why is communication important?"
+        },
+        {
+          "source": "plan",
+          "passage": "Create Your Emergency Plan in Just 3 Steps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone is in immediate danger, call emergency services without waiting for a check-in. For family news, try a short text if the network is busy.",
+        "ru": "При непосредственной опасности сразу звоните в экстренную службу. Не ждите назначенного времени связи. Если сеть перегружена, попробуйте передать новости семье коротким текстовым сообщением."
+      },
+      "support": [
+        {
+          "source": "ge",
+          "passage": "WHEN TO CALL 112"
+        },
+        {
+          "source": "ut",
+          "passage": "Family communication plans"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask how the school or day care will tell you where and when to collect your child. Check what ID to bring and how to authorize another adult in advance. Give staff an updated copy of your contact details.",
+        "ru": "Узнайте, как школа или детский сад сообщит, где и когда забрать ребёнка. Уточните, какой документ взять и как заранее оформить разрешение для другого взрослого. Передайте сотрудникам обновлённый список контактов."
+      },
+      "support": [
+        {
+          "source": "ut",
+          "passage": "Organize your family/household plan"
+        },
+        {
+          "source": "school",
+          "passage": "Notification to parents & their expectations"
+        },
+        {
+          "source": "ca",
+          "passage": "Contact information"
+        },
+        {
+          "source": "plan",
+          "passage": "Plan what to do in case you are separated during an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree who will contact relatives who live alone, have difficulty hearing or do not have a phone. Choose a way each person can use and practise together.",
+        "ru": "Решите, кто свяжется с близкими, которые живут одни, плохо слышат или не имеют телефона. Подберите доступный каждому способ и попробуйте его вместе."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Plan for everyone in your home"
+        },
+        {
+          "source": "plan",
+          "passage": "Create Your Emergency Plan in Just 3 Steps"
+        },
+        {
+          "source": "ut",
+          "passage": "Why is communication important?"
+        },
+        {
+          "source": "ut",
+          "passage": "Messengers and notes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Practise the plan with everyone. After a change of phone number, school or workplace, check the contacts again and replace old copies.",
+        "ru": "Отрепетируйте план всей семьёй. При смене номера, школы или работы проверьте контакты и замените старые копии."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Create Your Emergency Plan in Just 3 Steps"
+        },
+        {
+          "source": "ut",
+          "passage": "Family group chats"
+        },
+        {
+          "source": "ut",
+          "passage": "Organize your family/household plan"
+        },
+        {
+          "source": "ut",
+          "passage": "Emergency contact information"
         }
       ]
     }

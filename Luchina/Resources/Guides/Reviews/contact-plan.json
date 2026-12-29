@@ -1,5 +1,5 @@
 {
-  "content": "b0582ccb6873bbc2",
+  "content": "45a0c26f6cac24d7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -189,6 +189,95 @@
         {
           "text": "Step 8, both, low: The card mentions practicing with family only. The source for older adults also recommends practicing with the people in the support network who will assist during an emergency.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6aedf5fcaa561ac9",
+      "findings": [
+        {
+          "text": "Step 2 (ut, plan): Both languages omit the need for an exact outdoor meeting point near home and a backup reachable on foot where possible, accounting for mobility limitations.",
+          "resolution": "Specified exact outdoor and backup points. Added walking distance where possible and mobility needs."
+        },
+        {
+          "text": "Step 4 (ut, plan): The supplied passages do not establish the prescribed sequence of trying another communication method before contacting the designated out-of-area contact. Utah recommends that everyone contact that person when separated.",
+          "resolution": "Everyone now contacts the designated person if separated. The plan no longer prescribes a sequence for other attempts."
+        },
+        {
+          "text": "Step 6 (school): The controlled-release guidance includes bringing identification and arranging previously authorized substitute collectors. The card omits identification and does not clearly require advance authorization under the school's local procedure.",
+          "resolution": "Added advance authorization under local rules and a check of the required identification."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7e1667b0fcb57196",
+      "findings": [
+        {
+          "text": "Step 2 (plan, ca, ut): Both languages omit when to use each meeting place. Agree to use the nearby spot for a home emergency and the outside-area spot when evacuation is required or returning home is unsafe. Otherwise family members may head to different places or return toward danger.",
+          "resolution": "Distinguished the nearby meeting point for a home emergency from the outside-area point for evacuation or unsafe return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "25b0aec92b66de7c",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "25b0aec92b66de7c",
+      "findings": [
+        {
+          "text": "Steps 1, 2 (ut, ca, plan): Both steps use the same phrase 'outside your area' / 'за пределами района' for two different distances—a distant contact outside the disaster and overloaded-tower zone (ut: out of county/region/state; ca: out of town) versus a walkable backup meeting point (ut: outside your neighborhood, roughly 2–3 miles). In Russian, 'за пределами района' can mean an adjacent city district sharing the same outage/hazard, risking a contact too close or a meeting point too far to walk to.",
+          "resolution": "Distinguished a contact in another region from an accessible backup point outside the neighborhood."
+        },
+        {
+          "text": "Step 2 (ut): When planning for young children, ut specifies placing the near-home meeting spot on the same side of the street so children do not cross the road during an emergency.",
+          "resolution": "Added a nearby meeting point that avoids crossing the road with small children."
+        },
+        {
+          "text": "Step 6 (school, ca, plan): The supplied source passages are truncated and omit school, so the school/daycare notification, ID, and advance pickup-authorization claims cannot be verified against the supplied sources. Also, 'Update the contact list' does not clearly state to provide a copy to the school or daycare to keep on file, as ca and plan recommend.",
+          "resolution": "Checked Nebraska’s school reunification instructions on notification, ID and authorized pickup directly. Added giving staff current contact details as Sacramento County and the Red Cross recommend."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "157d32464537f76e",
+      "findings": [
+        {
+          "text": "Step 2 (ut): Both languages omit teaching young children to wait at the safe meeting spot until a parent or trusted adult collects them. Children could leave and become separated again.",
+          "resolution": "Utah, Family reunification plans, tells young children to wait at the safe meeting place. Step two now includes this condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7421d20727c75485",
+      "findings": [
+        {
+          "text": "Step 2 (ut, plan): Russian «за пределами квартала» permits a backup meeting point just beyond one city block, potentially still inside the neighborhood being evacuated. Both sources specify outside the neighborhood.",
+          "resolution": "Changed the Russian boundary to the area outside the neighborhood, as in the Utah and Red Cross plans."
         }
       ]
     }

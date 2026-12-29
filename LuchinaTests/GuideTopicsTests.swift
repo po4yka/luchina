@@ -51,8 +51,51 @@ import UIKit
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func evacuationRoutesRespectTheCurrentLibrary(_ language: AppLanguage) throws {
+        let files = GuideLibrary.bundledFiles
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        #expect(index.groups(in: .evacuationFamily) == GuideGrouping.evacuationFamily.groups)
+        let selection = Set(GuideGrouping.evacuationFamily.groups.flatMap { index[$0].map(\.id) })
+        #expect(selection.isSuperset(of: ["chemical-release", "chemical-exposure", "chemical-indoors", "evacuation-with-infant", "family-drill"]))
+        let publicOnly = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        for mode in [Mode.offline, .evacuating] {
+            #expect(Set(mode.availableGuides(in: Guide.catalog(app, library: publicOnly)).map(\.id)) == GuideLibrary.appGuides)
+        }
+        var decision = try #require(catalog.first { $0.id == "evacuate-or-shelter" })
+        #expect(decision.related(at: 1, in: app, library: library).first?.id == "earthquake")
+        #expect(decision.related(at: 6, in: app, library: library).first?.id == "chemical-release")
+        decision.version += 1
+        #expect(decision.related(at: 1, in: app, library: library).isEmpty)
+        let outside = try #require(catalog.first { $0.id == "chemical-release" })
+        #expect(outside.related(at: 0, in: app, library: publicOnly).isEmpty)
+        #expect(outside.related(at: 0, in: app, library: library).prefix(2).map(\.id) == ["chemical-indoors", "chemical-exposure"])
+        for (id, step, target) in [("contact-plan", 1, "meeting-point"), ("overloaded-networks", 2, "share-status")] {
+            let source = try #require(catalog.first { $0.id == id })
+            let link = try #require(source.related(at: step, in: app, library: publicOnly).first)
+            #expect(link.id == target && link.title == catalog.first { $0.id == target }?.title)
+            let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(target)","versions":[2]}]}"#.utf8)
+            let revoked = GuideLibrary(files: files, withdrawals: list, showHidden: true)
+            #expect(!source.related(at: step, in: app, library: revoked).contains { $0.id == target })
+        }
+    }
+
+    @Test func correctedChildSearchKeepsTheCallAvailable() throws {
+        let app = AppLocale(language: .russian, region: "GE")
+        let list = GuideLibrary.bundledWithdrawals
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list, showHidden: true)
+        #expect(library.withdrawals.contains("missing-child", 1))
+        let corrected = try #require(library.guides.first { $0.id == "missing-child" })
+        #expect(corrected.version > 1)
+        let locked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
+    }
+
     @Test func withdrawalRemovesTheLastItemAndUnknownPackagesRemainDiscoverable() {
-        let withdrawals = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1]}]}"#.utf8)
+        let withdrawals = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[2]}]}"#.utf8)
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: withdrawals)
         let app = AppLocale(language: .english, region: "GE")
         let catalog = Guide.catalog(app, library: library)

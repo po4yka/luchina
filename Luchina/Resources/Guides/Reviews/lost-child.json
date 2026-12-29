@@ -1,0 +1,77 @@
+{
+  "content": "f5649f93aa7054fe",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62703bd8c7a2def0",
+      "findings": [
+        {
+          "text": "Step 2 (stay, kids, L76–78): Russian broadens a parent with children to any adult with children. Both languages omit the uniform requirement for identifying a security officer.",
+          "resolution": "Named uniformed police or security staff, a shop worker with a name badge and a parent with children."
+        },
+        {
+          "text": "Step 3 (ca): English tells children who have memorized the number to show it, without explaining that they can say it aloud. Russian provides this option.",
+          "resolution": "The child can say a memorized number aloud or show a card."
+        },
+        {
+          "text": "Step 4 (ge, ut, L37–50): Both languages put calling family before emergency help even when the child is in danger. Prioritize emergency help once safe and tell the child to give the dispatcher their location or nearby landmarks first.",
+          "resolution": "Moved emergency help and location first to the opening step. The family call comes later, once safe."
+        },
+        {
+          "text": "Step 5 (kids, L29–34): Both languages prohibit entering a vehicle without permission but omit the prohibition on approaching it. They also omit running in the opposite direction if followed by a vehicle and promptly telling a trusted adult.",
+          "resolution": "Added avoiding the vehicle, running the other way if followed and telling a trusted adult."
+        },
+        {
+          "text": "Step 5 (kids, L87–93): Both languages omit kicking and explicitly pulling away if grabbed. The English instruction to try to get away gives no concrete physical escape action.",
+          "resolution": "Both versions now give concrete actions to pull away, kick and yell for help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c709ff2581b6cc6",
+      "findings": [
+        {
+          "text": "Step 2 (stay, kids): In both languages, looking for a helper could lead a child to wander away from a safe spot. Specify asking someone nearby or calling out from where the child is waiting.",
+          "resolution": "The child now calls out to a nearby helper while staying in the safe spot, as the NCMEC guidance advises."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2a09a5f09a1fba8b",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2a09a5f09a1fba8b",
+      "findings": [
+        {
+          "text": "Step 1 (ut): Omits telling a child who calls emergency services to stay on the line until the operator says it is okay to hang up (ut 'What to do during the call'), risking a frightened child hanging up after naming a landmark.",
+          "resolution": "The child now stays on the phone until the dispatcher says it is safe to hang up, as specified by Be Ready Utah."
+        },
+        {
+          "text": "Step 4 vs Steps 1-3 (ca, kids, stay): Places 'call your family if you have a phone' after Steps 2-3 already direct the child to call out to a nearby adult to help place the call; a child with a working phone should try calling family from a safe spot first.",
+          "resolution": "NCMEC advises calling out and seeking a nearby helper. The sources do not require trying a personal phone before asking for help. The child stays in a safe spot for either route."
+        },
+        {
+          "text": "Step 5 (stay, kids): Warns only against approaching/entering vehicles and being grabbed, omitting guidance not to go anywhere on foot with anyone—including someone the child knows—or leave to help an adult without parent permission (stay notes most abductions involve someone known using ploys; kids notes adults should not ask children for help).",
+          "resolution": "The first two steps explicitly direct the child to stay in the safe place and call out from there. This also rules out walking away with a helper."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

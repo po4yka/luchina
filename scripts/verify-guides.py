@@ -116,15 +116,16 @@ def check_review(review, guide, code):
     return True
 
 
-def check_references(guides, approved):
+def check_references(guides, approved, withdrawn=frozenset()):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
+    visible = (approved | APP_GUIDES) - withdrawn
     for guide in guides.values():
         for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
             titles = {other["title"][language]: name for name, other in guides.items()}
             for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
                 for title in re.findall(pattern, text.get(language, "")):
                     require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
-                    require(guide["id"] not in approved or titles[title] in approved,
+                    require(guide["id"] not in visible or titles[title] in visible,
                             f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
 
 
@@ -207,7 +208,7 @@ def main():
             state = "approved" if name in approved else "hidden, no approval by the owner"
         print(f"{name} version {guide['version']}, content {code}: {state}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, approved - withdrawn)
+    check_references(guides, approved, withdrawn)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,65 @@
+{
+  "content": "6facbce73b2d2ff8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "809dda5b4dd009bd",
+      "findings": [
+        {
+          "text": "Steps 1–2 (cdcradstay, L118–122): After a shelter order, both languages omit the requirement to wait for an official all-clear. A pickup notice and an apparently safe route do not establish permission to leave shelter.",
+          "resolution": "The first step now requires official permission to leave after a shelter order."
+        },
+        {
+          "text": "Steps 4–5 (ncmec): The immediate missing-child instruction appears after directions to travel, check in and wait. State upfront that suspected disappearance requires immediate police contact without waiting for the release process.",
+          "resolution": "The first sentence directs a parent who suspects a disappearance to call police without waiting for pickup."
+        },
+        {
+          "text": "Step 5 (ncmec, avon): Both languages omit identifying information for the police, including the child’s name, physical description and clothing. Give available details without delaying the report.",
+          "resolution": "Added name, appearance and clothing to the report and specified that partial information must not delay it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ea24c3fd1f4aa6c3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ea24c3fd1f4aa6c3",
+      "findings": [
+        {
+          "text": "Steps 1–2 (school, Notification to parents & their expectations): Both languages can imply that parents should travel whenever the route is safe. Make travel conditional on school or day care instructions to collect the child. An emergency alone does not establish that pickup has begun.",
+          "resolution": "Pickup now requires an instruction from staff as well as a safe route. The shelter order in the first step still applies."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ea24c3fd1f4aa6c3",
+      "findings": [
+        {
+          "text": "Steps 1, 5 (ncmec, school): Missing-child guidance is duplicated and inconsistent—Step 1 says 'call police immediately' without mentioning staff, whereas Step 5 says 'alert police and staff immediately'. Step 1 also places 'Check the school or day care notice. The children may have moved.' after 'call police immediately' without clarifying that a delayed pickup or relocation alone does not mean a child is missing.",
+          "resolution": "Both warnings apply to suspected disappearance. The first gives the urgent police action. The later step covers notification of staff and identifying details. The revised pickup instruction separately requires a request from staff."
+        },
+        {
+          "text": "Step 6 (found): Steps 1 and 5 instruct calling police if a child is missing, but Step 6 only says to tell the family relay contact once reunited, omitting notifying police when a reported child is found (found 'Tell the police').",
+          "resolution": "The final step now directs anyone who reported a disappearance to notify police as soon as the person is found. Added the Police.uk instructions on notifying police."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

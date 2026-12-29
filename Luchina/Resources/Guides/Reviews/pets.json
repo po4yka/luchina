@@ -1,5 +1,5 @@
 {
-  "content": "07324f7f0ee36610",
+  "content": "59a15e1731713d00",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -229,6 +229,56 @@
       "date": "2026-12-28",
       "content": "07324f7f0ee36610",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d0c8b655a2540742",
+      "findings": [
+        {
+          "text": "Step 1 (usfire, petfire): Both languages omit calling the fire department from outside and reporting any people still inside as well as pets.",
+          "resolution": "Added an outside call to firefighters and locations of people and animals left behind."
+        },
+        {
+          "text": "Step 2 (shelter, cdcpets): 'Local rules vary' obscures the explicit American Red Cross guarantee that service animals are welcome and are distinct from pets. Ordinary pets may be housed separately.",
+          "resolution": "Separated assistance animals from ordinary pets and added separate housing. A United States shelter policy cannot guarantee admission in other regions."
+        },
+        {
+          "text": "Step 5 (cdcpets, pets): Both languages omit registering the microchip with the manufacturer and keeping the address current. Implantation alone does not establish the required registration.",
+          "resolution": "Added manufacturer registration and current contact details including address."
+        },
+        {
+          "text": "Steps 5–6 (cdcpets, petfire): The preparation instructions omit keeping the carrier or leash near the exit and practising evacuation with the whole household and pets. Carrier familiarization alone does not cover rapid evacuation.",
+          "resolution": "Added placement near the exit and household evacuation practice with pets."
+        },
+        {
+          "text": "Step 7 (pets): The livestock plan omits suitable vehicles and trailers for each animal type, experienced drivers and handling equipment at the destination. It also gives no advance contingency decision if evacuation is impossible.",
+          "resolution": "Added suitable trailers, drivers, equipment and advance shelter planning if transport fails."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18c1c9356f26eb98",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18c1c9356f26eb98",
+      "findings": [
+        {
+          "text": "Step 2 (pets, cdcpets): States only that shelters 'may house them separately' / 'могут разместить отдельно', omitting that many shelters do not accept pets at all (unlike evacuation-shelter Step 3).",
+          "resolution": "Explicitly included refusal as well as separate housing."
+        }
+      ]
     }
   ],
   "decision": null

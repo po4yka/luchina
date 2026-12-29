@@ -1,5 +1,5 @@
 {
-  "content": "2072ec18000299b9",
+  "content": "de06dbb27ed50289",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -421,6 +421,114 @@
         {
           "text": "Step 13, both, low: The card gives the all-clear condition but omits the instruction to follow any further official directions about what to do when going outside.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0925be21c61c17f0",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (ammonia, chlorine): Both languages direct people outdoors to move away and await shelter instructions. For known outdoor ammonia or chlorine releases, go indoors and shelter immediately if possible. Leave the area if entry is impossible.",
+          "resolution": "Step 1 now gives the immediate indoor shelter branch for a known outdoor chlorine or ammonia release and the CDC fallback when entry is impossible."
+        },
+        {
+          "text": "Steps 1 and 4 (response): Upwind positioning appears only after calling and decontamination. Include it in the initial escape instruction and specify moving as far away as possible.",
+          "resolution": "Step 1 now gives distance and wind direction at once, as in CDC Get away. Step 5 explains upwind."
+        },
+        {
+          "text": "Step 3 (eye, acid, clean): Both languages omit the minimum 20-minute eye rinse, continued rinsing while awaiting help for strong chemicals, and prolonged water irrigation for chemical burns. Opening another card must not interrupt irrigation.",
+          "resolution": "Steps 3 and 4 now give both NHS rinse durations, continued rinsing for strong chemicals and a warning against interruptions."
+        },
+        {
+          "text": "Step 3 (city, clean): The instruction to remove clothing omits cutting off garments that would pass over the head, removing contact lenses and isolating contaminated items. These omissions risk further exposure.",
+          "resolution": "Steps 3 and 4 now include glasses, lenses, cutting off overhead garments and separating items. The linked CDC-based guide explains containment."
+        },
+        {
+          "text": "Step 4 (georgia): The contaminated-area instructions omit moving quickly without running to avoid raising dust and avoiding contact with buildings and objects.",
+          "resolution": "Step 5 now includes the Georgian emergency service guidance on speed, dust and avoiding contact with surfaces."
+        },
+        {
+          "text": "Step 5 (evacuate): The evacuation branch omits protective clothing, essential medicines, the emergency kit and taking pets already with you. Step 7 places supplies only in the sheltering sequence.",
+          "resolution": "Step 6 now includes the CDC evacuation clothing, medicines, kit and pets without a return trip."
+        },
+        {
+          "text": "Steps 6 and 8 (shelter): Both languages omit closing the fireplace damper and sealing window air conditioners and exhaust openings, leaving potential routes for contaminated air.",
+          "resolution": "Steps 7 and 9 now include the damper, window unit and exhaust openings from the CDC shelter checklist."
+        },
+        {
+          "text": "Step 7 (shelter, ammonia, chlorine): No floor guidance is provided when local instructions are unavailable. General CDC shelter guidance favors the highest possible floor, but trapped people need opposite guidance for ammonia and chlorine. The card omits both chemical-specific exceptions.",
+          "resolution": "Step 8 now distinguishes confirmed chlorine from confirmed ammonia if trapped. The opposite CDC directions make an unconditional floor choice unsafe for an unknown release."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cdf80d876b0701fe",
+      "findings": [
+        {
+          "text": "Steps 1 and 7 [ammonia, chlorine, shelter]: The general instruction to move as far away as possible precedes the immediate shelter instruction for known outdoor chlorine or ammonia releases. Closing windows and stopping ventilation come only after lengthy first-aid steps, potentially allowing gas inside.",
+          "resolution": "Step 1 now puts immediate shelter, closed windows and ventilation shutdown first for confirmed outdoor chlorine or ammonia. The CDC escape option follows if entry is impossible."
+        },
+        {
+          "text": "Step 3 [clean, eye]: Both languages give a duration only for splashes. For burning eyes or impaired vision after gas exposure without a splash, the CDC specifies 10–15 minutes of flushing and no eye drops.",
+          "resolution": "Step 3 now gives the CDC rinse duration for eye symptoms from fumes alone and excludes eye drops. It keeps the separate NHS minimum for direct contamination."
+        },
+        {
+          "text": "Step 4 [clean, response]: Both languages omit immediate washing of contaminated but unburned skin and hair. The instruction to rinse burns alone can leave other chemicals on the body.",
+          "resolution": "Step 4 now calls for immediate washing of other skin and hair with mild soap and water while the burn receives water alone."
+        },
+        {
+          "text": "Step 4 [chlorine]: The unconditional instruction to remove contaminated clothing immediately omits the exception for clothing frozen to the skin by chlorine. Thaw it with plenty of lukewarm water before removal.",
+          "resolution": "Step 4 now gives the CDC chlorine exception. Fabric frozen to skin needs plenty of lukewarm water before removal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6bc8868e2aceae9a",
+      "findings": [
+        {
+          "text": "Steps 3–4 (clean, response, acid): Both languages can lead users to finish 20 minutes or more of eye rinsing before removing contaminated clothing and washing skin. Instruct them to start decontamination concurrently if possible, without interrupting eye rinsing.",
+          "resolution": "Step 3 now makes simultaneous removal and washing explicit where possible, without stopping the eye rinse. This preserves prompt cleanup and the NHS irrigation advice."
+        },
+        {
+          "text": "Step 4 (clean, city, chlorine): Simply setting contaminated items aside can expose others, especially in a shared shelter. Specify safe containment or, for chlorine when responders are available, leaving the items for responders, reporting their location and moving away.",
+          "resolution": "Step 5 now distinguishes the CDC chlorine exception from protected double bagging. Others stay away and washing must not wait."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6bc8868e2aceae9a",
+      "findings": [
+        {
+          "text": "Step 1 (response, shelter, ammonia, chlorine): Ambiguous for someone already inside during an unknown or non-chlorine/ammonia outdoor release (within this card's scope), because it only instructs sheltering indoors for a known chlorine or ammonia release and moving away for other releases while outdoors. Russian also drops the qualifier 'known' ('При выбросе хлора или аммиака' vs. 'known outdoor chlorine or ammonia release'), weakening protection against misidentifying the gas (compare Step 8). Lead with checking local alerts to decide whether to shelter or evacuate, since evacuating can be dangerous in some releases.",
+          "resolution": "Step 1 now starts with local orders and keeps people indoors out of the cloud. Both languages require confirmed gas identity for the immediate shelter branch."
+        },
+        {
+          "text": "Step 3 (eye, clean): Neither source limits the 10–15 minute eye rinse to 'fumes alone' (clean gives 10–15 minutes generally for burning or vision changes; eye requires at least 20 minutes for chemical eye exposure and flags any sight changes as needing immediate emergency care). This unsupported distinction risks under-rinsing gas, vapor, or mist exposures and omits the emergency-care warning for vision changes; Russian 'едкое' ('caustic/corrosive') is also narrower than English 'strong chemicals'. Add eye's rinse-safety details (not hot/cool or lukewarm water, gentle flow, hold the eye open) and warn not to put contact lenses back in. Reorder and clarify 'Remove contaminated glasses and lenses. Wash your hands. Do not interrupt rinsing.'—a lone person cannot do all three without pausing rinsing, and touching eyes before washing hands risks further contamination.",
+          "resolution": "The guide now gives the CDC range for burning or abnormal vision and the longer NHS minimum if a chemical entered the eye. It drops the restriction to fumes. It adds emergency help for vision changes and retains continued rinsing for a strong chemical. The guide now includes gentle flow, open eyes, clean hands and no lens reuse. Simultaneous cleanup is conditional on uninterrupted irrigation."
+        },
+        {
+          "text": "Step 4 (acid, clean, chlorine): Omits key decontamination safeguards for users who stay on this card: the fallback when scissors are unavailable to cut overhead clothing (close eyes and mouth, hold breath); lukewarm water, not scrubbing, and keeping runoff out of eyes, nose, and mouth when washing skin and hair; not applying creams or other chemicals to burns and getting hospital treatment; and isolating/double-bagging contaminated items (or leaving them for responders for chlorine) and keeping them out of regular trash rather than only 'Set dirty items aside'.",
+          "resolution": "The next steps now cover protective removal, the overhead fallback, washing without scrubbing or face runoff, water alone and hospital care for burns, and CDC containment and disposal. The linked guide covers the full cleanup sequence."
+        },
+        {
+          "text": "Step 5 (response, georgia, cloth): Order issue—Step 1 tells people outdoors to move 'upwind', but the definition of upwind, moving quickly without running/raising dust/touching spills, and the warning that cloth masks do not protect against gases or vapours appear only after calling and decontamination. Place these escape and mask precautions with or immediately after Step 1.",
+          "resolution": "Step 1 now gives the wind direction and immediate movement and mask precautions. The later detail repeats them outside the first-aid sequence."
         }
       ]
     }

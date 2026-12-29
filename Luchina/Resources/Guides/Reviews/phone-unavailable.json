@@ -1,0 +1,85 @@
+{
+  "content": "9fe34bc0a49462ab",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "440c621c028c85d5",
+      "findings": [
+        {
+          "text": "Step 1 (ut): Both versions omit getting to safety before calling when evacuation is necessary and fail to specify giving the location first in case the call drops.",
+          "resolution": "Added safe evacuation before the call where required and location as the first detail for dispatch."
+        },
+        {
+          "text": "Step 3 (ut, cdceqafter): Both versions omit the preference for texting a family contact when a borrowed mobile phone is available. Calls consume more network capacity and may fail during congestion.",
+          "resolution": "The borrowed-phone step now suggests a short text to the agreed contact."
+        },
+        {
+          "text": "Step 5 (cdcradstay): Both versions omit waiting for an official all-clear before leaving shelter during a chemical emergency. Personal judgment that the route and destination are safe is insufficient.",
+          "resolution": "Added the requirement to wait for an official all-clear after a shelter order."
+        },
+        {
+          "text": "Step 5 (ca, ut): The Russian instruction drops the requirement to use the agreed meeting place. Neither version distinguishes the nearby meeting point from the alternative outside the affected neighborhood.",
+          "resolution": "Specified both agreed points and the conditions for each."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "24f948eeec494bf8",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "440c621c028c85d5",
+      "findings": [
+        {
+          "text": "Scope (EN vs RU): EN says 'during an emergency', while RU says 'во время бедствия' ('during a disaster'), which is narrower and excludes personal emergencies like theft, injury, or being stranded without a phone.",
+          "resolution": "Broadened the Russian scope to emergency situations."
+        },
+        {
+          "text": "Step 1 (ut): Reverses 'ut's' ('What to do during the call') priority to give the location first (street address, city, landmarks, and exact place in the building) in case the call drops, omits staying on the line until the operator says to hang up, and leaves ambiguous whether 'Say what happened and where.' is spoken to the bystander or dispatcher. Also the cited 'ut' ('Messengers and notes') passage is about hand-delivered notes when technology fails, not asking someone nearby to call emergency services.",
+          "resolution": "Reordered the call script to start with location and added staying on the line. The bystander can relay a request for urgent help when the person has no phone."
+        },
+        {
+          "text": "Step 2 (cdceqafter): Omits 'cdceqafter's' ('Outside the home') instruction to wait until local authorities say it is safe before entering a damaged building, and borrows earthquake-specific guidance without that context.",
+          "resolution": "Added the official safe entry condition."
+        },
+        {
+          "text": "Step 3 (ut, ca): Omits 'ut's' ('Family communication plans' / 'Out-of-area emergency contact') key instruction to text instead of calling on overloaded mobile networks when possible because calls use more bandwidth. RU translates 'your family contact outside the area' as 'знакомому за пределами района, который передаёт новости семьи' ('acquaintance/friend'), narrowing out relatives.",
+          "resolution": "Now suggests texting the agreed contact without restricting that role to an acquaintance."
+        },
+        {
+          "text": "Step 4 (nnedvplan, discreet): Raises an interpersonal-harm/tracking risk ('if someone could use them to find or harm you'), yet the card is not marked 'discreet: true', so users do not get the discreet UI warnings ('Quick close', 'Read aloud? People nearby can hear it.'). Step 4 also omits 'nnedvplan's' ('Protect your address') instruction to ask the trusted recipient not to pass on your location/address.",
+          "resolution": "Added the request not to relay the location. Kept ordinary navigation because the subject of this card is phone unavailability. The separate safe-location-sharing guide uses discreet mode."
+        },
+        {
+          "text": "Step 5 (ca, ut, cdcradstay): RU says 'Идите на встречу' ('go to the meeting') instead of specifying the agreed meeting place ('месту встречи'). It also omits the 'ca'/'ut' distinction between the two meeting places (near home vs outside the neighborhood, based on emergency scale), and borrows 'cdcradstay' (chemical-emergency guidance) without noting its instruction to wait for the official 'all clear' before leaving shelter.",
+          "resolution": "Named both agreed places and specified that officials must authorize leaving shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "24f948eeec494bf8",
+      "findings": [
+        {
+          "text": "Step 5 (cdcradstay, ca, ut): \"Use your agreed meeting point near home\" immediately follows the shelter-in-place sentence without qualifying that it applies only when you are not told to shelter in place (and when only the home/immediate area is affected, if safe to go outside); as ordered, it can read as telling someone sheltering indoors to go outside. Also, Russian \"дождитесь разрешения выйти\" drops \"official\" (EN: \"official all-clear\"); specify that clearance to leave shelter must come from officials per 'cdcradstay'.",
+          "resolution": "Shelter orders take priority. A safe planned meeting now requires permission to move and a reason to use the specific point."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

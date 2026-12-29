@@ -1,5 +1,5 @@
 {
-  "content": "39d05eea46488006",
+  "content": "da54aa6358d063d9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -660,6 +660,118 @@
         {
           "text": "Step 10, both, low: The card omits the instruction to let friends and family know before leaving for the return journey and again upon arrival.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cd3abae10b741087",
+      "findings": [
+        {
+          "text": "Step 1 (chem): Both languages reduce chemical sheltering to staying inside. The source also requires sealing off the space and following current official instructions. Make clear that the subsequent evacuation steps do not apply while sheltering.",
+          "resolution": "Added a stop for shelter orders and instructions to seal the room as directed."
+        },
+        {
+          "text": "Steps 1 and 7–8 (nj): The instruction to use the current official route comes after the instruction to leave. Users following spoken steps may depart before hearing how to select the route.",
+          "resolution": "Moved the official route to the first action."
+        },
+        {
+          "text": "Step 5 (gas, nj): The gas-leak warning omits immediate departure for a strong smell or uncertainty, calling the gas utility from a safe location, avoiding phones and other ignition sources near the leak, and not attempting to shut off gas when it smells.",
+          "resolution": "Added immediate exit, ignition and valve precautions, and the gas company call from safety."
+        },
+        {
+          "text": "Step 5 (nj, nws): The unconditional instruction against stopping to disconnect appliances omits the time-permitting flood precautions and the need to follow local utility instructions. The sources give different utility rules for different circumstances.",
+          "resolution": "Made utility action conditional on time, safety and local instructions."
+        },
+        {
+          "text": "Step 8 (nws): Both languages omit what to do if moving floodwater traps you. Move to the highest possible point and call for emergency help if possible.",
+          "resolution": "Added the highest reachable point and rescue call for trapped people."
+        },
+        {
+          "text": "Step 9 (sac, privacy): The blanket prohibition on leaving a visible address is unsupported as general evacuation guidance. Sacramento recommends leaving destination information when time permits. The privacy source addresses people at risk of being located by an abuser.",
+          "resolution": "Limited the visible-address warning to people who could be harmed if located."
+        },
+        {
+          "text": "Step 10 (burbank, home): Both languages omit checking outside for gas leaks, fallen power lines and structural damage before entry. Official permission to return does not establish that an individual home is safe.",
+          "resolution": "Added an outside check for gas, wires and damage before entry."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3d44ad2c3cfad183",
+      "findings": [
+        {
+          "text": "Step 1 (chem, nj): Both languages tell users who shelter in place to stop before the alert-monitoring step. Tell them to keep monitoring official instructions, including any later evacuation order.",
+          "resolution": "Added continued alert monitoring while sheltering. Explicitly limited the following steps to evacuation."
+        },
+        {
+          "text": "Steps 3–5 (gas): The gas leak warning comes after instructions to collect belongings and dress. Put immediate exit and ignition precautions before these optional actions.",
+          "resolution": "Moved immediate departure for a gas leak before clothing and belongings."
+        },
+        {
+          "text": "Step 5 (gas): Russian «не звоните» prohibits calls only. The source prohibits using a telephone near the leak, including other phone use.",
+          "resolution": "Russian now prohibits all phone use near a gas leak."
+        },
+        {
+          "text": "Step 5 (home, nws): Russian wording can imply that touching wet equipment is prohibited only when standing in water. Both languages should distinguish wet equipment from the separate prohibition on operating electrical equipment while standing in water.",
+          "resolution": "Separated wet equipment and standing water into distinct instructions."
+        },
+        {
+          "text": "Step 10 (home, burbank): English makes staying out conditional on doubt. Visible structural damage or downed power lines require staying out pending professional inspection even if the occupant feels confident.",
+          "resolution": "Made visible hazards independent reasons to stay outside until a specialist confirms safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "51a96000139bd08d",
+      "findings": [
+        {
+          "text": "Step 3 (gas): Both languages omit the warning against using lifts or operating vehicles near a suspected leak. Explicitly prohibit both to prevent ignition during evacuation.",
+          "resolution": "Added lifts and vehicles to the ignition precautions. The gas warning now explicitly excludes optional tasks."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "51a96000139bd08d",
+      "findings": [
+        {
+          "text": "Step 1 vs Steps 4-5 (nj, evacready): Step 1 tells you to take the official route now, before the gas-leak check (Step 3), clothing/bag (Step 4) and utility shutoff (Step 5), which can mislead if read sequentially.",
+          "resolution": "The evacuation order remains first. The gas step explicitly skips optional actions and precedes clothing and utilities."
+        },
+        {
+          "text": "Step 2 (petfire): 'Who is still inside' / 'кто остался внутри' implies only people; include telling rescuers where any pets left behind may be.",
+          "resolution": "Named both people and pets."
+        },
+        {
+          "text": "Step 3 (gas): Omits warnings not to use elevators or spark-producing electrical equipment/controls (beyond switches) and to keep others away from the gas odor.",
+          "resolution": "Added lifts, electrical controls, vehicles and a warning to others."
+        },
+        {
+          "text": "Step 4 (nj, sac): EN 'long clothing' is vague compared to long-sleeved shirts and long pants, and RU 'рубашку с рукавами' omits 'длинными' (long), risking insufficient sleeve coverage.",
+          "resolution": "Specified long trousers and long sleeves."
+        },
+        {
+          "text": "Step 5 (burbank): Covers wet equipment and standing in water, but omits not touching electrical equipment if you are wet yourself (cf. return-home Step 7).",
+          "resolution": "Added the wet-person precaution from Burbank."
+        },
+        {
+          "text": "Step 8 (nws): 'Avoid floodwater' omits explicit warnings not to walk or drive into floodwater or go around barricades.",
+          "resolution": "Explicitly prohibited walking and driving through floodwater or around barriers."
         }
       ]
     }

@@ -1,0 +1,85 @@
+{
+  "content": "1762f2a54f901607",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92facaff80c7f99e",
+      "findings": [
+        {
+          "text": "Step 1 (avon, hours): Both versions omit prompt police reporting for a missing adult whose safety or welfare is at risk without confirmed immediate danger. Users could proceed directly to humanitarian tracing.",
+          "resolution": "Added prompt police reporting for adults when there are safety concerns, before the tracing steps."
+        },
+        {
+          "text": "Step 2 (family): English says a relative should make the request, which implies a preference. The service accepts requests only from family members and excludes third-party requests. Russian conveys the requirement.",
+          "resolution": "Both languages now limit requests to family members."
+        },
+        {
+          "text": "Step 6 (family): Both versions place the option to stop tracing under the condition that the person has been found. The requester can ask the service to stop at any time.",
+          "resolution": "The option to stop tracing now stands alone and applies at any time."
+        },
+        {
+          "text": "Step 6 (found, family): Both versions omit stopping public appeals where possible and distinguishing notification that someone was found from disclosure of their whereabouts against their wishes.",
+          "resolution": "Added stopping public appeals and removing posters where possible without disclosing an adult’s whereabouts against their wishes."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61fd884c8a6b9088",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92facaff80c7f99e",
+      "findings": [
+        {
+          "text": "Step 1 (ncmec, avon, ifrcrfl): Directs 'call the police immediately' for a missing child without an 'if safe' caveat or conflict/migration context, which may be unsafe or unsuitable within the card's war, crisis, and migration scope ('ifrcrfl', 'family').",
+          "resolution": "In a conflict or migration context the police contact is conditional on safety. Immediate danger still requires urgent help."
+        },
+        {
+          "text": "Step 2 (EN vs RU, family): EN weakens the eligibility rule to 'A family member should make the request.', whereas RU says 'Обратиться должен родственник пропавшего.' and 'family' ('Can you help me find someone I am not related to?') explicitly states it cannot assist friends or people contacting on behalf of someone else—a family member must make the request. Also omits 'family's' notes that irregular residency status does not bar help ('Who do we help?') and that the service cannot help resolve family disputes.",
+          "resolution": "Made the family requirement explicit and clarified that immigration status does not bar help. The scope is separation by a crisis, not family disputes."
+        },
+        {
+          "text": "Step 3 (avon, ifrcrfl, hours, nnedvplan): Omits 'avon's' ('Step 2') date of birth and physical description (partially mitigated by 'Ask which details the service needs'). Cited passages 'ifrcrfl' ('Search methods') and 'hours' ('Keep a record') do not actually support the listed checklist (last contact, possible destination, how to reach you safely).",
+          "resolution": "Added date of birth, description and last sighting. The police checklist supplies suggested details. The tracing service determines what it needs."
+        },
+        {
+          "text": "Step 4 (nnedvplan): Cited passage 'nnedvplan' ('Protect your address') addresses not sharing your address with friends/family or local businesses and does not mention avoiding public/online posting.",
+          "resolution": "Used the broader consent and safety precaution without naming a publication channel."
+        },
+        {
+          "text": "Step 5 (EN vs RU, ifrcrfl, family): RU says 'передать семье весточку' ('pass a message to the family'), which is narrower than EN 'pass on a family message' and 'ifrcrfl'/'family' (exchanging messages between separated relatives, including with the missing person).",
+          "resolution": "Both versions now refer to exchanging messages with relatives."
+        },
+        {
+          "text": "Step 6 (found, family): Placing 'You can ask the tracing service to stop.' after 'When the person is found' omits 'family's' qualifier 'at any time' ('How long will you work on my case?'), implying stopping applies only once found. Also omits 'found's' points that police need to confirm the person is safe and well (and may want to talk in person) and that missing posters/social media publicity should be taken down ('Tell other people').",
+          "resolution": "Separated stopping a request at any time from notification when found. Included police welfare checks and ending appeals."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61fd884c8a6b9088",
+      "findings": [
+        {
+          "text": "Step 6 (found): \"Do not disclose an adult’s location against their wishes\" (RU: \"Не раскрывайте, где находится взрослый, против его воли\") does not distinguish sharing with family, friends, or the public from telling police/emergency services or acting when an adult cannot stay safe alone. Per 'found', the non-disclosure rule describes police withholding a competent adult's location from others, while police still must confirm the person is safe and well.",
+          "resolution": "Separated notification to police for a welfare check from the person’s wishes about disclosing their location to others."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

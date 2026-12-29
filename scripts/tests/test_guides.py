@@ -90,6 +90,15 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_bundled_app_references_respect_withdrawals(self):
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        for source, target in [("contact-plan", "meeting-point"), ("overloaded-networks", "share-status")]:
+            with self.subTest(source=source):
+                verifier["check_references"](guides, {source})
+                with self.assertRaisesRegex(ValueError, f"hidden card {target}"):
+                    verifier["check_references"](guides, {source}, {target})
+                verifier["check_references"](guides, {source}, {source, target})
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))

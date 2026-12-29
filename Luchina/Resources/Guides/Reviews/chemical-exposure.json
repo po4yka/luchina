@@ -1,0 +1,118 @@
+{
+  "content": "34b5a6b79c26f7e4",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "583e26c99668ecf2",
+      "findings": [
+        {
+          "text": "Steps 1–2 (eye, clean): Eye irrigation is limited to a splash. CDC also directs people to flush burning eyes or abnormal vision after exposure, even without a recognized splash.",
+          "resolution": "The scope and steps 1 and 2 now cover eye irritation and vision changes without a splash, per CDC."
+        },
+        {
+          "text": "Steps 2–4 (clean, acid): The sequential wording can postpone lens removal, clothing removal and skin decontamination until the eye rinse ends or medical help arrives. Make clear that other urgent decontamination should proceed without interrupting eye irrigation.",
+          "resolution": "Steps 1 and 3 now tell readers to start other cleanup promptly without waiting for help or interrupting eye rinsing."
+        },
+        {
+          "text": "Step 2 (eye, clean): The 20-minute minimum is supported by NHS eye guidance, but continuing until medical help takes over is specified for strong chemicals. The card extends that instruction to every splash without distinguishing the CDC 10–15-minute guidance for symptomatic exposure.",
+          "resolution": "Step 2 now distinguishes the NHS minimum after a splash, continued rinsing for strong chemicals and CDC timing for symptoms without a splash."
+        },
+        {
+          "text": "Step 2 and timer interface (eye): If the eye timer is used, “Time is up” and “Время вышло” can imply that rinsing should stop at 20 minutes. This is a minimum, and strong chemical exposure requires continued rinsing while awaiting help.",
+          "resolution": "No timer is attached to this step. The text states the NHS minimum and when to continue rinsing. No countdown can indicate a stopping point."
+        },
+        {
+          "text": "Step 4 (clean, chlorine): Clothing removal is introduced only for skin contact, although the card also covers contaminated clothing. It omits the fallback when garments cannot be cut and the chlorine exception for clothing frozen to the body.",
+          "resolution": "Step 4 now covers contaminated clothing without visible skin contamination, the CDC fallback for overhead clothing and frozen clothing after chlorine exposure."
+        },
+        {
+          "text": "Steps 5–6 (acid, clean): Washing the entire body with soap conflicts with the instruction to put nothing else on a chemical burn. Explicitly exclude burned areas from soap washing and continue water irrigation.",
+          "resolution": "Steps 5 and 7 restrict soap to unburned areas. The NHS burn instruction takes priority on injured skin."
+        },
+        {
+          "text": "Step 7 (clean): Blotting is relegated to a fallback after washing. CDC places gentle blotting of contaminated skin, face, hands and hair before undressing and washing.",
+          "resolution": "Step 3 now places gentle blotting of liquid before undressing and washing. Dry material is brushed away as specified by the NHS."
+        },
+        {
+          "text": "Steps 3 and 8 (clean): Contaminated clothing and lenses remain uncontained until after washing and dressing. CDC directs immediate double-bagging during removal, followed by separate containment of used materials, including drying materials, and storage in a closed container.",
+          "resolution": "Step 6 separates items during removal and covers double bags before washing without delaying urgent rinsing. Step 8 adds used towels, wipes and a closed container as in CDC guidance."
+        },
+        {
+          "text": "Step 8 (chlorine): The universal instruction to collect contaminated items conflicts with chlorine-specific guidance to leave them for available emergency responders, report their location and move away.",
+          "resolution": "Step 6 now gives the CDC exception for chlorine when responders are available. Step 8 defers disposal to responders."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a40e7067b2e620a5",
+      "findings": [
+        {
+          "text": "Steps 1–2 [eye, clean]: The distinction between splashes and all other exposures leaves direct contact with dry chemicals in the eye without clear immediate irrigation instructions if symptoms have not started. The 10–15-minute rule can also conflict with continued rinsing for a strong chemical that entered the eye without a splash.",
+          "resolution": "Steps 1 and 2 call for immediate rinsing even for dry particles before symptoms appear. The NHS minimum covers liquid or solid contact. The CDC interval covers symptoms from fumes alone."
+        },
+        {
+          "text": "Steps 2–5 and 7 [clean, response, acid]: The sequence can make users wait through 20 minutes of eye rinsing or an hour of burn rinsing before removing contaminated clothes or washing other exposed skin. Make clear that decontamination should proceed concurrently where possible, ideally within the first 10 minutes. ",
+          "resolution": "Step 1 now states the CDC target for prompt removal and showering during eye rinsing where possible. Step 5 also directs washing other skin without waiting for burn irrigation to end."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76c381d369cfa9f3",
+      "findings": [
+        {
+          "text": "Step 1 (clean, chlorine, response): The unconditional instruction to move into clean air can prompt someone already sheltered from an outdoor release to go outside. Clarify that users should leave the contaminated area without entering a hazardous cloud and follow shelter or evacuation instructions.",
+          "resolution": "Step 1 now excludes entering a hazardous cloud and calls for following local shelter or evacuation instructions, as in CDC guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76c381d369cfa9f3",
+      "findings": [
+        {
+          "text": "Step 1 (clean, chlorine, acid): 'remove loose clothing and shower while rinsing' (Russian: 'одежду, которая легко снимается' / 'easy to remove', minor EN/RU mismatch) precedes Step 4's cautions to thaw chlorine-frozen fabric first and not pull contaminated clothes over the head; cross-reference those warnings here and clarify that 'Do not wait for rinsing to end' means do not delay removing clothes/washing until eye rinsing finishes.",
+          "resolution": "Step 1 now protects frozen fabric and avoids overhead removal. It specifies showering during eye rinsing only if possible."
+        },
+        {
+          "text": "Step 2 (eye, clean): Neither source limits the 10–15 minute eye rinse to 'fumes alone' (clean gives 10–15 minutes generally for burning or vision changes; eye sets a minimum of 20 minutes for chemical eye exposure and flags any sight changes as needing immediate emergency care). This unsupported distinction risks under-rinsing gas, vapor, or mist exposures; Russian 'едкое' ('caustic/corrosive') is also narrower than English 'strong chemical'.",
+          "resolution": "The guide now gives the CDC range for burning or abnormal vision and the longer NHS minimum if a chemical entered the eye. It drops the restriction to fumes. It adds emergency help for vision changes and retains continued rinsing for a strong chemical."
+        },
+        {
+          "text": "Step 3 (eye, clean, chlorine): Places 'Remove contact lenses as soon as possible' before 'Protect your hands with gloves if available', risking transferring chemical into the eyes from unwashed bare hands. Also clarify 'Do not interrupt eye rinsing for these steps' for a person acting alone who cannot simultaneously keep rinsing while brushing, blotting, gloving, and removing lenses.",
+          "resolution": "Step 3 now prioritizes uninterrupted eye irrigation when alone and clean hands before handling lenses."
+        },
+        {
+          "text": "Step 4 (chlorine): Mentions removing clothing but omits removing jewelry and accessories, which can trap chemicals against the skin.",
+          "resolution": "Step 4 now includes jewellery and accessories per the CDC chlorine guidance."
+        },
+        {
+          "text": "Step 5 and Step 7 (acid, clean): Step 5 instructs washing other exposed skin while rinsing a burn with water alone, and Step 7 uses mild soap while warning only to keep runoff out of eyes, nose, and mouth—also warn to keep soapy runoff off chemical burns.",
+          "resolution": "Step 7 now keeps soapy water off burns in line with the NHS water-only guidance."
+        },
+        {
+          "text": "Step 8 (clean, chlorine): Order issue—instructs drying off and putting on clean clothes before double-bagging contaminated wipes and towels (reversing clean's order), risking re-contamination of clean clothes while handling dirty items.",
+          "resolution": "Step 8 now places used items in bags before putting on clean clothes as in CDC cleanup."
+        },
+        {
+          "text": "Step 5 and Step 9 (poison, eye): Directs the user to get medical help / hospital treatment without warning not to drive yourself (both sources explicitly warn not to drive to A&E and to ask someone else or call for an ambulance).",
+          "resolution": "Step 9 now includes the NHS advice to ask for a driver or call an ambulance instead of driving."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

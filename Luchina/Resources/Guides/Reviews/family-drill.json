@@ -1,0 +1,81 @@
+{
+  "content": "ffbd1e018561053e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7aa2833a408f5975",
+      "findings": [
+        {
+          "text": "Step 2 (kids): Both versions ask children whom they would approach without identifying the recommended helpers or rehearsing the interaction. The source specifies a police officer, store clerk or parent with children.",
+          "resolution": "Children now practise asking a police officer, shop worker or parent with children for help."
+        },
+        {
+          "text": "Steps 3–4 (plan, ut, ca): Neither version rehearses when to use each of the two meeting places. A nearby point is for a local emergency, while a point outside the neighborhood is for evacuation or inability to return home. An alternative route alone does not cover this distinction.",
+          "resolution": "Added separate practice for the local emergency and the evacuation or unsafe return scenario."
+        },
+        {
+          "text": "Step 4 (ut): Both versions omit teaching young children to wait at the nearby meeting point until a parent or trusted adult arrives.",
+          "resolution": "Added waiting at the nearby safe point for a parent or trusted adult."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d08932ea2df9b181",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7aa2833a408f5975",
+      "findings": [
+        {
+          "text": "Step 2 (ut): Omits 'ut's' ('What to do during the call') drill-relevant safety rule for accidental calls ('Never hang up'; wait for the operator and explain it was an accident), as well as giving the full street address, city, landmarks, and exact place in the building and staying on the line.",
+          "resolution": "Placed the no-dial instruction first. Added staying on the line and explaining an accidental call, plus location and landmarks."
+        },
+        {
+          "text": "Step 3 (ut): Tells households to try a check-in with the agreed out-of-area contact without warning to inform/get permission from that contact before the drill ('ut', 'Out-of-area emergency contact': 'Ask for permission before choosing your out-of-state contact so they know their role'). Step 1 only warns household members it is a drill, so an unwarned contact could panic. Also omits 'ut's' guidance to practice texting rather than calling.",
+          "resolution": "The outside contact now agrees to the drill before a practice text."
+        },
+        {
+          "text": "Step 4 (plan, ut, ca): All three cited sources instruct picking at least two meeting places (right outside the home and outside the neighborhood), whereas Step 4 refers to 'the meeting place' ('места встречи') in the singular. It also omits 'ut's' ('1. Outside your home') child-safety instruction to pick an exact spot on the same side of the street so younger children do not cross the road, and 'plan's' recommendation to practice evacuating twice a year.",
+          "resolution": "Both meeting points are practised separately. Added avoiding a road crossing for young children. This card describes one drill without prescribing a calendar."
+        },
+        {
+          "text": "Step 5 (EN vs RU, cdcradstay, ut): EN says 'Practise' the stay-inside case, while RU weakens this to 'Обсудите' ('Discuss'). It also omits 'cdcradstay's' ('Next steps') rule to wait for the official 'all clear' before going outside, and 'ut's' ('Emergency information sources') advice not to rely on just one source of alerts/information.",
+          "resolution": "Both versions now practise indoor shelter, use different alert sources and wait for official permission to leave."
+        },
+        {
+          "text": "Step 6 (plan, ut, ca): Cited 'plan' ('Create Your Emergency Plan in Just 3 Steps') does not mention asking what did not work or replacing old copies. Step 6 also omits updating copies shared with schools, daycares, or workplaces ('plan', 'ca', 'ut').",
+          "resolution": "Added distributing updated details to school or day care. The household review keeps the plan current."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d08932ea2df9b181",
+      "findings": [
+        {
+          "text": "Step 2 (ge, ut): Move \"Pretend to call emergency services without dialing\" before the call script (\"Practise giving your location first...\") so participants, especially children, do not dial while starting the drill, and note that if someone dials by mistake they must stay on the line and explain it was an accident ('ut') rather than hanging up, since false calls divert emergency help and may be illegal ('ge').",
+          "resolution": "The drill starts without dialing and covers the safe response to an accidental call."
+        },
+        {
+          "text": "Step 3 (ut): Clarify that the out-of-area contact should also be told it is a drill before practising contact (Step 1 may be read as covering only household members), and clarify the order of \"Practise reaching the person outside your area... Put the phones away. Have everyone find the numbers and meeting places on paper\" so it is clear whether phones are put away before or after the practice message/call.",
+          "resolution": "Added advance agreement and made the text precede the paper exercise."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

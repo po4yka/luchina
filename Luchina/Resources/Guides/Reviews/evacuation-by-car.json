@@ -1,0 +1,61 @@
+{
+  "content": "24e9e40e6cea99e2",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c61995f78179c90c",
+      "findings": [
+        {
+          "text": "Steps 1–3 (buckle, ev, evacready): The first instruction says to depart before checking range and securing occupants. In sequential or spoken use, drivers could start moving before confirming they can reach safety or fastening restraints.",
+          "resolution": "The command to leave now follows range and restraint checks."
+        },
+        {
+          "text": "Steps 2 and 5 (ev): The card warns against driving through floodwater but omits the separate prohibition on driving or charging an EV that has already been flooded or submerged, even after the water recedes.",
+          "resolution": "Prohibited driving or charging an electric vehicle after flooding."
+        },
+        {
+          "text": "Step 3 (cdcpets, evacready): Both languages describe restraining pets but omit confirming a pet-friendly destination. Public shelters may accept only service animals.",
+          "resolution": "Added a pet accommodation check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cc50439156f007f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cc50439156f007f",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 4 (nj, evacready, cdcpets): Both languages place checking pet accommodation before departure without limiting it to available time. Make clear that this check must not delay an urgent evacuation.",
+          "resolution": "Made the pet accommodation check conditional on no departure delay."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cc50439156f007f",
+      "findings": [
+        {
+          "text": "Step 2 (ev): EN \"If you cannot reach safety, ask about evacuation transport\" covers both a flooded EV and insufficient range, whereas RU \"Если его не хватит, узнайте о транспорте для эвакуации\" refers only to range (\"запас хода\"), omitting what to do if the EV is flooded. Also RU \"После затопления\" (after flooding) is less precise than EN \"a flooded electric car\" and should clarify that the car itself was flooded (note: the no-drive/no-charge rule comes from ev's \"EVs and flooding\" section, not the cited \"Evacuating in an EV\" heading).",
+          "resolution": "The restriction now clearly applies to a flooded vehicle and cites the flooding section. The transport fallback covers both vehicle damage and insufficient range."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

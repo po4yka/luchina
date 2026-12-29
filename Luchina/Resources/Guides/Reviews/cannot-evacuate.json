@@ -1,0 +1,82 @@
+{
+  "content": "708c5f2f526ef8fc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "81da282bf977448b",
+      "findings": [
+        {
+          "text": "Step 2 (highrise, tower): Closing the door alone omits sealing door gaps and vents against smoke and signaling the occupant's location with a bright cloth. The high-rise source also says to close the window again after signaling.",
+          "resolution": "Added wet towels for gaps and vents and a visible cloth with window closure when safe."
+        },
+        {
+          "text": "Step 2 (highrise): Russian 'Оставайтесь на связи' can mean remaining reachable. It does not clearly require keeping the current call open so firefighters can locate the caller.",
+          "resolution": "Russian now explicitly says to keep the current call open."
+        },
+        {
+          "text": "Steps 2 and 4 (highrise, trained): The absolute fire elevator ban omits the US fire department-directed exception. The DOT passage concerns trained wardens and specialized workplace evacuation procedures, not independent elevator use.",
+          "resolution": "Added the fire service exception. Only trained helpers are requested for movement."
+        },
+        {
+          "text": "Steps 1 and 4 (disabready): The instructions depend on speaking to rescuers and explaining assistance needs. They omit the source's alternative of showing printed or stored communication instructions when speech is unavailable.",
+          "resolution": "Added a printed or on-screen communication alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a690b49c39fce074",
+      "findings": [
+        {
+          "text": "Step 2 (ge, highrise, usfire): The firefighter-directed lift exception comes from US guidance. Georgia's supplied guidance prohibits lift use during a fire without that exception.",
+          "resolution": "Removed the regional lift exception. Both versions direct readers to follow firefighters and avoid using the lift."
+        },
+        {
+          "text": "Step 3 (highrise): Both languages omit the instruction to open the window only slightly when signaling. Opening it widely can draw smoke into the room.",
+          "resolution": "Specified a slight opening, a signalling cloth and closure. Kept the door and call instructions together in the previous step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "48de0c43b6da0bb8",
+      "findings": [
+        {
+          "text": "Steps 1, 4 and 5 (gas): The gas precaution applies only to the initial emergency call. Later instructions to contact a backup or use a device could prompt phone use near leaking gas. Apply the restriction to all phone use and direct users to ask someone nearby to call from a safe location if they cannot move away.",
+          "resolution": "Applied the phone restriction to all use near a gas leak, added a call from safety by another person and retained a paper communication option."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "48de0c43b6da0bb8",
+      "findings": [
+        {
+          "text": "Step 1 (gas): Tells someone who cannot evacuate on their own to call emergency services \"away from any gas leak\" without guidance if they are physically unable to move away from the smell of gas, leaving a conflict with gas's warning not to use a telephone near the odor.",
+          "resolution": "Added a call by someone else from safety when the reader cannot move away from the leak."
+        },
+        {
+          "text": "Step 3 (highrise): Omits the reason for closing the window again (highrise: so air does not pull smoke in), risking someone leaving or reopening the window for air.",
+          "resolution": "The step already requires closing the window again after signalling. The reason does not change the action."
+        },
+        {
+          "text": "Step 5 (trained): \"Ask rescuers for trained help\" / RU \"попросите спасателей прислать обученных помощников\" is unclear and mismatches trained, which covers pre-emergency training of workplace staff/buddies to use evacuation devices rather than implying emergency rescuers lack training unless asked.",
+          "resolution": "Replaced the training request with the actual assistance or equipment needed. Removed the workplace training source."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
