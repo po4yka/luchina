@@ -43,14 +43,6 @@ The review record is a separate file with the same name in [Guides/Reviews](../L
 
 The app guides `meeting-point` and `share-status` explain the app and need no review record. Do not add an ID to this exemption.
 
-### Review a revision while the approved version stays available
-
-Put a revision in `Guides/Proposals/<id>.json` and its separate record in `Guides/Proposals/Reviews/<id>.json`. Use the same ID and a higher version. Only do this for a guide that is still safe to show. If a guide must come out of use, follow [Withdraw a guide](#withdraw-a-guide). Do not use a proposal to defer a withdrawal.
-
-- The public catalog and the normal Debug catalog use the current approved guide. Debug with `-showHiddenGuides` reads the proposed revision instead. The usual version checks for installed packages and withdrawals still apply. A new guide without an earlier version stays in the main folder with a null decision.
-- Check the public references and the preview references separately. In the preview, verify that the new steps still match the study scenes. A study is available only for its exact guide version and code.
-- After the owner approves a revision, move its file into the main folder. Keep earlier checks in the record, append the new checks and record the exact decision. Remove the proposal and its review file. Check references again, including groups of cards that refer to each other. Never copy an approval from the earlier version.
-
 ## Add a guide
 
 1. Copy a similar file and set a new ID with lowercase letters and hyphens. Use version 1.
