@@ -1,5 +1,5 @@
 {
-  "content": "da7311e230cce281",
+  "content": "0f6edbf7bd9f4a00",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 1, both, 1 medium: The card gives no duration for the first shock.",
-          "resolution": null
+          "resolution": "Use return of breathing control as the decision point, as RNLI advises. This avoids a fixed countdown that could encourage swimming before the person is ready."
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: Disorientation and heart effects are not listed.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: The sources do not show that the knees-to-chest position is only for a life jacket, or give the alternative without one.",
-          "resolution": null
+          "resolution": "The US Coast Guard describes the heat-saving position with a life jacket. The guide now requires the head to stay above water and gives the RNLI and London Fire Brigade flotation options otherwise."
         },
         {
           "text": "Step 5, en, 1 medium: The English does not say to press the arms to the body, the Russian does.",
@@ -66,7 +66,7 @@
         },
         {
           "text": "Step 6, both, 1 low: Hot drink and brisk walk are omitted.",
-          "resolution": null
+          "resolution": "NWS care after cold immersion prioritises the emergency call, shelter and gradual warming. It does not require exercise or a drink. The hypothermia guide restricts drinks to fully alert people."
         },
         {
           "text": "Step 7, both, 8 medium, 4 low: Many preparation measures are missing.",
@@ -208,6 +208,27 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33c91e3593cb7471",
+      "findings": [
+        {
+          "text": "Step 6: The supplied NWS extract supports rapid shelter and continued cooling after removal, but does not establish the universal emergency-call instruction, the specified rewarming sequence or the prohibition on entering warm water. These treatment instructions remain unverified.",
+          "resolution": "Checked NWS Take Action, numbered treatment instructions 1 to 7. They cover the call, shelter, drying, gradual warming and avoiding warm water. The call now applies when treatment is needed after immersion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f6edbf7bd9f4a00",
+      "findings": []
     }
   ],
   "decision": null

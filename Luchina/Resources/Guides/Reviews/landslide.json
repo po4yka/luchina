@@ -1,5 +1,5 @@
 {
-  "content": "c7dab01b95a0228b",
+  "content": "21c7094ab6219182",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 2, ru, 1 medium: The Russian direction and the Ready.gov advice to move uphill.",
-          "resolution": null
+          "resolution": "The outdoor direction in both languages now combines leaving the path and climbing to higher ground, as CDC specifies. The USGS instruction for a building already hit is separate."
         },
         {
           "text": "Step 2, both, 1 low: 'Its path' may refer to the mudflow only.",
@@ -189,6 +189,40 @@
         {
           "text": "Step 8, both, 1 low: 'Do not go back into the building' does not say which building, and the source only says to let trained professionals check the foundation and land, so the prohibition is the card's own.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc577f630d8c0125",
+      "findings": [
+        {
+          "text": "Step 1: The evacuation instruction can override the preceding shelter instruction during an active impact. USGS advises against evacuating a building being hit and warns that slides can occur in pulses. The pulse warning is absent from this screen.",
+          "resolution": "The evacuation branch is explicitly before impact. The shelter branch now warns that surges can recur."
+        },
+        {
+          "text": "Step 8: The requirement for specialist inspection before re-entry is unverified. USGS Appendix D recommends checking the foundation, chimney and surrounding land, but the supplied extracts do not establish this mandatory clearance condition.",
+          "resolution": "Ready.gov assigns inspection to trained professionals. Removed the implied universal clearance procedure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "636f3ff76c2213d9",
+      "findings": [
+        {
+          "text": "Step 1: 'Only before impact' and the Russian 'уже ударил' can prohibit evacuation even after the slide has passed. USGS limits sheltering in the building to active impact, warns of further pulses and advises leaving when safe.",
+          "resolution": "Limited sheltering to the time when the slide is hitting the building. The person leaves as soon as safe and remains alert to further surges, consistent with USGS."
+        },
+        {
+          "text": "Step 2: Shelter is conditional on being unable to escape and on rocks and mud already being close. CDC advises taking shelter when rocks and debris are approaching, without requiring both conditions.",
+          "resolution": "Approaching rocks or debris now trigger immediate shelter without requiring a failed escape. The high ground route applies otherwise, following CDC guidance."
         }
       ]
     }

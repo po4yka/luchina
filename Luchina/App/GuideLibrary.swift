@@ -27,7 +27,18 @@ struct GuideDocument: Decodable {
         let source: String
     }
 
+    /// Step numbers in guide files start at one. A link into a different sequence
+    /// needs the content code of that sequence. A new edition can reorder steps.
+    struct Link: Decodable {
+        let guide: String
+        let step: Int
+        let content: String?
+        let label: [String: String]?
+    }
+
     struct Step: Decodable {
+        let links: [Link]?
+        let next: Int?
         struct Support: Decodable {
             let source: String
             let passage: String
@@ -63,11 +74,14 @@ struct GuideDocument: Decodable {
     let terms: [String: String]
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
+    /// Available also on approved guides. This does not authorize a 3D study.
+    private(set) var navigationContent: String?
 
     static func load(_ data: Data, id: String) throws -> Self {
         var guide = try JSONDecoder().decode(Self.self, from: data)
         // Only the library may associate a file with an example in this build.
         guide.bundledContent = nil
+        guide.navigationContent = GuideReview.content(data)
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
         return guide
     }
@@ -78,7 +92,17 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        return steps.allSatisfy(valid)
+        return steps.enumerated().allSatisfy { index, step in
+            if let next = step.next, next <= index + 1 || next > steps.count { return false }
+            for link in step.links ?? [] {
+                guard !link.guide.isEmpty, link.step > 0, link.label.map(readable) ?? true else { return false }
+                if link.label?.values.contains(where: { $0.contains("{") }) == true { return false }
+                if link.guide == id {
+                    guard link.step > index + 1, link.step <= steps.count, link.label != nil, link.content == nil else { return false }
+                } else if link.step != 1 && link.content == nil { return false }
+            }
+            return valid(step)
+        }
     }
 
     private func valid(_ step: Step) -> Bool {
@@ -184,13 +208,13 @@ struct GuideLibrary {
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
-        "fell-through-ice", "cold-water", "rip-current", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
-        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
+        "fell-through-ice", "cold-water", "swept-downstream", "river-rescue", "rip-current", "avalanche-self", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
+        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "canyon-flood", "landslide", "rockfall", "lightning", "trail-wildfire", "road-crash", "chemical-release",
+        "carbon-monoxide", "camping-carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "missing-child", "lost-child-outdoors", "separated-hiker", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]
@@ -261,14 +285,15 @@ struct GuideLibrary {
         }
 
         func visible(_ id: String, _ data: Data, _ review: Data?, bundled: Bool) -> GuideDocument? {
-            guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
-            if bundled && Self.appGuides.contains(id) { guide.bundledContent = GuideReview.content(data) }
+            guard var guide = try? GuideDocument.load(data, id: id), let code = guide.navigationContent,
+                  !list.contains(id, guide.version) else { return nil }
+            if bundled && Self.appGuides.contains(id) { guide.bundledContent = code }
             #if DEBUG
             // Only the hidden-guide review session can match a safety study to its bundled source.
-            if bundled && showHidden && guide.medical { guide.bundledContent = GuideReview.content(data) }
+            if bundled && showHidden && guide.medical { guide.bundledContent = code }
             #endif
             let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
-            let approved = review?.approves(GuideReview.content(data)) == true
+            let approved = review?.approves(code) == true
             // A package can change the text of an app guide, so it always needs a record.
             return approved || (bundled && !guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
         }

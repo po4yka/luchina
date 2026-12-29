@@ -68,3 +68,54 @@ import UIKit
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
     }
 }
+
+extension GuideTopicsTests {
+    @Test(arguments: AppLanguage.allCases)
+    func outdoorRoutesUseTheVisibleCatalog(_ language: AppLanguage) {
+        let app = AppLocale(language: language, region: "GE")
+        let files = GuideLibrary.bundledFiles
+        let withdrawals = GuideLibrary.bundledWithdrawals
+        let preview = GuideLibrary(files: files, withdrawals: withdrawals, showHidden: true)
+        let catalog = Guide.catalog(app, library: preview)
+        let publicCatalog = Guide.catalog(app, library: GuideLibrary(files: files, withdrawals: withdrawals))
+        let all = OutdoorTopic.allIDs
+        #expect(all.isSubset(of: Set(catalog.map(\.id))))
+        #expect(Set(GuideTopics(catalog)[.outdoors].map(\.id)).isSubset(of: all))
+        let urgent = OutdoorTopic.urgent.guides(in: catalog).map(\.id)
+        #expect(urgent == catalog.filter { all.contains($0.id) && $0.urgency == .immediate }.map(\.id))
+        #expect(urgent.contains("altitude-sickness"))
+        #expect(urgent.contains("camping-carbon-monoxide"))
+        for topic in OutdoorTopic.allCases {
+            #expect(!topic.guides(in: catalog).isEmpty)
+            #expect(topic.guides(in: publicCatalog).isEmpty)
+            #expect(!topic.label(app).title.isEmpty)
+            #expect(UIImage(systemName: topic.label(app).symbol) != nil)
+        }
+    }
+
+    @Test func iceRescueFollowsTheSelectedPath() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let document = try #require(library.guides.first { $0.id == "fell-through-ice" })
+        let guide = Guide(document, .russian)
+        var place = OpenGuide(guide: guide)
+        let scope = try #require(guide.scope)
+        #expect(place.spokenInstruction.hasPrefix(scope))
+        let jump = try #require(guide.steps[0].links.first { $0.step == 6 })
+        place.advance(to: jump.step)
+        #expect(place.step == 5)
+        place.previous()
+        #expect(place.step == 0)
+        for _ in 0..<5 { place.advance() }
+        #expect(place.step == 9)
+        place.previous()
+        #expect(place.step == 4)
+        for (id, firstCompression) in [("cpr-adult", 4), ("cpr-child", 7)] {
+            let link = try #require(guide.steps[9].links.first { $0.guide == id })
+            #expect(link.destination(in: library, language: .english)?.step == firstCompression - 1)
+            let stale = GuideDocument.Link(guide: id, step: firstCompression, content: "obsolete", label: nil)
+            #expect(stale.destination(in: library, language: .english) == nil)
+            let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+            #expect(link.destination(in: hidden, language: .english) == nil)
+        }
+    }
+}

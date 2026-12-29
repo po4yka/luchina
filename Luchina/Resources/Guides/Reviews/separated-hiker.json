@@ -1,0 +1,60 @@
+{
+  "content": "ec98eba8384a6214",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cfa646f2e489d54e",
+      "findings": [
+        {
+          "text": "Steps 1–2: Returning to the last known location after calling conflicts with NZMSC's instruction to stay put after raising the alarm and MREW's instruction to remain until contacted. The cited NPS return instruction is absent. Require rescue-team direction before relocating unless safety requires movement.",
+          "resolution": "The group stays put after the call unless unsafe or told to move. The NPS return to the last point belongs before contact."
+        },
+        {
+          "text": "Steps 1–3: The call precedes the reporting instructions by two screens. Put essential reporting details with the call, including the group's current location, when and where the person was last seen, and what they were doing. NZMSC requests all of these.",
+          "resolution": "Moved the last sighting and contact details to the call screen."
+        },
+        {
+          "text": "Step 3: The report omits local weather and available supplies, both requested by NZMSC. The last-seen time recorded in step 2 is never explicitly passed on.",
+          "resolution": "Added weather, available supplies and the time of the sighting."
+        },
+        {
+          "text": "Step 4: A failed call leads directly to travelling for help without considering a beacon, satellite messenger or hut radio. NZMSC lists these alternatives and requires a situational assessment before moving. The cited NPS ranger-station passage is absent.",
+          "resolution": "The no-signal route includes satellite devices and hut staff before a trip for help."
+        },
+        {
+          "text": "Steps 1 and 3: The linked lost-outdoors and report-coordinates guides are absent from the supplied cards. Their destinations, scope and first-step instructions cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a7206c18c23a8b7e",
+      "findings": [
+        {
+          "text": "Steps 1–4: The failed-call branch appears only after instructions for a successful call and further reporting. NPS directs groups unable to call to seek help at a ranger station or visitor center. The first screen provides no route to the no-signal instructions.",
+          "resolution": "Added a direct no-signal link on the first screen."
+        },
+        {
+          "text": "Steps 1 and 3: The missing-person report omits what the person was doing when last seen. NZMSC explicitly includes that information alongside appearance, time and place.",
+          "resolution": "Added the activity at the last sighting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ec98eba8384a6214",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

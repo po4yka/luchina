@@ -1,0 +1,44 @@
+{
+  "content": "b105f574b6e76c68",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "671c1642445a0262",
+      "findings": [
+        {
+          "text": "Steps 1–2: Users who have already reported their location are directed to look for another site before seeing the stay-put condition. NPS says to move only for an immediate threat to life after reporting the location.",
+          "resolution": "Changed. Step 1 gives the stay-put condition before site selection (NPS Outdoor Emergency Plan)."
+        },
+        {
+          "text": "Steps 2–4: The unqualified instruction to stay together precedes the thunderstorm warning. NWS advises spreading out during lightning exposure to reduce current transmission between group members.",
+          "resolution": "Changed. Step 2 now specifies the lightning exception where it gives the group instruction. The NWS advises spacing people apart and moving to safe shelter."
+        },
+        {
+          "text": "Step 5: Requiring shivering to persist introduces an unsupported delay. NHS lists shivering without a duration threshold and requires immediate action on suspected hypothermia.",
+          "resolution": "Changed. There is no minimum duration of shivering. Step 5 requires immediate emergency help if hypothermia is suspected (NHS)."
+        },
+        {
+          "text": "Step 5: Russian 'засыпает' means falling asleep and sets a later threshold than English 'drowsy'. NHS also lists tiredness as a warning sign.",
+          "resolution": "Changed. Both languages now include tiredness and drowsiness. The Russian wording no longer requires falling asleep (NHS and Mountaineering Scotland)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cb512464659ea6f",
+      "findings": [
+        {
+          "text": "Step 4: The combustion warning omits residual carbon monoxide from recently used equipment and exhaust entering the shelter from outside. Cheshire Fire warns that equipment can emit dangerous fumes for hours after use.",
+          "resolution": "Added residual carbon monoxide and exhaust outside the shelter."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

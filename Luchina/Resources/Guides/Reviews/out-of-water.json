@@ -1,0 +1,44 @@
+{
+  "content": "d6e2b1dd07588f4b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7b315a2e61b6400a",
+      "findings": [
+        {
+          "text": "Steps 1–2: The first screen and initial read-aloud omit heatstroke warning signs and the immediate emergency call. CDC warns that body temperature can rise to 106°F or higher within 10–15 minutes and treatment delays can be fatal.",
+          "resolution": "Added warning signs, the call, cooling and the restriction on drinking to the first step."
+        },
+        {
+          "text": "Step 2: Russian renders seizures as «судороги», which can also mean muscle cramps, and collapse as «обморок». CDC distinguishes seizures and loss of consciousness from heat cramps and brief heat syncope, which have different fluid advice.",
+          "resolution": "Changed both Russian terms to distinguish a seizure and loss of consciousness from cramps and dizziness."
+        },
+        {
+          "text": "Step 2: The instruction to give nothing to drink lacks explicit support in the supplied CDC passage. The cited NWS extract is unavailable.",
+          "resolution": "The complete NWS Heat Stroke paragraph explicitly warns against fluids. Removed the unconditional fan instruction because high air temperatures limit its use."
+        },
+        {
+          "text": "Steps 4–5: Next leads from waiting for rescue to travelling if everyone feels well, without excluding groups that have already called for help. NPS and NZMSC instruct people awaiting rescue to stay put.",
+          "resolution": "The travel branch now excludes groups waiting for rescue."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "10e215dc133d9a30",
+      "findings": [
+        {
+          "text": "Steps 1–3: No response is given for heat exhaustion when travel is still possible. CDC lists headache, nausea, dizziness, weakness and heavy sweating and calls for medical evaluation, emergency help if care is unavailable, and cooling. Step 3 makes unsafe travel the only additional trigger for calling.",
+          "resolution": "Added the heat exhaustion symptoms, cooling, medical assessment and escalation if care is unavailable."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

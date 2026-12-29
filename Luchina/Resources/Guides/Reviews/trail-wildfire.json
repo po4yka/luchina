@@ -1,0 +1,35 @@
+{
+  "content": "09a6b71d4af9f987",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "62da68db32fd015f",
+      "findings": [
+        {
+          "text": "Step 2: The entire trapped-person survival procedure, including selecting a hollow, lying face down and covering the body, lacks verification. The California State Parks extract is unavailable, and neither remaining extract supplies this procedure.",
+          "resolution": "The full California State Parks page has specific instructions under If Trapped in a Wildfire While on Foot."
+        },
+        {
+          "text": "Steps 2–3: The trapped-person emergency call omits location information. The location instruction appears only on the subsequent screen for people who have reached safety. Scottish Fire and Rescue requires callers to state their location clearly.",
+          "resolution": "Added location to the trapped call."
+        },
+        {
+          "text": "Step 5: The instruction to postpone a hike whenever fires are nearby is unverified. The California extract is unavailable. NPS supports checking closures and avoiding travel near fires.",
+          "resolution": "The advance check now avoids routes near fires rather than suspending all hiking in the area."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09a6b71d4af9f987",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

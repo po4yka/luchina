@@ -1,0 +1,40 @@
+{
+  "content": "62b1c498936b11fe",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e3426ac6f3c780b1",
+      "findings": [
+        {
+          "text": "Step 3: The backpack escape sequence is unsupported by the supplied NZMSC extract, which does not contain the cited snagging passage. It also assumes that releasing the hip belt frees the pack, although this standalone guide does not establish that the chest strap is already open.",
+          "resolution": "NZMSC specifies an open chest strap in preparation and release of the waist belt followed by raised arms if the pack catches. The standalone step now explicitly releases a chest strap that is still closed."
+        },
+        {
+          "text": "Step 5: Calling for rescue for any injury exceeds the supplied NZMSC criteria, which specify moderate or severe injury preventing safe evacuation. The supplied NWS extract also does not establish an emergency call after every cold-water immersion.",
+          "resolution": "Narrowed the rescue conditions to danger or moderate or severe injury preventing safe exit. The NWS treatment sequence after cold immersion now applies when care is needed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f72c2b0a6fe8d725",
+      "findings": [
+        {
+          "text": "Step 4: Russian omits the firm-ground condition and permits lowering the feet when the bottom merely touches the riverbed. Ozark specifies solid ground or calm water.",
+          "resolution": "The Russian condition now includes firm ground."
+        },
+        {
+          "text": "Step 5: For cold-water immersion requiring treatment, the card puts seeking warmth before the medical emergency call. NWS specifies calling first, then gently moving to warmth.",
+          "resolution": "The call for needed medical care now precedes seeking warmth."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

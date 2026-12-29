@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "id": "out-of-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "drop.triangle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "npsheat": {
+      "title": "Beat the Heat: Prevent Heat-Related Illnesses",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/heat-illness.htm",
+      "region": "US",
+      "published": "2023-06-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npsemergency": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcheat": {
+      "title": "Heat-related Illnesses",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+      "region": "US",
+      "published": "2026-03-03",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "mschelp": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "johnday": {
+      "title": "Top Tips for Visiting John Day Fossil Beds",
+      "publisher": "US National Park Service",
+      "url": "https://home.nps.gov/articles/000/top-tips-for-visiting-john-day-fossil-beds.htm",
+      "region": "US",
+      "published": "2024-10-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcout": {
+      "title": "About Water Treatment Options When Hiking, Camping, or Traveling",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "region": "US",
+      "published": "2026-11-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcblue": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Out of drinking water",
+    "ru": "Закончилась питьевая вода"
+  },
+  "scope": {
+    "en": "When your supply runs out on a hike or a planned refill is not available.",
+    "ru": "Если в походе кончилась вода или не удалось пополнить запас по пути."
+  },
+  "terms": {
+    "en": "out of water water shortage thirsty dehydration no water dry spring refill empty bottle drinking water hike",
+    "ru": "жажда обезвоживание кончилась закончилась питьевая вода нет воды источник пересох пустая фляга пополнить запас поход"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop. Confusion, slurred speech, a seizure or loss of consciousness in heat can mean heatstroke. Call the emergency number immediately, start cooling now and give nothing to drink. Move to shade without delaying help. Keep the group together and check everyone.",
+        "ru": "Остановитесь. Спутанность сознания, невнятная речь, судорожный приступ или потеря сознания на жаре могут означать тепловой удар. Сразу вызовите экстренную службу, начните охлаждение и не давайте пить. Перейдите в тень, не задерживая помощь. Оставайтесь вместе, проверьте состояние группы."
+      },
+      "support": [
+        {
+          "source": "npsheat",
+          "passage": "During Your Activity, rest often in the shade"
+        },
+        {
+          "source": "npsemergency",
+          "passage": "Stay together and assess the situation"
+        },
+        {
+          "source": "cdcheat",
+          "passage": "Heat stroke, symptoms and first aid"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke, first aid and no fluids"
+        }
+      ],
+      "links": [
+        {
+          "guide": "heatstroke",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For suspected heatstroke, call immediately. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke and heat exhaustion”.",
+        "ru": "При подозрении на тепловой удар сразу звоните в экстренную службу. Немедленно приложите прохладную влажную ткань или смочите кожу. Оставайтесь рядом. Не давайте пить, даже если человек потеет. Откройте карточку «Тепловой удар и перегрев»."
+      },
+      "support": [
+        {
+          "source": "cdcheat",
+          "passage": "Heat stroke, symptoms and first aid"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke, first aid and no fluids"
+        }
+      ],
+      "links": [
+        {
+          "guide": "heatstroke",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the heat or someone’s condition makes it dangerous to reach water or return, call the emergency number now. Give your location, symptoms and group size. Say you have no water. If there is no signal, use the card “Signal for help”. For headache, nausea, dizziness, weakness or heavy sweating in heat, cool down and get medical assessment. Call for emergency help if care is unavailable.",
+        "ru": "Если из-за жары или плохого самочувствия идти за водой или возвращаться опасно, сразу звоните в экстренную службу. Сообщите, где вы, сколько вас, какие есть симптомы и что воды нет. Если связи нет, откройте карточку «Как подать сигнал бедствия». При головной боли, тошноте, головокружении, слабости или сильной потливости на жаре охладитесь и обратитесь за медицинской помощью. Если она недоступна, вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "mschelp",
+          "passage": "What is an Emergency Situation, environmental danger or inability to get out safely"
+        },
+        {
+          "source": "npsemergency",
+          "passage": "Call for help, provide location and details, signal for help"
+        },
+        {
+          "source": "cdcheat",
+          "passage": "Heat exhaustion, symptoms and first aid"
+        }
+      ],
+      "links": [
+        {
+          "guide": "distress-signals",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once you have called for help, stay where you are unless you are in immediate danger or rescuers direct you to move. Keep cool and make yourself visible.",
+        "ru": "Вызвав помощь, оставайтесь на месте, если нет непосредственной угрозы и спасатели не велят перейти в другое место. Защищайтесь от жары и сделайте себя заметнее."
+      },
+      "support": [
+        {
+          "source": "npsemergency",
+          "passage": "Stay put, signal for help and conserve energy"
+        },
+        {
+          "source": "npsheat",
+          "passage": "Rest often, and in the shade"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if you are not waiting for rescuers, everyone is well and you can travel safely, check the map for a known drinking water point or return along the trail. Do not leave the trail to search at random.",
+        "ru": "Только если вы не ждёте спасателей, все чувствуют себя хорошо и идти безопасно, найдите на карте известный пункт питьевой воды или вернитесь по тропе. Не сходите с тропы, чтобы искать воду наугад."
+      },
+      "support": [
+        {
+          "source": "npsheat",
+          "passage": "Plan for your water needs"
+        },
+        {
+          "source": "npsemergency",
+          "passage": "Review your route and stay on the trail"
+        },
+        {
+          "source": "johnday",
+          "passage": "Prepare for Rain or Shine, turn around if unsafe and check water availability"
+        },
+        {
+          "source": "npsemergency",
+          "passage": "Stay put, signal for help and conserve energy"
+        },
+        {
+          "source": "npsheat",
+          "passage": "Rest often, and in the shade"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Even clear stream water can carry germs. If you must collect water, check for hazards first and treat it before you drink. Use the card “Find water on a hike”.",
+        "ru": "Даже в прозрачном ручье могут быть микробы. Если придётся набирать воду в природе, сначала оцените опасность загрязнения. Обработайте воду перед питьём. Откройте карточку «Как найти воду в походе»."
+      },
+      "support": [
+        {
+          "source": "cdcout",
+          "passage": "Risks from clear water and how to make water safe"
+        },
+        {
+          "source": "cdcblue",
+          "passage": "Stay out of water with signs of a harmful algal bloom"
+        }
+      ],
+      "links": [
+        {
+          "guide": "find-water",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

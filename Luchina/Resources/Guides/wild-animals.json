@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "id": "wild-animals",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "npswatch": {
+      "title": "7 Ways to Safely Watch Wildlife",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm",
+      "region": "US",
+      "published": "2024-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "moose": {
+      "title": "Moose Safety",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/kefj/planyourvisit/moose-safety.htm",
+      "region": "US",
+      "published": "2026-06-18",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "boar": {
+      "title": "Wild Boar in the Forest of Dean",
+      "publisher": "Forestry England",
+      "url": "https://www.forestryengland.uk/article/wild-boar-the-forest-dean",
+      "region": "GB",
+      "published": "2024-02-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "wdfw": {
+      "title": "Gray wolf",
+      "publisher": "Washington Department of Fish and Wildlife",
+      "url": "https://wdfw.wa.gov/species-habitats/species/canis-lupus",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bites": {
+      "title": "Animal and human bites",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Rabies",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "region": "001",
+      "published": "2026-09-17",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "who",
+      "quote": "with water and soap for at least 15 minutes"
+    }
+  },
+  "title": {
+    "en": "Encounters with wild animals",
+    "ru": "Встреча с дикими животными"
+  },
+  "scope": {
+    "en": "For moose, wild boar or wolves on a walk. Follow local wildlife guidance. For a bear, use the card “Bear encounter”.",
+    "ru": "Если на пути встретились лось, кабан или волк. Следуйте местным рекомендациям. Для медведя откройте карточку «Встреча с медведем»."
+  },
+  "terms": {
+    "en": "wildlife moose elk wolf wolves boar piglet calf trail charge animal attack dog leash",
+    "ru": "дикие животные зверь нападение агрессия лес лось лосиха лосёнок кабан кабанята волк волки собака поводок детёныши"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep your distance and leave the animal room to move away. Do not approach the young or get between a mother and her young. Keep your dog on a leash.",
+        "ru": "Держитесь на расстоянии. Оставьте зверю путь для отхода. Не приближайтесь к детёнышам и не вставайте между ними и матерью. Держите собаку на поводке."
+      },
+      "support": [
+        {
+          "source": "npswatch",
+          "passage": "Give animals room and do not disturb, including dogs on a leash"
+        },
+        {
+          "source": "moose",
+          "passage": "Give Moose Plenty of Room, cows with calves"
+        }
+      ],
+      "links": [
+        {
+          "guide": "bear-encounter",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a moose notices you, speak softly and move away slowly. Ears pressed back and raised hair on its neck signal danger. If it charges, run for cover behind a tree or vehicle. If knocked down, curl up, shield your head with your arms and stay still until the moose is well away.",
+        "ru": "Если лось заметил вас, говорите тихо и медленно отходите. Прижатые уши и вздыбленная шерсть на шее предупреждают об опасности. Если лось бросился на вас, бегите за укрытие, например за дерево или машину. Если он сбил вас с ног, свернитесь, закройте голову руками и не двигайтесь, пока он не отойдёт далеко."
+      },
+      "support": [
+        {
+          "source": "moose",
+          "passage": "Watch For Signs that the Moose is Upset and If You Do Find Yourself Close to a Moose"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a wild boar blocks the path, keep your dog at your side on a leash. Wait for the boar to leave or take another path. Never offer food.",
+        "ru": "Если тропу перегородил кабан, держите собаку рядом на поводке. Подождите, пока кабан уйдёт, или выберите другой путь. Не предлагайте еду."
+      },
+      "support": [
+        {
+          "source": "boar",
+          "passage": "When boar are seen and feeding boar"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a wolf comes close, stand tall and shout. Back away slowly, facing the wolf. Do not run or let your dog chase it.",
+        "ru": "Если волк подошёл близко, выпрямитесь и громко крикните. Медленно отступайте лицом к волку. Не бегите и не позволяйте собаке преследовать волка."
+      },
+      "support": [
+        {
+          "source": "wdfw",
+          "passage": "Understanding wolf behavior and habituation, close encounters and dog precautions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, call the emergency number for serious injuries. Control heavy bleeding first. For a bite or scratch, unless there is heavy bleeding, an open chest wound or a severed part, wash immediately with soap and water for at least {wash} minutes. If washing is unsafe, get emergency care immediately and tell the team which wounds still need washing. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff.",
+        "ru": "В безопасности вызовите экстренную службу при тяжёлой травме. Сначала остановите сильное кровотечение. Если нет сильного кровотечения, открытой раны груди или отрыва части тела, сразу промывайте укус или царапину водой с мылом не менее {wash} минут. Если промывать опасно, срочно вызовите помощь и скажите медикам, какие раны ещё не промыты. Любой укус или царапина требуют срочного обращения за медицинской помощью. Откройте карточку «Укус животного или человека». Сообщите о случившемся местной службе охраны дикой природы."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Immediate action for large or deep wounds or bleeding that will not stop"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis after a bite or scratch"
+        },
+        {
+          "source": "npswatch",
+          "passage": "See something, say something"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis, wound washing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "animal-bite",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

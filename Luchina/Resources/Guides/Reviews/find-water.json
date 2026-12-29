@@ -1,0 +1,35 @@
+{
+  "content": "4e0836f731d0ef17",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cf85dfee54a945db",
+      "findings": [
+        {
+          "text": "Step 2: The specific bloom indicators and the claim that boiling and disinfection cannot make chemically, radiologically or toxin-contaminated water safe lack supplied support. The CDC bloom extract is unavailable and the supplied treatment extract omits that passage.",
+          "resolution": "The full CDC bloom guidance covers scum, mats, paint-like streaks and persistent toxins. The CDC water treatment warning excludes water with harmful chemicals or radioactive materials."
+        },
+        {
+          "text": "Step 4: The collection instructions omit starting with a clean container, preferably disinfected before use, as specified by NPS.",
+          "resolution": "Added the clean container and prior disinfection where possible."
+        },
+        {
+          "text": "Step 5: The boiling branch omits preliminary filtration to remove large particles. NPS describes filtration followed by boiling or disinfection. The supplied CDC extract does not establish the claimed superiority of boiling.",
+          "resolution": "Added preliminary filtration for particles. CDC recommends boiling for germs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e0836f731d0ef17",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

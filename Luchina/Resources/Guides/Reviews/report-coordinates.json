@@ -1,0 +1,60 @@
+{
+  "content": "c4188cc0560f42ed",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b57d46679b0e821f",
+      "findings": [
+        {
+          "text": "Steps 1–2: Warn before reporting coordinates that Compass cannot establish a precise location. Apple explicitly warns against relying on it for precise location. Step 3 checks for doubtful readings only after the user has reported them.",
+          "resolution": "The opening screen warns that a position can be inaccurate."
+        },
+        {
+          "text": "Steps 1–3: Give the fallback before asking users to read coordinates. Apple says coordinates may be unavailable in some regions and requires both Location Services and Compass permission. Step 3 mentions only the permission.",
+          "resolution": "The caller can describe landmarks immediately. Both location settings appear in the fallback."
+        },
+        {
+          "text": "Steps 1–4: Move the caller's name and callback number to the first screen. North Cascades recommends giving both up front in case the connection drops. The card omits the name and delays the number until step 4.",
+          "resolution": "Moved contact details to the start."
+        },
+        {
+          "text": "Steps 2–4: Distinguish the current position from an earlier fix before telling users to stay where they reported. Step 2 permits an earlier position, while NPS advises staying at the current location. The English wording could prompt a return to the earlier fix.",
+          "resolution": "Both versions refer to the current position and distinguish an earlier fix."
+        },
+        {
+          "text": "Step 2: The cited extracts support reporting GPS coordinates and identifying whose location they describe, but do not specify direction letters, signs or the procedure for reporting an earlier fix. Obtain support for these transmission instructions.",
+          "resolution": "The notation and time are read-back safeguards. They do not introduce a coordinate conversion or a new precision claim."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "57733bdd9ec67cd8",
+      "findings": [
+        {
+          "text": "Steps 1–4: The nature and urgency of the emergency and injuries are deferred until after coordinate reading and permission troubleshooting. NZMSC explicitly requests what happened, urgency and injuries. A connection could fail before these are reported.",
+          "resolution": "Moved immediate threats and injuries to the first screen."
+        },
+        {
+          "text": "Steps 1–2: The destination-pin warning and instructions for reporting an earlier position are not substantiated by the supplied extracts. Apple describes opening the current location in Maps. NPS and NZMSC request location information but do not establish these specific claims.",
+          "resolution": "The pin and time checks distinguish an intended or previous location from the current one requested by NPS. They make no accuracy claim."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c4188cc0560f42ed",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flashlight.on.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "mrew": {
       "title": "Safety",
@@ -52,6 +52,33 @@
       "published": "2026-08-24",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ge": {
+      "title": "SMS and Video Call Services",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=22698",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -89,8 +116,8 @@
   "steps": [
     {
       "text": {
-        "en": "Try to call even if your own network is not available: the phone can use another network. First prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many of you there are, your phone number. Then call the emergency number.",
-        "ru": "Пробуйте звонить, даже если вашей сети нет: телефон может подключиться к другой. Сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
+        "en": "Get away from danger. Try the emergency number even without your own network. In the mountains of England and Wales ask for Police, then Mountain Rescue. Give your location, incident, injuries, group size and phone. In danger to life without coverage, go straight to the beacon step.",
+        "ru": "Уйдите от опасности. Попробуйте экстренный вызов даже без своей сети. В горах Англии и Уэльса попросите полицию, затем горных спасателей. Укажите место, что случилось, травмы, число людей и телефон. При угрозе жизни без сети сразу переходите к шагу о радиомаяке."
       },
       "support": [
         {
@@ -108,25 +135,71 @@
         {
           "source": "mrew",
           "passage": "number of people in the party"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Check that you, the casualty and group are not in immediate danger"
+        },
+        {
+          "source": "mrew",
+          "passage": "Ask for Police then Mountain Rescue"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Personal Locator Beacons"
+        }
+      ],
+      "links": [
+        {
+          "guide": "distress-signals",
+          "step": 3,
+          "label": {
+            "en": "Life at risk, no coverage — beacon",
+            "ru": "Угроза жизни, нет сети — радиомаяк"
+          }
+        },
+        {
+          "guide": "report-coordinates",
+          "step": 1
         }
       ]
     },
     {
       "text": {
-        "en": "If a call does not work, send a text message to the emergency number: what happened and where you are. There can still be enough signal for it. In some countries you must register for emergency text messages before you need them.",
-        "ru": "Если дозвониться не получается, отправьте СМС в экстренную службу: что случилось и где вы. На сообщение связи может хватить. В некоторых странах для СМС в экстренную службу нужно зарегистрироваться заранее."
+        "en": "Emergency SMS needs coverage. In England and Wales you must register with emergencySMS in advance. Use the UK emergencySMS number you registered with. For mountain rescue, include “Police”, the incident and location. Georgia has a separate service for registered deaf or hard-of-hearing users. Sending does not confirm receipt. Keep signalling.",
+        "ru": "Для экстренного СМС нужна сеть. В Англии и Уэльсе обязательна предварительная регистрация в emergencySMS. Пишите на британский номер emergencySMS, который использовали для регистрации. Для вызова горных спасателей укажите «Police», что случилось и где. В Грузии действует отдельная служба для заранее зарегистрированных глухих и слабослышащих людей. Отправка не подтверждает получение. Продолжайте подавать сигналы."
       },
       "support": [
         {
           "source": "scothelp",
-          "passage": "999 text service"
+          "passage": "Emergency SMS registration"
+        },
+        {
+          "source": "ge",
+          "passage": "Prior registration is required"
+        },
+        {
+          "source": "faq",
+          "passage": "SMS and video for people with disabilities"
+        },
+        {
+          "source": "plan",
+          "passage": "Signal for help"
+        },
+        {
+          "source": "mrew",
+          "passage": "Register your phone"
+        },
+        {
+          "source": "mrew",
+          "passage": "Emergency SMS, Police, incident and location"
         }
       ]
     },
     {
       "text": {
-        "en": "Switch on an emergency beacon only when a life is in danger. Do it where the beacon has a clear view of the sky. Then stay there and do not switch it off until the rescuers arrive.",
-        "ru": "Включайте аварийный радиомаяк, только если есть угроза жизни. Делайте это там, где над маяком открытое небо. После этого оставайтесь на месте и не выключайте маяк, пока не придут спасатели."
+        "en": "Use a personal locator beacon for a life-threatening emergency. Follow its instructions with a clear view of the sky. Keep it on until rescue. Stay there unless you must move out of danger.",
+        "ru": "При угрозе жизни включите персональный аварийный радиомаяк по его инструкции под открытым небом. Не выключайте до прибытия спасателей. Оставайтесь там, если не нужно уходить от опасности."
       },
       "support": [
         {
@@ -136,22 +209,22 @@
         {
           "source": "scothelp",
           "passage": "Do not move from your location once you have triggered your beacon"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put"
         }
       ]
     },
     {
       "text": {
-        "en": "Give a signal with a whistle or a torch: {signals} long blasts or flashes in a minute. Then stop for {minute} minute. Repeat.",
-        "ru": "Подавайте сигнал свистком или фонариком: {signals} длинных свистков или вспышек за одну минуту. Затем пауза {minute} минута. Повторяйте."
+        "en": "Use local signals. In England and Wales give {signals} long whistle blasts or flashes in a minute, then pause for {minute} minute. Repeat even after a reply until help reaches you.",
+        "ru": "Учитывайте местные сигналы. В Англии и Уэльсе подайте {signals} длинных свистков или вспышек за минуту, затем сделайте паузу на {minute} минуту. Продолжайте даже после ответа, пока помощь не подойдёт."
       },
       "support": [
         {
           "source": "mrew",
           "passage": "Both torch and whistle can be used to signal for help:"
-        },
-        {
-          "source": "scothelp",
-          "passage": "internationally recognised emergency signals"
         }
       ]
     },
@@ -173,8 +246,8 @@
     },
     {
       "text": {
-        "en": "To be seen from the air, lay bright things that you do not need for warmth in an open place. Use a signal mirror. In an open place, make the letters SOS or the letter V from stones or sticks, each at least {letters} metres long.",
-        "ru": "Чтобы вас заметили с воздуха, разложите яркие вещи, которые не нужны вам для тепла, на открытом месте. Пускайте блики сигнальным зеркалом. На открытом месте выложите из камней или веток буквы SOS или V, каждую длиной не меньше {letters} метров."
+        "en": "Stay near your safe spot. In a visible area, lay out bright items you do not need for warmth. Flash a signal mirror. Make a V or SOS ground signal at least {letters} metres long.",
+        "ru": "Оставайтесь рядом с безопасным местом. На видном месте разложите яркие вещи, которые не нужны для тепла. Пускайте блики сигнальным зеркалом. Выложите на земле знак V или SOS длиной не меньше {letters} метров."
       },
       "support": [
         {
@@ -184,18 +257,32 @@
         {
           "source": "threets",
           "passage": "Signal for Help"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put"
         }
       ]
     },
     {
       "text": {
-        "en": "After you have told the rescuers where you are, do not change your position until they contact you.",
-        "ru": "Когда сообщите спасателям, где вы, не уходите с этого места, пока они с вами не свяжутся."
+        "en": "After reporting your position, stay there unless there is immediate danger. If you have to move, tell rescuers your new position as soon as you can.",
+        "ru": "Сообщив, где вы, оставайтесь на месте, пока нет непосредственной угрозы. Если пришлось уйти, при первой возможности передайте спасателям новое место."
       },
       "support": [
         {
           "source": "mrew",
           "passage": "Do NOT change your position until contacted by the rescue team."
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put once you have shared your location"
+        }
+      ],
+      "links": [
+        {
+          "guide": "await-rescue",
+          "step": 1
         }
       ]
     }

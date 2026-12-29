@@ -1,5 +1,5 @@
 {
-  "content": "10edc03497485302",
+  "content": "5817fc546169bec4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 8, both, 1 medium: No warning or action when nobody knows the reader is missing.",
-          "resolution": null
+          "resolution": "The first step now warns that a search may not have started. Steps two and seven cover failed contact and signalling. See NPS, If You Get Lost."
         }
       ]
     },
@@ -173,6 +173,73 @@
         {
           "text": "Step 7, both, 1 low: Saving the phone battery is not stated in the passages; they only say to charge it before the trip and to carry spare batteries.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "78fcf8598b0ce17e",
+      "findings": [
+        {
+          "text": "Steps 2–3: Make the stay-put rule explicit after contacting rescuers, even if the route later seems clear. Step 3 makes staying conditional on uncertainty. Mountain Rescue England and Wales says to remain in place until contacted by the rescue team.",
+          "resolution": "Clarified the stay-put rule after a call."
+        },
+        {
+          "text": "Step 2: Replace 'stay there' with 'stay where you are' in both languages. The immediately preceding location may be the last known place. NPS warns that changing location makes rescue harder.",
+          "resolution": "The step refers to where the caller is now."
+        },
+        {
+          "text": "Step 2: Russian narrows the current position to coordinates. NPS also accepts descriptions of surroundings and landmarks. Allow a verbal location when coordinates are unavailable.",
+          "resolution": "Added a description by landmarks."
+        },
+        {
+          "text": "Step 2: Explicitly report the nature of the emergency, including that the group is lost. Mountain Rescue England and Wales requests the nature of the emergency, while the checklist mentions only injuries.",
+          "resolution": "The caller now says the group is lost."
+        },
+        {
+          "text": "Step 6: Limit laying out bright items to a safe nearby spot. Olympic recommends a clearing but also says to stay put. This screen omits the movement restriction established earlier.",
+          "resolution": "Limited the marker to a visible safe spot nearby."
+        },
+        {
+          "text": "Step 6: The supplied extracts recommend whistles but do not substantiate the claims that they carry farther than a voice and use less energy. Remove or source those comparisons.",
+          "resolution": "Removed the comparison with the voice."
+        },
+        {
+          "text": "Steps 1, 5, 7–8: The separated-hiker, emergency-shelter, await-rescue and trip-plan targets were not supplied. Their destinations and safety instructions cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc08261d6bdd8e58",
+      "findings": [
+        {
+          "text": "Scope and steps 1–3: The unrestricted scope includes lost children without directing them to the child-specific guide. NPS gives children a distinct instruction to find a nearby fixed landmark and stay there.",
+          "resolution": "Added a link to the child guide at the start."
+        },
+        {
+          "text": "Step 4: The blanket prohibition on going downhill and the claim that this often leads to bushes, cliffs and waterfalls lack support in the supplied extracts. Olympic NPS specifically warns about rivers and creeks in the Olympics. The supplied AdventureSmart extract contains no downhill passage.",
+          "resolution": "The full AdventureSmart Three Ts page explicitly describes the hazards of descending into drainage gullies. Olympic NPS covers following creeks."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5817fc546169bec4",
+      "findings": [
+        {
+          "text": "Step 4: The blanket prohibition on descending and the claim that these routes often lead to thick bushes, cliffs and waterfalls lack support in the supplied extracts. Olympic warns specifically about rivers and creeks in the Olympics. The supplied AdventureSmart extract contains no downhill passage.",
+          "resolution": "The full AdventureSmart Three Ts section on staying put explicitly names the drainage, thick bush, cliffs and waterfalls. The partial extract missed this passage."
         }
       ]
     }

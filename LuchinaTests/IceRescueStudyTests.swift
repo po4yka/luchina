@@ -25,7 +25,7 @@ import Testing
     }
 
     @Test func faceStaysAboveWaterAsHipsRiseAndLimbsOpen() throws {
-        for scene in [VisualScene.coldRecline, .iceScull, .iceVoice, .bankVoice] {
+        for scene in [VisualScene.coldRecline, .iceScull, .bankVoice] {
             let start = pose(scene, 0)
             let finish = pose(scene, 1)
             let firstHip = try #require(start.last { $0.tint == .graphite && $0.size.x == 0.515 })
@@ -43,19 +43,36 @@ import Testing
         }
     }
 
-    @Test func onlyTheShallowSectionHasFootSupport() throws {
-        for scene in [VisualScene.iceVoice, .bankVoice] {
-            let deep = pose(scene, 1)
-            #expect(!deep.contains { $0.tint == .sand && $0.center.y < -1 })
-            for i in 0 ... 24 {
-                let shallow = pose(scene, Float(i) / 24, alternate: true)
-                let bottom = try #require(shallow.first { $0.tint == .sand && $0.center.y < -1 })
-                let feet = shallow.filter { $0.shape == .turned(.outsole) && $0.center.y < 0 }
-                try #require(feet.count == 2)
-                for sole in feet {
-                    let gap = sole.center.y - sole.size.z / 2 - bottom.center.y - bottom.size.y / 2
-                    #expect(abs(gap) < 0.0001)
-                }
+    @Test func aCallFromShoreShowsFloatingWithoutStandingOrSwimmingToTheCaller() throws {
+        #expect(VisualScene.bankVoice.comparison == nil)
+        for i in 0 ... 24 {
+            let parts = pose(.bankVoice, Float(i) / 24)
+            #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+            let hip = try #require(parts.last { $0.tint == .graphite && $0.size.x == 0.515 })
+            #expect(hip.center.x > 0.5)
+            let helper = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
+            #expect(helper.center.x < -0.7)
+        }
+    }
+
+    @Test func onlyTheBrokenEdgeLeadsToFloatingAsTheCallerStaysOnLand() throws {
+        #expect(VisualScene.iceVoice.comparison != nil)
+        for i in 0 ... 32 {
+            let time = Float(i) / 32
+            let intact = pose(.iceVoice, time)
+            let broken = pose(.iceVoice, time, alternate: true)
+            let first = try jacket(intact)
+            let second = try jacket(broken)
+            if time <= 0.35 { #expect(first.center == second.center) }
+            let mouth = try #require(broken.last { $0.size == [0.063, 0.011, 0.019] })
+            #expect(mouth.center.y > 0)
+            for parts in [intact, broken] {
+                let caller = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
+                #expect(caller.center.x < -3.022)
+            }
+            if i == 32 {
+                #expect(first.center.x < -1.5 && first.center.y > 0.13)
+                #expect(second.center.x > 0.5 && second.rotation.act([0, 0, 1]).y > 0.95)
             }
         }
     }

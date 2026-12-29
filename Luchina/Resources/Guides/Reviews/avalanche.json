@@ -1,5 +1,5 @@
 {
-  "content": "9a3433596011827b",
+  "content": "d5c5d41769a0d8ba",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -153,6 +153,56 @@
         {
           "text": "Step 8, both, 1 low: The check before setting out that every transceiver is on and transmitting is not stated as a group check, and the avalanche airbag is not mentioned.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f3aa9ad7983f3902",
+      "findings": [
+        {
+          "text": "Steps 2–3: The phone interference warning covers callers only. A rescuer following the iPhone card or using Read aloud during a transceiver search can also cause interference. The Signal Search extract warns about electronic devices generally.",
+          "resolution": "Changed. The interference warning now applies to every person using a transceiver. It includes reading or playing the card on a phone. The call distance still applies to a separate helper."
+        },
+        {
+          "text": "Step 3: The instruction to use a probe if there is no signal could lead rescuers to abandon the transceiver search prematurely. Signal Search specifies systematic coverage of the debris, with approximately 40 m between search strips and 20 m from the edges.",
+          "resolution": "Changed. The signal search now covers the debris systematically, including when no last sighting is available. The step gives single and group patterns with the approximate spacing from Signal Search. Probe likely areas without a signal only after a complete sweep."
+        },
+        {
+          "text": "Step 4: The digging position omits the burial-depth condition. Strategic Shoveling specifies one step downhill for burials under 1 m and two steps for deeper burials to preserve the airway and reduce excavation effort.",
+          "resolution": "Changed. The probe depth now determines the downhill starting offset. The two offsets and the direction of digging follow Strategic Shoveling."
+        },
+        {
+          "text": "Steps 5–6: Once all victims are recovered, the card can lead a lone rescuer into CPR before calling. Avalanche Canada supports deferring the call until recovery, while both supplied basic life support extracts place the call before breathing assessment for an unresponsive person.",
+          "resolution": "Changed. When there is no spare caller, step 5 now puts the emergency call immediately after recovery of all victims, before checking breathing while the call connects. This combines the Avalanche Canada timing with the adult and paediatric call sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "802813bbb4346f42",
+      "findings": [
+        {
+          "text": "Steps 1–2: Emergency call timing conflicts across supplied sources. Ready.gov says to call before searching, while Avalanche Canada supports the card’s delayed call when all rescuers are needed. The first screen offers an emergency call before explaining this distinction.",
+          "resolution": "Changed. The first screen now gives the call decision. Ready.gov gives a general call-first instruction. We use Avalanche Canada’s more specific companion rescue rule to avoid delaying a time-critical search when there is no spare caller."
+        },
+        {
+          "text": "Steps 2–3: The phone prohibition precedes the search instructions, which require another screen. A searcher following the prohibition cannot consult those instructions during the search. Avalanche Canada and Avalanche.org warn of electronic interference.",
+          "resolution": "Changed. The phone warning now tells the reader to review the procedure before using a transceiver or to have a helper relay it from a distance. The phone remains out of use during the search."
+        },
+        {
+          "text": "Step 3: No explicit search route is given when a transceiver is unavailable. Probing is conditional on completing a signal sweep. Mountaineering Scotland directs rescuers to search the surface, listen, probe likely sites and then systematically probe the debris.",
+          "resolution": "Changed. Looking and listening are immediate actions. A rescuer without a transceiver can proceed directly to likely sites and systematic probing without waiting for a signal sweep."
+        },
+        {
+          "text": "Steps 2–3 and 6: If a victim remains missing after a systematic search and no helper is free, the instruction to call only after everyone is recovered can prevent any emergency call. Mountaineering Scotland says to send for help and continue searching until help arrives.",
+          "resolution": "Changed. An unsuccessful search now triggers a call even if not everyone has been recovered. The rescuer continues searching until help arrives as Mountaineering Scotland instructs."
         }
       ]
     }

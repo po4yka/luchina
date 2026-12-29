@@ -68,6 +68,24 @@ struct WashHandPose {
 }
 
 extension SceneDrawing {
+    /// A portable wash station. The food container stays closed on a separate board.
+    mutating func campWash(_ t: Float) {
+        washBench()
+        let rinse = phase(t, 0.728, 0.984)
+        box([0, 0.811, -1.214], [0.966, 1.421, 0.651], .water, radius: 0.106)
+        box([0, 1.522, -1.214], [0.522, 0.187, 0.449], .blue, radius: 0.059)
+        washTap(t, flow: rinse, opening: phase(t, 0.68, 0.747))
+        for side: Float in [-1, 1] {
+            soapyHand(WashHandPose(t, side: side), lather: 1 - rinse)
+        }
+        box([2.364, 0.048, -0.671], [1.118, 0.096, 1.662], .wood, radius: 0.041)
+        box([2.364, 0.328, -0.671], [0.831, 0.464, 1.232], .sand, radius: 0.112)
+        box([2.364, 0.584, -0.671], [0.89, 0.116, 1.273], .teal, radius: 0.053)
+        for side: Float in [-1, 1] {
+            box([2.364 + 0.428 * side, 0.493, -0.671], [0.087, 0.201, 0.491], .graphite, radius: 0.032)
+        }
+    }
+
     mutating func soapBetweenFingers(_ t: Float) {
         washBench()
         let rinse = phase(t, 0.88, 1)

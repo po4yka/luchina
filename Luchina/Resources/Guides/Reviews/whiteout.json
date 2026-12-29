@@ -1,0 +1,36 @@
+{
+  "content": "63633c8f77ce65ce",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf078d7f11fff830",
+      "findings": [
+        {
+          "text": "Step 3: The Russian translation narrows the cold-related emergency threshold from being at risk to already becoming dangerously cold ('опасно замерзает'). This can delay a rescue call.",
+          "resolution": "Changed. The Russian text now calls for help at the risk of hypothermia, at the same point as the English instruction."
+        },
+        {
+          "text": "Step 3: A missing group member is omitted as an independent reason to call. The New Zealand Mountain Safety Council explicitly classifies a missing or lost group member as an emergency.",
+          "resolution": "Changed. A missing or lost person is now an independent reason to call in both languages, as specified by the New Zealand Mountain Safety Council."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "db8d3ac3bd9f57f9",
+      "findings": [
+        {
+          "text": "Step 3: The missing-person branch omits when the person was last seen, their activity and appearance. NZMSC explicitly requests these details for missing or overdue people.",
+          "resolution": "Added the time of last sighting, activity and appearance."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

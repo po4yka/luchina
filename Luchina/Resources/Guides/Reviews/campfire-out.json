@@ -1,5 +1,5 @@
 {
-  "content": "e55384ed7829b964",
+  "content": "aaed2cda5b6df035",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, 1 medium: Sources differ about dirt and sand when there is no water.",
-          "resolution": null
+          "resolution": "Changed. Water remains the first choice. The National Park Service gives a fallback for a controlled fire. Spread the embers and stir sand or dirt through them until cold. Simply covering the fire can retain heat."
         },
         {
           "text": "Step 3, both, 2 medium, 1 low: Supervision, earlier preparation of water and a container are not mentioned.",
@@ -128,7 +128,7 @@
         },
         {
           "text": "Step 7, both, 1 medium: 'Do not try to put it out alone' right after 'get everyone away' can be read as 'fight the spreading fire together with others', so the action is unclear.",
-          "resolution": null
+          "resolution": "Changed. The guide now distinguishes a controlled campfire from a wildfire. The Scottish Fire and Rescue Service says to move away, call from safety and leave firefighting to the fire service. Local duties vary. The guide requires a check of local safety rules before ignition and does not assign hazardous firefighting to a group."
         },
         {
           "text": "Step 3, both, 1 low: Spreading the embers or coals out in the pit before adding water is missing.",
@@ -141,6 +141,36 @@
         {
           "text": "Card, both, 1 low: Nothing is said about what to do if clothing catches fire (stop, drop and roll).",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76627c5dc2d1af4c",
+      "findings": [
+        {
+          "text": "Step 2: The waterless method has conflicting source support. NPS permits continuously mixing sand and dirt as an emergency fallback, while Smokey Bear explicitly rejects extinguishing with dirt or sand alone and Alberta requires repeated soaking. The card presents the fallback without acknowledging this limitation.",
+          "resolution": "Dry material is an interim measure only while getting water or assistance. It cannot prove the fire is out."
+        },
+        {
+          "text": "Step 2: The instruction to spread embers omits containment within the fire pit. Alberta explicitly specifies spreading embers within the pit, which limits the risk of igniting surrounding material.",
+          "resolution": "The shovel spreads embers only within the pit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4bbb532463baf30d",
+      "findings": [
+        {
+          "text": "Steps 2–6 allow completion without water despite conflicting source guidance. NPS permits continuous mixing with dirt and sand in an emergency, but Smokey Bear explicitly rejects extinguishing with dirt or sand alone. The final heat check does not resolve this distinction.",
+          "resolution": "Changed. Continuous emergency mixing from the NPS is a temporary measure only. The completion steps require water, stirring and a cold pit, consistent with Smokey Bear. If safe extinguishing is impossible the reader withdraws and gets help."
         }
       ]
     }

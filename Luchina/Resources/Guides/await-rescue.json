@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "id": "await-rescue",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.seated.side",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scothelp": {
+      "title": "Calling for help",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Waiting for rescuers",
+    "ru": "Как дождаться спасателей"
+  },
+  "scope": {
+    "en": "After a request for help outdoors. If you have no confirmation, keep trying to get help.",
+    "ru": "После обращения за помощью на природе. Пока нет подтверждения, продолжайте звать на помощь."
+  },
+  "terms": {
+    "en": "wait rescue searchers injured stranded night delayed helicopter",
+    "ru": "ждать спасателей спасение помощь задерживается ищут ночёвка вертолёт"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for immediate danger first. Stay where you are if safe. If you have to move to safety, report the new location as soon as possible. Check for injuries and give first aid.",
+        "ru": "Сначала убедитесь, что нет непосредственной опасности. Если безопасно, оставайтесь на месте. Если пришлось отойти, при первой возможности сообщите, где вы теперь. Проверьте, есть ли травмы, окажите первую помощь."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Stay put"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        },
+        {
+          "source": "plan",
+          "passage": "If someone in your group gets injured"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Assess the situation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Protect yourself from wind, rain and strong sun. Insulate an injured person from the ground. Add spare layers if cold. Put a bright item near the shelter where searchers can see it.",
+        "ru": "Укройтесь от ветра, дождя и сильного солнца. Изолируйте пострадавшего от холодной земли. Если холодно, добавьте одежду. Оставьте рядом с укрытием яркую вещь, заметную для поисковой группы."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency"
+        },
+        {
+          "source": "plan",
+          "passage": "Await rescue"
+        },
+        {
+          "source": "nz",
+          "passage": "What to Do While You Wait"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Insulate the casualty from the ground"
+        }
+      ],
+      "links": [
+        {
+          "guide": "emergency-shelter",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check your group and supplies. Keep yourself fed and hydrated. Save energy and phone power for further calls.",
+        "ru": "Проверяйте состояние группы и запасы. Не забывайте есть и пить. Берегите силы и заряд телефона для связи со спасателями."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Inventory and conserve your resources"
+        },
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency"
+        },
+        {
+          "source": "nz",
+          "passage": "What to Do While You Wait"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When you hear searchers, whistle or shout back. Keep signalling until they reach you. Do not use your torch continuously if you need to save its battery.",
+        "ru": "Когда услышите поисковую группу, свистите или кричите в ответ. Продолжайте, пока к вам не подойдут. Если нужно беречь заряд фонаря, не светите им непрерывно."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "What to Do While You Wait"
+        },
+        {
+          "source": "plan",
+          "passage": "Signal for help"
+        }
+      ],
+      "links": [
+        {
+          "guide": "distress-signals",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

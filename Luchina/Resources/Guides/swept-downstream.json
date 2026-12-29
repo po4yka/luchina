@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "swept-downstream",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "emergency": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mscriver": {
+      "title": "River Safety",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/river-safety",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwscold": {
+      "title": "Cold Water Hazards and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/coldwater",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ozark": {
+      "title": "River Safety",
+      "publisher": "US National Park Service, Ozark National Scenic Riverways",
+      "url": "https://www.nps.gov/ozar/river-safety.htm",
+      "region": "US",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swept down a river",
+    "ru": "Меня уносит течением реки"
+  },
+  "scope": {
+    "en": "For a person carried downstream by a river. For a current pulling you away from a beach, use the card “Rip current”.",
+    "ru": "Если вас несёт вниз по реке. Если течение уносит от пляжа в море или озеро, откройте карточку «Отбойное течение»."
+  },
+  "terms": {
+    "en": "river current swept away capsize floating downstream rapids fallen in river fast stream",
+    "ru": "смывает сносит быстрое течение река поток пороги упал в реку перевернулась лодка тащит по реке"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Float on your back with your face above water. Point your feet downstream and keep them up near the surface. Do not try to stand in fast water. A foot can get trapped under a rock or a root.",
+        "ru": "Лягте на спину, держите лицо над водой. Ноги направьте вниз по течению и поднимите к поверхности. Не пытайтесь встать на дно в быстрой воде. Стопа может застрять под камнем или корнем."
+      },
+      "support": [
+        {
+          "source": "ozark",
+          "passage": "Bottom Down, Feet Up"
+        },
+        {
+          "source": "mscriver",
+          "passage": "What to do if swept away, floating downstream"
+        }
+      ],
+      "links": [
+        {
+          "guide": "rip-current",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look ahead. Avoid trees, tangles of branches and rocks. Move towards a clear, safe exit with your arms and legs as you float downstream.",
+        "ru": "Смотрите вперёд. Держитесь подальше от деревьев, сплетений веток и камней. Пока течение несёт вас, гребите руками и ногами к свободному месту, где можно безопасно выйти."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "What to do if swept away, obstacles and exit"
+        },
+        {
+          "source": "ozark",
+          "passage": "Rootwads and strainers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the pack helps you float, lean back on it. If it catches, release the chest strap if fastened and undo the waist belt. Raise your arms and slip out of the shoulder straps.",
+        "ru": "Если рюкзак держит вас на воде, откиньтесь на него. Если он зацепился, расстегните грудную стяжку, если она застёгнута, и поясной ремень. Поднимите руки и выскользните из плечевых лямок."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "Preparing to Cross, open chest strap so the pack can slip off"
+        },
+        {
+          "source": "mscriver",
+          "passage": "If swept away, flotation with a sealed pack and release of the waist belt and shoulder straps if the pack catches"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep your feet up until you reach calm water or your bottom touches firm ground. Get out as soon as you can do so safely.",
+        "ru": "Держите ноги у поверхности, пока не окажетесь в спокойной воде или не коснётесь ягодицами твёрдого дна. Выбирайтесь, как только сможете сделать это безопасно."
+      },
+      "support": [
+        {
+          "source": "ozark",
+          "passage": "Bottom Down, Feet Up"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, minimize time in water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”.",
+        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Откройте карточку «Переохлаждение»."
+      },
+      "support": [
+        {
+          "source": "nwscold",
+          "passage": "Take Action, treatment after cold water submersion, emergency call and shelter"
+        },
+        {
+          "source": "emergency",
+          "passage": "What is an Emergency Situation?"
+        }
+      ],
+      "links": [
+        {
+          "guide": "hypothermia",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

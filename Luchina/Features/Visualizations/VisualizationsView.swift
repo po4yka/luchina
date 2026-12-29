@@ -143,41 +143,8 @@ private struct VisualizationsView: View {
     private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in
             NavigationLink {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
-                        #if DEBUG
-                        if scene.isDiscreetStudy(in: .bundled) {
-                            Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
-                                .font(.subheadline.bold())
-                        }
-                        #endif
-                        if scene.availableNow {
-                            VisualizationPlayer(scene: scene, gallery: true)
-                            #if DEBUG
-                            if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
-                                Divider()
-                                Text(verbatim: source)
-                                    .font(.body)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .accessibilityIdentifier("scene.reviewSource")
-                            }
-                            #endif
-                        } else {
-                            ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
-                        }
-                    }
-                    .padding()
-                }
-                .background(Color(uiColor: .systemGroupedBackground))
-                #if DEBUG
-                .safeAreaInset(edge: .bottom) {
-                    if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
-                }
-                #endif
-                .navigationTitle(scene.title(app))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                VisualExample(scene: scene, preview: preview)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             } label: {
                 Label(scene.title(app), systemImage: scene.symbol).frame(minHeight: 44)
             }
@@ -186,7 +153,79 @@ private struct VisualizationsView: View {
     }
 }
 
+private struct VisualExample: View {
+    let scene: VisualScene
+    let preview: Bool
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
+                #if DEBUG
+                if scene.isDiscreetStudy(in: .bundled) {
+                    Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
+                        .font(.subheadline.bold())
+                }
+                #endif
+                if scene.availableNow {
+                    VisualizationPlayer(scene: scene, gallery: true)
+                    #if DEBUG
+                    if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
+                        Divider()
+                        Text(verbatim: source)
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("scene.reviewSource")
+                    }
+                    #endif
+                } else {
+                    ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
+                }
+            }
+            .padding()
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        #if DEBUG
+        .safeAreaInset(edge: .bottom) {
+            if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
+        }
+        #endif
+        .navigationTitle(scene.title(app))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 #if DEBUG
+/// A review sheet keeps the guide session at the source step while the model is open.
+struct OutdoorReviewLink: View {
+    let scene: VisualScene
+    @Environment(\.appLocale) private var app
+    @State private var showing = false
+
+    var body: some View {
+        Button {
+            showing = true
+        } label: {
+            Label(app.text("Internal previews", table: "Visualizations") + " · " + scene.title(app), systemImage: "cube")
+                .frame(minHeight: 44, alignment: .leading)
+        }
+        .accessibilityIdentifier("scene.outdoorReview")
+        .sheet(isPresented: $showing) {
+            NavigationStack {
+                VisualExample(scene: scene, preview: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Done")) { showing = false }
+                                .accessibilityIdentifier("scene.returnToStep")
+                        }
+                        ToolbarItem(placement: .topBarTrailing) { CallItem() }
+                    }
+            }
+        }
+    }
+}
+
 /// Use the same return to the locked start screen as the source guide.
 private struct ReviewQuickClose: View {
     @Environment(\.appLocale) private var app

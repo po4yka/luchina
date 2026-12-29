@@ -1,0 +1,68 @@
+{
+  "content": "1cce2761d7db2da5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5aabdf60f571bb3a",
+      "findings": [
+        {
+          "text": "Title (RU): Restricts the guide to falling behind adults in a forest. The English title and scope cover separation outdoors generally.",
+          "resolution": "The title now covers the outdoors."
+        },
+        {
+          "text": "Steps 1–2: The cited NPS child-specific passages, including Hug-A-Tree, are absent from the extract. The tree or rock instruction lacks direct support.",
+          "resolution": "The full NPS Outdoor Emergency Plan includes a tree, bench or large rock in the child section."
+        },
+        {
+          "text": "Steps 1–4: Calling for help appears only on the last screen and depends on the child deciding they need help. NZMSC identifies being lost as an emergency. Put the call instruction on the first screen once safe.",
+          "resolution": "Moved the call to the first screen after the safety check."
+        },
+        {
+          "text": "Step 2: Both languages assert that a search is underway. NZMSC says to expect a search once the alarm has been raised. The card establishes no such confirmation.",
+          "resolution": "Removed the assumption that a search has started."
+        },
+        {
+          "text": "Step 2: Tell the child to keep signalling until searchers reach them. NZMSC explicitly requires continuation.",
+          "resolution": "The child keeps signalling until help arrives."
+        },
+        {
+          "text": "Step 4: Include the child's current location if known and a callback number. NZMSC requests the caller's location and contact details.",
+          "resolution": "Added location and callback details."
+        },
+        {
+          "text": "Step 4 (RU): «Тебя не будут ругать» promises how others will react. Neither extract supports that guarantee.",
+          "resolution": "Removed the promise about how adults will react."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "681a71de9618e281",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: The child's name, callback number and visible landmarks appear three screens after the call instruction. North Cascades NPS says to give the name and number upfront in case the connection fails. NZMSC requests location and contact details.",
+          "resolution": "The first call now includes name, position and callback number."
+        },
+        {
+          "text": "Steps 2–3: The instruction to keep signalling until help arrives precedes protection from cold and rain. A child following the screens sequentially could delay getting warm. NPS places keeping warm and dry immediately after staying put.",
+          "resolution": "Warmth now precedes the continuous signalling step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1cce2761d7db2da5",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

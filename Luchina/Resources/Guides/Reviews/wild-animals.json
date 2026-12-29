@@ -1,0 +1,40 @@
+{
+  "content": "2badcf1a0a8bbc39",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "11630218d8ec795f",
+      "findings": [
+        {
+          "text": "Step 2: The moose warning signs, running for cover and protective posture after being knocked down cannot be verified because the NPS moose extract is unavailable.",
+          "resolution": "NPS Kenai Fjords Moose Safety describes raised hackles, running for cover and the protective posture."
+        },
+        {
+          "text": "Step 3: Waiting for a boar to leave or taking another path lacks species-specific support because the Forestry England extract is unavailable.",
+          "resolution": "Forestry England recommends an alternative path or waiting until the animal moves off."
+        },
+        {
+          "text": "Step 5: Immediate wound washing is omitted from the displayed and spoken instructions. WHO specifies soap and water for at least 15 minutes after a potentially rabid bite or scratch, alongside immediate medical attention.",
+          "resolution": "Added prompt washing with soap and water for the WHO minimum after excluding severe bleeding, an open chest wound and traumatic amputation. The bite guide gives the full sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "86fc504832059af4",
+      "findings": [
+        {
+          "text": "Step 5: The washing exceptions can result in a bite or scratch never being washed, even after heavy bleeding is controlled or when a serious injury is elsewhere. WHO calls for washing every potentially rabies-exposed bite or scratch with soap and water for at least 15 minutes. The card gives no instruction to resume washing when safe.",
+          "resolution": "Added an explicit handoff for wounds that still need washing when emergency injuries take priority."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

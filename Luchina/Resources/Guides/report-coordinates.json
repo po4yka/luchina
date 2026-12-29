@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "id": "report-coordinates",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "location.circle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "apple": {
+      "title": "Use the compass on iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-kw/guide/iphone/iph1ac0b663/27/ios/27",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Give rescuers your coordinates",
+    "ru": "Как сообщить спасателям свои координаты"
+  },
+  "scope": {
+    "en": "Do not delay an emergency call to find coordinates. Follow the dispatcher’s questions.",
+    "ru": "Не откладывайте экстренный вызов ради поиска координат. Отвечайте на вопросы диспетчера."
+  },
+  "terms": {
+    "en": "GPS position location latitude longitude phone coordinates rescue",
+    "ru": "GPS координаты геопозиция широта долгота отправить точку спасателям компас"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Give your name, phone, location, immediate dangers and injuries. Describe landmarks. Compass on iPhone can show an approximate position. It may be wrong or unavailable. Check that you are looking at your position, not a destination pin.",
+        "ru": "Назовите имя, телефон, место, непосредственные угрозы и травмы. Опишите ориентиры. «Компас» на iPhone даёт примерные координаты. Они бывают ошибочными или недоступными. Убедитесь, что смотрите своё место, а не метку цели."
+      },
+      "support": [
+        {
+          "source": "apple",
+          "passage": "Use the compass on iPhone"
+        },
+        {
+          "source": "plan",
+          "passage": "Seek help"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Read the coordinates exactly as shown, including the direction letters or signs. Say whose position this is. If it is an earlier fix, give the time and say where you went next.",
+        "ru": "Прочитайте координаты целиком, вместе с буквами сторон света или знаками. Уточните, чьё это место. Если точка старая, укажите время и куда вы пошли потом."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Seek help"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If Compass has no location, check Location Services and Compass permission when safe. Report any doubt. Describe the trail, starting point, last known place and landmarks.",
+        "ru": "Если координат нет, когда это безопасно, проверьте службы геолокации и разрешение для «Компаса». Сообщите, если сомневаетесь в показаниях. Опишите тропу, начало маршрута, последнее известное место и ориентиры."
+      },
+      "support": [
+        {
+          "source": "apple",
+          "passage": "Allow Compass to access your location"
+        },
+        {
+          "source": "plan",
+          "passage": "Seek help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Explain what happened and describe injuries. Stay at your current location unless there is immediate danger. Tell rescuers if you have to move.",
+        "ru": "Объясните, что случилось и какие есть травмы. Оставайтесь там, где вы сейчас, пока нет непосредственной угрозы. Сообщите спасателям, если придётся переместиться."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put"
+        }
+      ]
+    }
+  ]
+}

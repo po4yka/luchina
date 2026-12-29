@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "beach.umbrella.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nwsripmain": {
       "title": "Before You Go in the Water",
@@ -24,6 +24,24 @@
       "region": "GB",
       "published": "2026-12-24",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnfloat": {
+      "title": "Float to Live",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/float",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnrip": {
+      "title": "Rip Currents",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/know-the-risks/rip-currents",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -43,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay calm. The current carries you away from the shore, but it does not pull you under. Do not swim against it: you will soon be exhausted.",
-        "ru": "Сохраняйте спокойствие. Течение уносит от берега, но не затягивает под воду. Не плывите против него: вы быстро выбьетесь из сил."
+        "en": "Do not swim against the current. It carries you away from shore, not under water. If you are gasping or exhausted, lean back, float and calm your breathing before you try to swim. Keep hold of your board if you have one. Raise a hand and call for help when you can.",
+        "ru": "Не плывите против течения. Оно уносит от берега, но не затягивает под воду. Если перехватило дыхание или кончаются силы, сначала откиньтесь на спину, держитесь на воде и выровняйте дыхание. Если у вас есть доска, держитесь за неё. Как только сможете, поднимите руку и зовите на помощь."
       },
       "support": [
         {
@@ -54,6 +72,14 @@
         {
           "source": "coastbeach",
           "passage": "Do not try to swim against a rip current"
+        },
+        {
+          "source": "rnfloat",
+          "passage": "Why floating helps you survive"
+        },
+        {
+          "source": "rnrip",
+          "passage": "What to do if caught in a rip, stay with your board or float without one"
         }
       ]
     },
@@ -71,8 +97,8 @@
     },
     {
       "text": {
-        "en": "If you cannot stand, swim along the shore if you can, until the current does not pull you any more. Then swim to the shore at an angle away from the current.",
-        "ru": "Если встать не получается, по возможности плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения."
+        "en": "If you cannot stand, swim parallel to the shore only if you have the strength and can breathe calmly. When you no longer feel the pull, swim back to shore at an angle away from the current. Otherwise float and signal for help.",
+        "ru": "Если не можете встать на дно, плывите вдоль берега, только если хватает сил и дыхание спокойное. Когда течение перестанет тянуть, плывите к берегу наискосок в сторону от течения. Если плыть не получается, держитесь на воде и зовите на помощь."
       },
       "support": [
         {
@@ -86,6 +112,10 @@
         {
           "source": "coastbeach",
           "passage": "Stand up if you can, wade to safety - do not swim"
+        },
+        {
+          "source": "rnfloat",
+          "passage": "What to do if caught in a rip current"
         }
       ]
     },
@@ -122,6 +152,12 @@
         {
           "source": "coastbeach",
           "passage": "If you see someone caught in a rip current"
+        }
+      ],
+      "links": [
+        {
+          "guide": "person-in-water",
+          "step": 1
         }
       ]
     },

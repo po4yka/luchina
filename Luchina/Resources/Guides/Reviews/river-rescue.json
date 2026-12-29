@@ -1,0 +1,36 @@
+{
+  "content": "640a71e55235f816",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41b71f1231cc262a",
+      "findings": [
+        {
+          "text": "Step 1: The 'Already out of the water' shortcut leads directly to a breathing assessment without confirming that emergency services have been called. RCUK requires an immediate call for any unresponsive person before assessing breathing.",
+          "resolution": "The shortcut still opens the shore assessment. That step now confirms help or calls immediately before the breathing check. The first screen also asks others to call if an attempt fails."
+        },
+        {
+          "text": "Step 5: After identifying an unresponsive person with abnormal breathing, the screen directs the rescuer to repeat the breathing check on another card without stating the immediate intervention. RCUK specifies five immediate rescue breaths followed by CPR. The extra assessment can delay treatment.",
+          "resolution": "The final step now gives the complete initial intervention, including the emergency call, airway, breathing check, five initial rescue breaths when possible and immediate compressions. Both age links go directly to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc0841cf33acde83",
+      "findings": [
+        {
+          "text": "Step 5: No care instructions are given for an unresponsive person breathing normally. RCUK recommends the recovery position unless trauma or agonal breathing is present, and identifies hypothermia prevention as part of drowning care.",
+          "resolution": "Added the normal breathing branch, the trauma exception, observation and protection against cold."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

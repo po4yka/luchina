@@ -1,0 +1,35 @@
+{
+  "content": "18cf6489377383a5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a7faa2c0d050d003",
+      "findings": [
+        {
+          "text": "Step 2: Heavy bleeding is referred to another card without an immediate instruction to apply direct pressure. Both the First Aid Guidelines and the NPS emergency plan identify direct pressure as the initial bleeding-control action.",
+          "resolution": "Changed. The bleeding instruction now starts with immediate firm pressure directly on the bleeding site. The linked card covers further treatment."
+        },
+        {
+          "text": "Step 3: The Russian phrase 'какое последнее место узнали' does not reliably convey the last known position. The NPS extract asks for the last known location before becoming lost.",
+          "resolution": "Changed. The Russian report now asks for the person’s last certain position if the current location is unknown. This matches the National Park Service emergency plan."
+        },
+        {
+          "text": "Step 4: The movement warning is limited to carrying over difficult ground. The First Aid Guidelines advise suspecting cervical spine injury after a fall from height and minimising neck movement, including before any attempt to carry the casualty.",
+          "resolution": "Changed. The fall from height warning and the instruction to minimise neck movement now apply before any decision to carry the person. An alert person can keep their own neck stable, without forced positioning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18cf6489377383a5",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

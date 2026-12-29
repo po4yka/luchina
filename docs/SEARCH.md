@@ -16,6 +16,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+The [outdoor collections](GUIDES.md#outdoor-survival) share this index. **Outdoor survival** is a navigation entry. A search still covers the full visible catalog. Each outdoor guide has search words in all nine interface languages and sample questions in English and Russian.
+
 The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.

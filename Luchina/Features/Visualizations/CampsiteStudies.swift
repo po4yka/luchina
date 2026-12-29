@@ -114,7 +114,9 @@ private extension SceneDrawing {
                 radius: 0.069 * r, rotation: q)
         }
     }
+}
 
+extension SceneDrawing {
     mutating func campFire(_ p: V3, height: Float, time: Float) {
         group(visible: height > 0.003) { d in
             for i in -2 ... 2 {
@@ -400,17 +402,23 @@ private extension SceneDrawing {
         for i in 0 ..< 20 { rod(ring(i), ring(i + 1), radius: radius * 0.091, .clay) }
         rod(ring(8), ring(18), radius: radius * 0.099, .clay)
     }
+}
 
-    mutating func campPack(_ p: V3) {
-        box(p + [0, 0.388, 0], [0.578, 0.776, 0.38], .blue, radius: 0.146)
-        box(p + [0, 0.72, 0.037], [0.607, 0.228, 0.437], .teal, radius: 0.106)
-        box(p + [0, 0.29, 0.168], [0.428, 0.379, 0.163], .sky, radius: 0.065)
+extension SceneDrawing {
+    mutating func campPack(_ p: V3, tilt: Float = 0) {
+        let turn = simd_quatf(angle: -tilt, axis: campRight)
+        func at(_ v: V3) -> V3 { p + turn.act(v) }
+        box(at([0, 0.388, 0]), [0.578, 0.776, 0.38], .blue, radius: 0.146, rotation: turn)
+        box(at([0, 0.72, 0.037]), [0.607, 0.228, 0.437], .teal, radius: 0.106, rotation: turn)
+        box(at([0, 0.29, 0.168]), [0.428, 0.379, 0.163], .sky, radius: 0.065, rotation: turn)
         for s: Float in [-1, 1] {
-            box(p + [s * 0.157, 0.561, 0.231], [0.057, 0.356, 0.064], .graphite, radius: 0.019)
-            box(p + [s * 0.157, 0.545, 0.25], [0.106, 0.09, 0.067], .silver, radius: 0.013)
+            box(at([s * 0.157, 0.561, 0.231]), [0.057, 0.356, 0.064], .graphite, radius: 0.019, rotation: turn)
+            box(at([s * 0.157, 0.545, 0.25]), [0.106, 0.09, 0.067], .silver, radius: 0.013, rotation: turn)
         }
     }
+}
 
+private extension SceneDrawing {
     /// Screen glyph only. There is no dial action, connection state or confirmation.
     mutating func campCall(_ p: V3, reveal: Float) {
         let q = simd_quatf(angle: -0.73, axis: campRight)

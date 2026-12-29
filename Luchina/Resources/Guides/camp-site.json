@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "tent.2.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "npscamp": {
       "title": "Finding and Setting Up a Campsite",
@@ -14,7 +14,7 @@
       "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
       "region": "US",
       "published": "2020-12-02",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "msccamp": {
@@ -23,7 +23,7 @@
       "url": "https://www.mountainsafety.org.nz/learn/skills/camping",
       "region": "NZ",
       "published": "2026-10-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nwslight": {
@@ -32,7 +32,7 @@
       "url": "https://www.weather.gov/safety/lightning-outdoors",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "pcback": {
@@ -43,6 +43,24 @@
       "published": "2024-05-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "zion": {
+      "title": "Flash Floods",
+      "publisher": "US National Park Service, Zion National Park",
+      "url": "https://www.nps.gov/zion/planyourvisit/flash-flood.htm",
+      "region": "US",
+      "published": "2026-11-11",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npswatch": {
+      "title": "7 Ways to Safely Watch Wildlife",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm",
+      "region": "US",
+      "published": "2024-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -51,6 +69,12 @@
       "unit": "metre",
       "source": "pcback",
       "quote": "Set up cooking, eating and supply areas at least 100 metres from your tent."
+    },
+    "hang": {
+      "amount": 4,
+      "unit": "metre",
+      "source": "pcback",
+      "quote": "hang it between two trees at least 4 metres above the ground"
     }
   },
   "title": {
@@ -68,35 +92,51 @@
   "steps": [
     {
       "text": {
-        "en": "Look for a place and make camp before it gets dark. Examine the ground in daylight.",
-        "ru": "Ищите место и ставьте лагерь до темноты. Осмотрите местность при дневном свете."
+        "en": "Check that camping is allowed. While it is still light, inspect the site for the hazards below before you set up camp.",
+        "ru": "Убедитесь, что здесь можно ставить палатку. Засветло осмотрите место и проверьте, нет ли перечисленных ниже опасностей. Только после этого разбивайте лагерь."
       },
       "support": [
         {
           "source": "npscamp",
           "passage": "Make camp before dark."
+        },
+        {
+          "source": "npscamp",
+          "passage": "Before you go, check campsite facilities and regulations"
+        },
+        {
+          "source": "npscamp",
+          "passage": "How to Lay Out a Campsite, walk around the site and choose safe locations before setup"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not camp in a riverbed, on an island in a river, in a gorge or ravine, or in a low place. Water can rise and flood the camp. Branches and rubbish that the water left can show how high it comes. If you must camp in a gorge, plan ways to get out.",
-        "ru": "Не ставьте палатку в русле реки, на речном острове, в ущелье, овраге или низине. Вода может подняться и затопить лагерь. Ветки и мусор, которые принесла вода, могут подсказать, докуда она доходит. Если другого места, кроме ущелья, нет, продумайте пути выхода."
+        "en": "Do not camp in a riverbed, on a river island, in a gorge, a ravine or a low spot. Debris can show past flood levels. If already in a gorge, identify routes to higher ground. If water rises, leave your gear and go up at once. Do not enter or cross floodwater.",
+        "ru": "Не ставьте палатку в русле реки, на речном острове, в ущелье, овраге или низине. Нанесённые ветки и мусор показывают, куда раньше доходила вода. Если вы уже в ущелье, найдите пути наверх. Если вода прибывает, бросьте вещи и немедленно поднимайтесь выше. Не входите в паводковую воду и не пытайтесь перейти поток."
       },
       "support": [
         {
           "source": "msccamp",
-          "passage": "Avoid campsites that are:"
+          "passage": "Avoid campsites in riverbeds and gorges. Identify possible escape routes."
         },
         {
           "source": "npscamp",
           "passage": "How to Lay Out a Campsite"
+        },
+        {
+          "source": "zion",
+          "passage": "During a Flash Flood, do not stop to pack"
+        },
+        {
+          "source": "zion",
+          "passage": "During a flash flood, stay out of floodwater and do not try to cross it"
         }
       ]
     },
     {
       "text": {
-        "en": "Look up. Do not camp under dead branches or near dead trees: they can fall.",
+        "en": "Look up. Do not camp under dead branches or near dead trees. They can fall.",
         "ru": "Посмотрите вверх. Не ставьте палатку под сухими ветками и рядом с сухими деревьями: они могут упасть."
       },
       "support": [
@@ -128,7 +168,7 @@
     },
     {
       "text": {
-        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. Do not pitch the tent by a tall tree that stands alone. A tent does not protect from lightning: in a thunderstorm, use the card “Lightning”.",
+        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. Do not pitch the tent by a tall tree that stands alone. A tent does not protect from lightning. In a thunderstorm, use the card “Lightning”.",
         "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. Не ставьте палатку у одинокого высокого дерева. Палатка не защищает от молнии: в грозу откройте карточку «Гроза и молния»."
       },
       "support": [
@@ -147,6 +187,12 @@
         {
           "source": "nwslight",
           "passage": "Stay away from tall, isolated trees or other tall objects"
+        }
+      ],
+      "links": [
+        {
+          "guide": "lightning",
+          "step": 1
         }
       ]
     },
@@ -172,20 +218,28 @@
     },
     {
       "text": {
-        "en": "Put the tent a safe distance from the fire and the cooking place. Sparks can set it on fire. Keep food where animals cannot get it.",
-        "ru": "Ставьте палатку на безопасном расстоянии от костра и места готовки. От искр она может загореться. Храните еду так, чтобы до неё не добрались животные."
+        "en": "Keep tents well away from flames and cooking areas. Sparks can ignite the fabric. Follow local storage rules. Use wildlife-resistant containers for food and rubbish wherever provided or required. Close them securely.",
+        "ru": "Ставьте палатки подальше от огня и места готовки. Искры могут поджечь ткань. Соблюдайте местные правила хранения. Где предусмотрено или обязательно, используйте для еды и мусора контейнеры с защитой от животных. Надёжно закрывайте их."
       },
       "support": [
         {
           "source": "npscamp",
           "passage": "How to Lay Out a Campsite"
+        },
+        {
+          "source": "npswatch",
+          "passage": "Know before you go and Store your food and stash your trash"
+        },
+        {
+          "source": "npswatch",
+          "passage": "Store food and trash in wildlife-resistant containers where available or required. Secure the lids."
         }
       ]
     },
     {
       "text": {
-        "en": "Where bears live, cook, eat and store food at least {food} metres from your tent. Store rubbish and toothpaste there too. Keep food and drinks out of the tent. Do not sleep in the clothes in which you cooked. Do not camp near thick bushes, berry patches or running water. If you see fresh tracks, digging or droppings, or a dead animal, leave.",
-        "ru": "Там, где водятся медведи, готовьте, ешьте и храните еду не ближе {food} метров от палатки. Туда же убирайте мусор и зубную пасту. Не берите еду и напитки в палатку. Не спите в одежде, в которой готовили. Не ставьте лагерь у густых кустов, ягодников и текущей воды. Увидели свежие следы, разрытую землю, помёт или мёртвое животное — уходите."
+        "en": "In bear country follow local rules. In the backcountry cook, eat and store food at least {food} metres from the tent. Use the food caches provided. If there are no caches or wildlife-resistant containers and local rules allow it, hang food between two trees at least {hang} metres above the ground. Secure rubbish and toothpaste like food. Keep food, drinks, food smells and cooking clothes out of tents and sleeping bags. Avoid dense bushes, berry patches and running water. Leave if you see fresh tracks, diggings, droppings or a carcass.",
+        "ru": "В местах обитания медведей соблюдайте местные правила. На дикой стоянке готовьте, ешьте и храните еду не ближе {food} метров от палатки. Используйте оборудованные хранилища для еды. Если нет ни хранилища, ни защищённого от животных контейнера и местные правила разрешают, подвесьте еду между двумя деревьями на высоте не менее {hang} метров над землёй. Мусор и зубную пасту храните так же. В палатке и спальнике не должно быть еды, напитков, запаха пищи и одежды, в которой готовили. Держитесь подальше от зарослей, ягодников и проточной воды. Увидев свежие следы, разрытую землю, помёт или тушу животного, уходите."
       },
       "support": [
         {
@@ -211,6 +265,18 @@
         {
           "source": "pcback",
           "passage": "If you see fresh tracks, diggings, droppings, or come across a dead animal – leave the area"
+        },
+        {
+          "source": "npswatch",
+          "passage": "Know before you go, local food storage rules"
+        },
+        {
+          "source": "pcback",
+          "passage": "Prevent uninvited dinner guests, use the designated food caches"
+        },
+        {
+          "source": "pcback",
+          "passage": "Prevent uninvited dinner guests, hanging food between trees where permitted"
         }
       ]
     }

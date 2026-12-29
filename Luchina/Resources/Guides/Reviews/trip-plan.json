@@ -1,0 +1,56 @@
+{
+  "content": "24e3b5c1053da800",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56d7fb2621f50776",
+      "findings": [
+        {
+          "text": "Steps 1 and 3–4: The agreed alarm time can differ from the expected return time, potentially delaying action. The NZMSC form directs the contact to act immediately at the expected date and time if no update has arrived.",
+          "resolution": "The agreed return time now triggers contact attempts."
+        },
+        {
+          "text": "Step 2: The plan omits transport and parked-vehicle details. The NZMSC form requests vehicle registration, make, colour and parking location where applicable.",
+          "resolution": "Added transport and parking information."
+        },
+        {
+          "text": "Step 3 (RU): The instruction to give the plan to someone staying home omits the requirement that the recipient be trusted. The NZMSC form specifies a trusted contact, and step 2 includes sensitive health information.",
+          "resolution": "Both versions specify a trusted contact."
+        },
+        {
+          "text": "Step 4: Make the contact sequence explicit. The NZMSC form says to try the designated outdoor user immediately if no update has arrived, then other group members if applicable. The card only says to reach the group.",
+          "resolution": "Contact the hiker and then other members, and raise the alarm if contact fails."
+        },
+        {
+          "text": "Step 4: The escalation condition does not explicitly account for an already confirmed safe return or revised plan. The NZMSC form conditions the initial contact attempt on not having heard from the outdoor user.",
+          "resolution": "Only a missed update by the latest agreed time triggers the procedure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c26f9340d129c8db",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): No instruction to alert authorities if the overdue hiker and other group members cannot be reached. Escalation is conditional on known danger, which could delay rescue. The NZMSC form directs the trusted contact to raise the alarm for non-return and describes reporting a missing person to police after unsuccessful contact attempts.",
+          "resolution": "The trusted contact now alerts rescuers when attempts to reach the group fail. In known danger the call is immediate."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "24e3b5c1053da800",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

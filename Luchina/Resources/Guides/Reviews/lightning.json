@@ -1,5 +1,5 @@
 {
-  "content": "57d4fae78b5fc4c2",
+  "content": "a060f08a884ac414",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -70,7 +70,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: A cabin that cannot be entered has no instruction; the source for this case speaks of diving.",
-          "resolution": null
+          "resolution": "The revised step follows NWS Melbourne for a boat without an accessible cabin. The instruction is to stay low in the centre of the boat. The general NWS page also says to get low. The diving suggestion is not used."
         },
         {
           "text": "Step 6, both, 1 medium: Porches and open garages may seem to be indoors.",
@@ -157,7 +157,7 @@
       "findings": [
         {
           "text": "Step 2, both, 1 medium: 'Move with the person to a safe place as soon as you can' comes before the breathing check and CPR, and 'do not delay CPR' then conflicts with it: the card does not say whether to start CPR first or move first.",
-          "resolution": null
+          "resolution": "CDC first checks continuing danger and safe movement, with limits for bleeding or suspected fracture. RCUK requires a safe approach and immediate CPR if the person is unresponsive with abnormal breathing. The revised sequence makes a move conditional."
         },
         {
           "text": "Step 2, ru, 1 low: 'переберитесь с ним' suggests the injured person moves too and is unclear for an unconscious person; 'переместите его и уйдите в безопасное место' is clearer.",
@@ -198,7 +198,7 @@
         },
         {
           "text": "Step 2, both, 2 high: The passages do not give the order of a move to a safe place and CPR.",
-          "resolution": null
+          "resolution": "CDC first checks continuing danger and safe movement, with limits for bleeding or suspected fracture. RCUK requires a safe approach and immediate CPR if the person is unresponsive with abnormal breathing. The revised sequence makes a move conditional."
         },
         {
           "text": "Step 2, both, 1 high: The instructions of the call handler are not named.",
@@ -223,6 +223,44 @@
         {
           "text": "Step 6, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1862fe3ee66b75ee",
+      "findings": [
+        {
+          "text": "Step 2: The absolute prohibition on moving anyone with bleeding or a suspected fracture conflicts with the preceding instruction to escape continuing danger. NWS advises moving the victim to safety as soon as possible. The cited CDC passage is unavailable and cannot establish this exception.",
+          "resolution": "Removed the absolute ban. Movement depends on continuing danger and rescuer safety."
+        },
+        {
+          "text": "Step 2: The emergency call precedes the rescuer safety check, despite the instruction to check safety first. RCUK adult basic life support places safe approach and responsiveness before the call.",
+          "resolution": "The first check is now safety of approach, then response if possible, then the call."
+        },
+        {
+          "text": "Steps 3–4: The supplied outdoor extract does not establish the instructions to avoid lying down, leave ridges and fields, gather near lower trees or separate group members. These are substantive gaps in the last-resort survival instructions.",
+          "resolution": "The full NWS Lightning Outdoors page covers lower trees, separation, avoiding high ground and remaining upright."
+        },
+        {
+          "text": "Step 5: The instruction to position yourself specifically in the centre of a cabinless boat is unverified. NWS supports getting as low as possible, but the cited marine extract is unavailable.",
+          "resolution": "Removed the position within the boat. NWS supports getting as low as possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9bbc7022d1694b8",
+      "findings": [
+        {
+          "text": "Step 5: The cabinless boat instructions omit crouching in the centre of the boat, avoiding masts and restricting all electronic equipment to emergencies. NWS Melbourne specifies all three precautions, while the card restricts only radio use.",
+          "resolution": "Added the NWS Melbourne instructions to crouch low in the centre, avoid masts and other tall objects, and reserve all electronics for emergencies."
         }
       ]
     }

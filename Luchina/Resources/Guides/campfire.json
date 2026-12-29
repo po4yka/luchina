@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "smokeybuild": {
       "title": "How to Build a Campfire: Step-by-Step Guide",
@@ -14,7 +14,7 @@
       "url": "https://smokeybear.com/how-to-build-a-campfire",
       "region": "US",
       "published": "2026-11-13",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "smokeyout": {
@@ -32,16 +32,7 @@
       "url": "https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/",
       "region": "GB",
       "published": "2025-07-26",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "bccampf": {
-      "title": "Open Burning 101 – Category 1 Campfires",
-      "publisher": "BC Wildfire Service",
-      "url": "https://blog.gov.bc.ca/bcwildfire/?p=7726",
-      "region": "CA",
-      "published": "2025-09-18",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "abfire": {
@@ -50,7 +41,7 @@
       "url": "https://www.alberta.ca/campfire-safety",
       "region": "CA",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "bcopen": {
@@ -59,7 +50,7 @@
       "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/prevention/fire-bans-and-restrictions/open-burning",
       "region": "CA",
       "published": "2026-09-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "npsfire": {
@@ -68,7 +59,7 @@
       "url": "https://www.nps.gov/articles/campfires.htm",
       "region": "US",
       "published": "2017-04-17",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "npswild": {
@@ -77,8 +68,53 @@
       "url": "https://www.nps.gov/subjects/fire/wildland-fire-safety-for-park-visitors.htm",
       "region": "US",
       "published": "2025-07-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "kingston": {
+      "title": "Open Air Fire Permits",
+      "publisher": "City of Kingston, Ontario",
+      "url": "https://www.cityofkingston.ca/emergency-services-and-public-health/open-air-fire-permits/",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ontario": {
+      "title": "How to prevent forest fires",
+      "publisher": "Government of Ontario",
+      "url": "https://www.ontario.ca/page/how-prevent-forest-fires",
+      "region": "CA",
+      "published": "2026-04-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npswaste": {
+      "title": "Leave No Trace in Alaska",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/locations/alaska/leave-no-trace.htm",
+      "region": "US",
+      "published": "2017-07-14",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "scotfire": {
+      "title": "How to report wildfires",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/wildfires/how-to-report-wildfires/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsco": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -89,16 +125,10 @@
       "quote": "at least 3 times the height of the flames"
     },
     "trees": {
-      "amount": 3,
+      "amount": 5,
       "unit": "metre",
-      "source": "bccampf",
-      "quote": "at least three metres from trees, shrubs, structures and debris"
-    },
-    "clear": {
-      "amount": 1,
-      "unit": "metre",
-      "source": "abfire",
-      "quote": "clear away any flammable materials within one metre of the pit"
+      "source": "kingston",
+      "quote": "The campfire must be at least 5 metres from any building"
     },
     "size": {
       "amount": 0.5,
@@ -112,8 +142,8 @@
     "ru": "Как развести костёр"
   },
   "scope": {
-    "en": "For a fire outdoors, for heat or to cook. Never light a fire in a tent or another closed shelter.",
-    "ru": "Для костра на открытом воздухе, чтобы согреться или приготовить еду. Никогда не разводите огонь в палатке или другом закрытом укрытии."
+    "en": "For a small outdoor fire. Check local bans, permits and safety rules first. Follow stricter limits. If in doubt, do not light a fire.",
+    "ru": "Для небольшого костра на открытом воздухе. Сначала проверьте местные запреты, разрешения и правила безопасности. Соблюдайте более строгие ограничения. Если сомневаетесь, не разжигайте костёр."
   },
   "terms": {
     "en": "campfire fire bonfire firewood kindling matches lighter camp heat fire pit",
@@ -122,8 +152,8 @@
   "steps": [
     {
       "text": {
-        "en": "First find out if a fire is allowed. Do not light a fire or dig a fire pit if the law, a fire ban or the rules of the place prohibit it. Do not light a fire in dry, windy or other dangerous weather, or if wind is forecast.",
-        "ru": "Сначала узнайте, можно ли здесь разводить огонь. Не разводите костёр и не копайте яму, если это запрещают закон, действующий запрет на огонь или правила места. Не разводите огонь в сухую, ветреную или другую опасную погоду, а также если по прогнозу будет ветер."
+        "en": "Check that fires are allowed here and that you have any permit you need. If you cannot meet the local safety rules, do not light a fire. Do not light one in dry, windy or other dangerous conditions, or if wind is forecast.",
+        "ru": "Убедитесь, что здесь можно развести костёр и у вас есть нужное разрешение. Если не можете выполнить местные правила безопасности, не разводите огонь. Откажитесь от костра в сухую, ветреную или другую опасную погоду, а также если ожидается ветер."
       },
       "support": [
         {
@@ -149,49 +179,69 @@
         {
           "source": "chescamp",
           "passage": "Opening tent flaps, doors, or windows is insufficient to prevent build-up of CO concentrations"
+        },
+        {
+          "source": "nhsco",
+          "passage": "Carbon monoxide poisoning, the gas cannot be seen or smelled and poisoning can be fatal"
         }
       ]
     },
     {
       "text": {
-        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Do not make a fire on peat moss. Keep the fire at least {trees} metres from trees, bushes, tents and buildings. The empty space above the fire must be at least {flames} times as high as the flames.",
-        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле и на торфяном мху. От деревьев, кустов, палаток и построек до огня должно быть не меньше {trees} метров. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
+        "en": "Choose level ground out of the wind, under open sky. Avoid open fields and peat. Leave at least {trees} metres between the fire and tents, buildings, trees, shrubs or other things that can burn. Keep the space above clear to at least {flames} times the height of the flames.",
+        "ru": "Выберите ровное безветренное место под открытым небом. Избегайте открытых полей и торфа. До палаток, построек, деревьев, кустов и всего, что может загореться, оставьте не меньше {trees} метров. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
+      },
+      "support": [
+        {
+          "source": "kingston",
+          "passage": "Open air campfires, separation from combustible materials"
+        },
+        {
+          "source": "smokeybuild",
+          "passage": "Step 1, distance from tents and vertical clearance"
+        },
+        {
+          "source": "abfire",
+          "passage": "Choose a location for your campfire"
+        },
+        {
+          "source": "npsfire",
+          "passage": "Before starting your campfire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use an existing fire ring. Where local rules permit a new pit, dig to mineral soil and line the edge with stones or a metal ring. Clear a wide strip around the pit down to bare soil. Remove grass, twigs and leaves. If you cannot do this safely and legally, go without a fire.",
+        "ru": "Используйте готовое кострище. Если местные правила разрешают новое, выкопайте углубление до минерального грунта, окружите камнями или металлическим кольцом. Очистите широкую полосу вокруг кострища до голой земли. Уберите траву, веточки и листья. Если это небезопасно или запрещено, обойдитесь без костра."
       },
       "support": [
         {
           "source": "smokeybuild",
-          "passage": "Step 1: Where should I build my campfire and how do I prepare the fire ring?"
+          "passage": "What should I check before building a campfire?"
         },
-        {
-          "source": "bccampf",
-          "passage": "at least three metres from trees, shrubs, structures and debris"
-        },
-        {
-          "source": "abfire",
-          "passage": "Choose your site"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig down to bare soil and put a metal ring or stones around the pit. In both cases, remove everything that can burn within {clear} metre of the pit.",
-        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму до голой земли и обложите её камнями или поставьте металлическое кольцо. В обоих случаях уберите всё, что может гореть, в пределах {clear} метра от кострища."
-      },
-      "support": [
         {
           "source": "smokeybuild",
-          "passage": "Use an existing fire pit or prepare your own"
+          "passage": "Step 1, existing fire pit and new pit"
         },
         {
-          "source": "abfire",
-          "passage": "dig or scrape down to the mineral soil"
+          "source": "ontario",
+          "passage": "Steps for a safe campfire, mineral soil"
+        },
+        {
+          "source": "npswaste",
+          "passage": "Minimize Campfire Impacts"
+        },
+        {
+          "source": "bcopen",
+          "passage": "Fuel break around the campfire"
         }
       ]
     },
     {
       "text": {
-        "en": "Before you light the fire, put a shovel and enough water to put it out next to it. An adult must watch the fire all the time. Keep young children and pets away.",
-        "ru": "До того как зажечь огонь, поставьте рядом столько воды, чтобы хватило залить костёр, и положите лопату. Взрослый должен следить за костром всё время. Не подпускайте маленьких детей и животных."
+        "en": "Do not light the fire until you have a shovel and enough water beside it to put it out. An adult must watch it at all times. Keep children and pets away.",
+        "ru": "Не разжигайте костёр, пока рядом нет лопаты и запаса воды, которого хватит, чтобы полностью залить огонь. Взрослый должен всё время следить за костром. Не подпускайте детей и животных."
       },
       "support": [
         {
@@ -206,8 +256,8 @@
     },
     {
       "text": {
-        "en": "If the rules allow it, collect dry wood from the ground. Do not cut trees or branches. Put small dry twigs, leaves, grass or needles in the centre, then thin dry sticks, then larger dry wood. Light the small material in the centre with a match or a lighter. Never use petrol or another liquid that burns.",
-        "ru": "Если правила это разрешают, собирайте сухие дрова с земли. Не рубите деревья и ветки. В центр положите мелкие сухие веточки, листья, траву или хвою, затем тонкие сухие палочки, потом сухие дрова потолще. Подожгите мелкую растопку в центре спичкой или зажигалкой. Никогда не используйте бензин и другие горючие жидкости."
+        "en": "Limit the height and width to {size} metres each, or less under local rules. Collect only fallen dry wood where allowed. Do not cut branches. Put fine dry tinder in the centre and thin sticks around it. Use a match or lighter. Never use flammable liquids. Add larger dry wood gradually as the fire burns.",
+        "ru": "Ограничьте высоту и ширину костра до {size} метра каждую или меньше, если требуют местные правила. Где разрешено, собирайте только сухие дрова с земли. Не срезайте ветки. В центре положите сухую растопку, вокруг тонкие палочки. Подожгите спичкой или зажигалкой. Не используйте горючие жидкости. По мере горения понемногу добавляйте сухие дрова потолще."
       },
       "support": [
         {
@@ -221,13 +271,17 @@
         {
           "source": "npsfire",
           "passage": "collected from the area, if the rules permit doing that - keep in mind, this is not allowed in many national parks"
+        },
+        {
+          "source": "bcopen",
+          "passage": "Campfire dimensions"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the fire small: not more than {size} metres high and {size} metres wide. If the wind rises, put the fire out. Never burn rubbish, spray cans, containers under pressure, batteries, glass or aluminium.",
-        "ru": "Держите огонь небольшим: не больше {size} метра в высоту и {size} метра в ширину. Если поднимается ветер, потушите костёр. Никогда не бросайте в костёр мусор, аэрозольные баллончики, ёмкости под давлением, батарейки, стекло и алюминий."
+        "en": "Keep the fire small. Use an upper limit of {size} metres in height and {size} metres in width, or less if local rules require it. Put it out if the wind rises. Never burn rubbish, spray cans, pressurised containers, batteries, glass or aluminium.",
+        "ru": "Разводите небольшой костёр, не больше {size} метра в высоту и {size} метра в ширину. Если местные правила строже, соблюдайте их. При усилении ветра потушите костёр. Не бросайте в огонь мусор, аэрозольные баллончики, ёмкости под давлением, батарейки, стекло и алюминий."
       },
       "support": [
         {
@@ -246,32 +300,42 @@
     },
     {
       "text": {
-        "en": "If the fire spreads or gets out of control, or embers fly out of it, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can, for example to a park ranger or the campground host.",
-        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете, например смотрителю парка или работнику кемпинга."
+        "en": "If the campfire is still contained and you can act safely, put it out immediately at the first sign of spread. If fire escapes the cleared area, gets out of control or throws burning embers outside it, move everyone away from flames, smoke and vegetation. Call the emergency number at once from safety. Do not fight a wildfire. Without a signal, report it to a ranger or campsite staff as soon as possible.",
+        "ru": "Если огонь ещё в пределах кострища и это безопасно, при первых признаках распространения сразу потушите костёр. Если пламя или горящие угли вышли за расчищенную полосу либо огонь вышел из-под контроля, уведите всех подальше от огня, дыма и растительности. Из безопасного места сразу звоните в экстренную службу. Не тушите природный пожар сами. Если связи нет, при первой возможности сообщите сотруднику парка или кемпинга."
       },
       "support": [
         {
           "source": "smokeyout",
-          "passage": "Step 02 What You’ll Need"
+          "passage": "If embers blow out of the fire pit"
         },
         {
           "source": "npsfire",
           "passage": "If your fire gets out of control"
         },
         {
-          "source": "npswild",
-          "passage": "try to put out a fire by yourself"
+          "source": "scotfire",
+          "passage": "Reporting a wildfire you see outdoors, move away and do not fight the fire"
         },
         {
-          "source": "npsfire",
-          "passage": "If there is no cell service, contact the nearest park ranger or campground host to report the fire"
+          "source": "npswild",
+          "passage": "Reporting a fire without cell service"
+        },
+        {
+          "source": "bcopen",
+          "passage": "Category 1 campfires, maintain the fuel break, keep watch and prepare to extinguish the campfire"
+        }
+      ],
+      "links": [
+        {
+          "guide": "trail-wildfire",
+          "step": 1
         }
       ]
     },
     {
       "text": {
-        "en": "Do not leave the fire or go to sleep while it burns or is hot. First put it out as in the card “Put out a campfire”.",
-        "ru": "Не уходите от костра и не ложитесь спать, пока он горит или ещё горячий. Сначала потушите его по карточке «Как потушить костёр»."
+        "en": "If the fire is under control, do not leave or sleep while it burns or is hot. Use the card “Put out a campfire”. If you lose control, move away immediately and call for help from safety.",
+        "ru": "Пока костёр под контролем, не уходите и не ложитесь спать, если он горит или ещё горячий. Откройте карточку «Как потушить костёр». Если огонь вышел из-под контроля, немедленно отойдите и вызовите помощь из безопасного места."
       },
       "support": [
         {
@@ -281,6 +345,16 @@
         {
           "source": "npsfire",
           "passage": "if your campfire is too hot to touch, don’t leave or go to sleep"
+        },
+        {
+          "source": "scotfire",
+          "passage": "Move away from a wildfire and report it"
+        }
+      ],
+      "links": [
+        {
+          "guide": "campfire-out",
+          "step": 1
         }
       ]
     }

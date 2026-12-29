@@ -2,11 +2,11 @@
   "format": 1,
   "id": "camping-carbon-monoxide",
   "version": 1,
-  "urgency": "soon",
+  "urgency": "immediate",
   "medical": true,
   "symbol": "tent.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nico": {
       "title": "Carbon monoxide dangers if camping, caravanning or boating",
@@ -14,7 +14,7 @@
       "url": "https://www.nidirect.gov.uk/news/carbon-monoxide-dangers-if-camping-caravanning-or-boating",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "chescamp": {
@@ -23,7 +23,7 @@
       "url": "https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/",
       "region": "GB",
       "published": "2025-07-26",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nhsco": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cohome": {
@@ -51,15 +51,21 @@
       "unit": "metre",
       "source": "chescamp",
       "quote": "Allow at least six metres of space between tents and caravans."
+    },
+    "generator": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "Operate it at least 6 meters (20 feet) from any home or building."
     }
   },
   "title": {
-    "en": "Stove or barbecue in a tent",
-    "ru": "Горелка или мангал в палатке"
+    "en": "Carbon monoxide at camp",
+    "ru": "Угарный газ в лагере"
   },
   "scope": {
-    "en": "Carbon monoxide in a tent, awning, caravan or boat cabin. Appliances that are built in, installed correctly and maintained correctly are different, but they also need an alarm.",
-    "ru": "Угарный газ в палатке, под тентом, в доме на колёсах или каюте. Встроенные приборы, которые правильно установлены и обслуживаются, — другой случай, но и с ними нужен датчик."
+    "en": "For an alarm or possible carbon monoxide poisoning in a tent, awning, caravan or boat cabin.",
+    "ru": "Если в палатке, под тентом, в доме на колёсах или каюте сработал датчик угарного газа или есть подозрение на отравление."
   },
   "terms": {
     "en": "tent stove burner barbecue grill heater gas lamp caravan camper carbon monoxide fumes camping",
@@ -68,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds, or somebody feels ill in a tent, awning, caravan or cabin where a flame, a stove, a barbecue or a generator is or was in use, get everyone out into the fresh air at once. Do not go back in, even to turn the appliance off.",
-        "ru": "Если сработал датчик угарного газа или кому-то стало плохо в палатке, под тентом, в доме на колёсах или каюте, где пользуются или пользовались огнём, горелкой, мангалом или генератором, сразу выведите всех на свежий воздух. Не возвращайтесь, даже чтобы выключить прибор."
+        "en": "If the alarm sounds or you suspect carbon monoxide poisoning, get everyone into fresh air at once. Do not look for the source. Do not go back inside, even to turn a device off.",
+        "ru": "Если сработал датчик или вы подозреваете отравление угарным газом, сразу выведите всех на свежий воздух. Не ищите источник газа. Не возвращайтесь внутрь, даже чтобы выключить прибор."
       },
       "support": [
         {
@@ -91,13 +97,17 @@
         {
           "source": "nhsco",
           "passage": "do not go back into the affected building until you have got advice"
+        },
+        {
+          "source": "cohome",
+          "passage": "Alarm response, do not search for the source before leaving"
         }
       ]
     },
     {
       "text": {
-        "en": "Outside, call the emergency number. Then use the card “Carbon monoxide”, also if there is no signal. To get help without a signal, use the card “Signal for help”.",
-        "ru": "На улице звоните в экстренную службу. Затем действуйте по карточке «Угарный газ», даже если связи нет. Чтобы позвать помощь без связи, откройте карточку «Как подать сигнал бедствия»."
+        "en": "Once outside, call the emergency number immediately after an alarm or if anyone has trouble breathing, sudden confusion, weakness, chest or muscle pain or has passed out. For any suspected poisoning get urgent medical advice, even if symptoms improve. See “Carbon monoxide”. Without a signal, use “Signal for help”.",
+        "ru": "На улице сразу звоните в экстренную службу, если сработал датчик или есть одышка, внезапная спутанность сознания, слабость, боль в груди или мышцах либо потеря сознания. При любом подозрении на отравление срочно обратитесь к медикам, даже если стало лучше. Откройте карточку «Угарный газ». Если нет связи, используйте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
@@ -107,13 +117,27 @@
         {
           "source": "cohome",
           "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "nhsco",
+          "passage": "Urgent advice for possible symptoms and immediate action for severe symptoms"
+        }
+      ],
+      "links": [
+        {
+          "guide": "carbon-monoxide",
+          "step": 1
+        },
+        {
+          "guide": "distress-signals",
+          "step": 1
         }
       ]
     },
     {
       "text": {
-        "en": "You cannot see or smell this gas. The signs are like flu or food poisoning: headache, dizziness, nausea or vomiting, tiredness, sleepiness, loss of vision. They can come and go, and get better outside. If someone finds it hard to breathe, is suddenly confused, feels weak, has chest or muscle pain or has passed out, call the emergency number at once. With any of these signs, get medical advice as soon as possible and do not drive yourself.",
-        "ru": "Этот газ нельзя увидеть или почувствовать по запаху. Признаки похожи на грипп или пищевое отравление: головная боль, головокружение, тошнота или рвота, усталость, сонливость, потеря зрения. Они могут появляться, проходить и ослабевать на воздухе. Если есть одышка, внезапная спутанность сознания, слабость, боль в груди или мышцах или обморок, сразу звоните в экстренную службу. При любом признаке как можно скорее обратитесь к медикам, за руль не садитесь."
+        "en": "You cannot see or smell carbon monoxide. Headache, dizziness, nausea, vomiting, tiredness, drowsiness or loss of vision can be signs of poisoning. Symptoms may come and go or improve outside. Do not drive yourself to get medical care.",
+        "ru": "Угарный газ невидим и не имеет запаха. Головная боль, головокружение, тошнота, рвота, усталость, сонливость или потеря зрения могут указывать на отравление. Симптомы могут то появляться, то исчезать или ослабевать на свежем воздухе. Не садитесь за руль, чтобы добраться до врача."
       },
       "support": [
         {
@@ -152,8 +176,8 @@
     },
     {
       "text": {
-        "en": "Never use a portable stove, heater, gas lamp, barbecue or other appliance that burns fuel in a tent, awning, caravan or cabin. Do not take it inside, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly.",
-        "ru": "Никогда не пользуйтесь переносной горелкой, обогревателем, газовой лампой, мангалом или другим прибором на топливе в палатке, под тентом, в доме на колёсах или каюте. Не заносите их внутрь даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро."
+        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues outdoors only. Open doors or windows do not make indoor use safe. Run a generator at least {generator} metres from any home or building. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
+        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Генератор ставьте не ближе {generator} метров от любого дома или здания. Перед использованием проверьте исправность газовых приборов и шлангов, надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
       },
       "support": [
         {
@@ -171,6 +195,22 @@
         {
           "source": "chescamp",
           "passage": "fuel-burning equipment should never be used inside a tent, camper, or other enclosed shelter"
+        },
+        {
+          "source": "nico",
+          "passage": "Barbecues and faulty appliances, permanent fixtures and manufacturer instructions"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, fuel-burning generators must operate outdoors"
+        },
+        {
+          "source": "cohome",
+          "passage": "Generator operation, minimum separation from homes and buildings"
+        },
+        {
+          "source": "nico",
+          "passage": "Gas appliances and hoses, check for damage and secure connections before use"
         }
       ]
     },
@@ -192,8 +232,8 @@
     },
     {
       "text": {
-        "en": "Cook outside, away from the tent, on a level surface. The fumes must not go into a tent or any other closed shelter. Leave at least {tents} metres between tents and caravans. Do not leave a lit barbecue alone, and do not go to sleep while it burns.",
-        "ru": "Готовьте на открытом воздухе, подальше от палатки, на ровной поверхности. Дым и газ не должны попадать в палатки и другие закрытые укрытия. Между палатками и домами на колёсах оставляйте не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит."
+        "en": "Cook outside, away from tents. Set the stove or barbecue on level bricks or paving slabs, away from benches. Never use packaging as a base. Keep fumes out of shelters. Leave at least {tents} metres between tents and caravans. Do not leave a lit barbecue unattended or go to sleep while it burns.",
+        "ru": "Готовьте на улице подальше от палаток. Ставьте горелку или мангал на ровное основание из кирпичей или тротуарных плит, вдали от скамеек. Не используйте упаковку как подставку. Дым и газ не должны попадать в укрытия. Между палатками и домами на колёсах оставляйте не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит."
       },
       "support": [
         {
@@ -207,13 +247,17 @@
         {
           "source": "chescamp",
           "passage": "the exhaust should not vent into enclosed shelters"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Fire safety tips for a fuel-burning device, bricks or paving slabs, packaging and public benches"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not use candles or any other open flame in or near a tent, and do not smoke in it. Keep gas cylinders and flammable liquids outside the tent. Turn the gas off before you change a cylinder, and change it outdoors.",
-        "ru": "Не пользуйтесь в палатке и рядом с ней свечами и другим открытым огнём и не курите внутри. Газовые баллоны и горючие жидкости держите снаружи. Перед заменой баллона перекройте газ и меняйте баллон на улице."
+        "en": "Do not use candles or any other open flame in or near a tent. Do not smoke inside. Keep gas cylinders and flammable liquids outside. Protect cylinders from direct sunlight and frost. Turn off the gas before changing a cylinder. Change it outdoors.",
+        "ru": "Не пользуйтесь свечами и другим открытым огнём в палатке или рядом с ней. Внутри не курите. Держите газовые баллоны и горючие жидкости снаружи. Защищайте баллоны от прямого солнца и мороза. Перед заменой баллона перекройте газ. Меняйте баллон на улице."
       },
       "support": [
         {
@@ -223,6 +267,10 @@
         {
           "source": "chescamp",
           "passage": "have any other kind of flame burning apparatus in or near to a tent"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Cylinder storage outside, away from direct sunlight and freezing temperatures"
         }
       ]
     },

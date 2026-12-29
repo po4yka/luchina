@@ -163,3 +163,31 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):
             verifier["check_withdrawals"]({"format": 1, "withdrawn": [
                 {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})
+
+class GuideRouteTests(unittest.TestCase):
+    def test_rejects_stale_or_invalid_step(self):
+        guide = verifier["load"](GUIDES / "burns.json")
+        target = verifier["load"](GUIDES / "cpr-child.json")
+        step = guide["steps"][0]
+        step["next"] = 1
+        with self.assertRaisesRegex(ValueError, "invalid next step"):
+            verifier["check_guide"](guide, "burns")
+        del step["next"]
+        link = {"guide": "cpr-child", "step": 7}
+        step["links"] = [link]
+        with self.assertRaisesRegex(ValueError, "missing target content"):
+            verifier["check_guide"](guide, "burns")
+        link["content"] = "obsolete"
+        guides = {"burns": guide, "cpr-child": target}
+        with self.assertRaisesRegex(ValueError, "stale link"):
+            verifier["check_references"](guides, set())
+        link["step"] = len(target["steps"]) + 1
+        with self.assertRaisesRegex(ValueError, "missing step"):
+            verifier["check_references"](guides, set())
+
+    def test_second_alternative_must_also_be_visible(self):
+        for lang, text in [("ru", "Откройте карточку «A» или «B»."), ("en", "Use the card “A” or “B”.")]:
+            guides = {name: {"title": {"en": name, "ru": name}, "steps": [], "scope": None} for name in "ABC"}
+            guides["C"]["steps"].append({"text": {lang: text}})
+            with self.assertRaisesRegex(ValueError, "hidden card B"):
+                verifier["check_references"](guides, {"A", "C"})

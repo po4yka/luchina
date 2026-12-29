@@ -10,6 +10,12 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+### Outdoor survival
+
+Open **Guides → Outdoor survival** or **Browse guides → By topic → Outdoor survival**. Both routes use the same catalog. The ten subjects include related guides from first aid, supplies and disasters. **Immediate action** lists each urgent guide once. The top-level count is the number of distinct guides. If the catalog has no matching guides, the entry is absent. A blank search restores the entry. The emergency list still opens directly.
+
+A step can offer a choice such as self-rescue or help from the bank. **Previous step** follows the choices that the reader made. A link to another guide opens it on the navigation stack. Use the navigation bar to return to the original step. Speech includes the scope at the start. The guide language applies to all choices. For the Debug review flow see [Outdoor survival studies](guide-scenes/README.md#outdoor-survival-studies).
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -49,6 +55,8 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
+| `next` | Optional number of the next step, starting at one. It must point forward in the same guide. |
+| `links` | Optional list of destinations. Each has a `guide` ID and a one-based `step`. A local choice must point forward and have a `label` in both guide languages. A link past the first step of another guide needs its exact `content` code. Recheck the destination before you change this code. A missing, hidden, withdrawn or mismatched destination has no button. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Discreet guides

@@ -1,0 +1,39 @@
+{
+  "content": "a894fffd37206794",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca815bf6f34a1220",
+      "findings": [
+        {
+          "text": "Step 2 (RU): «На случай ухудшения погоды» weakens the requirement to prepare for the most extreme conditions that could occur. NPS explicitly specifies that threshold.",
+          "resolution": "Both texts refer to the worst weather on that route."
+        },
+        {
+          "text": "Step 3: Both languages omit the amount of reserve food. NPS specifies an extra day's supply.",
+          "resolution": "Added the NPS reserve for an extra day."
+        },
+        {
+          "text": "Step 4: Checking the first-aid kit and medicines does not explicitly ensure they are packed. NPS also requires checking expiration dates, replacing expired items and adapting supplies to medical needs.",
+          "resolution": "The reader now checks expiry dates and packs the kit and medicines."
+        },
+        {
+          "text": "Step 4: Both languages omit fire starters. NPS specifies fire starters in addition to matches or a lighter.",
+          "resolution": "Included fire starters and a separate means of ignition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a894fffd37206794",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

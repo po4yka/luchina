@@ -216,3 +216,21 @@ final class SearchFlowTests: XCTestCase {
         capture("locked")
     }
 }
+
+extension SearchFlowTests {
+    func testOutdoorRescueRoutes() {
+        launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.outdoors"))
+        tap(any("outdoors.water"))
+        tap(any("guide.fell-through-ice"))
+        tap(any("guide.jump.6"))
+        XCTAssertTrue(any("guide.previous").appears())
+        tap(any("guide.previous"))
+        tap(any("guide.jump.10"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        capture("Child compressions after rescue")
+    }
+}

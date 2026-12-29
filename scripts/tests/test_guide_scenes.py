@@ -69,14 +69,14 @@ class GuideSceneTests(unittest.TestCase):
         # The home fire guide moved the crawl into the door step. The replacement
         # clothing fire storyboard has no model. Keep the old crawl hidden.
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (188, 185))
+        self.assertEqual((total, linked), (188, 186))
         self.assertIsNone(boards["body"]["home-fire/8"]["scene"])
         self.assertEqual(boards["hand"]["home-fire/3"]["scene"], "doorBackCheck")
         self.assertIn("smokeCrawl", hidden)
-        for group, count in (("pair", 58), ("body", 84), ("hand", 43)):
+        for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 224)
+        self.assertEqual(len(studies), 436)
+        self.assertEqual(len(boards["objects"]), 248)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
@@ -89,6 +89,18 @@ class GuideSceneTests(unittest.TestCase):
                   "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
                   "tsunami", "lost-outdoors", "distress-signals"}
         self.assert_visual_coverage(guides, 92)
+
+    def test_new_outdoor_guides_have_one_study_at_the_selected_step(self):
+        first = {"lost-child-outdoors", "report-coordinates", "hiking-kit", "trip-plan",
+                 "avalanche-self", "canyon-flood", "swept-downstream", "river-rescue",
+                 "stranded-injury", "rockfall", "whiteout", "trail-wildfire", "forest-night",
+                 "out-of-water", "exposed-heat", "wet-clothes", "bear-encounter", "wild-animals",
+                 "find-water", "camp-hygiene"}
+        second = {"separated-hiker", "wilderness-no-signal", "await-rescue", "map-compass"}
+        self.assert_visual_coverage(first | second, 24)
+        _, studies = verifier["read_people"]()
+        actual = {(s["guide"], s["step"]) for s in studies.values() if s["guide"] in first | second}
+        self.assertEqual(actual, {(g, 1) for g in first} | {(g, 2) for g in second})
 
     def test_care_and_search_studies_cover_each_visual_step_once(self):
         guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",

@@ -1,0 +1,48 @@
+{
+  "content": "d8332e8923672728",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4e2d214fd2ece43c",
+      "findings": [
+        {
+          "text": "Steps 1–2: The first screen and initial read-aloud direct users to erect a tarp before presenting heatstroke warning signs and emergency action. CDC prioritizes calling emergency services and rapid cooling because treatment delays can be fatal.",
+          "resolution": "Moved warning signs and immediate emergency action before the tarp."
+        },
+        {
+          "text": "Step 2: Russian «судороги» can also mean muscle cramps, and «обморок» suggests fainting. CDC distinguishes seizures and loss of consciousness from heat cramps and brief heat syncope, which have different fluid advice.",
+          "resolution": "Changed both Russian terms to distinguish a seizure and loss of consciousness from cramps and dizziness."
+        },
+        {
+          "text": "Step 2: The instruction to give nothing to drink lacks explicit support in the supplied CDC passage. The cited NWS extract is unavailable.",
+          "resolution": "The complete NWS Heat Stroke paragraph explicitly warns against fluids. Removed the unconditional fan instruction because high air temperatures limit its use."
+        },
+        {
+          "text": "Step 3: Limiting urgent medical help to vomiting or deterioration understates the supplied CDC heat-exhaustion guidance, which calls for medical evaluation, emergency assistance if care is unavailable and someone staying with the patient. The NWS extract is unavailable.",
+          "resolution": "Added medical assessment, supervision and emergency help if care is unavailable."
+        },
+        {
+          "text": "Steps 2–3 and 5: Next exposes suspected heatstroke cases to subsequent drinking instructions without explicitly excluding them. CDC lists profuse sweating among heatstroke signs, so the symptom lists overlap and alertness alone does not resolve the conflicting instructions.",
+          "resolution": "The first aid branch excludes suspected heatstroke. The prevention step is for healthy people only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7fe0e051e4c9bfb9",
+      "findings": [
+        {
+          "text": "Step 1: Moving into shade precedes the emergency call even though the scope explicitly includes places without shade. Searching for shade could delay treatment. CDC puts the emergency call first, followed by moving and rapid cooling.",
+          "resolution": "Start emergency help and cooling before moving into shade."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

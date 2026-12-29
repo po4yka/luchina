@@ -9,6 +9,8 @@ struct Guide: Identifiable {
         var illustration: (name: String, label: String)?
         var timer: TimeInterval?
         var rhythm: Double?
+        var links: [GuideDocument.Link] = []
+        var next: Int?
     }
 
     struct Source: Identifiable {
@@ -88,7 +90,8 @@ extension Guide {
                  speech: step.speech.map { guide.render($0, language) },
                  illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
                  timer: step.timer.flatMap(guide.seconds),
-                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
+                 links: step.links ?? [], next: step.next)
         }
     }
 }
@@ -148,6 +151,15 @@ struct KnowledgeView: View {
                         }
                     }
                     .accessibilityIdentifier("guides.browse")
+                    if cards.contains(where: { OutdoorTopic.allIDs.contains($0.id) }) {
+                        NavigationLink(value: GuideBrowser.Page.collection(.outdoors)) {
+                            let label = GuideGroup.outdoors.label(app)
+                            Label(label.title, systemImage: label.symbol)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("guides.outdoors")
+                    }
                 }
             }
             Section {
@@ -226,7 +238,7 @@ private extension AppLocale {
 }
 
 /// Keeps the call on the screen in all steps. Rows above the instruction push it off a short screen.
-private struct CallItem: View {
+struct CallItem: View {
     @Environment(\.appLocale) private var app
 
     var body: some View {
@@ -250,9 +262,37 @@ struct OpenGuide: Identifiable, Equatable {
     let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
+    private(set) var history: [Int] = []
+
+    mutating func advance(to destination: Int? = nil) {
+        let target = (destination ?? guide.steps[step].next ?? (step + 2)) - 1
+        guard guide.steps.indices.contains(target), target > step else { return }
+        history.append(step)
+        step = target
+    }
+
+    mutating func previous() {
+        step = history.popLast() ?? max(0, step - 1)
+    }
+
+    var spokenInstruction: String {
+        let instruction = guide.steps[step].speech ?? guide.steps[step].text
+        guard step == 0, let scope = guide.scope else { return instruction }
+        return scope + " " + instruction
+    }
     var id: String { guide.id }
 
-    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
+    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers && one.history == other.history }
+}
+
+extension GuideDocument.Link {
+    func destination(in library: GuideLibrary, language: AppLanguage) -> OpenGuide? {
+        guard let document = library.guides.first(where: { $0.id == guide }),
+              step > 0, step <= document.steps.count,
+              (step == 1 && content == nil) || (content != nil && content == document.navigationContent)
+        else { return nil }
+        return OpenGuide(guide: Guide(document, language), step: step - 1)
+    }
 }
 
 extension Notification.Name {
@@ -324,12 +364,15 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
+        .onAppear { session?.guide = place }
         .onChange(of: place, initial: true) { session?.guide = place }
         .onDisappear {
             stopReading()
             rhythm.stop()
-            session?.guide = nil
-            session?.leaveGuide()
+            if session?.guide == place {
+                session?.guide = nil
+                session?.leaveGuide()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
@@ -360,7 +403,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = place.spokenInstruction
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -387,6 +430,7 @@ struct GuideView: View {
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
                     if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    relatedSteps(local: true)
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
@@ -401,6 +445,12 @@ struct GuideView: View {
                 }
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
+                relatedSteps(local: false)
+                #if DEBUG
+                if let scene = VisualScene.outdoorReviewScene(for: guide, step: step, in: .bundled) {
+                    OutdoorReviewLink(scene: scene)
+                }
+                #endif
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
@@ -449,6 +499,32 @@ struct GuideView: View {
         }
     }
 
+    @ViewBuilder private func relatedSteps(local: Bool) -> some View {
+        let links = guide.steps[step].links.filter { ($0.guide == guide.id) == local }
+        if !links.isEmpty {
+            let library = GuideLibrary.bundled
+            let language = app.guides.language
+            ForEach(links.indices, id: \.self) { index in
+                let link = links[index]
+                if link.guide == guide.id, let title = link.label?[language.rawValue] {
+                    Button { place.advance(to: link.step) } label: {
+                        DetailLabel(title: title, detail: app.text("Step \(link.step) of \(guide.steps.count)"), symbol: "arrow.turn.down.right")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("guide.jump.\(link.step)")
+                } else if let target = link.destination(in: library, language: language) {
+                    NavigationLink {
+                        GuideView(place: target)
+                    } label: {
+                        DetailLabel(title: link.label?[language.rawValue] ?? target.guide.title,
+                                    detail: app.text("Step \(link.step) of \(target.guide.steps.count)"), symbol: target.guide.icon)
+                    }
+                    .accessibilityIdentifier("guide.link.\(link.guide).\(link.step)")
+                }
+            }
+        }
+    }
+
     @ViewBuilder private var rhythmControl: some View {
         if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
     }
@@ -465,13 +541,14 @@ struct GuideView: View {
                 if guide.discreet { quickClose }
                 HStack {
                     if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.previous() }
                             .labelStyle(.iconOnly).buttonStyle(.glass)
                             .accessibilityLabel(app.text("Previous step"))
+                            .accessibilityIdentifier("guide.previous")
                     }
                     Spacer()
                     Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                        if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
+                        if step == guide.steps.count - 1 { dismiss() } else { place.advance() }
                     }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                 }
             }

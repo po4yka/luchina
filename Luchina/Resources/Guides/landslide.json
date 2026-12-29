@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "triangle.bottomhalf.filled",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "readyland": {
       "title": "Landslides & Debris Flow",
@@ -34,6 +34,15 @@
       "published": "2026-08-25",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "usgs": {
+      "title": "What are the signs of landslide development? What do I do if a landslide occurs?",
+      "publisher": "US Geological Survey",
+      "url": "https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you see or hear a slide or mudflow near you, officials tell you to go, or you feel that it is unsafe to stay at home, leave at once. Save yourself, not your things. Do not wait until you are sure that a mudflow is coming: then it will be too late to get away safely.",
-        "ru": "Если рядом виден или слышен оползень или сель, власти объявили эвакуацию или вам кажется, что дома оставаться опасно, уходите сразу. Спасайте себя, а не вещи. Не ждите, пока убедитесь, что сель идёт на вас: тогда безопасно уйти уже не получится."
+        "en": "While a slide is hitting your building, stay inside. Go to the highest floor or climb onto a counter. Another surge can follow a pause. Leave as soon as it is safe. At a warning, evacuation order or first signs, leave immediately if the route is safe. Leave belongings behind.",
+        "ru": "Пока поток бьёт по зданию, не выходите. Поднимитесь на верхний этаж или заберитесь на столешницу. После паузы возможен новый поток. Уходите, как только это станет безопасно. При предупреждении, приказе об эвакуации или первых признаках сразу уходите, если путь безопасен. Оставьте вещи."
       },
       "support": [
         {
@@ -67,13 +76,21 @@
         {
           "source": "usgsD",
           "passage": "Don’t delay! Save yourself, not your belongings."
+        },
+        {
+          "source": "usgs",
+          "passage": "If you notice these signs or observe a landslide in progress"
+        },
+        {
+          "source": "usgs",
+          "passage": "If a landslide is happening, slides can occur in pulses"
         }
       ]
     },
     {
       "text": {
-        "en": "If you are in its path, move out of the path as fast as you can, to the nearest high ground away from it. If rocks and mud are already close, run to the nearest shelter and take cover, if possible under a strong table or other strong furniture.",
-        "ru": "Если вы на его пути, как можно быстрее уходите с этого пути в сторону, на ближайшее высокое место. Если камни и грязь уже близко, бегите в ближайшее укрытие и, если можно, спрячьтесь под прочным столом или другой прочной мебелью."
+        "en": "If rocks or debris are approaching, run to the nearest shelter and take cover under sturdy furniture if possible. Otherwise, outdoors, move quickly out of the path of the flow to the nearest high ground away from it.",
+        "ru": "Если на вас движутся камни или обломки, бегите в ближайшее укрытие. По возможности спрячьтесь под прочной мебелью. В остальных случаях на улице быстро уходите с пути потока на ближайшую возвышенность в стороне от него."
       },
       "support": [
         {
@@ -108,8 +125,8 @@
     },
     {
       "text": {
-        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. A small flow of mud or debris can come before a much larger one. If you notice such signs, leave the dangerous place at once.",
-        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. За небольшим потоком грязи или обломков может прийти большой. Если заметили такие признаки, сразу уходите из опасного места."
+        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. A small flow of mud or debris can come before a much larger one. Leave early if you still have a safe exit.",
+        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. За небольшим потоком грязи или обломков может прийти большой. Если ещё есть безопасный выход, сразу уходите."
       },
       "support": [
         {
@@ -123,6 +140,10 @@
         {
           "source": "cdcls",
           "passage": "A trickle of flowing mud may precede a larger flow"
+        },
+        {
+          "source": "usgs",
+          "passage": "If you notice these signs or observe a landslide in progress"
         }
       ]
     },
@@ -184,8 +205,8 @@
     },
     {
       "text": {
-        "en": "Report damaged pipes, wires, roads and railways to the authorities or utility companies. Do not go back into the building until specialists have checked it and the ground around it.",
-        "ru": "Сообщите властям или коммунальным службам о повреждённых трубах, проводах, дорогах и железнодорожных путях. Не возвращайтесь в здание, пока специалисты не проверят его и землю вокруг."
+        "en": "Report damaged pipes, wires, roads and railways to the authorities or utility companies. Stay away from damaged buildings. Leave inspection of foundations, chimneys and surrounding ground to trained professionals.",
+        "ru": "Сообщите властям или коммунальным службам о повреждении труб, проводов, дорог и железнодорожных путей. Держитесь подальше от повреждённых зданий. Проверку фундаментов, дымоходов и земли вокруг оставьте специалистам."
       },
       "support": [
         {

@@ -118,14 +118,28 @@ def check_review(review, guide, code):
 
 def check_references(guides, approved):
     """A card can send the reader to another card. That card must exist, and it must be approved first."""
-    for guide in guides.values():
-        for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
-            titles = {other["title"][language]: name for name, other in guides.items()}
-            for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
-                for title in re.findall(pattern, text.get(language, "")):
-                    require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
-                    require(guide["id"] not in approved or titles[title] in approved,
-                            f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
+    titles = {lang: {d["title"][lang]: name for name, d in guides.items()} for lang in LANGUAGES}
+    for name, guide in guides.items():
+        def check_target(target):
+            require(target in guides, f"{name} names an unknown card {target}")
+            require(name not in approved or target in approved, f"{name} is approved, but it sends the reader to the hidden card {target}")
+
+        for step in guide["steps"]:
+            for link in step.get("links", []):
+                target = link["guide"]
+                check_target(target)
+                require(link["step"] <= len(guides[target]["steps"]), f"{name}: missing step in {target}")
+                if "content" in link:
+                    file = RESOURCES / "Guides" / f"{target}.json"
+                    require(link["content"] == content(file.read_bytes()), f"{name}: stale link into {target}")
+        # Legacy text also includes alternatives such as 'card “A” or “B”'.
+        for language, pattern in {"en": r'cards? ((?:“[^”]+”(?:(?:, | and | or )(?=“))?)+)',
+                                  "ru": r'карточ\w+ ((?:«[^»]+»(?:(?:, | и | или )(?=«))?)+)'}.items():
+            for text in [guide["scope"] or {}] + [step[field] for step in guide["steps"] for field in ("text", "speech") if field in step]:
+                for group in re.findall(pattern, text.get(language, "")):
+                    for title in re.findall(r'[“«]([^”»]+)[”»]', group):
+                        require(title in titles[language], f"{name}/{language} names an unknown card {title}")
+                        check_target(titles[language][title])
 
 
 def check_guide(guide, stem, resources=RESOURCES):
@@ -153,8 +167,23 @@ def check_guide(guide, stem, resources=RESOURCES):
     for text in texts:
         check_text(guide, text, used)
     require(guide["steps"], f"{name} has no steps")
-    for step in guide["steps"]:
-        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+    for number, step in enumerate(guide["steps"], 1):
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "next"}, f"{name} has an unknown step field")
+        if "next" in step:
+            require(type(step["next"]) is int and number < step["next"] <= len(guide["steps"]), f"{name}: invalid next step")
+        links = step.get("links", [])
+        require(isinstance(links, list), f"{name}: expected links")
+        for link in links:
+            require(isinstance(link, dict) and {"guide", "step"} <= set(link) <= {"guide", "step", "label", "content"}
+                    and isinstance(link["guide"], str) and type(link["step"]) is int and link["step"] > 0, f"{name}: invalid link")
+            if link["guide"] == name:
+                require(number < link["step"] <= len(guide["steps"]) and "label" in link and "content" not in link,
+                        f"{name}: invalid local jump")
+            elif link["step"] > 1:
+                require("content" in link, f"{name}: missing target content")
+            if "label" in link:
+                check_text(guide, link["label"], used)
+                require(all("{" not in text for text in link["label"].values()), f"{name}: values in a link label")
         check_text(guide, step["text"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)

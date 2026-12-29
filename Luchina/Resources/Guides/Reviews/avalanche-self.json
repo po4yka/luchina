@@ -1,0 +1,44 @@
+{
+  "content": "119312701642057e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "32b95885852a16c3",
+      "findings": [
+        {
+          "text": "Step 1: Airbag activation follows the escape attempt without an explicit instruction to deploy immediately. Avalanche.org recommends immediate activation under most circumstances, before violent movement makes deployment impossible. Avalanche Canada gives a different sequence.",
+          "resolution": "Changed. Avalanche Canada describes activation later in the sequence. We use the early action from Avalanche.org because violent movement can prevent the person from pulling the handle."
+        },
+        {
+          "text": "Step 4: Continued attempts to reach the surface after burial lack a condition for stopping ineffective efforts. Avalanche.org places the intensive effort before the snow stops, while Mountaineering Scotland advises conserving energy once buried.",
+          "resolution": "Changed. The surface effort stays in the moving snow phase. When trapped after the slide stops, the person protects the air space and conserves energy as Mountaineering Scotland advises."
+        },
+        {
+          "text": "Step 5: The rescue link leads to a guide explicitly scoped to witnesses. Someone who was swept away and discovers a missing companion may have no last-seen point. The linked search instructions provide no alternative starting strategy for that situation.",
+          "resolution": "Changed. The rescue link now explicitly covers suspected burial without a sighting. The companion rescue card includes a systematic debris search when there is no last sighting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "83d6f3e49fafb144",
+      "findings": [
+        {
+          "text": "Step 1 gives only a sideways escape direction. Both avalanche.org and Avalanche Canada specify that skiers should move rapidly downhill and across the flow at approximately 45 degrees, with self-arrest as an option near the top of the slide.",
+          "resolution": "No change. The Avalanche Canada and avalanche.org examples of a downhill traverse are specific to people who can ski or ride. This general step covers people on foot too. It retains the immediate attempt to get to the side and the airbag action."
+        },
+        {
+          "text": "Step 5 directs emergency calls for any injury, even when safe evacuation is possible. The cited New Zealand Mountain Safety Council guidance specifies moderate or severe injury where safe evacuation is impossible.",
+          "resolution": "Changed. Step 5 ties the evacuation call to inability to get out safely and includes moderate or severe injury as an example (New Zealand Mountain Safety Council). Suspected burial still requires immediate rescue."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

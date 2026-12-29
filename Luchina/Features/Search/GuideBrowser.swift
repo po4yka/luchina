@@ -5,6 +5,7 @@ struct GuideBrowser: View {
     enum Page: Hashable {
         case index
         case collection(GuideGroup)
+        case outdoors(OutdoorTopic)
     }
 
     @Environment(\.appLocale) private var app
@@ -14,13 +15,18 @@ struct GuideBrowser: View {
 
     var body: some View {
         let _ = PackageStore.shared.guideRevision
-        let index = GuideTopics(Guide.catalog(app))
+        let catalog = Guide.catalog(app)
+        let index = GuideTopics(catalog)
         List {
             switch page {
             case .index:
-                collections(index)
+                collections(index, outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) })
+            case .collection(.outdoors):
+                outdoorIndex(catalog)
+            case let .outdoors(topic):
+                guides(topic.guides(in: catalog), label: topic.label(app))
             case let .collection(group):
-                guides(index[group], in: group)
+                guides(index[group], label: group.label(app))
             }
         }
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
@@ -28,7 +34,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -60,9 +66,9 @@ struct GuideBrowser: View {
                 .accessibilityIdentifier("browse.grouping")
             }
             Section {
-                ForEach(index.groups(in: selected)) { group in
+                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : !index[$0].isEmpty }) { group in
                     let label = group.label(app)
-                    let count = index[group].count
+                    let count = group == .outdoors ? outdoorCount : index[group].count
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -80,8 +86,34 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup) -> some View {
-        let label = group.label(app)
+    @ViewBuilder private func outdoorIndex(_ catalog: [Guide]) -> some View {
+        let topics = OutdoorTopic.allCases.filter { !$0.guides(in: catalog).isEmpty }
+        if topics.isEmpty {
+            empty
+        } else {
+            Section(GuideGroup.outdoors.label(app).title) {
+                ForEach(topics) { topic in
+                    let label = topic.label(app)
+                    let count = topic.guides(in: catalog).count
+                    NavigationLink(value: Page.outdoors(topic)) {
+                        LabeledContent {
+                            Text(count, format: .number).monospacedDigit()
+                        } label: {
+                            rowTitle(label.title, symbol: label.symbol)
+                                .foregroundStyle(topic == .urgent ? Color.red : .primary)
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(label.title)
+                        .accessibilityValue(app.text("Guides — \(count)", table: "GuideBrowser"))
+                    }
+                    .accessibilityIdentifier("outdoors.\(topic.rawValue)")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func guides(_ cards: [Guide], label: (title: String, symbol: String)) -> some View {
         Section {
             rowTitle(label.title, symbol: label.symbol)
                 .font(textSize.isAccessibilitySize ? .headline : .title2.bold())

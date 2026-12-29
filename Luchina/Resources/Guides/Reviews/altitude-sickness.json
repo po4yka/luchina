@@ -1,5 +1,5 @@
 {
-  "content": "9b957638e9a7f97d",
+  "content": "9716c195d860cfac",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -215,6 +215,44 @@
         {
           "text": "Step 6, both, 1 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d3a38f475d8e1add",
+      "findings": [
+        {
+          "text": "Steps 1–2: Immediate descent is separated from the emergency signs and call instruction. First-step Read aloud omits descent, and step 2 refers to signs no longer displayed. NHS directs immediate medical help and immediate descent if possible for the same signs.",
+          "resolution": "Changed. The first spoken step now gives both actions for emergency signs. Step 2 gives the descent target and rescue options without referring to an unseen symptom list."
+        },
+        {
+          "text": "Step 2: The instruction to minimise exertion lacks direct support in the supplied altitude-specific extracts. The cited CDC extract contains no passage, and NHS specifies immediate descent without this qualification.",
+          "resolution": "Retained with more precise support. The supplied extract was missing, so we checked the published CDC Yellow Book. The high-altitude pulmonary edema treatment section explicitly calls for urgent descent with as little exertion as possible. The acute mountain sickness section also supports low exertion during descent."
+        },
+        {
+          "text": "Step 2: The stranded-injury link can direct a person with severe altitude illness to stay put even when safe descent becomes possible. The linked guide concerns traumatic injury, while NHS directs immediate descent when possible.",
+          "resolution": "Changed. Removed the link to the injury card. Its instruction to wait at the reported position could conflict with urgent descent. The altitude card now handles inability to descend directly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cab74b74fbc82fe3",
+      "findings": [
+        {
+          "text": "Step 2: The 300–1,000 m descent instruction applies to any medical emergency at altitude. NHS specifies this range for altitude sickness. Mountaineering Scotland requires assessment of whether moving an injured casualty could worsen their injuries.",
+          "resolution": "Changed. The range now applies only to severe altitude sickness. An unsafe move after an injury is a reason to request rescue."
+        },
+        {
+          "text": "Step 2: Reporting oxygen availability omits its potentially lifesaving use. CDC recommends supplemental oxygen when available for suspected high-altitude pulmonary or cerebral edema, particularly when descent is impossible. RCUK specifies trained providers.",
+          "resolution": "Changed. The step now directs a trained helper to use available oxygen for suspected high-altitude pulmonary or cerebral edema, especially if descent is impossible. It gives no dose."
         }
       ]
     }

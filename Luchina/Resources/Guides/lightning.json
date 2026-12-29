@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cloud.bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nwslightsafe": {
       "title": "Lightning Safety",
@@ -51,6 +51,42 @@
       "region": "GB",
       "published": "2025-10-27",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcltg": {
+      "title": "Safety Guidelines: Lightning",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/lightning/safety/index.html",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwsmarine": {
+      "title": "Lightning Safety",
+      "publisher": "US National Weather Service, Melbourne",
+      "url": "https://www.weather.gov/mlb/lightning_safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -101,8 +137,8 @@
     },
     {
       "text": {
-        "en": "If lightning hit a person, call the emergency number. You can touch the person: the body does not hold electricity. Lightning can strike again: move with the person to a safe place as soon as you can. If the person does not respond and does not breathe normally, do not delay CPR: use the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Если молния ударила в человека, звоните в экстренную службу. К нему можно прикасаться: тело не накапливает электричество. Молния может ударить снова: как можно скорее переберитесь с ним в безопасное место. Если он не реагирует и не дышит нормально, не откладывайте СЛР: откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "If lightning struck someone, first check that it is safe to approach. They carry no charge. Check response if safe. Call the emergency number. If danger continues, move them to safety only if you can do so safely. As soon as it is safe to help, check response and breathing. If unresponsive and not breathing normally, start CPR immediately. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Если молния ударила в человека, сначала убедитесь, что подойти безопасно. Заряда на пострадавшем нет. Если безопасно, проверьте реакцию. Вызовите экстренную службу. Если угроза сохраняется, переместите пострадавшего, только если это безопасно. Как только можно безопасно помочь, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, сразу начните СЛР по карточке «СЛР взрослому» или карточке «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -116,6 +152,28 @@
         {
           "source": "rcuk",
           "passage": "If the person is unresponsive and not breathing normally, start CPR"
+        },
+        {
+          "source": "cdcltg",
+          "passage": "First aid, safety of the rescuer, movement and possible injuries"
+        },
+        {
+          "source": "abls",
+          "passage": "Safe approach and abnormal breathing"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "step": 1
+        },
+        {
+          "guide": "cpr-child",
+          "step": 1
         }
       ]
     },
@@ -149,8 +207,8 @@
     },
     {
       "text": {
-        "en": "On a boat, return to land and go to a safe place. If you cannot, drop the anchor and get as low as you can. If there is a cabin, stay inside it, away from metal. Use the radio only in an emergency.",
-        "ru": "На лодке возвращайтесь на берег и идите в безопасное место. Если не можете, бросьте якорь и опуститесь как можно ниже. Если есть каюта, оставайтесь внутри, подальше от металла. Рацией пользуйтесь только в экстренном случае."
+        "en": "If you can land safely, go to a safe building or vehicle. Otherwise drop anchor. Stay in an enclosed cabin away from metal if possible. Without access to a cabin, crouch as low as possible in the centre of the boat, away from masts and other tall objects. Use electronic equipment only in an emergency.",
+        "ru": "Если можно безопасно высадиться, укройтесь на берегу в подходящем здании или машине. Иначе бросьте якорь. По возможности оставайтесь в закрытой каюте подальше от металла. Если каюты нет или в неё не попасть, присядьте как можно ниже в центре лодки, подальше от мачт и других высоких предметов. Пользуйтесь электроникой только в экстренном случае."
       },
       "support": [
         {
@@ -160,6 +218,14 @@
         {
           "source": "nwslight",
           "passage": "If you are out and cannot get back to land and safety, drop anchor and get as low as possible"
+        },
+        {
+          "source": "nwsmarine",
+          "passage": "Mariners caught in a boat without an enclosed cabin"
+        },
+        {
+          "source": "nwsmarine",
+          "passage": "Boats without an enclosed cabin, low central position, tall objects and emergency use of electronics"
         }
       ]
     },

@@ -182,6 +182,12 @@ import UIKit
                             .trailReply, .trailReturn,
                             .signalReport, .signalDraft, .signalCadence, .signalDirection,
                             .signalClearing, .signalPosition, .beaconSky,
+                            .childLandmark, .lastKnownPoint, .positionAndPin, .compareReception,
+                            .visibleBivouac, .navigationKit, .routeOptions, .orientMap,
+                            .slabEdge, .canyonExit, .feetDownstream, .bankObserver,
+                            .checkApproach, .stonePath, .snowRegroup, .smokeExit,
+                            .dryTerrace, .shadePause, .shadeLayers, .rainBarrier,
+                            .bearDistance, .animalCorridor, .waterChoice, .campWash,
                             .noseTransport, .noseContact, .noseInterval, .noseReview,
                             .snakeDistance, .snakeUrgency, .snakeSupport, .snakeClasp, .snakeRecall,
                             .tickAllergy, .tickTips, .tickClean, .tickHistory, .tickInspection, .tickCuff,
@@ -226,9 +232,9 @@ import UIKit
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
-        #expect(outdoor.count == 88)
+        #expect(outdoor.count == 112)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
-        #expect(outdoor.filter { $0.comparison != nil }.count == 52)
+        #expect(outdoor.filter { $0.comparison != nil }.count == 53)
         let protection = all.filter(\.protectionStudy)
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
@@ -272,14 +278,14 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 267)
+        #expect(additional.count == 291)
         // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
         let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
         if !hiddenStudies.isEmpty {
             Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
         }
-        // All steps of the 45th guide, after-sexual-assault, keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 44)
+        // All steps of the 69th guide, after-sexual-assault, keep the text first.
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 68)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

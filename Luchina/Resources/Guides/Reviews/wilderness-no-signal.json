@@ -1,0 +1,77 @@
+{
+  "content": "a87c408f90705645",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33cf187f90e67a91",
+      "findings": [
+        {
+          "text": "Step 1: The Russian wording limits the coverage requirement to an ordinary mobile call. Explicitly include emergency cellular calls. Telstra and Georgia 112 both require coverage from at least one mobile operator.",
+          "resolution": "Both texts now describe cellular coverage for emergency calls."
+        },
+        {
+          "text": "Step 1: Qualify alternate-network calling by local availability and device compatibility. Telstra describes compatible phones calling Australian 000. The Georgian FAQ establishes a coverage requirement but does not establish automatic network switching worldwide.",
+          "resolution": "Qualified use of another network by local support and compatibility."
+        },
+        {
+          "text": "Step 3: Separate beacon activation from ordinary satellite communication. 'Suitable for the emergency' omits Mountaineering Scotland's life-threatening emergency threshold, clear sky requirement, instruction to leave the beacon on and direction to stay at the activation site.",
+          "resolution": "Separated satellite messaging from the life-threatening beacon case."
+        },
+        {
+          "text": "Step 4: Tell users what to give a passing messenger. Yosemite specifies a written location and casualty details for an injured person unable to hike. The cited extracts do not establish the broader instruction to relay a call without those details.",
+          "resolution": "The messenger carries the location and injury details."
+        },
+        {
+          "text": "Step 4: Include shelter and warmth if communication fails. NPS explicitly prioritizes shelter, supplies and warmth without reception. The final screen directs users only to signalling.",
+          "resolution": "Added shelter and warmth."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d32bf711d9acd0be",
+      "findings": [
+        {
+          "text": "Steps 1–2: The card omits the possibility of silence while another network connects. Telstra's Australian guidance says to retry after approximately five seconds on the initial attempt and allow up to 60 seconds on subsequent attempts. Users may abandon a viable call prematurely.",
+          "resolution": "Telstra timings concern an Australian service. No retry time is prescribed across regions."
+        },
+        {
+          "text": "Steps 1–3: The English claim that even an emergency mobile call needs cellular coverage is too broad. Telstra lists Wi-Fi calling as an alternative. The Russian wording specifically limits the claim to cellular calls.",
+          "resolution": "The English warning now concerns a cellular network only."
+        },
+        {
+          "text": "Steps 3–4: Beacon activation lacks the critical instructions to maintain a clear view of the sky, leave the beacon on and remain at the activation location unless unsafe. Mountaineering Scotland explicitly gives all three precautions. The subsequent signalling link does not make them visible during activation.",
+          "resolution": "Added open sky, continuous activation and the exception for danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e9b04e6df7346b2c",
+      "findings": [
+        {
+          "text": "Steps 1–3: A life-threatening emergency with no coverage has no immediate route to beacon activation. Users must pass the other-phone and battery checks first. Mountaineering Scotland supports beacon activation for genuine life-threatening emergencies, and the distress-signals card provides a direct shortcut for this condition.",
+          "resolution": "Added a direct link from the first screen to beacon activation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a87c408f90705645",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

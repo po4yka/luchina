@@ -1,5 +1,5 @@
 {
-  "content": "341575929b144547",
+  "content": "ebadaf7cbea08faa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: The air opening is not supported for a tree shelter.",
-          "resolution": null
+          "resolution": "Changed. The tree example is an open trench, restricted to a practised technique. The general ventilation warning for snow shelters is a precaution against sealing the occupant inside. It does not prescribe a vent diameter or claim that an opening makes a tree shelter safe."
         },
         {
           "text": "Step 5, both, 2 low: 'Snow around it' and «На снегу» are less precise than the source.",
@@ -203,6 +203,43 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe13c7b88d7b1873",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The first screen directs users to find shelter before presenting terrain hazards. Mountaineering Scotland puts immediate danger assessment first and cautions against spending energy searching without confidence of finding shelter.",
+          "resolution": "Changed. Step 1 starts with immediate danger and limits the search to known shelter, as Mountaineering Scotland advises."
+        },
+        {
+          "text": "Step 3: The supplied Yosemite extract contains no storm guidance. The NWS extract addresses isolated tall trees but does not establish the specific cave-entrance and rock-overhang warnings.",
+          "resolution": "Changed the references and wording. The full NWS page, Cavers section, covers cave entrances and small overhangs. The camping section covers isolated trees. Yosemite now supports spare clothing only."
+        },
+        {
+          "text": "Step 5: The snow-pocket instruction drops AdventureSmart's requirement for a large branch buried in snow to serve as the roof. A snow-covered branch alone does not establish those conditions.",
+          "resolution": "Changed. Step 5 specifies a large buried branch as the roof, as in the AdventureSmart winter shelter example."
+        },
+        {
+          "text": "Step 5: The ventilation precaution cannot be verified from the supplied US Antarctic Program extract, which contains no passage. The Russian instruction only prohibits closing the exit with snow, narrowing the English prohibition against sealing oneself in.",
+          "resolution": "Changed. Both languages require an opening for fresh air and prohibit sealing the shelter. The National Park Service archive, Snow Caves and Shelters, page 19, independently confirms keeping the vent open."
+        },
+        {
+          "text": "Step 8: The cited Olympic extract does not establish the listed warning signs. NHS supports shivering and tiredness, but the supplied extracts do not establish clumsiness and poor decisions as stated. The step also omits the NHS instruction to seek emergency care immediately when hypothermia is suspected.",
+          "resolution": "Changed. The full Olympic National Park page lists all four warning signs under Weather Dangers. Step 8 now calls for immediate emergency help on suspicion, as the NHS advises."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ebadaf7cbea08faa",
+      "findings": []
     }
   ],
   "decision": null

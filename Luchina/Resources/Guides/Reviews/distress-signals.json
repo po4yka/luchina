@@ -1,5 +1,5 @@
 {
-  "content": "3d0bf96437f3d6e6",
+  "content": "e69be4df55e0ad70",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,7 +14,7 @@
         },
         {
           "text": "Step 1, both, 1 high: No check for immediate danger although later steps say to stay.",
-          "resolution": null
+          "resolution": "The first step puts immediate safety before the call. Steps three and seven include the NPS exception for immediate danger."
         },
         {
           "text": "Step 1, both, 1 medium: No first aid before communication.",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 2, both, 2 high, 1 low: Text to the emergency number is not available everywhere and the British service needs registration.",
-          "resolution": null
+          "resolution": "Step two requires a locally supported service and eligibility, gives the Georgia registration rule, warns about lack of confirmation and keeps other signals in use. See Public Safety Command Center and Mountaineering Scotland."
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: The British message format, weak against no signal and the Russian wording.",
@@ -54,7 +54,7 @@
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: The sources give different signal patterns and intervals.",
-          "resolution": null
+          "resolution": "The interval applies only to the England and Wales mountain rescue protocol. Other regions use local signals."
         },
         {
           "text": "Step 4, both, 1 medium, 2 low: Use only when other contact fails, the word 'torch' and short Russian.",
@@ -144,7 +144,7 @@
       "findings": [
         {
           "text": "Step 2, both, 1 medium: The text-message advice comes from the UK service only. The card implies it works everywhere and needs registration only 'in some countries', and it does not say that the text may not arrive at all, so a reader may think help has been alerted and stop trying.",
-          "resolution": null
+          "resolution": "Step two requires a locally supported service and eligibility, gives the Georgia registration rule, warns about lack of confirmation and keeps other signals in use. See Public Safety Command Center and Mountaineering Scotland."
         },
         {
           "text": "Step 1, both, 1 medium: When there is no signal, the advice to consider moving to another place to phone (such as higher ground) is missing.",
@@ -173,6 +173,98 @@
         {
           "text": "Card, both, 1 low: Keeping warm, dry and sheltered while waiting is not mentioned; help may take several hours.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc0b4125bca0069a",
+      "findings": [
+        {
+          "text": "Steps 1–2: Distinguish loss of the user's own network from absence of all cellular coverage before suggesting emergency SMS. Telstra requires a network for cellular calls, and the supplied SMS extracts do not establish that texting works without coverage.",
+          "resolution": "The SMS step now states the need for coverage."
+        },
+        {
+          "text": "Step 2: Identify Georgia's registered SMS service as 112. The Georgian extract names 112, while the card gives no SMS destination and the described emergency control initiates a call.",
+          "resolution": "The regional contacts supply the number. A fixed Georgian number cannot be an instruction across all regions. The text retains the local eligibility rule."
+        },
+        {
+          "text": "Steps 3, 6–7: Put the stay-put restriction on the aerial-signalling screen. Seeking an open place could take users away from an activated beacon or reported position. Mountaineering Scotland and NPS warn against moving.",
+          "resolution": "Added a safe nearby location to the visual signal step."
+        },
+        {
+          "text": "Steps 4–5: Put the instruction to continue despite a reply alongside the repeating pattern. A user following 'Repeat' on step 4 may never advance to step 5. Mountain Rescue England and Wales gives both instructions together.",
+          "resolution": "The cadence step now includes the continuation rule."
+        },
+        {
+          "text": "Step 6: The three-metre minimum for each individual letter is unsupported. AdventureSmart specifies a V or SOS ground symbol at least three metres long, without stating that each letter must meet that minimum.",
+          "resolution": "The minimum now applies to the whole sign."
+        },
+        {
+          "text": "Step 7: Russian restricts the stay-put instruction to reporting coordinates. The English text and NPS cover any shared location, including a verbal description.",
+          "resolution": "Both texts refer to a reported position, regardless of format."
+        },
+        {
+          "text": "Step 7: The await-rescue link target was not supplied. Its destination and safety instructions cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "373e76aed76e09ed",
+      "findings": [
+        {
+          "text": "Steps 1–2: The card gives England and Wales signalling instructions later but omits the emergency routing required there. Mountain Rescue England and Wales directs callers to request Police, then Mountain Rescue, and registered SMS users to include Police in their message.",
+          "resolution": "Added the England and Wales routing to the voice call step. Local SMS services can require different message formats."
+        },
+        {
+          "text": "Step 2: Prior SMS registration is explicit only for Georgia. Both supplied British rescue sources also require prior registration for emergency SMS. The generic requirement that a local service accept messages does not convey that prerequisite.",
+          "resolution": "Added the general advance registration requirement where applicable."
+        },
+        {
+          "text": "Steps 2–3: SMS instructions precede beacon activation even when there is no cellular coverage and life is threatened. The card itself says SMS requires coverage. NZMSC identifies beacon activation as a way to raise the alarm without cellular service.",
+          "resolution": "Added a direct link to the beacon and an explicit instruction to skip SMS when there is no coverage."
+        },
+        {
+          "text": "Steps 4–5: The only actionable whistle or torch cadence is restricted to England and Wales. Users elsewhere receive no alternative cadence. AdventureSmart and Yosemite NPS specify signals in groups of three, while Mountaineering Scotland specifies six every minute.",
+          "resolution": "The sources give different regional signals. Keep one named example and a direction to follow local signals instead of a universal cadence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "841d41816950af59",
+      "findings": [
+        {
+          "text": "Step 2: The emergency SMS instructions omit the requested service for England and Wales. Mountain Rescue England and Wales specifies that the message should include Police, incident details and location. The preceding voice-call instruction does not supply this requirement on the SMS screen.",
+          "resolution": "Added Police to the SMS instructions for mountain rescue in England and Wales."
+        },
+        {
+          "text": "Step 2: The English claim that only registered deaf or hard-of-hearing users can use Georgian emergency SMS exceeds the supplied evidence. Georgia 112 confirms access for that group and requires prior registration, but does not explicitly establish exclusivity. The Russian text does not make that exclusion.",
+          "resolution": "The English text now describes who the Georgian service supports without an exclusivity claim."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9b93cc7c83696a28",
+      "findings": [
+        {
+          "text": "Step 2: The England and Wales SMS instructions omit the destination number and do not explicitly state that prior registration is mandatory there. Mountain Rescue England and Wales specifies registered users must text 999, while the card also discusses Georgia’s separate 112 service.",
+          "resolution": "Changed. Registration is now explicitly mandatory in England and Wales. The destination is the same UK emergencySMS number used for registration, distinct from the Georgian service. The card does not display the digits because there is no regional phone number value."
         }
       ]
     }
