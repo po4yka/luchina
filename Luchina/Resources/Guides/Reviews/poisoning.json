@@ -1,5 +1,5 @@
 {
-  "content": "ddba3f02731ba783",
+  "content": "66736c6da25b7e90",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 2, both, medium: The carbon monoxide page has two levels of urgency. As in the first check: the card keeps the stricter general poisoning rule (NHS Poisoning; NHS CO).",
-          "resolution": null
+          "resolution": "The NHS poisoning instructions govern a suspected poisoning. Step 1 asks for urgent assessment from safety, with the separate CO guide available for its specific signs."
         },
         {
           "text": "Step 2, both, 2 low: Speaker wording.",
@@ -297,7 +297,7 @@
         },
         {
           "text": "Step 6, both, medium: The card gives the general eye-washing minimum of 20 minutes without addressing the chemical burns passage's instruction to rinse the affected area for about an hour. That passage includes eye exposure and does not explicitly limit the longer duration to skin. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
-          "resolution": null
+          "resolution": "Step 6 uses the NHS eye injury minimum for a splash and continues irrigation until medical help takes over. The minimum is not a stop time. Step 7 uses the NHS chemical burn duration for the skin. No upper time limit for eye irrigation is inferred."
         },
         {
           "text": "Step 6, both, medium: The immediate rinsing instruction omits holding the eye open, using plenty of water and avoiding an excessively strong flow. Readers who start rinsing before opening the linked card could rinse ineffectively or use too much pressure.",
@@ -346,7 +346,7 @@
         },
         {
           "text": "Step 6, both, medium: The supplied passages give different rinsing durations that may apply to chemical eye burns. The eye injuries passage specifies at least 20 minutes, while the chemical burns passage includes eyes and gives about 1 hour for the affected area without an explicit eye exception. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
-          "resolution": null
+          "resolution": "Step 6 uses the NHS eye injury minimum for a splash and continues irrigation until medical help takes over. The minimum is not a stop time. Step 7 uses the NHS chemical burn duration for the skin. No upper time limit for eye irrigation is inferred."
         },
         {
           "text": "Step 6, ru, medium: «Пока помощь не примут медики» reverses the intended meaning by making medical staff the recipients of help. «Пока медики не возьмут оказание помощи на себя» would convey the English instruction.",
@@ -448,70 +448,10 @@
     },
     {
       "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
+      "model": "GPT-6",
+      "version": 2,
       "date": "2026-12-29",
-      "content": "a6a429cae59bc94e",
-      "findings": [
-        {
-          "text": "Step 1: Move scene safety and evacuation from fumes before decontamination. RCUK requires checking scene safety first.",
-          "resolution": "Moved scene safety and evacuation first."
-        },
-        {
-          "text": "Steps 1–2: Exclude unresponsive people from the private transport option. RCUK requires an immediate ambulance call on finding no response, before assessing breathing.",
-          "resolution": "Removed private transport and added immediate call for no response."
-        },
-        {
-          "text": "Step 5: Put the CPR decision before naloxone administration and repeat instructions. RCUK requires immediate CPR for unresponsiveness with abnormal breathing.",
-          "resolution": "Moved CPR before naloxone."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "661b2367baf1ace3",
-      "findings": [
-        {
-          "text": "Step 1: Put immediate CPR before chemical decontamination when the person is unresponsive and breathing abnormally, as RCUK requires CPR immediately.",
-          "resolution": "Placed CPR before decontamination when safe."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "e9ecc099da6048ee",
-      "findings": [
-        {
-          "text": "Step 1: Specify brushing dry chemicals off skin only, as NHS warns not to touch or rub the eye.",
-          "resolution": "Restricted brushing to skin and excluded eye rubbing."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "440db5d76c19c584",
-      "findings": [
-        {
-          "text": "Step 2: Give the recovery-position instruction directly to protect the airway if the other card is unavailable (NHS: “put the person in the recovery position if they're unconscious and still breathing”; RCUK excludes trauma).",
-          "resolution": "Added side positioning with a trauma exception and monitoring."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "ddba3f02731ba783",
+      "content": "66736c6da25b7e90",
       "findings": []
     }
   ],

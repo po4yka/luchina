@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "id": "dense-fog",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cloud.fog.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "fog": {
+      "title": "Driving in Fog",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/fog-driving",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Driving in dense fog",
+    "ru": "Густой туман на дороге"
+  },
+  "scope": {
+    "en": "For a driver when fog reduces visibility.",
+    "ru": "Если вы за рулём и туман мешает видеть дорогу."
+  },
+  "terms": {
+    "en": "fog dense fog mist visibility driving low beams",
+    "ru": "туман густой туман мгла плохая видимость дорога ближний свет"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Slow down and switch on low beams. Leave more room behind the vehicle ahead. Use fog lights if available and permitted.",
+        "ru": "Сбавьте скорость и включите ближний свет. Увеличьте дистанцию до машины впереди. Включите противотуманные фары, если они есть и это разрешено."
+      },
+      "support": [
+        {
+          "source": "fog",
+          "passage": "Driving in fog, low beams and distance"
+        },
+        {
+          "source": "fog",
+          "passage": "Low beams and fog lights"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not use high beams. Glare makes it harder to see. Use the road markings to keep in your lane.",
+        "ru": "Не включайте дальний свет. Блики ухудшают видимость. Ориентируйтесь по разметке, чтобы остаться в своей полосе."
+      },
+      "support": [
+        {
+          "source": "fog",
+          "passage": "High beams and road markings"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you can see almost nothing, use hazard lights where permitted. Pull off the road into a safe place such as a car park and stop.",
+        "ru": "Если почти ничего не видно, включите аварийную сигнализацию, где это разрешено. Съезжайте с дороги в безопасное место, например на парковку, и остановитесь."
+      },
+      "support": [
+        {
+          "source": "fog",
+          "passage": "Extremely dense fog"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no car park or driveway, pull as far off the road as safely possible. Once stopped off the road, set the parking brake, release the brake pedal and leave only the hazard lights on where permitted.",
+        "ru": "Если нет парковки или съезда, безопасно съезжайте как можно дальше от проезжей части. После полной остановки вне дороги затяните стояночный тормоз, отпустите педаль тормоза и оставьте только аварийную сигнализацию, если это разрешено."
+      },
+      "support": [
+        {
+          "source": "fog",
+          "passage": "If there is no parking lot"
+        }
+      ]
+    }
+  ]
+}

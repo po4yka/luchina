@@ -33,7 +33,7 @@ extension SceneDrawing {
             cylinder([side * 0.422, 0.266, -0.925], radius: 0.033, height: 0.02, .brass)
         }
         // Write each field as the corresponding object settles onto the board.
-        for (index, start) in [Float(0.31), 0.67, 0.89].enumerated() {
+        for (index, start) in [Float(0.225), 0.56, 0.89].enumerated() {
             let left = Float(index - 1) * 1.095 - 0.376
             let ink = planProgress(t, from: start, to: start + 0.11)
             box([left + 0.376, 0.202, 0.671], [0.752, 0.009, 0.045], .silver, radius: 0.004)
@@ -42,9 +42,9 @@ extension SceneDrawing {
             box([left + 0.256, 0.202, 0.782], [0.512, 0.009, 0.04], .silver, radius: 0.004)
         }
 
-        clockToken(planProgress(t, from: 0, to: 0.41))
-        zoneGlobe(planProgress(t, from: 0.23, to: 0.77))
-        contactCard(planProgress(t, from: 0.59, to: 1))
+        clockToken(planProgress(t, from: 0, to: 0.3))
+        zoneGlobe(planProgress(t, from: 0.335, to: 0.635))
+        contactCard(planProgress(t, from: 0.67, to: 0.97))
     }
 
     private mutating func clockToken(_ p: Float) {

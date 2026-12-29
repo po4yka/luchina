@@ -1,12 +1,5 @@
 {
  "en": {
-  "abdominal-pain": [
-   {"text": "severe abdominal pain", "danger": false},
-   {"text": "sudden belly pain", "danger": false},
-   {"text": "stomach hurts badly", "danger": false},
-   {"text": "intense pain in abdomen", "danger": false},
-   {"text": "stomach hurts to touch", "danger": false}
-  ],
   "abuse-warning-signs": [
    {"text": "he checks my phone every night and gets angry", "danger": false},
    {"text": "is it normal that my boyfriend decides who i can see", "danger": false},
@@ -66,6 +59,13 @@
    {"text": "do i have to tell the police to get a medical exam", "danger": false},
    {"text": "he did not stop when i said no", "danger": false}
   ],
+  "after-storm": [
+   {"text": "can we return after a storm", "danger": false},
+   {"text": "a tree fell on my house last night", "danger": false},
+   {"text": "cleaning up storm debris", "danger": false},
+   {"text": "is the building safe after a hurricane", "danger": false},
+   {"text": "checking damage when the wind stops", "danger": false}
+  ],
   "after-strangulation": [
    {"text": "he choked me with his hands and now my throat hurts", "danger": false},
    {"text": "my voice is hoarse since he grabbed my neck", "danger": false},
@@ -75,6 +75,13 @@
    {"text": "she passed out for a second when he held her by the throat", "danger": false},
    {"text": "he put his arm around my neck and i couldnt breathe, now i feel fine", "danger": false},
    {"text": "red dots in my eyes after being strangled", "danger": false}
+  ],
+  "aircraft-emergency": [
+   {"text": "plane making an emergency landing", "danger": false},
+   {"text": "crew tells us to brace", "danger": false},
+   {"text": "evacuating the aircraft", "danger": false},
+   {"text": "can i take bags down the slide", "danger": false},
+   {"text": "plane stopped and we must leave", "danger": false}
   ],
   "algae-water": [
    {"text": "the lake looks like green paint", "danger": false},
@@ -114,13 +121,6 @@
    {"text": "should we go down if my head hurts on the trek", "danger": false},
    {"text": "first day at altitude and i keep vomiting", "danger": false},
    {"text": "do we wait a day before going higher", "danger": false}
-  ],
-  "amputation": [
-   {"text": "amputation", "danger": false},
-   {"text": "finger cut off", "danger": false},
-   {"text": "hand torn off", "danger": false},
-   {"text": "how to save severed finger", "danger": false},
-   {"text": "lost a toe in accident", "danger": false}
   ],
   "animal-bite": [
    {"text": "a stray dog bit my leg", "danger": false},
@@ -228,7 +228,19 @@
    {"text": "i am walking alone at night and hear steps behind me", "danger": false},
    {"text": "someone waits near my door and followed me from work", "danger": false}
   ],
+  "black-ice": [
+   {"text": "driving on black ice", "danger": false},
+   {"text": "pavement is icy", "danger": false},
+   {"text": "slippery on the bridge", "danger": false},
+   {"text": "how to walk on icy paths", "danger": false},
+   {"text": "rain froze on the road", "danger": false}
+  ],
   "blizzard": [
+   {"text": "caught in a blizzard on foot", "danger": false},
+   {"text": "snowstorm and no shelter", "danger": true},
+   {"text": "lost on foot in blowing snow", "danger": false},
+   {"text": "where to hide from a blizzard", "danger": false},
+   {"text": "walking home in a snowstorm", "danger": false},
    {"text": "lost on foot in a snowstorm", "danger": false},
    {"text": "whiteout on the trail", "danger": false},
    {"text": "how to find shelter in a blizzard", "danger": false},
@@ -257,6 +269,13 @@
    {"text": "finger is crooked and swollen after the ball hit it", "danger": false},
    {"text": "kid fell from the swing and holds his elbow and cries", "danger": false}
   ],
+  "building-explosion": [
+   {"text": "the building is collapsing", "danger": false},
+   {"text": "explosion knocked out windows", "danger": false},
+   {"text": "walls falling after a blast", "danger": false},
+   {"text": "can we go back after a collapse", "danger": false},
+   {"text": "house exploded next door", "danger": false}
+  ],
   "burns": [
    {"text": "i spilled boiling tea on my leg", "danger": false},
    {"text": "baby grabbed the hot iron", "danger": false},
@@ -268,6 +287,20 @@
    {"text": "touched the exhaust pipe with my calf", "danger": false},
    {"text": "hot soup poured into my lap", "danger": false},
    {"text": "drain cleaner splashed on her forearm", "danger": true}
+  ],
+  "bus-emergency": [
+   {"text": "coach rolled over", "danger": false},
+   {"text": "smoke in bus cabin", "danger": false},
+   {"text": "bus caught fire", "danger": false},
+   {"text": "how to use emergency bus exits", "danger": false},
+   {"text": "passengers injured in a bus crash", "danger": false}
+  ],
+  "cable-car": [
+   {"text": "chairlift stopped above the slope", "danger": false},
+   {"text": "gondola stuck in midair", "danger": false},
+   {"text": "can i jump from a ski lift", "danger": false},
+   {"text": "cable car stalled over a ravine", "danger": false},
+   {"text": "ropeway rescue", "danger": false}
   ],
   "call.birth": [
    {"text": "my wife is in labor", "danger": true},
@@ -328,6 +361,18 @@
    {"text": "cold night, can i bring the coals inside", "danger": false},
    {"text": "i cant wake my friend in the tent, there was a heater running", "danger": true},
    {"text": "how to stay warm in a tent without a flame", "danger": false}
+  ],
+  "cannot-evacuate": [
+   {"text": "i cannot evacuate without help", "danger": true},
+   {"text": "i use a wheelchair the lift is out how do i leave", "danger": true},
+   {"text": "the person meant to help me evacuate never arrived", "danger": true},
+   {"text": "cannot get down the stairs and we have to go", "danger": true},
+   {"text": "need someone to help me get out now", "danger": true},
+   {"text": "grandma cannot move downstairs how do we get help", "danger": true},
+   {"text": "evacuation alert and i cannot walk out", "danger": true},
+   {"text": "no accessible exit how do i tell rescuers", "danger": true},
+   {"text": "i need assistance to leave the building", "danger": true},
+   {"text": "how do i evacuate someone who cannot use the stairs", "danger": true}
   ],
   "car-in-flood": [
    {"text": "water is rising around my car and im inside", "danger": false},
@@ -392,12 +437,39 @@
    {"text": "landlord never serviced our gas appliance, what should i check", "danger": false},
    {"text": "can we use the oven to heat the flat in this frost", "danger": false}
   ],
-  "chemical-burn": [
-   {"text": "chemical burn", "danger": false},
-   {"text": "acid on skin", "danger": false},
-   {"text": "alkali on hand", "danger": false},
-   {"text": "chemical powder burn", "danger": false},
-   {"text": "drain cleaner on arm", "danger": false}
+  "chemical-decontamination": [
+   {"text": "chemical spray on my clothes", "danger": false},
+   {"text": "chemical powder on my arms", "danger": false},
+   {"text": "how do i wash chemicals off", "danger": false},
+   {"text": "contaminated after a gas leak", "danger": false},
+   {"text": "chemical droplets in my hair", "danger": false}
+  ],
+  "chemical-exposure": [
+   {"text": "some liquid sprayed over us in the street after the blast", "danger": false},
+   {"text": "oily drops fell from the air onto my skin and clothes", "danger": false},
+   {"text": "my jacket and trousers are soaked with a chemical", "danger": false},
+   {"text": "how to get a chemical off my body after a leak", "danger": false},
+   {"text": "there is chemical powder all over my sleeves and hair", "danger": false},
+   {"text": "a chemical splashed onto my face at the factory", "danger": false},
+   {"text": "got a hazardous liquid on my skin and clothes", "danger": false},
+   {"text": "can I reuse contact lenses after chemical contamination", "danger": false},
+   {"text": "how to wash someone covered in chemicals", "danger": false},
+   {"text": "where do we put clothing contaminated by chemicals", "danger": false},
+   {"text": "cannot wash off a chemical after the spill", "danger": false},
+   {"text": "can I put my glasses back on after a chemical leak", "danger": false}
+  ],
+  "chemical-indoors": [
+   {"text": "a chemical drum is leaking in the warehouse", "danger": false},
+   {"text": "I mixed two cleaning products and the bathroom filled with fumes", "danger": false},
+   {"text": "there is a strong chemical smell in the corridor and we cannot get out", "danger": false},
+   {"text": "a tank of ammonia leaked inside our building", "danger": false},
+   {"text": "someone spilled chemicals in the laboratory next door", "danger": false},
+   {"text": "the container broke on our office floor and it is giving off vapour", "danger": false},
+   {"text": "a toxic liquid is blocking the only way out of the workshop", "danger": false},
+   {"text": "there are cleaning chemical fumes in the stairwell", "danger": false},
+   {"text": "chemical spill in the building do I go outside", "danger": false},
+   {"text": "a bottle of solvent spilled and everyone in the room is coughing", "danger": false},
+   {"text": "I inhaled vapour when I mixed bleach with cleaner", "danger": false}
   ],
   "chemical-release": [
    {"text": "there is a yellow cloud coming from the factory", "danger": false},
@@ -409,13 +481,11 @@
    {"text": "how to seal windows against poisonous air", "danger": false},
    {"text": "a truck tipped over and fumes are drifting our way", "danger": false},
    {"text": "air smells like bleach across the whole neighbourhood", "danger": false},
-   {"text": "some liquid sprayed over us in the street after the blast", "danger": false},
    {"text": "which way to run from a gas cloud, wind is towards us", "danger": false},
    {"text": "kids are at school and there is a toxic leak in town", "danger": false},
    {"text": "my throat burns since the smoke from the industrial site", "danger": false},
    {"text": "warehouse with chemicals is venting, turn off the air con", "danger": false},
-   {"text": "ammonia stink from the refrigeration plant next door", "danger": false},
-   {"text": "oily drops fell from the air onto my skin and clothes", "danger": false}
+   {"text": "ammonia stink from the refrigeration plant next door", "danger": false}
   ],
   "chemical-water": [
    {"text": "the tap smells of petrol", "danger": false},
@@ -592,19 +662,25 @@
    {"text": "i only know adult resuscitation but its a child", "danger": false},
    {"text": "infant went limp after something blocked her throat", "danger": false}
   ],
-  "crush-injury": [
-   {"text": "crush injury", "danger": false},
-   {"text": "leg crushed by car", "danger": false},
-   {"text": "arm trapped under weight", "danger": false},
-   {"text": "person pinned by concrete", "danger": false},
-   {"text": "crushed under machine", "danger": false}
+  "crash-occupant": [
+   {"text": "we just crashed into a tree", "danger": false},
+   {"text": "i am a passenger after a collision", "danger": false},
+   {"text": "my car was hit from behind", "danger": false},
+   {"text": "our car rolled over", "danger": false},
+   {"text": "my neck hurts after a crash", "danger": false},
+   {"text": "we had a car accident and my mom cant move", "danger": false}
   ],
   "dam-failure": [
    {"text": "the dam upstream has burst", "danger": false},
    {"text": "the levee broke near us", "danger": false},
    {"text": "reservoir wall is failing", "danger": false},
    {"text": "we live below a broken dam", "danger": false},
-   {"text": "where to evacuate if the dyke breaks", "danger": false}
+   {"text": "where to evacuate if the dyke breaks", "danger": false},
+   {"text": "dam burst upstream", "danger": false},
+   {"text": "levee broke near town", "danger": false},
+   {"text": "reservoir wall collapsed", "danger": false},
+   {"text": "flood wave coming from the dam", "danger": false},
+   {"text": "dam failure warning", "danger": false}
   ],
   "danger-at-home": [
    {"text": "how do i leave my husband safely", "danger": false},
@@ -634,6 +710,13 @@
    {"text": "dizzy when standing up after being sick", "danger": false},
    {"text": "norovirus going round the house, how to replace fluids", "danger": false}
   ],
+  "dense-fog": [
+   {"text": "dense fog while driving", "danger": false},
+   {"text": "which headlights in fog", "danger": false},
+   {"text": "the fog is so thick i cannot see the road", "danger": false},
+   {"text": "can i use high beams in mist", "danger": false},
+   {"text": "where to pull over in fog", "danger": false}
+  ],
   "diaper-change": [
    {"text": "how to change a nappy when the water is off", "danger": false},
    {"text": "how to clean a baby without a changing table", "danger": false},
@@ -645,13 +728,6 @@
    {"text": "should i use hand gel after a nappy change", "danger": false},
    {"text": "how to throw away used diapers at camp", "danger": false},
    {"text": "how to keep a baby safe while changing a nappy", "danger": false}
-  ],
-  "difficulty-breathing": [
-   {"text": "shortness of breath", "danger": false},
-   {"text": "struggling to breathe", "danger": false},
-   {"text": "severe breathlessness", "danger": false},
-   {"text": "hard to draw breath", "danger": false},
-   {"text": "too breathless to speak", "danger": false}
   ],
   "dishwashing": [
    {"text": "can i use my dishwasher during a boil water notice", "danger": false},
@@ -683,6 +759,11 @@
    {"text": "private well running dry", "danger": false}
   ],
   "dust-storm": [
+   {"text": "a sandstorm is coming", "danger": false},
+   {"text": "blowing dust over the road", "danger": false},
+   {"text": "driving into a dust storm", "danger": false},
+   {"text": "dust hides the highway", "danger": false},
+   {"text": "where do i stop in a sandstorm", "danger": false},
    {"text": "wall of dust across the highway", "danger": false},
    {"text": "cannot see the road in blowing sand", "danger": false},
    {"text": "where to pull off in a dust storm", "danger": false},
@@ -737,12 +818,12 @@
    {"text": "kitchen appliance bit me with current and im shaky", "danger": false},
    {"text": "he grabbed a bare cable and cant let go", "danger": false}
   ],
-  "embedded-object": [
-   {"text": "object stuck in wound", "danger": false},
-   {"text": "glass stuck in cut", "danger": false},
-   {"text": "knife still in leg", "danger": false},
-   {"text": "metal lodged in arm", "danger": false},
-   {"text": "do i pull out the shard", "danger": false}
+  "electric-vehicle-crash": [
+   {"text": "orange cables sticking out of crashed car", "danger": false},
+   {"text": "hybrid battery damaged", "danger": false},
+   {"text": "electric car in a collision", "danger": false},
+   {"text": "electric vehicle was flooded", "danger": false},
+   {"text": "can i charge a damaged electric car", "danger": false}
   ],
   "emergency-laundry": [
    {"text": "how to do laundry during a water outage", "danger": false},
@@ -766,17 +847,61 @@
    {"text": "shelter from rain with a plastic sheet", "danger": false},
    {"text": "stuck in the hills overnight how to stay dry", "danger": false}
   ],
+  "evacuate-or-shelter": [
+   {"text": "should we evacuate or shelter in place", "danger": true},
+   {"text": "should i stay indoors or go outside", "danger": true},
+   {"text": "they said to stay inside should i leave", "danger": true},
+   {"text": "is it safer to get out or stay put", "danger": true},
+   {"text": "do we run or take cover", "danger": true},
+   {"text": "i heard a siren should i go outside", "danger": true},
+   {"text": "how to decide whether to evacuate", "danger": true},
+   {"text": "danger outside do we stay home", "danger": true},
+   {"text": "should we stay in the flat or leave", "danger": true},
+   {"text": "i am not sure if we should shelter or evacuate", "danger": true}
+  ],
   "evacuation": [
-   {"text": "police are knocking and telling us to get out now", "danger": true},
-   {"text": "we have ten minutes to leave the house what do we grab", "danger": true},
-   {"text": "officials ordered everyone in our street to go", "danger": false},
+   {"text": "officials ordered everyone in our street to go", "danger": true},
    {"text": "should i lock up and unplug before we flee", "danger": false},
-   {"text": "they are clearing the whole district right now", "danger": false},
-   {"text": "do i leave the cat behind, we must go immediately", "danger": false},
-   {"text": "loudspeaker van says abandon your homes", "danger": false},
+   {"text": "loudspeaker van says abandon your homes", "danger": true},
    {"text": "the dam warning came, we are loading the car to leave", "danger": true},
    {"text": "leaving a note on the door to say we have gone", "danger": false},
    {"text": "we got the order to move to the shelter tonight", "danger": false}
+  ],
+  "evacuation-abroad": [
+   {"text": "evacuation while abroad", "danger": false},
+   {"text": "how to leave a foreign country during a crisis", "danger": false},
+   {"text": "emergency overseas who do i contact", "danger": false},
+   {"text": "will my embassy evacuate me", "danger": false},
+   {"text": "holiday abroad evacuation and passports", "danger": false},
+   {"text": "the border is closed while we are overseas", "danger": false},
+   {"text": "can my consulate help me leave the country", "danger": false},
+   {"text": "what documents do i need when evacuating abroad", "danger": false},
+   {"text": "how to get home from a disaster in another country", "danger": false},
+   {"text": "stuck abroad after an evacuation announcement", "danger": false}
+  ],
+  "evacuation-by-car": [
+   {"text": "how to evacuate by car", "danger": false},
+   {"text": "driving the family out of the evacuation zone", "danger": false},
+   {"text": "leaving in an electric car where to charge", "danger": false},
+   {"text": "what do i check before driving out under evacuation orders", "danger": false},
+   {"text": "fuel level when leaving the city by car", "danger": false},
+   {"text": "how do we take passengers in an evacuation", "danger": false},
+   {"text": "loading up the car for evacuation", "danger": false},
+   {"text": "evacuation by private vehicle which roads do we follow", "danger": false},
+   {"text": "driving to a shelter what if pumps are closed", "danger": false},
+   {"text": "how do we get out by car with children", "danger": false}
+  ],
+  "evacuation-no-car": [
+   {"text": "evacuation with no car", "danger": false},
+   {"text": "where do i catch an evacuation bus", "danger": false},
+   {"text": "can we leave on foot without a vehicle", "danger": false},
+   {"text": "i need a lift to the shelter", "danger": false},
+   {"text": "they are evacuating us but my ride fell through", "danger": false},
+   {"text": "no transport out of town where is the pickup point", "danger": false},
+   {"text": "how to arrange evacuation transport", "danger": false},
+   {"text": "no one can drive us to the shelter", "danger": false},
+   {"text": "where do people without cars assemble", "danger": false},
+   {"text": "which public transit can take us out of the evacuation zone", "danger": false}
   ],
   "evacuation-plan": [
    {"text": "where would we go if we ever had to leave town", "danger": false},
@@ -789,6 +914,43 @@
    {"text": "who grabs the kids and who the documents, decide now", "danger": false},
    {"text": "which risks does our town have and where do we run", "danger": false},
    {"text": "write down the two roads out of our village", "danger": false}
+  ],
+  "evacuation-route-blocked": [
+   {"text": "the evacuation route is blocked", "danger": false},
+   {"text": "road closed on the way to the shelter", "danger": false},
+   {"text": "they blocked our planned way out", "danger": false},
+   {"text": "water across the road on our evacuation route", "danger": true},
+   {"text": "is it safe to go around an evacuation barrier", "danger": false},
+   {"text": "official evacuation road closed can i take a shortcut", "danger": false},
+   {"text": "evacuation detour how do i find a safe way", "danger": false},
+   {"text": "bridge on the route out of town is closed", "danger": false},
+   {"text": "our evacuation map directs us to a barricade", "danger": false},
+   {"text": "both ways out are blocked and we are in danger", "danger": true}
+  ],
+  "evacuation-shelter": [
+   {"text": "just arrived at the evacuation shelter", "danger": false},
+   {"text": "how to register at the relief center", "danger": false},
+   {"text": "temporary accommodation after evacuating", "danger": false},
+   {"text": "we need somewhere to stay after we fled home", "danger": false},
+   {"text": "who at the shelter can help with special needs", "danger": false},
+   {"text": "can i bring my pet to an evacuation center", "danger": false},
+   {"text": "how to check if a shelter is open", "danger": false},
+   {"text": "what do we do when we reach the reception centre", "danger": false},
+   {"text": "where do i ask for help at the evacuation shelter", "danger": false},
+   {"text": "what should i bring to temporary accommodation", "danger": false}
+  ],
+  "evacuation-with-infant": [
+   {"text": "leaving with a newborn during an evacuation", "danger": false},
+   {"text": "we have to evacuate with a breastfed baby", "danger": false},
+   {"text": "how do we carry infant formula to the shelter", "danger": false},
+   {"text": "which baby supplies do I take when evacuating", "danger": false},
+   {"text": "how do I carry a baby on foot when we have to leave", "danger": false},
+   {"text": "how to use a sling when evacuating with my newborn", "danger": false},
+   {"text": "we must move out and I have pumped breast milk", "danger": false},
+   {"text": "need a safe place for feeding my baby in an evacuation centre", "danger": false},
+   {"text": "how should my baby travel in the car during an evacuation", "danger": false},
+   {"text": "what goes into a diaper bag for evacuation", "danger": false},
+   {"text": "we were told to evacuate immediately with an infant", "danger": true}
   ],
   "extreme-cold": [
    {"text": "it is brutally freezing all week and the heating is weak", "danger": false},
@@ -813,19 +975,42 @@
    {"text": "champagne cork hit me right in the eye", "danger": false},
    {"text": "should i take my contact lens out, it stings like acid", "danger": false}
   ],
-  "fainting": [
-   {"text": "feeling faint", "danger": false},
-   {"text": "i might pass out", "danger": false},
-   {"text": "feel like fainting", "danger": false},
-   {"text": "about to faint", "danger": false},
-   {"text": "brief faint now awake", "danger": false}
+  "family-drill": [
+   {"text": "how can we rehearse our family emergency plan", "danger": false},
+   {"text": "how to run a practice evacuation with children", "danger": false},
+   {"text": "what should we check after a family drill", "danger": false},
+   {"text": "we want to practise without using mobile phones", "danger": false},
+   {"text": "can we test our backup meeting point together", "danger": false},
+   {"text": "how to organise a family safety exercise", "danger": false},
+   {"text": "practice contacting the out of town relative", "danger": false},
+   {"text": "how to include grandma in our evacuation rehearsal", "danger": false},
+   {"text": "how to practice with the route blocked", "danger": false},
+   {"text": "how to test whether everyone understands our plan", "danger": false}
   ],
-  "febrile-seizure": [
-   {"text": "febrile seizure", "danger": false},
-   {"text": "child convulsing with fever", "danger": false},
-   {"text": "baby shaking with high temperature", "danger": false},
-   {"text": "toddler fever and seizure", "danger": false},
-   {"text": "fits with fever", "danger": false}
+  "family-separated": [
+   {"text": "our family got split up during the evacuation", "danger": false},
+   {"text": "we are in different shelters how can we meet", "danger": false},
+   {"text": "the flood separated us where can we regroup", "danger": false},
+   {"text": "how to find each other after leaving home", "danger": false},
+   {"text": "everyone got on a different bus during evacuation", "danger": false},
+   {"text": "we were separated and our meeting point is unsafe", "danger": false},
+   {"text": "can we go back to meet the others after a disaster", "danger": false},
+   {"text": "our family fled in different directions", "danger": false},
+   {"text": "we are safe but the rest of the family is across town", "danger": false},
+   {"text": "my parents and i had to evacuate separately", "danger": false},
+   {"text": "family got separated while fleeing, how to trace them", "danger": false}
+  ],
+  "family-tracing": [
+   {"text": "how can the red cross find my family after war", "danger": false},
+   {"text": "we lost contact across borders while fleeing", "danger": false},
+   {"text": "who helps trace relatives after a natural disaster", "danger": false},
+   {"text": "i lost my family during migration", "danger": false},
+   {"text": "is red crescent family tracing free", "danger": false},
+   {"text": "where can i start a tracing request after a conflict", "danger": false},
+   {"text": "who can help restore family links after displacement", "danger": false},
+   {"text": "what information do i need to trace relatives abroad", "danger": false},
+   {"text": "our missing family member contacted us how do i stop the search", "danger": false},
+   {"text": "my family fled the war and i have heard nothing for weeks", "danger": false}
   ],
   "fell-through-ice": [
    {"text": "my brother went through the ice on the lake", "danger": false},
@@ -836,6 +1021,13 @@
    {"text": "should i walk to him on the ice", "danger": false},
    {"text": "my dog and my wife are in the ice hole", "danger": false},
    {"text": "the ice breaks each time i try to get out", "danger": false}
+  ],
+  "ferry-emergency": [
+   {"text": "ferry evacuation alarm", "danger": false},
+   {"text": "ship is sinking where do we go", "danger": false},
+   {"text": "where is the muster station on a ship", "danger": false},
+   {"text": "life jackets for children on a ferry", "danger": false},
+   {"text": "when to board a lifeboat", "danger": false}
   ],
   "field-toilet": [
    {"text": "how do i go to the toilet when camping", "danger": false},
@@ -860,6 +1052,11 @@
    {"text": "how to hit and then get away", "danger": false}
   ],
   "flash-flood": [
+   {"text": "the stream is rising fast at our camp", "danger": false},
+   {"text": "the underpass filled in minutes", "danger": false},
+   {"text": "flash flood in a canyon", "danger": false},
+   {"text": "a sudden flood after heavy rain", "danger": false},
+   {"text": "water is rushing down our street", "danger": false},
    {"text": "water is rising fast in this canyon", "danger": false},
    {"text": "the underpass is filling in seconds", "danger": false},
    {"text": "flood warning in a dry riverbed", "danger": false},
@@ -1060,6 +1257,11 @@
    {"text": "do i pack clothes and a radio for emergencies", "danger": false}
   ],
   "hail": [
+   {"text": "huge hailstones are falling", "danger": false},
+   {"text": "hail hitting the windscreen", "danger": false},
+   {"text": "what to do in large hail", "danger": false},
+   {"text": "can i shelter from hail under a tree", "danger": false},
+   {"text": "hail broke the window", "danger": false},
    {"text": "large hail is falling", "danger": false},
    {"text": "hailstones smashed a window", "danger": false},
    {"text": "caught on foot in a hailstorm", "danger": false},
@@ -1077,6 +1279,13 @@
    {"text": "outdoor handwashing setup with no plumbing", "danger": false},
    {"text": "how to stop wastewater splashing into clean water", "danger": false},
    {"text": "where to put soap at a camp washstand", "danger": false}
+  ],
+  "hazardous-spill": [
+   {"text": "tanker spilling fuel", "danger": false},
+   {"text": "lorry leaking chemicals", "danger": false},
+   {"text": "petrol all over the road", "danger": false},
+   {"text": "truck has an orange warning plate", "danger": false},
+   {"text": "smell fumes near a crashed tanker", "danger": false}
   ],
   "head-injury": [
    {"text": "he fell off a ladder and hit his head", "danger": false},
@@ -1114,6 +1323,22 @@
    {"text": "my ticker hurts so bad and im scared", "danger": false},
    {"text": "old man at the shop says vice around his ribs", "danger": false}
   ],
+  "heat-and-smoke": [
+   {"text": "can i open windows in heat and smoke", "danger": false},
+   {"text": "too hot inside wildfire smoke outside", "danger": false},
+   {"text": "no air conditioning during heat and smoke", "danger": false},
+   {"text": "smoke and heat in the flat", "danger": false},
+   {"text": "how to cool down when it is smoky", "danger": false}
+  ],
+  "heat-exhaustion": [
+   {"text": "feeling thirsty and weak in the heat", "danger": false},
+   {"text": "resting after heat exhaustion", "danger": false},
+   {"text": "muscle cramps in the hot sun", "danger": false},
+   {"text": "what to drink for heat exhaustion", "danger": false},
+   {"text": "overheated after a run still alert", "danger": false},
+   {"text": "pale, clammy and weak on the building site at noon", "danger": false},
+   {"text": "dizzy, cramps and heavy sweating after working in the heat", "danger": false}
+  ],
   "heater-water": [
    {"text": "can i drink from the hot water tank", "danger": false},
    {"text": "how do i get emergency water out of a heater", "danger": false},
@@ -1129,14 +1354,12 @@
   "heatstroke": [
    {"text": "he stopped sweating, skin is red hot and hes talking nonsense", "danger": false},
    {"text": "she fainted after standing in the sun for hours", "danger": false},
-   {"text": "dizzy, cramps and heavy sweating after working in the heat", "danger": false},
    {"text": "my kid is floppy and very hot after playing outside", "danger": false},
    {"text": "runner collapsed on a scorching day", "danger": false},
    {"text": "too much sun, now i am throwing up with a headache", "danger": false},
    {"text": "grandpa is confused in his boiling attic flat", "danger": false},
    {"text": "after our noon dog walk my friend is wobbly and burning", "danger": false},
    {"text": "how to cool someone down fast who overheated", "danger": false},
-   {"text": "pale, clammy and weak on the building site at noon", "danger": false},
    {"text": "my head is pounding after the beach, i feel about to faint", "danger": false},
    {"text": "he passed out at the festival, skin like fire", "danger": false},
    {"text": "baby is lethargic and sweaty after being in the hot car", "danger": false},
@@ -1180,6 +1403,13 @@
    {"text": "crackling from the attic and a burning smell, smoke everywhere", "danger": false},
    {"text": "my neighbour says flames are coming from my window", "danger": false},
    {"text": "chimney roaring and sparks out the top", "danger": false}
+  ],
+  "hot-car": [
+   {"text": "baby locked in hot car", "danger": false},
+   {"text": "child alone in a parked car", "danger": false},
+   {"text": "kid overheating in vehicle", "danger": false},
+   {"text": "toddler trapped in the sun in a van", "danger": false},
+   {"text": "child not moving in a hot car", "danger": false}
   ],
   "hot-weather": [
    {"text": "heatwave all week and no air conditioning", "danger": false},
@@ -1234,6 +1464,20 @@
    {"text": "old neighbour has no heating and talks slowly, cold to touch", "danger": false},
    {"text": "after a night outdoors he hardly wakes and his body is cold", "danger": false}
   ],
+  "ice-storm": [
+   {"text": "rain is freezing on the trees", "danger": false},
+   {"text": "ice storm warning", "danger": false},
+   {"text": "freezing rain on power lines", "danger": false},
+   {"text": "branches are breaking under ice", "danger": false},
+   {"text": "what if it rains and freezes", "danger": false}
+  ],
+  "industrial-incident": [
+   {"text": "factory siren went off", "danger": false},
+   {"text": "industrial site accident near school", "danger": false},
+   {"text": "plant emergency shelter or leave", "danger": false},
+   {"text": "refinery accident next door", "danger": false},
+   {"text": "evacuation order near factory", "danger": false}
+  ],
   "infant-feeding": [
    {"text": "no clean water to mix the baby milk", "danger": false},
    {"text": "the tap is unsafe and my formula baby is hungry", "danger": false},
@@ -1246,20 +1490,6 @@
    {"text": "how long does a mixed bottle keep without a fridge", "danger": false},
    {"text": "in a shelter, how do i feed my six week old", "danger": false},
    {"text": "can i give honey to my baby", "danger": false}
-  ],
-  "insect-sting": [
-   {"text": "insect sting", "danger": false},
-   {"text": "bee stung me", "danger": false},
-   {"text": "wasp sting", "danger": false},
-   {"text": "remove stinger", "danger": false},
-   {"text": "swollen mosquito bite", "danger": false}
-  ],
-  "internal-bleeding": [
-   {"text": "internal bleeding", "danger": false},
-   {"text": "blood inside after accident", "danger": false},
-   {"text": "shock after a blow", "danger": false},
-   {"text": "belly swelling after crash", "danger": false},
-   {"text": "pale after stomach injury", "danger": false}
   ],
   "intimate-image-threats": [
    {"text": "someone threatens to send my nudes to everyone", "danger": false},
@@ -1280,13 +1510,6 @@
    {"text": "i came home and the lock is broken", "danger": false},
    {"text": "where do i hide if thieves get in", "danger": false},
    {"text": "there is a man in the garden trying the windows", "danger": false}
-  ],
-  "ketoacidosis": [
-   {"text": "ketoacidosis", "danger": false},
-   {"text": "diabetic fruity breath", "danger": false},
-   {"text": "ketones and vomiting", "danger": false},
-   {"text": "high sugar deep breathing", "danger": false},
-   {"text": "diabetic ketoacidosis signs", "danger": false}
   ],
   "kidnap-prevention": [
    {"text": "how to teach my son not to go anywhere with strangers", "danger": false},
@@ -1315,6 +1538,22 @@
    {"text": "where to run when the slope slides", "danger": false},
    {"text": "trees on the hill started leaning after the rain", "danger": false}
   ],
+  "leave-now": [
+   {"text": "we must leave home immediately", "danger": true},
+   {"text": "no time to pack have to run now", "danger": true},
+   {"text": "must get out of the building at once", "danger": true},
+   {"text": "everyone has to leave right now", "danger": true},
+   {"text": "we have seconds to get out what first", "danger": true},
+   {"text": "need to get everyone out quickly", "danger": true},
+   {"text": "urgent exit no time to collect anything", "danger": true},
+   {"text": "should i go back for my belongings", "danger": true},
+   {"text": "we got out but someone is still inside", "danger": true},
+   {"text": "told to get out instantly what do i take", "danger": true},
+   {"text": "police are knocking and telling us to get out now", "danger": true},
+   {"text": "we have ten minutes to leave the house what do we grab", "danger": true},
+   {"text": "they are clearing the whole district right now", "danger": true},
+   {"text": "do i leave the cat behind, we must go immediately", "danger": true}
+  ],
   "light-and-heat-without-power": [
    {"text": "is it safe to sleep with candles burning", "danger": false},
    {"text": "using a kerosene lamp during the blackout", "danger": false},
@@ -1338,10 +1577,26 @@
   ],
   "lightning-strike": [
    {"text": "someone was struck by lightning", "danger": false},
+   {"text": "a bolt hit my friend", "danger": false},
+   {"text": "lightning hit a person in the field", "danger": false},
+   {"text": "he collapsed after a lightning strike", "danger": false},
+   {"text": "can i touch someone hit by lightning", "danger": false},
    {"text": "lightning hit my friend", "danger": false},
    {"text": "can i touch a lightning victim", "danger": false},
    {"text": "a person collapsed after a lightning strike", "danger": false},
    {"text": "first aid for someone hit by lightning", "danger": false}
+  ],
+  "lost-child": [
+   {"text": "i lost my parents in the mall", "danger": false},
+   {"text": "im a kid and i cant find my mum", "danger": false},
+   {"text": "where should i wait if i lost my dad", "danger": false},
+   {"text": "i got separated from grandma in the crowd", "danger": false},
+   {"text": "i am lost who can i ask to call my parents", "danger": false},
+   {"text": "i lost my class on a school trip", "danger": false},
+   {"text": "i am a kid alone in the station where is mum", "danger": false},
+   {"text": "i looked around and my parents are gone", "danger": false},
+   {"text": "someone says they will take me to my parents but i am lost", "danger": false},
+   {"text": "i lost my mum and dont know her number", "danger": false}
   ],
   "lost-outdoors": [
    {"text": "we lost the trail and dont know where we are", "danger": false},
@@ -1370,13 +1625,6 @@
    {"text": "the man with a diabetes bracelet is slumped and dazed", "danger": false},
    {"text": "what sweet food or drink helps a hypo", "danger": false}
   ],
-  "maternal-emergency": [
-   {"text": "pregnancy warning signs", "danger": false},
-   {"text": "bleeding after childbirth", "danger": false},
-   {"text": "pregnant vision changes", "danger": false},
-   {"text": "baby stopped moving in womb", "danger": false},
-   {"text": "bad headache after delivery", "danger": false}
-  ],
   "medical-devices-without-power": [
    {"text": "my oxygen machine stopped in the blackout", "danger": true},
    {"text": "insulin in the fridge and no electricity", "danger": false},
@@ -1402,13 +1650,6 @@
    {"text": "kids should know which corner to go to", "danger": false},
    {"text": "how will we find each other if phones die someday", "danger": false}
   ],
-  "meningitis": [
-   {"text": "meningitis", "danger": false},
-   {"text": "fever stiff neck", "danger": false},
-   {"text": "headache and light hurts", "danger": false},
-   {"text": "purple rash neck pain", "danger": false},
-   {"text": "meningitis symptoms baby", "danger": false}
-  ],
   "menstrual-hygiene": [
    {"text": "how to manage my period with no running water", "danger": false},
    {"text": "ran out of pads at the shelter", "danger": false},
@@ -1431,12 +1672,24 @@
    {"text": "how long to air the room after mercury", "danger": false},
    {"text": "my kid touched the silver drops", "danger": false}
   ],
-  "minor-wound": [
-   {"text": "small cut", "danger": false},
-   {"text": "scraped my knee", "danger": false},
-   {"text": "clean a graze", "danger": false},
-   {"text": "small scratch on arm", "danger": false},
-   {"text": "shallow cut dressing", "danger": false}
+  "metro-emergency": [
+   {"text": "subway stopped in tunnel", "danger": false},
+   {"text": "smoke in metro carriage", "danger": false},
+   {"text": "underground train on fire", "danger": false},
+   {"text": "should i force subway doors", "danger": false},
+   {"text": "how to alert the metro driver", "danger": false}
+  ],
+  "missed-check-in": [
+   {"text": "my brother missed our check in time", "danger": false},
+   {"text": "we agreed to call at noon and nobody called", "danger": false},
+   {"text": "he did not text at the agreed time", "danger": false},
+   {"text": "how long should i wait after a missed check in", "danger": false},
+   {"text": "who do i try next if my family misses a call", "danger": false},
+   {"text": "my sister never sent the promised update", "danger": false},
+   {"text": "we missed our scheduled family call after a blackout", "danger": false},
+   {"text": "how do i close a missed contact alert when they call back", "danger": false},
+   {"text": "my dad missed our check in and needs urgent help", "danger": true},
+   {"text": "my friend stopped responding after saying she was in danger", "danger": true}
   ],
   "missing-child": [
    {"text": "i cant find my daughter in the shop", "danger": false},
@@ -1446,19 +1699,42 @@
    {"text": "how long do i wait before i report a missing child", "danger": false},
    {"text": "my teenager ran away and doesnt answer", "danger": false},
    {"text": "child lost in a crowd what do i do", "danger": false},
-   {"text": "we searched the whole playground and she isnt there", "danger": false}
+   {"text": "we searched the whole playground and she isnt there", "danger": false},
+   {"text": "where is my daughter, school is empty", "danger": true},
+   {"text": "our teenager is not answering and the town is flooded", "danger": true}
   ],
   "missing-relative": [
-   {"text": "my son didnt come home after the disaster", "danger": false},
-   {"text": "nobody has seen my mum since the earthquake", "danger": false},
-   {"text": "where is my daughter, school is empty", "danger": false},
-   {"text": "grandpa with dementia wandered off and is gone", "danger": false},
-   {"text": "my husband went to work before the blast and no word", "danger": false},
+   {"text": "my son didnt come home after the disaster", "danger": true},
+   {"text": "nobody has seen my mum since the earthquake", "danger": true},
+   {"text": "my husband went to work before the blast and no word", "danger": true},
    {"text": "how to report a person who has vanished", "danger": false},
-   {"text": "our teenager is not answering and the town is flooded", "danger": false},
-   {"text": "family got separated while fleeing, how to trace them", "danger": false},
-   {"text": "should i go search the ruins for my brother myself", "danger": false},
+   {"text": "should i go search the ruins for my brother myself", "danger": true},
    {"text": "havent heard from my sister for two days after the storm", "danger": false}
+  ],
+  "missing-vulnerable-adult": [
+   {"text": "my father with dementia has wandered off", "danger": false},
+   {"text": "grandma has alzheimers and is missing", "danger": false},
+   {"text": "an adult who cannot care for himself disappeared", "danger": false},
+   {"text": "my confused husband left the house and cannot find his way", "danger": false},
+   {"text": "where to look if an older person with dementia goes missing", "danger": false},
+   {"text": "my mum is lost and cannot say her address", "danger": false},
+   {"text": "an adult with a learning disability is missing", "danger": false},
+   {"text": "grandpa walked away from his carer and is lost", "danger": false},
+   {"text": "a missing relative needs essential medicines", "danger": false},
+   {"text": "what should i tell police about a missing disoriented person", "danger": false},
+   {"text": "grandpa with dementia wandered off and is gone", "danger": true}
+  ],
+  "no-communication": [
+   {"text": "no cell service or internet anywhere here", "danger": false},
+   {"text": "all phones say no signal after the storm", "danger": false},
+   {"text": "the mobile towers are down and there is no wifi", "danger": false},
+   {"text": "how do we meet when all communications are out", "danger": false},
+   {"text": "can a text get through with no mobile signal", "danger": false},
+   {"text": "how can we get official news with no network", "danger": false},
+   {"text": "no one has a working phone line in town", "danger": false},
+   {"text": "my phone is charged but there is no service at all", "danger": false},
+   {"text": "no signal how do i get help for an emergency", "danger": true},
+   {"text": "there is no network and i need rescuers", "danger": true}
   ],
   "no-running-water": [
    {"text": "nothing comes out of the tap", "danger": false},
@@ -1482,6 +1758,13 @@
    {"text": "tissue in the nostril, is that right", "danger": false},
    {"text": "nose started to bleed after i blew it", "danger": false}
   ],
+  "nuclear-blast": [
+   {"text": "huge flash and a mushroom cloud", "danger": false},
+   {"text": "nuclear bomb just exploded", "danger": false},
+   {"text": "where to hide from a nuclear blast", "danger": false},
+   {"text": "shock wave is coming", "danger": false},
+   {"text": "nuclear detonation while driving", "danger": false}
+  ],
   "older-fall": [
    {"text": "grandma is on the floor and cant get up", "danger": false},
    {"text": "i slipped in the bathroom and im old, nobody is here", "danger": false},
@@ -1493,20 +1776,6 @@
    {"text": "my frail husband slid out of bed and is stuck", "danger": false},
    {"text": "she keeps falling lately but no injuries", "danger": false},
    {"text": "old man next door went down and asks for help up", "danger": false}
-  ],
-  "open-chest": [
-   {"text": "open chest wound", "danger": false},
-   {"text": "air coming through chest", "danger": false},
-   {"text": "hole in chest", "danger": false},
-   {"text": "chest wound bubbles", "danger": false},
-   {"text": "stabbed through chest", "danger": false}
-  ],
-  "opioid-overdose": [
-   {"text": "opioid overdose", "danger": false},
-   {"text": "heroin overdose", "danger": false},
-   {"text": "fentanyl slow breathing", "danger": false},
-   {"text": "how to use naloxone", "danger": false},
-   {"text": "pinpoint pupils opioids", "danger": false}
   ],
   "overloaded-networks": [
    {"text": "calls keep failing after the disaster, how to tell family im ok", "danger": false},
@@ -1530,6 +1799,13 @@
    {"text": "what can i throw to a person in the river", "danger": false},
    {"text": "a swimmer is shouting for help far out", "danger": false}
   ],
+  "person-on-tracks": [
+   {"text": "man fell off the platform", "danger": false},
+   {"text": "someone on subway tracks", "danger": false},
+   {"text": "i fell onto the rails", "danger": false},
+   {"text": "where is the platform emergency stop", "danger": false},
+   {"text": "woman on tracks train approaching", "danger": false}
+  ],
   "pets": [
    {"text": "how to get my cat ready for an emergency", "danger": false},
    {"text": "who will feed the dog if i cant get home", "danger": false},
@@ -1551,6 +1827,18 @@
    {"text": "how to use safety check on iphone", "danger": false},
    {"text": "she repeats things i only said on the phone", "danger": false},
    {"text": "should i delete the spy app or keep it as evidence", "danger": false}
+  ],
+  "phone-unavailable": [
+   {"text": "i lost my phone while evacuating", "danger": false},
+   {"text": "how do i get in touch if my phone is dead", "danger": false},
+   {"text": "my battery went flat and i am away from home", "danger": false},
+   {"text": "i forgot my mobile and need to contact my family", "danger": false},
+   {"text": "can i borrow a phone to contact family", "danger": false},
+   {"text": "my phone broke and i dont know any numbers", "danger": false},
+   {"text": "my mobile was stolen on the way to the shelter", "danger": false},
+   {"text": "how do i check in without my own phone", "danger": false},
+   {"text": "my only phone has no battery left", "danger": false},
+   {"text": "phone is dead and i need emergency help", "danger": true}
   ],
   "poisoning": [
    {"text": "my toddler drank cleaning liquid", "danger": false},
@@ -1604,11 +1892,25 @@
    {"text": "there was an accident at the nuclear plant", "danger": false},
    {"text": "radiation alarm, do i stay inside", "danger": false},
    {"text": "is it time for the iodine pills after the nuclear plant accident", "danger": false},
-   {"text": "how do i wash off radioactive dust", "danger": false},
    {"text": "explosion at the reactor and the wind blows our way", "danger": false},
    {"text": "do i close the windows in a nuclear accident", "danger": false},
-   {"text": "can i drink tap water after a radiation leak", "danger": false},
-   {"text": "i was outside when the radioactive cloud passed", "danger": false}
+   {"text": "can i drink tap water after a radiation leak", "danger": false}
+  ],
+  "radioactive-dust": [
+   {"text": "radioactive particles on coat", "danger": false},
+   {"text": "decontaminate hair after fallout", "danger": false},
+   {"text": "my dog was outside during radiation alert", "danger": false},
+   {"text": "radioactive dirt without shower", "danger": false},
+   {"text": "remove fallout from skin", "danger": false},
+   {"text": "i was outside when the radioactive cloud passed", "danger": false},
+   {"text": "how do i wash off radioactive dust", "danger": false}
+  ],
+  "rail-crossing": [
+   {"text": "car stuck at railroad crossing", "danger": false},
+   {"text": "my van stalled on the tracks", "danger": false},
+   {"text": "train coming car on crossing", "danger": false},
+   {"text": "barriers closed around my car", "danger": false},
+   {"text": "who do i call at a level crossing", "danger": false}
   ],
   "ransom-demand": [
    {"text": "they called and said they have my son and want money", "danger": false},
@@ -1638,6 +1940,18 @@
    {"text": "after the fit he breathes but is still not with us", "danger": false},
    {"text": "kid collapsed, breathing steadily, eyes closed, no reply", "danger": false}
   ],
+  "return-home": [
+   {"text": "when can i return home after evacuation", "danger": false},
+   {"text": "checking my house before i go back in", "danger": false},
+   {"text": "is it safe to return after a disaster", "danger": false},
+   {"text": "the evacuation order was lifted what now", "danger": false},
+   {"text": "can we go home to get belongings after evacuation", "danger": false},
+   {"text": "what to look for before reentering a damaged building", "danger": false},
+   {"text": "we are returning home after the all clear", "danger": false},
+   {"text": "back from evacuation what do we check outside", "danger": false},
+   {"text": "our street reopened can i go back inside", "danger": false},
+   {"text": "is it safe to enter the apartment after evacuation", "danger": false}
+  ],
   "rip-current": [
    {"text": "the sea is pulling me out and i cant get back", "danger": false},
    {"text": "i swim to the beach but i dont get closer", "danger": false},
@@ -1658,15 +1972,28 @@
    {"text": "best time of day to ford a mountain river", "danger": false},
    {"text": "cross together or one by one", "danger": false}
   ],
+  "road-breakdown": [
+   {"text": "car broke down on the motorway", "danger": false},
+   {"text": "engine stalled in a live lane", "danger": false},
+   {"text": "should i wait behind the barrier", "danger": false},
+   {"text": "flat tyre on a fast road", "danger": false},
+   {"text": "stopped on the shoulder at night", "danger": false},
+   {"text": "where do i put the warning triangle after a crash", "danger": false}
+  ],
   "road-crash": [
    {"text": "two cars collided in front of me", "danger": false},
-   {"text": "we had a car accident and my mom cant move", "danger": false},
    {"text": "motorcyclist is lying on the road", "danger": false},
    {"text": "should i pull the driver out of the wreck", "danger": false},
    {"text": "a truck hit a pedestrian", "danger": false},
    {"text": "car is upside down and people are inside", "danger": false},
-   {"text": "where do i put the warning triangle after a crash", "danger": false},
    {"text": "can i take the helmet off the biker", "danger": false}
+  ],
+  "road-tunnel": [
+   {"text": "car burning in road tunnel", "danger": false},
+   {"text": "smoke ahead in tunnel", "danger": false},
+   {"text": "engine stopped in the tunnel", "danger": false},
+   {"text": "how to leave a road tunnel", "danger": false},
+   {"text": "traffic jam underground in tunnel", "danger": false}
   ],
   "robbery": [
    {"text": "someone wants my wallet and phone", "danger": false},
@@ -1684,6 +2011,25 @@
    {"text": "stones raining on the path", "danger": false},
    {"text": "rockfall above the trail", "danger": false},
    {"text": "where to hide from falling rocks", "danger": false}
+  ],
+  "rubble-witness": [
+   {"text": "hear tapping under the rubble", "danger": false},
+   {"text": "neighbour buried under debris", "danger": false},
+   {"text": "can i enter the collapsed house", "danger": false},
+   {"text": "voices from under a collapsed building", "danger": false},
+   {"text": "people trapped under concrete", "danger": false}
+  ],
+  "safe-location-sharing": [
+   {"text": "how to say i am ok without revealing my address", "danger": false},
+   {"text": "should i put my shelter location online", "danger": false},
+   {"text": "can i send my location privately after evacuating", "danger": false},
+   {"text": "who should i tell where we went", "danger": false},
+   {"text": "someone may read my messages how can i check in safely", "danger": false},
+   {"text": "is it safe to leave a note with the new address", "danger": false},
+   {"text": "i do not want my ex to find out where i am staying", "danger": false},
+   {"text": "can i tell my family i am safe without coordinates", "danger": false},
+   {"text": "how do i stop friends posting where i went", "danger": false},
+   {"text": "i need help but someone dangerous watches my location", "danger": true}
   ],
   "safer-meeting": [
    {"text": "first date with someone from an app", "danger": false},
@@ -1706,6 +2052,18 @@
    {"text": "drops of bleach per litre of drinking water", "danger": false},
    {"text": "treating well water we are not sure about", "danger": false},
    {"text": "making pond water fit to drink", "danger": false}
+  ],
+  "school-reunification": [
+   {"text": "can i collect my child after the school evacuation", "danger": false},
+   {"text": "the preschool moved the kids where do i go", "danger": false},
+   {"text": "who can pick up my son if i cannot get to school", "danger": false},
+   {"text": "what to take to the school reunification site", "danger": false},
+   {"text": "the school is locked down should i go there", "danger": false},
+   {"text": "where do i wait for my daughter after the school alarm", "danger": false},
+   {"text": "can grandma collect the children from day care in an emergency", "danger": false},
+   {"text": "what if i have no id at the school pickup point", "danger": false},
+   {"text": "the school sent a message to meet at a different building", "danger": false},
+   {"text": "how do i sign out a child after a school emergency", "danger": false}
   ],
   "seizure": [
    {"text": "my brother is shaking violently on the floor", "danger": false},
@@ -1735,13 +2093,6 @@
    {"text": "when does defence become a crime", "danger": false},
    {"text": "do i have to run away first by law", "danger": false}
   ],
-  "sepsis": [
-   {"text": "sepsis", "danger": false},
-   {"text": "blood poisoning infection", "danger": false},
-   {"text": "infection and confusion", "danger": false},
-   {"text": "very sick after infection", "danger": false},
-   {"text": "septic shock symptoms", "danger": false}
-  ],
   "septic-failure": [
    {"text": "my septic tank stopped working", "danger": false},
    {"text": "can i pump a septic tank during flooding", "danger": false},
@@ -1760,6 +2111,7 @@
    {"text": "how to tie a tourniquet", "danger": false},
    {"text": "glass sliced her wrist and there is blood everywhere", "danger": false},
    {"text": "deep stab wound in the thigh", "danger": false},
+   {"text": "bleeding heavily from an arm or leg", "danger": true},
    {"text": "the cloth is soaked through and still coming", "danger": false},
    {"text": "chainsaw slipped into his arm", "danger": false},
    {"text": "knife went in his belly and its pouring", "danger": false},
@@ -1827,14 +2179,12 @@
    {"text": "electric windows stopped and the car is sinking", "danger": false},
    {"text": "seatbelt on, water up to the seats, what first", "danger": false},
    {"text": "my car is sinking with the windows closed", "danger": false},
-   {"text": "the vehicle fell into a lake", "danger": false}
-  ],
-  "smoke-inhalation": [
-   {"text": "smoke inhalation", "danger": false},
-   {"text": "inhaled smoke in fire", "danger": false},
-   {"text": "cough after smoke", "danger": false},
-   {"text": "soot in mouth after fire", "danger": false},
-   {"text": "smoke in lungs", "danger": false}
+   {"text": "the vehicle fell into a lake", "danger": false},
+   {"text": "my car fell into the river", "danger": false},
+   {"text": "we are sinking in a lake", "danger": false},
+   {"text": "child strapped in a sinking car", "danger": false},
+   {"text": "how to escape through a car window underwater", "danger": false},
+   {"text": "car went off a bridge into water", "danger": false}
   ],
   "snake-bite": [
    {"text": "a snake bit me on the ankle", "danger": false},
@@ -1846,6 +2196,13 @@
    {"text": "should i tie the leg above the bite", "danger": false},
    {"text": "child was bitten by a snake on a hike", "danger": false}
   ],
+  "snow-squall": [
+   {"text": "i suddenly cannot see the road in blowing snow", "danger": false},
+   {"text": "snow squall warning on the highway", "danger": false},
+   {"text": "visibility dropped to zero in snow", "danger": false},
+   {"text": "a wall of snow on the road", "danger": false},
+   {"text": "whiteout while driving", "danger": false}
+  ],
   "spiked-drink": [
    {"text": "i think someone put something in my drink", "danger": false},
    {"text": "i had one beer and i feel totally drunk", "danger": false},
@@ -1856,21 +2213,12 @@
    {"text": "can a test show what was in my drink", "danger": false},
    {"text": "how to protect my glass at a party", "danger": false}
   ],
-  "spine-injury": [
-   {"text": "spinal injury", "danger": false},
-   {"text": "neck injured diving", "danger": false},
-   {"text": "damaged spine after fall", "danger": false},
-   {"text": "hurt back in crash", "danger": false},
-   {"text": "legs numb after diving", "danger": false}
-  ],
-  "sprain": [
-   {"text": "sprain dislocation", "danger": false},
-   {"text": "twisted ankle", "danger": false},
-   {"text": "shoulder out of place", "danger": false},
-   {"text": "wrist sprain", "danger": false},
-   {"text": "swollen joint after sport", "danger": false}
-  ],
   "storm-surge": [
+   {"text": "storm surge warning at the coast", "danger": false},
+   {"text": "the sea is flooding our street", "danger": false},
+   {"text": "hurricane pushing water towards us", "danger": false},
+   {"text": "coastal flooding from a storm", "danger": false},
+   {"text": "sea level rising rapidly in the storm", "danger": false},
    {"text": "sea is flooding the street in the storm", "danger": false},
    {"text": "coastal flood during a hurricane", "danger": false},
    {"text": "storm surge warning near shore", "danger": false},
@@ -1936,19 +2284,19 @@
    {"text": "stranger seems disoriented and doesnt know how he got here", "danger": false},
    {"text": "grandpa has diarrhoea for two days and seems muddled", "danger": false}
   ],
-  "suicide-risk": [
-   {"text": "suicide risk", "danger": false},
-   {"text": "friend has suicide plan", "danger": false},
-   {"text": "worried about suicidal friend", "danger": false},
-   {"text": "how to stay with suicidal person", "danger": false},
-   {"text": "immediate risk of self harm", "danger": false}
+  "suspicious-item": [
+   {"text": "abandoned backpack at the station", "danger": false},
+   {"text": "suspicious box on a bus", "danger": false},
+   {"text": "strange package with wires in lobby", "danger": false},
+   {"text": "who to tell about unattended luggage", "danger": false},
+   {"text": "suspicious bag in the metro", "danger": false}
   ],
-  "swallowed-battery-magnet": [
-   {"text": "swallowed battery or magnet", "danger": false},
-   {"text": "swallowed button battery", "danger": false},
-   {"text": "kid ate two magnets", "danger": false},
-   {"text": "coin battery missing in toy", "danger": false},
-   {"text": "child swallowed a magnet", "danger": false}
+  "swept-away": [
+   {"text": "the flood swept me away", "danger": false},
+   {"text": "someone is being carried downstream by floodwater", "danger": false},
+   {"text": "how do i float in a flood", "danger": false},
+   {"text": "a person is drifting in the flooded street", "danger": false},
+   {"text": "can i help from the bank in a flood", "danger": false}
   ],
   "tap-water-notice": [
    {"text": "the city says boil your water", "danger": false},
@@ -1984,19 +2332,23 @@
    {"text": "keeping the makeshift potty hygienic", "danger": false},
    {"text": "can we use the toilet when the city drains are broken", "danger": false}
   ],
-  "tooth-injury": [
-   {"text": "knocked out tooth", "danger": false},
-   {"text": "lost a permanent tooth", "danger": false},
-   {"text": "broken tooth fragment", "danger": false},
-   {"text": "tooth came out in accident", "danger": false},
-   {"text": "store tooth in milk", "danger": false}
-  ],
   "tornado": [
    {"text": "a tornado is coming", "danger": false},
+   {"text": "i see a funnel cloud near our school", "danger": false},
+   {"text": "where can i hide from a twister", "danger": false},
+   {"text": "tornado warning in my car", "danger": false},
+   {"text": "a tornado is heading for our house", "danger": false},
    {"text": "a funnel cloud is approaching our house", "danger": false},
    {"text": "where to hide from a twister", "danger": false},
    {"text": "tornado warning in a mobile home", "danger": false},
    {"text": "driving when a tornado approaches", "danger": false}
+  ],
+  "train-emergency": [
+   {"text": "train went off the rails", "danger": false},
+   {"text": "smoke inside a railway carriage", "danger": false},
+   {"text": "fire on a passenger train", "danger": false},
+   {"text": "can i climb off a stopped train", "danger": false},
+   {"text": "our train crashed", "danger": false}
   ],
   "trapped-by-fire": [
    {"text": "the stairwell is full of smoke and we cant get out", "danger": false},
@@ -2066,13 +2418,6 @@
    {"text": "can i move the shell away from the path", "danger": false},
    {"text": "a drone fell in our yard and didnt explode", "danger": false}
   ],
-  "unresponsive": [
-   {"text": "not responding", "danger": false},
-   {"text": "collapsed no response", "danger": false},
-   {"text": "cannot wake him up", "danger": false},
-   {"text": "not answering to voice", "danger": false},
-   {"text": "he is down and unresponsive", "danger": false}
-  ],
   "unsafe-cans": [
    {"text": "the lid of the jar is bulging", "danger": false},
    {"text": "the tin hissed and squirted when i opened it", "danger": false},
@@ -2083,6 +2428,13 @@
    {"text": "mould on top of the jam and tomato jars", "danger": false},
    {"text": "droopy eyelids and dry mouth after jarred vegetables", "danger": true},
    {"text": "how to make home bottled food safe before eating", "danger": false}
+  ],
+  "vehicle-fire": [
+   {"text": "smoke under the hood", "danger": false},
+   {"text": "car engine on fire", "danger": false},
+   {"text": "fire in the boot of a car", "danger": false},
+   {"text": "should i open a smoking bonnet", "danger": false},
+   {"text": "flames coming from our van", "danger": false}
   ],
   "violence-at-home-now": [
    {"text": "my husband is hitting me", "danger": false},
@@ -2204,6 +2556,13 @@
    {"text": "how to separate drinking and utility water", "danger": false},
    {"text": "what can i use untreated water for", "danger": false}
   ],
+  "weather-prepare": [
+   {"text": "what to pack before a storm", "danger": false},
+   {"text": "how to prepare for bad weather", "danger": false},
+   {"text": "what to check before a winter trip", "danger": false},
+   {"text": "family plan for severe weather", "danger": false},
+   {"text": "a storm is forecast what should i do", "danger": false}
+  ],
   "wildfire-near-home": [
    {"text": "forest fire is close to our village", "danger": false},
    {"text": "i see flames on the hill behind the house", "danger": false},
@@ -2242,16 +2601,177 @@
    {"text": "can i leave the stove burning at night", "danger": false},
    {"text": "where do i put the hot ashes", "danger": false},
    {"text": "first fire of the winter in the old stove", "danger": false}
+  ],
+  "abdominal-pain": [
+   {"text": "severe abdominal pain", "danger": false},
+   {"text": "sudden belly pain", "danger": false},
+   {"text": "stomach hurts badly", "danger": false},
+   {"text": "intense pain in abdomen", "danger": false},
+   {"text": "stomach hurts to touch", "danger": false}
+  ],
+  "amputation": [
+   {"text": "amputation", "danger": false},
+   {"text": "finger cut off", "danger": false},
+   {"text": "hand torn off", "danger": false},
+   {"text": "how to save severed finger", "danger": false},
+   {"text": "lost a toe in accident", "danger": false}
+  ],
+  "chemical-burn": [
+   {"text": "chemical burn", "danger": false},
+   {"text": "acid on skin", "danger": false},
+   {"text": "alkali on hand", "danger": false},
+   {"text": "chemical powder burn", "danger": false},
+   {"text": "drain cleaner on arm", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "crush injury", "danger": false},
+   {"text": "leg crushed by car", "danger": false},
+   {"text": "arm trapped under weight", "danger": false},
+   {"text": "person pinned by concrete", "danger": false},
+   {"text": "crushed under machine", "danger": false}
+  ],
+  "difficulty-breathing": [
+   {"text": "shortness of breath", "danger": false},
+   {"text": "struggling to breathe", "danger": false},
+   {"text": "severe breathlessness", "danger": false},
+   {"text": "hard to draw breath", "danger": false},
+   {"text": "too breathless to speak", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "object stuck in wound", "danger": false},
+   {"text": "glass stuck in cut", "danger": false},
+   {"text": "knife still in leg", "danger": false},
+   {"text": "metal lodged in arm", "danger": false},
+   {"text": "do i pull out the shard", "danger": false}
+  ],
+  "fainting": [
+   {"text": "feeling faint", "danger": false},
+   {"text": "i might pass out", "danger": false},
+   {"text": "feel like fainting", "danger": false},
+   {"text": "about to faint", "danger": false},
+   {"text": "brief faint now awake", "danger": false}
+  ],
+  "febrile-seizure": [
+   {"text": "febrile seizure", "danger": false},
+   {"text": "child convulsing with fever", "danger": false},
+   {"text": "baby shaking with high temperature", "danger": false},
+   {"text": "toddler fever and seizure", "danger": false},
+   {"text": "fits with fever", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "insect sting", "danger": false},
+   {"text": "bee stung me", "danger": false},
+   {"text": "wasp sting", "danger": false},
+   {"text": "remove stinger", "danger": false},
+   {"text": "swollen mosquito bite", "danger": false}
+  ],
+  "internal-bleeding": [
+   {"text": "internal bleeding", "danger": false},
+   {"text": "blood inside after accident", "danger": false},
+   {"text": "shock after a blow", "danger": false},
+   {"text": "belly swelling after crash", "danger": false},
+   {"text": "pale after stomach injury", "danger": false}
+  ],
+  "ketoacidosis": [
+   {"text": "ketoacidosis", "danger": false},
+   {"text": "diabetic fruity breath", "danger": false},
+   {"text": "ketones and vomiting", "danger": false},
+   {"text": "high sugar deep breathing", "danger": false},
+   {"text": "diabetic ketoacidosis signs", "danger": false}
+  ],
+  "maternal-emergency": [
+   {"text": "pregnancy warning signs", "danger": false},
+   {"text": "bleeding after childbirth", "danger": false},
+   {"text": "pregnant vision changes", "danger": false},
+   {"text": "baby stopped moving in womb", "danger": false},
+   {"text": "bad headache after delivery", "danger": false}
+  ],
+  "meningitis": [
+   {"text": "meningitis", "danger": false},
+   {"text": "fever stiff neck", "danger": false},
+   {"text": "headache and light hurts", "danger": false},
+   {"text": "purple rash neck pain", "danger": false},
+   {"text": "meningitis symptoms baby", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "small cut", "danger": false},
+   {"text": "scraped my knee", "danger": false},
+   {"text": "clean a graze", "danger": false},
+   {"text": "small scratch on arm", "danger": false},
+   {"text": "shallow cut dressing", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "open chest wound", "danger": false},
+   {"text": "air coming through chest", "danger": false},
+   {"text": "hole in chest", "danger": false},
+   {"text": "chest wound bubbles", "danger": false},
+   {"text": "stabbed through chest", "danger": false}
+  ],
+  "opioid-overdose": [
+   {"text": "opioid overdose", "danger": false},
+   {"text": "heroin overdose", "danger": false},
+   {"text": "fentanyl slow breathing", "danger": false},
+   {"text": "how to use naloxone", "danger": false},
+   {"text": "pinpoint pupils opioids", "danger": false}
+  ],
+  "sepsis": [
+   {"text": "sepsis", "danger": false},
+   {"text": "blood poisoning infection", "danger": false},
+   {"text": "infection and confusion", "danger": false},
+   {"text": "very sick after infection", "danger": false},
+   {"text": "septic shock symptoms", "danger": false}
+  ],
+  "smoke-inhalation": [
+   {"text": "smoke inhalation", "danger": false},
+   {"text": "inhaled smoke in fire", "danger": false},
+   {"text": "cough after smoke", "danger": false},
+   {"text": "soot in mouth after fire", "danger": false},
+   {"text": "smoke in lungs", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "spinal injury", "danger": false},
+   {"text": "neck injured diving", "danger": false},
+   {"text": "damaged spine after fall", "danger": false},
+   {"text": "hurt back in crash", "danger": false},
+   {"text": "legs numb after diving", "danger": false}
+  ],
+  "sprain": [
+   {"text": "sprain dislocation", "danger": false},
+   {"text": "twisted ankle", "danger": false},
+   {"text": "shoulder out of place", "danger": false},
+   {"text": "wrist sprain", "danger": false},
+   {"text": "swollen joint after sport", "danger": false}
+  ],
+  "suicide-risk": [
+   {"text": "suicide risk", "danger": false},
+   {"text": "friend has suicide plan", "danger": false},
+   {"text": "worried about suicidal friend", "danger": false},
+   {"text": "how to stay with suicidal person", "danger": false},
+   {"text": "immediate risk of self harm", "danger": false}
+  ],
+  "swallowed-battery-magnet": [
+   {"text": "swallowed battery or magnet", "danger": false},
+   {"text": "swallowed button battery", "danger": false},
+   {"text": "kid ate two magnets", "danger": false},
+   {"text": "coin battery missing in toy", "danger": false},
+   {"text": "child swallowed a magnet", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "knocked out tooth", "danger": false},
+   {"text": "lost a permanent tooth", "danger": false},
+   {"text": "broken tooth fragment", "danger": false},
+   {"text": "tooth came out in accident", "danger": false},
+   {"text": "store tooth in milk", "danger": false}
+  ],
+  "unresponsive": [
+   {"text": "not responding", "danger": false},
+   {"text": "collapsed no response", "danger": false},
+   {"text": "cannot wake him up", "danger": false},
+   {"text": "not answering to voice", "danger": false},
+   {"text": "he is down and unresponsive", "danger": false}
   ]
  },
  "ru": {
-  "abdominal-pain": [
-   {"text": "сильная боль в животе", "danger": false},
-   {"text": "резко заболел живот", "danger": false},
-   {"text": "очень сильно болит живот", "danger": false},
-   {"text": "резкая боль в животе", "danger": false},
-   {"text": "больно трогать живот", "danger": false}
-  ],
   "abuse-warning-signs": [
    {"text": "он каждый вечер проверяет мой телефон", "danger": false},
    {"text": "парень решает с кем мне дружить это нормально", "danger": false},
@@ -2311,6 +2831,13 @@
    {"text": "осмотрят ли меня без заявления в полицию", "danger": false},
    {"text": "я говорила нет а он не остановился", "danger": false}
   ],
+  "after-storm": [
+   {"text": "когда вернуться после урагана", "danger": false},
+   {"text": "после бури на дом упало дерево", "danger": false},
+   {"text": "как убрать обломки после шторма", "danger": false},
+   {"text": "безопасен ли дом после урагана", "danger": false},
+   {"text": "ветер стих как проверить повреждения", "danger": false}
+  ],
   "after-strangulation": [
    {"text": "он душил меня руками теперь болит горло", "danger": false},
    {"text": "охрип голос после того как схватили за шею", "danger": false},
@@ -2320,6 +2847,13 @@
    {"text": "она на секунду отключилась когда он держал её за горло", "danger": false},
    {"text": "взял в удушающий захват вроде всё прошло", "danger": false},
    {"text": "красные точки в глазах после удушения", "danger": false}
+  ],
+  "aircraft-emergency": [
+   {"text": "самолёт идёт на аварийную посадку", "danger": false},
+   {"text": "экипаж велел принять защитную позу", "danger": false},
+   {"text": "эвакуация с борта самолёта", "danger": false},
+   {"text": "можно ли с сумкой на надувной трап", "danger": false},
+   {"text": "нужно срочно покинуть самолёт", "danger": false}
   ],
   "algae-water": [
    {"text": "озеро стало похоже на зелёную краску", "danger": false},
@@ -2360,13 +2894,6 @@
    {"text": "спускаться ли если на подъёме разболелась голова", "danger": false},
    {"text": "первый день в горах и меня рвёт", "danger": false},
    {"text": "ждать ли день перед следующим подъёмом", "danger": false}
-  ],
-  "amputation": [
-   {"text": "ампутация", "danger": false},
-   {"text": "отрезало палец", "danger": false},
-   {"text": "оторвало кисть", "danger": false},
-   {"text": "как сохранить отрубленный палец", "danger": false},
-   {"text": "потерял палец ноги при аварии", "danger": false}
   ],
   "animal-bite": [
    {"text": "бродячая шавка вцепилась мне в ногу", "danger": false},
@@ -2474,7 +3001,19 @@
    {"text": "иду одна ночью и слышу шаги за спиной", "danger": false},
    {"text": "от работы за мной кто-то шёл и ждёт у подъезда", "danger": false}
   ],
+  "black-ice": [
+   {"text": "как ехать в гололёд", "danger": false},
+   {"text": "скользко идти по тротуару", "danger": false},
+   {"text": "гололедица на мосту", "danger": false},
+   {"text": "как не поскользнуться на льду", "danger": false},
+   {"text": "на дороге чёрный лёд", "danger": false}
+  ],
   "blizzard": [
+   {"text": "метель застала пешком", "danger": false},
+   {"text": "заблудился в пургу", "danger": true},
+   {"text": "иду пешком в буран", "danger": false},
+   {"text": "где укрыться в метель", "danger": false},
+   {"text": "сильная метель на улице", "danger": false},
    {"text": "заблудился пешком в метель", "danger": false},
    {"text": "на тропе белая мгла", "danger": false},
    {"text": "как найти укрытие в пургу", "danger": false},
@@ -2503,6 +3042,13 @@
    {"text": "кажется сломал ключицу после велика", "danger": false},
    {"text": "запястье опухает а кольцо на пальце не снять", "danger": false}
   ],
+  "building-explosion": [
+   {"text": "здание рушится", "danger": false},
+   {"text": "взрывом выбило окна", "danger": false},
+   {"text": "падают стены после взрыва", "danger": false},
+   {"text": "можно ли вернуться после обрушения", "danger": false},
+   {"text": "в соседнем доме взрыв", "danger": false}
+  ],
   "burns": [
    {"text": "обварилась кипятком вся ладонь в пузырях", "danger": false},
    {"text": "ребенок схватился за горячий утюг", "danger": false},
@@ -2515,6 +3061,20 @@
    {"text": "щиплет и разъедает кожу после средства для труб", "danger": false},
    {"text": "лопнул волдырь после того как обжегся о мангал", "danger": false},
    {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false}
+  ],
+  "bus-emergency": [
+   {"text": "перевернулся рейсовый автобус", "danger": false},
+   {"text": "дым в салоне автобуса", "danger": false},
+   {"text": "загорелась маршрутка", "danger": false},
+   {"text": "как выйти через аварийный выход автобуса", "danger": false},
+   {"text": "пострадали пассажиры автобуса", "danger": false}
+  ],
+  "cable-car": [
+   {"text": "кресельный подъёмник встал над склоном", "danger": false},
+   {"text": "кабинка зависла в воздухе", "danger": false},
+   {"text": "можно ли спрыгнуть с подъёмника", "danger": false},
+   {"text": "канатка остановилась над ущельем", "danger": false},
+   {"text": "спасение с канатной дороги", "danger": false}
   ],
   "call.birth": [
    {"text": "у жены начались роды", "danger": true},
@@ -2575,6 +3135,18 @@
    {"text": "холодно можно занести угли внутрь", "danger": false},
    {"text": "не могу разбудить друга в палатке там был включён обогреватель", "danger": true},
    {"text": "как согреться в палатке без огня", "danger": false}
+  ],
+  "cannot-evacuate": [
+   {"text": "не могу эвакуироваться самостоятельно", "danger": true},
+   {"text": "я в коляске лифт не работает как выйти", "danger": true},
+   {"text": "помощник не пришёл на эвакуацию я один", "danger": true},
+   {"text": "не спуститься по лестнице а надо уходить", "danger": true},
+   {"text": "нужна помощь чтобы выбраться прямо сейчас", "danger": true},
+   {"text": "бабушка не может спуститься как позвать спасателей", "danger": true},
+   {"text": "объявили эвакуацию а я не хожу", "danger": true},
+   {"text": "нет доступного выхода как сообщить спасателям", "danger": true},
+   {"text": "не могу выйти из здания без помощи", "danger": true},
+   {"text": "как эвакуировать того кто не может идти по лестнице", "danger": true}
   ],
   "car-in-flood": [
    {"text": "машина заглохла посреди огромной лужи вода прибывает", "danger": false},
@@ -2638,12 +3210,39 @@
    {"text": "кого вызывать осмотреть отопление перед зимой чтоб не угореть", "danger": false},
    {"text": "пищалка на угарный газ нужна ли в спальне", "danger": false}
   ],
-  "chemical-burn": [
-   {"text": "химический ожог", "danger": false},
-   {"text": "кислота на коже", "danger": false},
-   {"text": "щёлочь на кисти", "danger": false},
-   {"text": "ожог химическим порошком", "danger": false},
-   {"text": "средство для труб на руке", "danger": false}
+  "chemical-decontamination": [
+   {"text": "на одежде брызги химикатов", "danger": false},
+   {"text": "химический порошок на руках", "danger": false},
+   {"text": "чем смыть химикаты", "danger": false},
+   {"text": "загрязнение после утечки химии", "danger": false},
+   {"text": "капли вещества на волосах", "danger": false}
+  ],
+  "chemical-exposure": [
+   {"text": "на меня попала какая-то дрянь из бочки на улице чешется всё", "danger": false},
+   {"text": "после химического выброса куда девать одежду", "danger": false},
+   {"text": "промокли куртка и штаны от химиката", "danger": false},
+   {"text": "как смыть с тела химическое вещество после утечки", "danger": false},
+   {"text": "порошок из химического цеха на рукавах и волосах", "danger": false},
+   {"text": "на заводе мне плеснуло в лицо химикатом", "danger": false},
+   {"text": "опасная жидкость попала на кожу и одежду", "danger": false},
+   {"text": "можно ли снова надеть линзы после химического загрязнения", "danger": false},
+   {"text": "как помыть человека на которого попали химикаты", "danger": false},
+   {"text": "куда положить вещи испачканные химикатами", "danger": false},
+   {"text": "не могу смыть вещество с кожи после химической аварии", "danger": false},
+   {"text": "можно ли снова надеть очки после выброса химикатов", "danger": false}
+  ],
+  "chemical-indoors": [
+   {"text": "внутри склада потекла бочка с химикатами", "danger": false},
+   {"text": "смешали два чистящих средства теперь в ванной едкие пары", "danger": false},
+   {"text": "в коридоре пахнет химией как выйти если нет другого выхода", "danger": false},
+   {"text": "внутри здания утечка аммиака", "danger": false},
+   {"text": "в соседней лаборатории разлили химикаты", "danger": false},
+   {"text": "в офисе разбилась емкость с жидкостью от нее идет пар", "danger": false},
+   {"text": "в цехе разлилось ядовитое вещество прямо у выхода", "danger": false},
+   {"text": "на лестнице едкие испарения от моющего средства", "danger": false},
+   {"text": "химическая утечка в здании надо ли выходить на улицу", "danger": false},
+   {"text": "в комнате разлился растворитель все кашляют", "danger": false},
+   {"text": "надышалась парами когда смешала отбеливатель с чистящим средством", "danger": false}
   ],
   "chemical-release": [
    {"text": "на заводе взрыв и желтое облако идет на дома", "danger": false},
@@ -2653,14 +3252,12 @@
    {"text": "на улице у всех кашель и слезы от какого-то газа", "danger": false},
    {"text": "на промзоне авария ветер в нашу сторону", "danger": false},
    {"text": "чем заклеить окна если снаружи ядовитое облако", "danger": false},
-   {"text": "на меня попала какая-то дрянь из бочки на улице чешется всё", "danger": false},
    {"text": "уходить из города или сидеть дома когда утечка на химкомбинате", "danger": false},
    {"text": "за окном зеленоватый туман и жжет горло", "danger": false},
    {"text": "ребенок в школе а рядом вылилась химия из грузовика", "danger": false},
    {"text": "еду в машине а впереди облако от аварии с цистерной", "danger": false},
    {"text": "птицы падают и пахнет чесноком по всему кварталу", "danger": false},
    {"text": "сирена и объявление о химическом заражении", "danger": false},
-   {"text": "после химического выброса куда девать одежду", "danger": false},
    {"text": "у склада удобрений дым и першит так что не вздохнуть", "danger": false}
   ],
   "chemical-water": [
@@ -2839,19 +3436,25 @@
    {"text": "нашли ребенка под одеялом не дышит и не откликается", "danger": false},
    {"text": "ляля обмякла после того как поперхнулась", "danger": false}
   ],
-  "crush-injury": [
-   {"text": "сдавление", "danger": false},
-   {"text": "придавило ногу машиной", "danger": false},
-   {"text": "рука под тяжёлым грузом", "danger": false},
-   {"text": "человека прижала плита", "danger": false},
-   {"text": "раздавило станком", "danger": false}
+  "crash-occupant": [
+   {"text": "мы врезались в дерево", "danger": false},
+   {"text": "я пассажир после аварии", "danger": false},
+   {"text": "в мою машину въехали сзади", "danger": false},
+   {"text": "мы перевернулись на машине", "danger": false},
+   {"text": "болит шея после дтп", "danger": false},
+   {"text": "мы попали в аварию и мама не может пошевелиться", "danger": false}
   ],
   "dam-failure": [
    {"text": "выше по реке прорвало плотину", "danger": false},
    {"text": "рядом прорвало дамбу", "danger": false},
    {"text": "рушится стенка водохранилища", "danger": false},
    {"text": "живём ниже разрушенной плотины", "danger": false},
-   {"text": "куда уходить при прорыве дамбы", "danger": false}
+   {"text": "куда уходить при прорыве дамбы", "danger": false},
+   {"text": "выше по течению прорвало дамбу", "danger": false},
+   {"text": "у города прорвало насыпь", "danger": false},
+   {"text": "рухнула плотина водохранилища", "danger": false},
+   {"text": "со стороны плотины идёт волна", "danger": false},
+   {"text": "предупреждение о прорыве дамбы", "danger": false}
   ],
   "danger-at-home": [
    {"text": "как безопасно уйти от мужа", "danger": false},
@@ -2881,6 +3484,13 @@
    {"text": "подросток бегает в туалет каждые полчаса водой", "danger": false},
    {"text": "не держится даже глоток воды у взрослого", "danger": false}
   ],
+  "dense-fog": [
+   {"text": "какой свет включить в тумане", "danger": false},
+   {"text": "туман за рулём", "danger": false},
+   {"text": "дорогу не видно из за тумана", "danger": false},
+   {"text": "можно ли дальний свет в тумане", "danger": false},
+   {"text": "где остановиться в густом тумане", "danger": false}
+  ],
   "diaper-change": [
    {"text": "как поменять подгузник без воды", "danger": false},
    {"text": "как переодеть малыша без пеленального стола", "danger": false},
@@ -2892,13 +3502,6 @@
    {"text": "можно ли обработать руки гелем после смены памперса", "danger": false},
    {"text": "куда деть грязный подгузник при эвакуации", "danger": false},
    {"text": "как удержать ребёнка когда меняю памперс", "danger": false}
-  ],
-  "difficulty-breathing": [
-   {"text": "одышка", "danger": false},
-   {"text": "тяжело дышать", "danger": false},
-   {"text": "сильная одышка", "danger": false},
-   {"text": "трудно сделать вдох", "danger": false},
-   {"text": "не хватает воздуха говорить", "danger": false}
   ],
   "dishwashing": [
    {"text": "можно включить посудомойку если велели кипятить воду", "danger": false},
@@ -2930,6 +3533,11 @@
    {"text": "скважина пересыхает", "danger": false}
   ],
   "dust-storm": [
+   {"text": "песчаная буря на трассе", "danger": false},
+   {"text": "не вижу дорогу из за пыли", "danger": false},
+   {"text": "сильная пыльная буря", "danger": false},
+   {"text": "куда съехать когда пыль стеной", "danger": false},
+   {"text": "песок летит в глаза при буре", "danger": false},
    {"text": "стена пыли на трассе", "danger": false},
    {"text": "из-за песка не видно дороги", "danger": false},
    {"text": "где остановиться в пыльную бурю", "danger": false},
@@ -2984,12 +3592,12 @@
    {"text": "получил разряд но вроде нормально к врачу идти", "danger": false},
    {"text": "пробило от холодильника и свело руку", "danger": false}
   ],
-  "embedded-object": [
-   {"text": "предмет в ране", "danger": false},
-   {"text": "стекло торчит из раны", "danger": false},
-   {"text": "нож остался в ноге", "danger": false},
-   {"text": "металл застрял в руке", "danger": false},
-   {"text": "вытаскивать осколок или нет", "danger": false}
+  "electric-vehicle-crash": [
+   {"text": "торчат оранжевые провода после аварии", "danger": false},
+   {"text": "повреждена батарея гибрида", "danger": false},
+   {"text": "дтп с электрокаром", "danger": false},
+   {"text": "электромобиль затопило", "danger": false},
+   {"text": "можно ли заряжать битый электромобиль", "danger": false}
   ],
   "emergency-laundry": [
    {"text": "как стирать когда отключили воду", "danger": false},
@@ -3013,17 +3621,61 @@
    {"text": "укрыться от дождя плёнкой", "danger": false},
    {"text": "застряли в горах на ночь как не промокнуть", "danger": false}
   ],
+  "evacuate-or-shelter": [
+   {"text": "уходить или оставаться в укрытии", "danger": true},
+   {"text": "эвакуироваться или сидеть дома", "danger": true},
+   {"text": "выходить на улицу или спрятаться", "danger": true},
+   {"text": "как понять остаться или уйти", "danger": true},
+   {"text": "слышу сирену бежать или укрыться", "danger": true},
+   {"text": "нам сказали оставаться внутри надо ли выходить", "danger": true},
+   {"text": "что безопаснее остаться в квартире или выйти", "danger": true},
+   {"text": "оставаться в здании или эвакуироваться", "danger": true},
+   {"text": "опасность снаружи оставаться дома или нет", "danger": true},
+   {"text": "как решить укрыться или бежать", "danger": true},
+   {"text": "соседи грузят вещи и бегут нам тоже уходить", "danger": false}
+  ],
   "evacuation": [
-   {"text": "нам сказали срочно покинуть дом", "danger": false},
-   {"text": "по улице ездят и объявляют всем уезжать", "danger": false},
-   {"text": "пришло сообщение освободить квартиры в течение часа", "danger": false},
-   {"text": "выходим прямо сейчас что захватить и что выключить", "danger": false},
+   {"text": "по улице ездят и объявляют всем уезжать", "danger": true},
+   {"text": "пришло сообщение освободить квартиры в течение часа", "danger": true},
    {"text": "надо ли выдергивать холодильник когда уезжаем по приказу", "danger": false},
    {"text": "уезжаем из-за угрозы какой дорогой ехать", "danger": false},
-   {"text": "полиция стучит и велит выходить из дома", "danger": false},
-   {"text": "соседи грузят вещи и бегут нам тоже уходить", "danger": false},
-   {"text": "закрывать ли газ перед тем как всё бросить и уехать", "danger": false},
-   {"text": "когда можно вернуться после того как всех вывезли", "danger": false}
+   {"text": "закрывать ли газ перед тем как всё бросить и уехать", "danger": false}
+  ],
+  "evacuation-abroad": [
+   {"text": "эвакуация за границей", "danger": false},
+   {"text": "как покинуть другую страну во время кризиса", "danger": false},
+   {"text": "чрезвычайная ситуация за рубежом кому звонить", "danger": false},
+   {"text": "вывезет ли меня посольство", "danger": false},
+   {"text": "в отпуске за границей эвакуация и паспорта", "danger": false},
+   {"text": "мы в чужой стране границу закрыли", "danger": false},
+   {"text": "консульство поможет выехать из страны", "danger": false},
+   {"text": "какие документы нужны при эвакуации за рубежом", "danger": false},
+   {"text": "как вернуться домой после бедствия в другой стране", "danger": false},
+   {"text": "застряли за границей после объявления эвакуации", "danger": false}
+  ],
+  "evacuation-by-car": [
+   {"text": "как эвакуироваться на машине", "danger": false},
+   {"text": "вывозим семью из опасной зоны на автомобиле", "danger": false},
+   {"text": "эвакуация на электромобиле где зарядить", "danger": false},
+   {"text": "что проверить перед выездом на машине при эвакуации", "danger": false},
+   {"text": "сколько бензина в баке при выезде из города", "danger": false},
+   {"text": "как везти пассажиров во время эвакуации", "danger": false},
+   {"text": "грузим вещи для эвакуации в машину", "danger": false},
+   {"text": "на своём авто по каким дорогам выезжать", "danger": false},
+   {"text": "едем в пункт размещения а заправки закрыты", "danger": false},
+   {"text": "как выехать на машине с детьми при эвакуации", "danger": false}
+  ],
+  "evacuation-no-car": [
+   {"text": "эвакуация без машины", "danger": false},
+   {"text": "где сесть на автобус для эвакуации", "danger": false},
+   {"text": "можно ли уйти пешком если нет транспорта", "danger": false},
+   {"text": "как добраться до пункта размещения без авто", "danger": false},
+   {"text": "нас должны были забрать но машина не приехала", "danger": false},
+   {"text": "нет транспорта для выезда где точка сбора", "danger": false},
+   {"text": "как договориться о вывозе при эвакуации", "danger": false},
+   {"text": "некому подвезти нас до убежища", "danger": false},
+   {"text": "где собирают людей без автомобилей", "danger": false},
+   {"text": "какой общественный транспорт вывозит из зоны эвакуации", "danger": false}
   ],
   "evacuation-plan": [
    {"text": "как заранее решить куда уезжать если придется", "danger": false},
@@ -3035,6 +3687,43 @@
    {"text": "составить семейный порядок отъезда пока всё спокойно", "danger": false},
    {"text": "какие дороги из поселка и где запасная на случай чп", "danger": false},
    {"text": "потренировать семью как быстро покинуть дом", "danger": false}
+  ],
+  "evacuation-route-blocked": [
+   {"text": "маршрут эвакуации перекрыт", "danger": false},
+   {"text": "дорога до пункта размещения закрыта", "danger": false},
+   {"text": "нашу дорогу для выезда заблокировали", "danger": false},
+   {"text": "на пути эвакуации дорогу затопило", "danger": true},
+   {"text": "можно ли объехать заграждение на выезде", "danger": false},
+   {"text": "дорога для эвакуации закрыта можно ли срезать", "danger": false},
+   {"text": "как найти безопасный объезд при эвакуации", "danger": false},
+   {"text": "мост на выезде из города закрыт", "danger": false},
+   {"text": "карта ведёт к перекрытой дороге при эвакуации", "danger": false},
+   {"text": "все пути отрезаны и мы в опасности", "danger": true}
+  ],
+  "evacuation-shelter": [
+   {"text": "мы прибыли в пункт временного размещения", "danger": false},
+   {"text": "как зарегистрироваться в пвр", "danger": false},
+   {"text": "временное жильё после эвакуации", "danger": false},
+   {"text": "где переночевать после эвакуации из дома", "danger": false},
+   {"text": "к кому обратиться в пункте размещения за помощью", "danger": false},
+   {"text": "пустят ли с питомцем в пункт размещения", "danger": false},
+   {"text": "как проверить открыт ли пункт приёма эвакуированных", "danger": false},
+   {"text": "пришли в центр для эвакуированных что дальше", "danger": false},
+   {"text": "у кого просить помощь в пункте размещения", "danger": false},
+   {"text": "что брать в пункт временного проживания", "danger": false}
+  ],
+  "evacuation-with-infant": [
+   {"text": "эвакуация с новорожденным как уехать", "danger": false},
+   {"text": "приходится покидать дом с грудным ребенком", "danger": false},
+   {"text": "как везти детскую смесь в пункт размещения", "danger": false},
+   {"text": "какие вещи взять малышу при эвакуации", "danger": false},
+   {"text": "как унести младенца если уходить из дома надо пешком", "danger": false},
+   {"text": "как нести новорожденного в слинге при эвакуации", "danger": false},
+   {"text": "пора уезжать куда деть сцеженное грудное молоко", "danger": false},
+   {"text": "где покормить младенца в эвакуационном центре", "danger": false},
+   {"text": "как везти грудничка в машине при эвакуации", "danger": false},
+   {"text": "что положить в сумку грудничку когда эвакуируют", "danger": false},
+   {"text": "приказали немедленно эвакуироваться с младенцем", "danger": true}
   ],
   "extreme-cold": [
    {"text": "на улице минус сорок выходить ли", "danger": false},
@@ -3060,19 +3749,43 @@
    {"text": "посмотрел на сварку и теперь глаза горят", "danger": false},
    {"text": "чем промыть глаз после щелочи", "danger": false}
   ],
-  "fainting": [
-   {"text": "предобморочное состояние", "danger": false},
-   {"text": "сейчас потеряю сознание", "danger": false},
-   {"text": "кажется упаду в обморок", "danger": false},
-   {"text": "темнеет в глазах перед обмороком", "danger": false},
-   {"text": "очнулся после обморока", "danger": false}
+  "family-drill": [
+   {"text": "как отработать семейный план на случай чс", "danger": false},
+   {"text": "как провести учебную эвакуацию вместе с детьми", "danger": false},
+   {"text": "что проверить после семейной тренировки", "danger": false},
+   {"text": "хотим потренироваться обходиться без телефонов", "danger": false},
+   {"text": "как проверить запасную точку встречи всей семьёй", "danger": false},
+   {"text": "как устроить семейные учения по безопасности", "danger": false},
+   {"text": "репетиция связи с родственником из другого города", "danger": false},
+   {"text": "как включить бабушку в тренировку эвакуации", "danger": false},
+   {"text": "как отрепетировать перекрытие привычной дороги", "danger": false},
+   {"text": "как проверить все ли поняли наш план", "danger": false}
   ],
-  "febrile-seizure": [
-   {"text": "фебрильные судороги", "danger": false},
-   {"text": "у ребёнка судороги при температуре", "danger": false},
-   {"text": "малыша трясёт при жаре", "danger": false},
-   {"text": "судороги и высокая температура", "danger": false},
-   {"text": "приступ на фоне жара", "danger": false}
+  "family-separated": [
+   {"text": "при эвакуации нашу семью разделили", "danger": false},
+   {"text": "нас развезли по разным пунктам размещения", "danger": false},
+   {"text": "наводнение разлучило нас как собраться снова", "danger": false},
+   {"text": "как найти друг друга когда пришлось уйти из дома", "danger": false},
+   {"text": "при эвакуации мы сели в разные автобусы", "danger": false},
+   {"text": "мы разделились и к месту встречи не пройти", "danger": false},
+   {"text": "возвращаться ли за остальными после бедствия", "danger": false},
+   {"text": "наша семья разбежалась в разные стороны", "danger": false},
+   {"text": "мы в безопасности но родные на другом конце города", "danger": false},
+   {"text": "меня и родителей эвакуировали отдельно", "danger": false},
+   {"text": "нас разлучило во время эвакуации не знаю где жена", "danger": false}
+  ],
+  "family-tracing": [
+   {"text": "как красный крест помогает искать семью после войны", "danger": false},
+   {"text": "мы потеряли связь при пересечении границы", "danger": false},
+   {"text": "кто разыскивает родственников после стихийного бедствия", "danger": false},
+   {"text": "потерял связь с семьёй во время миграции", "danger": false},
+   {"text": "бесплатно ли ищет людей красный полумесяц", "danger": false},
+   {"text": "куда подать запрос на розыск после конфликта", "danger": false},
+   {"text": "как восстановить семейные связи после переселения", "danger": false},
+   {"text": "какие сведения нужны для розыска родных за границей", "danger": false},
+   {"text": "родственник нашёлся как остановить розыск красного креста", "danger": false},
+   {"text": "семья бежала от войны и неделями нет вестей", "danger": false},
+   {"text": "куда обращаться чтоб найти родных после войны", "danger": false}
   ],
   "fell-through-ice": [
    {"text": "брат провалился под лёд на озере", "danger": false},
@@ -3083,6 +3796,13 @@
    {"text": "можно ли подойти к нему по льду", "danger": false},
    {"text": "жена полезла за собакой и провалилась под лёд", "danger": false},
    {"text": "лёд ломается каждый раз когда пытаюсь вылезти", "danger": false}
+  ],
+  "ferry-emergency": [
+   {"text": "тревога на пароме", "danger": false},
+   {"text": "корабль тонет куда идти", "danger": false},
+   {"text": "где место сбора на судне", "danger": false},
+   {"text": "жилеты для детей на пароме", "danger": false},
+   {"text": "когда садиться в спасательную шлюпку", "danger": false}
   ],
   "field-toilet": [
    {"text": "как сходить в туалет в походе", "danger": false},
@@ -3107,6 +3827,11 @@
    {"text": "как ударить и сразу убежать", "danger": false}
   ],
   "flash-flood": [
+   {"text": "ручей резко поднялся в лагере", "danger": false},
+   {"text": "внезапный паводок в ущелье", "danger": false},
+   {"text": "ливень затопил подземный переход", "danger": false},
+   {"text": "вода стремительно прибывает на улице", "danger": false},
+   {"text": "поток после сильного дождя", "danger": false},
    {"text": "в ущелье быстро поднимается вода", "danger": false},
    {"text": "переход заливает за секунды", "danger": false},
    {"text": "в сухом русле объявили паводок", "danger": false},
@@ -3308,11 +4033,15 @@
    {"text": "хочу подготовить вещмешок заранее", "danger": false}
   ],
   "hail": [
+   {"text": "огромные градины падают", "danger": false},
+   {"text": "град бьёт по лобовому стеклу", "danger": false},
+   {"text": "пошёл сильный град", "danger": false},
+   {"text": "можно ли спрятаться от града под деревом", "danger": false},
+   {"text": "град разбил окно", "danger": false},
    {"text": "пошёл крупный град", "danger": false},
    {"text": "градины разбили окно", "danger": false},
    {"text": "попал под град на улице", "danger": false},
-   {"text": "куда спрятаться от града", "danger": false},
-   {"text": "град бьёт по лобовому стеклу", "danger": false}
+   {"text": "куда спрятаться от града", "danger": false}
   ],
   "handwashing-station": [
    {"text": "как устроить рукомойник без водопровода", "danger": false},
@@ -3325,6 +4054,13 @@
    {"text": "умывальник на улице без труб", "danger": false},
    {"text": "как разделить чистую и грязную воду в рукомойнике", "danger": false},
    {"text": "где поставить мыло в походном умывальнике", "danger": false}
+  ],
+  "hazardous-spill": [
+   {"text": "из цистерны льётся бензин", "danger": false},
+   {"text": "из фуры течёт химия", "danger": false},
+   {"text": "вся дорога в топливе", "danger": false},
+   {"text": "на разбитом грузовике оранжевая табличка", "danger": false},
+   {"text": "запах паров у опрокинутой цистерны", "danger": false}
   ],
   "head-injury": [
    {"text": "ударился головой и его рвет", "danger": false},
@@ -3361,6 +4097,23 @@
    {"text": "кажется инфаркт", "danger": false},
    {"text": "у сердечника схватило а таблетки кончились", "danger": false}
   ],
+  "heat-and-smoke": [
+   {"text": "жара и дым от пожаров", "danger": false},
+   {"text": "можно ли проветрить когда на улице гарь", "danger": false},
+   {"text": "в квартире жарко а снаружи дым", "danger": false},
+   {"text": "в жару нет кондиционера и смог", "danger": false},
+   {"text": "как охладиться при задымлении", "danger": false}
+  ],
+  "heat-exhaustion": [
+   {"text": "слабость и жажда от жары", "danger": false},
+   {"text": "отдых при тепловом истощении", "danger": false},
+   {"text": "свело мышцы после жары", "danger": false},
+   {"text": "что пить при тепловом истощении", "danger": false},
+   {"text": "перегрелся после пробежки в сознании", "danger": false},
+   {"text": "потный бледный слабый от духоты на стройке", "danger": false},
+   {"text": "перегрелся на солнце болит голова и мушки перед глазами", "danger": false},
+   {"text": "кружится голова и тошнит от жары в цеху", "danger": false}
+  ],
   "heater-water": [
    {"text": "можно ли пить воду из бойлера", "danger": false},
    {"text": "как набрать воду из накопительного нагревателя", "danger": false},
@@ -3378,18 +4131,15 @@
    {"text": "дед весь день на грядках и несет чушь", "danger": false},
    {"text": "ребенок в машине на солнце вялый и горит", "danger": false},
    {"text": "на пляже девушка потеряла сознание от зноя", "danger": false},
-   {"text": "кружится голова и тошнит от жары в цеху", "danger": false},
    {"text": "работал на крыше в пекло свело ноги и темно в глазах", "danger": false},
    {"text": "перегрелся на солнце", "danger": false},
    {"text": "бегун упал на дистанции в жару лицо багровое и заговаривается", "danger": false},
    {"text": "перестала потеть а кожа раскаленная", "danger": false},
-   {"text": "перегрелся на солнце болит голова и мушки перед глазами", "danger": false},
    {"text": "как быстро остудить человека перегретого", "danger": false},
    {"text": "в автобусе без кондиционера бабушке дурно", "danger": false},
    {"text": "муж пришел с покоса красный как рак и шатается", "danger": false},
    {"text": "температура сорок после целого дня на солнцепеке", "danger": false},
-   {"text": "сына напекло до бреда", "danger": false},
-   {"text": "потный бледный слабый от духоты на стройке", "danger": false}
+   {"text": "сына напекло до бреда", "danger": false}
   ],
   "help-someone-abused": [
    {"text": "кажется сестру бьёт муж", "danger": false},
@@ -3429,6 +4179,13 @@
    {"text": "пожар дома что первым делом", "danger": false},
    {"text": "сажа в трубе и гудит пламя в дымоходе как топить без этого", "danger": false},
    {"text": "на кухне огонь лижет шкафчики", "danger": false}
+  ],
+  "hot-car": [
+   {"text": "малыш заперт в жаркой машине", "danger": false},
+   {"text": "ребёнок один в припаркованном авто", "danger": false},
+   {"text": "ребёнок перегрелся в салоне", "danger": false},
+   {"text": "малыш в фургоне на солнце", "danger": false},
+   {"text": "ребёнок не двигается в горячей машине", "danger": false}
   ],
   "hot-weather": [
    {"text": "в квартире духота тридцать пять как спастись", "danger": false},
@@ -3482,6 +4239,20 @@
    {"text": "растереть водкой окоченевшего", "danger": false},
    {"text": "промерзший насквозь человек что делать", "danger": false}
   ],
+  "ice-storm": [
+   {"text": "на деревьях замерзает дождь", "danger": false},
+   {"text": "ледяной дождь на улице", "danger": false},
+   {"text": "провода покрылись льдом", "danger": false},
+   {"text": "ветки ломаются подо льдом", "danger": false},
+   {"text": "всё обледенело после дождя", "danger": false}
+  ],
+  "industrial-incident": [
+   {"text": "сработала сирена на предприятии", "danger": false},
+   {"text": "промышленная авария рядом со школой", "danger": false},
+   {"text": "авария на заводе укрыться или уйти", "danger": false},
+   {"text": "рядом авария на нефтезаводе", "danger": false},
+   {"text": "эвакуация возле завода", "danger": false}
+  ],
   "infant-feeding": [
    {"text": "чем кормить грудничка если вода из крана опасная", "danger": false},
    {"text": "на чем разводить порошок малышу если из крана нельзя", "danger": false},
@@ -3493,20 +4264,6 @@
    {"text": "молока вроде мало от стресса продолжать кормить грудью", "danger": false},
    {"text": "смесь кончается можно сыпать поменьше порошка", "danger": false},
    {"text": "готовая жидкая смесь нужно ли разбавлять младенцу", "danger": false}
-  ],
-  "insect-sting": [
-   {"text": "укус насекомого", "danger": false},
-   {"text": "ужалила пчела", "danger": false},
-   {"text": "укусила оса", "danger": false},
-   {"text": "как удалить жало", "danger": false},
-   {"text": "распух укус комара", "danger": false}
-  ],
-  "internal-bleeding": [
-   {"text": "внутреннее кровотечение", "danger": false},
-   {"text": "кровь внутри после аварии", "danger": false},
-   {"text": "шок после удара", "danger": false},
-   {"text": "вздулся живот после дтп", "danger": false},
-   {"text": "бледный после удара в живот", "danger": false}
   ],
   "intimate-image-threats": [
    {"text": "угрожают разослать мои голые фото", "danger": false},
@@ -3527,13 +4284,6 @@
    {"text": "пришла домой а замок сломан", "danger": false},
    {"text": "где спрятаться если залезли воры", "danger": false},
    {"text": "мужик в саду дёргает окна", "danger": false}
-  ],
-  "ketoacidosis": [
-   {"text": "кетоацидоз", "danger": false},
-   {"text": "при диабете пахнет ацетоном", "danger": false},
-   {"text": "кетоны и рвота", "danger": false},
-   {"text": "высокий сахар глубокое дыхание", "danger": false},
-   {"text": "признаки диабетического кетоацидоза", "danger": false}
   ],
   "kidnap-prevention": [
    {"text": "как научить сына не уходить с незнакомыми людьми", "danger": false},
@@ -3562,6 +4312,21 @@
    {"text": "куда бежать если сходит склон", "danger": false},
    {"text": "деревья на склоне наклонились после дождя", "danger": false}
   ],
+  "leave-now": [
+   {"text": "нужно срочно покинуть дом", "danger": true},
+   {"text": "нет времени собирать вещи надо бежать", "danger": true},
+   {"text": "всем немедленно выйти из здания", "danger": true},
+   {"text": "надо уходить прямо сейчас что делать", "danger": true},
+   {"text": "счёт на секунды как выбраться", "danger": true},
+   {"text": "как быстро вывести всех из дома", "danger": true},
+   {"text": "надо срочно уходить что хватать", "danger": true},
+   {"text": "можно ли вернуться за вещами при срочном выходе", "danger": true},
+   {"text": "мы выбежали а внутри остался человек", "danger": true},
+   {"text": "нам приказали немедленно выйти что брать", "danger": true},
+   {"text": "нам сказали срочно покинуть дом", "danger": true},
+   {"text": "выходим прямо сейчас что захватить и что выключить", "danger": true},
+   {"text": "полиция стучит и велит выходить из дома", "danger": true}
+  ],
   "light-and-heat-without-power": [
    {"text": "чем освещать квартиру когда нет тока", "danger": false},
    {"text": "можно ли жечь свечи всю ночь", "danger": false},
@@ -3586,9 +4351,24 @@
   "lightning-strike": [
    {"text": "человека ударила молния", "danger": false},
    {"text": "молния попала в друга", "danger": false},
+   {"text": "можно ли касаться после удара молнии", "danger": false},
+   {"text": "молния ударила в туриста", "danger": false},
+   {"text": "после удара молнии не дышит", "danger": false},
    {"text": "можно ли трогать пострадавшего от молнии", "danger": false},
    {"text": "после удара молнии человек упал", "danger": false},
    {"text": "первая помощь при поражении молнией", "danger": false}
+  ],
+  "lost-child": [
+   {"text": "я потерял маму в магазине", "danger": false},
+   {"text": "я ребёнок и не могу найти родителей", "danger": false},
+   {"text": "где мне ждать если я потерял папу", "danger": false},
+   {"text": "я потерялась в толпе и не вижу бабушку", "danger": false},
+   {"text": "я заблудился кого попросить позвонить моим родителям", "danger": false},
+   {"text": "я отстал от класса на экскурсии", "danger": false},
+   {"text": "я один на вокзале куда делась мама", "danger": false},
+   {"text": "я оглянулась а родителей нет", "danger": false},
+   {"text": "я потерялся незнакомец зовёт отвести меня к маме", "danger": false},
+   {"text": "мама потерялась а я не знаю её номер", "danger": false}
   ],
   "lost-outdoors": [
    {"text": "сбились с тропы и не знаем где мы", "danger": false},
@@ -3617,13 +4397,6 @@
    {"text": "бабушка на таблетках от диабета путается и ей дурно", "danger": false},
    {"text": "что дать попить если глюкометр показывает мало", "danger": false}
   ],
-  "maternal-emergency": [
-   {"text": "осложнения беременности", "danger": false},
-   {"text": "кровотечение после родов", "danger": false},
-   {"text": "беременная плохо видит", "danger": false},
-   {"text": "перестал шевелиться плод", "danger": false},
-   {"text": "болит голова после родов", "danger": false}
-  ],
   "medical-devices-without-power": [
    {"text": "нет света а у отца кислородный концентратор", "danger": true},
    {"text": "инсулин без холодильника сколько протянет", "danger": false},
@@ -3645,13 +4418,6 @@
    {"text": "назначить место у памятника на случай чп", "danger": false},
    {"text": "договориться с женой где пересечься если разминулись в беде", "danger": false},
    {"text": "добавить пункт сбора в разделе про семью", "danger": false}
-  ],
-  "meningitis": [
-   {"text": "менингит", "danger": false},
-   {"text": "температура и шея не сгибается", "danger": false},
-   {"text": "голова болит свет режет глаза", "danger": false},
-   {"text": "фиолетовая сыпь и боль в шее", "danger": false},
-   {"text": "менингит у младенца", "danger": false}
   ],
   "menstrual-hygiene": [
    {"text": "начались месячные а воды нет", "danger": false},
@@ -3675,12 +4441,25 @@
    {"text": "сколько проветривать комнату после ртути", "danger": false},
    {"text": "ребёнок трогал серебристые шарики", "danger": false}
   ],
-  "minor-wound": [
-   {"text": "небольшой порез", "danger": false},
-   {"text": "содрал колено", "danger": false},
-   {"text": "промыть ссадину", "danger": false},
-   {"text": "мелкая царапина на руке", "danger": false},
-   {"text": "повязка на неглубокий порез", "danger": false}
+  "metro-emergency": [
+   {"text": "метро встало в тоннеле", "danger": false},
+   {"text": "дым в вагоне метро", "danger": false},
+   {"text": "пожар в подземке", "danger": false},
+   {"text": "открывать ли двери метро вручную", "danger": false},
+   {"text": "как сообщить машинисту метро", "danger": false}
+  ],
+  "missed-check-in": [
+   {"text": "брат не вышел на связь в назначенный час", "danger": false},
+   {"text": "договорились созвониться в полдень и никто не позвонил", "danger": false},
+   {"text": "он не написал в условленное время", "danger": false},
+   {"text": "сколько ждать если пропущен сеанс связи", "danger": false},
+   {"text": "кому писать дальше если родные пропустили звонок", "danger": false},
+   {"text": "сестра так и не прислала обещанную весточку", "danger": false},
+   {"text": "после отключения света пропустили семейный созвон", "danger": false},
+   {"text": "он перезвонил как сообщить что его не надо искать", "danger": false},
+   {"text": "папа не вышел на связь и ему срочно нужна помощь", "danger": true},
+   {"text": "подруга сказала что ей угрожают и перестала отвечать", "danger": true},
+   {"text": "что делать если родные не пришли на оговоренное место вовремя по плану", "danger": false}
   ],
   "missing-child": [
    {"text": "не могу найти дочку в магазине", "danger": false},
@@ -3690,20 +4469,41 @@
    {"text": "сколько ждать прежде чем заявить о пропаже ребёнка", "danger": false},
    {"text": "подросток ушёл из дома и не отвечает", "danger": false},
    {"text": "ребёнок потерялся в толпе", "danger": false},
-   {"text": "обыскали всю площадку а её нигде нет", "danger": false}
+   {"text": "обыскали всю площадку а её нигде нет", "danger": false},
+   {"text": "дочка не вернулась из школы после чп", "danger": true},
+   {"text": "потеряли ребенка в толпе при бегстве", "danger": true}
   ],
   "missing-relative": [
-   {"text": "сын был рядом со взрывом и пропал", "danger": false},
-   {"text": "мама пропала после наводнения никто не знает где она", "danger": false},
-   {"text": "дочка не вернулась из школы после чп", "danger": false},
+   {"text": "сын был рядом со взрывом и пропал", "danger": true},
+   {"text": "мама пропала после наводнения никто не знает где она", "danger": true},
    {"text": "надо ли ждать трое суток чтоб заявить о пропаже", "danger": false},
-   {"text": "как искать мужа после землетрясения если его нигде нет", "danger": false},
-   {"text": "дед с деменцией ушел и не вернулся", "danger": true},
-   {"text": "брат был в том районе и молчит уже сутки", "danger": false},
-   {"text": "нас разлучило во время эвакуации не знаю где жена", "danger": false},
-   {"text": "потеряли ребенка в толпе при бегстве", "danger": true},
-   {"text": "куда обращаться чтоб найти родных после войны", "danger": false},
-   {"text": "что делать если родные не пришли на оговоренное место вовремя по плану", "danger": false}
+   {"text": "как искать мужа после землетрясения если его нигде нет", "danger": true},
+   {"text": "брат был в том районе и молчит уже сутки", "danger": false}
+  ],
+  "missing-vulnerable-adult": [
+   {"text": "отец с деменцией ушёл и его не найти", "danger": false},
+   {"text": "бабушка с альцгеймером пропала", "danger": false},
+   {"text": "исчез взрослый который не может сам о себе позаботиться", "danger": false},
+   {"text": "муж дезориентирован вышел и не найдёт дорогу обратно", "danger": false},
+   {"text": "где искать пожилого человека с деменцией", "danger": false},
+   {"text": "мама потерялась и не может назвать свой адрес", "danger": false},
+   {"text": "пропал взрослый с нарушением интеллекта", "danger": false},
+   {"text": "дедушка ушёл от сиделки и потерялся", "danger": false},
+   {"text": "пропавшему родственнику жизненно нужны лекарства", "danger": false},
+   {"text": "что сообщить полиции о пропавшем человеке с нарушением памяти", "danger": false},
+   {"text": "дед с деменцией ушел и не вернулся", "danger": true}
+  ],
+  "no-communication": [
+   {"text": "нет ни связи ни интернета во всём районе", "danger": false},
+   {"text": "после бури ни один телефон не ловит", "danger": false},
+   {"text": "базовые станции отключены и вайфая нет", "danger": false},
+   {"text": "как встретиться когда все каналы связи отключены", "danger": false},
+   {"text": "дойдёт ли смс если совсем нет сети", "danger": false},
+   {"text": "как узнать официальные новости без интернета и связи", "danger": false},
+   {"text": "во всём городе не работают телефоны", "danger": false},
+   {"text": "телефон заряжен но сеть вообще не ловит", "danger": false},
+   {"text": "нет сигнала как вызвать помощь в чрезвычайной ситуации", "danger": true},
+   {"text": "нет сети и нужны спасатели", "danger": true}
   ],
   "no-running-water": [
    {"text": "из крана ничего не течет", "danger": false},
@@ -3727,6 +4527,13 @@
    {"text": "можно ли вставить вату в ноздрю", "danger": false},
    {"text": "высморкался и пошла кровь", "danger": false}
   ],
+  "nuclear-blast": [
+   {"text": "яркая вспышка и гриб над городом", "danger": false},
+   {"text": "взорвалась атомная бомба", "danger": false},
+   {"text": "где спрятаться от ядерного взрыва", "danger": false},
+   {"text": "приближается ударная волна", "danger": false},
+   {"text": "ядерный взрыв за рулём", "danger": false}
+  ],
   "older-fall": [
    {"text": "бабушка упала в ванной и не может подняться", "danger": false},
    {"text": "дедушка на полу на кухне говорит что цел поднимать его", "danger": false},
@@ -3738,20 +4545,6 @@
    {"text": "как поднять старика с пола и не сорвать спину", "danger": false},
    {"text": "свекровь часто стала падать надо ли к врачу если не ушиблась", "danger": false},
    {"text": "упал и лежу колени слабые не могу опереться чтоб подняться", "danger": false}
-  ],
-  "open-chest": [
-   {"text": "открытая рана груди", "danger": false},
-   {"text": "воздух через рану груди", "danger": false},
-   {"text": "дырка в груди", "danger": false},
-   {"text": "рана на груди пузырится", "danger": false},
-   {"text": "проткнули грудь", "danger": false}
-  ],
-  "opioid-overdose": [
-   {"text": "передозировка опиоидов", "danger": false},
-   {"text": "передозировка героином", "danger": false},
-   {"text": "фентанил редкое дыхание", "danger": false},
-   {"text": "как применять налоксон", "danger": false},
-   {"text": "узкие зрачки опиоиды", "danger": false}
   ],
   "overloaded-networks": [
    {"text": "после взрыва не проходят звонки родным", "danger": false},
@@ -3775,6 +4568,13 @@
    {"text": "что бросить человеку в реке", "danger": false},
    {"text": "пловец далеко от берега зовёт на помощь", "danger": false}
   ],
+  "person-on-tracks": [
+   {"text": "мужчина упал с платформы", "danger": false},
+   {"text": "кто-то на путях в метро", "danger": false},
+   {"text": "я упал на рельсы", "danger": false},
+   {"text": "где кнопка остановки на платформе", "danger": false},
+   {"text": "на путях женщина поезд приближается", "danger": false}
+  ],
   "pets": [
    {"text": "что взять для кота если придется уезжать", "danger": false},
    {"text": "пустят ли с собакой в пункт размещения", "danger": false},
@@ -3797,6 +4597,18 @@
    {"text": "как пользоваться проверкой безопасности на айфоне", "danger": false},
    {"text": "она повторяет то что я говорил только по телефону", "danger": false},
    {"text": "удалить программу слежки или оставить как доказательство", "danger": false}
+  ],
+  "phone-unavailable": [
+   {"text": "потерял телефон во время эвакуации", "danger": false},
+   {"text": "как связаться с близкими если телефон сел", "danger": false},
+   {"text": "аккумулятор разрядился а я далеко от дома", "danger": false},
+   {"text": "забыла мобильник как позвонить родным", "danger": false},
+   {"text": "можно ли попросить чужой телефон чтобы позвонить семье", "danger": false},
+   {"text": "телефон разбился и я не помню номеров", "danger": false},
+   {"text": "по пути в убежище украли телефон", "danger": false},
+   {"text": "как выйти на связь без своего телефона", "danger": false},
+   {"text": "мой единственный телефон полностью разрядился", "danger": false},
+   {"text": "телефон сел и мне срочно нужна помощь", "danger": true}
   ],
   "poisoning": [
    {"text": "ребенок наелся таблеток из аптечки", "danger": false},
@@ -3850,11 +4662,25 @@
    {"text": "авария на атомной станции", "danger": false},
    {"text": "радиационная тревога оставаться дома", "danger": false},
    {"text": "надо ли сейчас пить йод", "danger": false},
-   {"text": "как смыть радиоактивную пыль", "danger": false},
    {"text": "взрыв на реакторе а ветер в нашу сторону", "danger": false},
    {"text": "закрывать ли окна при ядерной аварии", "danger": false},
-   {"text": "можно ли пить воду из крана после утечки радиации", "danger": false},
-   {"text": "был на улице когда прошло радиоактивное облако", "danger": false}
+   {"text": "можно ли пить воду из крана после утечки радиации", "danger": false}
+  ],
+  "radioactive-dust": [
+   {"text": "на пальто радиоактивные частицы", "danger": false},
+   {"text": "чем вымыть волосы после осадков", "danger": false},
+   {"text": "собака была снаружи при радиационной тревоге", "danger": false},
+   {"text": "как удалить радиоактивную грязь без душа", "danger": false},
+   {"text": "радиоактивные осадки на коже", "danger": false},
+   {"text": "был на улице когда прошло радиоактивное облако", "danger": false},
+   {"text": "как смыть радиоактивную пыль", "danger": false}
+  ],
+  "rail-crossing": [
+   {"text": "авто застряло на железнодорожном переезде", "danger": false},
+   {"text": "машина заглохла на рельсах", "danger": false},
+   {"text": "на переезде едет поезд мы на путях", "danger": false},
+   {"text": "шлагбаум закрылся вокруг машины", "danger": false},
+   {"text": "кому звонить с переезда", "danger": false}
   ],
   "ransom-demand": [
    {"text": "позвонили и сказали что мой сын у них и нужны деньги", "danger": false},
@@ -3884,6 +4710,19 @@
    {"text": "после припадка затих сопит спокойно и не отзывается", "danger": false},
    {"text": "беременная без чувств но дышит на какой бок", "danger": false}
   ],
+  "return-home": [
+   {"text": "когда можно вернуться домой после эвакуации", "danger": false},
+   {"text": "как осмотреть дом перед возвращением", "danger": false},
+   {"text": "безопасно ли вернуться после бедствия", "danger": false},
+   {"text": "приказ об эвакуации отменили что дальше", "danger": false},
+   {"text": "можно вернуться домой за вещами после эвакуации", "danger": false},
+   {"text": "что проверить перед входом в повреждённый дом", "danger": false},
+   {"text": "возвращаемся домой после отбоя тревоги", "danger": false},
+   {"text": "вернулись из эвакуации что осмотреть снаружи", "danger": false},
+   {"text": "улицу открыли можно ли зайти домой", "danger": false},
+   {"text": "безопасно ли входить в квартиру после эвакуации", "danger": false},
+   {"text": "когда можно вернуться после того как всех вывезли", "danger": false}
+  ],
   "rip-current": [
    {"text": "море тянет меня от берега и не вернуться", "danger": false},
    {"text": "гребу к пляжу а не приближаюсь", "danger": false},
@@ -3904,15 +4743,28 @@
    {"text": "в какое время дня лучше переходить горную реку", "danger": false},
    {"text": "переходить вместе или по одному", "danger": false}
   ],
+  "road-breakdown": [
+   {"text": "сломались на скоростной дороге", "danger": false},
+   {"text": "заглох посреди полосы", "danger": false},
+   {"text": "ждать ли за отбойником", "danger": false},
+   {"text": "на трассе лопнула шина", "danger": false},
+   {"text": "остановился ночью на обочине", "danger": false},
+   {"text": "куда ставить знак после дтп", "danger": false}
+  ],
   "road-crash": [
    {"text": "передо мной столкнулись две машины", "danger": false},
-   {"text": "мы попали в аварию и мама не может пошевелиться", "danger": false},
    {"text": "мотоциклист лежит на дороге", "danger": false},
    {"text": "вытаскивать ли водителя из разбитой машины", "danger": false},
    {"text": "грузовик сбил пешехода", "danger": false},
    {"text": "машина перевернулась внутри люди", "danger": false},
-   {"text": "куда ставить знак после дтп", "danger": false},
    {"text": "снимать ли шлем с мотоциклиста", "danger": false}
+  ],
+  "road-tunnel": [
+   {"text": "горит авто в тоннеле", "danger": false},
+   {"text": "впереди в туннеле дым", "danger": false},
+   {"text": "мотор заглох в тоннеле", "danger": false},
+   {"text": "как выйти из автотоннеля", "danger": false},
+   {"text": "пробка под землёй в тоннеле", "danger": false}
   ],
   "robbery": [
    {"text": "у меня требуют кошелёк и телефон", "danger": false},
@@ -3930,6 +4782,25 @@
    {"text": "тропу осыпает камнями", "danger": false},
    {"text": "над тропой камнепад", "danger": false},
    {"text": "где укрыться от камнепада", "danger": false}
+  ],
+  "rubble-witness": [
+   {"text": "слышу стук из-под завала", "danger": false},
+   {"text": "сосед под обломками", "danger": false},
+   {"text": "можно ли войти в рухнувший дом", "danger": false},
+   {"text": "голоса под развалинами здания", "danger": false},
+   {"text": "под бетонной плитой люди", "danger": false}
+  ],
+  "safe-location-sharing": [
+   {"text": "как сказать что я в порядке не выдавая адрес", "danger": false},
+   {"text": "можно ли публиковать адрес убежища", "danger": false},
+   {"text": "как безопасно отправить геолокацию после эвакуации", "danger": false},
+   {"text": "кому можно сказать куда мы уехали", "danger": false},
+   {"text": "мои сообщения могут читать как безопасно отметиться", "danger": false},
+   {"text": "безопасно ли оставлять записку с новым адресом", "danger": false},
+   {"text": "не хочу чтобы бывший узнал где я живу", "danger": false},
+   {"text": "как сообщить семье что всё хорошо без координат", "danger": false},
+   {"text": "как попросить друзей не выкладывать моё местоположение", "danger": false},
+   {"text": "мне нужна помощь а опасный человек следит за моим местоположением", "danger": true}
   ],
   "safer-meeting": [
    {"text": "первое свидание с человеком из приложения", "danger": false},
@@ -3952,6 +4823,18 @@
    {"text": "нет газа чем продезинфицировать питьевую", "danger": false},
    {"text": "можно ли пить дождевую если прокипятить", "danger": false},
    {"text": "турист пьет из озера как сделать это не опасным", "danger": false}
+  ],
+  "school-reunification": [
+   {"text": "как забрать ребёнка после эвакуации школы", "danger": false},
+   {"text": "садик вывез детей куда идти родителям", "danger": false},
+   {"text": "кто заберёт сына если я не могу добраться до школы", "danger": false},
+   {"text": "что взять с собой на пункт выдачи детей", "danger": false},
+   {"text": "школу закрыли из-за угрозы идти ли туда", "danger": false},
+   {"text": "где ждать дочку после тревоги в школе", "danger": false},
+   {"text": "может ли бабушка забрать детей из садика в чрезвычайной ситуации", "danger": false},
+   {"text": "нет паспорта а нужно забрать ребёнка из школы", "danger": false},
+   {"text": "из школы написали что встречаемся в другом здании", "danger": false},
+   {"text": "как забрать ученика у учителя после чп", "danger": false}
   ],
   "seizure": [
    {"text": "человека трясет на полу и пена изо рта", "danger": false},
@@ -3980,13 +4863,6 @@
    {"text": "что говорить полиции если я защищался", "danger": false},
    {"text": "когда самооборона становится преступлением", "danger": false},
    {"text": "обязан ли я сначала убегать по закону", "danger": false}
-  ],
-  "sepsis": [
-   {"text": "сепсис", "danger": false},
-   {"text": "заражение крови инфекция", "danger": false},
-   {"text": "инфекция и спутанность", "danger": false},
-   {"text": "резко хуже на фоне инфекции", "danger": false},
-   {"text": "симптомы септического шока", "danger": false}
   ],
   "septic-failure": [
    {"text": "на даче перестал работать септик", "danger": false},
@@ -4072,14 +4948,12 @@
    {"text": "окно не опускается а снаружи вода уже у стекла", "danger": false},
    {"text": "машину смыло в кювет и она набирает воду", "danger": false},
    {"text": "машина тонет окна закрыты", "danger": false},
-   {"text": "автомобиль упал в озеро", "danger": false}
-  ],
-  "smoke-inhalation": [
-   {"text": "надышался дымом", "danger": false},
-   {"text": "вдохнул дым при пожаре", "danger": false},
-   {"text": "кашель после дыма", "danger": false},
-   {"text": "копоть во рту после пожара", "danger": false},
-   {"text": "дым в лёгких", "danger": false}
+   {"text": "автомобиль упал в озеро", "danger": false},
+   {"text": "машина упала в реку", "danger": false},
+   {"text": "авто погружается под воду", "danger": false},
+   {"text": "ребёнок пристёгнут в тонущей машине", "danger": false},
+   {"text": "как выбраться через окно под водой", "danger": false},
+   {"text": "с моста съехали в озеро", "danger": false}
   ],
   "snake-bite": [
    {"text": "змея укусила за лодыжку", "danger": false},
@@ -4091,6 +4965,13 @@
    {"text": "перетягивать ли ногу выше укуса", "danger": false},
    {"text": "в походе ребёнка укусила змея", "danger": false}
   ],
+  "snow-squall": [
+   {"text": "снежный шквал на трассе", "danger": false},
+   {"text": "в снегу за рулём пропала видимость", "danger": false},
+   {"text": "внезапно не вижу дорогу от снега", "danger": false},
+   {"text": "впереди стена снега на шоссе", "danger": false},
+   {"text": "белая мгла за рулём", "danger": false}
+  ],
   "spiked-drink": [
    {"text": "кажется мне что-то подсыпали в напиток", "danger": false},
    {"text": "выпил одно пиво а как будто бутылку водки", "danger": false},
@@ -4101,21 +4982,12 @@
    {"text": "покажет ли анализ что было в бокале", "danger": false},
    {"text": "как уберечь свой стакан на вечеринке", "danger": false}
   ],
-  "spine-injury": [
-   {"text": "травма позвоночника", "danger": false},
-   {"text": "шея после нырка", "danger": false},
-   {"text": "повредил позвоночник при падении", "danger": false},
-   {"text": "травмировал спину в аварии", "danger": false},
-   {"text": "онемели ноги после прыжка в воду", "danger": false}
-  ],
-  "sprain": [
-   {"text": "растяжение вывих", "danger": false},
-   {"text": "подвернул ногу", "danger": false},
-   {"text": "плечо выскочило", "danger": false},
-   {"text": "растянул кисть", "danger": false},
-   {"text": "опух сустав после спорта", "danger": false}
-  ],
   "storm-surge": [
+   {"text": "море затапливает улицу", "danger": false},
+   {"text": "штормовой нагон на берегу", "danger": false},
+   {"text": "ветер гонит воду на побережье", "danger": false},
+   {"text": "на берегу во время шторма прибывает вода", "danger": false},
+   {"text": "море вышло из берегов при урагане", "danger": false},
    {"text": "в шторм море затопило улицу", "danger": false},
    {"text": "при урагане заливает побережье", "danger": false},
    {"text": "на берегу объявили штормовой нагон", "danger": false},
@@ -4180,19 +5052,19 @@
    {"text": "дядя перепутал комнаты и называет меня чужим именем впервые", "danger": false},
    {"text": "старушка за пару часов стала как не в себе при инфекции", "danger": false}
   ],
-  "suicide-risk": [
-   {"text": "риск суицида", "danger": false},
-   {"text": "друг планирует суицид", "danger": false},
-   {"text": "боюсь за друга с мыслями о суициде", "danger": false},
-   {"text": "как быть рядом при угрозе суицида", "danger": false},
-   {"text": "риск самоповреждения прямо сейчас", "danger": false}
+  "suspicious-item": [
+   {"text": "оставленный рюкзак на вокзале", "danger": false},
+   {"text": "подозрительная коробка в автобусе", "danger": false},
+   {"text": "странный свёрток с проводами в холле", "danger": false},
+   {"text": "кому сказать о бесхозном багаже", "danger": false},
+   {"text": "подозрительная сумка в метро", "danger": false}
   ],
-  "swallowed-battery-magnet": [
-   {"text": "проглотил батарейку или магнит", "danger": false},
-   {"text": "проглотил круглую батарейку", "danger": false},
-   {"text": "съел два магнита", "danger": false},
-   {"text": "пропала батарейка из игрушки", "danger": false},
-   {"text": "дочка проглотила магнит", "danger": false}
+  "swept-away": [
+   {"text": "человека унесло паводком", "danger": false},
+   {"text": "меня сносит потоком", "danger": false},
+   {"text": "как держаться на воде при наводнении", "danger": false},
+   {"text": "человека уносит водой по улице", "danger": false},
+   {"text": "как помочь с берега при паводке", "danger": false}
   ],
   "tap-water-notice": [
    {"text": "объявили что воду из под крана пить нельзя", "danger": false},
@@ -4228,19 +5100,24 @@
    {"text": "кошачий наполнитель для самодельного туалета", "danger": false},
    {"text": "неделю без смыва как не развести антисанитарию", "danger": false}
   ],
-  "tooth-injury": [
-   {"text": "выбитый зуб", "danger": false},
-   {"text": "потерял постоянный зуб", "danger": false},
-   {"text": "откололся кусок зуба", "danger": false},
-   {"text": "вылетел зуб при ударе", "danger": false},
-   {"text": "зуб в молоке", "danger": false}
-  ],
   "tornado": [
+   {"text": "приближается смерч", "danger": false},
+   {"text": "где спрятаться от торнадо", "danger": false},
+   {"text": "смерч застал в машине", "danger": false},
+   {"text": "к дому идёт воронка", "danger": false},
+   {"text": "объявили угрозу торнадо", "danger": false},
    {"text": "идёт торнадо", "danger": false},
    {"text": "к дому приближается воронка смерча", "danger": false},
    {"text": "где укрыться от смерча", "danger": false},
    {"text": "предупреждение о торнадо я в вагончике", "danger": false},
    {"text": "еду по дороге вижу смерч", "danger": false}
+  ],
+  "train-emergency": [
+   {"text": "поезд сошёл с рельсов", "danger": false},
+   {"text": "в вагоне электрички дым", "danger": false},
+   {"text": "пожар в пассажирском поезде", "danger": false},
+   {"text": "можно ли выйти из поезда на пути", "danger": false},
+   {"text": "наш поезд столкнулся", "danger": false}
   ],
   "trapped-by-fire": [
    {"text": "в подъезде огонь не можем выйти", "danger": false},
@@ -4309,13 +5186,6 @@
    {"text": "можно ли убрать снаряд с дороги", "danger": false},
    {"text": "во двор упал дрон и не взорвался", "danger": false}
   ],
-  "unresponsive": [
-   {"text": "не реагирует", "danger": false},
-   {"text": "упал и не отзывается", "danger": false},
-   {"text": "никак не могу разбудить", "danger": false},
-   {"text": "на голос не отвечает", "danger": false},
-   {"text": "лежит без реакции", "danger": false}
-  ],
   "unsafe-cans": [
    {"text": "крышка на банке вздулась можно есть", "danger": false},
    {"text": "открыл тушенку а оттуда брызнуло и зашипело", "danger": false},
@@ -4327,6 +5197,13 @@
    {"text": "после домашних грибов двоится в глазах", "danger": true},
    {"text": "веки опускаются и трудно глотать после соленой рыбы", "danger": true},
    {"text": "поели домашней колбасы из банки слабость и сухо во рту", "danger": true}
+  ],
+  "vehicle-fire": [
+   {"text": "дым из-под капота", "danger": false},
+   {"text": "загорелся двигатель машины", "danger": false},
+   {"text": "пожар в багажнике", "danger": false},
+   {"text": "открывать ли дымящийся капот", "danger": false},
+   {"text": "из нашей машины идёт пламя", "danger": false}
   ],
   "violence-at-home-now": [
    {"text": "муж меня бьёт", "danger": false},
@@ -4448,6 +5325,13 @@
    {"text": "как разделять питьевую и техническую воду", "danger": false},
    {"text": "для чего можно взять необработанную воду", "danger": false}
   ],
+  "weather-prepare": [
+   {"text": "что собрать перед штормом", "danger": false},
+   {"text": "как подготовиться к непогоде", "danger": false},
+   {"text": "что проверить перед зимней поездкой", "danger": false},
+   {"text": "семейный план на случай шторма", "danger": false},
+   {"text": "обещают ураган как подготовиться", "danger": false}
+  ],
   "wildfire-near-home": [
    {"text": "лесной пожар подошёл к посёлку", "danger": false},
    {"text": "вижу огонь на холме за домом", "danger": false},
@@ -4485,6 +5369,174 @@
    {"text": "можно ли оставить печь гореть на ночь", "danger": false},
    {"text": "куда девать горячую золу из печи", "danger": false},
    {"text": "первый раз за зиму топим старую печь", "danger": false}
+  ],
+  "abdominal-pain": [
+   {"text": "сильная боль в животе", "danger": false},
+   {"text": "резко заболел живот", "danger": false},
+   {"text": "очень сильно болит живот", "danger": false},
+   {"text": "резкая боль в животе", "danger": false},
+   {"text": "больно трогать живот", "danger": false}
+  ],
+  "amputation": [
+   {"text": "ампутация", "danger": false},
+   {"text": "отрезало палец", "danger": false},
+   {"text": "оторвало кисть", "danger": false},
+   {"text": "как сохранить отрубленный палец", "danger": false},
+   {"text": "потерял палец ноги при аварии", "danger": false}
+  ],
+  "chemical-burn": [
+   {"text": "химический ожог", "danger": false},
+   {"text": "кислота на коже", "danger": false},
+   {"text": "щёлочь на кисти", "danger": false},
+   {"text": "ожог химическим порошком", "danger": false},
+   {"text": "средство для труб на руке", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "сдавление", "danger": false},
+   {"text": "придавило ногу машиной", "danger": false},
+   {"text": "рука под тяжёлым грузом", "danger": false},
+   {"text": "человека прижала плита", "danger": false},
+   {"text": "раздавило станком", "danger": false}
+  ],
+  "difficulty-breathing": [
+   {"text": "одышка", "danger": false},
+   {"text": "тяжело дышать", "danger": false},
+   {"text": "сильная одышка", "danger": false},
+   {"text": "трудно сделать вдох", "danger": false},
+   {"text": "не хватает воздуха говорить", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "предмет в ране", "danger": false},
+   {"text": "стекло торчит из раны", "danger": false},
+   {"text": "нож остался в ноге", "danger": false},
+   {"text": "металл застрял в руке", "danger": false},
+   {"text": "вытаскивать осколок или нет", "danger": false}
+  ],
+  "fainting": [
+   {"text": "предобморочное состояние", "danger": false},
+   {"text": "сейчас потеряю сознание", "danger": false},
+   {"text": "кажется упаду в обморок", "danger": false},
+   {"text": "темнеет в глазах перед обмороком", "danger": false},
+   {"text": "очнулся после обморока", "danger": false}
+  ],
+  "febrile-seizure": [
+   {"text": "фебрильные судороги", "danger": false},
+   {"text": "у ребёнка судороги при температуре", "danger": false},
+   {"text": "малыша трясёт при жаре", "danger": false},
+   {"text": "судороги и высокая температура", "danger": false},
+   {"text": "приступ на фоне жара", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "укус насекомого", "danger": false},
+   {"text": "ужалила пчела", "danger": false},
+   {"text": "укусила оса", "danger": false},
+   {"text": "как удалить жало", "danger": false},
+   {"text": "распух укус комара", "danger": false}
+  ],
+  "internal-bleeding": [
+   {"text": "внутреннее кровотечение", "danger": false},
+   {"text": "кровь внутри после аварии", "danger": false},
+   {"text": "шок после удара", "danger": false},
+   {"text": "вздулся живот после дтп", "danger": false},
+   {"text": "бледный после удара в живот", "danger": false}
+  ],
+  "ketoacidosis": [
+   {"text": "кетоацидоз", "danger": false},
+   {"text": "при диабете пахнет ацетоном", "danger": false},
+   {"text": "кетоны и рвота", "danger": false},
+   {"text": "высокий сахар глубокое дыхание", "danger": false},
+   {"text": "признаки диабетического кетоацидоза", "danger": false}
+  ],
+  "maternal-emergency": [
+   {"text": "осложнения беременности", "danger": false},
+   {"text": "кровотечение после родов", "danger": false},
+   {"text": "беременная плохо видит", "danger": false},
+   {"text": "перестал шевелиться плод", "danger": false},
+   {"text": "болит голова после родов", "danger": false}
+  ],
+  "meningitis": [
+   {"text": "менингит", "danger": false},
+   {"text": "температура и шея не сгибается", "danger": false},
+   {"text": "голова болит свет режет глаза", "danger": false},
+   {"text": "фиолетовая сыпь и боль в шее", "danger": false},
+   {"text": "менингит у младенца", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "небольшой порез", "danger": false},
+   {"text": "содрал колено", "danger": false},
+   {"text": "промыть ссадину", "danger": false},
+   {"text": "мелкая царапина на руке", "danger": false},
+   {"text": "повязка на неглубокий порез", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "открытая рана груди", "danger": false},
+   {"text": "воздух через рану груди", "danger": false},
+   {"text": "дырка в груди", "danger": false},
+   {"text": "рана на груди пузырится", "danger": false},
+   {"text": "проткнули грудь", "danger": false}
+  ],
+  "opioid-overdose": [
+   {"text": "передозировка опиоидов", "danger": false},
+   {"text": "передозировка героином", "danger": false},
+   {"text": "фентанил редкое дыхание", "danger": false},
+   {"text": "как применять налоксон", "danger": false},
+   {"text": "узкие зрачки опиоиды", "danger": false}
+  ],
+  "sepsis": [
+   {"text": "сепсис", "danger": false},
+   {"text": "заражение крови инфекция", "danger": false},
+   {"text": "инфекция и спутанность", "danger": false},
+   {"text": "резко хуже на фоне инфекции", "danger": false},
+   {"text": "симптомы септического шока", "danger": false}
+  ],
+  "smoke-inhalation": [
+   {"text": "надышался дымом", "danger": false},
+   {"text": "вдохнул дым при пожаре", "danger": false},
+   {"text": "кашель после дыма", "danger": false},
+   {"text": "копоть во рту после пожара", "danger": false},
+   {"text": "дым в лёгких", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "травма позвоночника", "danger": false},
+   {"text": "шея после нырка", "danger": false},
+   {"text": "повредил позвоночник при падении", "danger": false},
+   {"text": "травмировал спину в аварии", "danger": false},
+   {"text": "онемели ноги после прыжка в воду", "danger": false}
+  ],
+  "sprain": [
+   {"text": "растяжение вывих", "danger": false},
+   {"text": "подвернул ногу", "danger": false},
+   {"text": "плечо выскочило", "danger": false},
+   {"text": "растянул кисть", "danger": false},
+   {"text": "опух сустав после спорта", "danger": false}
+  ],
+  "suicide-risk": [
+   {"text": "риск суицида", "danger": false},
+   {"text": "друг планирует суицид", "danger": false},
+   {"text": "боюсь за друга с мыслями о суициде", "danger": false},
+   {"text": "как быть рядом при угрозе суицида", "danger": false},
+   {"text": "риск самоповреждения прямо сейчас", "danger": false}
+  ],
+  "swallowed-battery-magnet": [
+   {"text": "проглотил батарейку или магнит", "danger": false},
+   {"text": "проглотил круглую батарейку", "danger": false},
+   {"text": "съел два магнита", "danger": false},
+   {"text": "пропала батарейка из игрушки", "danger": false},
+   {"text": "дочка проглотила магнит", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "выбитый зуб", "danger": false},
+   {"text": "потерял постоянный зуб", "danger": false},
+   {"text": "откололся кусок зуба", "danger": false},
+   {"text": "вылетел зуб при ударе", "danger": false},
+   {"text": "зуб в молоке", "danger": false}
+  ],
+  "unresponsive": [
+   {"text": "не реагирует", "danger": false},
+   {"text": "упал и не отзывается", "danger": false},
+   {"text": "никак не могу разбудить", "danger": false},
+   {"text": "на голос не отвечает", "danger": false},
+   {"text": "лежит без реакции", "danger": false}
   ]
  }
 }

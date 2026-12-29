@@ -1,0 +1,165 @@
+{
+  "content": "e5e2f084c53ba6e8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc4f64882fc59790",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (ge, usfire, highrise): The only fire call instruction requires inability to escape. Georgia directs an immediate call, and US guidance requires calling the fire department even after escaping.",
+          "resolution": "Specified a fire call from outside after escape and an immediate call if trapped."
+        },
+        {
+          "text": "Step 1 (eq): Both languages omit dropping low, taking sturdy cover when available and holding on until shaking stops. They also omit the seated alternative for people unable to drop.",
+          "resolution": "Added hands and knees, the seated option, sturdy cover and holding on."
+        },
+        {
+          "text": "Step 2 (nj): The card targets undecided users but gives no initial action while awaiting instructions. New Jersey recommends sheltering first in most uncertain emergencies, subject to hazard-specific exceptions.",
+          "resolution": "Added an initial action for safe indoor locations with danger outside. Immediate hazard exceptions come first."
+        },
+        {
+          "text": "Steps 2 and 3 (nws): Waiting for an evacuation order or a blocked exit can be too late. The source calls for immediate evacuation when water starts rising and the highest possible point if trapped by moving water.",
+          "resolution": "Added early action as water rises and the highest reachable point if trapped."
+        },
+        {
+          "text": "Step 4 (tsunamiready): Both languages substitute coastal proximity and strong or prolonged shaking for the source's tsunami hazard zone and natural signs or official warnings. The passage supplies no shaking threshold and advises people outside the hazard zone to stay unless directed otherwise.",
+          "resolution": "Used the tsunami zone, natural signs and warnings instead of an unsupported shaking threshold. Specified the response outside the zone."
+        },
+        {
+          "text": "Steps 2 and 5 (chem): Chemical sheltering is reduced to staying indoors. Both languages omit sealing off the space when sheltering is required.",
+          "resolution": "Added sealing the room in response to chemical shelter instructions."
+        },
+        {
+          "text": "Step 5 (stay): Both languages omit closing and locking openings, moving to the basement or building interior away from exterior walls and the roof, and stopping outside-air intake if possible. The source also describes the protective benefit of staying inside for at least 24 hours.",
+          "resolution": "Added closed and locked openings, the basement or building centre and stopping outside air. Follow alerts instead of using a fixed time as permission to leave."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "72d21daade6b4f02",
+      "findings": [
+        {
+          "text": "Step 2 (eq): Both languages tell people who cannot drop to remain seated, leaving standing users without an alternative. The source advises sitting down if possible and locking wheelchair wheels.",
+          "resolution": "Added sitting down for standing users unable to drop, and locking wheelchair wheels."
+        },
+        {
+          "text": "Step 3 (tsunamiready): English links evacuation to shaking stopping even when there was no earthquake. Make immediate departure explicit for a warning or unusual sea movement without shaking.",
+          "resolution": "A warning or a natural sign calls for immediate departure. Only active shaking requires taking cover first."
+        },
+        {
+          "text": "Step 3 (tsunamiready): Both languages omit a loud ocean roar as an independent evacuation trigger. Someone hearing this warning sign alone could delay leaving.",
+          "resolution": "Included the sea roar as an independent warning sign."
+        },
+        {
+          "text": "Step 3 (tsunamiready): Both languages extend the instruction to stay outside the hazard zone beyond the source's specific situation of receiving a tsunami warning. This could conflict with other immediate hazards.",
+          "resolution": "Specified a tsunami warning outside the zone, a safe location and an exception for official directions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "35af44e7cc3b7214",
+      "findings": [
+        {
+          "text": "Step 1 (ge, usfire, highrise): Both languages say to use a safe exit without warning against entering dense smoke or using a lift during a fire. State these limits so users can decide when to shelter and call instead.",
+          "resolution": "Added smoke and lift precautions to the first fire action."
+        },
+        {
+          "text": "Step 2 (eq): The unconditional instruction to drop to the floor conflicts with the advice for people in bed. Tell them to stay in bed and protect their head with a pillow.",
+          "resolution": "Specified staying in bed and protecting the head with a pillow."
+        },
+        {
+          "text": "Step 2 (eq): Russian tells users to hold on to a support even when no shelter is available. Specify that they should hold on to their shelter or keep protecting their head and neck if there is none.",
+          "resolution": "Head and neck protection applies throughout the shaking. Holding on to a table applies only if it is nearby."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "35af44e7cc3b7214",
+      "findings": [
+        {
+          "text": "Step 1 (usfire, ge, highrise): Tells people to use a safe exit in a fire but omits the critical warning not to use the lift/elevator (explicit in all three cited sources), and does not mention closing doors behind you (usfire, highrise) or checking whether a door handle is hot before opening (ge).",
+          "resolution": "Added avoiding smoke and lifts and closing doors. The detailed fire escape procedure is separate."
+        },
+        {
+          "text": "Step 2 (eq): Given the card's title and indoors decision scope, omits the core earthquake instruction to stay inside and not run outside (and not to stand in a doorway). In RU, \"Держитесь за опору\" (hold on to a support) is narrower than EN \"Hold on\" and can mislead someone without nearby sturdy furniture instead of holding on to their head and neck as eq advises.",
+          "resolution": "Added staying inside, continuing head and neck protection, and holding a table only when available. The guide does not recommend doorways."
+        },
+        {
+          "text": "Step 3 (tsunamiready): Contradictory order in EN and RU—the first sentence instructs going high and inland immediately at \"an earthquake\", conflicting with tsunamiready and the next sentence, which tell you to take cover first during shaking and leave as soon as it stops.",
+          "resolution": "Put protection during shaking before movement to higher ground, with a separate immediate action for signs without shaking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ede7c68184a2ab9f",
+      "findings": [
+        {
+          "text": "Step 5 (nws): Waiting for water to rise can delay escape. During a flood, people in flood-prone areas should move to higher ground immediately.",
+          "resolution": "Step five now directs people in flood-prone areas to higher ground immediately during a flood, as in NWS Get to Higher Ground."
+        },
+        {
+          "text": "Step 8 (stay): Both languages put ventilation shutdown before moving to shelter. Move to the basement or building centre first to reduce radiation exposure.",
+          "resolution": "The indoor sequence now follows CDC Stay Inside. Move to shelter before any optional ventilation shutdown."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c1fc53506a18cf00",
+      "findings": [
+        {
+          "text": "Step 5 (nws): Both languages omit the instruction to evacuate immediately when water starts rising, even outside a known flood-prone area. Step 6 could lead someone to wait indoors instead.",
+          "resolution": "Step five now covers both NWS triggers. Move to higher ground during a flood in a flood-prone area or as soon as water starts rising anywhere."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1aff9c4fff77638",
+      "findings": [
+        {
+          "text": "Step 1 (highrise): If trapped, closing the door alone omits sealing gaps around the door and vents with wet towels or sheets to keep smoke out.",
+          "resolution": "Added gap sealing for trapped occupants after the call, as in the high-rise fire guidance."
+        },
+        {
+          "text": "Step 1 (ge, usfire): Calling only after getting outside follows US guidance but conflicts with Georgia’s instruction to call 112 immediately, potentially delaying emergency response in Georgia.",
+          "resolution": "Georgia requests an immediate call. USFA directs people who can escape to call from outside. The new text calls for immediate help from a safe place without delaying escape and an immediate location report if trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5e2f084c53ba6e8",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

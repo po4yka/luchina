@@ -1,0 +1,82 @@
+{
+  "content": "2c3a0f6feb174d92",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ae724f74d49cf18a",
+      "findings": [
+        {
+          "text": "Step 1 (avon, vulnerable, L60–79): Both languages treat inability to stay safe independently as an automatic emergency-call trigger after a missed check-in. The UK sources distinguish immediate danger from non-emergency missing-person reports. The Herbert Protocol passage concerns advance preparation.",
+          "resolution": "Reserved the emergency call for immediate danger and separated it from prompt police reporting."
+        },
+        {
+          "text": "Steps 2–5 (hours, L207–214): Both languages imply that concerned callers must complete the preliminary checks before contacting police. Reporting is appropriate as soon as the person’s whereabouts are unknown and there is concern for their safety.",
+          "resolution": "Put the right to report promptly before checks, without waiting for another check-in."
+        },
+        {
+          "text": "Steps 4–5 (avon, vulnerable, L62–65): Neither language tells callers to provide police with known risk factors, required medication, a recent photograph or a physical description. These details inform risk assessment and the search.",
+          "resolution": "Added a recent photo, a physical description, risks, required medicines and whether the person has them."
+        },
+        {
+          "text": "Step 5 (found, L16–18, L53–57): Both languages omit stopping public appeals and removing missing-person posters where possible. Clarify that helpers can be told the person was found without disclosing an adult’s whereabouts against their wishes.",
+          "resolution": "Added the distinction between notifying helpers and disclosing an adult’s location, and how to stop public appeals."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6a403c90de4eeae8",
+      "findings": [
+        {
+          "text": "Step 4 (avon): The English wording can exclude essential medicines the person does not have with them. Ask which medicines they need and whether they have them, as the Russian version does.",
+          "resolution": "Police now receive both pieces of information independently, including any required medicine the person does not have."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3ca99618b69b67ec",
+      "findings": [
+        {
+          "text": "Step 4 (avon, Step 1; hours, Start the search): Both languages omit checking the person's home or last known location when safe. Someone who has fallen or is injured may be unable to answer messages. Include this check without delaying an urgent report.",
+          "resolution": "Added a safe check of the home or last known location, without delaying a police report."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3ca99618b69b67ec",
+      "findings": [
+        {
+          "text": "Step 4 (hours): Cites hours 'Look after yourself' but omits its concrete safety instruction to take someone with you or tell someone where you are going if searching in unfamiliar places or in the dark. RU 'Не ищите в опасных местах' also narrows EN 'Stay out of danger', and RU 'время последней связи' narrows EN 'last confirmed contact'.",
+          "resolution": "The revised step limits the check to the home or last known place if safe. It does not direct an extended search in unfamiliar places or at night. The rest of the search precautions belong in the dedicated missing person guides."
+        },
+        {
+          "text": "Step 4 (avon, hours): Jumps from asking others and recording attempts to 'Give police a recent photo...' without stating the escalation trigger after Step 2's 'Otherwise' path (report to police without waiting 24 hours if you still cannot confirm safety or fear for the person).",
+          "resolution": "Step one gives the reporting trigger as soon as the whereabouts are unknown and safety is in doubt. The revised fourth step also forbids delaying that report."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2c3a0f6feb174d92",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

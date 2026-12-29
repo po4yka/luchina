@@ -130,7 +130,7 @@ def compare_with_commit(ref):
         compare(coverage(Path(tmp)), coverage(RESOURCES))
 
 
-def check_people(groups, boards, studies):
+def check_people(groups, boards, studies, revisions=None):
     """The first step is 1 in both the design register and the study file. The last result names the studies that the app hides until a new comparison."""
     steps = {f"{name}/{step}": (family, record, name, step)
              for group in groups.values() for name, record in group.items()
@@ -141,12 +141,33 @@ def check_people(groups, boards, studies):
     hidden = sorted(scene for (kind, _, scene), (_, state) in coverage(RESOURCES, studies).items()
                     if kind == "Debug" and state != "available")
 
+    if revisions is None:
+        revisions = load(DESIGNS / "revisions.json")
+    require(isinstance(revisions, dict), "Expected study comparisons by scene")
+    checks = set()
+    for scene, row in revisions.items():
+        require(scene in studies and isinstance(row, dict)
+                and set(row) <= {"guide", "step", "check", "designStep", "companion"}
+                and not ("designStep" in row and "companion" in row)
+                and type(row.get("step")) is int and row["step"] > 0
+                and (row.get("guide"), row["step"]) == (studies[scene]["guide"], studies[scene]["step"]),
+                f"{scene}: wrong step for comparison")
+        require(isinstance(row.get("check"), str) and row["check"].strip() and row["check"].strip() not in checks,
+                f"{scene}: missing or duplicate viewer check")
+        checks.add(row["check"].strip())
+
     def bind(key, scene):
         _, guide, name, step = steps[key]
         require(name not in GUIDES["APP_GUIDES"] and not guide["steps"][step - 1][2].startswith("Text first."),
                 f"{key}: active and text steps cannot have a Debug study")
         require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
         source = studies[scene]
+        revision = revisions.get(scene, {})
+        if "designStep" in revision:
+            original = revision["designStep"]
+            require(type(original) is int and original == step and original != source["step"]
+                    and guide["content"] != source["content"], f"{scene}: wrong original design step")
+            step = revision["step"]
         require(type(source["step"]) is int and type(source["version"]) is int
                 and set(source) == {"guide", "step", "version", "content"}
                 and (source["guide"], source["step"]) == (name, step), f"{key}: wrong step for study {scene}")
@@ -173,6 +194,16 @@ def check_people(groups, boards, studies):
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")
         bind(key, scene)
+    # Two actions can move to one step. A second study needs its own check and a
+    # direct link to the primary storyboard for that step.
+    for scene, row in revisions.items():
+        if "companion" in row:
+            primary = row["companion"]
+            key = f"{row['guide']}/{row['step']}"
+            require(isinstance(primary, str) and primary in used and "companion" not in revisions.get(primary, {})
+                    and key in steps and (studies[primary]["guide"], studies[primary]["step"]) == (row["guide"], row["step"]),
+                    f"{scene}: missing companion on the same step")
+            bind(key, scene)
     require(set(studies) - used <= set(hidden), f"Studies without a storyboard: {sorted(set(studies) - used - set(hidden))}")
     return len(expected), movements, hidden
 
@@ -237,20 +268,36 @@ def main():
     counts, families, waiting = check(groups, active)
     boards, studies = read_people()
     total, previews, hidden = check_people(groups, boards, studies)
-    models = {(s["guide"], s["step"]): name for name, s in studies.items() if name not in hidden}
+    models = {}
+    for scene, source in studies.items():
+        if scene not in hidden:
+            models.setdefault((source["guide"], source["step"]), []).append(scene)
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
             parser.error(f"{args.guide}: {waiting.get(args.guide, 'unknown guide')}")
         steps = [step["text"]["en"] for step in load(RESOURCES / "Guides" / f"{args.guide}.json")["steps"]]
-        for number, (family, action, test) in enumerate(group[args.guide]["steps"], 1):
-            if args.guide in active:
-                state = active[args.guide]["steps"][number - 1]
-            elif scene := models.get((args.guide, number)):
-                state = f"Debug study: {scene}"
+        revisions = load(DESIGNS / "revisions.json")
+        current_design = args.guide not in waiting
+        for number, text in enumerate(steps, 1):
+            scenes = models.get((args.guide, number), [])
+            if not current_design:
+                print(f"{number}. Design needs review\n   {text}")
             else:
-                state = "text first" if test.startswith("Text first.") else "design only"
-            print(f"{number}. {family} · {state}\n   {steps[number - 1] if number <= len(steps) else 'The guide has no such step.'}\n   {action}\n   {test}")
+                family, action, test = group[args.guide]["steps"][number - 1]
+                if args.guide in active:
+                    state = active[args.guide]["steps"][number - 1]
+                elif scenes:
+                    state = "Debug"
+                else:
+                    state = "text first" if test.startswith("Text first.") else "design only"
+                print(f"{number}. {family} · {state}\n   {text}\n   {action}\n   {test}")
+            for scene in scenes:
+                print(f"   Debug study: {scene}")
+                if scene in revisions:
+                    print(f"   Check: {revisions[scene]['check']}")
+            if not current_design:
+                continue
             if family in PEOPLE:
                 row = boards[family][f"{args.guide}/{number}"]
                 for field in ("view", "start", "motion", "check"):

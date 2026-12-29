@@ -1,5 +1,5 @@
 {
-  "content": "35648a5ce09a51dc",
+  "content": "04a2857f04290752",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -627,19 +627,11 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "2983dc7445c4adae",
+      "content": "b13ce78af0a676f4",
       "findings": [
         {
-          "text": "Step 1: Include slurred speech and slow breathing in the hypothermia warning. NHS identifies these emergency signs, and CDC requires treating suspected hypothermia first.",
-          "resolution": "Added speech and breathing warnings."
-        },
-        {
-          "text": "Step 6: Make armpit warming explicitly conditional on preventing refreezing. The unconditional instruction conflicts with the preceding warning and MedlinePlus guidance.",
-          "resolution": "Limited warming to situations without a risk of refreezing."
-        },
-        {
-          "text": "Step 7: Restore the rewarming duration and endpoint. MedlinePlus specifies 15–30 minutes in warm water, with softening and return of colour and sensation indicating completion.",
-          "resolution": "Added the rewarming range and signs of recovery."
+          "text": "High, step 1, EN/RU: Emergency signs omit slurred speech and slow breathing. Severe shivering is narrower than the NHS criterion of constant shivering. High, step 4, EN/RU: Emergency escalation for severe frostbite follows shelter and rewarming precautions, potentially delaying the emergency call. High, step 4, EN/RU: The 'soon' urgency and unspecified timing for other frostbite obscure CDC advice to seek medical attention as soon as possible. Medium, step 4, EN/RU: Hospital referral does not specify an emergency department, as required by NHS guidance. Medium, step 7, EN/RU: Omits MedlinePlus's 15–30-minute immersion duration and completion signs of softened skin, restored color and sensation. Medium, step 7, EN/RU: Omits cheeks from warm-cloth treatment and the instruction to repeat applications. Medium, step 7, EN/RU: Supplied excerpts do not establish the unaffected-hand temperature test. Medium, step 8, EN/RU: Omits dry sterile dressings, separation of affected fingers and toes, and minimal movement of thawed areas. Medium, step 9, EN/RU: Omits the NHS prohibition against taking a hot bath to warm up. Medium, step 9, EN/RU: The cited MedlinePlus DO NOT section is absent. The supplied excerpts do not establish the blister instruction.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
         }
       ]
     },
@@ -648,8 +640,78 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "35648a5ce09a51dc",
-      "findings": []
+      "content": "303dffbd326ae4d2",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Hypothermia treatment depends on a potentially unavailable card. Include immediate shelter, dry insulation and keeping the person awake. Medium, step 7, EN/RU: Rewarming lacks both the recommended 15–30-minute duration and the endpoint of soft skin with restored colour and sensation. Medium, step 9, EN/RU: The supplied excerpts lack the cited MedlinePlus prohibition against breaking blisters. This advice cannot be verified.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5f82c6249a6b62fb",
+      "findings": [
+        {
+          "text": "Medium, step 4, RU: Narrows the prohibition on direct dry heat to fires and heaters. Hair dryers remain unmentioned even in step 9. Medium, step 7, EN/RU: Omits MedlinePlus's recommended water temperature of 40–42.2°C and continuous circulation during immersion. Numb skin cannot reliably judge temperature.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "707d475f8b5926fa",
+      "findings": [
+        {
+          "text": "High, step 1, RU: Treating hypothermia explicitly depends on a potentially unavailable card. Give the immediate warming instructions directly before referring elsewhere. High, step 6, EN/RU: Hand rewarming requires only absence of refreezing risk, unlike step 7. Explicitly exclude concurrent untreated hypothermia. Medium, step 7, EN/RU: Evidence gap. The supplied excerpts do not specify testing water with unaffected skin. MedlinePlus instead specifies 40–42.2°C.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f23f9af0d7d2822",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: The scope includes numb skin without cold exposure, potentially directing unrelated numbness to frostbite treatment. High, step 1, EN/RU: For suspected hypothermia, omit neither staying with the person nor talking to keep them awake. The linked card may be unavailable. Medium, step 7, EN/RU: Missing evidence. The supplied excerpts do not specify testing water with unaffected skin, although they support warm, never hot water.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "488b11780929da72",
+      "findings": [
+        {
+          "text": "Medium, step 6, EN/RU: Missing the prompt-care pathway. MedlinePlus recommends sterile dressings, separating affected digits and emergency transport when medical help is quickly available. Medium, step 7, EN/RU: No instruction addresses persistent numbness or abnormal colour after rewarming. MedlinePlus specifies medical assessment if these do not resolve promptly.",
+          "resolution": "NHS and CDC give priority to hypothermia, shelter, prompt care and protection against direct heat and walking. MedlinePlus adds the refreezing limit, water movement, duration, dressings and end signs. CDC Preventing Frostbite explicitly tests comfortable warmth on unaffected skin. This guide uses that method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "04a2857f04290752",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: The Hypothermia card may be unavailable. Make the reference conditional on availability.",
+          "resolution": "The instructions precede the link. The guide verifier requires approval of every named target before approval of the referring card."
+        }
+      ]
     }
   ],
   "decision": null

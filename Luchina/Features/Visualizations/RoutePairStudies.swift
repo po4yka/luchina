@@ -154,22 +154,30 @@ extension SceneDrawing {
             box(support, [0.041, 0.077, 0.151], .graphite, radius: 0.009,
                 rotation: simd_quatf(angle: a, axis: routeUp))
         }
-        for i in 0 ... 7 {
-            let a = Float(i) * .pi / 4
-            let h = 0.15 + 0.032 * sin(11 * t + a)
-            ball(hub + [0.31 * sin(a), 0.067, 0.31 * cos(a)], [0.123, h, 0.111], .blue)
+        let off = alternate ? phase(t, 0.38, 0.55) : 0
+        let knob = V3(1.43, 0.864, 0.931)
+        let spin = simd_quatf(angle: -1.57 * (1 - off), axis: [0, 0, 1])
+        cylinder(knob, radius: 0.132, height: 0.112, .graphite,
+                 rotation: simd_quatf(angle: .pi / 2, axis: [1, 0, 0]))
+        box(knob + spin.act([0, 0.068, 0.059]), [0.03, 0.101, 0.012], .porcelain, radius: 0.005, rotation: spin)
+        group(visible: off < 1) { d in
+            for i in 0 ... 7 {
+                let a = Float(i) * .pi / 4
+                let h = (0.15 + 0.032 * sin(11 * t + a)) * (1 - 0.93 * off)
+                d.ball(hub + [0.31 * sin(a), 0.067, 0.31 * cos(a)], [0.123, h, 0.111], .blue)
+            }
         }
         cylinder(hub + [0, 0.183, 0], radius: 0.469, height: 0.174, .graphite)
         cylinder(hub + [0, 0.272, 0], radius: 0.431, height: 0.019, .wood)
         rod(hub + [0.325, 0.229, -0.193], hub + [0.898, 0.294, -0.477], radius: 0.056, .ink)
         cylinder([1.29, 1.177, 0.593], radius: 0.469, height: 0.072, .porcelain)
         cylinder([1.29, 1.227, 0.593], radius: 0.112, height: 0.075, .ink)
-        group(visible: alternate && t > 0.36) { d in
+        group(visible: alternate && t > 0.25 && t < 0.96) { d in
+            let rise = phase(t, 0.25, 0.96)
             for i in -2 ... 2 {
-                let rise = (0.74 - 0.17 * abs(Float(i))) * phase(t, 0.36, 0.77)
-                let angle = simd_quatf(angle: 0.207 * sin(t * 15 + Float(i)), axis: [0, 0, 1])
-                d.turned(hub + [Float(i) * 0.122, 0.281 + rise / 2, 0],
-                         [0.183, 0.044 + rise, 0.19], .flameStudy, i.isMultiple(of: 2) ? .amber : .gold, rotation: angle)
+                let width = 0.045 + 0.193 * sin(.pi * rise)
+                d.ball(hub + [Float(i) * 0.128 + rise * 0.18, 0.32 + rise * (0.86 - abs(Float(i)) * 0.17), 0],
+                       [width, width * 1.33, width], .slate)
             }
         }
     }

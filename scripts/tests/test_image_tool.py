@@ -14,9 +14,13 @@ if READY:
     import rasterio
     from rasterio.transform import from_origin
 
-    spec = importlib.util.spec_from_file_location("build_images", Path(__file__).resolve().parents[1] / "build-images.py")
-    tool = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(tool)
+    def load(name):
+        spec = importlib.util.spec_from_file_location(name.replace("-", "_"), Path(__file__).resolve().parents[1] / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    tool, country = load("build-images"), load("build-country-images")
 
 BOX = (1.51, 42.485, 1.54, 42.515)
 
@@ -68,6 +72,42 @@ class ImageToolTests(unittest.TestCase):
         red = alone[3] == 255
         self.assertTrue((both[0][red] == 255).all() and (both[1][red] == 0).all())
         self.assertTrue((both[1][~red & (both[3] == 255)] == 255).all())
+
+    def test_outline_removes_the_tiles_outside(self):
+        path = self.folder / "area.poly"
+        # The outline is in the west half of the box. The hole and its tiles stay.
+        path.write_text("none\n1\n  1.500E+00  42.48\n  1.522  42.48\n  1.522  42.52\n  1.500  42.52\n  1.500  42.48\nEND\n!2\n  1.51  42.49\n  1.52  42.49\n  1.52  42.50\n  1.51  42.49\nEND\nEND\n")
+        rings = tool.read_outline(path)
+        self.assertEqual(len(rings), 1)
+        levels = tool.cover(BOX, rings)
+        east = max(x for _, x, _ in tool.tiles(BOX, 13))
+        self.assertEqual(levels[-1], {tile for tile in tool.tiles(BOX, 13) if tile[1] < east})
+        self.assertEqual(tool.cover(BOX), [set(tool.tiles(BOX, zoom)) for zoom in tool.ZOOMS])
+        source = mosaic(self.folder / "all", slice(0, 600), (0, 3000, 0))
+        count, _ = tool.build([source], BOX, self.folder / "a.mbtiles", 3000, 75, rings)
+        self.assertEqual(count, sum(map(len, levels)))
+
+    def test_country_uses_only_the_mosaics_that_touch_it(self):
+        def product(name, west, east):
+            ring = [[west, 42], [east, 42], [east, 43], [west, 43], [west, 42]]
+            return {"Name": name, "S3Path": f"/eodata/{name}", "GeoFootprint": {"type": "Polygon", "coordinates": [ring]}}
+        pages = [{"value": [product("near", 1.4, 1.515)], "@odata.nextLink": "next"}, {"value": [product("far", 1.6, 1.7)]}]
+        addresses = []
+
+        def get(address):
+            addresses.append(address)
+            return json.dumps(pages[len(addresses) - 1])
+        found = country.find_mosaics("2026-Q3", BOX, tool.cover(BOX)[-1], get)
+        self.assertEqual(found, {"near": "/eodata/near"})
+        self.assertIn("Sentinel-2_mosaic_2026_Q3_", addresses[0])
+        self.assertEqual(addresses[1:], ["next"])
+
+    def test_each_country_has_a_manifest(self):
+        self.assertEqual([country.last_day(f"2028-Q{number}") for number in (1, 2, 3, 4)], ["2028-03-31", "2028-06-30", "2028-09-30", "2028-12-31"])
+        for slug, values in country.COUNTRIES.items():
+            manifest = country.manifest(slug, values)
+            self.assertRegex(manifest["regions"][0], "^[A-Z]{2}$")
+            self.assertTrue(manifest["name"]["en"] and manifest["name"]["ru"])
 
     def test_smaller_tile_keeps_the_order_of_its_children(self):
         def child(value):

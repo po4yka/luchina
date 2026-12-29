@@ -153,6 +153,16 @@ import Testing
         }
     }
 
+    @Test func theShopCallStartsWithTheStaffAlert() throws {
+        func signalEdge(_ t: Float) throws -> Float {
+            let waves = parts(.searchPriority, t, true).filter { $0.tint == .blue && $0.center.x > 0 }
+            return try #require(waves.map { $0.center.z }.min())
+        }
+
+        let start = try signalEdge(0)
+        #expect(try signalEdge(0.02) < start)
+    }
+
     @Test func lastSightingStaysFixedWhenTheTimeOfDiscoveryChanges() throws {
         func pin(_ tint: SceneTint, _ t: Float) throws -> V3 {
             try #require(parts(.searchTimes, t).first { $0.tint == tint && $0.size.x == 0.179 }).center

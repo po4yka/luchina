@@ -1,0 +1,73 @@
+{
+  "content": "7ac7d45280eba41a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2de2cb537e491366",
+      "findings": [
+        {
+          "text": "Steps 1–5 (gecall, aid, nj): The immediate-danger call appears only after transport inquiries, accessibility checks and packing. Users already trapped in danger may delay emergency assistance or an urgent evacuation order.",
+          "resolution": "Moved the emergency call before pickup information."
+        },
+        {
+          "text": "Steps 2 and 3 (evacready, disabready, nj): Both languages assume an identifiable local evacuation service. The sources identify local emergency management and transit providers, while New Jersey's transit arrangements do not establish a dedicated service elsewhere.",
+          "resolution": "Named local authorities and transport providers rather than assuming a dedicated evacuation service."
+        },
+        {
+          "text": "Step 3 (aid, disabready): Russian narrows mobility aids to wheelchairs, omitting other devices such as walkers and canes when checking transport accessibility.",
+          "resolution": "Russian now includes mobility aids generally."
+        },
+        {
+          "text": "Step 3 (evacready, disabready): Checking whether transport accepts pets does not establish that the destination accepts them. Both languages omit checking shelter restrictions and arranging a pet-friendly destination.",
+          "resolution": "Added destination and transport checks for pets."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f960acae1c638ce3",
+      "findings": [
+        {
+          "text": "Steps 2–5 (nj, evacready): Neither language makes clear that an evacuation order requires immediate action. The sequence can encourage waiting for transport arrangements or pet accommodation before leaving even when a safe authorized route is available.",
+          "resolution": "Prioritised immediate action on an evacuation order over transport or pet inquiries when a safe authorised way out is available."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58832d6d74cadc6d",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58832d6d74cadc6d",
+      "findings": [
+        {
+          "text": "Step 2 (nj, evacready, pets): \"Do not wait for a ride or confirmation about pets\" / RU \"не ждите машину или ответ о размещении питомцев\" is unsupported by the cited sources, which tell evacuees to take pets with them and note most public shelters accept only service animals. Without clarifying to bring pets if safe and not to stay in danger waiting for confirmation—and adding a caveat for people physically unable to leave on foot—this risks prompting people to abandon pets unnecessarily or attempt walking when unable.",
+          "resolution": "Limited departure to a usable safe route, added pets when safe and an immediate transport request if walking is not possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7ac7d45280eba41a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -35,7 +35,34 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "adult": {
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjababy": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
       "title": "Adult basic life support Guidelines 2025",
       "publisher": "Resuscitation Council UK",
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
@@ -45,7 +72,14 @@
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths"
+    }
+  },
   "title": {
     "en": "Hypothermia",
     "ru": "Переохлаждение"
@@ -61,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect hypothermia? Call emergency services now. Call the emergency number if a person in the cold has even one of these signs: shivering that does not stop, drowsiness, unclear speech, slow breathing, great tiredness, confusion, pale and cold skin, or blue or grey skin or lips. Call also if they do not respond.",
-        "ru": "Подозреваете переохлаждение? Сразу звоните в экстренную службу. Звоните в экстренную службу, если на холоде у человека есть хотя бы один признак: дрожь, которая не проходит, сонливость, невнятная речь, медленное дыхание, сильная усталость, спутанное сознание, бледная и холодная кожа, синие или серые кожа или губы. Звоните также, если он не реагирует."
+        "en": "Check that you can approach safely. Call emergency services now if you suspect hypothermia. Signs include shivering, drowsiness, slurred speech, slow breathing, exhaustion, clumsy hands, memory loss, confusion, cold pale, blue or grey skin or no response. In babies watch for cold skin and very low energy.",
+        "ru": "Убедитесь, что подойти безопасно. При подозрении на переохлаждение сразу звоните в экстренную службу. Признаки включают дрожь, сонливость, невнятную речь, редкое дыхание, упадок сил, неловкость рук, провалы в памяти, спутанность сознания, холодную бледную, синюшную или серую кожу или отсутствие реакции. У младенцев следите за холодной кожей и выраженной вялостью."
       },
       "support": [
         {
@@ -80,22 +114,58 @@
         {
           "source": "nhsfrost",
           "passage": "Important: Hypothermia"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Scene safety"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, start CPR, even if they look dead. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Continue until they respond or professionals take over or tell you to stop, and keep them warm.",
-        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если не реагирует и не дышит нормально, начинайте СЛР, даже если он кажется мёртвым. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Продолжайте, пока он не отреагирует или медики не сменят вас либо не скажут остановиться, и согревайте его."
+        "en": "No response? Open the airway. Gasps or slow laboured breaths are abnormal. Without normal breathing start CPR now, even if the person seems dead. Follow the dispatcher.\n\nFor children, infants or drowning casualties brought onto land or a rescue boat, give {first-breaths} initial rescue breaths if able. Start chest compressions immediately unless there are clear signs of life. If a child moves or coughs but is not breathing normally, continue rescue breaths. Resume compressions if signs of life stop.\n\nInclude breaths if trained or directed, or if able for children and drowning casualties. Otherwise keep compressing. Keep warming without interrupting CPR.\n\nDry the chest and use an available AED. Follow its prompts. Keep clear during analysis and shock. Resume compressions immediately after shock or no-shock decision. Continue until response, normal breathing, handover or exhaustion.\n\nWith normal breathing protect the airway and monitor breathing. Unless injury is suspected, turn the person on their side or cradle a baby with the head supported slightly lower.",
+        "ru": "Нет реакции? Откройте дыхательные пути. Судорожные вдохи или редкое затруднённое дыхание не норма. Без нормального дыхания сразу начните СЛР, даже если человек кажется мёртвым. Слушайте оператора.\n\nДетям, младенцам и при утоплении после извлечения на сушу или в спасательную лодку по возможности сначала сделайте {first-breaths} искусственных вдохов. При отсутствии явных признаков жизни сразу начните нажатия на грудную клетку. Если ребёнок двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия.\n\nЧередуйте нажатия с вдохами, если обучены или так сказал оператор. Детям и при утоплении делайте вдохи, если можете. Иначе продолжайте нажатия. Согревайте, не прерывая СЛР.\n\nЕсли есть автоматический дефибриллятор, вытрите грудь и используйте его. Слушайте подсказки. При анализе и разряде не касайтесь человека. После разряда или сообщения, что он не нужен, сразу возобновите нажатия. Продолжайте до восстановления реакции или нормального дыхания, смены спасателя или истощения сил.\n\nПри нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела."
       },
       "support": [
         {
           "source": "cdchypo",
-          "passage": "Severe hypothermia"
+          "passage": "First aid for hypothermia"
         },
         {
-          "source": "adult",
-          "passage": "When to stop CPR"
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, after removal from the water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spinal motion restriction"
+        },
+        {
+          "source": "sjababy",
+          "passage": "Cradle the baby"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial rescue breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Airway and breathing"
+        },
+        {
+          "source": "abls",
+          "passage": "Chest compressions, rescue breaths and defibrillation"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
         }
       ]
     },
@@ -117,8 +187,8 @@
     },
     {
       "text": {
-        "en": "Quickly but gently move the person to a warm room or, if there is none, to a place without wind.",
-        "ru": "Быстро, но осторожно переведите или перенесите человека в тёплое помещение или, если его нет, туда, где нет ветра."
+        "en": "Quickly but gently move the person to a warm room or, if there is none, to a place without wind. If a spinal injury is possible, minimise neck movement and follow the dispatcher.",
+        "ru": "Быстро, но осторожно переведите или перенесите человека в тёплое помещение или, если его нет, туда, где нет ветра. При возможной травме позвоночника сводите движения шеи к минимуму и слушайте оператора."
       },
       "support": [
         {
@@ -128,29 +198,26 @@
         {
           "source": "cdchypo",
           "passage": "Severe hypothermia"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ]
     },
     {
       "text": {
-        "en": "Take off the wet clothes. Wrap the person in blankets, a sleeping bag or dry towels. Cover the head too.",
-        "ru": "Снимите мокрую одежду. Укутайте человека одеялами, спальным мешком или сухими полотенцами. Голову тоже укройте."
+        "en": "Take off the wet clothes. Wrap the person in blankets, a sleeping bag or dry towels. Cover the head too. Put dry insulation under the person to keep them off cold ground.",
+        "ru": "Снимите мокрую одежду. Укутайте человека одеялами, спальным мешком или сухими полотенцами. Голову тоже укройте. Отделите человека от холодной земли сухой подстилкой."
       },
       "support": [
         {
           "source": "nhshypo",
           "passage": "What to do while you're waiting for help for hypothermia"
-        }
-      ],
-      "links": [
+        },
         {
-          "guide": "frostbite",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Frostbite",
-            "ru": "Обморожение"
-          }
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
         }
       ]
     },
@@ -168,8 +235,8 @@
     },
     {
       "text": {
-        "en": "Only if the person is fully awake, give a warm drink without alcohol and something sweet to eat.",
-        "ru": "Только если человек в полном сознании, дайте тёплое питьё без алкоголя и что-нибудь сладкое."
+        "en": "Offer a warm non-alcoholic drink and sugary food only if the person is fully awake and able to swallow safely.",
+        "ru": "Тёплое питьё без алкоголя и сладкую еду можно предложить, только если человек в полном сознании и может безопасно глотать."
       },
       "support": [
         {

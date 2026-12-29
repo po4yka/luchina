@@ -8,73 +8,161 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "hit": {
-      "title": "Safety Guidelines – Lightning",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/lightning/safety/",
-      "region": "US",
-      "published": "2026-06-16",
-      "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
-    "bls": {
-      "title": "Adult basic life support Guidelines",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "strike": {
+      "title": "Safety Guidelines: Lightning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/lightning/safety/",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjababy": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "120 min-1"
+    },
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "at least 5 cm"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "not more than 6 cm"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "abls",
+      "quote": "30 chest compressions"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "abls",
+      "quote": "2 rescue breaths"
+    },
+    "infant-depth": {
+      "amount": 4,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "Push down 4cm (for a baby or infant)"
+    },
+    "child-depth": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "or 5cm (a child)"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 15:2"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "weight": {
+      "amount": 25,
+      "unit": "kilogram",
+      "source": "pls",
+      "quote": "less than 25 kg"
+    }
+  },
   "title": {
     "en": "Person struck by lightning",
     "ru": "В человека ударила молния"
   },
   "scope": {
-    "en": "For a witness. Lightning can strike again.",
-    "ru": "Для свидетеля. Молния может ударить снова."
+    "en": "For a witness. You can touch the person. The body does not store electricity.",
+    "ru": "Для очевидца. К человеку можно прикасаться. Тело не сохраняет электрический заряд."
   },
   "terms": {
-    "en": "hit struck lightning victim first aid unconscious",
-    "ru": "человека ударила молния попала поражение пострадавший гроза"
+    "en": "struck by lightning victim hit unconscious thunderbolt rescue",
+    "ru": "ударило молнией ударила молния попала пострадавший без сознания гроза"
   },
   "steps": [
     {
       "text": {
-        "en": "Check for danger. Call emergency services on speaker. The person holds no charge. When safe, check response, normal breathing and severe bleeding. If unresponsive and not breathing normally, start CPR now.",
-        "ru": "Оцените опасность. Вызовите экстренную службу по громкой связи. Человек не сохраняет заряд. Когда безопасно, проверьте реакцию, нормальное дыхание и сильное кровотечение. Если человек не реагирует и не дышит нормально, сразу начинайте СЛР."
+        "en": "Call emergency services now by mobile or cordless phone. Give your location, the number struck and whether the storm continues. Watch for further strikes. Ask helpers to check each person as soon as it is safe. Follow the dispatcher.",
+        "ru": "Сразу звоните в экстренную службу по мобильному или беспроводному телефону. Назовите место и число пострадавших, скажите, продолжается ли гроза. Опасайтесь повторного удара. Попросите помощников проверить каждого, как только это безопасно. Следуйте указаниям оператора."
       },
       "support": [
         {
-          "source": "hit",
-          "passage": "First aid for lightning strike victims"
-        },
-        {
-          "source": "bls",
-          "passage": "Check, call and CPR"
-        },
-        {
-          "source": "bls",
-          "passage": "Recognition of cardiac arrest"
+          "source": "strike",
+          "passage": "First Aid Recommendations, Call for help and Assess the situation"
         },
         {
           "source": "rcuk",
-          "passage": "Unresponsive person"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Initial assessment, life-threatening bleeding"
+          "passage": "Cardiac arrest"
         }
       ],
       "links": [
@@ -85,21 +173,57 @@
     },
     {
       "text": {
-        "en": "If unresponsive and not breathing normally, start CPR now. Gasps are abnormal. Include breaths if trained. For an adult, if untrained, give continuous chest compressions. Follow the dispatcher. Ask a helper to control severe bleeding.",
-        "ru": "При отсутствии реакции и нормального дыхания сразу начинайте СЛР. Судорожные вздохи — не нормальное дыхание. Если обучены, делайте и вдохи. Если не обучены, взрослому непрерывно надавливайте на грудную клетку. Следуйте указаниям диспетчера. Поручите помощнику остановить сильное кровотечение."
+        "en": "Check for danger. You can touch the person. If still exposed, move them only if safe, to a substantial building or closed hard-topped car. Do not move them if bleeding or a fracture is suspected. As soon as it is safe, check response and breathing. For severe bleeding, press firmly on the wound or ask someone to do so. Opening the airway takes priority over restricting neck movement.",
+        "ru": "Проверьте, нет ли опасности. Человека можно касаться. Если угроза сохраняется, перенесите его в прочное здание или закрытую машину с жёсткой крышей, только если это безопасно. При кровотечении или подозрении на перелом не перемещайте. Как только безопасно, проверьте реакцию и дыхание. При сильном кровотечении сильно прижмите рану сами или попросите помощника. Проходимость дыхательных путей важнее ограничения движений шеи."
       },
       "support": [
         {
-          "source": "bls",
-          "passage": "Recognition of cardiac arrest"
+          "source": "strike",
+          "passage": "Assess the situation, Respond and safe shelters"
         },
         {
           "source": "rcuk",
-          "passage": "Unresponsive person"
+          "passage": "Life-threatening bleeding"
         },
         {
-          "source": "hit",
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Unresponsive? Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for no more than {check} seconds. No normal breathing, gasps or doubt about normal breathing? Start CPR now. For an adult, start chest compressions immediately.\n\nFor a child or infant attempt {first-breaths} initial breaths if able. Unless there are clear signs of life such as movement or coughing, start compressions immediately after these attempts even if the chest did not rise. If unable to give breaths and no signs of life, start compressions immediately. If a child coughs or moves without normal breathing, continue rescue breaths. If signs of life cease, resume compressions. Ask a helper for an AED. Use it as soon as available and follow its instructions. Follow the dispatcher. For adults see the card “CPR for an adult”. For a child or infant use the compression sequence in the card “CPR for a child or an infant” only while there are no clear signs of life.",
+        "ru": "Нет реакции? Приподнимите подбородок и осторожно запрокиньте голову. У младенца держите голову прямо. Проверяйте дыхание не дольше {check} секунд. Нет нормального дыхания, только судорожные вдохи или сомневаетесь? Сразу начните СЛР. У взрослого сразу начинайте нажатия на грудную клетку.\n\nРебёнку или младенцу по возможности сначала сделайте {first-breaths} попыток искусственного вдоха. Если нет явных признаков жизни, например движений или кашля, после этих попыток сразу начните нажатия, даже если грудь не поднялась. Если вдохи невозможны и нет признаков жизни, сразу начните нажатия. Если ребёнок кашляет или двигается без нормального дыхания, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия. Попросите помощника принести автоматический дефибриллятор. Как только он появится, используйте его и следуйте его командам. Слушайте оператора. Для взрослого см. карточку «СЛР взрослому». У ребёнка или младенца выполняйте нажатия по карточке «СЛР ребёнку или младенцу» только пока нет явных признаков жизни."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "strike",
           "passage": "Resuscitate"
+        },
+        {
+          "source": "abls",
+          "passage": "Use of an AED"
+        },
+        {
+          "source": "nhs",
+          "passage": "Open airway, check breathing and rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
         }
       ],
       "links": [
@@ -109,37 +233,101 @@
     },
     {
       "text": {
-        "en": "When safe, do not move the person or delay CPR. If danger continues, seek safety and tell the dispatcher. With bleeding or possible fracture avoid moving the person unless essential to escape immediate danger.",
-        "ru": "В безопасном месте не перемещайте человека и не откладывайте СЛР. При сохраняющейся угрозе ищите укрытие и сообщите диспетчеру. При кровотечении или возможном переломе избегайте переноса, кроме случая, когда он необходим для спасения от непосредственной опасности."
+        "en": "Press the lower half of the breastbone {rate-min}–{rate-max} times per minute. Allow full recoil. For adults and adolescents press {depth-min}–{depth-max} cm deep. For infants and children press at least a third of chest depth, about {infant-depth} cm in infants or {child-depth} cm in children. Never exceed {depth-max} cm. For an infant encircle the chest with your hands and press with both thumbs.",
+        "ru": "Нажимайте на нижнюю половину грудины {rate-min}–{rate-max} раз в минуту. Давайте грудной клетке полностью расправляться. У взрослых и подростков глубина нажатий {depth-min}–{depth-max} см. У младенцев и детей нажимайте минимум на треть глубины грудной клетки, около {infant-depth} см у младенцев и {child-depth} см у детей. Никогда не превышайте {depth-max} см. У младенца обхватите грудную клетку кистями и нажимайте обоими большими пальцами."
       },
       "support": [
         {
-          "source": "hit",
-          "passage": "First aid for lightning strike victims"
+          "source": "abls",
+          "passage": "High-quality chest compressions"
         },
         {
-          "source": "rcuk",
-          "passage": "Scene safety and injury"
+          "source": "nhs",
+          "passage": "Chest compressions for children and infants"
         },
         {
-          "source": "rcuk",
-          "passage": "Scene safety"
+          "source": "pls",
+          "passage": "Paediatric basic life support"
         }
       ]
     },
     {
       "text": {
-        "en": "If breathing is normal, check for other injuries. If unresponsive with normal breathing and no suspected trauma, place the person on their side in the recovery position. Keep checking breathing. Report changes immediately.",
-        "ru": "Если дыхание нормальное, проверьте другие травмы. Если человек не реагирует, дышит нормально и нет подозрения на травму, уложите его на бок в устойчивое положение. Следите за дыханием. Сразу сообщайте об изменениях диспетчеру."
+        "en": "For adults give rescue breaths if trained. For a child or infant give them if able. Alternate {compressions} compressions with {breaths} breaths. Rescuers trained in paediatric basic life support use {trained-compressions} compressions per {breaths} breaths for children and infants. If unable to give breaths keep compressing. Give only enough air to see the chest rise.",
+        "ru": "Взрослым делайте искусственные вдохи, если обучены. Детям и младенцам — если можете. Чередуйте {compressions} нажатий и {breaths} вдоха. Если обучены базовой реанимации детей, у детей и младенцев чередуйте {trained-compressions} нажатий и {breaths} вдоха. Если не можете делать вдохи, продолжайте нажатия. Вдувайте воздух только до видимого подъёма груди."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, compression to ventilation ratio"
+        },
+        {
+          "source": "nhs",
+          "passage": "Rescue breaths"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use an AED as soon as available. Follow its prompts. Put pads on bare skin. Below {weight} kg select child mode if available. With adult pads below {weight} kg place one mid-chest just left of the breastbone, the other on the back between the shoulder blades. Otherwise follow pad pictures. Keep compressing while a helper applies pads. Keep everyone clear during analysis and shock. Resume compressions immediately after shock or no-shock decision.",
+        "ru": "Сразу используйте доступный автоматический дефибриллятор и следуйте подсказкам. Клейте электроды на голую кожу. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте на середину груди сразу слева от грудины и на спину между лопатками. В остальных случаях следуйте рисункам. Пока помощник клеит электроды, продолжайте нажатия. При анализе и разряде никто не должен касаться человека. Сразу возобновите нажатия после разряда или сообщения, что разряд не нужен."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Use of an AED"
+        },
+        {
+          "source": "pls",
+          "passage": "Automated external defibrillation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Continue CPR until professionals take over or tell you to stop, the person responds or breathes normally again, or you are exhausted. If a child shows definite signs of life but no normal breathing, keep giving rescue breaths. Resume compressions if signs of life stop.",
+        "ru": "Продолжайте СЛР, пока медики не сменят вас или не скажут остановиться, человек не начнёт реагировать или нормально дышать либо у вас не кончатся силы. Если у ребёнка есть явные признаки жизни, но нет нормального дыхания, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия."
       },
       "support": [
         {
           "source": "rcuk",
-          "passage": "Unresponsive person and recovery position"
+          "passage": "Cardiac arrest, when to stop CPR"
         },
         {
-          "source": "hit",
-          "passage": "Check for other injuries"
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Unresponsive but breathing normally? Keep the airway open. If trauma is possible, avoid turning while the airway is clear. Without trauma, turn an adult or child on their side or cradle an infant with the head supported slightly lower. Monitor breathing. Follow the dispatcher.",
+        "ru": "Нет реакции, но дыхание нормальное? Обеспечьте проходимость дыхательных путей. При возможной травме не поворачивайте, пока дыхательные пути свободны. Если травмы нет, поверните взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже тела. Следите за дыханием. Выполняйте указания оператора."
+      },
+      "support": [
+        {
+          "source": "sjababy",
+          "passage": "Cradle the baby"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spinal motion restriction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If breathing normally, check for burns, signs of shock and other injuries. Keep monitoring breathing and follow the dispatcher.",
+        "ru": "Если дыхание нормальное, проверьте, нет ли ожогов, признаков шока и других травм. Следите за дыханием и выполняйте указания оператора."
+      },
+      "support": [
+        {
+          "source": "strike",
+          "passage": "Respond, burns and shock"
         }
       ]
     }

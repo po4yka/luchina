@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "share-status",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": false,
   "symbol": "message.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "sources": {},
   "values": {},
   "title": {
@@ -21,20 +21,28 @@
   "steps": [
     {
       "text": {
-        "en": "In Now, choose your status. Add a location if you want and save the entry. Only you can see it.",
-        "ru": "На экране «Сейчас» выберите статус, при желании укажите место и сохраните запись. Пока её видите только вы."
+        "en": "In Now, select your status. Unlock the plan if asked. Location is optional. Saving the entry does not notify anyone or call for help.",
+        "ru": "На экране «Сейчас» выберите статус. Если потребуется, разблокируйте план. Место указывать необязательно. Сохранение записи никого не уведомляет и не вызывает помощь."
       }
     },
     {
       "text": {
-        "en": "In Family, tap Prepare SMS. Check the text, select a recipient and confirm.",
-        "ru": "В разделе «Семья» нажмите «Подготовить SMS». Проверьте текст, выберите получателя и подтвердите отправку."
+        "en": "Tap Send the status in Now or beside your entry in Family under My updates. For SMS, check the recipient, language and plain text. Tap Prepare SMS if available. Check the recipient and confirm in Messages.",
+        "ru": "Нажмите «Отправить статус» на экране «Сейчас» или в разделе «Семья» под своей записью в списке «Мои статусы». Проверьте получателя, язык и открытый текст SMS. Если есть кнопка «Подготовить SMS», нажмите её. Проверьте адресата и подтвердите отправку в «Сообщениях»."
+      },
+      "speech": {
+        "en": "Tap Send the status in Now or beside your entry in Family under My updates. For S M S, check the recipient, language and plain text. Tap Prepare S M S if available. Check the recipient and confirm in Messages.",
+        "ru": "Нажмите «Отправить статус» на экране «Сейчас» или в разделе «Семья» под своей записью в списке «Мои статусы». Проверьте получателя, язык и открытый текст эс эм эс. Если есть кнопка «Подготовить эс эм эс», нажмите её. Проверьте адресата и подтвердите отправку в «Сообщениях»."
       }
     },
     {
       "text": {
-        "en": "Wait for a reply to confirm receipt. The app cannot verify delivery.",
-        "ru": "Чтобы узнать, дошло ли сообщение, дождитесь ответа. Приложение не проверяет доставку."
+        "en": "Without SMS, you can select a nearby trusted iPhone and confirm. You can also show it the QR codes. If neither option is available, use your agreed contact plan. The app cannot verify SMS delivery. An iPhone receipt does not mean the person read the message. Ask them to reply.",
+        "ru": "Без SMS можно выбрать доверенный iPhone рядом и подтвердить отправку и при необходимости показать ему QR-коды. Если оба способа недоступны, действуйте по плану связи. Приложение не проверяет доставку SMS. Подтверждение от iPhone не означает, что человек прочитал сообщение. Попросите ответить."
+      },
+      "speech": {
+        "en": "Without S M S, you can select a nearby trusted iPhone and confirm. You can also show it the Q R codes. If neither option is available, use your agreed contact plan. The app cannot verify S M S delivery. An iPhone receipt does not mean the person read the message. Ask them to reply.",
+        "ru": "Без эс эм эс можно выбрать доверенный iPhone рядом и подтвердить отправку и при необходимости показать ему кью ар-коды. Если оба способа недоступны, действуйте по плану связи. Приложение не проверяет доставку эс эм эс. Подтверждение от iPhone не означает, что человек прочитал сообщение. Попросите ответить."
       }
     }
   ]
