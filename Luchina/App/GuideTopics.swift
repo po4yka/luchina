@@ -7,7 +7,7 @@ enum GuideGrouping: String, CaseIterable, Identifiable {
 
     var groups: [GuideGroup] {
         switch self {
-        case .topic: [.health, .family, .psychology, .utilities, .supplies, .disasters, .outdoors, .safety, .civil, .travel, .digital, .evacuation, .other]
+        case .topic: [.health, .family, .psychology, .utilities, .wash, .supplies, .disasters, .outdoors, .safety, .civil, .travel, .digital, .evacuation, .other]
         case .place: [.home, .street, .car, .work, .school, .transit, .wilderness, .water, .abroad, .shelter]
         case .person: [.myself, .adult, .child, .infant, .pregnancy, .older, .disability, .pet]
         case .stage: [.prepare, .danger, .hours, .day, .extended, .recovery]
@@ -27,7 +27,7 @@ enum GuideGrouping: String, CaseIterable, Identifiable {
 }
 
 enum GuideGroup: String, CaseIterable, Identifiable {
-    case health, family, psychology, utilities, supplies, disasters, outdoors, safety, civil, travel, digital, evacuation, other
+    case health, family, psychology, utilities, wash, supplies, disasters, outdoors, safety, civil, travel, digital, evacuation, other
     case home, street, car, work, school, transit, wilderness, water, abroad, shelter
     case myself, adult, child, infant, pregnancy, older, disability, pet
     case prepare, danger, hours, day, extended, recovery
@@ -41,7 +41,8 @@ enum GuideGroup: String, CaseIterable, Identifiable {
         case .family: (app.text("Family and children", table: "GuideBrowser"), "figure.2.and.child.holdinghands")
         case .psychology: (app.text("Psychological support", table: "GuideBrowser"), "heart.text.square")
         case .utilities: (app.text("Home and utilities", table: "GuideBrowser"), "house")
-        case .supplies: (app.text("Water, food and self-sufficiency", table: "GuideBrowser"), "drop")
+        case .wash: (app.text("Water, hygiene and sanitation", table: "GuideBrowser"), "drop.circle")
+        case .supplies: (app.text("Food and self-sufficiency", table: "GuideBrowser"), "fork.knife")
         case .disasters: (app.text("Natural disasters", table: "GuideBrowser"), "cloud.bolt.rain")
         case .outdoors: (app.text("Nature and survival", table: "GuideBrowser"), "mountain.2")
         case .safety: (app.text("Personal safety", table: "GuideBrowser"), "shield")
@@ -119,11 +120,13 @@ struct GuideTopics {
         "after-sexual-assault": [.safety, .hours, .day, .recovery, .myself],
         "after-storm": [.disasters, .recovery, .home, .street, .noPower],
         "after-strangulation": [.health, .pregnancy, .myself],
+        "algae-water": [.wash, .hours, .water, .wilderness, .pet],
         "allergic-reaction": [.health, .adult, .child, .pregnancy],
         "altitude-sickness": [.outdoors, .hours, .wilderness, .myself],
         "animal-bite": [.health, .hours, .street, .wilderness],
         "armed-attack": [.safety, .street, .work, .school, .transit, .myself],
         "assisted-evacuation": [.evacuation, .older, .disability, .shelter, .noTransport],
+        "assisted-hygiene": [.wash, .day, .extended, .older, .disability, .home, .noWater],
         "asthma-attack": [.health, .adult, .child],
         "avalanche": [.disasters, .wilderness],
         "battery-fire": [.utilities, .home, .work],
@@ -142,6 +145,7 @@ struct GuideTopics {
         "carbon-monoxide": [.utilities, .home],
         "carbon-monoxide-prevention": [.utilities, .home, .noPower],
         "chemical-release": [.civil, .home, .street, .work, .shelter],
+        "chemical-water": [.wash, .hours, .home, .noWater],
         "child-dehydration": [.family, .hours, .child, .infant],
         "child-fever": [.family, .hours, .child, .infant],
         "choking": [.health, .adult, .child, .pregnancy],
@@ -156,21 +160,27 @@ struct GuideTopics {
         "danger-at-home": [.safety, .home, .myself],
         "dehydration": [.health, .hours, .day, .adult, .child],
         "dense-fog": [.travel, .hours, .car],
+        "diaper-change": [.wash, .day, .extended, .infant, .child, .home, .shelter, .noWater],
+        "dishwashing": [.wash, .day, .extended, .home, .shelter, .noWater],
         "distress-signals": [.outdoors, .hours, .wilderness, .noSignal],
         "dust-storm": [.disasters, .hours, .street, .home, .car],
         "earthquake": [.disasters, .home, .street, .car, .work, .school],
         "earthquake-prepare": [.disasters, .home],
         "electric-shock": [.health, .home, .work],
+        "emergency-laundry": [.wash, .extended, .home, .shelter, .noWater],
         "emergency-shelter": [.outdoors, .hours, .wilderness, .noHeat],
         "evacuation": [.evacuation, .hours, .home, .street],
         "evacuation-plan": [.evacuation, .home, .noTransport],
         "extreme-cold": [.disasters, .hours, .extended, .street, .home, .noHeat],
         "eye-injury": [.health, .hours, .home, .work],
         "fell-through-ice": [.outdoors, .water, .wilderness],
+        "field-toilet": [.wash, .extended, .wilderness, .noWater],
         "fight-back": [.safety, .myself],
         "flash-flood": [.disasters, .street, .wilderness, .water, .car],
         "flood-at-home": [.disasters, .home],
+        "flood-mould": [.wash, .recovery, .home],
         "flood-warning": [.disasters, .home],
+        "flooded-well": [.wash, .recovery, .home, .noWater],
         "food-after-flood": [.supplies, .recovery, .home],
         "food-after-power-cut": [.supplies, .hours, .day, .home, .noPower],
         "food-supply": [.supplies, .extended, .home],
@@ -183,16 +193,19 @@ struct GuideTopics {
         "generator-safety": [.utilities, .extended, .home, .noPower],
         "go-bag": [.evacuation, .home],
         "hail": [.disasters, .hours, .home, .street, .car],
+        "handwashing-station": [.wash, .day, .extended, .home, .shelter, .noWater],
         "head-injury": [.health, .adult, .child],
         "heart-attack": [.health, .adult],
         "heat-and-smoke": [.disasters, .hours, .home, .noPower],
         "heat-exhaustion": [.health, .hours, .street, .wilderness, .myself],
+        "heater-water": [.wash, .extended, .home, .noWater],
         "heatstroke": [.health, .street, .wilderness, .child, .adult],
         "help-someone-abused": [.psychology, .recovery],
         "hidden-tracker": [.digital, .hours, .car, .myself],
         "home-fire": [.utilities, .home],
         "hot-weather": [.disasters, .hours, .extended, .home, .street, .child, .older, .pregnancy],
-        "hygiene-without-water": [.supplies, .day, .extended, .home, .shelter, .noWater],
+        "household-diarrhoea": [.wash, .hours, .day, .home, .shelter, .child, .adult],
+        "hygiene-without-water": [.wash, .day, .extended, .home, .shelter, .noWater],
         "hypothermia": [.health, .wilderness, .street, .noHeat, .noCare],
         "ice-storm": [.disasters, .hours, .home, .street, .noHeat, .noPower],
         "infant-feeding": [.family, .day, .extended, .infant, .noWater, .shelter],
@@ -208,10 +221,11 @@ struct GuideTopics {
         "low-blood-sugar": [.health, .adult, .child],
         "medical-devices-without-power": [.health, .hours, .extended, .home, .disability, .noPower],
         "meeting-point": [.evacuation, .noSignal],
+        "menstrual-hygiene": [.wash, .day, .extended, .home, .shelter, .noWater],
         "mercury-spill": [.utilities, .hours, .home, .pregnancy, .child],
         "missing-child": [.family, .child, .school, .street],
         "missing-relative": [.family, .hours, .day, .noSignal],
-        "no-running-water": [.supplies, .hours, .day, .home, .noWater],
+        "no-running-water": [.wash, .hours, .day, .home, .noWater],
         "nosebleed": [.health, .hours, .child, .adult],
         "older-fall": [.family, .hours, .home, .older, .myself],
         "overloaded-networks": [.digital, .hours, .noSignal],
@@ -229,12 +243,15 @@ struct GuideTopics {
         "road-crash": [.travel, .street, .car],
         "robbery": [.safety, .hours, .street, .myself, .noDocuments],
         "safer-meeting": [.safety, .street, .car, .myself],
-        "safer-water": [.supplies, .extended, .home, .noWater, .pregnancy],
+        "safer-water": [.wash, .extended, .home, .noWater, .pregnancy],
         "seizure": [.health, .adult, .child, .pregnancy],
         "self-defence-law": [.safety],
+        "septic-failure": [.wash, .hours, .recovery, .home, .noWater],
         "severe-bleeding": [.health, .adult, .child, .noSignal],
-        "sewage-spill": [.utilities, .hours, .recovery, .home],
+        "sewage-spill": [.wash, .hours, .recovery, .home],
+        "sewer-backup": [.wash, .hours, .home, .noWater],
         "share-status": [.digital, .hours],
+        "shelter-hygiene": [.wash, .day, .extended, .shelter, .noWater],
         "snake-bite": [.health, .wilderness],
         "snow-squall": [.travel, .car],
         "spiked-drink": [.safety, .hours, .myself],
@@ -244,9 +261,9 @@ struct GuideTopics {
         "stuck-in-lift": [.utilities, .hours, .home, .work, .myself],
         "sudden-confusion": [.health, .adult, .older],
         "swept-away": [.disasters, .water, .myself],
-        "tap-water-notice": [.supplies, .hours, .day, .home, .noWater],
+        "tap-water-notice": [.wash, .hours, .day, .home, .noWater],
         "tick-bite": [.health, .hours, .wilderness],
-        "toilet-without-water": [.supplies, .day, .extended, .home, .noWater],
+        "toilet-without-water": [.wash, .day, .extended, .home, .noWater],
         "tornado": [.disasters, .home, .street, .school, .work, .car],
         "trapped-by-fire": [.utilities, .home, .work, .myself],
         "trapped-under-rubble": [.civil, .myself, .noSignal],
@@ -255,11 +272,50 @@ struct GuideTopics {
         "unexploded-device": [.civil, .street, .wilderness],
         "unsafe-cans": [.supplies, .hours, .home],
         "violence-at-home-now": [.safety, .home, .myself],
-        "water-containers": [.supplies, .extended, .home],
-        "water-supply": [.supplies, .extended, .home, .pregnancy, .noWater],
+        "washing-without-shower": [.wash, .day, .extended, .home, .shelter, .noWater],
+        "waste-storage": [.wash, .extended, .home, .shelter],
+        "water-containers": [.wash, .extended, .home],
+        "water-restored": [.wash, .recovery, .home, .noWater],
+        "water-supply": [.wash, .extended, .home, .pregnancy, .noWater],
+        "water-temperature": [.wash, .extended, .home, .car],
+        "water-transport": [.wash, .day, .extended, .home, .shelter, .noWater],
+        "water-uses": [.wash, .hours, .day, .home, .shelter, .noWater],
         "weather-prepare": [.disasters, .home, .car, .pet],
         "wildfire-near-home": [.disasters, .home, .car],
         "wildfire-smoke": [.disasters, .hours, .day, .home, .street, .pregnancy, .child, .older],
         "wood-stove": [.utilities, .extended, .home, .noHeat],
     ]
+}
+
+/// Shortcuts repeat selected guides. Each guide also has one place in the five sections.
+enum WaterSection: CaseIterable, Identifiable {
+    case situations, supplyLoss, storage, hygiene, sanitation, recovery
+    var id: Self { self }
+
+    var ids: [String] {
+        switch self {
+        case .situations: ["no-running-water", "water-uses", "tap-water-notice", "toilet-without-water", "sewer-backup", "water-supply"]
+        case .supplyLoss: ["no-running-water", "water-uses", "tap-water-notice", "chemical-water", "algae-water", "water-restored"]
+        case .storage: ["water-supply", "water-containers", "water-transport", "heater-water", "safer-water", "water-temperature"]
+        case .hygiene: ["hygiene-without-water", "handwashing-station", "washing-without-shower", "menstrual-hygiene",
+                        "diaper-change", "assisted-hygiene", "emergency-laundry", "shelter-hygiene"]
+        case .sanitation: ["toilet-without-water", "sewer-backup", "septic-failure", "field-toilet", "waste-storage"]
+        case .recovery: ["sewage-spill", "flooded-well", "flood-mould", "household-diarrhoea", "dishwashing"]
+        }
+    }
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .situations: app.text("What happened?", table: "GuideBrowser")
+        case .supplyLoss: app.text("No safe water", table: "GuideBrowser")
+        case .storage: app.text("Water storage and treatment", table: "GuideBrowser")
+        case .hygiene: app.text("Personal and family hygiene", table: "GuideBrowser")
+        case .sanitation: app.text("Toilets and waste", table: "GuideBrowser")
+        case .recovery: app.text("Contamination and recovery", table: "GuideBrowser")
+        }
+    }
+
+    func guides(in catalog: [Guide]) -> [Guide] {
+        ids.compactMap { id in catalog.first { $0.id == id } }
+    }
 }

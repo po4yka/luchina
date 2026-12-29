@@ -4,6 +4,35 @@ import simd
 import Testing
 
 @Suite struct HouseholdStudyTests {
+    @Test func handwashingKeepsTheCleanOutletAboveTheWasteBucket() throws {
+        for index in 0 ... 20 {
+            let parts = VisualScene.washStation.drawing(at: Float(index) / 20).parts
+            let container = try #require(parts.first { $0.tint == .graphite })
+            let nozzle = try #require(parts.last { $0.tint == .silver })
+            #expect(nozzle.center.y - nozzle.size.y / 2 > container.center.y + container.size.y / 2)
+            let water = parts.filter { $0.visible && $0.tint == .water }
+            #expect(water.count == (index > 4 ? 2 : 1))
+            for part in water {
+                #expect(abs(part.center.x - container.center.x) < 0.001)
+                #expect(abs(part.center.z - container.center.z) < 0.001)
+            }
+        }
+    }
+
+    @Test func theSeatDescendsOnlyAfterBothLinersAreInPlace() throws {
+        let end = VisualScene.linedBucket.drawing(at: 1).parts
+        for index in 0 ... 20 {
+            let parts = VisualScene.linedBucket.drawing(at: Float(index) / 20).parts
+            let seat = try #require(parts.first { $0.tint == .porcelain })
+            let bags = parts.filter { $0.tint == .teal || $0.tint == .sky }
+            #expect(bags.count == 2)
+            #expect(bags[0].size.x > bags[1].size.x)
+            if seat.center.y < 0.8 {
+                #expect(bags.map(\.center) == end.filter { $0.tint == .teal || $0.tint == .sky }.map(\.center))
+            }
+        }
+    }
+
     @Test func hingesStayFixedAsTheOutsideAndInsideDoorsTurn() throws {
         func pins(_ t: Float) -> [V3] {
             VisualScene.spillExit.drawing(at: t).parts.filter {

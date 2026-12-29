@@ -344,22 +344,19 @@ private extension SceneDrawing {
     }
 
     mutating func floorShuffle(_ t: Float, start: Float, fromCar: Bool) {
+        // Each foot slides until its heel is level with the toe of the other foot. The last slide brings the feet together.
+        let shoe: Float = 0.398
         let progress = phase(t, 0, 1)
-        let beat = progress * 8
+        let beat = progress * 3
         let wave = sin(.pi * beat)
-        let z = start + progress * 0.764
+        let z = start + progress * 2 * shoe
         let initial = fromCar ? 1 - phase(t, 0, 0.18) : 0
         let hip = V3(0.047 * wave, 1.177 - 0.042 * initial, z - 0.046 - 0.031 * initial)
         let body = FloorBody(hip: hip, frame: pitchOnFloor(0.075), tint: .blue)
         floorTrunk(body, gaze: 0.126)
         for side: Float in [-1, 1] {
-            let even = side < 0 ? 0 : Float(1)
-            var advance: Float = 0
-            for i in 0 ..< 4 {
-                let begin = 2 * Float(i) + even
-                advance += phase(beat, begin, begin + 1)
-            }
-            let foot = V3(side * 0.09, 0.109, start + 0.191 * advance)
+            let advance = side < 0 ? phase(beat, 0, 1) + phase(beat, 2, 3) : 2 * phase(beat, 1, 2)
+            let foot = V3(side * 0.09, 0.109, start + shoe * advance)
             floorLeg(hip + side * 0.146 * floorRight, foot, pole: floorFront, foot: pitchOnFloor(0))
             armsClose(body, side)
         }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "testtube.2",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
     "cdcstore": {
       "title": "How to Create an Emergency Water Supply",
@@ -14,7 +14,7 @@
       "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
       "region": "US",
       "published": "2025-06-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "waterready": {
@@ -35,13 +35,13 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "cdcwatersafe": {
-      "title": "How to Make Water Safe in an Emergency",
+    "cdcstorage": {
+      "title": "Safe Water Storage",
       "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
       "region": "US",
-      "published": "2026-12-16",
-      "checked": "2026-12-26",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -49,32 +49,32 @@
     "low": {
       "amount": 5,
       "unit": "percent",
-      "source": "cdcstore",
+      "source": "cdcstorage",
       "quote": "Use bleach that contains 5%–9% sodium hypochlorite"
     },
     "high": {
       "amount": 9,
       "unit": "percent",
-      "source": "cdcstore",
+      "source": "cdcstorage",
       "quote": "Use bleach that contains 5%–9% sodium hypochlorite"
     },
     "bleach": {
       "amount": 1,
       "unit": "teaspoon",
-      "source": "cdcstore",
-      "quote": "1 teaspoon of unscented liquid household chlorine bleach in 1 quart"
+      "source": "cdcstorage",
+      "quote": "5 mL (1 tsp) of unscented chlorine bleach in 1 liter of water"
     },
     "water": {
       "amount": 1,
       "unit": "litre",
-      "source": "cdcwatersafe",
-      "quote": "1 quart or liter of water"
+      "source": "cdcstorage",
+      "quote": "5 mL (1 tsp) of unscented chlorine bleach in 1 liter of water"
     },
     "wait": {
       "amount": 30,
       "unit": "second",
-      "source": "cdcstore",
-      "quote": "Wait at least 30 seconds and then pour the sanitizing solution out"
+      "source": "cdcstorage",
+      "quote": "Wait at least 30 seconds and then pour the bleach solution out"
     }
   },
   "title": {
@@ -128,8 +128,8 @@
     },
     {
       "text": {
-        "en": "Read the label of the bleach. You need liquid household chlorine bleach with {low}–{high}% sodium hypochlorite, without scent and without added cleaners. If yours is different, do not guess the quantity: use bottled water.",
-        "ru": "Прочитайте этикетку отбеливателя. Нужен жидкий бытовой хлорный отбеливатель, в котором {low}–{high}% гипохлорита натрия, без отдушек и моющих добавок. Если у вас другой, не подбирайте количество на глаз: берите бутилированную воду."
+        "en": "For the container, use liquid household bleach with {low}% to {high}% sodium hypochlorite and no scent or added cleaners. If the label does not confirm this, use bottled water instead.",
+        "ru": "Для ёмкости нужен жидкий бытовой отбеливатель без отдушки и моющих добавок с содержанием гипохлорита натрия от {low}% до {high}%. Если вы не уверены в составе, берите бутилированную воду."
       },
       "support": [
         {
@@ -144,12 +144,16 @@
           "source": "cdcstore",
           "passage": "Bottled water"
         }
-      ]
+      ],
+      "speech": {
+        "en": "For the container, use liquid household bleach with {low} percent to {high} percent sodium hypochlorite and no scent or added cleaners. If the label does not confirm this, use bottled water instead.",
+        "ru": "Для ёмкости нужен жидкий бытовой отбеливатель без отдушки и моющих добавок с содержанием гипохлорита натрия от {low} процентов до {high} процентов. Если вы не уверены в составе, берите бутилированную воду."
+      }
     },
     {
       "text": {
-        "en": "Open a window. Wear rubber gloves and protect your eyes. Never mix bleach with another cleaner.",
-        "ru": "Откройте окно. Наденьте резиновые перчатки и берегите глаза. Никогда не смешивайте отбеливатель с другими средствами."
+        "en": "Follow the safety instructions on the label. Open windows and doors. Avoid breathing fumes. Wear rubber gloves and eye protection. Never mix bleach with other cleaners.",
+        "ru": "Следуйте правилам безопасности на этикетке. Откройте окна и двери. Не вдыхайте пары. Наденьте резиновые перчатки и защитные очки. Не смешивайте отбеливатель с другими средствами."
       },
       "support": [
         {
@@ -160,65 +164,60 @@
     },
     {
       "text": {
-        "en": "This solution is only for the container. Never drink it, and never put this much bleach into drinking water. Mix {bleach} teaspoon of this bleach with {water} litre of water. Use a measuring spoon.",
-        "ru": "Этот раствор только для ёмкости. Не пейте его и никогда не добавляйте столько отбеливателя в питьевую воду. Смешайте {bleach} чайную ложку этого отбеливателя с {water} литром воды. Отмеряйте мерной ложкой."
+        "en": "For the empty container only. Never drink this solution. Use a measuring spoon. Mix {bleach} teaspoon of the bleach specified above with {water} litre of water. Never add this quantity to drinking water.",
+        "ru": "Только для пустой ёмкости. Не пейте этот раствор. Мерной ложкой отмерьте {bleach} чайную ложку указанного выше отбеливателя. Смешайте с {water} литром воды. В питьевую воду столько не добавляйте."
       },
       "support": [
         {
-          "source": "cdcstore",
-          "passage": "Cleaning the container before use"
-        },
-        {
-          "source": "cdcwatersafe",
-          "passage": "Bleach with a 5% to 9% concentration of sodium hypochlorite"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         }
       ]
     },
     {
       "text": {
-        "en": "Pour in the solution, close the container tightly and shake it. The solution must touch all the inside surfaces.",
-        "ru": "Налейте раствор, плотно закройте ёмкость и встряхните. Раствор должен смочить всю внутреннюю поверхность."
+        "en": "To sanitize the container, pour the cleaning solution into it. Close it tightly and shake until all inside surfaces are wet.",
+        "ru": "Для обеззараживания ёмкости залейте в неё раствор. Плотно закройте и встряхните, чтобы смочить все внутренние поверхности."
       },
       "support": [
         {
-          "source": "cdcstore",
-          "passage": "Cleaning the container before use"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         }
       ]
     },
     {
       "text": {
-        "en": "Wait at least {wait} seconds, then pour the solution out.",
-        "ru": "Подождите не меньше {wait} секунд и вылейте раствор."
+        "en": "Once all inside surfaces are wet, wait at least {wait} seconds. Pour out the solution. Never drink it.",
+        "ru": "Когда раствор смочит всю ёмкость изнутри, подождите не меньше {wait} секунд. Вылейте раствор. Его нельзя пить."
       },
       "support": [
         {
-          "source": "cdcstore",
-          "passage": "Cleaning the container before use"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         }
       ],
       "timer": "wait"
     },
     {
       "text": {
-        "en": "Let the empty container dry in the air. Then fill it with clean water, close it tightly and write “drinking water” and the date on it.",
-        "ru": "Дайте пустой ёмкости высохнуть на воздухе. Потом налейте чистую воду, плотно закройте и напишите «питьевая вода» и дату."
+        "en": "Let the empty container air-dry. Fill it with safe drinking water, close it tightly and mark it with the date and “drinking water”.",
+        "ru": "Оставьте пустую ёмкость сохнуть на воздухе. Залейте безопасную питьевую воду, плотно закройте и напишите «питьевая вода» и дату."
       },
       "support": [
         {
-          "source": "cdcstore",
-          "passage": "Cleaning the container before use"
-        },
-        {
-          "source": "cdcstore",
-          "passage": "Storing the water"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         }
+      ],
+      "links": [
+        "water-supply"
       ]
     },
     {
       "text": {
-        "en": "To take water, it is best to tilt the container and pour. If you must scoop the water, use a clean ladle or cup each time and do not put your hands into the water.",
-        "ru": "Чтобы взять воду, лучше наклоните ёмкость и налейте из неё. Если приходится черпать, каждый раз берите чистый ковш или кружку и не опускайте в воду руки."
+        "en": "Pour the water out. If you must scoop it out, use a clean cup or ladle each time. Keep hands out of the water and off the inside of the container.",
+        "ru": "Лучше наливать воду. Если приходится черпать, каждый раз берите чистый ковш или кружку. Не касайтесь руками воды и внутренней поверхности ёмкости."
       },
       "support": [
         {

@@ -179,8 +179,14 @@ final class AnswerFinder {
         let languages = [app.language, app.guides.language].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         return guides.flatMap { guide in
             let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
-            return guide.steps.enumerated().map { index, step in
-                AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: terms, text: step.text,
+            // Never present a treatment quantity without the source exclusions or the applicable warning.
+            // Match the whole water guide but open it at the first decision.
+            let startAtBeginning = guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
+            let entries = startAtBeginning ? guide.steps.prefix(1) : guide.steps[...]
+            let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
+            return entries.enumerated().map { index, step in
+                let text = startAtBeginning ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text
+                return AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: searchTerms, text: text,
                               date: guide.updated ?? guide.sources.first?.checked, language: app.guides.language.rawValue, isForModel: !guide.medical && guide.urgency != .immediate)
             }
         }
