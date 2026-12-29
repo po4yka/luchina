@@ -36,7 +36,20 @@
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "low": {
+      "amount": 2,
+      "unit": "count",
+      "source": "kids",
+      "quote": "for more than two to four weeks after the disaster"
+    },
+    "high": {
+      "amount": 4,
+      "unit": "count",
+      "source": "kids",
+      "quote": "for more than two to four weeks after the disaster"
+    }
+  },
   "title": {
     "en": "Talk to a child about a crisis",
     "ru": "Как объяснить ребёнку происходящее"
@@ -52,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Choose a quiet moment. Ask what the child has heard and how they feel. Let them know their feelings are natural and they are safe here with you now.",
-        "ru": "Выберите спокойный момент. Спросите, что ребёнок уже слышал и что чувствует. Скажите, что такие чувства естественны и что сейчас рядом с вами он в безопасности."
+        "en": "Choose a quiet moment. Avoid starting just before bedtime. Ask what the child has heard and how they feel. Let them know their feelings are natural and they are safe here with you now.",
+        "ru": "Выберите спокойный момент. Лучше не начинать разговор перед сном. Спросите, что ребёнок уже слышал и что чувствует. Скажите, что такие чувства естественны и что сейчас рядом с вами он в безопасности."
       },
       "support": [
         {
@@ -68,8 +81,8 @@
     },
     {
       "text": {
-        "en": "Use truthful words the child understands. Correct rumours gently. If you do not know an answer, say so.",
-        "ru": "Говорите правду понятными ребёнку словами. Мягко исправляйте неверные сведения. Если не знаете ответа, так и скажите."
+        "en": "Speak calmly and watch the child’s reactions. Use truthful words the child understands. Correct rumours gently. If you do not know an answer, say so.",
+        "ru": "Говорите спокойно и следите за реакцией ребёнка. Говорите правду понятными ребёнку словами. Мягко исправляйте неверные сведения. Если не знаете ответа, так и скажите."
       },
       "support": [
         {
@@ -100,13 +113,25 @@
     },
     {
       "text": {
-        "en": "Before you finish, check how the child feels. If still upset, take time to comfort them. Remind them they can ask more questions. Check in again later.",
-        "ru": "В конце разговора спросите, как ребёнок себя чувствует. Если он всё ещё расстроен, уделите время тому, чтобы его утешить. Напомните, что можно снова прийти с вопросами. Позже спросите, как у него дела."
+        "en": "Before you finish, check how the child feels. If they are distressed, stay and comfort them. Remind them you are there to listen. Check in later. Consider specialist support if distress lasts a long time.",
+        "ru": "Перед завершением разговора узнайте, как ребёнок себя чувствует. Если он расстроен, останьтесь рядом и утешьте его. Напомните, что готовы выслушать. Позже узнайте, как у него дела. Если переживания долго не проходят, стоит обратиться к специалисту."
       },
       "support": [
         {
           "source": "talk",
           "passage": "Close conversations with care and Continue to check in"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Consider talking to a paediatrician or child psychologist if things get worse, anxiety, fear, sadness or anger last more than {low} to {high} weeks after the disaster, or problems with behaviour in childcare, schoolwork or relationships persist.",
+        "ru": "Стоит поговорить с педиатром или детским психологом, если ребёнку становится хуже, тревога, страх, грусть или гнев сохраняются дольше {low}–{high} недель после бедствия либо надолго возникли трудности с поведением в детском саду, учёбой или общением."
+      },
+      "support": [
+        {
+          "source": "kids",
+          "passage": "Get help from a professional"
         }
       ]
     },

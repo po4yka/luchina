@@ -34,6 +34,15 @@
       "published": "2026-11-20",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check that it is safe to approach. Ask what matters most today. They may need a blanket or help reaching family.",
-        "ru": "Убедитесь, что подойти безопасно. Спросите, что важнее всего сегодня. Возможно, нужно одеяло или помощь, чтобы связаться с семьёй."
+        "en": "Check for danger before approaching. Call the emergency service now if a life is at risk, for example after an overdose or serious injury, or if you cannot keep yourself or anyone else safe. Check for urgent needs and severe distress.",
+        "ru": "Прежде чем подойти, проверьте, нет ли опасности. При угрозе жизни, например после передозировки или тяжёлой травмы, либо если не можете обеспечить безопасность себе или другим, сразу звоните в экстренную службу. Посмотрите, нужна ли срочная помощь и как сильно человек потрясён."
       },
       "support": [
         {
@@ -61,34 +70,30 @@
           "passage": "3.3 Look"
         },
         {
-          "source": "pfa",
-          "passage": "3.3 Listen"
-        },
-        {
-          "source": "pfa",
-          "passage": "3.3 Link"
+          "source": "urgent",
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "Offer a specific task, such as getting groceries. Ask what they would like you to do before you start.",
-        "ru": "Предложите конкретную помощь, например сходить за продуктами. Сначала уточните, чего хотел бы сам человек."
+        "en": "If the person is very distressed, try to make sure someone stays with them. Ask what matters most today. Offer a specific task, such as getting groceries. Ask before you start.",
+        "ru": "Если человек сильно потрясён, постарайтесь, чтобы кто-то был рядом. Спросите, что важнее всего сегодня. Предложите конкретную помощь, например сходить за продуктами. Сначала получите согласие."
       },
       "support": [
         {
-          "source": "support",
-          "passage": "Offer practical help"
-        },
-        {
           "source": "pfa",
           "passage": "3.3 Listen"
+        },
+        {
+          "source": "support",
+          "passage": "Offer practical help"
         }
       ]
     },
     {
       "text": {
-        "en": "Give them time. Listen if they want to talk. Do not ask them to relive the event.",
+        "en": "Give them time. Listen if they want to talk. Do not press them to retell what happened.",
         "ru": "Дайте человеку время. Если он хочет поговорить, выслушайте. Не настаивайте на пересказе событий."
       },
       "support": [
@@ -100,8 +105,8 @@
     },
     {
       "text": {
-        "en": "Help them reconnect with loved ones and find local services. If daily life is difficult, offer to help them reach a doctor.",
-        "ru": "Помогите восстановить связь с близкими и найти местные службы помощи. Если трудно справляться с обычными делами, предложите помощь в обращении к врачу."
+        "en": "Seek urgent support if they cannot cope and cannot wait. If they feel unable to stay safe, call the emergency service now. Help them reach loved ones, a doctor or local services.",
+        "ru": "Если человек не справляется и не может ждать, срочно обратитесь за помощью. Если он чувствует, что не может оставаться в безопасности, сразу звоните в экстренную службу. Помогите связаться с близкими, врачом или местными службами."
       },
       "support": [
         {
@@ -110,11 +115,11 @@
         },
         {
           "source": "support",
-          "passage": "What to do if someone needs more help"
+          "passage": "What to do if someone needs more help and Get urgent support now"
         },
         {
-          "source": "disaster",
-          "passage": "If you are distressed, or unable to function well"
+          "source": "urgent",
+          "passage": "Immediate action required"
         }
       ]
     },

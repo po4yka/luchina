@@ -1,5 +1,5 @@
 {
-  "content": "ee467f4d94cefe6d",
+  "content": "28539f10f81cccdb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -13,6 +13,39 @@
           "resolution": "Step 2 now gives immediate assisted transport as an alternative, as in NHS Help for suicidal thoughts."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee467f4d94cefe6d",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee467f4d94cefe6d",
+      "findings": [
+        {
+          "text": "Step 2 omits the NHS urgent guidance to bring any medicines you take with you when going to an emergency department, which is important after an overdose or for urgent assessment.",
+          "resolution": "Step 2 now includes the medicines instruction in NHS Immediate action required."
+        },
+        {
+          "text": "Step 4 omits recommending a crisis or suicide helpline (without needing a national number) even though NHS self and WHO who both highlight it, and the Russian phrasing «Если вам помогает кризисная служба» is an awkward rendering of NHS self's «if you have» a mental health crisis team.",
+          "resolution": "Step 4 names a crisis line as an additional option and clarifies existing crisis team support in both languages, as in NHS Help for suicidal thoughts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28539f10f81cccdb",
+      "findings": []
     }
   ],
   "decision": null

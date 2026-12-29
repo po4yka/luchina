@@ -1,5 +1,5 @@
 {
-  "content": "08a71ba427f602a0",
+  "content": "bc47195338cd1d6e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -13,6 +13,31 @@
           "resolution": "Added the CDC range and duration condition. Worsening symptoms are a separate reason to seek help."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "08a71ba427f602a0",
+      "findings": [
+        {
+          "text": "Step 5 in both languages limits the two-to-four-week referral criterion to fear, whereas CDC Get help from a professional also includes persistent anxiety, sadness and anger.",
+          "resolution": "Step 5 now names all four reactions in the CDC duration criterion."
+        },
+        {
+          "text": "Step 5 in both languages omits prolonged behavioural difficulties in childcare or preschool settings from the CDC referral criteria, leaving younger children without that explicit indicator.",
+          "resolution": "Step 5 includes persistent behavioural difficulties in childcare, as in CDC Get help from a professional."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc47195338cd1d6e",
+      "findings": []
     }
   ],
   "decision": null

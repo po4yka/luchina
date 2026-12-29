@@ -73,7 +73,13 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(close.becomesHittable(timeout: 6))
             XCTAssertTrue(any("guide.instruction").appears())
             capture("Crisis first step \(locale)")
-            close.tap()
+            if locale == "en-GE" {
+                tap(app.buttons["guide.read"])
+                XCTAssertTrue(app.alerts.buttons["Read aloud"].firstMatch.appears())
+                app.alerts.buttons["Quick close"].firstMatch.tap()
+            } else {
+                close.tap()
+            }
             XCTAssertTrue(app.buttons["guide.next"].disappears())
             app.terminate()
         }

@@ -1,5 +1,5 @@
 {
-  "content": "98f82808bbdf0886",
+  "content": "4de766117b5898f9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -13,6 +13,61 @@
           "resolution": "Step 3 now asks about a plan only in the presence of suicidal thoughts. The call for immediate danger remains first. See NIMH and NHS."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "98f82808bbdf0886",
+      "findings": [
+        {
+          "text": "Step 3 in both languages puts restricting access to means before calling when safety cannot be maintained, which could delay the immediate emergency call required by NHS urgent guidance.",
+          "resolution": "The call now comes before any action to reduce access, as in NHS Immediate action required."
+        },
+        {
+          "text": "Step 3 in both languages omits dangerous places from the suicide safety advice, although NIMH’s HELP KEEP THEM SAFE explicitly covers both lethal items and places.",
+          "resolution": "Step 3 covers both items and places from NIMH Help keep them safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "98f82808bbdf0886",
+      "findings": [
+        {
+          "text": "Step 3 places «If you cannot keep them safe, call the emergency service now» after «help limit access to things they could use to hurt themselves», reversing the safer escalation order used in NHS urgent and suicide-concern Step 5.",
+          "resolution": "The emergency call now comes before reducing access, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa37c017d8d7ecd5",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU) advises helping the person avoid dangerous items and places but omits actively reducing access to them, especially at home, as recommended by NIMH HELP KEEP THEM SAFE and WHO What you can do.",
+          "resolution": "Step 3 now explicitly includes reducing access to dangerous items and places, as in NIMH and WHO."
+        },
+        {
+          "text": "Step 5 (EN/RU) does not distinguish an urgent mental health crisis without immediate danger from routine medical advice, although NHS Urgent advice recommends urgent professional assessment in a crisis.",
+          "resolution": "Step 5 now includes urgent assessment by a doctor in a crisis, as in NHS Urgent advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4de766117b5898f9",
+      "findings": []
     }
   ],
   "decision": null

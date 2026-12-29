@@ -1,5 +1,5 @@
 {
-  "content": "ca046e5946786325",
+  "content": "326a428d00e23487",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,6 +21,91 @@
           "resolution": "The step on unfamiliar symptoms now says to seek medical advice. The preceding steps specify when to call immediately."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca046e5946786325",
+      "findings": [
+        {
+          "text": "Step 1 in Russian uses «резко побледнели», which can imply sudden onset rather than the marked degree of pallor specified by NHS Shortness of breath and the English step.",
+          "resolution": "The Russian description now specifies the degree of pallor as in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 3 in both languages gives no urgency level for new or different breathing difficulty below the emergency threshold, although NHS Shortness of breath directs people with breathing difficulty or increased breathlessness to urgent medical advice.",
+          "resolution": "Step 3 now gives the urgent route for other breathing difficulties and increased breathlessness from NHS Urgent advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca046e5946786325",
+      "findings": [
+        {
+          "text": "Step 1 omits the NHS breath note that pale, blue or grey skin changes may be easier to see on the palms on brown or black skin, and the Russian «резко побледнели» shifts «very pale» to «suddenly pale».",
+          "resolution": "Step 1 now names the palms for brown or black skin and describes the degree of pallor, as in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 2 says «Call now» without naming the emergency service or repeating «do not drive yourself», which is less clear on a standalone step screen than NHS chest («Call 999 straight away»).",
+          "resolution": "The chest pain step now names the emergency service and repeats the instruction to avoid driving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "990c0e0d3c241db6",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU) omits urgent assessment for breathlessness accompanied by palpitations, nausea or vomiting, coughing up blood, or pain or swelling in one leg, which NHS Shortness of breath lists under Urgent advice.",
+          "resolution": "Step 3 already routes any breathing difficulty below the emergency threshold to urgent care. NHS Urgent advice lists the additional signs independently. The updated step names them too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f05f6144fd8e8b30",
+      "findings": [
+        {
+          "text": "Step 3, RU «перебоях в сердцебиении» can exclude a fast or slow but regular heartbeat from urgent assessment, whereas NHS Shortness of breath explicitly includes both under palpitations.",
+          "resolution": "Named a fast, slow or irregular heartbeat in Russian and English, as in NHS Urgent advice."
+        },
+        {
+          "text": "Step 3, both languages omit the advice to see a doctor for recurring chest pain or brief chest pain that still causes concern, even when familiar, as specified in NHS Chest pain, Non-urgent advice.",
+          "resolution": "Added the two non-emergency chest pain indications to the step on medical advice, as in NHS Chest pain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1a3cd9beb4b8b727",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) ambiguously makes continued worry a condition for seeking advice about recurring chest pain, whereas NHS Chest pain, Non-urgent advice, recommends assessment whenever chest pain comes and goes.",
+          "resolution": "Separated recurrent chest pain from brief pain that still causes concern. Each matches a separate NHS indication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "326a428d00e23487",
+      "findings": []
     }
   ],
   "decision": null

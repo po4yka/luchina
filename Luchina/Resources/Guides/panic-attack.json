@@ -52,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency service now for severe breathing difficulty, a tight or heavy chest, sudden confusion, lips or skin turning very pale, blue or grey, or signs of a heart attack. Do not drive yourself.",
-        "ru": "Сразу звоните в экстренную службу, если очень трудно дышать, грудь сдавило, появилась тяжесть в груди, внезапно спуталось сознание, кожа или губы резко побледнели, посинели или посерели либо есть признаки инфаркта. Не садитесь за руль."
+        "en": "Call the emergency service now for severe breathing difficulty, a tight or heavy chest, sudden confusion, lips or skin turning very pale, blue or grey, or signs of a heart attack. Do not drive yourself. On brown or black skin, check the palms for colour changes.",
+        "ru": "Сразу звоните в экстренную службу, если очень трудно дышать, грудь сдавило, появилась тяжесть в груди, внезапно спуталось сознание, кожа или губы стали очень бледными, посинели или посерели либо есть признаки инфаркта. Не садитесь за руль. На смуглой или тёмной коже изменение цвета легче заметить на ладонях."
       },
       "support": [
         {
@@ -68,20 +68,24 @@
     },
     {
       "text": {
-        "en": "Call now for sudden chest pain or discomfort that persists, pain spreading to an arm, neck, jaw, stomach or back, or chest pain with sweating, nausea, light-headedness or breathlessness.",
-        "ru": "Звоните сразу, если внезапная боль или дискомфорт в груди не проходят, боль отдаёт в руку, шею, челюсть, живот или спину либо вместе с болью в груди появились пот, тошнота, головокружение или одышка."
+        "en": "Call the emergency service now for sudden chest pain or discomfort that persists, pain spreading to an arm, neck, jaw, stomach or back, or chest pain with sweating, nausea, light-headedness or breathlessness. Do not drive yourself.",
+        "ru": "Сразу звоните в экстренную службу, если внезапная боль или дискомфорт в груди не проходят, боль отдаёт в руку, шею, челюсть, живот или спину либо вместе с болью в груди появились пот, тошнота, головокружение или одышка. Не садитесь за руль."
       },
       "support": [
         {
           "source": "chest",
           "passage": "Immediate action required"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required, adults"
         }
       ]
     },
     {
       "text": {
-        "en": "If this is new, different or you are unsure of the cause, seek medical advice. Do not assume it is panic.",
-        "ru": "Если это впервые, симптомы отличаются или вы не уверены в причине, обратитесь к врачу. Не списывайте симптомы на панику."
+        "en": "Seek urgent medical advice for other breathing difficulty, increased breathlessness, nausea, vomiting, coughing up blood, pain or swelling in a leg, or a racing, slow or irregular heartbeat. Do not assume panic.",
+        "ru": "При других затруднениях дыхания, усилении одышки, тошноте, рвоте, крови при кашле, боли или отёке одной ноги, частом, замедленном или нерегулярном сердцебиении срочно обратитесь за медицинской помощью. Не списывайте это на панику."
       },
       "support": [
         {
@@ -90,11 +94,27 @@
         },
         {
           "source": "breath",
-          "passage": "Causes of shortness of breath"
+          "passage": "Urgent advice and Causes of shortness of breath"
         },
         {
           "source": "chest",
           "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Consult a doctor about new, different or unexplained symptoms. See a doctor if chest pain comes and goes. Also seek advice if the pain passes quickly but still worries you.",
+        "ru": "Обратитесь к врачу при новых, непривычных или необъяснимых симптомах. Если боль в груди то появляется, то проходит, обратитесь к врачу. Если боль быстро прошла, но вы всё ещё беспокоитесь, тоже обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "Non-urgent advice"
+        },
+        {
+          "source": "panic",
+          "passage": "When to get help"
         }
       ]
     },

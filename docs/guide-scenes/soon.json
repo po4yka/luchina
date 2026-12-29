@@ -665,10 +665,11 @@
   },
   "panic-attack": {
     "version": 1,
-    "content": "ca046e5946786325",
+    "content": "326a428d00e23487",
     "steps": [
       ["decision", "Breathing and chest symptoms can require a call.", "Text first. Keep the urgent signs above all calming suggestions."],
       ["decision", "Pain location and associated signs affect the call decision.", "Text first. Read each alternative without requiring all signs."],
+      ["decision", "Other breathing symptoms can require urgent medical advice.", "Text first. Check the urgent assessment route before the routine visit."],
       ["decision", "A new or unfamiliar episode needs medical advice.", "Text first. Do not portray the symptoms as a diagnosis."],
       ["decision", "Slow breathing applies to a familiar episode in safety.", "Text first. Do not impose a count or a breath hold."],
       ["communication", "The reader can imagine a calm place.", "Text first. Leave the choice of place to the reader."],
@@ -699,7 +700,7 @@
   },
   "after-disaster-support": {
     "version": 1,
-    "content": "41815345373ad9cb",
+    "content": "c08edc8c79447c67",
     "steps": [
       ["decision", "An initial check identifies safety and immediate needs.", "Text first. Keep the examples optional."],
       ["communication", "The helper offers a specific task.", "Text first. Verify agreement before the task starts."],
@@ -710,7 +711,7 @@
   },
   "frightened-child": {
     "version": 1,
-    "content": "08a71ba427f602a0",
+    "content": "bc47195338cd1d6e",
     "steps": [
       ["communication", "The adult explains the next move to safety.", "Text first. Use words without an invented evacuation route."],
       ["communication", "A child can join the adult in calm breathing.", "Text first. Avoid a required breathing pace."],
