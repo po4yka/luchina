@@ -57,18 +57,18 @@
   },
   "car-in-snow": {
     "version": 1,
-    "content": "0521da6270a036db",
+    "content": "e23fc68f5f73b10c",
     "steps": [
-      ["terrain", "Snow hides the road and landmarks while the occupants remain in the car.", "Turn from the seat toward the road as visibility drops. Verify that the figure stays inside while landmarks disappear."],
+      ["terrain", "Occupants stay buckled while safe. Suspected carbon monoxide exposure requires immediate exit to fresh air and a call for help.", "Check that nobody returns to turn off the engine."],
       ["communication", "With phone service, a location marker moves beside the emergency call control and a listening symbol.", "Compare the working phone and no service views. Identify the location information shown before the listening stage."],
-      ["equipment", "Snow clears from the exhaust opening while the engine remains off.", "Look along the exhaust pipe and scrub back to find the snow obstruction before the engine starts."],
-      ["equipment", "The heater and engine cycle together on the guide clock. A window opens slightly during each run.", "Pause during and between runs. Compare the engine state, heater cycle and window gap with the guide clock."],
-      ["decision", "The listed symptoms stop the engine animation, open the air path and reveal the carbon monoxide guide.", "Switch to a symptom during a run and trace the change from engine operation to ventilation and the linked guide."],
-      ["equipment", "Bright cloth attaches outside. In the night view the cabin light comes on with the engine running.", "Change daylight to night and compare the cloth outside with the cabin light during and between engine runs."],
-      ["equipment", "The bonnet rises after the falling snow stops.", "Scrub across the last falling snow and identify the first frame in which the bonnet lifts."],
-      ["pair", "Seated figures move closer as warm layers cover their bodies and heads.", "Look from above to compare seat spacing, then turn sideways to check coverage of heads and bodies."],
-      ["body", "An awake passenger moves arms and legs within the seat space.", "Replay the seated movement and locate the arm and leg motion that fits within the available cabin space."],
-      ["supplies", "Snow melts in a container while the path from loose snow to the mouth stays blocked.", "Follow the snow into the container. Check that no loose snow travels directly to the mouth."],
+      ["equipment", "Check the exhaust before each start. An unsafe inspection or suspected damage keeps the engine off.", "Look along the exhaust pipe and scrub back to find the snow obstruction before the engine starts."],
+      ["equipment", "Only a working fuel engine with a clear outlet can run briefly with the window ajar. A new blockage stops it.", "Pause during and between runs. Compare the engine state, heater cycle and window gap with the guide clock."],
+      ["decision", "Suspected poisoning leads to fresh air and an emergency call. The dispatcher guides the response from a safe place.", "Check that the route stays outside until it is safe to return."],
+      ["equipment", "Show the external signal only when safe. The cabin light comes on while the engine runs at night.", "Change daylight to night and compare the cloth outside with the cabin light during and between engine runs."],
+      ["equipment", "The bonnet rises only after the snow stops and it is safe to go outside.", "Scrub across the last falling snow and identify the first frame in which the bonnet lifts."],
+      ["pair", "Dry layers cover the seated occupants. They sit close and remove extra layers before sweating.", "Compare the coverage of both heads and bodies from the side."],
+      ["body", "Only a well passenger in a safe vehicle moves arms and legs to keep warm. Possible carbon monoxide exposure requires immediate exit.", "Check the exit before the seated movement. Drowsiness or confusion requires an emergency call."],
+      ["supplies", "The passenger uses safe drinking water. Loose snow stays outside the drinking container.", "Check that the passenger does not eat snow."],
       ["terrain", "The view widens to show the stationary car and deep snow with pushing and heavy digging blocked.", "Circle the car and verify that neither the rear pushing position nor a heavy digging path becomes active."]
     ]
   },
@@ -591,17 +591,18 @@
     ]
   },
   "mercury-spill": {
-    "version": 1,
-    "content": "2ea66876030733d9",
+    "version": 2,
+    "content": "71561921c53a3a68",
     "steps": [
-      ["home", "For a spill within the guide limit, other occupants and pets leave without crossing the beads. Outside openings widen while internal doors close. Children remain out.", "Trace each exit around the spill. Check which doors connect to other rooms and which lead outside."],
+      ["home", "Everyone avoids the beads. Air moves outside. The amount check prevents cleanup when the quantity is large or uncertain.", "Trace each exit around the spill. Check which doors connect to other rooms and which lead outside."],
       ["decision", "A floor plan marks vacuuming, sweeping and tracking as spread hazards. A drain and potentially contaminated clothing remain isolated from the disposal and walking paths.", "Find all four prohibited routes without playing a cleanup attempt. Check that footwear has no path to another room."],
       ["hand", "Rubber gloves precede contact. Broken glass stays inside the folds of a paper towel as the bundle enters a sealable bag.", "Rotate the folded towel and inspect the glove barrier and bag opening."],
       ["equipment", "Within the thermometer limit, a cardboard edge slowly gathers beads. A torch close to the darkened floor reveals a separate bead in a seam.", "Trace contact at the card edge and follow the low beam beyond the group. The visible patch cannot clear the whole room."],
       ["equipment", "A dropper or two cards transfer beads slowly to a damp paper towel. The towel enters the bag. Tape lifts small beads slowly and joins the towel before sealing.", "Switch collection tools. Follow the last small bead from the floor to the tape and past the seal."],
-      ["supplies", "The carpet view separates only the affected patch. Other absorbent items leave whole. Both routes join the mercury waste and bypass household rubbish.", "Compare the outline removed from the carpet with the complete curtain or upholstered item."],
+      ["supplies", "Separate the affected part of a carpet and the other affected absorbent materials. Local authorities determine disposal.", "Compare the outline removed from the carpet with the complete curtain or upholstered item."],
       ["supplies", "The sealed inner bag and all used materials, including gloves, enter a strong labelled outer bag. Protected outdoor storage precedes a disposal enquiry.", "Inspect both bag layers. Identify the local authority or fire service enquiry without assuming a collection site."],
-      ["home", "Outdoor ventilation continues after clean-up for at least the guide interval. Children and pets stay out. Illness immediately reveals medical help.", "Check that the caption gives the minimum interval and that no clock suggests a shorter one. Trigger illness early and check that help is available without waiting for the interval to end."]
+      ["home", "Outdoor ventilation continues after clean-up for at least the guide interval. Children and pets stay out. Illness immediately reveals medical help.", "Check that the caption gives the minimum interval and that no clock suggests a shorter one. Trigger illness early and check that help is available without waiting for the interval to end."],
+      ["decision", "A large or uncertain spill calls for specialist cleanup.", "Text first. Verify that the exit never continues to the cleanup sequence."]
     ]
   },
   "nosebleed": {

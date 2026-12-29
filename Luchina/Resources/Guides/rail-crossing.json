@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "rail-crossing",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tram.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cross": {
+      "title": "The Highway Code. Road works, level crossings and tramways",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/road-works-level-crossings-and-tramways-288-to-307",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "rail": {
+      "title": "Driver Manual",
+      "publisher": "New Jersey Motor Vehicle Commission",
+      "url": "https://www.nj.gov/corrections/pdf/OPSS/FRARA/2026/Attachment%2012%20driver%20manual%20English.pdf#page=108",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Vehicle stuck on a level crossing",
+    "ru": "Машина застряла на переезде"
+  },
+  "scope": {
+    "en": "For all occupants of a vehicle on railway tracks.",
+    "ru": "Для всех, кто в машине на железнодорожных путях."
+  },
+  "terms": {
+    "en": "railroad crossing vehicle stalled train tracks barrier",
+    "ru": "железнодорожный переезд машина застряла рельсы поезд шлагбаум"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get everyone out immediately. Move well away from the tracks and the vehicle, even if no train is visible. Do not wait in the car for help.",
+        "ru": "Немедленно выведите всех. Уйдите подальше от путей и машины, даже если поезда не видно. Не ждите помощи в автомобиле."
+      },
+      "support": [
+        {
+          "source": "cross",
+          "passage": "Rule 299"
+        },
+        {
+          "source": "rail",
+          "passage": "Railroad crossings and submerged vehicles"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From safety use the crossing phone or the railway emergency number on the sign, if available. Otherwise call emergency services. Report the blocked crossing and its location or identification number.",
+        "ru": "Из безопасного места свяжитесь с железной дорогой по телефону переезда или аварийному номеру на табличке, если они есть. Иначе вызовите экстренные службы. Сообщите, что путь перекрыт, назовите место или номер переезда."
+      },
+      "support": [
+        {
+          "source": "cross",
+          "passage": "Rule 299"
+        },
+        {
+          "source": "rail",
+          "passage": "Railroad crossings and submerged vehicles"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the signal operator’s instructions. Keep clear if there is a warning signal or an approaching train. Do not go back for belongings.",
+        "ru": "Следуйте указаниям дежурного. При сигнале тревоги или приближении поезда оставайтесь вдали от переезда. Не возвращайтесь за вещами."
+      },
+      "support": [
+        {
+          "source": "cross",
+          "passage": "Rule 299"
+        }
+      ]
+    }
+  ],
+  "callWarning": {
+    "en": "Get clear of the tracks before calling.",
+    "ru": "Сначала уйдите с путей, затем звоните."
+  }
+}
