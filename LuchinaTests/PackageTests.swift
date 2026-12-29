@@ -666,3 +666,20 @@ private let part = "tiles/a.bin"
         #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.appending(path: "Staging").path) == [])
     }
 }
+
+@MainActor @Test func packagesOfOneCountryAreTogetherAndTheCountryOfTheUserIsFirst() throws {
+    let app = AppLocale(language: .english, region: "GE")
+    func manifest(_ id: String, _ regions: [String]?) throws -> PackageManifest {
+        var changes: [String: any Sendable] = [:]
+        if let regions { changes["regions"] = regions }
+        return try PackageManifest.read(TestPackage(id: id, files: ["a": Data([1])], changes: changes).manifest, app: "9.0.0")
+    }
+    let all = try [manifest("map.armenia", ["AM"]), manifest("speech.a", nil), manifest("images.georgia", ["GE"]), manifest("map.cyprus", ["CY"]), manifest("map.georgia", ["GE"])]
+    let groups = PackageGroup.all(all, app)
+    #expect(groups.map(\.regions) == [["GE"], [], ["AM"], ["CY"]])
+    #expect(Set(groups[0].manifests.map(\.id)) == ["images.georgia", "map.georgia"])
+    // The names of the test packages are only in English, so this search finds the name of the region.
+    #expect(all.filter { $0.matches(" армен ", AppLocale(language: .russian, region: "GE")) }.map(\.id) == ["map.armenia"])
+    #expect(all.filter { $0.matches("", app) }.count == all.count)
+    #expect(!all.contains { $0.matches("France", app) })
+}
