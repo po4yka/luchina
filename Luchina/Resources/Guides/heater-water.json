@@ -1,0 +1,306 @@
+{
+  "format": 1,
+  "id": "heater-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "waterbottle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "dohwater": {
+      "title": "Water Sources",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/tsz/node/6453",
+      "region": "US",
+      "published": "2012-07-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "epa": {
+      "title": "Emergency Disinfection of Drinking Water",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+      "region": "US",
+      "published": "2026-02-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nj": {
+      "title": "Guidance for Draining and Flushing Your Water Heater",
+      "publisher": "New Jersey Department of Health",
+      "url": "https://www.nj.gov/health/cd/documents/topics/legion/legionella_water_heater_guidance.pdf",
+      "region": "US",
+      "published": "2024-07-18",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cdcheight": {
+      "title": "Preventing Crypto",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/prevention/",
+      "region": "US",
+      "published": "2026-11-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "risk-age": {
+      "amount": 50,
+      "unit": "year",
+      "source": "nj",
+      "quote": "individuals who are ≥50 years age, smoke, have a weakened immune system"
+    },
+    "altitude": {
+      "amount": 1981,
+      "unit": "metre",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
+    },
+    "altitude-feet": {
+      "amount": 6500,
+      "unit": "foot",
+      "source": "cdcheight",
+      "quote": "At elevations above 6,500 feet (1,981 meters), boil for 3 minutes"
+    },
+    "boil": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "cdcwatersafe",
+      "quote": "Bring clear water to a rolling boil for 1 minute"
+    },
+    "boil-high": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "cdcwatersafe",
+      "quote": "at elevations above 6,500 feet, boil for 3 minutes"
+    }
+  },
+  "title": {
+    "en": "Emergency water from a water heater",
+    "ru": "Аварийный запас воды из бойлера"
+  },
+  "scope": {
+    "en": "Only for an intact tank that supplies hot water to taps. Follow the manual for your model. A plumber is safer.",
+    "ru": "Только для исправного накопительного водонагревателя, который подаёт воду в краны. Нужна инструкция вашей модели. Безопаснее вызвать сантехника."
+  },
+  "terms": {
+    "en": "water heater tank hot drain emergency boiler heating tap electricity gas scald",
+    "ru": "бойлер водонагреватель бак горячая вода слив котёл отопление ожог газ электричество"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Suspect a gas leak or smell gas? Do not touch switches or make sparks. Leave immediately, call for help from safety and wait for clearance to return. Prefer stored drinking water. If there is a warning or the tank may be contaminated, leave it closed.",
+        "ru": "Пахнет газом или возможна утечка? Не трогайте выключатели, избегайте искр. Сразу выйдите, вызовите помощь из безопасного места и не возвращайтесь без разрешения. Лучше питьевой запас. При предупреждении или возможном загрязнении бака не открывайте его."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Draining can spread Legionella in droplets. Do not take part if you are {risk-age} years or older, smoke, have a weakened immune system, chronic lung disease or another underlying illness. Ask a plumber.",
+        "ru": "Капли при сливе могут переносить легионеллы. Если вам {risk-age} лет или больше, вы курите, у вас ослаблен иммунитет, хроническое заболевание лёгких или другая хроническая болезнь, не участвуйте в сливе. Вызовите специалиста."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Introduction and Familiarize Yourself with the Heater"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from wet controls. Never switch power on or off while standing in water. If you cannot reach the switch from a dry place, call an electrician. Keep children and pets away.",
+        "ru": "Не подходите к мокрым выключателям. Не включайте и не отключайте электричество, стоя в воде. Если к выключателю нельзя добраться по сухому месту, вызовите электрика. Не подпускайте детей и животных."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Introduction and Familiarize Yourself with the Heater"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only an intact tank for tap water. Never use a heating or combined system. Shut off all power and gas as the manual directs. If you are unsure about the tank, valves or shutoff, stop and call a plumber.",
+        "ru": "Подходит только исправный бак для горячей воды из крана. Не берите воду из отопления или совмещённой системы. По инструкции отключите питание и газ. Если сомневаетесь в типе бака, вентилях или порядке отключения, остановитесь и вызовите специалиста."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Turn Off the Electrical Power and/or the Gas Supply"
+        },
+        {
+          "source": "dohwater",
+          "passage": "Alternative sources of water inside your home"
+        },
+        {
+          "source": "nj",
+          "passage": "Familiarize Yourself with the Heater"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With power and gas off, wait for the tank water to cool completely to avoid burns. Shut the cold inlet as the manual directs. Do not open a hot tank.",
+        "ru": "Отключив питание и газ, дождитесь полного остывания воды, чтобы не обжечься. Перекройте подачу холодной воды по инструкции. Не открывайте горячий бак."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Let Stored Water Cool and Turn Off the Cold Water Supply"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a cool, isolated tank. Leave a hot tap on the top floor open during drainage. Collect the water as the manual directs. Use a clean food-grade container that never held pesticides, oil, solvents or other chemicals. Close the drain and check for leaks.",
+        "ru": "Только после отключения и остывания бака. На верхнем этаже откройте кран горячей воды и оставьте открытым на время слива. Собирайте воду по инструкции. Берите чистую пищевую тару, где не было ядохимикатов, масла, растворителей и другой химии. Закройте слив, проверьте, нет ли течи."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Open a hot water faucet, drain valve and close the drain supply"
+        },
+        {
+          "source": "dohwater",
+          "passage": "Alternative sources of water inside your home"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Choosing a container"
+        },
+        {
+          "source": "nj",
+          "passage": "Release the Water Pressure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Reject dark water, unusual smells or debris. For germs only, boil clear water, especially after using a hose. Keep a rolling boil for {boil} minute, or {boil-high} minutes above {altitude} metres ({altitude-feet} feet). See “Make water safer”.",
+        "ru": "Не берите тёмную воду, воду с необычным запахом или мусором. Только против микробов кипятите прозрачную воду, особенно после слива через шланг. Поддерживайте бурное кипение {boil} минуту, а выше {altitude} метра ({altitude-feet} футов) — {boil-high} минуты. См. «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "dohwater",
+          "passage": "Alternative sources of water inside your home"
+        },
+        {
+          "source": "epa",
+          "passage": "Additional Water Guidance"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Boil"
+        },
+        {
+          "source": "cdcheight",
+          "passage": "Avoid water that might be contaminated"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the heater off. After flooding, wait for an electrician to check the system and all equipment to dry completely. When water is safe, reopen the cold inlet. Close the hot tap when clear water flows at normal pressure. Restart by the manual only with a full tank and no leaks.",
+        "ru": "Не включайте нагрев. После затопления дождитесь проверки электросети электриком и полного высыхания оборудования. Когда вода безопасна, откройте подачу холодной воды. Закройте горячий кран, когда под обычным напором пойдёт вода без осадка. Включайте по инструкции только при полном баке без течи."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Turn the water supply back on and turn on your water heater"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your home"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Use generators and other electrical equipment safely"
+        }
+      ]
+    }
+  ]
+}

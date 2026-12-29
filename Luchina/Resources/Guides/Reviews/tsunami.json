@@ -1,5 +1,5 @@
 {
-  "content": "f6f0e040a51fddb5",
+  "content": "ffeb967fa9997ffa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 1, both, 1 low: No numbers for a safe height or distance (100 feet, one mile).",
-          "resolution": null
+          "resolution": "Use signed routes and the local evacuation zone. NWS gives priority to local maps. A fixed height or distance cannot identify the boundary in every location."
         },
         {
           "text": "Step 2, both, 2 medium: 'Go when the shaking stops' has no condition for natural signs and no 'as soon as you can move safely'.",
@@ -223,6 +223,125 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1162caeee35b0f74",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU, nwstsu, nwstsnow): Put drop, cover and hold on before evacuation in the first instruction. Apply the any-strength earthquake trigger to the entire beach and areas near water, not just the water’s edge. Qualify step 2's unconditional instruction to leave after shaking so people already outside the danger zone stay put unless directed otherwise.",
+          "resolution": "The opening now protects against shaking first and applies to beaches and waterfronts. The next step addresses people already outside the zone."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU, nwstsu, nwstsnow): Explicitly address an official tsunami warning or advisory without an evacuation order. Immediately get out of the water and away from beaches and waterways. The current opening addresses natural signs and evacuation orders only.",
+          "resolution": "The first step names official warnings. The advisory step directs readers out of the water and away from waterways."
+        },
+        {
+          "text": "Step 4 (EN/RU, nwstsu): Where earthquake damage has occurred, stay away from buildings, bridges and piers even if they appear intact. Restricting the warning to visibly damaged structures overlooks falling objects during aftershocks.",
+          "resolution": "The restriction now covers all structures in a damaged area per NWS."
+        },
+        {
+          "text": "Step 6 (EN/RU, boats): Give offshore boaters the source's US minimum safe depth of 30 fathoms (180 feet), clearly labeled as US-specific, and state that regional requirements vary. 'Deep water' alone gives no actionable depth if maritime instructions are unavailable.",
+          "resolution": "Added the NWS minimum in feet to the US variant only. Maritime authorities set local requirements."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5adf03aee93bebaa",
+      "findings": [
+        {
+          "text": "Step 1 (nwstsu): After any earthquake at the beach or waterfront, explicitly direct people to high ground or inland immediately. Both languages currently reserve that destination for stronger warning signs.",
+          "resolution": "Explicitly named high ground or inland immediately after shaking at the waterfront."
+        },
+        {
+          "text": "Step 6, US variant (boats): Restore the explicit instruction to remain at sea and move to safe deep water when already offshore. Stating the minimum depth and awaiting clearance alone leaves the immediate maneuver unclear.",
+          "resolution": "The US variant now includes remaining offshore and moving to safe depth under maritime direction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fd1df60685d1ec89",
+      "findings": [
+        {
+          "text": "Step 2 (nwstsu, nwstsnow, fematsu): The “Still shaking” shortcut can leave readers waiting for evacuation orders. In both languages, explicitly say to evacuate after natural warning signs as soon as movement is safe, without waiting for an official warning.",
+          "resolution": "The shortcut now gives the immediate evacuation trigger without waiting for an order."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c3512f03612db77b",
+      "findings": [
+        {
+          "text": "Steps 2–3 (nwstsu, nwstsnow): Clarify that the instruction to stay outside the mapped zone does not override immediate evacuation from low-lying coastal areas with natural warning signs or from the waterfront after any shaking.",
+          "resolution": "Restricted staying put to a safe location away from the waterfront and low coast. Both steps now retain the natural trigger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c01b9e6cc0b34cd7",
+      "findings": [
+        {
+          "text": "Steps 3–4 (nwstsub, nwstsu): Both languages recommend designated vertical evacuation shelters but then say to avoid all buildings in earthquake-damaged areas. Clarify when a safe designated shelter remains an option if evacuation inland is impossible.",
+          "resolution": "The building warning now preserves the exception for a safe site specifically designated by emergency managers when horizontal escape is impossible."
+        },
+        {
+          "text": "Step 6, US Russian variant (boats): «Если уже в море» can include boats near shore, contradicting the instruction to disembark there. Use «Если вы уже в открытом море» to distinguish offshore boats.",
+          "resolution": "The Russian variant now distinguishes the open sea from being close to shore."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "42a0e325ed019912",
+      "findings": [
+        {
+          "text": "Step 4 (nwstsub, nwstsu): Both languages prohibit all undesignated vertical refuges. If no designated refuge is reachable and no other escape is possible, the source allows a strong, tall building as a last resort. Remove the absolute restriction while retaining the warning about earthquake damage.",
+          "resolution": "Retain the designated refuge as the first choice. Include the strong, tall building as a last resort and exclude damaged buildings (nwstsub)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8a00963d923c0c36",
+      "findings": [
+        {
+          "text": "Step 4 (nwstsu, boats): The Russian wording replaces a tsunami advisory with a generic dangerous-current notice. Explicitly identify a tsunami advisory so readers know to leave the water, beaches and waterways even without a full tsunami warning.",
+          "resolution": "Identify the tsunami advisory explicitly in both languages and keep the instruction to leave the water even without a warning (nwstsu)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ffeb967fa9997ffa",
+      "findings": []
     }
   ],
   "decision": null

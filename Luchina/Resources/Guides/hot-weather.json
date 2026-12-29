@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sun.max.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
     "whoheat": {
       "title": "Heat and health",
@@ -14,7 +14,7 @@
       "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
       "region": "001",
       "published": "2026-07-31",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "heatready": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/",
       "region": "GB",
       "published": "2026-06-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cdcheatabout": {
@@ -41,8 +41,26 @@
       "url": "https://www.cdc.gov/heat-health/about/index.html",
       "region": "US",
       "published": "2026-07-20",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "smokeair": {
+      "title": "Wildfires and Indoor Air Quality",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "petheat": {
+      "title": "Heat Safety",
+      "publisher": "US National Weather Service",
+      "region": "US",
+      "url": "https://www.weather.gov/media/pah/WeatherEducation/heatsafety.pdf#page=1",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {
@@ -63,6 +81,18 @@
       "unit": "hour",
       "source": "whoheat",
       "quote": "Spend 2–3 hours during the day in a cool place"
+    },
+    "hot-limit": {
+      "amount": 40,
+      "unit": "celsius",
+      "source": "whoheat",
+      "quote": "Use electric fans only when temperatures are below 40˚C"
+    },
+    "us-limit": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "cdcheatabout",
+      "quote": "Use fans, but only if indoor temperatures are less than 90°F"
     }
   },
   "title": {
@@ -92,6 +122,33 @@
           "source": "heatready",
           "passage": "During Extreme Heat"
         }
+      ],
+      "links": [
+        "heatstroke",
+        "wildfire-smoke"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Water and cooling",
+            "ru": "Вода и охлаждение"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Heat at home",
+            "ru": "Жара в доме"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "Baby in a pram",
+            "ru": "Ребёнок в коляске"
+          }
+        }
       ]
     },
     {
@@ -104,6 +161,9 @@
           "source": "nhshot",
           "passage": "Watch out for signs of heat-related illness"
         }
+      ],
+      "links": [
+        "heatstroke"
       ]
     },
     {
@@ -140,8 +200,8 @@
     },
     {
       "text": {
-        "en": "While it is hotter outside than inside, close the windows and curtains. When it is cooler outside, for example at night, open the windows.",
-        "ru": "Пока на улице жарче, чем дома, держите окна и шторы закрытыми. Когда на улице прохладнее, например ночью, открывайте окна."
+        "en": "Close windows and shades when it is hotter outside. Open windows only when it is cooler and the air is clean. If smoke enters or it is too hot to stay, move to a cool place with cleaner air.",
+        "ru": "Если снаружи жарче, закройте окна и шторы. Открывайте окна, только когда снаружи прохладнее и воздух чистый. Если проникает дым или оставаться слишком жарко, перейдите в прохладное место с более чистым воздухом."
       },
       "support": [
         {
@@ -151,7 +211,14 @@
         {
           "source": "nhshot",
           "passage": "Tips for coping in hot weather"
+        },
+        {
+          "source": "smokeair",
+          "passage": "Heat and wildfire smoke"
         }
+      ],
+      "links": [
+        "wildfire-smoke"
       ]
     },
     {
@@ -172,8 +239,8 @@
     },
     {
       "text": {
-        "en": "Do not use a fan if the room is at {fan} °C or hotter: it can heat the body.",
-        "ru": "Не включайте вентилятор, если в комнате {fan} °C или жарче: он может усилить перегрев."
+        "en": "Do not rely on a fan alone. The UK NHS says fans may help below {fan} °C indoors. WHO warns against use at {hot-limit} °C or above because fans can heat the body. Follow stricter local limits. Move somewhere cooler.",
+        "ru": "Не полагайтесь только на вентилятор. По данным британской NHS, он может помочь при температуре в помещении ниже {fan} °C. ВОЗ не рекомендует использовать его при {hot-limit} °C и выше из-за риска перегрева. Соблюдайте более строгие местные ограничения. Перейдите в прохладу."
       },
       "support": [
         {
@@ -188,7 +255,25 @@
           "source": "cdcheatabout",
           "passage": "Stay Cool"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Do not rely on a fan alone. The UK NHS says fans may help below {fan} degrees Celsius indoors. WHO warns against use at {hot-limit} degrees Celsius or above because fans can heat the body. Follow stricter local limits. Move somewhere cooler.",
+        "ru": "Не полагайтесь только на вентилятор. По данным британской NHS, он может помочь при температуре в помещении ниже {fan} градусов Цельсия. ВОЗ не рекомендует использовать его при {hot-limit} градусов Цельсия и выше из-за риска перегрева. Соблюдайте более строгие местные ограничения. Перейдите в прохладу."
+      },
+      "regional": {
+        "US": {
+          "text": {
+            "en": "In the US, CDC advises using a fan only below {us-limit} degrees Fahrenheit indoors. A fan can increase body temperature in hotter rooms. Do not rely on a fan alone. Move to a cooler place.",
+            "ru": "В США центры CDC советуют использовать вентилятор только при температуре в комнате ниже {us-limit} градусов Фаренгейта. В более жаркой комнате вентилятор может нагревать тело. Не полагайтесь на него одного. Перейдите в прохладное место."
+          },
+          "support": [
+            {
+              "source": "cdcheatabout",
+              "passage": "When you are indoors"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -208,8 +293,8 @@
     },
     {
       "text": {
-        "en": "Stay out of the sun and do no hard work in the hottest part of the day.",
-        "ru": "В самое жаркое время дня не выходите на солнце и не делайте тяжёлую работу."
+        "en": "Avoid sun and all strenuous activity, including work and exercise, during the hottest hours.",
+        "ru": "В самые жаркие часы избегайте солнца и любых тяжёлых нагрузок, в том числе работы и тренировок."
       },
       "support": [
         {
@@ -224,8 +309,8 @@
     },
     {
       "text": {
-        "en": "Do not cover a pram with a dry cloth: it gets hotter inside. Use a thin wet cloth and wet it again when it dries. Dress a child in light, loose clothes.",
-        "ru": "Не накрывайте детскую коляску сухой тканью: внутри станет ещё жарче. Возьмите тонкую влажную ткань и смачивайте её снова, когда высохнет. Одевайте ребёнка в лёгкую свободную одежду."
+        "en": "Never cover a pram with dry fabric. It gets hotter inside. If using a thin wet cloth, keep it damp or remove it before it dries. Dress children in light, loose clothes.",
+        "ru": "Не накрывайте коляску сухой тканью. Внутри станет жарче. Если используете тонкую влажную ткань, поддерживайте её влажной или снимите до высыхания. Одевайте детей в лёгкую свободную одежду."
       },
       "support": [
         {
@@ -279,6 +364,10 @@
         {
           "source": "heatready",
           "passage": "During Extreme Heat"
+        },
+        {
+          "source": "petheat",
+          "passage": "Pets and heat"
         }
       ]
     }

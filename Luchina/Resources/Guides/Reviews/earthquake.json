@@ -1,5 +1,5 @@
 {
-  "content": "7fb6c7ab435773db",
+  "content": "00dfc7eaafb2e7f1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -519,6 +519,73 @@
           "resolution": "No change. This is navigation to another card of the app, not a factual claim. It is the last sentence, after the evacuation instruction."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e6979519b0652f64",
+      "findings": [
+        {
+          "text": "Step 10 and coastal shortcut (EN/RU, nwstsnow, cdceqduring): Tell people at the water’s edge to protect themselves until shaking stops, then move quickly to high ground or inland after ANY shaking. Merely leaving the beach can leave them inside the hazard zone. Stay out until officials declare it safe.",
+          "resolution": "The waterfront step specifies protection during shaking and immediate movement uphill or inland afterwards."
+        },
+        {
+          "text": "Step 10 (EN/RU, nwstsnow): Include unusual ocean behavior or a loud ocean roar as independent triggers for immediate evacuation, even without strong or prolonged shaking. Do not make evacuation dependent on finding signs.",
+          "resolution": "Added sea noise and water level changes as independent warnings."
+        },
+        {
+          "text": "Step 1 default (EN/RU, eqready): Explicitly tell people indoors to stay inside and not run outside during shaking. Preserve the separate Kyrgyzstan instructions.",
+          "resolution": "Explicitly kept occupants inside in the default text. Preserved the local exception."
+        },
+        {
+          "text": "Step 2 (EN/RU, cdceqduring, eqready): Present an interior wall as a fallback only when no nearby sturdy shelter is available, rather than an equal alternative to a sturdy table.",
+          "resolution": "The wall is now a fallback only."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU, eqready): Add the face-down position for people staying in bed and explicitly direct them to protect their head and neck with the pillow.",
+          "resolution": "Added the face-down position if able, with pillow protection."
+        },
+        {
+          "text": "Step 5 (EN/RU, eqready): Remove the instruction for walker users to lower themselves as far as possible. The supplied mobility-specific guidance directs them to lock applicable wheels, bend forward, cover and hold on.",
+          "resolution": "Removed the lowering instruction. The walker and wheelchair step now follows the lock, cover and hold sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "37ba77ffce323b2b",
+      "findings": [
+        {
+          "text": "Step 10 (nwstsnow): Add the official tsunami warning as an independent evacuation trigger in hazard zones and low coastal areas. In both languages, tell users to stay out until officials confirm safety.",
+          "resolution": "Added the official warning trigger and the restriction until clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d12115e6744991b6",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 (KG, EN/RU, kgquake): Resolve the conflict between leaving a private house or ground floor and the unconditional instruction to stay in bed. Give locally consistent instructions for occupants who can leave.",
+          "resolution": "Added a Kyrgyz variant for the bed step. The floor instruction applies if the person can leave."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "00dfc7eaafb2e7f1",
+      "findings": []
     }
   ],
   "decision": null

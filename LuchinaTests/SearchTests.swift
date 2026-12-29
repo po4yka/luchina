@@ -154,6 +154,26 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func waterHygieneAndSanitationUseTheInterfaceLanguage(_ language: AppLanguage) {
+        let queries: (algae: String, diaper: String, mould: String) = switch language {
+        case .english: ("algal bloom", "nappy change", "mold after flood")
+        case .russian: ("цветение воды", "смена подгузника", "плесень после потопа")
+        case .german: ("Blaualgen", "Windel wechseln", "Schimmel nach Hochwasser")
+        case .french: ("cyanobactéries", "changer une couche", "moisissures après inondation")
+        case .spanish: ("floración de algas", "cambiar pañal", "moho tras inundación")
+        case .italian: ("fioritura algale", "cambio pannolino", "muffa dopo alluvione")
+        case .polish: ("sinice", "zmiana pieluchy", "pleśń po powodzi")
+        case .ukrainian: ("цвітіння води", "зміна підгузка", "пліснява після затоплення")
+        case .georgian: ("წყლის ყვავილობა", "საფენის გამოცვლა", "ობი დატბორვის შემდეგ")
+        }
+        let search = GuideSearch(app(language), library: complete)
+        for (query, id) in [(queries.algae, "algae-water"), (queries.diaper, "diaper-change"), (queries.mould, "flood-mould")] {
+            let found = search.find(query).prefix(3).map(\.id)
+            #expect(found.contains(id), "\(query) -> \(found)")
+        }
+    }
+
     @Test func eachGuideHasWordsInEachLanguage() throws {
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
         let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])

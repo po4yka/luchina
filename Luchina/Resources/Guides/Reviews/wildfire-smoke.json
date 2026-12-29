@@ -1,5 +1,5 @@
 {
-  "content": "07938ffc19aa0e49",
+  "content": "9f533c70c88490e5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -94,7 +94,7 @@
         },
         {
           "text": "Step 6, both, low: The prohibition on vacuuming omits the EPA exception for a vacuum with a HEPA filter. The CDC gives the broader advice to avoid vacuuming, so the card follows the stricter of the two passages. Card keeps CDC: do not vacuum. EPA excepts \"a vacuum with a HEPA filter\". Kept the stricter rule, the reader may not know the filter class.",
-          "resolution": null
+          "resolution": "Retain the general CDC avoidance advice during smoke. The EPA exception requires equipment that the reader may not have."
         },
         {
           "text": "Step 6, both, low: The card presents all listed activities as absolute prohibitions. The CDC qualifies its advice about indoor burning with «as much as possible», and the EPA advises avoiding these activities.",
@@ -277,6 +277,92 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "edb9e2525504ca62",
+      "findings": [
+        {
+          "text": "Steps 1–2 (wildfire, smokeair): The wildfire excerpt is empty and the supplied smokeair excerpt lacks the close-fire evacuation and relocation passages. Verify immediate departure, moving when too hot or smoky, emergency calls and turning on lights.",
+          "resolution": "Added the Salt Lake County evacuation and smoke instructions. EPA also supports moving when it is too hot."
+        },
+        {
+          "text": "Step 2 (wildfire): Clarify that inability to get out refers to being trapped by an approaching fire or during evacuation. The current wording can also apply to someone sheltering safely from smoke.",
+          "resolution": "The second step now applies only if fire cuts off escape."
+        },
+        {
+          "text": "Step 3 (breath): Restore gasping, choking and inability to get words out as signs of severe breathing difficulty. Both versions currently present speaking difficulty as an independent trigger. The excerpt does not establish a separate emergency-call rule for asthma alone.",
+          "resolution": "Added gasping, choking and inability to speak per NHS."
+        },
+        {
+          "text": "Step 4 and child shortcut (breath): Explicitly say 'call emergency services immediately' in both languages because the shortcut bypasses step 3. Repeat the palm check for darker skin.",
+          "resolution": "The child step now names emergency services. The previous action is no longer needed to interpret the call."
+        },
+        {
+          "text": "Step 5 (breath): The urgent-advice passage is missing. Verify the entire lower-urgency symptom list and its triage level. Russian 'Срочно спросите врача' should clearly direct the reader to seek urgent medical care.",
+          "resolution": "Checked the full NHS urgent advice for worsening breathing, palpitations, blood and leg symptoms."
+        },
+        {
+          "text": "Step 5 (smoke): The excerpt specifies chronic kidney disease and does not list older people or establish a 'worst' risk ranking. Restore 'chronic', avoid the ranking and verify the additional group and new-or-worsening symptom advice.",
+          "resolution": "Removed the absolute ranking and specified chronic kidney disease per CDC."
+        },
+        {
+          "text": "Step 6 (smoke, smokeair, wildfire): The excerpts support following official instructions to stay inside. The unconditional default in the absence of evacuation orders and the relocation threshold need additional support.",
+          "resolution": "The text limits sheltering to a safe place and requires moving if conditions deteriorate, as in EPA guidance."
+        },
+        {
+          "text": "Step 7 (smoke, smokeair): The supplied excerpts do not specify an ozone-free cleaner or sealing a room against outdoor air. Add the supported advice to run a portable cleaner frequently at its highest fan speed and check and replace dirty filters.",
+          "resolution": "EPA specifies a cleaner without ozone and a clean room. The card avoids prescribing a device setting independently of the equipment."
+        },
+        {
+          "text": "Step 8 (smokeair): The excerpt supports HVAC recirculation and limited use of single-hose units and evaporative coolers, but lacks the prohibition on operating a window unit with an unclosable intake.",
+          "resolution": "The full EPA guidance covers closing a window unit intake or avoiding use if it cannot be closed."
+        },
+        {
+          "text": "Step 9 (smoke, smokeair): Only smoking and vaping are explicitly listed in the supplied excerpt. Obtain the missing support for burning, cooking, sprays, vacuuming and strenuous exercise, including any exceptions.",
+          "resolution": "EPA lists frying, grilling, burning, sprays and vacuuming. The general precaution does not assume a HEPA vacuum."
+        },
+        {
+          "text": "Step 10 (smoke, wildfire): The wildfire excerpt is empty. The smoke excerpt permits a well-fitting respirator or mask without the stated fallback hierarchy or named approval standard. Verify N95 and encode it as a designation rather than a count.",
+          "resolution": "NIOSH identifies the respirator type. The number uses the existing guide value table and is spoken as a designation."
+        },
+        {
+          "text": "Step 10 (smoke): The excerpt permits use from age two but does not explicitly state the categorical prohibition below two. Verify that wording and add the warning that an uncomfortable or poorly fitting mask may be removed or worn incorrectly.",
+          "resolution": "Added the CDC NIOSH bulletin. It explicitly excludes masks and respirators for children younger than two."
+        },
+        {
+          "text": "Step 11 (smokeair, wildfire): The ventilation passage is absent and wildfire is empty. Verify airing the home during brief improvements, reclosing it when smoke returns and waiting for official return clearance.",
+          "resolution": "EPA advises airing the home during temporary improvements. Re-entry also requires official clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1e9afec4d461bae",
+      "findings": [
+        {
+          "text": "Step 10, including speech (niosh, smoke): Clarify that ordinary cloth or surgical masks provide limited or no protection against fine smoke particles. The fallback currently implies that a good fit alone is sufficient.",
+          "resolution": "The text and speech now warn about poor filtration by cloth and medical masks."
+        },
+        {
+          "text": "Step 10, including speech (niosh): Add instructions to move to cleaner air, remove the respirator and seek medical attention if breathing becomes difficult, dizziness develops or other troubling symptoms occur.",
+          "resolution": "Added moving to cleaner air, removal and medical help for symptoms while using a respirator."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f533c70c88490e5",
+      "findings": []
     }
   ],
   "decision": null
