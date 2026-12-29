@@ -4,10 +4,11 @@ import simd
 extension SceneDrawing {
     /// Show the connected fixture, never a valve operation or a drain sequence.
     mutating func waterCircuits(_ t: Float) {
-        contact([0, -0.52, 0], width: 2.26, depth: 0.99)
+        contact([0, -0.52, 0], width: 2.4, depth: 1.13)
         box([0, -0.49, 0], [2.1, 0.06, 0.83], .sand, radius: 0.02)
         for side: Float in [-1, 1] {
             let x = side * 0.73
+            contact([x, -0.46, -0.08], width: 0.63, depth: 0.63)
             cylinder([x, 0, -0.08], radius: 0.21, height: 0.85, .porcelain)
             for y: Float in [-0.4, 0.39] {
                 cylinder([x, y, -0.08], radius: 0.216, height: 0.055, .slate)
@@ -21,6 +22,7 @@ extension SceneDrawing {
         }
         rod([-0.27, 0.09, -0.08], [-0.27, 0.09, 0.23], radius: 0.033, .silver)
         rod([-0.27, 0.09, 0.23], [-0.27, 0.02, 0.23], radius: 0.034, .silver)
+        contact([-0.27, -0.46, 0.17], width: 0.6, depth: 0.6)
         basin([-0.27, -0.46, 0.17], height: 0.25, radius: 0.22, .porcelain)
         for i in 0 ... 5 {
             box([0.09 + Float(i) * 0.066, -0.18, -0.08], [0.061, 0.53, 0.15], .slate, radius: 0.022)
@@ -35,7 +37,8 @@ extension SceneDrawing {
 
     /// Clean water falls into the waste bucket. The spout never touches the bucket.
     mutating func washStation(_ t: Float) {
-        contact([0.29, -0.7, 0], width: 0.57, depth: 0.57)
+        contact([-0.24, 0, 0], width: 0.75, depth: 0.71)
+        contact([0.29, -0.7, 0], width: 0.58, depth: 0.58)
         box([-0.35, -0.04, 0], [0.83, 0.08, 0.75], .wood, radius: 0.02)
         for x: Float in [-0.67, -0.04] {
             for z: Float in [-0.27, 0.27] {
@@ -64,7 +67,9 @@ extension SceneDrawing {
     mutating func separateWater(_ t: Float) {
         for side: Float in [-1, 1] {
             let x = side * 0.48
-            contact([x, -0.52, 0], width: 0.95, depth: 0.9)
+            contact([x, -0.52, 0], width: 1.07, depth: 0.98)
+            // The utility container comes down to its tray.
+            contact([x, -0.46, 0], width: 0.73, depth: 0.66, strength: side < 0 ? 0.35 : 0.35 * t)
             box([x, -0.49, 0], [0.87, 0.06, 0.76], .sand, radius: 0.02)
             let y: Float = side < 0 ? -0.085 : 0.26 - 0.345 * t
             let color: SceneTint = side < 0 ? .blue : .graphite
@@ -80,7 +85,8 @@ extension SceneDrawing {
 
     /// Cross section. Seat and both liners share the same support.
     mutating func linedBucket(_ t: Float) {
-        contact([0, -0.58, 0], width: 1.38, depth: 1.24)
+        contact([0, -0.58, 0], width: 1.5, depth: 1.36)
+        contact([0, -0.52, 0], width: 1.13, depth: 1.05)
         box([0, -0.55, 0], [1.22, 0.06, 1.08], .wood, radius: 0.025)
         basin([0, -0.52, 0], height: 0.81, radius: 0.45, .slate)
         for i in 0 ... 1 {
@@ -93,17 +99,19 @@ extension SceneDrawing {
     }
 
     mutating func cleanBoundary(_ t: Float) {
-        contact([0, -0.36, 0], width: 2.17, depth: 1.29)
         for side: Float in [-1, 1] {
+            contact([side * 0.51, -0.36, 0], width: 1.2, depth: 1.38)
             box([side * 0.51, -0.33, 0], [1, 0.06, 1.13], side < 0 ? .porcelain : .clay)
             cylinder([0, 0, side * 0.47], radius: 0.04, height: 0.6, .ink)
         }
         box([0, 0.24, -0.47 + 0.47 * t], [0.04, 0.11, 0.01 + 0.94 * t], .amber)
         for x: Float in [0.34, 0.72] {
+            contact([x, -0.3, 0.13], width: 0.34, depth: 0.56)
             box([x, -0.22, 0.13], [0.22, 0.16, 0.42], .rubber, radius: 0.061)
             cylinder([x, -0.025, 0.025], radius: 0.11, height: 0.41, .rubber)
             cylinder([x, 0.17, 0.025], radius: 0.113, height: 0.044, .gold)
         }
+        contact([-0.51, -0.3, 0], width: 0.78, depth: 0.63)
         for i in 0 ... 3 {
             box([-0.51, -0.24 + Float(i) * 0.12, 0], [0.6, 0.12, 0.46], i.isMultiple(of: 2) ? .sky : .fabric, radius: 0.045)
         }
