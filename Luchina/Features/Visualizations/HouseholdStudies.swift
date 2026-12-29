@@ -449,13 +449,12 @@ extension SceneDrawing {
             let shoe = pitch * simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
             turned(sole, [0.181, 0.398, 0.058], .outsole, .rubber, rotation: shoe)
             turned(sole + pitch.act([0, 0.063, 0]), [0.18, 0.396, 0.121], .shoe, .fabric, rotation: shoe)
-            let shoulder = hip + frame.act([0.293 * s, 0.641, 0])
+            let shoulder = hip + frame.act([AdultFigure.shoulder * s, 0.641, 0])
             let target = V3(s * 0.367, 0.057, hip.z + 1.005)
             let reach = target - shoulder
             let wrist = shoulder + simd_normalize(reach) * min(0.776, simd_length(reach))
             let pole = V3(0.967 * s, 0, -0.413)
-            let elbow = recoveryElbow(shoulder, wrist, pole)
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            recoveryArm(shoulder, wrist, pole: pole, .teal)
             recoveryHands(wrist, [0, 0, 1], [0, -1, 0], s)
             contact([wrist.x, 0, wrist.z], width: 0.246, depth: 0.457, strength: 0.38 * prone + 0.057)
         }
@@ -498,10 +497,9 @@ extension SceneDrawing {
                 ball(edge + [0.067 * sin(Float(i)), height * (0.28 - 0.213 * Float(i)), 0.065],
                      V3(repeating: 0.034), .sand)
             }
-            let shoulder = actor.hip + frame.act([0.293 * s, 0.64, 0])
+            let shoulder = actor.hip + frame.act([AdultFigure.shoulder * s, 0.64, 0])
             let wrist = top + V3(s * (0.351 + letGo * 0.211) - 1.631 * move, 0.056 + 0.619 * inBag, -0.103)
-            let elbow = recoveryElbow(shoulder, wrist, [s * 0.74, -1, -0.164])
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            recoveryArm(shoulder, wrist, pole: [s * 0.74, -1, -0.164], .teal)
             recoveryHands(wrist, simd_normalize(V3(-0.062 * s, -0.073, 0.135)), [-s, 0, 0], s)
         }
         companion([-1.2, 0, -0.9], scale: 1.429)

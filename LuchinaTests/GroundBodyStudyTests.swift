@@ -22,7 +22,7 @@ import Testing
     func theUpperAndLowerLinksKeepTheirLengths(_ scene: VisualScene) throws {
         for i in 0 ... 64 {
             let parts = scene.drawing(at: Float(i) / 64).parts
-            for (width, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411), (0.269, 0.721), (0.207, 0.634)] {
+            for (width, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041), (0.269, 0.721), (0.207, 0.634)] {
                 let links = parts.filter { $0.size.x == width && $0.size.z == width }
                 try #require(links.count == (scene == .householdDrill ? 4 : 2))
                 #expect(links.allSatisfy { abs($0.size.y - length) < tolerance })

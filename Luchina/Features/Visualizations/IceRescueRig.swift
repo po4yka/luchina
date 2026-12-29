@@ -62,11 +62,10 @@ extension SceneDrawing {
     /// The wrist stops at full extension. The pole vector selects the elbow side.
     mutating func rescueArm(_ body: RescuePose, _ side: Float, wrist target: V3, pole: V3,
                             along: V3, palm: V3, curl: Float = 0.08) {
-        let shoulder = body.point(side * 0.293, 0, 0)
+        let shoulder = body.point(side * AdultFigure.shoulder, 0, 0)
         let travel = target - shoulder
-        let wrist = shoulder + simd_normalize(travel) * min(0.784, simd_length(travel))
-        let elbow = recoveryElbow(shoulder, wrist, pole)
-        recoveryArmLinks(shoulder, elbow, wrist, body.coat)
+        let wrist = shoulder + simd_normalize(travel) * min(AdultFigure.reach - 0.001, simd_length(travel))
+        recoveryArm(shoulder, wrist, pole: pole, body.coat)
         let forward = simd_normalize(along)
         let normal = simd_normalize(palm - forward * simd_dot(forward, palm))
         fingers(wrist: wrist, forward: forward, palm: normal, side: side, flex: curl)

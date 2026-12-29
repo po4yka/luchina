@@ -24,7 +24,7 @@ import Testing
     func allLinksKeepTheirLengthsAndTheHelperStaysOnBothKnees(_ scene: VisualScene) throws {
         for frame in 0 ... 100 {
             let parts = scene.drawing(at: Float(frame) / 100).parts
-            for (width, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411), (0.269, 0.721), (0.207, 0.634)] {
+            for (width, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041), (0.269, 0.721), (0.207, 0.634)] {
                 let links = parts.filter { $0.size.x == width && $0.size.z == width }
                 try #require(links.count == 4)
                 #expect(links.allSatisfy { abs($0.size.y - length) < tolerance })
@@ -34,10 +34,21 @@ import Testing
         }
     }
 
+    @Test func theShoulderFollowsOnlyAHandBeyondTheStraightArm() {
+        let drawing = SceneDrawing()
+        let shoulder = V3(0.2, 1.5, 0)
+        let near = shoulder + V3(0, 0, AdultFigure.reach - 0.01)
+        #expect(drawing.reachingShoulder(shoulder, near) == shoulder)
+        let far = shoulder + V3(0, 0, AdultFigure.reach + 0.04)
+        #expect(abs(simd_distance(drawing.reachingShoulder(shoulder, far), far) - AdultFigure.reach) < tolerance)
+        let distant = shoulder + V3(0, 0, 2)
+        #expect(abs(simd_distance(drawing.reachingShoulder(shoulder, distant), shoulder) - AdultFigure.girdle) < tolerance)
+    }
+
     @Test func theNearPalmFacesUpBeforeTheFarHandAndFootMove() throws {
         let ready = VisualScene.recoveryArm.drawing(at: 1).parts
-        let upper = try #require(ready.first { $0.size.x == 0.202 })
-        let lower = try #require(ready.first { $0.size.x == 0.145 })
+        let upper = try #require(ready.first { $0.size.x == AdultFigure.sleeve })
+        let lower = try #require(ready.first { $0.size.x == AdultFigure.forearmWidth })
         let palm = try #require(ready.first { $0.size == [0.133, 0.131, 0.068] })
         #expect(abs(simd_dot(upper.rotation.act(up), lower.rotation.act(up))) < 0.02)
         #expect(simd_dot(palm.rotation.act(front), up) > 0.99)
@@ -51,7 +62,7 @@ import Testing
     @Test func theHelpersFaceClearsTheTorsoThroughoutTheRoll() throws {
         for i in 0 ... 100 {
             let parts = VisualScene.recoveryRoll.drawing(at: Float(i) / 100).parts
-            let torso = try #require(parts.first { $0.tint == .teal && $0.size == [0.631, 0.773, 0.419] })
+            let torso = try #require(parts.first { $0.tint == .teal && $0.size == [AdultFigure.jacket, 0.773, 0.419] })
             let nose = try #require(parts.last { $0.tint == .skin && $0.size == [0.048, 0.034, 0.046] })
             let normal = torso.rotation.inverse.act(up)
             let top = torso.center.y + simd_length(normal * torso.size / 2)
