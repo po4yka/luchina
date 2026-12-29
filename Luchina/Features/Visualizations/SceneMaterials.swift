@@ -81,7 +81,9 @@ import UIKit
                 let lamp = 2.4 * smooth(simd_dot(way, simd_normalize([0.4, 0.8, 0.5])), 0.72, 0.95)
                 let back = 0.9 * smooth(simd_dot(way, simd_normalize([-0.7, 0.35, -0.7])), 0.7, 0.95)
                 let color = room * SIMD3(1, 0.99, 0.98) + lamp * SIMD3(1, 0.97, 0.93) + back * SIMD3(0.86, 0.94, 1)
-                pixels += [color.x, color.y, color.z, 1]
+                // A bright room keeps the shadows light next to the weaker main light.
+                let lit = 1.12 * color
+                pixels += [lit.x, lit.y, lit.z, 1]
             }
         }
         guard let space = CGColorSpace(name: CGColorSpace.extendedLinearSRGB),
@@ -93,6 +95,32 @@ import UIKit
         let light = try await EnvironmentResource(equirectangular: image)
         made = light
         return light
+    }
+
+    /// A faint soft patch under the whole model, so that a mat or a board does not float.
+    static func floor() -> UnlitMaterial? {
+        let side = 128
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(side * side * 4)
+        for y in 0 ..< side {
+            for x in 0 ..< side {
+                let at = SIMD2(Float(x), Float(y)) / Float(side - 1) * 2 - 1
+                // A rounded square, so that the patch follows a rectangular mat or board.
+                let reach = pow(pow(at.x, 4) + pow(at.y, 4), 0.25)
+                let value = UInt8(255 * (1 - smooth(reach, 0.3, 1)))
+                bytes += [value, value, value, 255]
+            }
+        }
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let image = CGImage(width: side, height: side, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: side * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent),
+              let falloff = try? TextureResource(image: image, options: .init(semantic: .scalar))
+        else { return nil }
+        var material = UnlitMaterial(color: .black)
+        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
+        material.writesDepth = false
+        return material
     }
 
     private static func smooth(_ value: Float, _ low: Float, _ high: Float) -> Float {

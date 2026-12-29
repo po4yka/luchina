@@ -62,6 +62,10 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 | Debug | Body movement | Compare the hip, knee and ankle from the side. The hips move back as the arms move forward. Keep both soles on the platform. |
 | Debug | Passing a case | Follow each wrist to its handle. Both people hold the case as it settles. Release the first grip only after the second grip closes. |
 
+The player puts the model first. Under it are the caption of the current step, the slider with one dot for each still pose, and buttons for previous step, play, next step and slower playback. At accessibility text sizes the controls come before the caption. The description follows. One Liquid Glass menu floats over the model and holds each camera action: the viewpoints, zoom, highlight and reset. Controls in the scrolling content do not use glass. With Reduce Motion, the list of still poses replaces the slider and the buttons.
+
+All scenes use one soft studio: a picture of a bright room, a warm main light, a fill light and a cool point light behind. The shadow map is wider than the scene, so each shadow has a soft edge. A faint patch on the floor keeps a mat or a board from floating. Increase Contrast removes the patch.
+
 Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
 
 In Debug with `-showHiddenGuides`, group the [first 145 studies](docs/guide-scenes/people/README.md) into 29 hand studies, 55 body movements, 31 interactions, 18 first aid studies and 12 other movement studies. Show the review notice before the model. State that the first aid studies have no medical review and that playback cannot show the required speed or force. Keep studies out of the guide player. Match the study to the exact bundled guide and remove it if the guide changes or is withdrawn.
