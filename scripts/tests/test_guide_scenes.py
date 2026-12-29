@@ -73,7 +73,8 @@ class GuideSceneTests(unittest.TestCase):
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
         withdrawn = [name for (group, _, name), (_, state) in statuses.items()
                      if group == "Debug" and state == "withdrawn"]
-        self.assertCountEqual(hidden, withdrawn)
+        # The road crash guide no longer tells the reader to switch off the engines.
+        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 417)
@@ -95,7 +96,7 @@ class GuideSceneTests(unittest.TestCase):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
                   "wildfire-near-home", "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
-        self.assert_visual_coverage(guides, 84, companions=[("road-crash", 1)])
+        self.assert_visual_coverage(guides, 84)
 
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
@@ -114,18 +115,20 @@ class GuideSceneTests(unittest.TestCase):
                   "safer-meeting", "spiked-drink", "violence-at-home-now"}
         self.assert_visual_coverage(guides, 31)
 
-    def assert_visual_coverage(self, guides, count, companions=()):
+    def assert_visual_coverage(self, guides, count):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        actual = [(row["guide"], row["step"]) for row in studies.values() if row["guide"] in guides]
+        # The guide has no step for crashIgnition any more. The app hides it.
+        actual = [(row["guide"], row["step"]) for name, row in studies.items()
+                  if row["guide"] in guides and name != "crashIgnition"]
         self.assertEqual(len(expected), count)
-        self.assertCountEqual(actual, [*expected, *companions])
+        self.assertCountEqual(actual, expected)
 
     def test_revised_studies_need_both_the_original_and_current_step(self):
         boards, studies = verifier["read_people"]()
         rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
-        self.assertEqual(len(rows), 112)
+        self.assertEqual(len(rows), 111)
         for scene, field, value, error in [
             ("cabinBreath", "designStep", 4, "original design"),
             ("cabinBreath", "step", 5, "wrong step"),

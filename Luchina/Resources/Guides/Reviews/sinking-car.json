@@ -1,6 +1,14 @@
 {
-  "content": "1f84377d7ac9170f",
+  "content": "655fab3d3598f7f4",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1be1ef2b47862e23",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -42,6 +50,19 @@
       "date": "2026-12-29",
       "content": "1f84377d7ac9170f",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "655fab3d3598f7f4",
+      "findings": [
+        {
+          "text": "Both languages. The call control is visible before escape. The Houston Police Department leaflet warns against phone use while submerged.",
+          "resolution": "Keep the escape warning by the call control and read it before each step. Keep the window and child rescue instructions together."
+        }
+      ]
     }
   ],
   "decision": null

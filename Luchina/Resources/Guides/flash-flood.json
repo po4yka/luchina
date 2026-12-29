@@ -8,86 +8,91 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "floodnow": {
+    "flood": {
       "title": "During a Flood",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/flood-during",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "US public domain"
     },
-    "floodout": {
-      "title": "Outdoor Activities – Flooding Safety and Preparedness",
+    "ge": {
+      "title": "Natural Disasters",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=7897",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words. No reuse of the text."
+    },
+    "hike": {
+      "title": "Flood Safety: Key Points for Camping and Hiking",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/rnk/outdoorsflooding",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
-    "floodready": {
-      "title": "Floods",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/floods",
-      "region": "US",
-      "published": "2026-12-14",
-      "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "flash": {
-      "title": "Flash Floods",
+    "camp": {
+      "title": "Severe Weather Awareness: Flash Floods",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/mkx/taw-flash_floods",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "US public domain"
+    },
+    "fema": {
+      "title": "Kentucky Survivors: Tornado and Flood Safety Information",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/print/pdf/node/693974",
+      "region": "US",
+      "published": "2025-04-02",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {},
   "title": {
     "en": "Flash flood",
-    "ru": "Внезапный паводок"
+    "ru": "Внезапное наводнение"
   },
   "scope": {
-    "en": "A flash flood threatens or water begins rising nearby.",
-    "ru": "Угроза внезапного паводка или рядом начинает прибывать вода."
+    "en": "For water rising fast outdoors, in a low street, a canyon or a camp.",
+    "ru": "Если вода быстро прибывает на улице, в низине, в ущелье или в лагере."
   },
   "terms": {
-    "en": "flash flood rising water canyon underpass downpour wash",
-    "ru": "внезапный паводок ливень затопило переход ущелье русло поток"
+    "en": "flash flooding downpour rising water canyon underpass campsite wash",
+    "ru": "ливень сильный дождь внезапный паводок вода резко прибывает низина подземный переход ущелье лагерь"
   },
   "steps": [
     {
       "text": {
-        "en": "Near a stream or channel, climb to high ground at even a slight rise. Leave belongings behind. Leave low campsites and canyons. Do not try to outrun water along the valley floor.",
-        "ru": "У ручья или русла даже при небольшом подъёме воды сразу уходите на возвышенность. Бросьте вещи. Уходите из низких лагерей и ущелий. Не пытайтесь обогнать воду по дну долины."
+        "en": "Go to higher ground now. Leave low areas and riverbeds. Do not wait for an order if water starts to rise.",
+        "ru": "Сразу уходите на возвышенность. Покиньте низину или русло реки. Если вода прибывает, не ждите распоряжения."
       },
       "support": [
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "flood",
+          "passage": "Get to Higher Ground"
         },
         {
-          "source": "floodout",
-          "passage": "Outdoor recreation and flash flooding"
+          "source": "hike",
+          "passage": "Camping and hiking"
         }
       ]
     },
     {
       "text": {
-        "en": "Never walk, swim or drive through floodwater. Turn back from flooded underpasses or bridges. Stay off bridges over fast water.",
-        "ru": "Не переходите, не переплывайте и не переезжайте затопленные участки. Развернитесь перед залитым переходом или мостом. Не выходите и не выезжайте на мост над бурным потоком."
+        "en": "Never walk, swim or drive into floodwater. Turn back at flooded underpasses. Do not bypass barriers. Water can hide a damaged road or live wire.",
+        "ru": "Не входите, не плывите и не въезжайте в паводковую воду. У затопленного подземного перехода или проезда развернитесь. Не обходите заграждения. Под водой может быть размытая дорога или провод под напряжением."
       },
       "support": [
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
-        },
-        {
-          "source": "floodready",
-          "passage": "During a Flood"
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         }
       ],
       "links": [
@@ -96,33 +101,41 @@
     },
     {
       "text": {
-        "en": "If moving water cuts you off, get to the highest point you can safely reach. Call emergency services and report your location.",
-        "ru": "Если поток отрезал путь, поднимитесь как можно выше, не заходя в воду. Позвоните в экстренную службу и сообщите, где вы."
+        "en": "In a canyon or camp, rain upstream can cause a flood even where it is dry. Leave gear behind. Climb to higher ground immediately. Do not try to outrun the water.",
+        "ru": "В ущелье или лагере поток от дождя выше по течению может дойти до вас даже в сухую погоду. Бросьте вещи и сразу поднимайтесь на возвышенность. Не пытайтесь обогнать поток."
       },
       "support": [
         {
-          "source": "floodnow",
-          "passage": "Higher ground and avoiding flood waters"
+          "source": "camp",
+          "passage": "Campers, steep valleys and canyons"
+        },
+        {
+          "source": "hike",
+          "passage": "Camping and hiking"
         }
-      ],
-      "links": [
-        "flood-at-home"
       ]
     },
     {
       "text": {
-        "en": "Follow official warnings. Rain upstream can cause flooding even if it is dry where you are. Stay away from the channel.",
-        "ru": "Следите за предупреждениями властей. Ливень выше по течению может вызвать паводок и там, где сухо. Не возвращайтесь к руслу."
+        "en": "If moving water cuts off your escape, get to the highest safe place you can reach without crossing the flow. Call emergency services and signal for help.",
+        "ru": "Если поток отрезал выход, доберитесь до самого высокого безопасного места, не пересекая поток. Звоните в экстренную службу и подавайте сигналы о помощи."
       },
       "support": [
         {
-          "source": "flash",
-          "passage": "Flash flood hazards"
+          "source": "flood",
+          "passage": "Avoid Flood Waters"
         },
         {
-          "source": "floodout",
-          "passage": "Outdoor recreation and flash flooding"
+          "source": "ge",
+          "passage": "During flood"
+        },
+        {
+          "source": "fema",
+          "passage": "Page two, trapped by moving water"
         }
+      ],
+      "links": [
+        "flood-at-home"
       ]
     }
   ]

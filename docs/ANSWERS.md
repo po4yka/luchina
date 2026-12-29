@@ -1,6 +1,6 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source and opens its exact place. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. A release offers the download of a model only for the [translation](TRANSLATION.md#pairs-without-ios) and shows no button for a generated text.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. Only the answers use a language model, so a release also does not offer its download.
 
 ## Order
 
@@ -11,7 +11,7 @@ The screen "Ask a question" is in the tab Guides. It shows the parts in this ord
 3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
 4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
-VoiceOver reads a passage with a voice for the language of its source. If a book gives no language or more than one, VoiceOver uses the language of the system. A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. If a download or an update changes the guides or the books, the app searches again for the same question. A damaged book and a book that needs too much time have different messages, and the other books work.
+VoiceOver reads a passage with a voice for the language of its source. If a book gives no language or more than one, VoiceOver uses the language of the system. For a guide with the medical warning, the search ranks the matching steps, then displays and opens the first step so that the reader sees the safety conditions first. Duplicate links to that step appear only once. The first step does not inherit evidence from a later step. A confirmed subject can still select the guide. The replacement text cannot go to the model. A passage of another guide opens its matching step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. If a download or an update changes the guides or the books, the app searches again for the same question. A damaged book and a book that needs too much time have different messages, and the other books work.
 
 The app searches while the plan is locked. It does not read the plan. It does not save the question and does not send it.
 
@@ -38,7 +38,7 @@ The app searches while the plan is locked. It does not read the plan. It does no
 
 `OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject, but they count as words of the text.
 
-Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
+Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. "With you" in Russian and Ukrainian («с собой») is also in the phrase "to kill oneself". It is ordinary only if a word of `CARRY`, such as "take" or "coffee", is at most three words away. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
 The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
@@ -62,7 +62,7 @@ The app uses this order in these places:
 
 If the best guide is an urgent guide that waits for a review, the emergency call takes its place. Without a number to call, the list is empty, because a similar guide can be wrong.
 
-The app has no guide for a tornado, and the guide for strong wind is wrong there. So the phrases do not name a tornado.
+A tornado has its own urgent guide. If the guide is unavailable, show the regional emergency call when available. Do not substitute the strong wind guide.
 
 ## Limits of the search
 
@@ -96,7 +96,7 @@ A model is a package of type `model` with the format of [Packages](PACKAGES.md).
 
 [GemmaModel](../Luchina/Features/Answers/GemmaModel.swift) runs the file `model.litertlm` with LiteRT-LM on the processor. The graphics chip is faster, but needs more than twice the memory. The input and the output together have at most 4096 tokens. If a text reaches this limit, the app shows an error and not the incomplete text. The library writes its cache into the folder `Cache` of the installed version, so the removal of the package also removes the cache. With Gemma, the cache has 788 MB in addition to the 2.48 GB of the model. In the simulator on a Mac, the first start needed 5 to 7 seconds and a start with the cache 0.2 seconds. The app used about 400 MB with the model and returned to the earlier value after the model closed. The native log of the library is off, because it could contain a text of the user. The Swift files of the library log only error descriptions. The file of the library that can download models is not in the app.
 
-The same model translates pairs that iOS does not have, see [Translation](TRANSLATION.md#pairs-without-ios). Each screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
+The screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
 
 In a debug build, a package with the file `stand-in.txt` starts a stand-in. It is not a language model: it repeats the first sentence of each passage, so that the tests can use the complete way from the download to the screen. A release build does not contain it.
 
@@ -171,7 +171,7 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. With the corrected rules on 28 December 2026 and all guides visible, it gives these results:
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 28 December 2026 with all guides visible. The later weather revision moves the tornado question to urgent questions and adds a question about a double rainbow to the refusal set. These historical measurements do not cover that revision.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |

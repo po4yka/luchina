@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "cable-car",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cablecar",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rope": {
+      "title": "Lift and Ropeway Rules and Regulations",
+      "publisher": "Biwako Valley",
+      "url": "https://www.biwako-valley.com/wordpress/wp-content/uploads/2020/12/191203_NCRM_Biwako-Valley-Lift-and-Ropeway-Rules-and-Regulations-2020100....pdf#page=4",
+      "region": "JP",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Cable car or chairlift stopped",
+    "ru": "Остановилась канатная дорога"
+  },
+  "scope": {
+    "en": "For passengers suspended above the ground.",
+    "ru": "Если кабина или кресло остановились над землёй."
+  },
+  "terms": {
+    "en": "gondola cable car chairlift stopped ski lift rescue",
+    "ru": "застряли кабина гондола фуникулёр канатка канатная дорога кресельный подъёмник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay in the cabin or on the chair. Do not jump, even if the ground looks close.",
+        "ru": "Оставайтесь в кабине или в кресле. Не прыгайте, даже если земля кажется близко."
+      },
+      "support": [
+        {
+          "source": "rope",
+          "passage": "Article 18. Emergency stop, rescue and conduct"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep still. Do not rock the cabin or chair or swing equipment. Listen to staff instructions.",
+        "ru": "Не раскачивайте кабину или кресло и не размахивайте снаряжением. Слушайте указания персонала."
+      },
+      "support": [
+        {
+          "source": "rope",
+          "passage": "Article 18. Emergency stop, rescue and conduct"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone needs urgent help, alert staff or emergency services. If operations cannot resume, wait for the rescue team and follow their directions for getting off.",
+        "ru": "Если кому-то срочно нужна помощь, сообщите персоналу или вызовите экстренные службы. Если движение не возобновится, дождитесь спасателей и спускайтесь по их указаниям."
+      },
+      "support": [
+        {
+          "source": "rope",
+          "passage": "Article 18. Emergency stop, rescue and conduct"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ]
+    }
+  ]
+}

@@ -279,7 +279,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **all 417 studies on 411 steps in 105 guides**. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **416 of the 417 studies on 411 steps in 105 guides**. `crashIgnition` stays hidden, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models. This work does not publish a safety model or change any guide approval.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -290,7 +290,7 @@ The public gallery has three tools and six steps in two app guides. Debug adds s
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. The comparison with `6ec9a7b` therefore shows 93 more available models (324 to 417). All 145 original studies, the next 267 and the five water studies have a current source. Count each model once. Six steps have two models each.
+We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. Then new transport, industrial and weather text changed the source of 13 models. Twelve match the new steps. The instruction for `crashIgnition` is no longer in its guide, so 111 models on 107 steps in 46 guides keep a comparison. The comparison with `9d1d0c5` shows 92 more available models (324 to 416). Count each model once. Five steps have two models each.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -299,7 +299,6 @@ We then compared the [remaining 112 models](guide-scenes/revisions.json) with 10
 | `home-fire/3` | Movement below smoke and a separate check of the door and handle |
 | `clothes-on-fire/2` | Cover of the face during the drop and the roll on the ground |
 | `older-fall/7` | Transfer to a support and the rise to a seat |
-| `road-crash/1` | Approaching traffic and the two engine switches with hazard lights |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to see both models with the current text. The report omits obsolete design instructions when the full guide needs review.
 

@@ -1,7 +1,7 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "sinking-car",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "car.fill",
@@ -64,6 +64,9 @@
           "source": "glass",
           "passage": "Escape through a window"
         }
+      ],
+      "links": [
+        "car-in-flood"
       ]
     },
     {
@@ -94,7 +97,7 @@
         },
         {
           "source": "glass",
-          "passage": "Swim to safety"
+          "passage": "Swim to safety. Do not use a cell phone while submerged"
         },
         {
           "source": "lfbflood",
@@ -102,8 +105,13 @@
         }
       ],
       "links": [
-        "cold-water"
+        "cold-water",
+        "person-in-water"
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "Escape first. Call once clear of the car.",
+    "ru": "Сначала выбирайтесь. Звоните, когда будете вне машины в безопасности."
+  }
 }

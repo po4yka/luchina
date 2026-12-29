@@ -1,47 +1,20 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "poisoning",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "pills.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "acid": {
-      "title": "Acid and chemical burns",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
-      "region": "GB",
-      "published": "2024-06-05",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "poison": {
       "title": "Poisoning",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/poisoning/",
       "region": "GB",
       "published": "2025-06-12",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "battery": {
-      "title": "Button batteries campaign: how to stay safe",
-      "publisher": "UK Office for Product Safety and Standards",
-      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
-      "region": "GB",
-      "published": "2019-06-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "eye": {
@@ -50,8 +23,17 @@
       "url": "https://www.nhs.uk/conditions/eye-injuries/",
       "region": "GB",
       "published": "2026-03-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcact": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -59,7 +41,43 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Button batteries campaign: how to stay safe",
+      "publisher": "UK Office for Product Safety and Standards",
+      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
+      "region": "GB",
+      "published": "2019-06-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
@@ -92,34 +110,37 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out: card “Smell of gas” or “Carbon monoxide” (it has no smell). If a chemical is in the eye, rinse first, step below. For any poisoning, even without signs, call the emergency number or take the person to an emergency department at once.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все выходят на улицу и не возвращаются: карточка «Пахнет газом» или «Угарный газ» (он без запаха). Вещество в глазу — сначала промывайте, шаг ниже. При любом отравлении, даже без признаков, сразу звоните в экстренную службу или везите в приёмное отделение."
+        "en": "Stay safe. For indoor fumes leave for clean air by a safe route. For a release outside, avoid the cloud and follow shelter or evacuation orders. Rinse splashed eyes immediately. For suspected poisoning, get emergency medical help now, even without symptoms.",
+        "ru": "Берегите себя. Если источник паров внутри, выйдите на чистый воздух безопасным путём. При выбросе снаружи избегайте облака и следуйте указаниям об укрытии или эвакуации. Если вещество попало в глаза, сразу промывайте их. При подозрении на отравление срочно обратитесь за экстренной медицинской помощью даже без симптомов."
       },
       "support": [
         {
-          "source": "rcuk",
-          "passage": "Expectations of a first aid provider"
+          "source": "poison",
+          "passage": "If you think someone has been poisoned"
+        },
+        {
+          "source": "eye",
+          "passage": "Chemicals in the eye"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
         },
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
-          "source": "poison",
-          "passage": "Call 999 or go to A&E if"
-        },
-        {
-          "source": "poison",
-          "passage": "Symptoms of poisoning"
-        },
-        {
-          "source": "poison",
-          "passage": "Urgent advice: Call NHS 111 if"
-        },
-        {
-          "source": "acid",
-          "passage": "First aid for an acid or chemical burn"
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
         }
+      ],
+      "links": [
+        "chemical-release",
+        "chemical-decontamination",
+        "gas-smell",
+        "carbon-monoxide",
+        "eye-injury"
       ]
     },
     {
@@ -136,6 +157,11 @@
           "source": "rcuk",
           "passage": "Cardiac arrest"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
@@ -216,22 +242,22 @@
     },
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once with clean water that is not hot and call the emergency number. Rinse for at least {eye} minutes and until medical help takes over. Use the card “Eye injury or chemical in the eye”.",
-        "ru": "Если вещество попало в глаз, сразу начинайте промывать его чистой негорячей водой и звоните в экстренную службу. Промывайте не меньше {eye} минут и пока вас не сменят медики. Действуйте по карточке «Травма глаза или химия в глазу»."
+        "en": "Start rinsing a chemical splash in the eye immediately with clean, cool or lukewarm water. Call emergency services while rinsing. Rinse for at least {eye} minutes. This is a minimum, not a stop time. Continue until medical help takes over. Follow emergency instructions for a chemical burn.",
+        "ru": "Если химикат попал в глаз, сразу промывайте его чистой прохладной или чуть тёплой водой. Одновременно вызовите экстренные службы. Промывайте не менее {eye} минут. Это минимум. Не прекращайте промывание, пока вас не сменят медики. При химическом ожоге выполняйте указания экстренной службы."
       },
       "support": [
         {
           "source": "eye",
-          "passage": "Go to A&E or call 999 if"
+          "passage": "Chemicals in the eye"
         },
         {
-          "source": "eye",
-          "passage": "How to wash your eye"
-        },
-        {
-          "source": "eye",
-          "passage": "How to treat an eye injury at home: Don't"
+          "source": "acid",
+          "passage": "First aid for chemical burns"
         }
+      ],
+      "links": [
+        "eye-injury",
+        "chemical-decontamination"
       ]
     },
     {
@@ -252,6 +278,9 @@
           "source": "acid",
           "passage": "Important"
         }
+      ],
+      "links": [
+        "chemical-decontamination"
       ]
     },
     {
@@ -290,5 +319,9 @@
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, do not use a phone nearby.",
+    "ru": "Если возможна утечка газа, не пользуйтесь телефоном рядом с ней."
+  }
 }
