@@ -123,6 +123,29 @@ import Testing
         #expect(patient(.adultUntil).last?.eyesClosed == 0)
     }
 
+    /// The face of a helper fits the step. The patient stays relaxed until the eyes open.
+    @Test func theFacesFitTheSteps() throws {
+        for scene in Self.scenes {
+            for step in 0 ... 200 {
+                let all = people(scene, Float(step) / 200).map(\.person)
+                for (index, person) in all.enumerated() {
+                    let face = person.expression, own = person.look == .patient ? face["Relaxed"] : 1 - face["Relaxed"]!
+                    #expect(own! == (person.look == .patient ? person.eyesClosed : 1), "\(scene) \(step)")
+                    #expect(face.weights.min() >= 0 && face.weights.sum() <= 1.001, "\(scene) \(step) \(index)")
+                    if index == 0 { #expect(face["Speech"] == 0 && face["RescueBreath"] == 0 && face["Effort"] == 0 && face["Attention"] == 0) }
+                }
+                // Nobody is calm in the middle of the compressions.
+                if all[0].press > 0.9 { #expect(all[1].expression["Effort"]! > 0.5, "\(scene) \(step)") }
+                // Air goes in only when the lips have the shape of a seal.
+                if all[0].breath > 0.05, scene == .adultBreaths { #expect(all[1].expression["RescueBreath"]! + all[1].expression["Attention"]! > 0.99) }
+                if all[0].breath > 0.95, scene == .adultBreaths { #expect(all[1].expression == .rescueBreath, "\(step)") }
+            }
+        }
+        let clear = try #require(VisualScene.adultClear.story)
+        #expect(clear.beats[1].stage.people.map(\.expression) == [.relaxed, .speech, .attention])
+        #expect(clear.beats[2].stage.people.map(\.expression) == [.relaxed, .attention, .speech])
+    }
+
     /// The renderer finds the clothes and the shapes by name, so a new model file must keep all names.
     @Test @MainActor func theModelKeepsItsSkeletonClothesAndShapesWithAndWithoutTheShirt() async throws {
         for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.helper, false), (.second, false)] {
@@ -130,6 +153,7 @@ import Testing
             #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers", "Shoes", "Soles"]))
             #expect(body.shapeNames.isSuperset(of: ["ChestPress", "ChestRise", "EyesClosed"]))
             #expect(body.shapeNames.isSuperset(of: BodyRig.adult.shapes.keys))
+            #expect(body.shapeNames.intersection(SceneExpression.shapes) == (look == .patient ? ["Relaxed"] : ["Attention", "Effort", "Speech", "RescueBreath"]))
             #expect(mesh.contents.skeletons.contains { $0.joints.count == BodyRig.adult.names.count })
         }
     }

@@ -643,13 +643,15 @@ extension VisualScene {
         let local = figure.joints.local
         model.jointTransforms = order.map { Transform(scale: .one, rotation: local[$0].rotation, translation: local[$0].translation) }
         guard var shapes = model.components[BlendShapeWeightsComponent.self] else { return }
+        // The upper lids go down with the eyes. Without this, a person who looks down shows only the white of the eyes.
+        let down = max(0, -figure.joints.turn("head").inverse.act(figure.joints.turn("eye_L").act([0, 0, 1])).y)
         for set in shapes.weightSet.indices {
             for (index, name) in shapes.weightSet[set].weightNames.enumerated() {
                 shapes.weightSet[set].weights[index] = switch name {
                 case "ChestPress": figure.person.press
                 case "ChestRise": figure.person.breath
-                case "EyesClosed": figure.person.eyesClosed
-                default: BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
+                case "EyesClosed": max(figure.person.eyesClosed, 1.0 * down)
+                default: figure.person.expression[name] ?? BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
                 }
             }
         }

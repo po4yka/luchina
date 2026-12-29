@@ -212,7 +212,9 @@ enum CPRStories {
     private static func lips(_ scene: VisualScene) -> SceneFocus { shot(scene, P.tilted.point("head", P.mouth) + [0.05, 0.11, -0.06], 0.36, yaw: 0.95, up: 0.20) }
 
     private static func stage(_ helper: BodyPose, back: Float = 0) -> SceneStage {
-        SceneStage(people: [ScenePerson(look: .patient, pose: P.patient(back: back), eyesClosed: 1), ScenePerson(look: .helper, pose: helper)], point: P.chest)
+        // The face of the patient is relaxed. Who starts at the compressions already shows a light effort.
+        SceneStage(people: [ScenePerson(look: .patient, pose: P.patient(back: back), eyesClosed: 1, expression: .relaxed),
+                            ScenePerson(look: .helper, pose: helper, expression: helper.right.firm > 0 ? .effort : .attention)], point: P.chest)
     }
 
     /// The points where the steps happen.
@@ -234,6 +236,7 @@ enum CPRStories {
         var story = SceneStory("The place is safe. Kneel beside the person.", hold: 2.8, stage(beside))
         story.go(1.4, hold: 1.2, lift: 0.08, "Touch both shoulders and speak to the person.") {
             $0.people[1].pose = shoulders
+            $0.people[1].expression = .speech
             $0.point = near
             $0.focus = shot(.adultResponse, [-0.05, 0.38, -0.20], 0.56, yaw: 0.45, up: 0.38)
         }
@@ -242,7 +245,7 @@ enum CPRStories {
             stage.people[1].pose.left.wrist.z += shake
             stage.people[1].pose.right.wrist.z += shake
             stage.people[0].pose.chest = simd_quatf(angle: shake * 2, axis: [1, 0, 0]) * stage.people[0].pose.chest
-        })
+        }) { $0.people[1].expression = .attention }
         story.go(1.4, lift: 0.05, "The person does not react. Go to the next step.") {
             $0.point = face
             $0.people[1].pose = beside
@@ -272,8 +275,12 @@ enum CPRStories {
         first.props = [SceneProp(kind: .phone, place: grip, open: 0)]
         first.focus = SceneFocus(center: [0.05, 0.70, -0.32], half: 0.50)
         first.point = screen.center
+        first.people[1].expression = .speech
         var story = SceneStory("Call the emergency number.", hold: 2, first)
-        story.go(0.8, hold: 1.2, "Turn on the speaker.") { $0.props[0].open = 1 }
+        story.go(0.8, hold: 1.2, "Turn on the speaker.") {
+            $0.props[0].open = 1
+            $0.people[1].expression = .attention
+        }
         story.go(1.3, hold: 1, "Put the phone beside the head.") {
             $0.people[1].pose = put
             $0.props[0].place = .scene(floor, P.yaw(0.5))
@@ -303,6 +310,7 @@ enum CPRStories {
         })
         story.go(1.6, hold: 1.3, lift: 0.1, "Start CPR at once, also when you are not sure.") {
             $0.people[1].pose = P.released
+            $0.people[1].expression = .effort
             $0.point = P.chest
             $0.focus = press(.adultStart)
         }
@@ -370,11 +378,13 @@ enum CPRStories {
         story.go(1.5, hold: 2.8, lift: 0.1, "Slow demonstration. Tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
+            $0.people[1].expression = .attention
             $0.point = mouth
             $0.focus = airway(.adultBreaths)
         }
         story.go(1, hold: 3.4, "Pinch the nose of the person. Seal your lips around the mouth of the person.") {
             $0.people[1].pose = breath.blow
+            $0.people[1].expression = .rescueBreath
             $0.focus = lips(.adultBreaths)
         }
         story.go(1.4, hold: 2.2, "Blow in just enough air to make the chest start to rise.") {
@@ -383,16 +393,19 @@ enum CPRStories {
         }
         story.go(1.2, hold: 2.6, "Take your mouth away. The chest goes down.") {
             $0.people[1].pose = breath.look
+            $0.people[1].expression = .attention
             $0.people[0].breath = 0
             $0.point = P.chest
         }
         story.go(0.9) {
             $0.people[1].pose = breath.blow
+            $0.people[1].expression = .rescueBreath
             $0.point = mouth
         }
         story.go(1.4, hold: 0.4, "Give the second breath.") { $0.people[0].breath = 1 }
         story.go(1.4, lift: 0.1) {
             $0.people[1].pose = P.released
+            $0.people[1].expression = .effort
             $0.people[0].breath = 0
             $0.people[0].pose = P.patient()
             $0.point = P.chest
@@ -407,24 +420,29 @@ enum CPRStories {
         var story = SceneStory("Slow demonstration. The nose is closed and the head is tilted.", hold: 2.7, { var first = stage(breath.look, back: 0.42); first.focus = airway(.adultBlocked); return first }())
         story.go(0.8) {
             $0.people[1].pose = breath.blow
+            $0.people[1].expression = .rescueBreath
             $0.point = mouth
         }
         story.go(1.1, hold: 2.2, "You blow, but the chest does not rise.")
         story.go(0.8) {
             $0.people[1].pose = breath.look
+            $0.people[1].expression = .attention
             $0.point = P.chest
         }
         story.go(0.8) {
             $0.people[1].pose = breath.blow
+            $0.people[1].expression = .rescueBreath
             $0.point = mouth
         }
         story.go(1.1, hold: 0.6, "The second breath does not raise the chest either.")
         story.go(1, hold: 2.2, "Do not search the mouth blindly with a finger.") {
             $0.people[1].pose = breath.hold
+            $0.people[1].expression = .attention
             $0.point = mouth
         }
         story.go(1.4, lift: 0.1) {
             $0.people[1].pose = P.released
+            $0.people[1].expression = .effort
             $0.people[0].pose = P.patient()
             $0.point = P.chest
             $0.focus = press(.adultBlocked, yaw: 0.75)
@@ -461,7 +479,7 @@ enum CPRStories {
 
     private static func crew(_ helper: BodyPose, _ other: BodyPose, device place: V3 = device, open: Float = 1) -> SceneStage {
         var stage = stage(helper)
-        stage.people.append(ScenePerson(look: .second, pose: second(other)))
+        stage.people.append(ScenePerson(look: .second, pose: second(other), expression: .attention))
         stage.props = [SceneProp(kind: .defibrillator, place: .scene(place, BodyPose.level)),
                        SceneProp(kind: .pad, place: .lid(place, -0.052)), SceneProp(kind: .pad, place: .lid(place, 0.052))]
         put(&stage, place, open: open)
@@ -629,12 +647,18 @@ enum CPRStories {
         var story = SceneStory("Continue compressions until the device tells you not to touch the person.", hold: 0.3, { var first = ready(P.released, secondKneels); first.focus = team(.adultClear); return first }())
         story.go(0.9, hold: 2, "Take the hands away. Nobody touches the person.") {
             $0.people[1].pose = away
+            $0.people[1].expression = .speech
             $0.people[2].pose = second(secondAway)
             $0.focus = shot(.adultClear, [-0.06, 0.50, 0.06], 0.94, yaw: -0.52, up: 0.36)
         }
-        story.go(1, hold: 2, "Check again that nobody touches the person.") { $0.people[2].pose = second(looks) }
+        story.go(1, hold: 2, "Check again that nobody touches the person.") {
+            $0.people[2].pose = second(looks)
+            $0.people[1].expression = .attention
+            $0.people[2].expression = .speech
+        }
         story.go(1.4, hold: 1.2, "Press the button if the device tells you to.") {
             $0.people[2].pose = second(shocks)
+            $0.people[2].expression = .attention
             $0.point = shock
             $0.focus = shot(.adultClear, device + [0.24, 0.55, -0.10], 0.98, yaw: 0.45, up: 0.42)
         }
@@ -651,6 +675,7 @@ enum CPRStories {
         var story = SceneStory("The device gave a shock, or no shock is needed.", hold: 0.3, { var first = ready(away, secondAway); first.focus = shot(.adultResume, [-0.06, 0.50, 0.06], 0.94, yaw: -0.52, up: 0.36); return first }())
         story.go(1) {
             $0.people[1].pose = P.released
+            $0.people[1].expression = .effort
             $0.people[2].pose = second(secondKneels)
             $0.focus = team(.adultResume)
         }
@@ -673,8 +698,10 @@ enum CPRStories {
         story.go(5.45, hold: 0.3, "Continue CPR until professionals take over.", cycle: P.compressions(10))
         story.go(1.6, hold: 2.4, "Stop if the person moves on purpose, speaks or opens the eyes.") {
             $0.people[1].pose = watches
+            $0.people[1].expression = .attention
             $0.people[0].pose = moves
             $0.people[0].eyesClosed = 0
+            $0.people[0].expression = .calm
             $0.focus = shot(.adultUntil, [0.0, 0.46, 0.0], 0.84, yaw: -0.80, up: 0.50)
         }
         story.go(5, "Stop also if the breathing is normal.", cycle: .init { stage, part in
