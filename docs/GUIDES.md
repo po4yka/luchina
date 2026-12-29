@@ -49,12 +49,14 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. In the family topic, an immediate or soon guide gives the action first on every step. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. |
+| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
 | `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
+| `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
+| `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Children, older adults and pets

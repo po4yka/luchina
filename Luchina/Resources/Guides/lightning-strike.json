@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "lightning-strike",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "hit": {
+      "title": "Safety Guidelines – Lightning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/lightning/safety/",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "bls": {
+      "title": "Adult basic life support Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Person struck by lightning",
+    "ru": "В человека ударила молния"
+  },
+  "scope": {
+    "en": "For a witness. Lightning can strike again.",
+    "ru": "Для свидетеля. Молния может ударить снова."
+  },
+  "terms": {
+    "en": "hit struck lightning victim first aid unconscious",
+    "ru": "человека ударила молния попала поражение пострадавший гроза"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for danger. Call emergency services on speaker. The person holds no charge. When safe, check response, normal breathing and severe bleeding. If unresponsive and not breathing normally, start CPR now.",
+        "ru": "Оцените опасность. Вызовите экстренную службу по громкой связи. Человек не сохраняет заряд. Когда безопасно, проверьте реакцию, нормальное дыхание и сильное кровотечение. Если человек не реагирует и не дышит нормально, сразу начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "hit",
+          "passage": "First aid for lightning strike victims"
+        },
+        {
+          "source": "bls",
+          "passage": "Check, call and CPR"
+        },
+        {
+          "source": "bls",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Unresponsive person"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Initial assessment, life-threatening bleeding"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "severe-bleeding"
+      ]
+    },
+    {
+      "text": {
+        "en": "If unresponsive and not breathing normally, start CPR now. Gasps are abnormal. Include breaths if trained. For an adult, if untrained, give continuous chest compressions. Follow the dispatcher. Ask a helper to control severe bleeding.",
+        "ru": "При отсутствии реакции и нормального дыхания сразу начинайте СЛР. Судорожные вздохи — не нормальное дыхание. Если обучены, делайте и вдохи. Если не обучены, взрослому непрерывно надавливайте на грудную клетку. Следуйте указаниям диспетчера. Поручите помощнику остановить сильное кровотечение."
+      },
+      "support": [
+        {
+          "source": "bls",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Unresponsive person"
+        },
+        {
+          "source": "hit",
+          "passage": "Resuscitate"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child"
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, do not move the person or delay CPR. If danger continues, seek safety and tell the dispatcher. With bleeding or possible fracture avoid moving the person unless essential to escape immediate danger.",
+        "ru": "В безопасном месте не перемещайте человека и не откладывайте СЛР. При сохраняющейся угрозе ищите укрытие и сообщите диспетчеру. При кровотечении или возможном переломе избегайте переноса, кроме случая, когда он необходим для спасения от непосредственной опасности."
+      },
+      "support": [
+        {
+          "source": "hit",
+          "passage": "First aid for lightning strike victims"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Scene safety and injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Scene safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If breathing is normal, check for other injuries. If unresponsive with normal breathing and no suspected trauma, place the person on their side in the recovery position. Keep checking breathing. Report changes immediately.",
+        "ru": "Если дыхание нормальное, проверьте другие травмы. Если человек не реагирует, дышит нормально и нет подозрения на травму, уложите его на бок в устойчивое положение. Следите за дыханием. Сразу сообщайте об изменениях диспетчеру."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Unresponsive person and recovery position"
+        },
+        {
+          "source": "hit",
+          "passage": "Check for other injuries"
+        }
+      ]
+    }
+  ]
+}

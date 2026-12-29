@@ -1,5 +1,5 @@
 {
-  "content": "c7dab01b95a0228b",
+  "content": "222e5692f8671f25",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 2, ru, 1 medium: The Russian direction and the Ready.gov advice to move uphill.",
-          "resolution": null
+          "resolution": "Step two now specifies movement sideways and uphill. USGS separates the case where the building is already hit."
         },
         {
           "text": "Step 2, both, 1 low: 'Its path' may refer to the mudflow only.",
@@ -191,6 +191,44 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "af0c4760c60638dd",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, slides): Add the option of climbing onto a countertop until the slide passes if the highest floor is inaccessible, especially in a single-storey building.",
+          "resolution": "Added the USGS countertop option until the slide passes."
+        },
+        {
+          "text": "Step 2 (EN/RU, cdcls): Seek the nearest shelter and take cover as soon as rocks or debris approach. Waiting until they are already close may leave too little time.",
+          "resolution": "Approaching debris triggers immediate sturdy cover and the evacuation route must be safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8d0b9ef4bff48b8f",
+      "findings": [
+        {
+          "text": "Steps 1–2 (slides, cdcls): Both languages give conflicting instructions when debris is approaching. Distinguish immediate sturdy cover for incoming rocks from evacuation to high ground when a safe escape route remains.",
+          "resolution": "The text now distinguishes a building already hit, incoming rocks and a safe route before impact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "222e5692f8671f25",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "id": "blizzard",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "wind.snow",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nwssurvival": {
+      "title": "What To Do If You're Caught in a Winter Storm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "lost": {
+      "title": "Wilderness Safety",
+      "publisher": "US National Park Service, Yosemite",
+      "url": "https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm",
+      "region": "US",
+      "published": "2026-09-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Caught outside in a blizzard",
+    "ru": "Метель застала на улице"
+  },
+  "scope": {
+    "en": "On foot in blowing snow and poor visibility.",
+    "ru": "Вы пешком, метёт снег и почти ничего не видно."
+  },
+  "terms": {
+    "en": "blizzard whiteout lost snow wind on foot",
+    "ru": "метель пурга буран заблудились снег пешком видимость"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get into nearby shelter. If you cannot reach it, get out of the wind, keep dry and cover exposed skin, including your face.",
+        "ru": "Укройтесь в ближайшем здании. Если не можете до него добраться, укройтесь от ветра, берегите одежду от влаги и закройте открытые участки кожи, включая лицо."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Outside during a winter storm"
+        }
+      ],
+      "links": [
+        "car-in-snow"
+      ]
+    },
+    {
+      "text": {
+        "en": "If lost, stop in a safe place. Call for help and describe your location. Make a windbreak if there is no shelter.",
+        "ru": "Если заблудились, остановитесь в безопасном месте. Вызовите помощь и опишите, где вы. Если укрытия нет, сделайте заслон от ветра."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Outside during a winter storm"
+        },
+        {
+          "source": "lost",
+          "passage": "Stay put and contact rescuers"
+        }
+      ],
+      "links": [
+        "lost-outdoors",
+        "emergency-shelter"
+      ]
+    },
+    {
+      "text": {
+        "en": "Move fingers, toes, arms and legs from time to time. Avoid exhausting yourself or sweating in deep snow.",
+        "ru": "Время от времени двигайте пальцами, руками и ногами. В глубоком снегу берегите силы и не доводите себя до пота."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "Outside during a winter storm"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Shivering, exhaustion, fumbling hands, drowsiness, confusion or slurred speech may indicate hypothermia. Call emergency services.",
+        "ru": "Дрожь, истощение, непослушные пальцы, сонливость, спутанность сознания или невнятная речь могут указывать на переохлаждение. Вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Hypothermia"
+        }
+      ],
+      "links": [
+        "hypothermia",
+        "frostbite"
+      ]
+    }
+  ]
+}
