@@ -82,6 +82,28 @@ import Testing
         }
     }
 
+    @Test func seatedCoverKeepsTheSeatSupportAndHoldsBothHandsBehindTheHead() throws {
+        let hands = centers(.seatedCover, 1, .skin, [0.133, 0.131, 0.068])
+        try #require(hands.count == 2)
+        let feet = centers(.seatedCover, 0, .rubber, [0.181, 0.398, 0.058])
+        try #require(feet.count == 2)
+        for i in 0 ... 40 {
+            let t = Float(i) / 40
+            let parts = VisualScene.seatedCover.drawing(at: t).parts
+            let seat = try #require(parts.first { $0.size == [0.892, 0.114, 0.762] })
+            let pelvis = try #require(parts.first { $0.size == [0.515, 0.302, 0.368] })
+            let radius = simd_length(pelvis.rotation.inverse.act([0, 1, 0]) * pelvis.size / 2)
+            #expect(abs(pelvis.center.y - radius - seat.center.y - seat.size.y / 2) < 0.0001)
+            #expect(parts.filter { $0.size == [0.181, 0.398, 0.058] }.map(\.center) == feet)
+            if t >= 0.75 {
+                let head = try #require(parts.first { $0.size == [0.289, 0.362, 0.345] })
+                #expect(parts.filter { $0.size == [0.133, 0.131, 0.068] }.map(\.center) == hands)
+                #expect(hands[0].x < head.center.x && hands[1].x > head.center.x)
+                #expect(hands.allSatisfy { $0.y > head.center.y && $0.z < head.center.z })
+            }
+        }
+    }
+
     @Test func theFeetStayPlantedAndThePillowEndsOverTheHead() throws {
         let sole: V3 = [0.181, 0.398, 0.058], head: V3 = [0.289, 0.362, 0.345]
         let start = centers(.seatedCover, 0, .rubber, sole)

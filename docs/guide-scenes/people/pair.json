@@ -64,7 +64,7 @@
     "scene": "infantTurn"
   },
   "cpr-adult/1": {
-    "content": "978d5764a7507362",
+    "content": "dea0d6b0d60e7ab1",
     "view": "Wide overhead scene, then a closer view of both faces.",
     "start": "Keep the adult in the original position. The helper starts outside the surrounding hazard area.",
     "motion": "The helper first turns to inspect the surroundings. Only in the safe example does attention move to a response check.",
@@ -72,7 +72,7 @@
     "scene": "adultResponse"
   },
   "cpr-adult/4": {
-    "content": "978d5764a7507362",
+    "content": "dea0d6b0d60e7ab1",
     "view": "Front view of the breastbone and side section through shoulders, hands and support.",
     "start": "Keep the adult on the original support. Move clothing only if it hides the landmark.",
     "motion": "Show the first palm heel on the lower half of the breastbone and the other heel above it. Interlock fingers and straighten elbows under the shoulders.",
@@ -80,7 +80,7 @@
     "scene": "adultHeel"
   },
   "cpr-child/1": {
-    "content": "2b6a4f2a856e30fd",
+    "content": "442d438b56597008",
     "view": "Oblique view at child height with a close view of the approaching hand.",
     "start": "Keep the child on the original support. Frame the surroundings before the helper approaches.",
     "motion": "On the safe branch, show speech and a light touch. Keep the hand visible as it reaches the child and stops.",
@@ -88,7 +88,7 @@
     "scene": "childResponse"
   },
   "cpr-child/5": {
-    "content": "2b6a4f2a856e30fd",
+    "content": "442d438b56597008",
     "view": "Two profile views with a close view of the face and the chest contour.",
     "start": "Use independent child and infant models in the airway positions from the breathing check.",
     "motion": "Compare the closed soft part of the child’s nose and mouth seal with the combined infant seal. Follow the chest up and back down between breaths.",
@@ -96,19 +96,19 @@
     "scene": "breathingSeal"
   },
   "cpr-child/7": {
-    "content": "2b6a4f2a856e30fd",
+    "content": "442d438b56597008",
     "view": "Overhead chest view with a side inset of the supporting surface.",
     "start": "Begin at the end of the initial breaths. Keep the nearby firm support option and the lower breastbone visible.",
     "motion": "Compare hands around the infant chest and both thumbs at the landmark with the one-hand and two-hand options in the applicable branches.",
     "check": "Switch age and thumb strength independently. Verify the same target region without scaling an adult or inserting a delay.",
     "scene": "childPalm"
   },
-  "cpr-child/11": {
-    "content": "2b6a4f2a856e30fd",
+  "cpr-child/12": {
+    "content": "442d438b56597008",
     "view": "Linked front and rear chest views with a fixed marker on the child’s left.",
-    "start": "One person continues compressions. A second person holds the pads. Select the guide weight branch explicitly.",
-    "motion": "Below the guide threshold, show the front pad beside the breastbone on the child’s left and the rear pad between the shoulder blades.",
-    "check": "Rotate without mirroring left and right. Compressions continue. The larger-child branch refers to the pad pictures instead of copying this placement.",
+    "start": "The same child appears in front and rear views. This example uses adult-size pads in the lower weight group.",
+    "motion": "Move the front pad to the child’s left of the breastbone and the other to the back between the shoulder blades.",
+    "check": "Check each approach from the side. Neither pad passes through the torso. Other cases use the device pictures.",
     "scene": "childPads"
   },
   "gas-smell/6": {
@@ -127,12 +127,12 @@
     "check": "Check that the cloth separates pack and skin and contact is brief. Keep alcohol and driving unavailable until full recovery.",
     "scene": "coolPack"
   },
-  "heart-attack/5": {
-    "content": "dc851777ccd633ce",
+  "heart-attack/3": {
+    "content": "219cbe26e1ddb47f",
     "view": "Side view with the helper’s eyes, the person’s face and chest in frame.",
     "start": "Keep both people at the same location. Start with the current response and breathing states visible separately.",
-    "motion": "The helper turns between face and chest as the two checks repeat. Change each observation independently.",
-    "check": "For this step, verify that adult CPR appears for the combination of no response and abnormal breathing. The helper remains present.",
+    "motion": "Follow the helper’s gaze from the face to the chest and back. Compare the visible response with the still model.",
+    "check": "Check that the helper stays. The animation cannot establish normal breathing or a diagnosis.",
     "scene": "responseWatch"
   },
   "heatstroke/8": {
@@ -175,16 +175,16 @@
     "check": "Locate the recovery guide for no response with normal breathing. Abnormal breathing leads to CPR without waiting for the next speech cue.",
     "scene": "conversationCheck"
   },
-  "recovery-position/3": {
-    "content": "60af45462ff33e41",
+  "recovery-position/9": {
+    "content": "101afcf0362886aa",
     "view": "Long-axis view through head, neck and back with a second view of airway status.",
-    "start": "Keep the original posture after serious injury. With an open airway the model stays still.",
-    "motion": "Only in the guide’s blocked-airway example, trace the head, neck and back as a unit during the side turn. Show additional support at head and neck if another helper is present.",
-    "check": "Check alignment throughout. Keep the trauma exception separate from routine turning and withhold this motion pending review of the airway condition.",
+    "start": "In this injury example the airway cannot stay open. A helper supports the head and neck.",
+    "motion": "Turn the body onto its side. Keep the head in line with the trunk without a separate backward tilt.",
+    "check": "Check the fixed alignment through the turn. Contrast with step 3, where the airway stays open.",
     "scene": "alignedRoll"
   },
   "recovery-position/4": {
-    "content": "60af45462ff33e41",
+    "content": "101afcf0362886aa",
     "view": "Side profile of the supported infant in the adult’s arms.",
     "start": "Use the infant model selected by guide age. Frame the supporting arms, head and chest together.",
     "motion": "Keep the head angled downwards in the supported hold while the adult’s gaze returns to the breathing check.",
@@ -192,7 +192,7 @@
     "scene": "infantHold"
   },
   "recovery-position/5": {
-    "content": "60af45462ff33e41",
+    "content": "101afcf0362886aa",
     "view": "Overhead view with a fixed marker beside the kneeling helper.",
     "start": "Show the person on the floor, both legs visible, with glasses and pocket objects in a separate detail view.",
     "motion": "Straighten the legs and move the glasses and bulky objects clear. Move the near arm out at a right angle to the trunk, bend the elbow and turn the palm up.",
@@ -200,7 +200,7 @@
     "scene": "recoveryArm"
   },
   "recovery-position/6": {
-    "content": "60af45462ff33e41",
+    "content": "101afcf0362886aa",
     "view": "Oblique view from the near cheek to the opposite foot.",
     "start": "The helper remains on the same side. Keep the prepared near arm on the floor.",
     "motion": "Bring the far arm across the chest and hold the back of that hand at the near cheek. The helper’s free hand raises the far knee until the foot lies flat.",
@@ -208,7 +208,7 @@
     "scene": "recoveryCheek"
   },
   "recovery-position/7": {
-    "content": "60af45462ff33e41",
+    "content": "101afcf0362886aa",
     "view": "End-on view along the trunk with a close view of cheek contact.",
     "start": "Begin with the far foot planted and the back of the hand held at the cheek. Mark the helper’s side.",
     "motion": "Track the far leg and pelvis as the body rolls towards the helper. Keep cheek contact, bend the upper leg to a right angle, then show the head tilt and chin lift.",

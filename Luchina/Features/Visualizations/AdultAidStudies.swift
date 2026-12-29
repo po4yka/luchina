@@ -61,10 +61,10 @@ extension SceneDrawing {
 
     mutating func adultHeel(_ t: Float) {
         let first = phase(t, 0, 0.43)
-        let other = phase(t, 0.45, 0.87)
+        let other = phase(t, 0.45, 0.77)
         adultTrainer(drop: 0, landmarks: true)
         heelPair(surface: 0.517, lowerGap: 0.19 * (1 - first), upperGap: 0.201 * (1 - other),
-                 link: phase(t, 0.72, 0.99))
+                 link: phase(t, 0.78, 0.99))
     }
 
     /// One isolated deflection of a training model. There is no rhythm or depth scale.
@@ -72,11 +72,15 @@ extension SceneDrawing {
         let load = phase(t, 0.14, 0.49) - phase(t, 0.53, 0.91)
         let drop = 0.069 * load
         adultTrainer(drop: drop, landmarks: true)
-        heelPair(surface: 0.517 - drop, lowerGap: 0.039 * (1 - phase(t, 0, 0.139)), upperGap: 0, link: 1)
+        // Begin in the final pose of the placement study. Do not lift the hands between poses.
+        heelPair(surface: 0.517 - drop, lowerGap: 0, upperGap: 0, link: 1)
         // The two fixed rails allow a side comparison with the height at rest.
         for z: Float in [-0.407, 0.407] {
             rod([-0.172, 0.084, z], [-0.172, 0.517, z], radius: 0.009, .silver)
             rod([-0.172, 0.517, z], [0.125, 0.517, z], radius: 0.012, .gold)
+            group(visible: t >= 0.14) { drawing in
+                drawing.ball([-0.172, 0.517 - drop, z], V3(repeating: 0.045), .water)
+            }
         }
     }
 }

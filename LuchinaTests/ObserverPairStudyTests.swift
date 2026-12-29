@@ -74,11 +74,37 @@ import Testing
                 #expect(simd_distance(back(normal), back(rest)) < 0.0001)
                 #expect(simd_distance(back(comparison), back(rest)) < 0.0001)
                 #expect(comparison.size == (scene == .responseWatch ? rest.size : normal.size))
-                if i == (scene == .responseWatch ? 10 : 20) {
+                if i == 20 || (scene == .responseWatch && i == 10) {
                     #expect(normal.size.z > rest.size.z)
                 }
             }
         }
+    }
+
+    @Test func onlyTheResponsivePersonRepliesAndContinuesTheExchange() {
+        let scene = VisualScene.responseWatch
+        func speech(_ t: Float, alternate: Bool) -> [Part] {
+            scene.drawing(at: t, alternate: alternate).parts.filter {
+                $0.visible && $0.shape == .ball && $0.tint == .amber && $0.size.x == 0.035
+            }
+        }
+        for alternate in [false, true] {
+            let question = speech(0.11, alternate: alternate)
+            #expect(question.count == 3 && question.allSatisfy { $0.center.x > 0 })
+        }
+        for t: Float in [0.32, 0.88] {
+            let reply = speech(t, alternate: false)
+            #expect(reply.count == 3 && reply.allSatisfy { $0.center.x < 0 })
+            #expect(speech(t, alternate: true).isEmpty)
+        }
+        let followUp = speech(0.67, alternate: false)
+        #expect(followUp.count == 3 && followUp.allSatisfy { $0.center.x > 0 })
+        #expect(speech(0.67, alternate: true).isEmpty)
+        let stopped = scene.drawing(at: 0.5, alternate: true).parts
+        let final = scene.drawing(at: 1, alternate: true).parts
+        #expect(stopped.elementsEqual(final) { a, b in
+            a.visible == b.visible && a.center == b.center && a.size == b.size && a.rotation.vector == b.rotation.vector
+        })
     }
 
     @Test func theWaterContinuesWhileThePhoneMovesAndWhenTheHelperIsAbsent() throws {

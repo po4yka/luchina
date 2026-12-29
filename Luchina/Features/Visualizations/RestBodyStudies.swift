@@ -17,8 +17,10 @@ extension SceneDrawing {
             let height: Float = youth ? 0.625 : 0.468
             let width: Float = youth ? 0.839 : 0.677
             let base: Float = 0.094
-            let fraction = youth ? phase(t, 0.48, 0.7) - phase(t, 0.73, 0.97)
-                                 : phase(t, 0.04, 0.23) - phase(t, 0.28, 0.47)
+            // Stagger the motion but show both sections under load in the middle still.
+            let released: Float = youth ? 0.97 : 0.71
+            let fraction = youth ? phase(t, 0.28, 0.48) - phase(t, 0.73, released)
+                                 : phase(t, 0.04, 0.23) - phase(t, 0.52, released)
             let deflection = (youth ? 0.165 : height / 3) * fraction
             let depth = height - deflection
             let surface = base + depth
@@ -50,7 +52,7 @@ extension SceneDrawing {
             let tip = V3(rail.x, surface, 0.266)
             rod(tip, [x, surface, tip.z], radius: 0.008, .amber)
             ball(tip, V3(repeating: 0.049), .amber)
-            group(visible: t >= (youth ? 0.97 : 0.47)) { drawing in
+            group(visible: t >= released) { drawing in
                 drawing.ball([rail.x, base + height, 0.262], V3(repeating: 0.072), .water)
             }
         }

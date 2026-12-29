@@ -264,7 +264,7 @@ Status on 28 December 2026: LUC-072 and LUC-073 work in the simulator with sampl
 
 Use the [design rules and ten examples](../DESIGN.md#interactive-3d-examples) and the [3D skills](skills.md#3d-scenes). Keep all essential instructions available offline without opening a model. Track the six phases separately from release dates.
 
-Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. Nine guides changed during the review. [Frostbite](../Luchina/Resources/Guides/frostbite.json) and [Trapped under rubble](../Luchina/Resources/Guides/trapped-under-rubble.json) each gained one step. The first 80 guides then had 655 steps. The next 45 guides add 353 steps. These include 28 guides and 215 steps from LUC-060 and 17 more guides with 138 steps. The register covers both sets. Track the regional call guide, shelter instructions and tips outside the guides separately.
+Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. The next 45 guides initially added 353 steps. Guide revisions can change the step count and the conditions for each model. Use the [current counts](#phase-4-guide-coverage) below. Track the regional call guide, shelter instructions and tips outside the guides separately.
 
 | ID | Phase | Work and acceptance |
 | --- | --- | --- |
@@ -275,9 +275,18 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 | LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
 | LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
 
-### Progress on 28 December 2026
+### Progress on 29 December 2026
 
-In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate Debug review mode has 412 studies. The first 145 include 29 [hand studies](guide-scenes/people/README.md#hands-and-objects), 55 [body movements](guide-scenes/people/README.md#body-movements), 31 interactions, 18 first aid studies and 12 other movement studies. [Safety examples](guide-scenes/README.md) adds 15 models for 15 more guides. [Home, camp and roadside](guide-scenes/README.md#home-camp-and-roadside) adds 81 models, including 36 comparisons. [Snow, water and natural hazards](guide-scenes/README.md#snow-water-and-natural-hazards) adds 88 models, including 52 comparisons. [Care, search and personal safety](guide-scenes/README.md#care-search-and-personal-safety) adds 83 models, including 52 comparisons.
+The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **300 of the 412 studies**. All 112 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
+
+| LUC-084 P0 work | Result |
+| --- | --- |
+| Restore 16 [first aid studies](guide-scenes/people/README.md#source-checks-for-medical-review) | Three adult CPR models, seven child CPR models, five recovery position models and one bleeding model match their sources. The pad model now uses step 12 and the aligned turn uses step 9. Check hand contact, return of the insert and the marker positions. |
+| Compare [56 unchanged steps](guide-scenes/step-comparisons.md) | Checked both source languages, values, conditions and viewer tasks in 28 guides. Four scopes changed. The adult chest return also belongs to the 16 above. |
+| Restore five [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) | Two models are in the sets above. Three more show the door and handle, observation of a seated person and head cover on a chair. A missing control now fails the test. Check the guide and step below the model. |
+| Prevent coverage loss in [CI](TESTING.md) | Compare available models by gallery, guide and model ID. Report moves, restored models, withdrawals and blocked sources. A new model cannot replace a lost one in this check. |
+
+The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The first 145 studies have 63 current sources. The other 267 have 237. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
@@ -291,28 +300,27 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The register covers **125 of 128 cards and 1,010 of 1,041 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
+The bundle contains **133 guides and 1,180 steps**. The design register contains 125 records with 1,025 rows. Only **49 complete records with 399 steps** match the current guides. Another 76 records with 685 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
 
-Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 410 Debug studies. The other 499 proposals have no model. Two more studies (`iceVoice` and `crashIgnition`) stay hidden because they do not match the current guides. A design or study does not change the approval of a guide.
+Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
-| Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
+| Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 55 | 434 | 0 | 392 | 42 |
+| [Immediate](guide-scenes/immediate.json) | 55 | 445 | 0 | 403 | 42 |
 | [Soon](guide-scenes/soon.json) | 46 | 388 | 0 | 353 | 35 |
 | [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
-| Total | 125 | 1,014 | 6 | 909 | 99 |
+| Total | 125 | 1,025 | 6 | 920 | 99 |
 
 #### The next 45 cards
 
-Each of the 357 new steps has a design and a viewer test. Of these, 265 have a [working model for review](guide-scenes/README.md) and 91 keep the text first. One proposed interaction, the call from the shore (`fell-through-ice`, step 2), needs a new model. The four groups below give the order for review. They do not change the urgency of a card.
+The 45 additional guides now contain 357 steps. The table counts linked designs and the models that the Debug gallery can load. Thirteen of these guide records still need a full comparison. The call from the shore (`fell-through-ice/2`) needs a new model.
 
-| Group | Cards | Steps | Debug models | Other visual proposals | Text first |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| At home and at camp | 11 | 91 | 84 | 0 | 7 |
-| Snow, water and other outdoor hazards | 13 | 100 | 91 | 1 | 8 |
-| Care, search and protection | 10 | 78 | 59 | 0 | 19 |
-| Personal safety | 11 | 88 | 31 | 0 | 57 |
-| Total | 45 | 357 | 265 | 1 | 91 |
+| Group | Cards | Steps | Linked models | Available in Debug | Open visual proposals | Text first |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| At home and at camp | 11 | 91 | 84 | 84 | 0 | 7 |
+| Snow, water and other outdoor hazards | 13 | 100 | 91 | 91 | 1 | 8 |
+| Care, search, protection and personal safety | 21 | 166 | 90 | 62 | 0 | 76 |
+| Total | 45 | 357 | 265 | 237 | 1 | 91 |
 
 For the 11 home and camp guides, 84 steps now have a model for design review. Keep the call and the next cards (camping carbon monoxide, step 2), shelter timing (radiation emergency, step 3), burns referral (road crash, step 7), reporting conditions (suspected explosive object, step 5) and shelter during a wildfire (wildfire near home, steps 3–5) as text. Inspect the 35 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
@@ -320,24 +328,24 @@ The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers the
 
 The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 87 models, including 24 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 51 pairs of conditions at the same position in the player. Eight steps keep the text first.
 
-The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) adds 55 models for care, search and protection and 28 for personal safety. Seven earlier models stay in **Safety examples**. Compare 52 pairs of conditions without a change of time or camera. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
+The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) defines 83 models. Seven earlier designs use **Safety examples**. For the 52 pairs of conditions, compare the available models at the same time and camera position. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
 
-Next, check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 91 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
+Next, compare the 112 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 91 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 
-The 94 entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
+The 99 entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
 
 #### Delivery order
 
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
-2. **Objects and places, 482 steps.** Reuse equipment (131), supplies (98), home (118) and terrain (135). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
-3. **Communication and decisions, 340 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People, 188 steps.** The [movement storyboards](guide-scenes/people/README.md) cover 78 guides. Each gives the view, initial support, motion and a check for the viewer. The first 145 all have a Debug model. The 43 new storyboards include 23 body movements, six hand actions and 14 interactions. Of the 43, 42 have Debug models. The consent step in `after-sexual-assault/9` keeps the text first. The [29 hand studies](guide-scenes/people/README.md#hands-and-objects) add finger motion, opposed grips and checks for contact and clearance. Sixteen have a second condition. The [55 body studies](guide-scenes/people/README.md#body-movements) include two comparisons. The [31 interaction studies](guide-scenes/people/README.md#working-together) include eight. Each comparison counts as one step. Check each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
+2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
+3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
+4. **People.** The [188 movement storyboards](guide-scenes/people/README.md) cover 78 guides. Of these, 185 have a model link and 102 have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
-Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, activation of a hidden guide and an old or missing design of an active guide. For other guides, a stale content code or a missing design gives a warning. A Debug study of a changed guide stays hidden until a new review renews its content code. The tests cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
+Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. Use `python3 scripts/verify-guide-scenes.py --compare origin/main` before a pull request. The [register tests](../scripts/tests/test_guide_scenes.py) and [coverage tests](../scripts/tests/test_scene_coverage.py) run in CI. They reject missing rows, activation of a hidden guide and an old or missing design of an active guide. For other guides, a stale content code or a missing design gives a warning. A Debug study of a changed guide stays hidden until a new review renews its content code. The tests cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
 
 ## Language rollout
 

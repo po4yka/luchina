@@ -35,15 +35,40 @@ import Testing
         let rest = try gaps(.adultRecoil, 0)
         let down = try gaps(.adultRecoil, 0.5)
         let back = try gaps(.adultRecoil, 1)
-        #expect(rest.z > down.z && rest.z == back.z && back == end)
+        #expect(rest == end && rest.z > down.z && back == end)
         for i in 0 ... 100 {
             let t = Float(i) / 100
             let measured = try gaps(.adultRecoil, t)
-            #expect(measured.x > -0.0001 && abs(measured.y) < 0.0001)
-            if t >= 0.25 { #expect(abs(measured.x) < 0.0001) }
+            #expect(abs(measured.x) < 0.0001 && abs(measured.y) < 0.0001)
+            let pointers = centers(.adultRecoil, t, .water, V3(repeating: 0.045))
+            // The trainer uses the player's smoothstep before it starts the load phase.
+            let pose = t * t * (3 - 2 * t)
+            #expect(pointers.count == (pose >= 0.14 ? 2 : 0))
+            #expect(pointers.allSatisfy { abs($0.y - measured.z - 0.004) < 0.0001 })
             let insert = try #require(VisualScene.adultRecoil.drawing(at: t).parts.first { $0.tint == .sage })
             #expect(abs(insert.center.y - insert.size.y / 2 - 0.206) < 0.0001)
         }
+    }
+
+    @Test func fingersInterlockOnlyAfterBothHandsMeetAndStayLinkedForTheReturn() throws {
+        var linked = false
+        for i in 0 ... 100 {
+            let t = Float(i) / 100
+            let hands = centers(.adultHeel, t, .skin, [0.145, 0.078, 0.114])
+            let nails = centers(.adultHeel, t, .nail, [0.015, 0.006, 0.02])
+            try #require(hands.count == 2 && nails.count == 8)
+            let curled = nails.suffix(4).contains { $0.y < hands[1].y + 0.0349 }
+            if curled {
+                #expect(abs(hands[1].y - hands[0].y - 0.078) < 0.0001)
+                linked = true
+            }
+        }
+        #expect(linked)
+        let pose = VisualScene.adultHeel.drawing(at: 1).parts
+        let start = VisualScene.adultRecoil.drawing(at: 0).parts
+        #expect(pose.elementsEqual(start.prefix(pose.count)) { a, b in
+            a.shape == b.shape && a.center == b.center && a.size == b.size && a.rotation.vector == b.rotation.vector
+        })
     }
 
     @Test(arguments: [VisualScene.bleedContact, .clothContact])

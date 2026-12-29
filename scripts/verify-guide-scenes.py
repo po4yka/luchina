@@ -4,7 +4,10 @@
 import argparse
 from collections import Counter
 from pathlib import Path
+import re
 import runpy
+import subprocess
+import tempfile
 
 GUIDES = runpy.run_path(str(Path(__file__).with_name("verify-guides.py")))
 load = GUIDES["load"]
@@ -14,6 +17,8 @@ DESIGNS = RESOURCES.parents[1] / "docs" / "guide-scenes"
 FAMILIES = {"body", "hand", "pair", "equipment", "home", "terrain", "supplies", "communication", "decision"}
 GROUPS = ("immediate", "soon", "plan")
 PEOPLE = ("body", "hand", "pair")
+# The six models allowed by VisualScene.sequences. Tools and internal previews have no guide steps.
+PUBLIC = {"meeting", "checkInTime", "planCopies", "localStatus", "messageDraft", "awaitReply"}
 
 
 def read():
@@ -26,6 +31,105 @@ def read_people():
     return boards, load(RESOURCES / "StudySources.json")
 
 
+def coverage(resources, studies=None):
+    """Use the same source checks as GuideLibrary and VisualScene for a bundled installation."""
+    if studies is None:
+        studies = load(resources / "StudySources.json")
+    sequences = load(resources / "GuideScenes.json")
+    withdrawals = load(resources / "GuideWithdrawals.json")
+    GUIDES["check_withdrawals"](withdrawals)
+    withdrawn = {(e["id"], version) for e in withdrawals["withdrawn"] for version in e["versions"]}
+    guides = {}
+    for path in (resources / "Guides").glob("*.json"):
+        guide = load(path)
+        require(guide["id"] == path.stem, f"{path.stem}: wrong guide ID")
+        guides[path.stem] = (guide["version"], GUIDES["content"](path.read_bytes(), resources),
+                             len(guide["steps"]), guide["medical"])
+    records = {}
+
+    def add(kind, scene, name, number, source, allowed):
+        require(re.fullmatch(r"[\w-]+", scene) and re.fullmatch(r"[\w-]+", name),
+                "Invalid scene or guide ID")
+        key = kind, name, scene
+        require(key not in records, f"{name}: duplicate scene {scene}")
+        require(type(number) is int, f"{scene}: wrong step")
+        require(type(source["version"]) is int and isinstance(source["content"], str), f"{scene}: invalid source")
+        status = "missing guide"
+        if name in guides:
+            version, code, count, medical = guides[name]
+            if (name, version) in withdrawn:
+                status = "withdrawn"
+            elif not allowed or medical != (kind == "Debug"):
+                status = "invalid sequence"
+            elif not 1 <= number <= count:
+                status = "missing step"
+            elif (source["version"], source["content"]) != (version, code):
+                status = "source changed"
+            else:
+                status = "available"
+        records[key] = number, status
+
+    for name, source in sequences.items():
+        steps = source["steps"]
+        allowed = (name in GUIDES["APP_GUIDES"] and set(steps) <= PUBLIC and name in guides
+                   and len(steps) == guides[name][2])
+        for number, scene in enumerate(steps, 1):
+            add("Public", scene, name, number, source, allowed)
+    for scene, source in studies.items():
+        add("Debug", scene, source["guide"], source["step"], source, source["guide"] not in GUIDES["APP_GUIDES"])
+    return records
+
+
+def compare(before, after):
+    """A new study cannot compensate for the loss of a different one."""
+    print("## 3D guide scenes\n")
+    print("| Gallery | Available before | Available now | Hidden now |")
+    print("| --- | ---: | ---: | ---: |")
+    current = {key for key, (_, state) in after.items() if state == "available"}
+    previous = {key for key, (_, state) in before.items() if state == "available"}
+    hidden = after.keys() - current
+    for kind in ("Public", "Debug"):
+        counts = [sum(k[0] == kind for k in keys) for keys in (previous, current, hidden)]
+        print(f"| {kind} | {counts[0]} | {counts[1]} | {counts[2]} |")
+
+    def details(label, keys):
+        if not keys:
+            return
+        print(f"\n<details><summary>{label} ({len(keys)})</summary>\n")
+        for key in sorted(keys):
+            kind, name, scene = key
+            number, state = after[key] if key in after else (before[key][0], "removed")
+            step = f"{before[key][0]} → {number}" if key in before and before[key][0] != number else number
+            print(f"- {kind} `{name}/{step}` · `{scene}` ({state})")
+        print("\n</details>")
+
+    withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}
+    lost = previous - current - withdrawn
+    details("Lost", lost)
+    details("Withdrawn", previous & withdrawn)
+    details("New", after.keys() - before.keys())
+    details("Restored", (current - previous) & before.keys())
+    details("Moved", {k for k in current & previous if before[k][0] != after[k][0]})
+    details("Hidden", hidden)
+    details("Available public guide scenes", {k for k in current if k[0] == "Public"})
+    details("Available Debug studies", {k for k in current if k[0] == "Debug"})
+    if lost:
+        noun = "scene" if len(lost) == 1 else "scenes"
+        raise SystemExit(f"Lost {len(lost)} guide {noun}. Compare each model with its current guide.")
+
+
+def compare_with_commit(ref):
+    root = RESOURCES.parents[1]
+    sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
+                                  cwd=root, text=True).strip()
+    files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
+             "StudySources.json", "GuideScenes.json"]
+    archive = subprocess.check_output(["git", "archive", sha, "--", *files], cwd=RESOURCES)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
+        compare(coverage(Path(tmp)), coverage(RESOURCES))
+
+
 def check_people(groups, boards, studies):
     """The first step is 1 in both the design register and the study file. The last result names the studies that the app hides until a new comparison."""
     steps = {f"{name}/{step}": (family, record, name, step)
@@ -34,11 +138,8 @@ def check_people(groups, boards, studies):
     expected = {key: entry for key, entry in steps.items() if entry[0] in PEOPLE}
     used = set()
     designs = {}
-    current = {}
-    for name in {source["guide"] for source in studies.values()}:
-        data = (RESOURCES / "Guides" / f"{name}.json").read_bytes()
-        current[name] = load(RESOURCES / "Guides" / f"{name}.json")["version"], GUIDES["content"](data)
-    hidden = sorted(scene for scene, s in studies.items() if (s["version"], s["content"]) != current[s["guide"]])
+    hidden = sorted(scene for (kind, _, scene), (_, state) in coverage(RESOURCES, studies).items()
+                    if kind == "Debug" and state != "available")
 
     def bind(key, scene):
         _, guide, name, step = steps[key]
@@ -125,13 +226,18 @@ def check(groups, active):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("guide", nargs="?", help="Print each proposed action and viewer test for one guide")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("guide", nargs="?", help="Print each proposed action and viewer test for one guide")
+    mode.add_argument("--compare", metavar="REF", help="Compare bundled scene coverage with a Git commit")
     args = parser.parse_args()
+    if args.compare is not None:
+        compare_with_commit(args.compare)
+        return
     groups, active = read()
     counts, families, waiting = check(groups, active)
     boards, studies = read_people()
     total, previews, hidden = check_people(groups, boards, studies)
-    models = {(s["guide"], s["step"]): name for name, s in studies.items()}
+    models = {(s["guide"], s["step"]): name for name, s in studies.items() if name not in hidden}
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
@@ -149,7 +255,8 @@ def main():
                 row = boards[family][f"{args.guide}/{number}"]
                 for field in ("view", "start", "motion", "check"):
                     print(f"   {field.title()}: {row[field]}")
-    print(f"Checked {total} movement storyboards and {len(studies)} Debug studies ({previews} movements).")
+    print(f"Checked {total} movement storyboards ({previews} linked) and {len(studies)} Debug studies.")
+    print(f"Available in Debug review: {len(studies) - len(hidden)}. Hidden: {len(hidden)}.")
     for group in GROUPS:
         print(group, *(f"{counts[group, field]} {field}" for field in ("guides", "active", "planned", "text")))
     print(f"Checked {sum(counts[g, 'guides'] for g in GROUPS)} guides and {sum(families.values())} steps.")

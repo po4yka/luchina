@@ -1,8 +1,8 @@
 # Safety examples
 
-All 45 guides have an entry for each step in the [register](../ROADMAP.md#phase-4-guide-coverage). The order is the same as the order in the guide. Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
+The [register](../ROADMAP.md#phase-4-guide-coverage) covers the 45 additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show 237 of the 267 studies. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
-Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. The gallery has 15 studies. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
+Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Two await a new comparison. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
 
 ## At home and at camp
 
