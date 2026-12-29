@@ -17,6 +17,14 @@ import XCTest
         button.tap()
     }
 
+    /// The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
+    private func showTopOfModel() {
+        guard !app.buttons["scene.viewpoint"].isHittable else { return }
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
+            forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
+            withVelocity: .slow, thenHoldForDuration: 0.1)
+    }
+
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
@@ -305,6 +313,7 @@ import XCTest
         tap("guide.meeting-point")
         tap("scene.disclosure")
         tap("scene.play")
+        showTopOfModel()
         let next = app.buttons["guide.next"]
         XCTAssertTrue(next.isHittable)
         XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
@@ -379,12 +388,7 @@ import XCTest
             let play = app.buttons["scene.play"]
             XCTAssertTrue(app.reach(play), locale)
             XCTAssertFalse(play.label.isEmpty, locale)
-            // The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
-            if !app.buttons["scene.viewpoint"].isHittable {
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
-                    forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
-                    withVelocity: .slow, thenHoldForDuration: 0.1)
-            }
+            showTopOfModel()
             XCTAssertTrue(app.buttons["scene.viewpoint"].isHittable, locale)
             XCTAssertTrue(play.isHittable, locale)
             XCTAssertLessThanOrEqual(app.buttons["scene.next"].frame.maxX, app.descendants(matching: .any)["scene.slow"].firstMatch.frame.minX, locale)
