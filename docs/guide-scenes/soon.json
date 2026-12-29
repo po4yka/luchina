@@ -190,7 +190,7 @@
   },
   "food-after-power-cut": {
     "version": 2,
-    "content": "0b22f21a28432203",
+    "content": "5018c919e15aaeec",
     "steps": [
       ["decision", "Never taste food to check it: unsafe food can look and smell normal. Throw away food that looks, smells or feels unusual, is past its use-by date or is in a bulging or damaged can or jar. If you are not sure, throw it away.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "After 4 hours without power or extra cooling, discard refrigerated perishables such as meat, fish, eggs, milk, soft cheese, cut produce and leftovers. Check infant feeds separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
@@ -204,7 +204,7 @@
   },
   "fridge-without-power": {
     "version": 2,
-    "content": "c3448a184bdf8d86",
+    "content": "ef7199c1e27c706b",
     "steps": [
       ["equipment", "Keep the door closed to retain cold air.", "Rotate to the hinge side and check the door seals against the cabinet without passing through it."],
       ["decision", "A closed fridge keeps food cold for up to 4 hours. A closed freezer keeps it cold for about 48 hours if full and 24 hours if half full.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -286,9 +286,9 @@
   },
   "light-and-heat-without-power": {
     "version": 2,
-    "content": "970f51f8cde77339",
+    "content": "d18b921ffc9d29cf",
     "steps": [
-      ["decision", "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Use battery or wind-up lights, not candles. Where medical oxygen is in use, only battery lights: no flame.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Never light a candle near medical oxygen. If you must use a candle, put it in a stable holder on a heat-resistant surface, away from anything that can burn or knock it over. No candles in bedrooms, bathrooms or sleeping places. Do not carry it.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -672,9 +672,9 @@
   },
   "power-restored": {
     "version": 1,
-    "content": "eb908d89e75de403",
+    "content": "da58f80835eec2ae",
     "steps": [
-      ["decision", "For smoke or fire, get out and call from outside. If you see sparks, damaged wiring or water, or smell burning, keep away. Do not reconnect equipment. Leave and call emergency services if there is smoke or fire.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For smoke or fire leave now and call outside. For sparks, damaged wires or a burning smell without fire, switch off immediately only if the main panel, your hands and footing are dry and safe. Otherwise stay back. Call an electrician before use.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Check that essential medical equipment works with the prescribed settings. A restart can restore defaults. If life support is at risk, call emergency services now.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "After flooding, wait for an electrician’s inspection even if everything looks dry. Report persistent flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]

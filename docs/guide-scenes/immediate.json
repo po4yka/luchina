@@ -42,15 +42,15 @@
   },
   "battery-fire": {
     "version": 2,
-    "content": "4a4cf33f1ff80048",
+    "content": "588e63a5fb667040",
     "steps": [
-      ["decision", "If you see smoke or flames from the battery or device, a fire has started. Get everyone out at once. Do not try to put it out or collect things. Close the doors behind you.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "In smoke, crawl low, below it. Touch a door and its handle with the back of your hand. Do not open it if it is warm or smoke comes around it. Use the stairs, never the lift.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If the battery or device smokes or burns, get out immediately. Close doors behind you. Do not fight the fire or collect things. Call emergency services outside. Stay out. Tell the dispatcher if anyone is trapped and where.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "In smoke, crawl low. Check the door and handle with the back of your hand. If either is warm or smoke comes around the door, use another exit. Otherwise open slowly, ready to close it again. Use stairs, never a lift.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump. Then use the card “Trapped by a fire”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Give first aid only in a safe place. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, call the emergency number and start CPR with the card “CPR for an adult” or “CPR for a child or an infant”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "If it hisses, pops, gives off fumes or gets very hot, move away. Warn others. Get outside and call emergency services. Do not pick it up.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Do not take a battery with these danger signs to a recycling centre: first ask the centre or the local authority what to do. Never put any lithium-ion battery in the household waste.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Only from safety, call emergency services and follow the dispatcher. If unresponsive and not breathing normally, including gasping, start CPR. If unresponsive but breathing normally and trauma is unlikely, use the recovery position.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "For swelling, leaks, unusual heat or odour, hissing, popping or fumes, stop use. Do not pick it up or approach it. Warn others, get out and call emergency services from safety. Do not recharge it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Only after the danger is over, ask the waste service how to dispose of a damaged battery before moving it. Never put it in household waste or ordinary recycling.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },
@@ -361,15 +361,15 @@
   },
   "power-line-down": {
     "version": 2,
-    "content": "6e56535885380f79",
+    "content": "36d1c7d3c9633437",
     "steps": [
       ["terrain", "The bars show the difference between two points. No ring marks a safe distance.", "Compare the two column heights at equal and unequal radii. The contours have no distance scale."],
       ["body", "Inside the boundary, a close view tracks short shuffling steps with feet together and grounded until the specified distance.", "Lower the camera to ground level and track both soles throughout the shuffle."],
-      ["decision", "Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "Assume the line is live even without sparks. Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Call emergency services and the electricity company. Warn people to keep away. Occupants must stay in unless forced out by danger such as fire. Then jump clear, never touching car and ground together. Land with feet together and shuffle away. Do not fight a vehicle fire.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If someone may have had a shock, do not touch or go near them until the electricity company says it is safe: the current can go into you. Call the emergency number.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Stay inside unless there is immediate danger such as fire. Only drive away if you can do so safely, without obstacles or injury. Stop at least 10 metres away and call emergency services. If the engine stalls, leave the ignition on. Warn others to stay away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If you cannot drive away and there is no immediate danger such as fire, stay in, call the emergency number and the electricity company, and wait. Warn people not to touch the car or line; let only rescuers near.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If someone may have had a shock, do not touch or go near them until the electricity company says it is safe: the current can go into you. Call the emergency number.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay in unless there is immediate danger such as fire. Drive clear only if uninjured and the route is safe. Stop at least 10 metres from the hazard and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "If you cannot drive away, stay inside unless there is immediate danger such as fire. Call emergency services and the utility. Wait for rescuers. Warn everyone not to touch the car or the line.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Get out only if you must, for example in a fire. No part of your body or clothes may touch the car and the ground at once. Take off loose clothes.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["body", "Only unavoidable escape reveals loose clothing removal and door opening. Arms stay close during the jump. Car contact ends before feet land together.", "Pause between leaving the car and touching the ground. Check both hands and both feet from the side."],
       ["body", "After landing, the camera follows the feet shuffling together on the ground to the specified distance.", "Replay the landing from below the door and track foot spacing to the distance boundary."]
@@ -814,9 +814,9 @@
   },
   "battery-warning": {
     "version": 1,
-    "content": "ba57a0f9bf14b0b0",
+    "content": "e0bc2dd5b5dac93b",
     "steps": [
-      ["decision", "If it hisses, pops, gives off fumes or gets very hot, move away. Warn others. Get outside and call emergency services. Do not pick it up.", "Text first. Keep the safety condition audible and the instruction available without playback."],
+      ["decision", "For swelling, leaks, unusual heat or odour, hissing, popping or fumes, stop use. Do not pick it up or approach it. Warn others, get out and call emergency services from safety. Do not recharge it.", "Text first. Keep the safety condition audible and the instruction available without playback."],
       ["decision", "Smoke or flames mean fire. Evacuate now, close doors behind you, call from outside and stay out. Do not try to fight the fire.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["equipment", "Swelling lifts the screen. Do not press it.", "View the widening gap from the side. Check that no hand approaches the device."],
       ["decision", "Ask the local waste service what to do before moving a damaged battery. Do not put it in household waste or ordinary recycling.", "Text first. Keep the safety condition audible and the instruction available without playback."]

@@ -29,7 +29,8 @@ import Testing
         plan.appliances[0] = .init(watts: "50", start: "200", hours: "12")
         let estimate = try #require(plan.estimate(in: ru))
         #expect(estimate.shortestHours == 24)
-        #expect(estimate.longestHours == 28.8)
+        let high = try #require(estimate.longestHours)
+        #expect(abs(high - 28.8) < 0.000001)
         plan.appliances.append(.init())
         #expect(plan.estimate(in: ru) == nil)
         plan.appliances[1].enabled = false
@@ -50,6 +51,8 @@ import Testing
         let catalog = Guide.catalog(app, library: library)
         let groups = OutageGroup.allCases
         #expect(groups.count == 6)
+        let topic = GuideTopics(catalog)
+        #expect(Set(Mode.blackout.guides).isSubset(of: topic[.noPower].map(\.id)))
         let ordered = groups.flatMap { $0.visible(in: catalog) }
         #expect(ordered.count == 33 && Set(ordered.map(\.id)).count == 33)
         #expect(groups.allSatisfy { !$0.title(app).isEmpty && $0.visible(in: []).isEmpty })

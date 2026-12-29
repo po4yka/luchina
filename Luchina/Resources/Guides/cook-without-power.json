@@ -142,6 +142,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -209,8 +218,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds or you suspect poisoning, get everyone outside immediately. Call emergency services from outside. Do not look for the source or go back.",
-        "ru": "Если сработал датчик угарного газа или есть подозрение на отравление, немедленно выведите всех наружу. Снаружи вызовите экстренную службу. Не ищите источник и не возвращайтесь."
+        "en": "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите. Головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
       },
       "support": [
         {
@@ -255,8 +264,8 @@
     },
     {
       "text": {
-        "en": "Throw away food from a swollen, dented, rusty or leaking can, and food with an unusual look or smell. For food that flood water may have touched, use the card “Food after a flood”.",
-        "ru": "Выбросьте еду из вздутой, помятой, ржавой или текущей банки и еду с необычным видом или запахом. Если еды могла коснуться паводковая вода, см. карточку «Еда после наводнения»."
+        "en": "Discard food that floodwater may have touched. Discard swollen, dented, rusty or leaking cans and food with an unusual appearance, smell or texture. Never taste to check.",
+        "ru": "Выбросьте пищу, которой могла коснуться паводковая вода, вздутые, мятые, ржавые или протекающие банки, еду с необычным видом, запахом или консистенцией. Не пробуйте для проверки."
       },
       "support": [
         {
@@ -266,6 +275,10 @@
         {
           "source": "foodpower",
           "passage": "If Flooding Occurs"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
         }
       ],
       "links": [
@@ -274,8 +287,8 @@
     },
     {
       "text": {
-        "en": "During an outage choose a meal without a barbecue. Never use a grill or camping stove indoors, in a tent, vehicle, shed, garage or on a balcony. Do not heat a closed can.",
-        "ru": "При отключении выберите еду без мангала. Никогда не пользуйтесь грилем или походной горелкой в помещении, палатке, машине, сарае, гараже или на балконе. Не нагревайте закрытую банку."
+        "en": "Do not use a barbecue in a power cut. Never use a camping stove inside, in a tent, car, shed, garage or on a balcony. Never heat a room with a cooker or oven.",
+        "ru": "При отключении света не используйте мангал или гриль. Не пользуйтесь походной горелкой в помещении, палатке, машине, сарае, гараже или на балконе. Не обогревайте помещение плитой или духовкой."
       },
       "support": [
         {
@@ -294,8 +307,8 @@
     },
     {
       "text": {
-        "en": "Use a camping stove only where permitted, outdoors at least {away} metres ({away-feet} feet) from windows and doors. Change fuel cartridges outside away from flames and sparks.",
-        "ru": "Походную горелку используйте только там, где это разрешено, на улице не ближе {away} метров ({away-feet} футов) от окон и дверей. Баллон меняйте на улице вдали от огня и искр."
+        "en": "Use a camping stove only where permitted outdoors, never on a balcony. Keep more than {away} metres and at least {away-feet} feet from windows, doors, garages and other openings. Change cartridges outside away from flames and sparks.",
+        "ru": "Используйте горелку только в разрешённом месте на улице, не на балконе. До окон, дверей, гаражей и других проёмов оставьте больше {away} м и не менее {away-feet} футов. Меняйте баллоны на улице вдали от огня и искр."
       },
       "support": [
         {
@@ -337,13 +350,17 @@
     },
     {
       "text": {
-        "en": "If a pan catches fire, never use water. Cover it with a lid only if the fire is very small and the way out is clear. If not, get everyone out and call the emergency number. Use the card “Kitchen fire”.",
-        "ru": "Если загорелась сковорода или кастрюля, не лейте воду. Накройте крышкой, только если огонь совсем маленький, а выход свободен. Иначе выведите всех и позвоните в экстренную службу. Действуйте по карточке «Пожар на кухне»."
+        "en": "If a pan catches fire, never use water. Only if the fire is tiny and your exit clear, slide a lid over the pan and turn off the heat if safe. If it does not go out at once or you are unsure, leave immediately and call emergency services outside.",
+        "ru": "При возгорании сковороды не лейте воду. Только при небольшом пламени и свободном выходе надвиньте крышку и, если безопасно, выключите нагрев. Если огонь сразу не погас или есть сомнения, немедленно выйдите и вызовите помощь снаружи."
       },
       "support": [
         {
           "source": "pan",
           "passage": "Messages to share"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
         }
       ],
       "links": [
@@ -390,7 +407,7 @@
       ],
       "speech": {
         "en": "Check leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it.",
-        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градуса Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
+        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
       }
     }
   ]

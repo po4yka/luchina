@@ -46,6 +46,8 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
+| `links` | Optional list of distinct target guide IDs on a step. The catalog resolves each target after review and withdrawal checks. Keep the first action in the source step. |
+| `choice` | Optional English and Russian labels on a destination step. Each label adds a direct route from the first step. Keep the conditions in the destination text. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |

@@ -147,3 +147,20 @@ All steps of `after-sexual-assault` keep the text first. The movement storyboard
 2. For a [human movement](people/README.md), set the scene field on its storyboard. For other models, add the guide ID, step number and scene name to [studies.json](studies.json). Match the [source record](../../Luchina/Resources/StudySources.json) to the exact guide version and content code. For a discreet guide, the code covers the extra privacy controls in the DiscreetGuides catalog as well as the common interface. After a guide changes, the script lists the studies that stay hidden until somebody compares them with the new text. Do not change a code without that comparison.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Check the [approval gate](../GUIDES.md#approval-gate) and [medical review](../SPECIFICATION.md#medical-content-review) before any change to public access.
+
+
+## Power outage
+
+In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.
+
+| Step | Model | Check |
+| --- | --- | --- |
+| `generator-safety/3` | `exhaustPath` | Trace the markers away from the windows. Check the clearance in the text. The view has no scale. |
+| `fridge-without-power/1` | `coolerSeal` | Rotate to the hinge side and check the door seals against the cabinet without passing through it. |
+| `power-line-down/1` | `groundGradient` | Compare the two column heights at equal and unequal radii. The contours have no distance scale. |
+| `electricity-water/3` | `wetPanel` | Raise the water across the approach. All controls must remain still. |
+| `battery-warning/3` | `swollenCell` | View the widening gap from the side. Check that no hand approaches the device. |
+| `backfeed/2` | `reverseSupply` | Follow the markers from the building to the pole. No connector or wiring procedure appears. |
+| `extension-cords/2` | `cableHeating` | Watch the markers grow above the windings. The display gives no thermal limit. |
+| `power-budget/4` | `usableCharge` | Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge. |
+| `solar-outage/1` | `daylightArray` | Follow the light across the array. No part of the animation indicates a safe touch point. |

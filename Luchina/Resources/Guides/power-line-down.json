@@ -65,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay at least {line} metres ({line-feet} feet) from a fallen line, a person or a vehicle it touches. In the car, stay inside unless there is immediate danger such as fire. Call emergency services from safety.",
-        "ru": "Держитесь не ближе {line} метров ({line-feet} футов) от упавшего провода, человека или машины в контакте с ним. В машине оставайтесь внутри, кроме непосредственной угрозы, например пожара. Из безопасного места вызовите экстренную службу."
+        "en": "Stay at least {line} metres ({line-feet} feet) from fallen wires, involved vehicles and anyone in contact. If already closer on foot, shuffle away with feet touching. Inside a car, stay in unless there is immediate danger such as fire. Call emergency services from safety.",
+        "ru": "Держитесь минимум в {line} м ({line-feet} футах) от упавших проводов, аварийных машин и людей, которых касается провод. Если вы пешком и уже ближе, уходите скользящими шажками, не размыкая стоп. В машине оставайтесь внутри, кроме прямой угрозы, например пожара. Звоните в экстренную службу из безопасного места."
       },
       "support": [
         {
@@ -101,8 +101,8 @@
     },
     {
       "text": {
-        "en": "Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.",
-        "ru": "Не трогайте провод и всё, чего он касается, и не подходите к ним. Все машины в аварии считайте под напряжением. Не заходите и не заезжайте в воду, где лежит провод."
+        "en": "Assume the line is live even without sparks. Do not touch or approach the line or anything it touches. Treat every vehicle in the accident as live. Do not walk or drive into water where the line lies.",
+        "ru": "Считайте провод под напряжением даже без искр. Не трогайте провод и всё, чего он касается, и не подходите к ним. Все машины в аварии считайте под напряжением. Не заходите и не заезжайте в воду, где лежит провод."
       },
       "support": [
         {
@@ -157,12 +157,15 @@
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
         }
+      ],
+      "links": [
+        "electric-shock"
       ]
     },
     {
       "text": {
-        "en": "Stay inside unless there is immediate danger such as fire. Only drive away if you can do so safely, without obstacles or injury. Stop at least {line} metres away and call emergency services. If the engine stalls, leave the ignition on. Warn others to stay away.",
-        "ru": "Если нет прямой угрозы, например пожара, действуйте так. Оставайтесь внутри. Отъезжайте только при отсутствии травм и препятствий, если это безопасно. Остановитесь не ближе {line} метров и вызовите экстренную службу. Если двигатель заглох, не выключайте зажигание. Не подпускайте других."
+        "en": "Stay in unless there is immediate danger such as fire. Drive clear only if uninjured and the route is safe. Stop at least {line} metres from the hazard and call emergency services and the utility. If stalled, leave the ignition on. Keep others away.",
+        "ru": "Оставайтесь внутри, кроме прямой угрозы, например пожара. Отъезжайте только без травм и при свободном безопасном пути. Остановитесь минимум в {line} м от источника опасности. Вызовите экстренную службу и сетевую компанию. Если мотор заглох, не выключайте зажигание. Не подпускайте людей."
       },
       "support": [
         {
@@ -173,12 +176,16 @@
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
         }
-      ]
+      ],
+      "choice": {
+        "en": "I am in the vehicle",
+        "ru": "Я в машине"
+      }
     },
     {
       "text": {
-        "en": "If you cannot drive away and there is no immediate danger such as fire, stay in, call the emergency number and the electricity company, and wait. Warn people not to touch the car or line; let only rescuers near.",
-        "ru": "Если нет прямой угрозы, например пожара, действуйте так. Если отъехать нельзя, оставайтесь внутри, звоните в экстренную службу и электросетевую компанию и ждите. Предупреждайте людей, чтобы не трогали машину и провод; подойти могут только спасатели."
+        "en": "If you cannot drive away, stay inside unless there is immediate danger such as fire. Call emergency services and the utility. Wait for rescuers. Warn everyone not to touch the car or the line.",
+        "ru": "Если отъехать нельзя, оставайтесь внутри, кроме прямой угрозы, например пожара. Вызовите экстренную службу и сетевую компанию. Дождитесь спасателей. Предупредите окружающих, чтобы не касались машины и провода."
       },
       "support": [
         {
