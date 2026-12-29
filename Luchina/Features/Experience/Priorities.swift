@@ -165,7 +165,7 @@ struct ModeSection: View {
         case .guides:
             ForEach(Guide.catalog(app).filter { mode.guides.contains($0.id) }) { guide in
                 NavigationLink { GuideView(guide: guide) } label: {
-                    DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: guide.urgency == .immediate ? .red : .blue)
+                    DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon, color: guide.urgency == .immediate ? .red : .blue)
                 }.accessibilityIdentifier("now.guide.\(guide.id)")
             }
         default: EmptyView()

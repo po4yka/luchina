@@ -73,8 +73,8 @@ class GuideSceneTests(unittest.TestCase):
         self.assertNotIn("smokeCrawl", hidden)
         for group, count in (("pair", 58), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 420)
-        self.assertEqual(len(boards["objects"]), 231)
+        self.assertEqual(len(studies), 425)
+        self.assertEqual(len(boards["objects"]), 236)
 
     def test_fire_studies_match_current_guides_and_steps(self):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "cook-without-power",
@@ -141,6 +141,18 @@ class GuideSceneTests(unittest.TestCase):
                 boards["body"]["clothes-on-fire/1"].update(change)
                 with self.assertRaisesRegex(ValueError, error):
                     verifier["check_people"](self.groups, boards, studies)
+
+    def test_water_studies_match_the_current_instructions(self):
+        boards, studies = verifier["read_people"]()
+        expected = {"heater-water/4": "waterCircuits", "water-supply/2": "separateWater",
+                    "handwashing-station/2": "washStation", "toilet-without-water/4": "linedBucket",
+                    "sewage-spill/12": "cleanBoundary"}
+        for key, scene in expected.items():
+            self.assertEqual(boards["objects"][key], scene)
+            source = studies[scene]
+            self.assertEqual(f"{source['guide']}/{source['step']}", key)
+            path = verifier["RESOURCES"] / "Guides" / (source["guide"] + ".json")
+            self.assertEqual(source["content"], verifier["GUIDES"]["content"](path.read_bytes()))
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",

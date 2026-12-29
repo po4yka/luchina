@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 186 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, 110 of the 187 linked models had a current source. See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 186 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, 114 of the 187 linked models had a current source. See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). No study has approval for use in a guide.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,10 +13,10 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 186 mo
 
 | Family | Steps | Linked models | Available in Debug |
 | --- | ---: | ---: | ---: |
-| Hands and objects | 43 | 43 | 21 |
+| Hands and objects | 43 | 43 | 24 |
 | Body position and movement | 83 | 86 | 51 |
-| People together | 60 | 58 | 38 |
-| Total | 186 | 187 | 110 |
+| People together | 60 | 58 | 39 |
+| Total | 186 | 187 | 114 |
 
 Two storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The call in `fell-through-ice/2` needs a separate check. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
@@ -256,7 +256,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
 | cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
-| infant-feeding/6 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
+| infant-feeding/9 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 
 #### Skin and dressings
 
@@ -288,7 +288,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | hygiene-without-water/2 | Between the fingers | — | Watch the back of each hand, finger gaps and nail edges before water runs. The guide timer is independent. |
 | hygiene-without-water/4 | Gel on both hands | — | With no water, track the gel from one palm to the backs and tips. Watch the wet highlights fade on both hands. |
 | hygiene-without-water/5 | Past the dispenser | Chemical contact | The hands pass the unused dispenser. Visible dirt and reported chemical contact both lead to soap and water. |
-| tap-water-notice/8 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
+| tap-water-notice/6 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
 | toilet-without-water/8 | After using the toilet | Without water | Compare the soap rinse with the waterless sequence. The wipe moves away before gel reaches the palm. |
 
 #### Cleaning and laundry
@@ -298,7 +298,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | flood-at-home/9 | After contact with floodwater | — | Follow the soap from the exposed wrist to both hands. The floodwater stays behind a partition. |
 | after-flood/12 | After cleanup | Swelling near a wound | Check the gap between the used tools and the wash. The separate skin example stays marked. |
 | child-dehydration/8 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
-| sewage-spill/10 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
+| sewage-spill/13 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
 
 #### Source checks for the hand studies
 

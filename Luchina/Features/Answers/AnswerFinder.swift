@@ -172,10 +172,15 @@ final class AnswerFinder {
             // A hotel room or a parked car alone must not supply an answer about fire.
             let terms = GuideTopics.fireIDs.contains(guide.id) ? names
                 : guide.keywords + " " + names + " " + SearchTerms.join(guide.id, languages, \.terms)
-            // A later branch can require the opposite action. Always enter these guides at the decision.
-            let count = guide.steps.contains { !$0.choices.isEmpty || $0.end } ? 1 : guide.steps.count
-            return guide.steps.prefix(count).enumerated().map { index, step in
-                AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: terms, text: step.text,
+            // Never present a treatment quantity without the source exclusions or the applicable warning.
+            // Match the whole water guide but open it at the first decision.
+            let startAtBeginning = guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
+            let hasRoutes = guide.steps.contains { !$0.choices.isEmpty || $0.end }
+            let entries = startAtBeginning || hasRoutes ? guide.steps.prefix(1) : guide.steps[...]
+            let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
+            return entries.enumerated().map { index, step in
+                let text = startAtBeginning ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text
+                return AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: searchTerms, text: text,
                               date: guide.updated ?? guide.sources.first?.checked, language: app.guides.language.rawValue, isForModel: !guide.medical && guide.urgency != .immediate)
             }
         }

@@ -1,6 +1,6 @@
 # Safety examples
 
-The [register](../ROADMAP.md#phase-4-guide-coverage) covers the additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show 245 of the 275 studies. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
+The [register](../ROADMAP.md#phase-4-guide-coverage) covers the additional guides. The tables below describe the designs. On 29 December 2026, the gallery could show 250 of the 280 studies. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
 Use a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Two await a new comparison. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. No model here has approval for use in a guide. The sources below support design review only.
 
@@ -17,7 +17,7 @@ The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. There are 89 entries in this group. Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. There are 94 entries in this group, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
 
 Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
