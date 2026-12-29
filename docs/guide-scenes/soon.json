@@ -224,17 +224,17 @@
     ]
   },
   "frostbite": {
-    "version": 2,
-    "content": "7aac73fb5ae0cfc6",
+    "version": 1,
+    "content": "04a2857f04290752",
     "steps": [
       ["decision", "Severe shivering, confusion or difficulty staying awake brings the hypothermia guide to the front.", "Compare a local skin change with a whole-body warning and check which condition puts the hypothermia guide first."],
+      ["decision", "Hard frozen skin, swelling with numbness or blisters each reveal emergency and hospital options. Other frostbite still leads to a doctor.", "Compare the paired skin signs and the blister example with the other frostbite branch. Locate the doctor option on the latter."],
       ["terrain", "A figure moves into a building or behind a wind barrier as the airflow stays outside.", "Rotate the wind view behind the barrier and compare the figure's shelter there with the indoor route."],
       ["decision", "A route that returns to freezing conditions blocks warming. The alternative route ends in a warm place where the person can stay.", "Compare a temporary stop with a lasting warm shelter. Check which route keeps warming blocked because the affected part could freeze again."],
-      ["decision", "Hard frozen skin, swelling with numbness or blisters each reveal emergency and hospital options. Other frostbite still leads to a doctor.", "Compare the paired skin signs and the blister example with the other frostbite branch. Locate the doctor option on the latter."],
       ["hand", "Once the figure reaches a warm place, gloves, boots, rings and other tight items slide clear of the affected areas.", "Turn the limb to expose the underside of the rings and the boot opening as tight items slide away."],
-      ["body", "A warm wrap covers the whole figure and the cold hands move under the armpits.", "Compare the opened and closed wrap from the side. Locate both hands under the arms before the wrap hides them."],
-      ["hand", "Only when medical help is distant and refreezing is excluded does an unaffected hand check warm water before immersion. A warm wet cloth appears for the nose and ears. Without warm water, the view shows body heat.", "Pause before immersion to identify the checking hand. Switch to the nose or ears to find the cloth, then remove warm water to reveal the body heat alternative."],
-      ["body", "A towel touches the skin gently. A light bandage settles before the hand or foot rises.", "Replay the towel, bandage and elevation sequence slowly and check the point at which the covered limb rises."],
+      ["body", "Only without hypothermia or refreezing risk can cold hands go under the armpits.", "Compare the opened and closed wrap from the side. Locate both hands under the arms before the wrap hides them."],
+      ["hand", "When help is far away, exclude hypothermia and refreezing. Check water temperature with unaffected skin before immersion. For ears, cheeks and nose, show the damp cloth.", "Test the hot water exclusion. Show the time range and the conditions for stopping and seeking help in text."],
+      ["body", "Dry gently, separate affected fingers or toes with loose dry dressings and elevate the limb with minimal movement.", "Replay the towel, bandage and elevation sequence slowly and check the point at which the covered limb rises."],
       ["equipment", "Blisters stay intact. Rubbing, snow and the heat sources listed on the card remain blocked at the skin.", "Rotate the skin view to check the intact blister and the gap to each heat source, including the heating pad."],
       ["body", "Feet stay still while the view explores alternatives. Walking remains blocked unless no alternative exists.", "Switch the alternative route on and off and check when the feet remain stationary."],
       ["supplies", "A drink is an option only for a fully alert person who can swallow.", "Text first. Either missing condition excludes the drink."]
