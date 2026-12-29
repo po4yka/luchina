@@ -49,9 +49,9 @@ extension Mode {
         switch self {
         case .normal: [.readiness, .expiring, .updates]
         case .preparing: [.nextDay, .battery, .downloads, .cash, .confirmation]
-        case .offline: [.channels, .exchange, .family, .contacts, .points]
+        case .offline: [.channels, .guides, .exchange, .family, .contacts, .points]
         case .blackout: [.battery, .water, .food, .medicines, .guides]
-        case .evacuating: [.gathering, .people, .route, .documents, .things, .guides]
+        case .evacuating: [.guides, .gathering, .people, .route, .documents, .things]
         }
     }
 
@@ -60,9 +60,15 @@ extension Mode {
         switch self {
         case .blackout: ["power-cut", "carbon-monoxide-prevention", "generator-safety", "light-and-heat-without-power", "cook-without-power",
                          "fridge-without-power", "medical-devices-without-power"]
-        case .evacuating: ["evacuation"]
-        case .normal, .preparing, .offline: []
+        case .evacuating: ["evacuate-or-shelter", "leave-now", "cannot-evacuate", "evacuation", "family-separated", "meeting-point", "share-status"]
+        case .offline: ["no-communication", "overloaded-networks", "missed-check-in", "meeting-point", "share-status"]
+        case .normal, .preparing: []
         }
+    }
+
+    func availableGuides(in catalog: [Guide]) -> [Guide] {
+        let selection = guides
+        return catalog.filter { selection.contains($0.id) }
     }
 
     /// The result of a check that the user started. This is only a suggestion: the user changes the mode.
@@ -163,9 +169,9 @@ struct ModeSection: View {
         case .channels:
             link(item, network.detail(app), "antenna.radiowaves.left.and.right") { NetworkView() }
         case .guides:
-            ForEach(Guide.catalog(app).filter { mode.guides.contains($0.id) }) { guide in
+            ForEach(mode.availableGuides(in: Guide.catalog(app))) { guide in
                 NavigationLink { GuideView(guide: guide) } label: {
-                    DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: guide.urgency == .immediate ? .red : .blue)
+                    DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon, color: guide.urgency == .immediate ? .red : .blue)
                 }.accessibilityIdentifier("now.guide.\(guide.id)")
             }
         default: EmptyView()

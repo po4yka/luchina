@@ -27,17 +27,16 @@ struct GuideDocument: Decodable {
         let source: String
     }
 
-    /// Step numbers in guide files start at one. A link into a different sequence
-    /// needs the content code of that sequence. A new edition can reorder steps.
+    /// A link to a numbered step is valid only in the specified edition.
     struct Link: Decodable {
         let guide: String
         let step: Int
-        let content: String?
-        let label: [String: String]?
+        let content: String
+        let label: [String: String]
     }
 
     struct Step: Decodable {
-        let links: [Link]?
+        let entries: [Link]?
         let next: Int?
         struct Support: Decodable {
             let source: String
@@ -49,12 +48,30 @@ struct GuideDocument: Decodable {
             let label: [String: String]
         }
 
+        struct Shortcut: Decodable {
+            let step: Int
+            let label: [String: String]
+        }
+
+        struct Regional: Decodable {
+            let text: [String: String]
+            let support: [Support]
+        }
+
+        let shortcuts: [Shortcut]?
+        let regional: [String: Regional]?
         let text: [String: String]
         let speech: [String: String]?
         let support: [Support]?
         let illustration: Illustration?
         let timer: String?
+        let timerEnd: [String: String]?
         let rhythm: String?
+        /// A named entry point remains valid when a new version moves the step.
+        let anchor: String?
+        let links: [String]?
+        /// A choice starts an alternative path. It ends before the next choice.
+        let choice: [String: String]?
     }
 
     let format: Int
@@ -64,6 +81,8 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    /// A guide-specific warning in each interface language. The first step cites its source.
+    let callWarning: [String: String]?
     let symbol: String
     let license: String
     let updated: String
@@ -74,7 +93,7 @@ struct GuideDocument: Decodable {
     let terms: [String: String]
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
-    /// Available also on approved guides. This does not authorize a 3D study.
+
     private(set) var navigationContent: String?
 
     static func load(_ data: Data, id: String) throws -> Self {
@@ -92,23 +111,56 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        return steps.enumerated().allSatisfy { index, step in
-            if let next = step.next, next <= index + 1 || next > steps.count { return false }
-            for link in step.links ?? [] {
-                guard !link.guide.isEmpty, link.step > 0, link.label.map(readable) ?? true else { return false }
-                if link.label?.values.contains(where: { $0.contains("{") }) == true { return false }
-                if link.guide == id {
-                    guard link.step > index + 1, link.step <= steps.count, link.label != nil, link.content == nil else { return false }
-                } else if link.step != 1 && link.content == nil { return false }
-            }
-            return valid(step)
+        if let callWarning {
+            guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
+                callWarning[language.rawValue]?.trimmed.isEmpty == false
+            }) else { return false }
         }
+        let anchors = steps.compactMap(\.anchor)
+        let choices = steps.indices.filter { steps[$0].choice != nil }
+        guard Set(anchors).count == anchors.count,
+              choices.isEmpty || (choices.first == 1 && choices.count > 1) else { return false }
+        return steps.enumerated().allSatisfy { valid($1, at: $0) }
     }
 
-    private func valid(_ step: Step) -> Bool {
+    private func valid(_ step: Step, at index: Int) -> Bool {
+        if let next = step.next {
+            guard next > index + 1, next <= steps.count,
+                  steps[(index + 1)..<next].allSatisfy({ $0.choice == nil }) else { return false }
+        }
+        if let entries = step.entries {
+            let linked = Set((step.links ?? []).map { $0.prefix { $0 != "#" } })
+            guard !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
+                  entries.allSatisfy({ entry in
+                      entry.guide != id && !linked.contains(entry.guide[...]) && entry.step > 1 &&
+                      entry.guide.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil &&
+                      entry.content.wholeMatch(of: /[0-9a-f]{16}/) != nil && readable(entry.label) &&
+                      !entry.label.values.contains { $0.contains("{") }
+                  }) else { return false }
+        }
+        if let shortcuts = step.shortcuts {
+            let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
+            guard !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
+                  shortcuts.allSatisfy({ $0.step > index + 1 && $0.step <= last && readable($0.label) })
+            else { return false }
+        }
+        if let regional = step.regional {
+            guard !regional.isEmpty else { return false }
+            for (code, variant) in regional {
+                guard code.wholeMatch(of: /[A-Z]{2}/) != nil, readable(variant.text), !variant.support.isEmpty,
+                      variant.support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+            }
+        }
         let support = step.support ?? []
         guard readable(step.text), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
+        if let choice = step.choice, !readable(choice) { return false }
+        if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
+        if let links = step.links {
+            guard !links.isEmpty, Set(links).count == links.count,
+                  links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
+        }
+        if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let timer = step.timer, seconds(timer) == nil { return false }
@@ -207,14 +259,21 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood",
-        "fell-through-ice", "cold-water", "swept-downstream", "river-rescue", "rip-current", "avalanche-self", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
-        "electric-shock", "heart-attack", "after-strangulation", "tsunami", "canyon-flood", "landslide", "rockfall", "lightning", "trail-wildfire", "road-crash", "chemical-release",
+        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
+        "sinking-car", "car-in-flood",
+        "fell-through-ice", "cold-water", "swept-downstream", "river-rescue", "rip-current",
+        "avalanche-caught", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
+        "electric-shock", "heart-attack", "after-strangulation",
+        "flash-flood", "canyon-flood", "dam-failure", "storm-surge", "tsunami",
+        "debris-flow", "rockfall", "landslide",
+        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash",
+        "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
         "carbon-monoxide", "camping-carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
-        "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
+        "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
+        "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "lost-child-outdoors", "separated-hiker", "kidnapped", "ransom-demand",
+        "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]

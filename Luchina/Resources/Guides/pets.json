@@ -6,16 +6,52 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "petfire": {
+      "title": "How to evacuate your pets safely during an emergency",
+      "publisher": "Texas Department of Insurance",
+      "url": "https://www.tdi.texas.gov/blog/evacuating-your-pets-safely.html",
+      "region": "US",
+      "published": "2026-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usfire": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "pets": {
       "title": "Prepare Your Pets for Disasters",
       "publisher": "US Ready.gov",
       "url": "https://www.ready.gov/pets",
       "region": "US",
       "published": "2026-03-20",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "shelter": {
+      "title": "Find an Open Shelter",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcpets": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -24,8 +60,8 @@
     "ru": "Домашние животные в чрезвычайной ситуации"
   },
   "scope": {
-    "en": "To prepare a cat, a dog or another pet for an evacuation or a long stay at home.",
-    "ru": "Чтобы подготовить кошку, собаку или другое животное к эвакуации или долгому пребыванию дома."
+    "en": "Prepare for pets and assistance animals. The last step covers livestock.",
+    "ru": "Для владельцев питомцев и собак-помощников. Последний шаг касается сельскохозяйственных животных."
   },
   "terms": {
     "en": "pet dog cat animal carrier evacuation shelter food leash microchip horse goat pig kit",
@@ -34,29 +70,53 @@
   "steps": [
     {
       "text": {
-        "en": "At the first warning of a storm or disaster, bring pets indoors. Follow local alerts and officials. If you leave home, take your pets: a pet left behind can get lost, injured or worse.",
-        "ru": "При первом предупреждении о буре или бедствии заводите животных в дом. Следите за оповещениями и выполняйте указания властей. Уезжая, берите животных с собой: оставленное животное может потеряться, пострадать или погибнуть."
+        "en": "In a fire, get out now. Take pets only if this will not delay you. Never go back inside. Call firefighters from outside. Tell them where people and pets may still be.",
+        "ru": "При пожаре сразу выходите. Берите питомцев, только если это не задержит выход. Не возвращайтесь внутрь. Снаружи вызовите пожарных. Скажите, где могут оставаться люди и животные."
       },
       "support": [
         {
-          "source": "pets",
-          "passage": "Stay Informed"
+          "source": "petfire",
+          "passage": "Practice your plan"
         },
         {
-          "source": "pets",
-          "passage": "Make a Plan"
+          "source": "usfire",
+          "passage": "Messages to share"
         }
       ]
     },
     {
       "text": {
-        "en": "Find a place in advance that accepts your pet: many shelters and hotels do not. Arrange for someone to care for or evacuate your pet if you cannot.",
-        "ru": "Заранее найдите место, где примут животное: многие убежища и гостиницы не принимают. Договоритесь, кто присмотрит за ним или вывезет его, если вы не сможете."
+        "en": "Plan where pets can stay and take them with you if safe. Shelters may refuse pets or house them separately. Assistance animals have different rules. Check these with the shelter.",
+        "ru": "Заранее найдите место для питомцев и возьмите их с собой, если это безопасно. В пункте размещения их могут не принять или разместить отдельно. Для собак-помощников действуют другие правила. Уточните их в пункте размещения."
       },
       "support": [
         {
           "source": "pets",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "shelter",
+          "passage": "Can I bring my pets to a Red Cross shelter?"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Make a plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree who can safely collect or care for your pet if you are away. Show them where to find the pet, the carrier and supplies.",
+        "ru": "Договоритесь, кто сможет безопасно забрать питомца или позаботиться о нём в ваше отсутствие. Покажите, где искать животное, переноску и запасы."
+      },
+      "support": [
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Practice evacuating your pet"
         }
       ]
     },
@@ -74,8 +134,8 @@
     },
     {
       "text": {
-        "en": "Prepare a carrier, a collar with an identification tag and a leash. Keep copies of the documents and a photo of you with your pet. Microchip it, keep your phone number current and add a contact outside your area.",
-        "ru": "Подготовьте переноску, ошейник с адресником и поводок. Храните копии документов и фото, где вы вместе с животным. Поставьте микрочип, обновляйте свой телефон в базе чипов и добавьте контакт человека из другой местности."
+        "en": "Keep a carrier and leash near the exit. Prepare a collar with an ID tag, copies of records and a photo together. Have the pet microchipped. Register the chip with its maker. Update your address, phone and a contact outside the area.",
+        "ru": "Держите переноску и поводок у выхода. Подготовьте ошейник с адресником, копии документов и совместное фото. Чипируйте питомца, зарегистрируйте чип у производителя. Обновляйте адрес, телефон и контакт человека вне района."
       },
       "support": [
         {
@@ -85,30 +145,46 @@
         {
           "source": "pets",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Steps to take before an emergency"
         }
       ]
     },
     {
       "text": {
-        "en": "Get your cat or dog used to the carrier in advance. Note where it hides.",
-        "ru": "Заранее приучайте кошку или собаку к переноске. Запомните, где животное прячется."
+        "en": "Get your pet used to the carrier. Note hiding places. Practise evacuating with the whole family and pets.",
+        "ru": "Приучите питомца к переноске и запомните его укрытия. Отработайте эвакуацию всей семьёй вместе с животными."
       },
       "support": [
         {
           "source": "pets",
           "passage": "Prepare Pets for Travel"
+        },
+        {
+          "source": "cdcpets",
+          "passage": "Practice evacuating your pet"
+        },
+        {
+          "source": "petfire",
+          "passage": "Practice your plan"
         }
       ]
     },
     {
       "text": {
-        "en": "For horses, goats, pigs and other large animals, prepare before a disaster: identification, two routes, transport, experienced handlers and a destination with food, water and veterinary care. Evacuate early. If you cannot evacuate them at all, decide whether to move them into a barn or turn them loose outside.",
-        "ru": "Лошадям, козам, свиньям и другим крупным животным заранее подготовьте опознавательные знаки, два маршрута, транспорт, людей, умеющих обращаться с ними, и место с кормом, водой и ветеринарной помощью. Эвакуируйте их заранее. Если вывезти их невозможно, решите: перевести в сарай или выпустить на открытый участок."
+        "en": "For livestock, plan identification, routes, suitable trailers, experienced drivers and handlers. Arrange feed, water, handling equipment and veterinary care at the destination. Move early if safe. Plan where animals can shelter if transport fails.",
+        "ru": "Для скота подготовьте метки, маршруты и подходящие прицепы, найдите опытных водителей и сопровождающих. На месте нужны корм, вода, оборудование для работы с животными и ветеринарная помощь. Выезжайте заранее, если безопасно. Предусмотрите укрытие на случай срыва перевозки."
       },
       "support": [
         {
           "source": "pets",
           "passage": "Tips for Large Animals"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
         }
       ]
     }

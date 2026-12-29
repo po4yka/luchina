@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.badge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
       "region": "US",
       "published": "2026-08-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdcreenter": {
@@ -32,7 +32,7 @@
       "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "cdcfloodwater": {
@@ -41,8 +41,17 @@
       "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "afterwater": {
+      "title": "What to do after a flood",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/after-flood",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
   "values": {
@@ -63,6 +72,18 @@
       "unit": "hour",
       "source": "cdccleansafe",
       "quote": "within 24 to 48 hours if possible"
+    },
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "cdccleansafe",
+      "quote": "N95 masks (or a respirator with a higher protection level)"
+    },
+    "distance": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cdcreenter",
+      "quote": "20 feet"
     }
   },
   "title": {
@@ -80,8 +101,8 @@
   "steps": [
     {
       "text": {
-        "en": "Return only when officials say that it is safe. If the building is damaged, do not go in until an inspector says that it is safe.",
-        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Если дом повреждён, не заходите, пока специалисты не подтвердят, что это безопасно."
+        "en": "Return only with official clearance. Wait for inspection before entering damaged buildings. Assume mould after several days closed. People with asthma, lung disease or weakened immunity must stay out of mouldy homes. Before entering for ventilation, put on gloves, goggles and an N{mask} respirator or better.",
+        "ru": "Возвращайтесь только с разрешения властей. В повреждённое здание не входите до проверки. Если дом стоял закрытым несколько дней, считайте, что есть плесень. При астме, болезнях лёгких или ослабленном иммунитете туда не входите. До входа для проветривания наденьте перчатки, защитные очки и респиратор N{mask} или выше."
       },
       "support": [
         {
@@ -91,8 +112,24 @@
         {
           "source": "cdccleansafe",
           "passage": "Be careful when entering damaged buildings."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "When you first reenter your flooded home"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Protective equipment"
         }
-      ]
+      ],
+      "links": [
+        "gas-smell",
+        "food-after-flood"
+      ],
+      "speech": {
+        "en": "Return only with official clearance. Wait for inspection before entering damaged buildings. Assume mould after several days closed. People with asthma, lung disease or weakened immunity must stay out of mouldy homes. Before entering for ventilation, put on gloves, goggles and an N {mask} respirator or better.",
+        "ru": "Возвращайтесь только с разрешения властей. В повреждённое здание не входите до проверки. Если дом стоял закрытым несколько дней, считайте, что есть плесень. При астме, болезнях лёгких или ослабленном иммунитете туда не входите. До входа для проветривания наденьте перчатки, защитные очки и респиратор эн {mask} или выше."
+      }
     },
     {
       "text": {
@@ -112,8 +149,8 @@
     },
     {
       "text": {
-        "en": "If you smell gas, do not touch switches and do not light a flame. Leave at once and use the card “Smell of gas”.",
-        "ru": "Если пахнет газом, не трогайте выключатели, не зажигайте огонь, сразу выйдите и действуйте по карточке «Пахнет газом»."
+        "en": "Suspect a gas leak? Do not use switches or flames. Leave immediately, call emergency services from outside and stay out until cleared. See the card “Smell of gas”.",
+        "ru": "Подозреваете утечку газа? Не трогайте выключатели, не зажигайте огонь. Сразу выйдите, снаружи вызовите экстренную службу и не возвращайтесь до разрешения. См. карточку «Пахнет газом»."
       },
       "support": [
         {
@@ -123,7 +160,14 @@
         {
           "source": "cdccleansafe",
           "passage": "Be careful when entering damaged buildings."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "When you first reenter your flooded home"
         }
+      ],
+      "links": [
+        "gas-smell"
       ]
     },
     {
@@ -135,6 +179,14 @@
         {
           "source": "floodready",
           "passage": "After a Flood"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mould growth"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "People with asthma or weakened immune systems"
         }
       ]
     },
@@ -153,8 +205,8 @@
     },
     {
       "text": {
-        "en": "Turn off the electricity at the main switch, but only from a dry place. If you must stand in water to reach it, call an electrician. Do not touch wet appliances. Do not turn the power on before an electrician has checked the wiring.",
-        "ru": "Отключите электричество на щитке, но только с сухого места. Если до щитка можно дойти только по воде, вызовите электрика. Не трогайте мокрые приборы. Не включайте электричество, пока электрик не проверит проводку."
+        "en": "Switch off power only from a dry place. If you have to cross water, call an electrician. Do not touch wet equipment. Restore gas, electricity and water only after the utility or a qualified technician confirms safety.",
+        "ru": "Отключайте электричество только с сухого места. Если до щитка идти по воде, вызовите электрика. Не трогайте мокрые приборы. Включайте газ, электричество и воду только после подтверждения безопасности коммунальной службой или специалистом."
       },
       "support": [
         {
@@ -164,13 +216,17 @@
         {
           "source": "cdcreenter",
           "passage": "Warning!"
+        },
+        {
+          "source": "afterwater",
+          "passage": "Gas, electricity and water"
         }
       ]
     },
     {
       "text": {
-        "en": "For the cleaning, wear rubber boots, rubber gloves and goggles, and a respirator if there is mould.",
-        "ru": "Для уборки наденьте резиновые сапоги, резиновые перчатки и защитные очки, а если есть плесень, то и респиратор."
+        "en": "Use fuel-powered equipment outdoors only, never in a carport or on a porch. Keep it at least {distance} feet from windows, doors and vents. Wear rubber boots, gloves and goggles. For mould use an N{mask} respirator or better. Cover cuts with waterproof dressings. Immediately wash exposed skin and wounds with soap and clean water.",
+        "ru": "Топливное оборудование используйте под открытым небом, не на веранде и не под навесом. От окон, дверей и вентиляции отступите не менее {distance} футов. Наденьте резиновые сапоги, перчатки и защитные очки. При плесени нужен респиратор N{mask} или выше. Закройте порезы водостойкими повязками. После контакта сразу промойте кожу и раны чистой водой с мылом."
       },
       "support": [
         {
@@ -184,8 +240,24 @@
         {
           "source": "cdcfloodwater",
           "passage": "If you come in contact with floodwater:"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "When you first reenter your flooded home"
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "Avoid exposure to floodwater with an open wound"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Wear protective gear"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Use fuel-powered equipment outdoors only, never in a carport or on a porch. Keep it at least {distance} feet from windows, doors and vents. Wear rubber boots, gloves and goggles. For mould use an N {mask} respirator or better. Cover cuts with waterproof dressings. Immediately wash exposed skin and wounds with soap and clean water.",
+        "ru": "Топливное оборудование используйте под открытым небом, не на веранде и не под навесом. От окон, дверей и вентиляции отступите не менее {distance} футов. Наденьте резиновые сапоги, перчатки и защитные очки. При плесени нужен респиратор эн {mask} или выше. Закройте порезы водостойкими повязками. После контакта сразу промойте кожу и раны чистой водой с мылом."
+      }
     },
     {
       "text": {
@@ -233,8 +305,8 @@
     },
     {
       "text": {
-        "en": "For food, use the card “Food after a flood”. Run a generator only outdoors, away from windows and doors, as the card “Use a generator safely” shows.",
-        "ru": "Что делать с едой, сказано в карточке «Еда после наводнения». Генератор включайте только на улице, подальше от окон и дверей, и действуйте по карточке «Как безопасно пользоваться генератором»."
+        "en": "Follow the card “Food after a flood”. Use a generator only outdoors, at least {distance} feet from doors, windows and vents. See the card “Use a generator safely”.",
+        "ru": "Об еде см. карточку «Еда после наводнения». Генератор включайте только под открытым небом не ближе {distance} футов от окон, дверей и вентиляции. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
@@ -244,13 +316,21 @@
         {
           "source": "floodready",
           "passage": "After a Flood"
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Generators, windows and doors"
         }
+      ],
+      "links": [
+        "food-after-flood",
+        "generator-safety"
       ]
     },
     {
       "text": {
-        "en": "Wash your hands with soap after the work. If you have a puncture wound or a dirty wound, or a wound becomes red or swollen, or fluid comes out of it, get medical help at once.",
-        "ru": "После работы вымойте руки с мылом. Если рана колотая или грязная, покраснела, опухла или из неё выделяется жидкость, сразу обратитесь к врачу."
+        "en": "Wash hands with soap after cleanup. Seek medical care promptly for bites, punctures, dirt or embedded objects in a wound, increasing pain, redness, swelling, discharge or fever.",
+        "ru": "После уборки вымойте руки с мылом. Срочно обратитесь за медицинской помощью при укусе, колотой ране, грязи или инородном теле в ране, усилении боли, покраснении, отёке, выделениях или жаре."
       },
       "support": [
         {

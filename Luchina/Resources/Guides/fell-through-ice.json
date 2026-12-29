@@ -135,9 +135,8 @@
           "passage": "Alerting the ambulance service, shout for help if no phone or signal"
         }
       ],
-      "links": [
+      "shortcuts": [
         {
-          "guide": "fell-through-ice",
           "step": 6,
           "label": {
             "en": "I fell through the ice",
@@ -145,7 +144,6 @@
           }
         },
         {
-          "guide": "fell-through-ice",
           "step": 10,
           "label": {
             "en": "Already out of the water",
@@ -229,17 +227,16 @@
           "passage": "Don’t Go, confirm the emergency service is on the way"
         }
       ],
-      "links": [
+      "next": 10,
+      "shortcuts": [
         {
-          "guide": "fell-through-ice",
           "step": 10,
           "label": {
             "en": "Already out of the water",
             "ru": "Человек уже на берегу"
           }
         }
-      ],
-      "next": 10
+      ]
     },
     {
       "text": {
@@ -272,9 +269,8 @@
           "passage": "If you fall through the ice"
         }
       ],
-      "links": [
+      "shortcuts": [
         {
-          "guide": "fell-through-ice",
           "step": 9,
           "label": {
             "en": "I cannot get out",
@@ -363,7 +359,7 @@
           "passage": "Drowning, reassess after retrieval and give initial breaths on land if unresponsive and not breathing"
         }
       ],
-      "links": [
+      "entries": [
         {
           "guide": "cpr-adult",
           "step": 4,
@@ -408,14 +404,8 @@
         }
       ],
       "links": [
-        {
-          "guide": "recovery-position",
-          "step": 1
-        },
-        {
-          "guide": "hypothermia",
-          "step": 1
-        }
+        "recovery-position",
+        "hypothermia"
       ]
     }
   ]

@@ -72,6 +72,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case crashDressing, crashCover
     case fieldStop, fieldVoice, fieldSurvey, fieldRetreat, fieldHelp
     case fieldVerge, fieldBoundaries
+    case waterCircuits, separateWater, washStation, linedBucket, cleanBoundary
     case shelterLayers, shelterDoor, shelterRock, tarpRunoff, snowTrench
     case shelterMarker, shelterWatch
     case secondSlab, snowSearchTeam, shovelRamp, breathingAccess, snowInsulation
@@ -393,6 +394,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp, .fieldVerge,
             .fieldBoundaries,
         ]),
+        ("Water and sanitation", [.waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary]),
     ]
 
     func isDiscreetStudy(in library: GuideLibrary) -> Bool {
@@ -620,6 +622,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .beaconSky: "No danger to life"
         case .compareReception: "Neither phone has service"
         case .orientMap: "Opposite declination"
+        case .stonePath: "On the valley floor"
         case .noseTransport: "Ambulance"
         case .noseInterval: "Later stop"
         case .noseReview: "Anticoagulant use"
@@ -739,8 +742,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     #if DEBUG
     // Review only. A package has no bundled digest. Recheck the snapshot and the live guide.
     static func outdoorReviewScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
-        guard !guide.discreet, guide.steps.indices.contains(step), let content = guide.bundledContent,
-              let document = library.guides.first(where: { $0.id == guide.id }),
+        guard !guide.discreet, guide.steps.indices.contains(step), !guide.steps[step].isRegional,
+              let content = guide.bundledContent, let document = library.guides.first(where: { $0.id == guide.id }),
               document.discreet != true, document.version == guide.version, document.bundledContent == content else { return nil }
         return allCases.first { scene in
             guard let source = studySources[scene.id], source.step == step + 1, source.matches(document) else { return false }
@@ -752,7 +755,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
-        guard let current = library.guides.first(where: { $0.id == guide.id }),
+        guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,
+              let current = library.guides.first(where: { $0.id == guide.id }),
               guide.version == current.version, guide.bundledContent == current.bundledContent else { return nil }
         let steps = scenes(for: current)
         return steps.indices.contains(step) ? steps[step] : nil
@@ -995,6 +999,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: "person.wave.2"
         case .fieldVerge: "car.side"
         case .fieldBoundaries: "building.2"
+        case .waterCircuits: "radiator"
+        case .separateWater: "waterbottle"
+        case .washStation: "spigot"
+        case .linedBucket: "toilet"
+        case .cleanBoundary: "rectangle.split.2x1"
         case .shelterLayers: "wind"
         case .shelterDoor: "tent"
         case .shelterRock: "mountain.2"
@@ -1453,6 +1462,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("Calling out from a stop", table: "Visualizations")
         case .fieldVerge: app.text("Road and shoulder", table: "Visualizations")
         case .fieldBoundaries: app.text("Beyond the boundary", table: "Visualizations")
+        case .waterCircuits: app.text("Two water circuits", table: "Visualizations")
+        case .separateWater: app.text("Separate containers", table: "Visualizations")
+        case .washStation: app.text("Handwashing station", table: "Visualizations")
+        case .linedBucket: app.text("Temporary toilet", table: "Visualizations")
+        case .cleanBoundary: app.text("Clean and dirty areas", table: "Visualizations")
         case .shelterLayers: app.text("Wind and layers", table: "Visualizations")
         case .shelterDoor: app.text("Open entrance", table: "Visualizations")
         case .shelterRock: app.text("Tracks at the rock", table: "Visualizations")
@@ -1762,7 +1776,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shelteredHead: app.text("As the slab shakes, the forearms cover the head and neck. The hips stay in place.", table: "Visualizations")
         case .soleShuffle: app.text("Near a fallen line, both soles stay on the ground as the feet slide away.", table: "Visualizations")
         case .sillJump: app.text("Only for an unavoidable exit. Both feet leave the car before they touch the ground.", table: "Visualizations")
-        case .landingShuffle: app.text("The feet slide together away from the car without leaving the ground.", table: "Visualizations")
+        case .landingShuffle: app.text("Both soles stay on the ground. One foot slides until its heel is level with the toe of the other.", table: "Visualizations")
         case .restAfterFall: app.text("The focus moves along the body. The person stays on the floor.", table: "Visualizations")
         case .rollToSupport: app.text("Only if uninjured and able to rise. The person rolls onto one side and moves on hands and knees to a fixed support.", table: "Visualizations")
         case .riseToSeat: app.text("Only if uninjured and able to rise. One foot takes the load, then the seat supports the pelvis.", table: "Visualizations")
@@ -1929,6 +1943,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("The call goes out. The observer stays clear of the uncertain area.", table: "Visualizations")
         case .fieldVerge: app.text("The car stops before a warning sign. It stays off the shoulder.", table: "Visualizations")
         case .fieldBoundaries: app.text("The building, vehicle, object and pit stay beyond the line.", table: "Visualizations")
+        case .waterCircuits: app.text("Follow one pipe to the tap and the other to the radiator.", table: "Visualizations")
+        case .separateWater: app.text("The crossed cup marks water that is not for drinking.", table: "Visualizations")
+        case .washStation: app.text("The bucket catches used water below the tap.", table: "Visualizations")
+        case .linedBucket: app.text("Two bags fit inside the bucket under the seat.", table: "Visualizations")
+        case .cleanBoundary: app.text("The barrier separates used boots from clean clothes.", table: "Visualizations")
         case .shelterLayers: app.text("Compare the lee of a rock with extra layers at the same spot.", table: "Visualizations")
         case .shelterDoor: app.text("The entrance opens. The unlit stove and grill stay outside.", table: "Visualizations")
         case .shelterRock: app.text("Tracks lead to the cave. In a storm no natural shelter is safe.", table: "Visualizations")
@@ -1953,7 +1972,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .thunderShelter: app.text("The route leads past the exposed tent into a building or a car.", table: "Visualizations")
         case .thunderRidge: app.text("The route continues past the lower trees, still exposed.", table: "Visualizations")
         case .thunderSeparation: app.text("The group spreads out away from the shore and the fence.", table: "Visualizations")
-        case .thunderBoat: app.text("The anchor drops. In the open boat the person crouches low.", table: "Visualizations")
+        case .thunderBoat: app.text("In the small open boat the person drops anchor and crouches low.", table: "Visualizations")
         case .thunderRoom: app.text("The person moves away from the window, wires and plumbing.", table: "Visualizations")
         case .urgentDrop: app.text("The bracket shows the drop in altitude, not the distance walked.", table: "Visualizations")
         case .highArrival: app.text("The clock starts on arrival at altitude.", table: "Visualizations")
@@ -2030,7 +2049,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .feetDownstream: app.text("The person floats face up with feet near the surface. Arrows show the flow.", table: "Visualizations")
         case .bankObserver: app.text("One person calls. The other keeps the swimmer in sight. Both stay on the bank.", table: "Visualizations")
         case .checkApproach: app.text("Falling rocks block the way to the injured hiker. The group stops.", table: "Visualizations")
-        case .stonePath: app.text("The hiker moves clear of the falling and bouncing rocks.", table: "Visualizations")
+        case .stonePath: app.text("Near the cliff the hiker waits behind a boulder. Farther out in the valley the hiker moves away immediately.", table: "Visualizations")
         case .snowRegroup: app.text("The leader stops. The group gathers as visibility drops.", table: "Visualizations")
         case .smokeExit: app.text("The group leaves the camp behind and moves away from smoke and flames.", table: "Visualizations")
         case .dryTerrace: app.text("The tent stands above the stream, away from the dead tree.", table: "Visualizations")
@@ -2056,8 +2075,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .tickHistory: app.text("A rash may appear weeks after a bite. Tell the doctor about the walk even if no bite was seen.", table: "Visualizations")
         case .tickInspection: app.text("The garment moves aside. The child and pet have separate inspection areas.", table: "Visualizations")
         case .tickCuff: app.text("The trouser hem fits inside the sock. Compare the same dark speck on two fabrics.", table: "Visualizations")
-        case .searchPriority: app.text("Water, vehicles and appliances are shown first. In a shop the call follows the staff alert immediately.", table: "Visualizations")
-        case .searchNoWait: app.text("If the child is not found immediately, the call is available from the start. The model cannot dial.", table: "Visualizations")
+        case .searchPriority: app.text("Check pools first. Check cars and trunks immediately too. Look inside large appliances. In a shop, make sure security knows and someone has called the police.", table: "Visualizations")
+        case .searchNoWait: app.text("Call the police now. Ask another adult to search while you call. The model cannot dial.", table: "Visualizations")
         case .searchTimes: app.text("The first pin marks the last sighting. The other marks when the absence was noticed.", table: "Visualizations")
         case .searchAlert: app.text("The need for medicine and an attraction to water are separate details to report immediately.", table: "Visualizations")
         case .searchThreshold: app.text("The visitor stops at the entrance. Belongings stay in place and device screens stay dark.", table: "Visualizations")
@@ -2391,6 +2410,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: drawing.fieldHelp(t)
         case .fieldVerge: drawing.fieldVerge(t, alternate: alternate)
         case .fieldBoundaries: drawing.fieldBoundaries(t)
+        case .waterCircuits: drawing.waterCircuits(t)
+        case .separateWater: drawing.separateWater(t)
+        case .washStation: drawing.washStation(t)
+        case .linedBucket: drawing.linedBucket(t)
+        case .cleanBoundary: drawing.cleanBoundary(t)
         case .shelterLayers: drawing.shelterLayers(t, alternate: alternate)
         case .shelterDoor: drawing.shelterDoor(t)
         case .shelterRock: drawing.shelterRock(t, alternate: alternate)
@@ -2492,7 +2516,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .feetDownstream: drawing.feetDownstream(t)
         case .bankObserver: drawing.bankObserver(t)
         case .checkApproach: drawing.checkApproach(t)
-        case .stonePath: drawing.stonePath(t)
+        case .stonePath: drawing.stonePath(t, alternate: alternate)
         case .snowRegroup: drawing.snowRegroup(t)
         case .smokeExit: drawing.smokeExit(t)
         case .dryTerrace: drawing.dryTerrace(t)

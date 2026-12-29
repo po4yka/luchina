@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "drop.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
     "beready_water": {
       "title": "Water supply interruptions or outages",
@@ -14,7 +14,7 @@
       "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
       "region": "GB",
       "published": "2026-10-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cdcstore": {
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
       "region": "US",
       "published": "2025-06-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "waterready": {
@@ -33,6 +33,24 @@
       "region": "US",
       "published": "2021-02-22",
       "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcstorage": {
+      "title": "Safe Water Storage",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+      "region": "US",
+      "published": "2024-04-22",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -54,6 +72,12 @@
       "unit": "month",
       "source": "cdcstore",
       "quote": "replace the water every 6 months"
+    },
+    "weeks": {
+      "amount": 2,
+      "unit": "week",
+      "source": "cdcstore",
+      "quote": "Try to store a 2-week supply if possible"
     }
   },
   "title": {
@@ -71,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Store at least {litres} litres of drinking water for each person for each day. Start with a supply for {days} days. If you have space, store more.",
-        "ru": "Запасите не меньше {litres} литров питьевой воды на человека в день. Начните с запаса на {days} дня. Если есть место, запасите больше."
+        "en": "Store at least {litres} litres of drinking water per person per day. Start with {days} days. If you can, build up a {weeks}-week supply.",
+        "ru": "Запасите не меньше {litres} литров питьевой воды на человека в сутки. Начните с запаса на {days} дня. Если можете, доведите запас до {weeks} недель."
       },
       "support": [
         {
@@ -87,13 +111,17 @@
     },
     {
       "text": {
-        "en": "Add more water for cooking and washing, and for pets.",
-        "ru": "Добавьте воду на готовку и мытьё, а также для животных."
+        "en": "Allow extra water for cooking, washing and pets. Keep water for flushing separate from drinking water. Label the containers so nobody drinks the wrong water.",
+        "ru": "Добавьте воду для готовки, мытья и животных. Воду для смыва храните отдельно от питьевой. Подпишите ёмкости, чтобы не перепутать воду."
       },
       "support": [
         {
           "source": "cdcstore",
           "passage": "How much emergency water to store"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Storing the water"
         },
         {
           "source": "beready_water",
@@ -103,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Store more for a child, a pregnant or breastfeeding woman or a person who is ill, and for hot weather. Baby formula and some medical devices also need water.",
-        "ru": "Запасите больше, если в семье есть ребёнок, беременная, кормящая мать или больной, а также на случай жары. Вода нужна и для детской смеси, и для некоторых медицинских приборов."
+        "en": "Store extra water for children, pregnancy, breastfeeding, illness and hot weather. Plan for baby formula. If a medical device needs water, plan for an outage with your care team.",
+        "ru": "Сделайте больший запас для детей, беременных, кормящих, заболевших и на случай жары. Учтите детскую смесь. Если медицинский прибор требует воды, заранее обсудите с врачом, что делать при отключении."
       },
       "support": [
         {
@@ -139,24 +167,27 @@
     },
     {
       "text": {
-        "en": "To store tap water, first prepare the container as the card “Clean a water container” shows.",
-        "ru": "Если запасаете воду из-под крана, сначала подготовьте ёмкость по карточке «Как подготовить ёмкость для воды»."
+        "en": "Store tap water only if it is safe to drink. Prepare the container first as in the card “Clean a water container”. Cleaning the container cannot make unsafe water drinkable.",
+        "ru": "Запасайте воду из крана, только если её безопасно пить. Сначала подготовьте ёмкость по карточке «Как подготовить ёмкость для воды». Обработка тары не очищает саму воду."
       },
       "support": [
         {
-          "source": "cdcstore",
-          "passage": "Choosing a container"
+          "source": "cdcstorage",
+          "passage": "Cleaning and sanitizing a water storage container before use"
         },
         {
-          "source": "cdcstore",
-          "passage": "Cleaning the container before use"
+          "source": "cdcstorage",
+          "passage": "Making water safe"
         }
+      ],
+      "links": [
+        "water-containers"
       ]
     },
     {
       "text": {
-        "en": "Write “drinking water” and the date on each container. Every {months} months, replace the tap water that you stored.",
-        "ru": "Напишите на каждой ёмкости «питьевая вода» и дату. Меняйте воду, набранную из-под крана, каждые {months} месяцев."
+        "en": "Label only drinking water containers “drinking water” and add the date. Replace water you bottled yourself every {months} months.",
+        "ru": "Только ёмкости с питьевой водой пометьте «питьевая вода» и поставьте дату. Воду, которую набрали сами, заменяйте каждые {months} месяцев."
       },
       "support": [
         {
@@ -183,6 +214,9 @@
           "source": "waterready",
           "passage": "Water Storage"
         }
+      ],
+      "links": [
+        "water-temperature"
       ]
     },
     {
@@ -194,6 +228,22 @@
         {
           "source": "waterready",
           "passage": "Water Tips"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard water if it smells unusual, the container is damaged or floodwater touched it. Replace it with safe water.",
+        "ru": "Если у воды в бутылке необычный запах, тара повреждена или её касалась паводковая вода, вылейте воду. Пополните запас безопасной водой."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        },
+        {
+          "source": "cdcstorage",
+          "passage": "Choosing a safe water storage container"
         }
       ]
     }

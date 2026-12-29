@@ -32,7 +32,7 @@
       "url": "https://www.weather.gov/safety/tsunami-after",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "nwstsub": {
@@ -41,27 +41,52 @@
       "url": "https://www.weather.gov/safety/tsunami-before",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "marine": {
+    "nwstsnow": {
+      "title": "During a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "boats": {
       "title": "Tsunami Safety and Preparedness for Mariners",
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/wrn/261205-tsunami-safety-preparedness",
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "US public domain"
+      "license": "Facts only. Text in our own words."
+    },
+    "fematsu": {
+      "title": "Be Prepared for a Tsunami",
+      "publisher": "US FEMA",
+      "region": "US",
+      "url": "https://www.ready.gov/sites/default/files/2024-08/ready-gov_tsunami_info-sheet.pdf#page=2",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "offshore": {
+      "amount": 180,
+      "unit": "foot",
+      "source": "boats",
+      "quote": "30 fathoms (180 feet)"
+    }
+  },
   "title": {
     "en": "Tsunami",
     "ru": "Цунами"
   },
   "scope": {
-    "en": "For people in a coastal hazard zone, on a beach or on a boat. If you are already outside the hazard zone, stay there unless officials direct you elsewhere.",
-    "ru": "Для тех, кто в опасной прибрежной зоне, на пляже или на судне. Если вы уже вне опасной зоны, оставайтесь там, пока власти не дадут других указаний."
+    "en": "On the coast, in a tsunami zone or on a boat.",
+    "ru": "На побережье, в зоне цунами или на судне."
   },
   "terms": {
     "en": "tsunami wave sea coast ocean earthquake evacuation high ground",
@@ -70,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Already offshore? Stay at sea and follow marine warnings. On shore, drop, cover your head and neck and hold on during shaking. In the hazard zone, move to safety outside it as soon as you can after strong or long shaking, any quake near water, a warning, a sea roar or a sudden rise or fall of water. Go uphill or inland. Do not wait for another signal.",
-        "ru": "В открытом море оставайтесь в море и следуйте морским предупреждениям. На берегу при толчках пригнитесь, прикройте голову и шею, держитесь за опору. При сильной или долгой тряске, любых толчках у воды, предупреждении, гуле моря или резком подъёме либо спаде воды при первой безопасной возможности уходите из опасной зоны на высоту или вглубь суши. Не ждите других сигналов."
+        "en": "Already offshore? Stay at sea and follow marine warnings. On land during shaking, drop, cover your head and neck and hold on. When safe, go uphill or inland beyond the hazard zone immediately after any shaking at the waterfront. On low coasts and in tsunami zones, leave after strong or long shaking, an ocean roar, a sudden sea level change or a tsunami warning.",
+        "ru": "В открытом море оставайтесь в море и следуйте морским предупреждениям. На суше при толчках пригнитесь, прикройте голову и шею, держитесь за опору. У воды после любых толчков при первой безопасной возможности уходите на высоту или вглубь суши за пределы опасной зоны. С низкого побережья и из зоны цунами сразу уходите при сильной или долгой тряске, гуле моря, резком изменении уровня воды или предупреждении о цунами, как только это безопасно."
       },
       "support": [
         {
@@ -87,19 +112,56 @@
           "passage": "As soon as you can move safely"
         },
         {
-          "source": "nwstsu",
-          "passage": "On the beach or near the water after any earthquake"
+          "source": "nwstsnow",
+          "passage": "Respond to a tsunami warning"
         },
         {
-          "source": "marine",
+          "source": "boats",
           "passage": "Already offshore during an advisory or warning, remain at sea"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Still shaking",
+            "ru": "Ещё трясёт"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Evacuation route or already safe",
+            "ru": "Маршрут или уже вне зоны"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "In the water",
+            "ru": "В воде"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "On a boat",
+            "ru": "На судне"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Return",
+            "ru": "Возвращение"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "On land during each tremor, drop to hands and knees, cover your head and neck and hold on. After shaking stops, evacuate the coastal hazard zone as soon as safe if shaking was strong or long, there is a warning or you notice other tsunami signs. On a beach or near water, leave for high ground or inland after any earthquake.",
-        "ru": "На суше при каждом толчке опускайтесь на четвереньки, прикрывайте голову и шею и держитесь за опору. Когда тряска прекратится, при первой безопасной возможности покиньте опасную прибрежную зону, если толчки были сильными или долгими, поступило предупреждение или есть другие признаки цунами. С пляжа или от воды уходите на высоту или вглубь суши после любого землетрясения."
+        "en": "Drop to hands and knees if able. Cover your head and neck and hold on. Repeat during aftershocks. When safe to move, go uphill or inland after any shaking at the waterfront or natural warning signs on low coasts or in tsunami zones. Do not wait for an order.",
+        "ru": "Если можете, опуститесь на четвереньки. Прикройте голову и шею и держитесь. При новых толчках защититесь снова. Как только безопасно двигаться, уходите выше или вглубь суши от воды после любых толчков, с низкого берега или из зоны цунами при природных признаках угрозы. Не ждите приказа."
       },
       "support": [
         {
@@ -113,34 +175,26 @@
         {
           "source": "nwstsu",
           "passage": "If you are on the beach or near the water and feel an earthquake—no matter how big or how long it lasts—move quickly off the beach to high ground or inland"
+        },
+        {
+          "source": "nwstsu",
+          "passage": "Natural warnings"
         }
       ]
     },
     {
       "text": {
-        "en": "Follow officials and evacuation signs to safety outside the hazard zone. If you cannot reach the planned safe place, go as high or as far inland as possible. Walk if you can. Roads may be damaged or blocked. Use a vertical evacuation site only as directed by local authorities. Stay out of damaged buildings.",
-        "ru": "Следуйте указаниям властей и знакам эвакуации к безопасному месту за пределами опасной зоны. Если до намеченного места не добраться, поднимайтесь как можно выше или уходите как можно дальше вглубь суши. По возможности идите пешком. Дороги могут быть повреждены или заблокированы. Используйте место для вертикальной эвакуации только по указаниям местных властей. Не входите в повреждённые здания."
+        "en": "Follow officials and evacuation signs to safety outside the hazard zone. Walk if possible. If you cannot reach your safe place, go as high or as far inland as you can. If time is short, use a designated vertical evacuation site where available. Stay put only if already safe outside the zone, away from the waterfront and low coast, unless officials direct otherwise.",
+        "ru": "Следуйте указаниям властей и знакам эвакуации к безопасному месту за пределами опасной зоны. По возможности идите пешком. Если до намеченного места не добраться, поднимайтесь как можно выше или уходите как можно дальше вглубь суши. Если времени мало, используйте обозначенное укрытие для вертикальной эвакуации, если оно доступно. Оставайтесь на месте только в безопасности за пределами зоны, вдали от воды и низкого побережья, если власти не распорядятся иначе."
       },
       "support": [
         {
-          "source": "nwstsu",
-          "passage": "Respond to a Tsunami Warning"
-        },
-        {
           "source": "nwstsub",
-          "passage": "You should plan to be able to reach your safe place on foot"
+          "passage": "Plan for evacuation"
         },
         {
-          "source": "nwstsub",
-          "passage": "tall buildings may be able to provide protection"
-        },
-        {
-          "source": "nwstsu",
-          "passage": "If you are on the beach or near the water and feel an earthquake"
-        },
-        {
-          "source": "nwstsu",
-          "passage": "For your safety and others, always follow instructions from local officials"
+          "source": "nwstsnow",
+          "passage": "Respond to a tsunami warning"
         },
         {
           "source": "nwstsu",
@@ -150,8 +204,8 @@
     },
     {
       "text": {
-        "en": "If there is earthquake damage, stay away from buildings, bridges and piers. Heavy objects can fall in an aftershock. Avoid fallen power lines. Stay away from rivers and canals.",
-        "ru": "Если видны разрушения от землетрясения, держитесь подальше от зданий, мостов и причалов. При повторном толчке могут упасть тяжёлые предметы. Не подходите к упавшим проводам, рекам и каналам."
+        "en": "Even for a tsunami advisory, leave the water, beaches and waterways. Avoid fallen wires and damaged bridges, piers and buildings. If you cannot get uphill or inland in time, use a designated vertical refuge. Only as a last resort, go up in a strong, tall, undamaged building.",
+        "ru": "Даже если объявлена лишь угроза опасных течений из-за цунами (Tsunami Advisory), выйдите из воды и уйдите от пляжей и водотоков. Избегайте оборванных проводов, повреждённых мостов, причалов и зданий. Если не успеваете уйти выше или вглубь суши, используйте обозначенное укрытие для вертикальной эвакуации. Только в крайнем случае поднимитесь на верхние этажи прочного высокого здания без повреждений."
       },
       "support": [
         {
@@ -165,6 +219,14 @@
         {
           "source": "nwstsu",
           "passage": "Stay out of the water and away from beaches and waterways"
+        },
+        {
+          "source": "nwstsu",
+          "passage": "Observe other tsunami alerts"
+        },
+        {
+          "source": "nwstsub",
+          "passage": "Vertical evacuation"
         }
       ]
     },
@@ -177,24 +239,38 @@
         {
           "source": "readytsu",
           "passage": "Survive DURING"
+        },
+        {
+          "source": "fematsu",
+          "passage": "When a tsunami threatens"
         }
       ]
     },
     {
       "text": {
-        "en": "At a dock, in a harbour or close to shore, do not try to save the boat by taking it out to sea. If you can land safely, leave the boat and go to high ground. If already offshore, stay at sea and move to the safe depth for that area. Follow local marine warnings. Do not return to port until officials say it is safe.",
-        "ru": "У причала, в гавани или близко к берегу не пытайтесь спасти судно, уводя его в море. Если можете безопасно высадиться, оставьте судно и уходите на возвышенность. Если уже в открытом море, оставайтесь в море и перейдите на безопасную для этого района глубину. Следуйте местным морским предупреждениям. Не заходите в порт без разрешения служб."
+        "en": "At the dock or near shore, get ashore and go to high ground if safe. Do not take a boat out from harbour. Already offshore, stay at sea and follow maritime authorities to safe deep water. Do not enter port until cleared.",
+        "ru": "У причала или рядом с берегом, если безопасно, сойдите на берег и поднимитесь на возвышенность. Не выводите судно из гавани. В открытом море оставайтесь в море и следуйте указаниям морских служб о безопасной глубине. Не заходите в порт без разрешения."
       },
       "support": [
         {
-          "source": "marine",
-          "passage": "On land, tied up at dock or nearshore versus already offshore"
-        },
-        {
-          "source": "nwstsu",
-          "passage": "Respond to a Tsunami Warning"
+          "source": "boats",
+          "passage": "At dock, nearshore and offshore"
         }
-      ]
+      ],
+      "regional": {
+        "US": {
+          "text": {
+            "en": "Near shore, get ashore and go uphill if safe. Do not leave port by boat. Already offshore, stay at sea and move to safe deep water as directed. US minimum safe depth is {offshore} feet. Local requirements may be deeper. Wait for clearance to return.",
+            "ru": "У берега по возможности сойдите на сушу и поднимитесь выше. Не выходите из порта на лодке. Если вы уже в открытом море, оставайтесь там и идите на безопасную глубину по указанию служб. В США минимум — {offshore} футов. Местные требования могут быть строже. Ждите разрешения на возвращение."
+          },
+          "support": [
+            {
+              "source": "boats",
+              "passage": "Safe depths in the United States"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {

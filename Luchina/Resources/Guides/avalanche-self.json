@@ -2,7 +2,7 @@
   "format": 1,
   "id": "avalanche-self",
   "version": 1,
-  "urgency": "immediate",
+  "urgency": "plan",
   "medical": true,
   "symbol": "mountain.2.fill",
   "license": "GPL-3.0-or-later",
@@ -74,22 +74,22 @@
   },
   "values": {},
   "title": {
-    "en": "Caught in an avalanche",
-    "ru": "Я попал в лавину"
+    "en": "Avalanche self-rescue drill",
+    "ru": "Самоспасение в лавине — тренировка"
   },
   "scope": {
-    "en": "Read and practise before a trip in avalanche terrain. If you see another person buried, use the card “Avalanche”.",
-    "ru": "Изучите заранее перед выходом в лавиноопасный район. Если на ваших глазах засыпало другого человека, откройте карточку «Лавина»."
+    "en": "Practise in a safe place before the trip. For an actual slide, use the card “Caught in an avalanche”. For a missing companion use “Avalanche rescue and preparation”.",
+    "ru": "Потренируйтесь в безопасном месте до выхода на маршрут. При сходе лавины откройте карточку «Меня захватила лавина». Если пропал спутник, откройте «Лавина — поиск человека и подготовка»."
   },
   "terms": {
-    "en": "avalanche caught sliding snow buried me trapped skier snowboard airbag air pocket",
-    "ru": "меня несёт лавиной попал под лавину засыпало снегом лыжник сноуборд лавинный рюкзак воздушный карман"
+    "en": "practise before ski trip avalanche self rescue training airbag air pocket",
+    "ru": "тренировка самоспасения перед походом лавинный рюкзак воздушный карман подготовка"
   },
   "steps": [
     {
       "text": {
-        "en": "Shout “Avalanche!” If you have an avalanche airbag, pull its handle immediately while you still can. Try to escape to the side of the moving snow at once.",
-        "ru": "Крикните «Лавина!» Если на вас лавинный рюкзак с подушкой, сразу потяните за рукоятку, пока ещё можете. Постарайтесь немедленно уйти к краю движущегося снега."
+        "en": "Point out the airbag handle and a possible side exit. Rehearse the response aloud. Shout “Avalanche!” If you have an avalanche airbag, pull its handle immediately while you still can. Try to escape to the side of the moving snow at once.",
+        "ru": "Покажите, где рукоятка подушки и в какую сторону можно уйти. Проговорите действия при сходе лавины. Крикните «Лавина!» Если на вас лавинный рюкзак с подушкой, сразу потяните за рукоятку, пока ещё можете. Постарайтесь немедленно уйти к краю движущегося снега."
       },
       "support": [
         {
@@ -102,10 +102,8 @@
         }
       ],
       "links": [
-        {
-          "guide": "avalanche",
-          "step": 1
-        }
+        "avalanche-caught",
+        "avalanche"
       ]
     },
     {
@@ -166,8 +164,8 @@
     },
     {
       "text": {
-        "en": "Once free, check for further avalanche danger and account for everyone. If someone may be buried, start the rescue in the card “Avalanche” as soon as it is safe, even if you did not see where they disappeared. If everyone is accounted for, call the emergency number if you cannot get out safely, including because of a moderate or severe injury.",
-        "ru": "Выбравшись, оцените угрозу повторной лавины и проверьте, все ли на месте. Если кого-то могло засыпать, как только станет безопасно, начинайте спасение по карточке «Лавина», даже если не видели, где человек скрылся под снегом. Если все на месте, вызывайте экстренную службу, когда безопасно выбраться невозможно, в том числе из-за травмы средней тяжести или тяжёлой травмы."
+        "en": "Once free, check for further avalanche danger and account for everyone. If someone may be buried, start the rescue in the card “Avalanche rescue and preparation” as soon as it is safe, even if you did not see where they disappeared. If everyone is accounted for, call the emergency number if you cannot get out safely, including because of a moderate or severe injury.",
+        "ru": "Выбравшись, оцените угрозу повторной лавины и проверьте, все ли на месте. Если кого-то могло засыпать, как только станет безопасно, начинайте спасение по карточке «Лавина — поиск человека и подготовка», даже если не видели, где человек скрылся под снегом. Если все на месте, вызывайте экстренную службу, когда безопасно выбраться невозможно, в том числе из-за травмы средней тяжести или тяжёлой травмы."
       },
       "support": [
         {
@@ -188,10 +186,7 @@
         }
       ],
       "links": [
-        {
-          "guide": "avalanche",
-          "step": 1
-        }
+        "avalanche"
       ]
     }
   ]

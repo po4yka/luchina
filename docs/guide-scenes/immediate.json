@@ -79,21 +79,19 @@
   },
   "chemical-release": {
     "version": 1,
-    "content": "d982473606370767",
+    "content": "1b06eef1972e5fe4",
     "steps": [
-      ["terrain", "Wind arrows point from the figure toward the source. The fastest route to clean air leads away. A blocked escape reveals the nearest building.", "Rotate the map and compare the wind direction with the escape path. Block that path to locate shelter."],
-      ["decision", "The same house shows exits opening or occupants sheltering in place as the official radio instruction changes.", "Switch official orders and check whether the same doorway leads out or closes behind the group."],
-      ["home", "An exit route avoids the indoor hazard. If no such route exists, the view moves to the farthest accessible closed room.", "Block the last clear exit and compare room positions with the hazard on the floor plan."],
-      ["equipment", "Car windows and vents close, cooling and heating stop, then the occupants enter the nearest building.", "Open the dashboard cutaway and inspect vent and fan positions before the occupants leave the car."],
-      ["home", "On the shelter branch, people and pets move inside before all doors and windows close and lock.", "Track the last pet through the doorway and check the lock sequence."],
-      ["home", "The cutaway shows fans, air conditioning, the cooker hood and warm air heating stopping. Vents and the chimney damper then close.", "Trace the warm air duct and hood separately. Pause at shutdown and inspect the damper and vents."],
-      ["home", "The group takes the phone, medicines and water to an interior room as high as possible with few or no windows. The door closes.", "Remove the outer walls to compare floor height and window count. Check the door after the group enters."],
-      ["home", "Only an official instruction reveals tape and sheeting or wet towels along door, window and vent gaps.", "Toggle the official sealing instruction and inspect which openings receive covers."],
-      ["decision", "With possible gas entry, the view shows shallow breaths through a cloth. Possibly exposed food and drink stay blocked.", "Select possible gas entry and compare the cloth position at the face with the blocked food path."],
-      ["supplies", "After chemical contact, clothes, watch, jewellery and other items in contact with the body go into a plastic bag. Overhead garments split clear of the face. The bag closes tightly.", "Orbit the mannequin to track wrist items and split fabric into the bag. Pause before sealing to check the face stayed clear."],
-      ["body", "Glasses and lenses come off. Soapy handwashing precedes eye rinsing and gentle washing and rinsing of face and hair. Glasses stay off until clean. Helpers wash hands and bare skin immediately.", "Rewind to the handwash before the eyes. Compare the helper view for exposed skin and check that unclean glasses remain off."],
-      ["body", "The listed symptoms or direct chemical contact open a path to medical help as soon as it is safe. Neither path requires an odour.", "Remove the odour and symptoms but keep direct contact. Check that the care route opens as soon as access is safe."],
-      ["home", "Indoor shelter stays closed even for a helper until an official clearance appears.", "Select the helper and check that a request from outside cannot open the route before clearance."]
+      ["terrain", "Local orders distinguish shelter from evacuation. A person indoors stays out of the cloud. For confirmed outdoor chlorine or ammonia, windows close and ventilation stops in shelter. When the guide calls for moving away, a quick path avoids spills with wind toward the source where possible.", "Switch the gas and shelter access. Windows close and ventilation stops before first aid. No one walks out into the cloud. Check the local alert and wind arrows."],
+      ["body", "The eyes, nose and throat show possible irritation sites. The guide calls for immediate emergency contact from safety for exposure or shortness of breath, even without visible signs.", "Hide all irritation marks. The call still applies after exposure. The sequence of marks does not predict symptom order or give a diagnosis."],
+      ["body", "The handwashing detail keeps removed glasses aside. The guide gives a longer rinse minimum when a chemical entered the eye and requires continued rinsing for strong chemicals.", "Check that the hand wash is a detail only. Where possible, start cleanup without interrupting eye rinsing. The animation sets no treatment duration."],
+      ["supplies", "Gloves and a cut garment illustrate safe removal. Fabric frozen to skin by chlorine thaws with lukewarm water before removal. The fallback for overhead removal protects the eyes, nose and mouth. Dry chemicals are brushed off skin before rinsing burns with water alone.", "Check the order for frozen fabric and dry chemicals. No soap reaches the burn and the text retains hospital care."],
+      ["supplies", "Prompt washing of unburned skin and hair keeps soapy water off burns and away from eyes, nose and mouth. For chlorine with responders available, leave contaminated items in place, report their location and move away. Otherwise protect the hands and seal the items in nested plastic bags.", "Compare both branches. No one handles the items barehanded or postpones washing to bag them."],
+      ["terrain", "Arrows blow from the upwind position toward the source. The path leads away at a quick walk and avoids contaminated surfaces, liquid and powder.", "Rotate the view to check the wind and path separately. No running, raised dust or cloth mask appears as a protective measure."],
+      ["decision", "Radio or phone alerts distinguish the designated evacuation route from the nearest recommended shelter. The exit view includes protective clothing and available medicines, kit and pets.", "Switch orders while the person is outside. A vehicle is never shown as a sealed shelter. No one goes back for items."],
+      ["home", "In the home shelter example, family and pets stay indoors. Doors and windows lock. Fans, ventilation, cooling and forced-air heating stop. The fireplace damper closes.", "Trace the airflow before and after shutdown. Check every opening and the damper separately."],
+      ["home", "The shelter kit, phone, charger and medicines go to an inner room with few or no windows. The door closes. Local directions determine the floor. If trapped, confirmed chlorine and ammonia have opposite height choices.", "Compare a safe higher location for chlorine with a safe lower one for ammonia. Hide the gas identity. No floor is inferred and no route crosses contamination."],
+      ["home", "The cutaway shows tape and plastic sheeting at the door, windows, vents, exhaust openings and window air conditioner. Without supplies, towels or clothes fill vents and the gap under the door.", "Inspect each seal from inside. Remove the supplies and check where the substitute materials go."],
+      ["communication", "The family contact plan stays accessible in shelter. Leaving requires an official instruction. Trips to school and return trips for family or pets require safety clearance.", "Switch between a family message, an order to leave and an all-clear. A message by itself never opens a route outside."]
     ]
   },
   "choking": {
@@ -494,14 +492,14 @@
   },
   "avalanche": {
     "version": 1,
-    "content": "d5c5d41769a0d8ba",
+    "content": "efa95bc0cff21ea0",
     "steps": [
-      ["terrain", "A witness follows the moving person and marks the last sighting. A second release area blocks the approach while another slide threatens. A safe approach starts at once.", "Hide the person behind the debris and check that the mark stays fixed. Clear the second hazard. No clock implies a safe burial interval."],
-      ["communication", "The search starts at once. A spare helper calls from at least the guide distance from the searchers with transceivers. A lone rescuer or a fully occupied team calls as soon as everyone is out.", "Compare all three cases. Measure the gap from the phone to the nearest searcher. Check that no call delays the search and that the last recovery triggers any outstanding call."],
-      ["equipment", "Rescuers switch to search and sweep below the last sighting. If it is unknown they cover the debris. A probe confirms depth.", "Compare one rescuer and a team. Check the search interval and edge distance in the guide. A drawing cannot teach the full search."],
-      ["terrain", "Digging starts downhill of the probe. The starting distance depends on burial depth.", "Compare shallow and deep burial in the text. Check the direction of snow removal. Never estimate the distance from the model."],
-      ["decision", "As soon as the face is accessible the helper clears the mouth and nose, then checks response and breathing. No response and no normal breathing lead to immediate CPR. Severe bleeding has a separate reference.", "Compare gasps with normal breathing. Check both age references and the bleeding card. The model cannot assess the person."],
-      ["supplies", "As soon as everyone is out, the team makes any outstanding emergency call. A free helper can call. Dry insulation covers the body, head and neck beside the hypothermia reference.", "Compare a completed call with a call still due. Inspect the head and neck under the outer cover. No temperature or recovery result appears."],
+      ["terrain", "A second release area and the debris below appear before the approach line. The line stays closed while a second slide threatens. The guide explains urgency.", "Remove the second hazard in the example. Check that action can start immediately and that the burial time never appears as a safe period."],
+      ["communication", "With one person the call or SOS precedes the search. With a group one person signals while others start. Loss of service leaves the search visible.", "Switch group size during the same opening frame. Remove reception and check that the search does not wait for a reply or another call attempt."],
+      ["equipment", "A flag marks the last sighting. The search starts on the surface below it. Every transceiver in the group changes from send to search and one moves downslope. A snow section shows how probe contact locates a point and its depth. A separate case uses only a probe.", "Distinguish the fixed flag, the search region and the contact below the surface. Hide the transceiver and check that no electronic fix appears."],
+      ["terrain", "A slope section places the digging site a little downhill of the buried marker. An opening advances toward it. Snow moves to either side first, then downslope.", "Rotate to a side view. Check that the space above the marker stays intact. With a second helper, inspect the change of places behind the digging edge."],
+      ["decision", "At first access to the person the snow is cleared from the mouth and nose, then the breathing check appears. Absent breathing opens a choice of adult or child and infant CPR references. Severe bleeding opens its own card.", "Compare an adult and an infant at the same point of access. The figure cannot determine breathing or start compressions automatically."],
+      ["supplies", "Dry insulation unfolds around the recovered figure, with separate coverage at the head and neck. The hypothermia guide remains visible.", "Lift the outer layer in the cutaway to find all three protected areas. The model gives no temperature or recovery result."],
       ["terrain", "A forecast precedes a slope profile. The steep band and the ground below it share a boundary. Separate overlays show fresh slides, cracks, collapse, sound and recent weather changes.", "Vary the slope around the guide angle. Identify the area below it, then inspect rain, snow, wind and warming independently. An avalanche is possible without any of these signs."],
       ["equipment", "Each companion has a helmet and a separate equipment set. A cutaway shows a worn transceiver in transmit mode, a probe and a shovel.", "Inspect the second pack with one tool absent. Distinguish owning the kit from knowing how to use it and keep solo travel excluded."]
     ]
@@ -520,7 +518,7 @@
   },
   "cold-water": {
     "version": 1,
-    "content": "0f6edbf7bd9f4a00",
+    "content": "ac1aa15ca6be461f",
     "steps": [
       ["body", "After a sudden gasp the person leans back and floats with the head tilted back. The face stays clear as breathing settles.", "Check the mouth and nose against the waterline from the side. No hard swim, thrashing or countdown precedes the float."],
       ["body", "The trunk reclines, arms and legs spread and the head goes back until the ears are in the water while the face stays clear as breathing settles.", "Compare the spread of the limbs from above with the head position from the side. Check that the ears are in the water and that the clothes and shoes stay on."],
@@ -533,7 +531,7 @@
   },
   "fell-through-ice": {
     "version": 1,
-    "content": "b2c7e0885f4af70b",
+    "content": "d000c11916c41a28",
     "steps": [
       ["communication", "The person in the hole holds the edge and controls breathing. From shore a witness calls immediately with the location or shouts if the call fails. Separate paths cover self-rescue and care after exit.", "Switch between a pet and a person. Keep the witness off the ice and out of the water. Check the separate entries to steps 6 and 10."],
       ["pair", "From the shore the caller shouts. The person in the hole first controls the breathing, holds the edge of the ice, kicks and slides out flat to the side from which they came. The back float is the second choice.", "Compare the way out over the edge with the back float. The caller stays on land, nobody stands on the ice and the float appears only after the way out does not work."],
@@ -580,49 +578,49 @@
   },
   "landslide": {
     "version": 1,
-    "content": "21c7094ab6219182",
+    "content": "38efcf0d65952df6",
     "steps": [
-      ["terrain", "Before impact, the person leaves by a safe route without luggage. During impact the person stays inside and goes higher.", "Compare early warning and impact. A pause between surges does not open the exit."],
-      ["terrain", "An outdoor route leaves the path of the flow quickly and climbs to nearby high ground away from it. With close debris and no clear escape, the person takes nearby cover under sturdy furniture if available.", "Trace the route from above and from the side. Block the escape and verify that the shelter option requires no crossing of the flow."],
-      ["terrain", "Water or mud cuts a road. A second front approaches a bridge. The route avoids low ground and valleys. Drivers can see broken pavement, fallen rocks and mud.", "Pause while the bridge is dry. The approaching flow already excludes the bridge. Check the road surface for each driving hazard."],
-      ["terrain", "A sudden stream change, new cracks, leaning objects, a jammed door or a small debris flow can warn of a larger slide. Sound cues include a growing rumble, cracking trees and moving stones.", "Try a falling water level and a sound alone. Check that early departure requires a safe way out in each case."],
+      ["terrain", "A nearby slide, a sound cue or an official order starts the exit route. Luggage remains where it was before the first cue.", "Try each cue alone. Verify that nobody waits for the moving debris to enter the view or turns back for a bag."],
+      ["terrain", "Contours cross the flow path. An exposed position moves uphill at once while the flow continues down the slope.", "Turn the model to the side. Compare the change in elevation of the route and the moving debris."],
+      ["terrain", "Water or mud cuts a road. A second front approaches a bridge before it reaches the deck. The valley floor and low ground remain outside the route.", "Pause while the bridge is still dry. Check that approaching flow already excludes it and that the route avoids low places."],
+      ["terrain", "Separate examples show a sudden stream change, cracks, leaning trees or poles and a jammed door. Captions cover rumbling, breaking trees and stones. Any sign starts departure.", "Select falling water without mud, then a sound alone. Neither case needs a visible landslide before departure."],
       ["communication", "The emergency call and the warning to neighbours appear beyond the hazard boundary. A person who cannot leave calls too. The scene keeps the original danger area in view.", "Trace both actions back to the safe position. No warning route takes the caller back into the flow."],
       ["decision", "At night, heavy rain falls near the slope. A resident stays awake with warnings available. The early departure option depends on road conditions.", "Text first. Close the road in the example. Check that the storm remains a travel risk even with the road open."],
-      ["terrain", "A second slide or flood crosses the first deposit. A witness outside the area calls for help and shows rescuers where injured or trapped people may be. Only trained helpers give first aid.", "Rotate behind the witness. Verify a sightline to the marked place without a search or aid route into the debris."],
-      ["home", "The report covers damaged infrastructure. Trained people check foundations, chimneys and the ground.", "Check each area separately. Keep residents away from damage."]
+      ["terrain", "A second slide or flood crosses the first deposit. From outside, a witness marks possible trapped or injured people for rescuers.", "Rotate behind the witness. Verify an uninterrupted sightline to the marked place without a search path into the debris."],
+      ["home", "A section locates broken pipes, wires and road damage for a report. Two inspection areas cover the building and surrounding soil.", "Inspect the ground separately from the structure. An unchecked area keeps the return route closed."]
     ]
   },
   "lightning": {
     "version": 1,
-    "content": "a060f08a884ac414",
+    "content": "79d101cf57e2822a",
     "steps": [
-      ["home", "Thunder or lightning prompts immediate shelter in a building with power and plumbing or in a metal-roof car with its windows closed. A tent, open shelter and small shed remain exposed.", "Try each cue alone. Check that no outdoor structure substitutes for shelter and that the car windows close fully."],
-      ["decision", "Check rescuer safety and response. Call for help. Continuing danger can require a safe move.", "Text first. Check that no electrical charge delay appears. Verify the links for absent normal breathing."],
+      ["home", "At thunder, separate routes lead inside a building with power and plumbing or into a metal-roof car as its windows close. A tent, an open shelter and a small shed remain exposed.", "Remove the nearest option. Check that none of the outdoor structures replaces it and that the car windows meet their frames."],
+      ["decision", "A second strike remains possible beside the emergency call and move to safety. Contact with the person needs no discharge delay. Absent breathing leads to the appropriate CPR card.", "Text first. Change age and breathing separately. Verify both CPR references and that the scene gives no waiting period before contact."],
       ["terrain", "With no building or car in reach, the route leaves open or high ground and passes lower trees in the forest. It continues toward shelter away from isolated tall objects.", "Inspect the skyline from the route. Neither a tree, a low point nor lying down gives a safe endpoint outdoors."],
-      ["terrain", "The route avoids water, wet surfaces, poles, metal fences, cave entrances and small rock overhangs. Group members move apart.", "Use overhead and side views to inspect the spacing and the rock shelters. No exact radius or safe outdoor endpoint appears."],
-      ["equipment", "A safe landing leads to a building or car. Otherwise the boat anchors and the person uses a cabin if available.", "Remove the cabin and check that the person stays low. The drawing does not prescribe a particular seat."],
+      ["terrain", "Shoreline, wet surfaces, poles and metal fences define separate exposures. Group positions spread apart while they move away from those features.", "Use the overhead view to check separation between people as well as clearance from the fence and water. No exact radius is implied."],
+      ["equipment", "A boat returns to land where possible. If it cannot, a section distinguishes the enclosed cabin clear of metal from an open boat with a low occupant. Only the small open boat drops anchor.", "Switch the boat type while return is unavailable. Check that only the open boat drops anchor and its occupant gets low."],
       ["home", "A room section shows distance from openings, balcony, concrete walls and floor. The mobile phone is separate from cords, wired phone, plugged-in devices and plumbing.", "Trace each contact surface. No plug moves during the storm, no tap opens, and the person neither lies on concrete nor leans on it."],
       ["decision", "Each thunder event resets the start of the wait shown in the card. The sheltered position remains fixed for the full interval after the latest event.", "Text first. Add thunder just before the first interval ends. Verify that the previous end point no longer permits departure."]
     ]
   },
   "missing-child": {
-    "version": 1,
-    "content": "2e17db3b90c34583",
+    "version": 2,
+    "content": "26423462ea095ce6",
     "steps": [
-      ["terrain", "A fast survey starts at nearby water, then vehicles, trunks and appliances before other nearby places and the child’s phone. The shop branch shows staff or security and immediate police contact.", "Switch to the shop. A search animation must never delay the call. No child is depicted inside a hazard."],
-      ["communication", "If the child is not located immediately, the reporting option remains in view while the local search ends.", "Pause at the first frame. There is no waiting period, search quota or prerequisite to reporting."],
-      ["communication", "An empty police report groups identity, date of birth, measurements, hair, eyes, clothing and distinguishing marks. Two timeline pins distinguish last seen from first noticed missing.", "Move one pin. The other time and last known place remain distinct. No fields accept real information."],
-      ["decision", "Urgent flags separate medicine and medical needs, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
-      ["home", "After the police call, a cutaway reveals the space under the bed and inside a cupboard. A wider review includes laundry, appliances, vehicles and trunks. Belongings stay in place.", "Rotate past the bed frame. Confirm the sight line under it and the unchanged position of possessions. No empty cutaway resolves the search."],
-      ["home", "During police review a threshold limits visitors. Waste, clothes, bedding, toothbrush and electronics remain in their original positions.", "Toggle the inspection layer. No cleanup or device search starts, and the screen never exposes data from the child’s devices."],
-      ["communication", "After police contact, a fictional search board distinguishes people asked from places checked. A dark or unfamiliar area reveals a companion or an itinerary notice.", "Hide the companion. Check the alternative notice and keep the inquiry log distinct from a record of the child’s location."],
-      ["supplies", "A police folder groups a recent photo placeholder, friends, frequent places and belongings. Vehicle identifiers appear only for a missing vehicle.", "Remove the vehicle. Make, colour and registration disappear. The current photo slot stays empty of real images."],
-      ["communication", "A private checklist separates known facts, work already done, family risks, previous absences and missing items. An explicit none state differs from an unchecked field.", "Text first. Show no family incident or saved report. A negative answer about missing items must not mean that other concerns are absent."]
+      ["communication", "In a shop, alert security or the manager at once. Call the police immediately in every setting. A second adult searches during the call. Check pools and hot tubs first. For a child with autism, check all nearby water first.", "Pause before the search starts and remove the helper. Neither action can delay the police call. The model cannot dial."],
+      ["terrain", "A marker passes a pool, a vehicle with a trunk and a large appliance. The car and trunk need an immediate check. In a shop, verify that security knows and someone has called the police. The child’s phone is a separate contact.", "Switch to the shop. The call and staff alert start together. Neither a search nor a staff response is required to call the police. No child appears in a hazard."],
+      ["communication", "An empty police report groups full name, birth date, height, weight, hair colour and length, eye colour, clothing and distinctive features. Two pins mark the last sighting and discovery of the absence.", "Move the discovery pin. The other time and the last known place stay fixed. No fields accept real information."],
+      ["decision", "Urgent flags identify medicine needs, whether the child has the medicine with them, illness, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
+      ["home", "After the police call, a cutaway of the home shows a bed, the space under it, a cupboard and laundry. The search for a trapped child includes the child’s room. After checking for the child, leave everything there untouched.", "Rotate past the bed frame. Verify that preserving the room does not prevent checking for a trapped child. No empty cutaway resolves the search."],
+      ["home", "During the police search, visitors stop at the boundary of the home and yard. Clothing, bedding, toothbrush, hairbrush, waste and devices stay in place for the police.", "Toggle the inspection layer. No cleanup or device search starts. The screens reveal no data from the child’s devices."],
+      ["communication", "A fictional log separates people asked from places checked. Helpers join the search while the caller stays available to police and close to home. A dark or unfamiliar area shows a companion or a route notice.", "Hide the companion. Check the alternative notice and distinguish search records from the child’s actual location."],
+      ["supplies", "An empty police folder has space for a clear current photo, friends, frequent places and likely belongings. Vehicle details appear only for a missing vehicle.", "Remove the vehicle. Make, model, colour and registration disappear. The photo slot contains no real images."],
+      ["communication", "The report to police separates facts, search actions, problems at home or school or with friends, custody disputes, previous absences and missing items. A clear negative answer differs from an unchecked field.", "Text first. Show no private incident or saved report. The absence of missing belongings does not exclude other concerns."]
     ]
   },
   "person-in-water": {
     "version": 1,
-    "content": "96dc5c72e20c86c5",
+    "content": "7ce51e614faf4498",
     "steps": [
       ["communication", "A witness stays on the bank or pier and calls immediately with the exact location. Without a signal the witness shouts and continues. A separate entry covers a person already out.", "Use the water-level view to check the location and the dry position of the witness. Follow the direct path to the response and breathing check."],
       ["body", "A call from shore directs a back float with arms and legs apart. Once breathing settles, the person can call for help or swim to reachable safety.", "Keep the exit visible but breathing unsettled. Check that the person still floats. Remove the exit and verify that no swim or standing position appears."],
@@ -666,7 +664,7 @@
   },
   "rip-current": {
     "version": 1,
-    "content": "0124cb8eb4857380",
+    "content": "be53268dde3535bb",
     "steps": [
       ["terrain", "The current carries the person away from shore along the surface. A gasping or exhausted person floats back and steadies breathing. The board stays in reach and the person signals when able.", "Compare drift with depth. Check the grip on the board and the raised hand. No swim against the current or hard effort precedes recovery of breathing."],
       ["body", "Where the bottom is within reach, the person stands and wades out of the water.", "Change the depth. Walking requires actual foot support and does not become a swimming motion."],
@@ -704,14 +702,14 @@
   },
   "tsunami": {
     "version": 1,
-    "content": "b10986c6b4391f7f",
+    "content": "72148803d9cca344",
     "steps": [
-      ["terrain", "On shore the person protects the head during shaking and heads inland or uphill as soon as safe. A warning or a natural sign alone also prompts departure.", "Try a sea roar without shaking and a small earthquake at the water. Neither requires a second warning."],
-      ["body", "During shaking the person drops to hands and knees, covers the head and neck and holds on. On the beach or beside the water, even weak shaking leads to evacuation when it stops.", "Restart shaking during departure. Check that the person repeats protection before moving again. Try a weak earthquake near the water."],
-      ["terrain", "Signs direct walkers uphill or inland. An official vertical evacuation site is a separate local option.", "Trace the signed path. No route enters a damaged building."],
-      ["terrain", "The path avoids damaged structures, piers, bridges, fallen wires, rivers and canals.", "Inspect the clearance after an aftershock. No branch permits entry into a damaged building."],
+      ["terrain", "Separate coastal views show strong or long shaking, a roar, abrupt high water or sudden withdrawal that uncovers the seabed. One sign or an official warning triggers departure.", "Show withdrawal alone, then an official warning with a calm sea. Neither case waits for a second cue or a predicted arrival time."],
+      ["body", "During shaking the person drops to hands and knees, covers head and neck and holds on. Departure begins when shaking stops. An aftershock repeats protection.", "Restart shaking during departure. Check that the person returns to cover before moving on."],
+      ["terrain", "Beach evacuation signs lead inland and uphill. Even a weak earthquake felt on the beach starts the departure on foot. A tall, strong building of reinforced concrete is the reserve when a safe place is too far.", "Lower the example shaking strength. Trace both increasing height and distance from the sea along the signed route."],
+      ["terrain", "After earthquake damage, the route gives buildings, bridges, piers and fallen lines a wide berth. The text keeps the one exception for a tall, strong building of reinforced concrete. A cross section follows the river back to the sea.", "Change to the aftershock view. Check falling objects and the connected river stay clear of the route even inland."],
       ["hand", "A person already caught by the water holds a floating trunk as both drift together.", "Compare the hand and trunk against a fixed landmark. The trunk remains afloat and never acts as a fixed anchor."],
-      ["terrain", "On shore the route goes to high ground. Offshore, the vessel stays at sea and moves to a regionally safe depth.", "Compare the harbour and sea. Check that the boat does not return before clearance. The model cannot establish safe depth."],
+      ["terrain", "A boat already at sea faces the waves and moves farther out. At the harbour the occupant leaves the boat and continues inland to high ground.", "Switch the starting location. The moored boat stays at the harbour and the offshore boat has no return path toward shore."],
       ["terrain", "A second wave reaches farther inland in one example. A barrier across the return road stays closed after withdrawal and after the warning ends, until officials permit return.", "Compare the two high-water marks. Remove permission and scrub through the final retreat. Neither the receding water nor elapsed time opens the road."],
       ["communication", "Emergency calls and family texts use separate paths. A section below flood water reveals hidden objects and possible electrical danger. Damaged or surrounded buildings remain closed.", "Select a family update. Confirm the text option, then inspect the submerged hazards without a path through water or into a building."]
     ]
@@ -786,33 +784,9 @@
       ["terrain", "Overnight tents form a stepped profile after several days below the guide height. Flat pairs mark rest days. Water stays available and alcohol is excluded.", "Compare consecutive sleeping heights above the second threshold, ignoring daytime peaks. Find each rest interval and the initial low stay."]
     ]
   },
-  "avalanche-self": {
-    "version": 1,
-    "content": "119312701642057e",
-    "steps": [
-      ["terrain", "A hiker tries to reach the side of the moving slab.", "Compare the two directions from above. The snow continues downhill. The scene cannot predict escape or show airbag use."],
-      ["decision", "If the snow carries you away, try to release skis or board and poles.", "Text first. Fight to stay on the surface. Push off blocks of snow and make swimming movements with your feet downhill."],
-      ["decision", "As the slide slows, clear space for air in front of your mouth with one hand.", "Text first. Reach for the surface with the other. Do this before the snow stops."],
-      ["decision", "Once the snow stops, stay calm and keep the air space in front of your face clear.", "Text first. If you cannot free yourself, stop struggling and conserve energy."],
-      ["communication", "Once free, check for further avalanche danger and account for everyone.", "Text first. If someone may be buried, start the rescue in the card “Avalanche” as soon as it is safe, even if you did not see where they disappeared. If everyone is accounted for, call the emergency number if you cannot get out safely, including because of a moderate or severe injury."]
-    ]
-  },
-  "bear-encounter": {
-    "version": 1,
-    "content": "1d9c73b8fbf7ba6d",
-    "steps": [
-      ["terrain", "The group stops together at a distance from the bear.", "Check that the hikers face the animal and do not approach it. Do not measure a universal safe distance from the drawing."],
-      ["decision", "If the bear notices you, speak calmly.", "Text first. Do not run or climb a tree. If the bear stands still, move away slowly, sideways, keeping it in view. If it follows, stop. Keep your pack on. A brown bear usually has a shoulder hump and a lower rump. An American black bear lacks the hump. Do not approach to check or guess the species."],
-      ["decision", "If the bear rushes towards you, stay calm and do not run.", "Text first. It may stop short. If you carry bear spray, use it against an attacking bear according to its label. If unsure of the species or behaviour, do not guess. Use local ranger instructions. Keep your pack on."],
-      ["decision", "If a bear attacks you in your tent or stalks you and then attacks, fight back.", "Text first. Do not play dead. This applies to both species."],
-      ["communication", "Only for a known defensive attack, for example after a surprise encounter or near cubs.", "Text first. In a defensive attack by a brown bear or grizzly, once it makes contact, lie face down with your pack on. Clasp your hands behind your neck and spread your legs. Stay still until it leaves. If the attack persists, fight back hard, aiming at its face."],
-      ["communication", "If an American black bear attacks, do not play dead.", "Text first. Get inside a car or building if you can. Otherwise fight back with whatever you have, aiming at its face and muzzle. Colour alone cannot tell you which species it is."],
-      ["communication", "Once safe, call the emergency number for serious injuries.", "Text first. Control heavy bleeding first. For a bite or scratch, unless there is heavy bleeding, an open chest wound or a severed part, wash immediately with soap and water for at least 15 minutes. If washing is unsafe, get emergency care immediately and tell the team which wounds still need washing. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff."]
-    ]
-  },
   "camping-carbon-monoxide": {
     "version": 1,
-    "content": "9f92620d530f99f3",
+    "content": "6b08e739a8e06b65",
     "steps": [
       ["home", "An alarm or suspected poisoning sends everyone into fresh air at once.", "Compare suspicion alone and an alarm. Nobody searches for the source or returns to turn it off."],
       ["communication", "Outside, an alarm or serious symptoms trigger an emergency call. Any suspected poisoning needs urgent medical advice.", "Text first. Compare the symptom branches and the no-signal route. Improvement never cancels medical advice."],
@@ -835,6 +809,39 @@
       ["decision", "Before you enter a canyon, check the flood forecast and the weather upstream.", "Text first. Choose another route if flooding is possible. Watch for changes even with a good forecast."]
     ]
   },
+  "swept-downstream": {
+    "version": 1,
+    "content": "2bcc6cc10bb06f91",
+    "steps": [
+      ["terrain", "A person floats on the back with the feet up and downstream.", "Compare the feet with the current markers from above. Check face and foot clearance at water level."],
+      ["decision", "Look ahead.", "Text first. Avoid trees, tangles of branches and rocks. Move towards a clear, safe exit with your arms and legs as you float downstream."],
+      ["decision", "If the pack helps you float, lean back on it.", "Text first. If it catches, release the chest strap if fastened and undo the waist belt. Raise your arms and slip out of the shoulder straps."],
+      ["decision", "Keep your feet up until you reach calm water or your bottom touches firm ground.", "Text first. Get out as soon as you can do so safely."],
+      ["communication", "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit.", "Text first. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”."]
+    ]
+  },
+  "river-rescue": {
+    "version": 1,
+    "content": "f972da3f1c4475da",
+    "steps": [
+      ["communication", "One witness watches the person in the current. A second witness calls from the bank.", "Follow the gaze of the observer. Both witnesses stay on dry ground. A phone movement does not prove a connection."],
+      ["communication", "Shout for help.", "Text first. Call out to the person to float on their back with their feet up and pointing downstream. Tell them not to stand in the current."],
+      ["communication", "From a safe place throw a lifebuoy or something else that floats.", "Text first. Stay out of the river. Check that help is on the way. If necessary, ask someone else to call. Wait for assistance before trying to lift the person out."],
+      ["communication", "If you lose sight of the person, fix your eyes on the last place you saw them.", "Text first. Tell the operator and point it out to rescuers."],
+      ["communication", "On land, check for a response.", "Text first. If help is unconfirmed, call emergency services now on speaker. No response? Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to 10 seconds. Gasps are abnormal. If unresponsive and not breathing normally, give 5 rescue breaths on land if possible, even after breaths in water. Start chest compressions immediately afterwards or now if breaths are impossible. Dry the chest before defibrillation. If unresponsive but breathing normally, keep the airway open. Do not turn them on their side if injury is possible. Use the card “Unconscious but breathing”. Keep checking breathing and protect against cold."]
+    ]
+  },
+  "stranded-injury": {
+    "version": 1,
+    "content": "7cb35a25d5bfa6f7",
+    "steps": [
+      ["terrain", "Loose rocks separate the group from an injured hiker.", "Follow the stones to the path. The group stays clear of the unsafe approach."],
+      ["communication", "Call the emergency number or ask someone to call.", "Text first. Check for response, normal breathing and heavy bleeding. For heavy bleeding, press firmly on the bleeding site now. Use the card “Severe bleeding”. If the person is unresponsive and not breathing normally, start CPR now. Use the card “CPR for an adult” or the card “CPR for a child or an infant”."],
+      ["communication", "Report what happened, your position or last known point, terrain, weather, injuries, number of people and a phone number for a return call.", "Text first. If you cannot call, use the card “Signal for help”."],
+      ["decision", "After a fall from height, suspect a neck injury.", "Text first. Keep neck movement to a minimum. If the person is alert, ask them to hold their neck still in a comfortable position. Do not force it. Use the card “Head or neck injury”. Avoid carrying the person if this could cause more harm. Follow the emergency operator’s instructions."],
+      ["decision", "Protect the person from the weather.", "Text first. Insulate them from the ground and add dry layers without disturbing an injury. Watch their breathing. Help can take hours. Make the site visible and stay there unless there is an immediate threat to life."]
+    ]
+  },
   "lost-child-outdoors": {
     "version": 1,
     "content": "1cce2761d7db2da5",
@@ -845,30 +852,9 @@
       ["communication", "When you speak to rescuers, tell them your name, your phone number if you know it, what you can see and where you last saw the adults.", "Text first. Check the condition in the instruction before you act. A drawing cannot verify it."]
     ]
   },
-  "river-rescue": {
-    "version": 1,
-    "content": "640a71e55235f816",
-    "steps": [
-      ["communication", "One witness watches the person in the current. A second witness calls from the bank.", "Follow the gaze of the observer. Both witnesses stay on dry ground. A phone movement does not prove a connection."],
-      ["communication", "Shout for help.", "Text first. Call out to the person to float on their back with their feet up and pointing downstream. Tell them not to stand in the current."],
-      ["communication", "From a safe place throw a lifebuoy or something else that floats.", "Text first. Stay out of the river. Check that help is on the way. If necessary, ask someone else to call. Wait for assistance before trying to lift the person out."],
-      ["communication", "If you lose sight of the person, fix your eyes on the last place you saw them.", "Text first. Tell the operator and point it out to rescuers."],
-      ["communication", "On land, check for a response.", "Text first. If help is unconfirmed, call emergency services now on speaker. No response? Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to 10 seconds. Gasps are abnormal. If unresponsive and not breathing normally, give 5 rescue breaths on land if possible, even after breaths in water. Start chest compressions immediately afterwards or now if breaths are impossible. Dry the chest before defibrillation. If unresponsive but breathing normally, keep the airway open. Do not turn them on their side if injury is possible. Use the card “Unconscious but breathing”. Keep checking breathing and protect against cold."]
-    ]
-  },
-  "rockfall": {
-    "version": 1,
-    "content": "6c25c05ef2b278c6",
-    "steps": [
-      ["terrain", "A hiker moves away from the foot of the cliff as rocks fall.", "Trace the falling stones and the way out. Check the gap from the cliff. This is the branch with a clear exit."],
-      ["decision", "When the rocks stop falling, move as far from the foot of the cliff as you can.", "Text first. Do not linger on the slope. More rocks can fall without warning."],
-      ["communication", "Check for missing or injured people from safety.", "Text first. Call the emergency number if someone is missing, hurt or trapped. Report the location, the last place you saw them and any continuing danger. Do not expose yourself to falling rocks to reach them."],
-      ["decision", "Respect trail closures and warning signs.", "Text first. Stay away from the cliff if in doubt. Rockfall can happen even in dry, settled weather. Do not throw or roll stones. People may be below."]
-    ]
-  },
   "separated-hiker": {
     "version": 1,
-    "content": "ec98eba8384a6214",
+    "content": "b6e60198157c4e87",
     "steps": [
       ["communication", "Stop and gather the group.", "Text first. Do not split up or leave the trail to search. Call for help. Give your location, phone number and where and when you last saw the missing person."],
       ["communication", "A pin and a clock record the last known place and time.", "Distinguish the marked place from a new position. The marker does not track a person."],
@@ -876,48 +862,37 @@
       ["communication", "If you cannot call, use the card “No mobile signal on the trail”.", "Text first. If you have no other way to raise the alarm and know a safe route to a staffed ranger station, go together for help."]
     ]
   },
-  "stranded-injury": {
+  "rockfall": {
     "version": 1,
-    "content": "18cf6489377383a5",
+    "content": "387976caf2a16b7d",
     "steps": [
-      ["terrain", "Loose rocks separate the group from an injured hiker.", "Follow the stones to the path. The group stays clear of the unsafe approach."],
-      ["communication", "Call the emergency number or ask someone to call.", "Text first. Check for response, normal breathing and heavy bleeding. For heavy bleeding, press firmly on the bleeding site now. Use the card “Severe bleeding”. If the person is unresponsive and not breathing normally, start CPR now. Use the card “CPR for an adult” or the card “CPR for a child or an infant”."],
-      ["communication", "Report what happened, your position or last known point, terrain, weather, injuries, number of people and a phone number for a return call.", "Text first. If you cannot call, use the card “Signal for help”."],
-      ["decision", "After a fall from height, suspect a neck injury.", "Text first. Keep neck movement to a minimum. If the person is alert, ask them to hold their neck still in a comfortable position. Do not force it. Use the card “Head or neck injury”. Avoid carrying the person if this could cause more harm. Follow the emergency operator’s instructions."],
-      ["decision", "Protect the person from the weather.", "Text first. Insulate them from the ground and add dry layers without disturbing an injury. Watch their breathing. Help can take hours. Make the site visible and stay there unless there is an immediate threat to life."]
-    ]
-  },
-  "swept-downstream": {
-    "version": 1,
-    "content": "62b1c498936b11fe",
-    "steps": [
-      ["terrain", "A person floats on the back with the feet up and downstream.", "Compare the feet with the current markers from above. Check face and foot clearance at water level."],
-      ["decision", "Look ahead.", "Text first. Avoid trees, tangles of branches and rocks. Move towards a clear, safe exit with your arms and legs as you float downstream."],
-      ["decision", "If the pack helps you float, lean back on it.", "Text first. If it catches, release the chest strap if fastened and undo the waist belt. Raise your arms and slip out of the shoulder straps."],
-      ["decision", "Keep your feet up until you reach calm water or your bottom touches firm ground.", "Text first. Get out as soon as you can do so safely."],
-      ["communication", "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit.", "Text first. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”."]
-    ]
-  },
-  "trail-wildfire": {
-    "version": 1,
-    "content": "09a6b71d4af9f987",
-    "steps": [
-      ["terrain", "The group leaves the vegetation and the smoke along a clear exit.", "Rotate along the smoke path and check that the hikers do not approach the fire to put it out."],
-      ["communication", "If fire cuts off your escape, look for open ground without vegetation.", "Text first. If possible, use a hollow on level ground clear of fuel. Lie face down and cover your body. Call the emergency number and report your location and say you are trapped."],
-      ["communication", "As soon as you are safe, call the emergency number and ask for firefighters.", "Text first. Give your location, landmarks and what you can see of the fire and its direction. Do not move closer to check."],
-      ["communication", "If you cannot call, report the fire to a ranger or campsite staff as soon as you can do so safely.", "Text first. Keep away even if the flames disappear. Fire can still spread underground."],
-      ["decision", "Before a hike, check for fires and closures.", "Text first. Avoid routes near fires. Check the ways out and give someone your route and expected return time."]
+      ["terrain", "Near the cliff, the hiker takes cover behind a large boulder. On the valley floor the hiker moves away.", "Switch between the two starting positions. Check that the sheltered hiker waits until the rocks stop."],
+      ["decision", "After the rocks stop, move away from the cliff and the loose ground.", "Text first. Do not return. More rocks can fall."],
+      ["communication", "Call from a safe place if people are missing, hurt or in danger.", "Text first. Give the location and hazards. Respect road and trail closures."]
     ]
   },
   "whiteout": {
     "version": 1,
-    "content": "63633c8f77ce65ce",
+    "content": "77a5b95ecef27269",
     "steps": [
       ["terrain", "A group closes the gaps between its members in snow.", "Check that everyone stays in the group. A close formation does not establish that the route is safe."],
       ["communication", "A snow overhang can hide a drop.", "Text first. Keep well away from edges. If you know how, check your last known point, map and compass. A phone position can be inaccurate near cliffs. Do not guess a route downhill."],
       ["communication", "If anyone is missing, lost, hurt, at risk from cold or unable to get out safely, call the emergency number.", "Text first. Report the last known position, weather, number of people and injuries. If a call fails, use the card “Signal for help”. For a missing person, describe them and say when you last saw them and what they were doing."],
       ["decision", "If the route is uncertain and the site is safe, shelter from wind and snow nearby.", "Text first. Put on spare layers and insulate yourself from the ground. Check each other for signs of dangerous cooling. Use the card “Hypothermia”."],
       ["communication", "If you gave rescuers your position, stay there unless your life is in immediate danger.", "Text first. Without a reliable route, wait in a safe shelter for better visibility or help."]
+    ]
+  },
+  "bear-encounter": {
+    "version": 1,
+    "content": "329d78287c7deab9",
+    "steps": [
+      ["terrain", "The group stops together at a distance from the bear.", "Check that the hikers face the animal and do not approach it. Do not measure a universal safe distance from the drawing."],
+      ["decision", "If the bear notices you, speak calmly.", "Text first. Do not run or climb a tree. If the bear stands still, move away slowly, sideways, keeping it in view. If it follows, stop. Keep your pack on. A brown bear usually has a shoulder hump and a lower rump. An American black bear lacks the hump. Do not approach to check or guess the species."],
+      ["decision", "If the bear rushes towards you, stay calm and do not run.", "Text first. It may stop short. If you carry bear spray, use it against an attacking bear according to its label. If unsure of the species or behaviour, do not guess. Use local ranger instructions. Keep your pack on."],
+      ["decision", "If a bear attacks you in your tent or stalks you and then attacks, fight back.", "Text first. Do not play dead. This applies to both species."],
+      ["communication", "Only for a known defensive attack, for example after a surprise encounter or near cubs.", "Text first. In a defensive attack by a brown bear or grizzly, once it makes contact, lie face down with your pack on. Clasp your hands behind your neck and spread your legs. Stay still until it leaves. If the attack persists, fight back hard, aiming at its face."],
+      ["communication", "If an American black bear attacks, do not play dead.", "Text first. Get inside a car or building if you can. Otherwise fight back with whatever you have, aiming at its face and muzzle. Colour alone cannot tell you which species it is."],
+      ["communication", "Once safe, call the emergency number for serious injuries.", "Text first. Control heavy bleeding first. For a bite or scratch, unless there is heavy bleeding, an open chest wound or a severed part, wash immediately with soap and water for at least 15 minutes. If washing is unsafe, get emergency care immediately and tell the team which wounds still need washing. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff."]
     ]
   }
 }

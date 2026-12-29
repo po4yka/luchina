@@ -14,7 +14,7 @@
       "url": "https://www.weather.gov/safety/lightning-safety",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "nwslight": {
@@ -23,7 +23,7 @@
       "url": "https://www.weather.gov/safety/lightning-outdoors",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "nwslightin": {
@@ -32,7 +32,7 @@
       "url": "https://www.weather.gov/safety/lightning-indoors",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "ltgmyth": {
@@ -41,7 +41,7 @@
       "url": "https://www.weather.gov/safety/lightning-myths",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "rcuk": {
@@ -50,35 +50,26 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
+    "hit": {
+      "title": "Safety Guidelines – Lightning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/lightning/safety/",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "bls": {
+      "title": "Adult basic life support Guidelines",
       "publisher": "Resuscitation Council UK",
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
       "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "cdcltg": {
-      "title": "Safety Guidelines: Lightning",
-      "publisher": "US Centers for Disease Control and Prevention",
-      "url": "https://www.cdc.gov/lightning/safety/index.html",
-      "region": "US",
-      "published": "2026-06-16",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
-    "nwsmarine": {
-      "title": "Lightning Safety",
-      "publisher": "US National Weather Service, Melbourne",
-      "url": "https://www.weather.gov/mlb/lightning_safety",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "US public domain"
+      "license": "Facts only. Text in our own words."
     },
     "pls": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -88,6 +79,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwsmarine": {
+      "title": "Lightning Safety",
+      "publisher": "US National Weather Service, Melbourne",
+      "url": "https://www.weather.gov/mlb/lightning_safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -107,8 +107,8 @@
     "ru": "Для грозы на улице и дома и для помощи человеку, в которого ударила молния."
   },
   "terms": {
-    "en": "lightning thunder thunderstorm storm struck tree shelter",
-    "ru": "молния гроза гром ударила молния грозовой ненастье укрыться дерево"
+    "en": "lightning thunder thunderstorm tree shelter storm outdoors",
+    "ru": "молния гроза гром грозовой ненастье укрыться дерево"
   },
   "steps": [
     {
@@ -133,12 +133,45 @@
           "source": "nwslight",
           "passage": "you see bright flashes in the sky. What should you do? Get everyone into vehicles or the restrooms"
         }
+      ],
+      "links": [
+        "lightning-strike"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "No shelter",
+            "ru": "Нет укрытия"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "In a boat",
+            "ru": "На лодке"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Indoors",
+            "ru": "В помещении"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "When can I go out?",
+            "ru": "Когда можно выйти?"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If lightning struck someone, first check that it is safe to approach. They carry no charge. Check response if safe. Call the emergency number. If danger continues, move them to safety only if you can do so safely. As soon as it is safe to help, check response and breathing. If unresponsive and not breathing normally, start CPR immediately. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если молния ударила в человека, сначала убедитесь, что подойти безопасно. Заряда на пострадавшем нет. Если безопасно, проверьте реакцию. Вызовите экстренную службу. Если угроза сохраняется, переместите пострадавшего, только если это безопасно. Как только можно безопасно помочь, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, сразу начните СЛР по карточке «СЛР взрослому» или карточке «СЛР ребёнку или младенцу»."
+        "en": "If lightning struck someone, check for danger and call emergency services immediately on speaker. The person carries no charge. Move them only if essential to escape danger and safe to do so. As soon as safe, check response and breathing. If unresponsive and not breathing normally, start CPR now, with breaths if trained. Gasps are abnormal. Check for other injuries if breathing is normal.",
+        "ru": "Если в человека ударила молния, оцените опасность и сразу вызовите экстренную службу по громкой связи. Человек не сохраняет заряд. Перемещайте его только для спасения от непосредственной угрозы, если это безопасно. Как только безопасно, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, сразу начинайте СЛР. Если обучены, делайте и вдохи. Судорожные вздохи не норма. При нормальном дыхании проверьте, нет ли других травм."
       },
       "support": [
         {
@@ -154,27 +187,26 @@
           "passage": "If the person is unresponsive and not breathing normally, start CPR"
         },
         {
-          "source": "cdcltg",
-          "passage": "First aid, safety of the rescuer, movement and possible injuries"
+          "source": "hit",
+          "passage": "First aid for lightning strike victims"
         },
         {
-          "source": "abls",
-          "passage": "Safe approach and abnormal breathing"
+          "source": "bls",
+          "passage": "Recognition of cardiac arrest"
         },
         {
           "source": "pls",
-          "passage": "Paediatric basic life support"
+          "passage": "Paediatric basic life support, emergency call and abnormal breathing"
+        },
+        {
+          "source": "bls",
+          "passage": "Alerting the ambulance service, speakerphone and rescue breaths"
         }
       ],
       "links": [
-        {
-          "guide": "cpr-adult",
-          "step": 1
-        },
-        {
-          "guide": "cpr-child",
-          "step": 1
-        }
+        "lightning-strike",
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
@@ -207,21 +239,13 @@
     },
     {
       "text": {
-        "en": "If you can land safely, go to a safe building or vehicle. Otherwise drop anchor. Stay in an enclosed cabin away from metal if possible. Without access to a cabin, crouch as low as possible in the centre of the boat, away from masts and other tall objects. Use electronic equipment only in an emergency.",
-        "ru": "Если можно безопасно высадиться, укройтесь на берегу в подходящем здании или машине. Иначе бросьте якорь. По возможности оставайтесь в закрытой каюте подальше от металла. Если каюты нет или в неё не попасть, присядьте как можно ниже в центре лодки, подальше от мачт и других высоких предметов. Пользуйтесь электроникой только в экстренном случае."
+        "en": "If you can land safely, go to a safe building or vehicle. Otherwise stay inside an accessible enclosed cabin away from metal. In a small open boat, drop anchor. Without access to a cabin, crouch as low as possible in the centre of the boat, away from masts and other tall objects. Use electronic equipment only in an emergency.",
+        "ru": "Если можно безопасно высадиться, укройтесь на берегу в подходящем здании или машине. Иначе оставайтесь в доступной закрытой каюте подальше от металла. В небольшой открытой лодке бросьте якорь. Если каюты нет или в неё не попасть, присядьте как можно ниже в центре лодки, подальше от мачт и других высоких предметов. Пользуйтесь электроникой только в экстренном случае."
       },
       "support": [
         {
           "source": "nwslight",
-          "passage": "On the Water"
-        },
-        {
-          "source": "nwslight",
-          "passage": "If you are out and cannot get back to land and safety, drop anchor and get as low as possible"
-        },
-        {
-          "source": "nwsmarine",
-          "passage": "Mariners caught in a boat without an enclosed cabin"
+          "passage": "Boating safety, small boat with no cabin"
         },
         {
           "source": "nwsmarine",

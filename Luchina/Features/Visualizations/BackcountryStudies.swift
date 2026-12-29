@@ -117,10 +117,17 @@ extension SceneDrawing {
         hiker([1.558, 0, 0.27], size: 0.984, facing: -1.316, coat: .teal, squat: 1)
     }
 
-    mutating func stonePath(_ t: Float) {
+    mutating func stonePath(_ t: Float, alternate: Bool) {
         fallingStones(t)
-        hiker([0.412, 0, -0.353], to: [2.121, 0, 1.242], progress: phase(t, 0, 0.632),
-              size: 1.056, helmet: true)
+        // A person near the cliff takes cover and waits. Farther out in the valley, move away.
+        group(visible: !alternate) { d in
+            d.ball([0.939, 0.44, -0.136], [1.181, 1.325, 1.003], .slate)
+            d.ball([1.213, 0.286, 0.008], [0.94, 0.916, 0.82], .graphite)
+        }
+        let start = alternate ? V3(0.848, 0, 0.785) : V3(0.579, 0, 0.523)
+        let finish = alternate ? V3(2.269, 0, 1.254) : V3(1.03, 0, 0.74)
+        hiker(start, to: finish, progress: phase(t, 0, alternate ? 0.632 : 0.217),
+              size: 1.056, squat: alternate ? 0 : phase(t, 0.147, 0.326), helmet: true)
     }
 
     mutating func snowRegroup(_ t: Float) {

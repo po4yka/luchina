@@ -1,5 +1,5 @@
 {
-  "content": "c91463d48a199b31",
+  "content": "bce6a3e312bbef6e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -287,6 +287,43 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a23103fb6ba9690b",
+      "findings": [
+        {
+          "text": "Step 1, medium: Omits washing during and after food preparation, after handling rubbish and after coughing or sneezing (cdchandwash, Key times to wash hands).",
+          "resolution": "Corrected. Steps 1 and 6 now include all stages of food preparation, rubbish and respiratory hygiene from CDC Key times to wash hands."
+        },
+        {
+          "text": "Step 2, high: No warning before handwashing that a do-not-use advisory prohibits all tap-water contact, including skin contact. Step 8 addresses bathing only (notice, Do not use water advisory).",
+          "resolution": "Corrected. Step 1 prohibits all contact with tap water under a do-not-use notice and directs readers to bottled water before any handwashing instructions, as in the CDC advisory."
+        },
+        {
+          "text": "Step 4, medium: The child supervision and swallowing warning appears only in Step 6, after sanitizer use is instructed, including in speech (cdcsanit, Dos).",
+          "resolution": "Corrected. Step 4 now starts with child supervision and the swallowing risk in both the text and speech, as in CDC Hand Sanitizer Guidelines, Dos."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b60c41163f33370",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bce6a3e312bbef6e",
+      "findings": []
     }
   ],
   "decision": null

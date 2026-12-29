@@ -141,27 +141,19 @@
           "passage": "Alerting the ambulance service, shout for help if no phone or signal"
         }
       ],
-      "links": [
+      "shortcuts": [
         {
-          "guide": "person-in-water",
           "step": 6,
           "label": {
             "en": "Already out of the water",
             "ru": "Человек уже на берегу"
           }
-        },
-        {
-          "guide": "river-rescue",
-          "step": 1
-        },
-        {
-          "guide": "cold-water",
-          "step": 1
-        },
-        {
-          "guide": "rip-current",
-          "step": 1
         }
+      ],
+      "links": [
+        "river-rescue",
+        "cold-water",
+        "rip-current"
       ]
     },
     {
@@ -267,7 +259,7 @@
           "passage": "Drowning, check again on land or a rescue boat after any in-water breaths by a trained rescuer"
         }
       ],
-      "links": [
+      "entries": [
         {
           "guide": "cpr-adult",
           "step": 4,
@@ -312,14 +304,8 @@
         }
       ],
       "links": [
-        {
-          "guide": "recovery-position",
-          "step": 1
-        },
-        {
-          "guide": "hypothermia",
-          "step": 1
-        }
+        "recovery-position",
+        "hypothermia"
       ]
     }
   ]

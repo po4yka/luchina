@@ -771,9 +771,9 @@ extension SceneDrawing {
             let angle = simd_quatf(angle: side * 0.743, axis: alpineUp)
             box(deck + [1.657, 0.117, side * 0.251], [0.728, 0.369, 0.096], .silver, radius: 0.04, rotation: angle)
         }
-        // The anchor drops with or without a cabin.
+        // Only the small open boat drops anchor.
         let bow = deck + [1.882, 0.261, 0]
-        let depth = phase(t, 0.023, 0.581)
+        let depth: Float = alternate ? 0 : phase(t, 0.023, 0.581)
         let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
         rod(bow, hook, radius: 0.021, .wood)
         rod(hook + [0, 0.199, 0], hook - [0, 0.116, 0], radius: 0.031, .graphite)

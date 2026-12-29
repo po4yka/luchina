@@ -8,14 +8,41 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "emergency": {
-      "title": "Emergencies and Survival",
-      "publisher": "New Zealand Mountain Safety Council",
-      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
-      "region": "NZ",
-      "published": "2026-10-01",
+    "rock": {
+      "title": "Rockfall – Yosemite",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/yose/learn/nature/rockfall.htm",
+      "region": "US",
+      "published": "2026-01-12",
       "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
+      "license": "Facts only. Text in our own words."
+    },
+    "cdcls": {
+      "title": "Landslides and Mudslides and Your Safety",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/landslides-and-mudslides/about/index.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "slides": {
+      "title": "Signs of landslide development and actions during a landslide",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "zionsafe": {
+      "title": "Safety",
+      "publisher": "US National Park Service, Zion",
+      "url": "https://www.nps.gov/zion/planyourvisit/safety.htm",
+      "region": "US",
+      "published": "2026-05-28",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "scothelp": {
       "title": "Calling for help",
@@ -26,77 +53,88 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "yosefall": {
-      "title": "Rockfall",
-      "publisher": "US National Park Service, Yosemite",
-      "url": "https://www.nps.gov/yose/learn/nature/rockfall.htm",
-      "region": "US",
-      "published": "2026-01-12",
+    "emergency": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
       "checked": "2026-12-29",
-      "license": "US public domain"
-    },
-    "zionsafe": {
-      "title": "Safety",
-      "publisher": "US National Park Service, Zion",
-      "url": "https://www.nps.gov/zion/planyourvisit/safety.htm",
-      "region": "US",
-      "published": "2026-05-28",
-      "checked": "2026-12-29",
-      "license": "US public domain"
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
     "en": "Rockfall",
-    "ru": "Камнепад"
+    "ru": "Камнепад и обвал скалы"
   },
   "scope": {
-    "en": "On foot near a cliff or a slope of loose rocks.",
-    "ru": "Если вы пешком у скалы или у склона с осыпью."
+    "en": "On foot near a cliff, on a slope of loose rocks or beside a road or trail.",
+    "ru": "Для тех, кто идёт пешком у скалы, по осыпи, вдоль дороги или по тропе."
   },
   "terms": {
-    "en": "falling stones cliff rock fall rockfall scree talus boulders rock avalanche",
-    "ru": "камнепад падают камни обвал скала осыпь валуны сыплются камни"
+    "en": "rockfall boulders cliff rocks falling scree talus falling stones rock fall",
+    "ru": "камнепад обвал скала валуны осыпь камни падают сыплются серпантин"
   },
   "steps": [
     {
       "text": {
-        "en": "Move quickly away from the cliff. If rocks are already falling above you and you cannot get clear, take cover immediately behind the largest boulder nearby. Protect your head with your backpack.",
-        "ru": "Быстро уходите от скалы. Если камни уже падают сверху и вы не успеваете уйти, сразу укройтесь за самым крупным валуном поблизости. Прикройте голову рюкзаком."
+        "en": "If rocks fall above you near the foot of a cliff or on a slope of loose rocks, take cover behind the largest nearby boulder immediately. If you have a backpack, pull it over your head. Wait for the falling rocks to stop before moving away. On the valley floor away from the base, move away from the cliff immediately.",
+        "ru": "Если у подножия скалы или на каменистой осыпи сверху падают камни, сразу укройтесь за самым крупным валуном рядом. Если есть рюкзак, прикройте им голову. Подождите, пока камни перестанут падать, и только тогда уходите. На дне долины вдали от подножия сразу уходите дальше от скалы."
       },
       "support": [
         {
-          "source": "yosefall",
+          "source": "rock",
           "passage": "What Should I do in the Event of a Rockfall?"
         },
         {
           "source": "zionsafe",
-          "passage": "Rockfall, shelter and backpack"
+          "passage": "Rockfall, shelter behind a nearby boulder and head protection"
         }
       ]
     },
     {
       "text": {
-        "en": "When the rocks stop falling, move as far from the foot of the cliff as you can. Do not linger on the slope. More rocks can fall without warning.",
-        "ru": "Когда камни перестанут падать, быстро отойдите как можно дальше от подножия скалы. Не задерживайтесь на осыпи. Камни могут снова посыпаться без предупреждения."
+        "en": "When the rocks stop falling, move quickly away from the cliff and loose rocks. More rocks can fall without warning, even in dry weather. Do not return to look. Never throw or roll rocks. People may be below.",
+        "ru": "Когда камни перестанут падать, быстро отойдите от скалы и осыпи. Камнепад может повториться без предупреждения даже в сухую погоду. Не возвращайтесь посмотреть. Не бросайте и не скатывайте камни. Внизу могут быть люди."
       },
       "support": [
         {
-          "source": "yosefall",
+          "source": "rock",
           "passage": "What Should I do in the Event of a Rockfall?"
         },
         {
+          "source": "rock",
+          "passage": "What Causes Rockfall?"
+        },
+        {
           "source": "zionsafe",
-          "passage": "Rockfall can occur at any time"
+          "passage": "Cliff edges and rockfall, people below"
         }
       ]
     },
     {
       "text": {
-        "en": "Check for missing or injured people from safety. Call the emergency number if someone is missing, hurt or trapped. Report the location, the last place you saw them and any continuing danger. Do not expose yourself to falling rocks to reach them.",
-        "ru": "Из безопасного места проверьте, все ли на месте и нет ли раненых. Если кто-то пропал, пострадал или оказался в ловушке, звоните в экстренную службу. Сообщите, где вы, где в последний раз видели человека и сохраняется ли опасность. Не идите под падающие камни за пострадавшим."
+        "en": "From safety, check for missing or injured people. Call emergency services immediately if anyone is missing, trapped, injured or in danger. Give the location, last sighting and remaining hazards. Do not expose yourself to falling rocks. Report the rockfall promptly to local authorities. Watch for fallen rocks and damaged roads. Respect road and trail closures.",
+        "ru": "Из безопасного места проверьте, все ли на месте и нет ли раненых. Если кто-то пропал, пострадал, оказался в ловушке или в опасности, сразу вызывайте экстренную службу. Назовите место, где в последний раз видели человека, и сохраняющиеся угрозы. Не идите под падающие камни. Сразу сообщите о камнепаде местным властям. На дороге следите за камнями и повреждениями. Соблюдайте запреты на проезд и проход."
       },
       "support": [
+        {
+          "source": "rock",
+          "passage": "What Should I do in the Event of a Rockfall?"
+        },
+        {
+          "source": "cdcls",
+          "passage": "Driving and blocked roads"
+        },
+        {
+          "source": "slides",
+          "passage": "Report a landslide"
+        },
+        {
+          "source": "rock",
+          "passage": "Report rockfalls"
+        },
         {
           "source": "scothelp",
           "passage": "How to deal with an emergency, danger to the group"
@@ -104,26 +142,6 @@
         {
           "source": "emergency",
           "passage": "WHAT, WHERE, INJURIES and MISSING/OVERDUE"
-        },
-        {
-          "source": "yosefall",
-          "passage": "What Should I do in the Event of a Rockfall?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Respect trail closures and warning signs. Stay away from the cliff if in doubt. Rockfall can happen even in dry, settled weather. Do not throw or roll stones. People may be below.",
-        "ru": "Соблюдайте запреты на проход и предупреждения на тропах. При сомнениях держитесь подальше от скалы. Камнепад возможен и в сухую тихую погоду. Не бросайте и не скатывайте камни. Внизу могут быть люди."
-      },
-      "support": [
-        {
-          "source": "yosefall",
-          "passage": "What Causes Rockfall?"
-        },
-        {
-          "source": "zionsafe",
-          "passage": "Cliff edges and rockfall, people below"
         }
       ]
     }

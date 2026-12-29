@@ -2,7 +2,7 @@
   "format": 1,
   "id": "trail-wildfire",
   "version": 1,
-  "urgency": "immediate",
+  "urgency": "plan",
   "medical": true,
   "symbol": "flame.fill",
   "license": "GPL-3.0-or-later",
@@ -38,22 +38,22 @@
   },
   "values": {},
   "title": {
-    "en": "Wildfire on the trail",
-    "ru": "Природный пожар в походе"
+    "en": "Plan an escape from a trail fire",
+    "ru": "План отхода при пожаре в походе"
   },
   "scope": {
-    "en": "For a fire in a forest, grassland or scrub while you are on foot.",
-    "ru": "Если вы идёте пешком и горит лес, трава или кустарник."
+    "en": "Discuss the route with your group before you set out. If you see fire now, use the card “Wildfire on the trail”.",
+    "ru": "Обсудите маршрут с группой до выхода. Если уже видите огонь, откройте карточку «Лесной пожар застал на природе»."
   },
   "terms": {
-    "en": "wildfire forest fire brush smoke grass flames fire on trail camp escape trapped outdoors",
-    "ru": "лесной пожар горит лес степь загорелась трава дым поход тропа пламя огонь отрезал путь"
+    "en": "hike wildfire escape route drill fire preparation",
+    "ru": "план отхода от лесного пожара перед походом тренировка подготовка"
   },
   "steps": [
     {
       "text": {
-        "en": "Move everyone away from the flames, smoke and vegetation at once if there is a clear way out. Follow emergency crews’ directions. Do not stop to fight the wildfire.",
-        "ru": "Если путь свободен, немедленно уведите всех подальше от огня, дыма и растительности. Следуйте указаниям спасателей. Не останавливайтесь тушить природный пожар."
+        "en": "Mark possible exits on the map. Discuss what to do if you see fire. Move everyone away from the flames, smoke and vegetation at once if there is a clear way out. Follow emergency crews’ directions. Do not stop to fight the wildfire.",
+        "ru": "Отметьте на карте свободные пути отхода. Обсудите, как вы поступите при пожаре. Если путь свободен, немедленно уведите всех подальше от огня, дыма и растительности. Следуйте указаниям спасателей. Не останавливайтесь тушить природный пожар."
       },
       "support": [
         {
@@ -64,6 +64,9 @@
           "source": "npswild",
           "passage": "Follow directions given by emergency personnel"
         }
+      ],
+      "links": [
+        "wildfire-outdoors"
       ]
     },
     {
