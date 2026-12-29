@@ -26,15 +26,6 @@
       "checked": "2026-12-29",
       "license": "Facts only. No source text is reproduced."
     },
-    "readyrad": {
-      "title": "Radiation Emergencies",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/radiation",
-      "region": "US",
-      "published": "2025-01-07",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
     "damper": {
       "title": "Fireplace, Wood Stove, and Chimney Safety",
       "publisher": "Massachusetts Department of Fire Services",
@@ -43,6 +34,15 @@
       "published": "2026-12-26",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "radinside": {
+      "title": "What to Do. Stay Inside",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/response/stay-inside.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "radwash": {
       "title": "How to Self-Decontaminate after a Radiation Emergency",
@@ -137,18 +137,6 @@
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "NUCLEAR DETONATIONS:"
-        },
-        {
-          "source": "readyrad",
-          "passage": "If you are outside, lie face down to protect exposed skin from the heat and flying debris"
-        },
-        {
-          "source": "readyrad",
-          "passage": "take cover from the blast behind anything that might offer protection"
-        },
-        {
           "source": "blast",
           "passage": "Survive during and be safe after"
         }
@@ -180,10 +168,6 @@
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "STAY INSIDE:"
-        },
-        {
           "source": "damper",
           "passage": "Check that the damper is open before lighting the fire."
         },
@@ -194,6 +178,10 @@
         {
           "source": "radfaq",
           "passage": "Get inside, stay inside and stay tuned"
+        },
+        {
+          "source": "radinside",
+          "passage": "Closing doors, windows and outside air intakes"
         }
       ]
     },
@@ -203,18 +191,6 @@
         "ru": "Если вы были на улице или думаете, что на вас попали радиоактивные вещества, осторожно снимите верхнюю одежду, чтобы не поднять пыль. Не трогайте глаза, нос и рот. Уберите одежду в пакет, подальше от людей и животных."
       },
       "support": [
-        {
-          "source": "readyrad",
-          "passage": "Be Safe AFTER"
-        },
-        {
-          "source": "readyrad",
-          "passage": "Build an Emergency Supply Kit."
-        },
-        {
-          "source": "readyrad",
-          "passage": "or if you think you have radioactive material on your body"
-        },
         {
           "source": "radwash",
           "passage": "Remove clothes, wash and protect wounds"
@@ -254,24 +230,12 @@
       },
       "support": [
         {
-          "source": "readyrad",
-          "passage": "Remain in the most protective location"
-        },
-        {
-          "source": "readyrad",
-          "passage": "STAY INSIDE:"
-        },
-        {
-          "source": "readyrad",
-          "passage": "threatened by an immediate hazard (e.g., fire, gas leak, building collapse, or serious injury)"
-        },
-        {
-          "source": "readyrad",
-          "passage": "unless threatened by an immediate hazard"
-        },
-        {
           "source": "radfaq",
           "passage": "Get inside, stay inside and stay tuned"
+        },
+        {
+          "source": "blast",
+          "passage": "Stay inside unless the authorities direct otherwise, page one"
         }
       ]
     },
