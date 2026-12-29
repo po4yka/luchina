@@ -35,11 +35,13 @@ extension SceneDrawing {
 
     /// Clean water falls into the waste bucket. The spout never touches the bucket.
     mutating func washStation(_ t: Float) {
-        contact([-0.35, -0.7, 0], width: 0.86, depth: 0.77)
         contact([0.29, -0.7, 0], width: 0.57, depth: 0.57)
         box([-0.35, -0.04, 0], [0.83, 0.08, 0.75], .wood, radius: 0.02)
         for x: Float in [-0.67, -0.04] {
-            for z: Float in [-0.27, 0.27] { box([x, -0.39, z], [0.07, 0.62, 0.07], .wood) }
+            for z: Float in [-0.27, 0.27] {
+                contact([x, -0.7, z], width: 0.21, depth: 0.21)
+                box([x, -0.39, z], [0.07, 0.62, 0.07], .wood)
+            }
         }
         box([-0.24, 0.3, 0], [0.55, 0.6, 0.51], .sky, radius: 0.067)
         cylinder([-0.24, 0.625, 0], radius: 0.1, height: 0.06, .blue)
