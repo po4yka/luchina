@@ -33,6 +33,10 @@ The keys with the prefix `call.` are subjects that have no guide: `call.birth` a
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
 
+An optional `exact` array gives whole queries for one guide. The app ignores case, punctuation, extra spaces and the difference between Russian е and ё. Use a complete phrase when a shared word alone can suggest a different emergency. For `lightning-strike` and `swept-away`, the word index uses only hazard names. The app also compares complete entries from [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) for these two subjects. This keeps words such as “hit” and “current” out of the list of isolated triggers.
+
+An exact match selects the same guide in the list, in question suggestions and in subject detection. An unavailable urgent guide gives the regional call if there is one. An unavailable nonurgent guide or a missing call gives no guide for that exact query. A situation filter in Extreme weather has no effect on search.
+
 ## Ranking
 
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
