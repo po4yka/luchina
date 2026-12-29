@@ -58,6 +58,10 @@ struct Guide: Identifiable {
     /// Resolve references in the language of the steps. Only the current library can supply a destination.
     func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         guard steps.indices.contains(step), !discreet else { return [] }
+        if WeatherGuides.ids.contains(id) {
+            return WeatherGuides.links(from: self, step: step, in: Guide.catalog(app, library: library))
+                .filter { !steps[step].links.contains($0.id) }
+        }
         let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
         // The step numbers below belong to version one. New packages can reorder the steps.
         let routes: [String] = switch (version == 1 ? id : "", step) {
@@ -220,6 +224,9 @@ struct KnowledgeView: View {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
+                if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
+                    WeatherLink()
+                }
                 if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
@@ -247,6 +254,7 @@ struct KnowledgeView: View {
         .onChange(of: revision, initial: true) { _ = cache.search(app, revision: revision) }
         .onChange(of: app) { _ = cache.search(app, revision: revision) }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
+        .navigationDestination(for: WeatherLink.Route.self) { _ in WeatherGuideList() }
         .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
@@ -387,6 +395,8 @@ struct GuideView: View {
     @AccessibilityFocusState private var reading: Bool
     private var guide: Guide { place.guide }
     private var step: Int { place.step }
+    private var weather: Bool { WeatherGuides.ids.contains(guide.id) }
+
     private var position: Int { step - place.path.lowerBound + 1 }
     private var count: Int { place.path.count }
     private var isWithdrawn: Bool {
@@ -508,7 +518,7 @@ struct GuideView: View {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+                    if step == 0 && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
                     if let choice = guide.steps[place.path.lowerBound].choice {
                         Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
                     }
@@ -524,7 +534,7 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || weather { scope.accessibilityHidden(step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts

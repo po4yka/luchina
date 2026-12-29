@@ -90,3 +90,39 @@ The later revisions of `chemical-release` and `missing-child` changed the instru
 | `help-someone-abused/8` | `supportRemains` | The support link remains when the person stays and when the person returns. It shows no delivery result. |
 | `intimate-image-threats/9` | `otherDevice` | When someone can check the first phone, the help prompt appears only on the second phone. |
 | `kidnapped/6` | `dailyRhythm` | A marker repeats a cycle past food, water, a book and a bed. The clock sets no schedule. **Russian scope change.** The guide now names hostage-taking alongside kidnapping. The English scope already covered both. |
+
+## Weather guides
+
+The following comparison uses the [source steps](../../Luchina/Resources/Guides) in English and Russian and the existing scene code at `50741d3`. The full guides changed. Each row records which part of the new step still matches the existing Debug scene. No scene supplies the complete instruction. The check does not approve a scene for a guide or establish how it renders on a device.
+
+| Guide and step | Scene | What the scene shows and where it applies |
+| --- | --- | --- |
+| `lightning/1` | `thunderShelter` | A substantial building offers shelter. The tent does not. |
+| `lightning/3` | `thunderRidge` | The route leaves high ground. Low trees on the way do not make a safe shelter. |
+| `lightning/4` | `thunderSeparation` | People move away from the shore and fence. |
+| `lightning/5` | `thunderBoat` | The person anchors and gets low in an open boat when return is impossible. |
+| `lightning/6` | `thunderRoom` | The person avoids windows, plumbing and electrical connections. |
+| `strong-wind/1` | `dryRefuge` | An interior refuge avoids windows. A basement requires no flood risk. |
+| `strong-wind/2` | `leaveTrailer` | A person leaves a mobile home before the strong wind arrives. |
+| `strong-wind/3` | `roadCover` | The vehicle provides cover from wind only. Tornadoes and floods require separate decisions. |
+| `strong-wind/4` | `wheelGap` | The driver keeps both hands on the wheel, reduces speed and allows more space. |
+| `strong-wind/5` | `reportWire` | A person stays away from a fallen line and reports it. The text gives the minimum distance. |
+| `strong-wind/6` | `floodFloors` | Higher floors give a way out of rising water. An enclosed attic can trap a person. |
+| `strong-wind/7` | `stormKit` | A loose chair moves inside before high winds. |
+| `strong-wind/8` | `wetEquipment` | A person avoids contact with wet electrical equipment. |
+| `heatstroke/1` | `heatSkin` | Skin can be wet or dry. The text gives other emergency signs. |
+| `heatstroke/8` | `coolingWatch` | A helper fans wet skin by hand during cooling. The scene gives no delay or sign of recovery. |
+| `hot-weather/4` | `coolCloth` | A wet sleeve helps cool the skin. |
+| `extreme-cold/4` | `infantWarmth` | An awake adult supports the head of a baby. The scene gives no sleep instruction. |
+| `extreme-cold/7` | `winterLayers` | Layers protect against cold. |
+| `extreme-cold/8` | `coldDoorway` | The person still shivers on entry. Getting indoors does not establish recovery. |
+| `hypothermia/1` | `seatedShiver` | Shivering is one possible sign. |
+| `hypothermia/3` | `infantTone` | The baby has low muscle tone. |
+| `hypothermia/4` | `shelteredRoute` | The helper moves the person gently to shelter. |
+| `hypothermia/6` | `sharedWarmth` | A helper shares warmth under dry covers when help is far away. |
+| `hypothermia/9` | `warmConversation` | The helper stays and talks to the person. |
+| `frostbite/6` | `underArms` | Body warmth applies only after the risk of refreezing has passed. |
+| `frostbite/8` | `dressedHand` | A loose dry dressing protects the raised hand. |
+| `car-in-snow/8` | `sharedSeat` | Occupants stay close for warmth while the car is safe. |
+| `car-in-snow/9` | `cabinMobility` | Occupants move their limbs only while safe inside. Suspected carbon monoxide requires immediate exit. |
+| `flood-at-home/9` | `floodSkin` | Soap and clean water remove contamination from the skin. |
