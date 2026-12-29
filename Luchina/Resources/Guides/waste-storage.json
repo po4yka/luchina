@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "waste-storage",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "trash.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "utah": {
+      "title": "Garbage and trash",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/garbage-trash/",
+      "region": "US",
+      "published": "2026-11-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "debris": {
+      "title": "Dealing with Debris and Damaged Buildings",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/natural-disasters/dealing-debris-and-damaged-buildings",
+      "region": "US",
+      "published": "2026-03-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "lids": {
+      "title": "How to Seal Up to Prevent Rodents",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/rodent-control/seal-up.html",
+      "region": "US",
+      "published": "2024-04-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "kctoilet": {
+      "title": "How to create an emergency toilet",
+      "publisher": "King County, Washington",
+      "url": "https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dohtoilet": {
+      "title": "Toilet Use During an Emergency",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/community-and-environment/wastewater-management/toilet-use-during-emergencies",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
+    }
+  },
+  "title": {
+    "en": "No rubbish collection",
+    "ru": "Мусор не вывозят"
+  },
+  "scope": {
+    "en": "For household rubbish while collections are suspended.",
+    "ru": "Как хранить бытовые отходы, пока их не вывозят."
+  },
+  "terms": {
+    "en": "garbage trash collection stopped rubbish bins food scraps refuse pests rodents flies dirty nappies",
+    "ru": "мусор не вывозят отходы баки пищевые остатки подгузники мухи крысы грызуны"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask the local waste service about collection points. Keep streets and emergency access routes clear. Do not let loose rubbish build up around your home.",
+        "ru": "Узнайте в местной службе вывоза отходов, где принимают мусор. Оставьте улицы и проезды для экстренных служб свободными. Не складывайте мусор кучами у дома."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Garbage and trash plans"
+        },
+        {
+          "source": "debris",
+          "passage": "Contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Separate food scraps and used hygiene products from dry rubbish. Seal used nappies in bags. Do not bury them.",
+        "ru": "Держите остатки еды и использованные средства гигиены отдельно от сухого мусора. Плотно закройте использованные подгузники в пакетах. Не закапывайте их."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Garbage vs. trash"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep rubbish in intact metal or thick plastic bins with tight lids to keep out rodents and flies. Clean the bins often with soap and water.",
+        "ru": "Защитите мусор от грызунов и мух. Держите его в целых баках из металла или толстого пластика с плотными крышками. Регулярно мойте баки с мылом и водой."
+      },
+      "support": [
+        {
+          "source": "lids",
+          "passage": "Seal up food and water sources inside"
+        },
+        {
+          "source": "lids",
+          "passage": "Seal up nesting sites and food sources outside"
+        },
+        {
+          "source": "utah",
+          "passage": "Garbage and trash plans"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Store sealed toilet waste separately, out of reach of children and animals. Only add it to household rubbish if local officials specifically announce permission during the emergency.",
+        "ru": "Завязанные пакеты из временного туалета храните отдельно, вдали от детей и животных. Сдавайте их с бытовым мусором, только если власти объявили, что на время аварии это разрешено."
+      },
+      "support": [
+        {
+          "source": "kctoilet",
+          "passage": "Secure storage"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "Disposal"
+        },
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep children and pets away from chemical spills. Leave damaged or unlabelled containers alone. Clearly mark intact, identified containers and set them aside for hazardous waste collection. Never mix, burn or pour chemicals down a drain.",
+        "ru": "Не подпускайте детей и животных к разлитым химикатам. Не трогайте повреждённые ёмкости и тару без этикеток. Целые ёмкости с известным содержимым подпишите и отложите для сдачи опасных отходов. Не смешивайте, не сжигайте и не сливайте химикаты в канализацию."
+      },
+      "support": [
+        {
+          "source": "debris",
+          "passage": "General cautions when re-entering damaged homes and buildings"
+        },
+        {
+          "source": "debris",
+          "passage": "Contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After touching rubbish, scrub hands with soap for at least {wash} seconds. Rinse with clean running water. Keep food and drinking water in separate, tightly closed containers.",
+        "ru": "После контакта с мусором трите руки с мылом не меньше {wash} секунд. Смойте под чистой струёй. Храните продукты и питьевую воду в отдельных плотно закрытых ёмкостях."
+      },
+      "support": [
+        {
+          "source": "cdchandwash",
+          "passage": "Key times to wash hands"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        },
+        {
+          "source": "lids",
+          "passage": "Seal up food and water sources inside"
+        }
+      ],
+      "links": [
+        "hygiene-without-water#wash"
+      ],
+      "timer": "wash",
+      "timerEnd": {
+        "en": "Rinse your hands with safe running water.",
+        "ru": "Смойте мыло под струёй безопасной воды."
+      }
+    }
+  ]
+}

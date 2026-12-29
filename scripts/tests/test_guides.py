@@ -99,9 +99,34 @@ class GuideTests(unittest.TestCase):
                     verifier["check_references"](guides, {source}, {target})
                 verifier["check_references"](guides, {source}, {source, target})
 
+    def test_a_step_link_needs_a_visible_target_and_a_real_anchor(self):
+        source = {"id": "start", "title": {"en": "Start", "ru": "Начало"}, "scope": None,
+                  "steps": [{"text": {"en": "Read", "ru": "Читайте"}, "links": ["target#wash"]}]}
+        target = {"id": "target", "title": {"en": "Target", "ru": "Цель"}, "scope": None,
+                  "steps": [{"text": {"en": "Wash", "ru": "Вымойте"}, "anchor": "wash"}]}
+        cards = {"start": source, "target": target}
+        verifier["check_references"](cards, set(cards))
+        with self.assertRaisesRegex(ValueError, "hidden target"):
+            verifier["check_references"](cards, {"start"})
+        with self.assertRaisesRegex(ValueError, "hidden target"):
+            verifier["check_references"](cards, set(cards), {"target"})
+        target["steps"][0].pop("anchor")
+        with self.assertRaisesRegex(ValueError, "missing step"):
+            verifier["check_references"](cards, set())
+        source["steps"][0]["links"] = ["start"]
+        with self.assertRaisesRegex(ValueError, "unknown or self link"):
+            verifier["check_references"](cards, set())
+
+    def test_malformed_steps_cannot_skip_instructions(self):
+        self.reject("invalid links", lambda guide: guide["steps"][0].update(links=["target#"]))
+        self.reject("invalid links", lambda guide: guide["steps"][0].update(links=["one", "one"]))
+        self.reject("invalid choices", lambda guide: guide["steps"][0].update(choice=guide["title"]))
+        self.reject("timer message without a timer", lambda guide: guide["steps"][-1].update(timerEnd=guide["title"]))
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
+        self.reject("unknown unit or amount", lambda guide: guide["values"]["rinse"].update(amount=True))
         self.reject("different values", lambda guide: guide["steps"][0]["text"].update(ru="Охлаждайте."))
         self.reject("unused values", lambda guide: guide["steps"].pop())
         salt = {"amount": 0.5, "unit": "teaspoon", "source": "who", "quote": "half a teaspoon of salt"}
@@ -111,17 +136,108 @@ class GuideTests(unittest.TestCase):
             verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
         verifier["check_value"](guide, "signals", {"amount": 6, "unit": "count", "source": "who", "quote": "six blasts in a minute"})
 
+    def test_speech_keeps_the_displayed_quantities_in_order(self):
+        guide = verifier["load"](GUIDES / "safer-water.json")
+        step = next(s for s in guide["steps"] if "{strength-low}" in s["text"]["en"])
+        for language in ("en", "ru"):
+            step["speech"][language] = step["speech"][language].replace("{strength-low}", "{strength-high}")
+        with self.assertRaisesRegex(ValueError, "different values in speech and text"):
+            verifier["check_guide"](guide, "safer-water")
+
+    def test_water_and_hygiene_units_and_sources(self):
+        # A quote can contain more than one number or unit. A valid source ID alone
+        # does not distinguish drinking water from container cleaning.
+        cdc = "https://www.cdc.gov/"
+        height = cdc + "cryptosporidium/prevention/"
+        safe = cdc + "water-emergency/about/index.html"
+        epa = "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+        storage = cdc + "global-water-sanitation-hygiene/about/about-safe-water-storage.html"
+        formula = cdc + "infant-toddler-nutrition/formula-feeding/preparation-and-storage.html"
+        special = cdc + "infant-feeding-emergencies-toolkit/php/special-considerations.html"
+        power = "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+        supply = "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/"
+        store = cdc + "water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html"
+        period = cdc + "natural-disasters/response/managing-your-period-during-a-natural-disaster.html"
+        oregon = "https://www.oregon.gov/oem/Documents/B2WR-Activities-14-18-EN.pdf"
+        advisory = cdc + "water-emergency/about/drinking-water-advisories-an-overview.html"
+        personal = cdc + "water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html"
+        wells = cdc + "water-emergency/about/how-to-disinfect-wells-after-an-emergency.html"
+        air = ("minute", cdc + "floods/safety/reentering-your-flooded-home-safety.html")
+        dry = ("hour", cdc + "natural-disasters/safety/index.html")
+        alcohol = ("percent", cdc + "clean-hands/about/hand-sanitizer.html")
+        wash = ("second", cdc + "clean-hands/about/index.html")
+        altitude = {"altitude": ("metre", height), "altitude-feet": ("foot", height)}
+        expected = {
+            "emergency-laundry": {"wash": ("second", cdc + "hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html")},
+            "diaper-change": {"alcohol": alcohol, "wash": ("second", cdc + "hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html")},
+            "dishwashing": {**altitude, "rinse": ("celsius", advisory), "boil": ("minute", advisory), "boil-high": ("minute", advisory)},
+            "field-toilet": {"wash": wash, "distance": ("foot", "https://www.nps.gov/olym/planyourvisit/wilderness-sanitation.htm")},
+            "flood-mould": {
+                "air": air, "dry-low": dry, "dry-high": dry, "mask": ("count", cdc + "mold-health/about/clean-up.html"),
+                "side": ("foot", "https://www.epa.gov/mold/mold-cleanup-your-home"),
+            },
+            "flooded-well": {
+                "sample-low": ("day", wells), "sample-high": ("day", wells), "follow-low": ("week", wells),
+                "follow-high": ("week", wells), "repeat-low": ("month", wells), "repeat-high": ("month", wells),
+            },
+            "handwashing-station": {"wash": wash},
+            "heater-water": {
+                **altitude, "boil": ("minute", safe), "boil-high": ("minute", safe),
+                "risk-age": ("year", "https://www.nj.gov/health/cd/documents/topics/legion/legionella_water_heater_guidance.pdf"),
+            },
+            "household-diarrhoea": {"wash": wash, "wait": ("hour", cdc + "norovirus/prevention/index.html")},
+            "hygiene-without-water": {"wash": wash, "alcohol": alcohol},
+            "infant-feeding": {
+                **altitude, "boil": ("minute", special), "boil-high": ("minute", special), "off": ("hour", special),
+                "wait": ("minute", formula), "premature": ("month", formula), "weeks": ("week", formula),
+                "begin": ("hour", formula), "use": ("hour", formula), "chilled": ("hour", formula), "hot": ("celsius", formula),
+                "cold": ("celsius", power), "cold-f": ("fahrenheit", power), "warm": ("hour", power),
+                "alcohol": ("percent", cdc + "breastfeeding/php/guidelines-recommendations/feeding-your-child-safely-during-a-disaster.html"),
+            },
+            "menstrual-hygiene": {"change-low": ("hour", period), "change-high": ("hour", period), "alcohol": alcohol},
+            "safer-water": {
+                **altitude, "boil": ("minute", safe), "boil-high": ("minute", safe), "storage": ("year", epa),
+                "strength-low": ("percent", safe), "strength-high": ("percent", safe), "volume": ("litre", safe),
+                "drops": ("drop", safe), "stand": ("minute", epa), "stand-again": ("minute", epa),
+                "epa-low": ("percent", epa), "epa-high": ("percent", epa),
+            },
+            "sewage-spill": {
+                "wash": wash,
+                "wall": ("hour", "https://seattle.gov/utilities/your-services/sewer-and-drainage/side-sewers/backups"),
+                "air": air, "dry-low": dry, "dry-high": dry,
+                "dry": ("hour", "https://www.epa.gov/septic/resolving-septic-system-malfunctions"),
+            },
+            "shelter-hygiene": {"wash": wash, "alcohol": alcohol},
+            "toilet-without-water": {"wash": ("second", personal), "alcohol": ("percent", personal)},
+            "waste-storage": {"wash": wash},
+            "water-containers": {
+                "low": ("percent", storage), "high": ("percent", storage), "bleach": ("teaspoon", storage),
+                "water": ("litre", storage), "wait": ("second", storage),
+            },
+            "water-temperature": {
+                "cool-low": ("fahrenheit", store), "cool-high": ("fahrenheit", store),
+                "cool-c-low": ("celsius", oregon), "cool-c-high": ("celsius", oregon),
+            },
+            "water-supply": {"litres": ("litre", supply), "days": ("day", supply), "months": ("month", store), "weeks": ("week", store)},
+        }
+        for name, values in expected.items():
+            with self.subTest(name=name):
+                guide = verifier["load"](GUIDES / f"{name}.json")
+                actual = {key: (value["unit"], guide["sources"][value["source"]]["url"])
+                          for key, value in guide["values"].items()}
+                self.assertEqual(actual, values)
+
     def test_a_number_has_its_unit(self):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
-            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C|degrees? Celsius|градус(?:ов|а)? Цельсия", "fahrenheit": "°F|degrees? Fahrenheit|градус(?:ов|а)? Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }
         for path in sorted(GUIDES.glob("*.json")):
             guide = verifier["load"](path)
-            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech")]:
+            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech", "choice", "timerEnd")]:
                 for words in (text or {}).values():
                     for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
                         unit = guide["values"][match[1]]["unit"]

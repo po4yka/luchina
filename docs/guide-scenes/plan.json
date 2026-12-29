@@ -155,20 +155,6 @@
       ["terrain", "The livestock plan links an appropriate vehicle, experienced handlers and a safe destination.", "Check the alternative when transport is unavailable."]
     ]
   },
-  "safer-water": {
-    "version": 1,
-    "content": "55b2ab68445490f4",
-    "steps": [
-      ["decision", "The selector prefers available bottled water, flags even clear surface water for treatment and excludes heating systems and suspect sources. Possible fuel, toxic chemical or radioactive contamination blocks both treatment paths and reveals another source.", "Compare clear river water with bottled water, then select possible chemical contamination. Check that neither treatment path offers a safe result."],
-      ["equipment", "In cloudy water, sediment settles before water passes through clean cloth, a paper towel or a coffee filter. Boiling and disinfection remain separate choices.", "Pause after the filter and identify the remaining treatment choice before any storage or use."],
-      ["equipment", "The rolling boil view compares the minimum times on the card at different altitudes. Natural cooling precedes storage in a clean container with a tight lid.", "Switch altitude branches and compare the minimum boiling periods on the card. Trace the sequence from rolling boil through cooling to storage."],
-      ["decision", "If boiling is unavailable, the view highlights medical advice and checks storage, ingredients and any drinking water instructions. Unknown or unsuitable bleach strength blocks the amount on the card and reveals the tablet alternative.", "Compare suitable, unsuitable and unknown label strengths. Check that the last two cannot open the amount on the card."],
-      ["decision", "Only suitable bleach without drinking water instructions on its label reveals a clean dropper and separate views for clear water and cloudy, coloured or very cold water. Amounts stay on the card.", "Change the label to one with drinking water instructions. Check that the dropper branch disappears before comparing water conditions."],
-      ["decision", "After stirring and the first wait, the odour check branches. Without a chlorine smell, the repeat addition from the card appears before the second wait. Both paths end at a clean container with a tight lid.", "Replay both odour branches. Check that the repeat addition comes before the extra wait only on the branch without a chlorine smell."],
-      ["decision", "Drinking water tablets show different label strengths and waiting periods. Pool products stay excluded. The medical advice panel shows pregnancy, thyroid problems, iodine allergy and duration limits for iodine.", "Compare drinking water and pool products. Select each iodine restriction and check that the corresponding option stays blocked."],
-      ["equipment", "The filter cutaway follows droplets past the outlet to the choice of boiling or disinfection. The manufacturer instructions stay beside the filter.", "Trace a droplet out of the filter and identify both remaining choices. Check that no safe water indicator appears at the outlet."]
-    ]
-  },
   "share-status": {
     "version": 2,
     "content": "28c3f5c45ab48c23",
@@ -180,11 +166,11 @@
   },
   "water-containers": {
     "version": 1,
-    "content": "cd987d783f62d6c7",
+    "content": "d2c82c2de58e2439",
     "steps": [
-      ["equipment", "A tight lid turns onto a food-grade container. A narrow neck appears as the preferred option and glass stays excluded.", "Rotate the neck to see where the lid seals. Compare the preferred narrow opening with the excluded glass vessel."],
-      ["decision", "Two similar containers reveal different histories. Previous use for bleach, pesticides or other toxic chemicals blocks reuse.", "Switch the previous contents of identical containers and check which history rules out reuse."],
-      ["equipment", "A cutaway shows soap on the inner surface and rinse water carrying it away.", "Look inside the shoulder and base of the container as rinse water carries the last soap away."],
+      ["decision", "Take a container for food or drinking water that closes tightly. It must not be glass. A narrow neck is better.", "Text first. Identify the purpose of the solution and handling of the empty vessel before continuing."],
+      ["decision", "Never use a container that held bleach, pesticides or other toxic chemicals.", "Text first. Identify the purpose of the solution and handling of the empty vessel before continuing."],
+      ["decision", "Wash the container with soap and rinse it fully with water.", "Text first. Identify the purpose of the solution and handling of the empty vessel before continuing."],
       ["decision", "A household chlorine bleach bottle turns to reveal strength, scent and added cleaners. A mismatch opens the bottled water option without a quantity estimate.", "Turn the bottle to compare strength and additives with the card. Select a mismatch and check that no estimated quantity appears."],
       ["home", "The window opens and rubber gloves and eye protection appear before the bleach. Other cleaners remain separate.", "Pause before the cleaning product appears and locate the open window, rubber gloves, eye protection and separate cleaners."],
       ["equipment", "A split view keeps the measuring spoon and container cleaning solution on the cleaning side. Both drinking the solution and transferring this amount to drinking water stay blocked.", "Follow the measuring spoon through the cleaning view and check that neither the solution nor this amount enters the drinking water path."],
@@ -196,16 +182,17 @@
   },
   "water-supply": {
     "version": 1,
-    "content": "2002e793fcb63c24",
+    "content": "6c0f6129df5eba4f",
     "steps": [
-      ["supplies", "Rows show the daily drinking water minimum for each person over the initial period on the card. Extra containers appear only when space permits.", "Change the example household size and compare the daily minimum rows with extra storage that appears only when space permits."],
-      ["supplies", "The drinking supply stays in place as separate water moves beside a cooking pot, wash basin and pet bowl.", "Hide the drinking supply and locate separate water for cooking, washing and pets."],
-      ["supplies", "Child, pregnancy, breastfeeding, illness and heat examples add water without estimating amounts. Separate views show formula and medical devices that need water.", "Switch among household needs and hot weather. Identify which additional containers serve formula or equipment without inferring a quantity."],
+      ["decision", "Store at least 3 litres of drinking water per person per day. Start with 3 days. If you can, build up a 2-week supply.", "Text first. Identify the reserve or storage condition before continuing."],
+      ["supplies", "A marked utility container descends into a separate tray.", "Check the crossed cup and gap between trays with the colour hidden."],
+      ["decision", "Store extra water for children, pregnancy, breastfeeding, illness and hot weather. Plan for baby formula. If a medical device needs water, plan for an outage with your care team.", "Text first. Identify the reserve or storage condition before continuing."],
       ["supplies", "The shop bottle rotates to reveal its expiry date while the seal stays intact.", "Turn the shop bottle until both the unbroken seal and the expiry date are visible."],
       ["equipment", "In the tap water example, the container preparation guide opens before the first fill.", "Trace the tap water storage path backward from the first fill and locate the container preparation step."],
       ["supplies", "Each container gets a drinking water label and date. The calendar then moves to the replacement interval for stored tap water.", "Advance to the interval on the card and identify which dated containers hold stored tap water due for replacement."],
       ["home", "A cutaway follows the water supply to cool, dark storage away from petrol, pesticides and other toxic products.", "Open the storage cutaway and locate the water relative to light, heat and the separate fuel and pesticide area."],
-      ["decision", "A person rests in a cool place with water within reach. Only an official instruction reveals a limit on how much to drink.", "Compare the ordinary and official restriction views. Check that water stays within reach and only the second view shows a limit."]
+      ["decision", "A person rests in a cool place with water within reach. Only an official instruction reveals a limit on how much to drink.", "Compare the ordinary and official restriction views. Check that water stays within reach and only the second view shows a limit."],
+      ["decision", "Discard water if it smells unusual, the container is damaged or floodwater touched it. Replace it with safe water.", "Text first. Identify the reserve or storage condition before continuing."]
     ]
   },
   "abuse-warning-signs": {
@@ -333,6 +320,28 @@
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+    ]
+  },
+  "field-toilet": {
+    "version": 1,
+    "content": "c7cd144fbbd06304",
+    "steps": [
+      ["decision", "Find out where the toilets are and where to take waste. Use a working toilet if possible. Check local rules for taking waste out.", "Text first. Identify the local waste rule and hygiene precaution before continuing."],
+      ["decision", "If there is no toilet, take sealable waste bags and a leakproof container. Pack waterproof gloves, clean dressings, toilet paper, soap and safe water for handwashing.", "Text first. Identify the local waste rule and hygiene precaution before continuing."],
+      ["decision", "Choose a site away from food, tents, paths and water. Follow local rules. Before toilet use, set up a place to wash and dispose of soapy water at least 200 feet from camp and water sources. Keep soap out of streams and lakes.", "Text first. Identify the local waste rule and hygiene precaution before continuing."],
+      ["decision", "Cover cuts with clean, dry dressings. Wear waterproof gloves. Seal the waste in a bag and put it in the transport container. Take used paper, wipes, nappies and period products with you. Do not burn the paper.", "Text first. Identify the local waste rule and hygiene precaution before continuing."],
+      ["decision", "After toilet use or waste handling, remove gloves and immediately scrub hands with soap for at least 20 seconds at the prepared washing area. Rinse with clean running water.", "Text first. Identify the local waste rule and hygiene precaution before continuing."],
+      ["decision", "Keep waste sealed and away from animals. Take it to the approved disposal point.", "Text first. Identify the local waste rule and hygiene precaution before continuing."]
+    ]
+  },
+  "water-temperature": {
+    "version": 1,
+    "content": "9f420b6cad512909",
+    "steps": [
+      ["decision", "Store water you bottle yourself at 10–21 °C (50–70 °F). Choose a cool, dark place away from fuel, pesticides and other toxic products.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
+      ["decision", "Before extreme heat or frost, move the supply indoors if the car or garage cannot stay cool and above freezing. Water expands as it freezes and can damage containers.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
+      ["decision", "Keep a usable supply of liquid water. If you use melted ice, use only ice made from safe water and protected from contamination.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
+      ["decision", "Check the container and seal. Discard water from a cracked, leaking or contaminated container. If bottled water has an unusual smell, discard it even if the seal was intact. Replace it with safe water.", "Text first. Identify the storage hazard and the condition of the container before continuing."]
     ]
   }
 }

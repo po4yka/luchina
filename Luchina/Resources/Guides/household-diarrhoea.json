@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "household-diarrhoea",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "illness": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "noro": {
+      "title": "How to Prevent Norovirus",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/norovirus/prevention/index.html",
+      "region": "US",
+      "published": "2025-01-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "clean": {
+      "title": "When and How to Clean and Disinfect Your Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdchandwash": {
+      "title": "About Handwashing",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "region": "US",
+      "published": "2024-02-16",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "scotland": {
+      "title": "Washing clothes at home",
+      "publisher": "NHS Scotland",
+      "url": "https://www.nipcm.hps.scot.nhs.uk/media/2374/2024-11-29-washing-clothes-at-home-leaflet-digital.pdf",
+      "region": "GB",
+      "published": "2024-11-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "wait": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "noro",
+      "quote": "Wait at least 2 days (48 hours) after symptoms stop"
+    },
+    "wash": {
+      "amount": 20,
+      "unit": "second",
+      "source": "cdchandwash",
+      "quote": "Scrub your hands for at least 20 seconds"
+    }
+  },
+  "title": {
+    "en": "Stop a stomach bug spreading at home",
+    "ru": "Как защитить семью при рвоте и поносе"
+  },
+  "scope": {
+    "en": "Household hygiene during diarrhoea or vomiting. Call emergency services for severe breathing difficulty, confusion, abnormal responses, sudden severe pain, bloody, coffee-ground or green vomit, or yellow-green vomit in a child.",
+    "ru": "Гигиена дома при поносе или рвоте. Вызывайте скорую при тяжёлой одышке, спутанности сознания, нарушении реакции на обращение или внезапной сильной боли. Также вызывайте скорую, если рвота зелёная, с кровью или похожа на кофейную гущу, у ребёнка также жёлто-зелёная."
+  },
+  "terms": {
+    "en": "diarrhea diarrhoea vomiting vomit norovirus household infection spread germs clean shared toilet",
+    "ru": "понос диарея рвота норовирус кишечная инфекция семья заразиться уборка туалет дезинфекция"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before cleaning, check the other danger signs in the linked guide for the person’s age. Seek urgent help for dehydration, blood in stools, inability to keep fluids down, concerns about a baby, stopped feeds or fewer wet nappies.",
+        "ru": "До уборки проверьте остальные опасные признаки по ссылке для нужного возраста. Срочно обращайтесь за помощью при обезвоживании, крови в стуле, если жидкость не удерживается, младенец вызывает тревогу, ребёнок перестал брать грудь или бутылочку либо реже мочит подгузники."
+      },
+      "support": [
+        {
+          "source": "illness",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "illness",
+          "passage": "Urgent advice"
+        }
+      ],
+      "links": [
+        "dehydration",
+        "child-dehydration"
+      ]
+    },
+    {
+      "text": {
+        "en": "With diarrhoea or vomiting, avoid preparing food for others if possible. If you may have norovirus, do not handle food for others or care for them while sick and for at least {wait} hours after symptoms stop.",
+        "ru": "При поносе или рвоте по возможности не готовьте для других. При подозрении на норовирус во время болезни и ещё не менее {wait} часов после исчезновения симптомов не ухаживайте за другими, не готовьте и не трогайте еду для них."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "If you are sick"
+        },
+        {
+          "source": "illness",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash hands before and after care, after toilet use or nappy changes and before food or medicine. Wet hands with safe water. Lather with soap. Scrub for at least {wash} seconds. Rinse and dry. Gel alone is not enough against norovirus.",
+        "ru": "Мойте руки до и после ухода за больным, после туалета и смены подгузника, перед едой, готовкой и приёмом или выдачей лекарств. Смочите безопасной водой. Намыльте и трите не менее {wash} секунд. Смойте, вытрите. Одного антисептика против норовируса недостаточно."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "Wash your hands well"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "Key times to wash hands"
+        },
+        {
+          "source": "cdchandwash",
+          "passage": "How it works"
+        }
+      ],
+      "timer": "wash"
+    },
+    {
+      "text": {
+        "en": "Use separate towels, washcloths and cutlery. Clean the toilet seat, flush handle, taps and door handles daily. Throw away food that vomit or faeces may have contaminated.",
+        "ru": "Пользуйтесь отдельными полотенцами, мочалками и столовыми приборами. Ежедневно мойте сиденье и кнопку смыва унитаза, краны и дверные ручки. Выбросьте еду, на которую могли попасть рвота или кал."
+      },
+      "support": [
+        {
+          "source": "illness",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        },
+        {
+          "source": "noro",
+          "passage": "Handle and prepare food safely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put on rubber or disposable gloves first. Immediately wipe up vomit or faeces with paper towels. Wipe the whole affected area. Put used towels in a plastic waste bag.",
+        "ru": "Сначала наденьте резиновые или одноразовые перчатки. Сразу уберите рвоту или кал бумажными полотенцами. Протрите весь загрязнённый участок. Положите использованные полотенца в пластиковый мусорный пакет."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "Clean and disinfect surfaces"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash hard surfaces with soap and water. Ventilate the area. Never mix products. Use a registered disinfectant labelled for norovirus. In the US, check for EPA registration. Follow the label and keep the surface wet for the full contact time.",
+        "ru": "Вымойте твёрдые поверхности водой с мылом. Проветривайте. Не смешивайте средства. Берите зарегистрированное средство с указанием на этикетке действия против норовируса. В США проверьте регистрацию в Агентстве по охране окружающей среды. Следуйте инструкции. Не давайте поверхности высохнуть раньше указанного срока."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "Clean and disinfect surfaces"
+        },
+        {
+          "source": "clean",
+          "passage": "Disinfecting"
+        },
+        {
+          "source": "clean",
+          "passage": "How to disinfect safely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After disinfection, wash the area again with hot water and soap. Remove the waste. Take off gloves and wash hands with soap and safe water.",
+        "ru": "После дезинфекции снова вымойте этот участок горячей водой с мылом. Вынесите мусор. Снимите перчатки и вымойте руки безопасной водой с мылом."
+      },
+      "support": [
+        {
+          "source": "noro",
+          "passage": "Clean and disinfect surfaces"
+        },
+        {
+          "source": "clean",
+          "passage": "Disinfecting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wear gloves. Do not shake soiled laundry. Wash it separately at once with detergent on the longest hot cycle. After loading, remove gloves and wash hands with soap and safe water. Wash again before handling clean items. Machine dry on the highest heat.",
+        "ru": "Наденьте перчатки. Не встряхивайте бельё. Сразу стирайте отдельно со средством на самом длинном горячем цикле. Сразу после загрузки снимите перчатки и вымойте руки безопасной водой с мылом. Перед контактом с чистыми вещами вымойте снова. Сушите в машине при максимальной температуре."
+      },
+      "support": [
+        {
+          "source": "illness",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        },
+        {
+          "source": "noro",
+          "passage": "Wash laundry well"
+        },
+        {
+          "source": "scotland",
+          "passage": "After putting the laundry into the washing machine and Top tips"
+        }
+      ],
+      "links": [
+        "emergency-laundry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "content": "9f420b6cad512909",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c92d77c5c208152",
+      "findings": [
+        {
+          "text": "Step 1, medium: The guide gives no measurable storage temperature target. CDC, Storing the water, recommends 50–70°F (approximately 10–21°C) for home-filled supplies.",
+          "resolution": "Step 1 now gives the storage range from CDC, Storing the water. Oregon Emergency Management, Activity 14, supplies the published metric equivalent."
+        },
+        {
+          "text": "Step 4, medium: An intact container can still hold suspect water. FDA, Prepare Yourself Before Power Emergencies, explicitly rejects bottled water with an unusual odor.",
+          "resolution": "Step 4 now rejects unusual odour even when a seal was intact (FDA, Prepare Yourself Before Power Emergencies)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f420b6cad512909",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
