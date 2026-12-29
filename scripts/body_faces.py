@@ -13,12 +13,12 @@ from body_textures import EYE, EYE_REACH, OPEN, Noise, blend, near, ramp, tint_r
 FACES = {
     "adult": {
         "mix": {"age": 0.84, "sex": {"male": 1, "female": 0}, "race": {"caucasian": 1}},
-        "units": {"mouthSmile": 0.50},
+        "units": {"mouthSmile": 0.75},
         "shape": {"head/head-rectangular": 0.6, "chin/chin-width-incr": 0.5, "chin/chin-bones-incr": 0.4, "nose/nose-hump-incr": 0.5,
                   "eyes/eye-scale-incr": 0.80, "eyes/eye-corner2-up": 1.0, "eyes/eye-bag-decr": 0.9, "eyes/eye-eyefold-angle-up": 1.0,
-                  "eyes/eye-height2-incr": 0.30, "eyes/eye-height3-incr": 0.35, "ears/ear-scale-incr": 0.35, "mouth/mouth-angles-up": 0.9,
+                  "eyes/eye-height2-incr": 0.30, "eyes/eye-height3-incr": 0.35, "ears/ear-scale-incr": 0.35, "mouth/mouth-angles-up": 1.0,
                   "cheek/cheek-bones-incr": 0.4},
-        "lips": [0.95, 0.77, 0.76], "full": (0.0044, 0.0080), "warm": 0.85, "iris": [0.42, 0.50, 0.56], "brow": (0.0205, 0.0060, 0.0240, 0.0042), "lash": 0.0007},
+        "lips": [0.95, 0.77, 0.76], "full": (0.0044, 0.0080), "warm": 0.85, "iris": [0.42, 0.50, 0.56], "brow": (0.0205, 0.0056, 0.0250, 0.0044), "lash": 0.0007},
     "helper": {
         "mix": {"age": 0.667, "sex": {"male": 0, "female": 1}, "race": {"caucasian": 1}},
         "units": {"mouthSmile": 0.60, "cheekSquint": 0.10},
@@ -38,18 +38,18 @@ FACES = {
         "lips": [0.96, 0.76, 0.75], "full": (0.0048, 0.0072), "warm": 0.8, "iris": [0.50, 0.33, 0.19], "brow": (0.0205, 0.0045, 0.0232, 0.0043), "lash": 0.0010},
     "child": {
         "mix": {},
-        "units": {"mouthSmile": 0.40},
+        "units": {"mouthSmile": 0.70},
         "shape": {"head/head-round": 0.4, "eyes/eye-scale-incr": 0.8, "eyes/eye-bag-decr": 0.6, "eyes/eye-corner2-up": 0.7,
-                  "mouth/mouth-angles-up": 0.5},
+                  "mouth/mouth-angles-up": 1.0},
         "lips": [0.96, 0.72, 0.73], "full": (0.0060, 0.0092), "warm": 1.0, "iris": [0.46, 0.33, 0.21], "brow": (0.0205, 0.0050, 0.0238, 0.0027), "lash": 0.0010},
 }
 # The shapes that the app mixes into a face. A patient lies with closed eyes, so such a face needs only the relaxed shape.
 # Each one is small: it must look like a person who works with care, not like fear or pain.
 EXPRESSIONS = {
-    "Attention": {"browInnerUp": 0.40, "browOuterUp": 0.30, "eyeWide": 0.15, "mouthSmile": -0.20},
+    "Attention": {"browInnerUp": 0.45, "browOuterUp": 0.45, "eyeWide": 0.20, "mouthSmile": -0.25},
     "Effort": {"browDown": 0.40, "eyeSquint": 0.35, "cheekSquint": 0.25, "mouthPress": 0.55, "mouthSmile": -0.25},
-    "Speech": {"jawOpen": 0.26, "mouthFunnel": 0.20, "mouthLowerDown": 0.20, "mouthUpperUp": 0.15, "browOuterUp": 0.15},
-    "RescueBreath": {"jawOpen": 0.30, "mouthFunnel": 0.75, "mouthPucker": 0.25, "mouthSmile": -0.30},
+    "Speech": {"jawOpen": 0.32, "mouthFunnel": 0.25, "mouthLowerDown": 0.20, "mouthUpperUp": 0.15, "browOuterUp": 0.15},
+    "RescueBreath": {"jawOpen": 0.40, "mouthFunnel": 0.85, "mouthPucker": 0.40, "mouthSmile": -0.30},
 }
 RELAXED = {"mouthSmile": -0.35}
 PATIENTS = ("adult", "child")
@@ -80,7 +80,7 @@ def bounded(delta, limit):
     return delta * (limit / (limit**4 + size**4) ** 0.25)[:, None]
 
 
-def reshape(body, plain, other, patient):
+def reshape(body, normal, plain, other, patient):
     """Take the head of another mix. `plain` is that mix without the details of the person.
     The middle of the mouth stays in its place, because the lips of the helper and of the patient meet there. The mouth, nose, chin
     and forehead of a patient stay within 2 mm of the shared figure, because hands and rescue breaths touch them."""
@@ -95,25 +95,27 @@ def reshape(body, plain, other, patient):
     # A hand or a mouth touches these places.
     offset = body.points - middle
     front = head & (offset[:, 2] > 0)
-    mouth = np.linalg.norm((offset - np.array([0, -0.068, 0.02]) * k) / [1.0, 1.3, 1.6], axis=1)
-    away = np.minimum(mouth, np.linalg.norm((offset - np.array([0, 0.078, 0.03]) * k) / [1.4, 1.5, 1.6], axis=1))
+    away = np.minimum(np.linalg.norm((offset - np.array([0, -0.068, 0.02]) * k) / [1.0, 1.3, 1.6], axis=1),
+                      np.linalg.norm((offset - np.array([0, 0.078, 0.03]) * k) / [1.4, 1.5, 1.6], axis=1))
     if patient:
         free = 0.03 * np.maximum(ramp(away, 0.040 * k, 0.064 * k), ramp(-offset[:, 2], 0, 0.03 * k))
-        base, detail = bounded(base, 0.0004 + free), bounded(detail, 0.0009 + free)
-        # The mouth of the shared figure bends down. These two millimeters make its line calm.
-        curve = np.zeros_like(detail)
-        curve[:, 1] = 0.0034 * ramp(abs(offset[:, 0]) / k, 0.002, 0.024) - 0.0016 * np.exp(-((mouth / (0.024 * k)) ** 4))
-        delta = bounded(base + detail + curve, 0.0019 + free)
+        # The surface stays, but the corners of the mouth can slide along it. They bend down in the shared figure.
+        lips = np.linalg.norm((offset - np.array([0, -0.072, 0.03]) * k) / [1.6, 0.7, 2.0], axis=1)
+        slide = 0.0016 + 0.0050 * (1 - ramp(lips, 0.018 * k, 0.030 * k))
+        out = ((base + detail) * normal).sum(1, keepdims=True) * normal
+        delta = bounded(out, 0.0016 + free) + bounded(base + detail - out, slide + free)
     else:
         delta = base + detail
     delta = delta * amount
-    body.moved = np.linalg.norm(delta[front & (away < 0.03 * k)], axis=1).max()
+    body.moved = abs((delta * normal).sum(1)[front & (away < 0.03 * k)]).max()
     body.eyes = {f"eye.{side}": size * other.at(f"eye.{side}") + shift for side in "LR"}
     body.blink = size * other.source.blink * head[:, None]
-    body.expressions = {name: (bounded(size * d, 0.0010 + free) if patient else size * d) * amount for name, d in other.source.expressions.items()}
+    body.expressions = {name: (bounded(size * d, 0.0007 + free) if patient else size * d) * amount for name, d in other.source.expressions.items()}
     x = body.points + delta
     # Soften the deep folds above and below the eyes. In a small picture they look like tired eyes.
     fold = sum(near(offset / k, [side * 0.031, y, 0.01], [0.022, 0.008, 0.03]) for side in (-1, 1) for y in (0.014, -0.019)) * front
+    # The slide of the corners of the mouth pushes the points together there.
+    fold += patient * sum(near(offset / k, [side * 0.025, -0.068, 0.014], [0.006, 0.006, 0.012]) for side in (-1, 1))
     for _ in range(6):
         x += 0.6 * fold.clip(0, 1)[:, None] * ~s.is_eye[:, None] * (body.smooth(x) - x)
     body.points = x
@@ -133,7 +135,7 @@ def enlarge(place):
 
 
 def rims(body, layout):
-    """The points where the skin of the face turns into the eye sockets (1 and -1) and into the mouth (0)."""
+    """The points where the skin of the face turns into the eye sockets (1 and -1) and into the mouth ("lips"), and the line between the lips (0)."""
     outer, inner = set(), set()
     for f, face in enumerate(body.source.faces):
         if layout.kind[f] == "head":
@@ -143,12 +145,16 @@ def rims(body, layout):
     edge = body.points[sorted(outer & inner)]
     high = edge[:, 1] > body.at("eye.L")[1] - 0.03 * body.scale
     steps, out = np.linspace(0, 1, 12)[:, None], {}
+
+    def loop(points, center, flat=1):
+        way = points - center
+        points = points[np.argsort(np.arctan2(way[:, 1] * flat, way[:, 0]))]
+        return np.concatenate([a + steps * (b - a) for a, b in zip(points, np.roll(points, -1, 0))])
     for side, name in ((1, "eye.L"), (-1, "eye.R")):
-        mine = edge[high & (np.sign(edge[:, 0]) == side)] - body.at(name)
-        mine = mine[np.argsort(np.arctan2(mine[:, 1], mine[:, 0]))]
-        out[side] = np.concatenate([a + steps * (b - a) for a, b in zip(mine, np.roll(mine, -1, 0))]) + body.at(name)
+        out[side] = loop(edge[high & (np.sign(edge[:, 0]) == side)], body.at(name))
     # The lips touch, so the middle of both rims is one line across the mouth.
     mouth = edge[~high]
+    out["lips"] = loop(mouth, mouth.mean(0), 12)
     way = np.linspace(mouth[:, 0].min(), mouth[:, 0].max(), 25)
     line = np.array([mouth[np.argsort(abs(mouth[:, 0] - x))[:4]].mean(0) for x in way])
     line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
@@ -172,6 +178,8 @@ def paint(body, layout, person, p, n, head, color, height):
     for side in (-1, 1):
         for y, share in ((0.012, 0.75), (-0.014, 0.6)):
             color = blend(color, OPEN, share * near(flat, [side * 0.029, y, 0.01], [0.022, 0.009, 0.04]) * head)
+        # The fold in front of an ear looks like the edge of a mask.
+        color = blend(color, OPEN, 0.8 * near(flat, [side * 0.073, -0.015, -0.030], [0.014, 0.055, 0.026]) * head)
 
     # Blood is near the surface at the cheeks, the nose, the ears and the chin.
     warm = 0.34 * near(flat, middle + [0, 0.034, 0], [0.017, 0.013, 0.05]) * front
@@ -198,7 +206,7 @@ def paint(body, layout, person, p, n, head, color, height):
     height -= 0.00006 * k * shape * (0.5 + 0.5 * np.sin(p[..., 0] / k * 2600 + 2 * strands(p * 300 / k)))
     # The line between the lips. It fades at the corners and turns up a little.
     close = head & (np.linalg.norm(flat - middle, axis=2) < 0.040)
-    line = np.concatenate([edge[0]] + [edge[0][at] + np.linspace(0, 1, 8)[:, None] * np.array([side * 0.0028, 0.0016, -0.001]) * k for side, at in ((-1, 0), (1, -1))])
+    line = np.concatenate([edge[0], edge["lips"]] + [edge[0][at] + np.linspace(0, 1, 8)[:, None] * np.array([side * 0.0028, 0.0016, -0.001]) * k for side, at in ((-1, 0), (1, -1))])
     away = np.linalg.norm(p[close][:, None] - line[None], axis=2).min(1) / k
     strength = 1 - 0.55 * ramp(abs(flat[close][:, 0]), 0.6 * corner[0], corner[0] + 0.003)
     color[close] = blend(color[close], color[close] * [0.60, 0.36, 0.36], 0.75 * strength * (1 - ramp(away, 0.0002, 0.0014)))
@@ -220,14 +228,14 @@ def paint(body, layout, person, p, n, head, color, height):
         upper = ramp(nearest[:, 1] - eyeball[1], -0.0035 * k, 0.001 * k)
         # The lashes are longer at the outer side of an eye.
         lash = face["lash"] * (0.6 + 0.6 * ramp(side * (nearest[:, 0] - eyeball[0]) / k, -0.006, 0.012))
-        color[close] = blend(color[close], color[close] * [0.30, 0.23, 0.21], (1 - ramp(away, 0.0005, 0.0012 + lash * upper)) * (0.20 + 0.75 * upper))
+        color[close] = blend(color[close], color[close] * [0.30, 0.23, 0.21], (1 - ramp(away, 0.0005, 0.0015 + lash * upper)) * (0.20 + 0.75 * upper))
 
     if old:
         # Wide soft folds show the age without a sad line below the mouth.
         lines = np.zeros(height.shape)
         for level, share in ((0.044, 0.8), (0.056, 1.0)):
             lines += share * np.exp(-(((flat[..., 1] - level - 0.0016 * np.sin(flat[..., 0] * 120 + level * 900)) / 0.0017) ** 2)) * (1 - ramp(abs(flat[..., 0]), 0.018, 0.042))
-        a, b = middle[:2] + [0.021, 0.030], corner[:2] + [0.010, 0.003]
+        a, b = middle[:2] + [0.021, 0.030], corner[:2] + [0.013, 0.010]
         for side in (-1, 1):
             x, y = side * flat[..., 0] - 0.050, flat[..., 1] + 0.001
             for slope in (0.55, 0.05, -0.40):

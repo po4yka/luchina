@@ -223,9 +223,9 @@ class Body:
         self.flatten_chest()
         self.soften_shoulders()
         if other is not None:
-            body_faces.reshape(self, plain, other, person in body_faces.PATIENTS)
+            body_faces.reshape(self, normals(self.points, self.tri), plain, other, person in body_faces.PATIENTS)
         if style == "bun":
-            self.soften_figure()
+            self.take_figure(other)
         self.normal = normals(self.points, self.tri)
         self.deltas, self.controls = {}, {}
 
@@ -250,24 +250,49 @@ class Body:
             x += 0.5 * amount[:, None] * (self.smooth(x) - x)
         self.points = x
 
-    def soften_figure(self):
-        """A woman's trunk under loose clothes: narrower shoulders and waist, wider hips and a modest bust. The hands, arms
-        below the shoulder, knees and face keep the shared shape."""
-        x, k = self.points, self.scale
-        # The change fades out over the shoulder. A sudden end there tears the shirt when the arm rises.
-        trunk = (~self.arm & ~self.source.is_eye).astype(float)
-        for _ in range(25):
-            trunk = self.smooth(trunk[:, None])[:, 0]
-        trunk = ramp(trunk, 0.5, 1.0)
-        waist, hip, chest = self.at("spine04")[1], self.at("upperleg01.L")[1], self.at("spine02")[1]
-        wide = 1 - 0.10 * np.exp(-(((x[:, 1] - waist) / (0.11 * k)) ** 2)) + 0.05 * np.exp(-(((x[:, 1] - hip) / (0.09 * k)) ** 2))
-        out = x.copy()
-        shoulders = 0.055 * ramp(x[:, 1], chest, chest + 0.12 * k) * (1 - ramp(x[:, 1], self.at("neck01")[1] - 0.01, self.at("neck01")[1] + 0.03))
-        out[:, 0] *= 1 + trunk * (wide - shoulders - 1)
-        front = ramp(x[:, 2], 0, 0.05 * k) * trunk
+    def take_figure(self, other):
+        """The trunk and arms of a woman on the shared joints, under loose clothes, with a modest bust. The hands, knees, feet and
+        head keep the shared shape."""
+        s, k = self.source, self.scale
+        x = self.points
+        free = np.array([m.startswith(("root", "pelvis", "spine", "clavicle", "shoulder", "upperarm", "lowerarm", "upperleg")) for m in self.main])
+        free = (free & ~s.is_eye).astype(float)
+        for side in "LR":
+            hip, knee, elbow, wrist = (self.at(f"{n}.{side}") for n in ("upperleg01", "lowerleg01", "lowerarm01", "wrist"))
+            mine = x[:, 0] * hip[0] > 0
+            leg = mine & np.array([m.startswith("upperleg") for m in self.main])
+            free[leg] *= 1 - ramp(((x[leg] - hip) @ (knee - hip)) / ((knee - hip) @ (knee - hip)), 0.0, 0.28)
+            arm = mine & np.array([m.startswith("lowerarm") for m in self.main])
+            free[arm] *= 1 - ramp(((x[arm] - elbow) @ (wrist - elbow)) / ((wrist - elbow) @ (wrist - elbow)), 0.4, 0.85)
+        # The hands rest on the thighs, so only the hips change. A sudden end of the change tears the shirt when the arm rises.
+        for _ in range(12):
+            free = np.minimum(free, self.smooth(free[:, None])[:, 0])
+        free *= 1 - ramp(x[:, 1], self.at("neck01")[1] - 0.07 * k, self.at("neck01")[1] - 0.02 * k) * (abs(x[:, 0]) < 0.11 * k)
+        for _ in range(4):
+            free = self.smooth(free[:, None])[:, 0]
+        # The height of each point stays, because the hems of the clothes depend on it.
+        rest = other.points + s.weights @ (self.joints - other.joints)
+        rest[:, 1] = x[:, 1]
+        out = x + free[:, None] * (rest - x)
+        # Slimmer arms and shoulders. The joints are the ones of the shared figure, which are wide for a woman.
+        for side in "LR":
+            shoulder, elbow, wrist = (self.at(f"{n}.{side}") for n in ("upperarm01", "lowerarm01", "wrist"))
+            for a, b, bones in ((shoulder, elbow, ("upperarm", "shoulder", "clavicle")), (elbow, wrist, ("lowerarm",))):
+                share = s.weights[:, [i for i, n in enumerate(s.names) if n.startswith(bones) and n.endswith(side)]].sum(1)
+                along = ((out - a) @ (b - a) / ((b - a) @ (b - a))).clip(0, 1)
+                pull = 0.17 * share * free
+                out[:, [0, 2]] += (pull[:, None] * (a + along[:, None] * (b - a) - out))[:, [0, 2]]
+        front, chest = ramp(x[:, 2], 0, 0.05 * k) * free, self.at("neck01")[1] - 0.225 * k
+        # A flat belly: the middle of the front goes in a slight curve from the ribs to the hips.
+        low, high = self.at("upperleg01.L")[1], chest - 0.075 * k
+        levels = np.linspace(low, high, 12)
+        middle = (abs(x[:, 0]) < 0.05 * k) & (x[:, 2] > 0) & (free > 0.5)
+        line = np.array([out[middle & (abs(x[:, 1] - y) < 0.02 * k), 2].max() for y in levels])
+        flat = np.linspace(line[0], line[-1], 12) - 0.010 * k * np.sin(np.linspace(0, np.pi, 12))
+        out[:, 2] -= front * np.interp(x[:, 1], levels, np.maximum(line - flat, 0), 0, 0)
         for side in (-1, 1):
-            bump = np.exp(-(((x[:, 0] - side * 0.075 * k) / (0.055 * k)) ** 2) - (((x[:, 1] - chest + 0.01 * k) / (0.055 * k)) ** 2))
-            out[:, 2] += 0.036 * k * bump * front
+            bump = np.exp(-(((x[:, 0] - side * 0.070 * k) / (0.050 * k)) ** 2) - (((x[:, 1] - chest) / (0.055 * k)) ** 2))
+            out[:, 2] += 0.030 * k * bump * front
         self.points = out
 
     def soften_shoulders(self):
@@ -494,7 +519,7 @@ class Wardrobe:
             x += normal * short.clip(0)[:, None]
         for _ in range(3):
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
-        if name == "Shirt":
+        if name == "Shirt" and b.style != "bun":
             self.hang(x, used)
         if name == "Shirt" and b.style != "bun":
             # Hands rest on the breastbone, so the cloth is close to the skin there.
@@ -515,7 +540,7 @@ class Wardrobe:
         return Part(name, np.r_[x, inner], faces, uvs, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
 
     def hang(self, x, used):
-        """Let the shirt fall straight from the chest. It does not follow the waist."""
+        """Let the shirt fall straight from the chest. It does not follow the waist. The shirt of a woman has a waist."""
         b, trunk = self.body, ~self.body.arm[used]
         chest = b.at("spine02")[1] - 0.01 * b.scale
         middle = x[trunk, 2].mean()
