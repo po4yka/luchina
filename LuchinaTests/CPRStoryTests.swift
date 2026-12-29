@@ -126,6 +126,7 @@ import Testing
     /// The face of a helper fits the step. The patient stays relaxed until the eyes open.
     @Test func theFacesFitTheSteps() throws {
         for scene in Self.scenes {
+            var breath: Float = 0
             for step in 0 ... 200 {
                 let all = people(scene, Float(step) / 200).map(\.person)
                 for (index, person) in all.enumerated() {
@@ -137,8 +138,8 @@ import Testing
                 // Nobody is calm in the middle of the compressions.
                 if all[0].press > 0.9 { #expect(all[1].expression["Effort"]! > 0.5, "\(scene) \(step)") }
                 // Air goes in only when the lips have the shape of a seal.
-                if all[0].breath > 0.05, scene == .adultBreaths { #expect(all[1].expression["RescueBreath"]! + all[1].expression["Attention"]! > 0.99) }
-                if all[0].breath > 0.95, scene == .adultBreaths { #expect(all[1].expression == .rescueBreath, "\(step)") }
+                if scene == .adultBreaths, all[0].breath > breath { #expect(all[1].expression["RescueBreath"]! > 0.99, "\(step)") }
+                breath = all[0].breath
             }
         }
         let clear = try #require(VisualScene.adultClear.story)

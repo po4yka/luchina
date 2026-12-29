@@ -151,7 +151,7 @@ extension SceneTint {
         case .wood: 0xC68B58
         case .skin: 0xF4C9B0
         case .nail: 0xF8DDD0
-        case .helperSkin: 0xEDBD9F
+        case .helperSkin: 0xE6B08D
         case .helperNail: 0xF0CDB8
         case .grayHair: 0xA4A2A0
         case .chestnut: 0x7A5238
