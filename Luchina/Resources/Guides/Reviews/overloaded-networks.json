@@ -1,5 +1,5 @@
 {
-  "content": "a4ebb47899f3e32f",
+  "content": "4968d80be13a5837",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -130,6 +130,85 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7ea9736415b98020",
+      "findings": [
+        {
+          "text": "Steps 2–6 (nnedvplan): Both languages recommend texting family before warning that sending a message may be dangerous or that the device may be monitored. Put the safety check before the first messaging instruction, including in spoken order.",
+          "resolution": "Moved the message safety warning ahead of the first texting instruction in both languages. Speech uses the same order."
+        },
+        {
+          "text": "Step 6 (nnedvplan): Neither language explains that a safer device should be one the suspected monitor has never had physical or remote access to and cannot currently access.",
+          "resolution": "Defined a safer device in terms of past and current access, both physical and remote."
+        },
+        {
+          "text": "Step 7 (ut, cdcradstay): Official updates appear only after family contact fails. Safety instructions can require immediate shelter or evacuation regardless of whether contact succeeds.",
+          "resolution": "Moved radio instructions to the first step. They apply whether or not family contact succeeds."
+        },
+        {
+          "text": "Step 7 (cdcradstay): For chemical shelter-in-place situations, the card omits the requirement to wait for an official all-clear. A route that appears safe is insufficient grounds to leave.",
+          "resolution": "Added the official all-clear requirement to the first step for a chemical shelter order."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "026d3197862ca2aa",
+      "findings": [
+        {
+          "text": "Steps 2–4 (nnedvplan): Both languages suggest a safer device and then email without warning that an abuser may also have access to the email account. Use an account the person cannot access when sending sensitive updates.",
+          "resolution": "Added the account access check before sending any message or email, in addition to the check of device access."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "734cabda3b2189ef",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "734cabda3b2189ef",
+      "findings": [
+        {
+          "text": "Steps 1, 6 (cdcradstay): The supplied source passages are truncated and omit cdcradstay, so the chemical emergency shelter-in-place instruction and the 'when travel is allowed' restriction cannot be verified against the supplied sources.",
+          "resolution": "Checked the CDC chemical shelter guidance directly. Its Reminder and Next steps specify following local instructions and waiting for the all-clear. Kept these limits."
+        },
+        {
+          "text": "Step 1 (ge): Russian omits 'now' ('немедленно'/'сразу') compared with English 'call emergency services now', slightly reducing the urgency cue.",
+          "resolution": "Added the immediate cue to the Russian emergency call instruction."
+        },
+        {
+          "text": "Steps 2, 3, 5 (nnedvplan): The supplied source passages are truncated and omit nnedvplan, so the monitoring, separate device/account, location-sharing safety, and public-update/note warnings cannot be verified against the supplied sources.",
+          "resolution": "Checked the NNEDV safety plan directly. Prioritize Safety and the sections on new devices, location and address privacy support these precautions. Kept them."
+        },
+        {
+          "text": "Step 5 (nnedvplan): Russian 'адрес' ('address') is narrower than English 'destination' and may not clearly warn against revealing a shelter, town, hotel, or landmark that lacks a street address.",
+          "resolution": "Changed the Russian warning to cover any destination, including places without a street address."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4968d80be13a5837",
+      "findings": []
     }
   ],
   "decision": null

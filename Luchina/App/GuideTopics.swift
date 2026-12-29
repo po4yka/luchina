@@ -2,12 +2,13 @@ import Foundation
 
 /// The order of each list is independent of the selected language.
 enum GuideGrouping: String, CaseIterable, Identifiable {
-    case topic, place, person, stage, resources
+    case topic, place, person, stage, resources, evacuationFamily
     var id: Self { self }
 
     var groups: [GuideGroup] {
         switch self {
         case .topic: [.health, .family, .psychology, .utilities, .wash, .supplies, .disasters, .outdoors, .safety, .civil, .travel, .digital, .evacuation, .other]
+        case .evacuationFamily: [.actNow, .reunite, .stayInTouch, .leaveArea, .afterEvacuation, .familyPreparation]
         case .place: [.home, .street, .car, .work, .school, .transit, .wilderness, .water, .abroad, .shelter]
         case .person: [.myself, .adult, .child, .infant, .pregnancy, .older, .disability, .pet]
         case .stage: [.prepare, .danger, .hours, .day, .extended, .recovery]
@@ -17,6 +18,7 @@ enum GuideGrouping: String, CaseIterable, Identifiable {
 
     func title(_ app: AppLocale) -> String {
         switch self {
+        case .evacuationFamily: app.text("Evacuation, family and communication", table: "GuideBrowser")
         case .topic: app.text("By topic", table: "GuideBrowser")
         case .place: app.text("By place", table: "GuideBrowser")
         case .person: app.text("By person", table: "GuideBrowser")
@@ -28,6 +30,7 @@ enum GuideGrouping: String, CaseIterable, Identifiable {
 
 enum GuideGroup: String, CaseIterable, Identifiable {
     case health, family, psychology, utilities, wash, supplies, disasters, outdoors, safety, civil, travel, digital, evacuation, other
+    case actNow, reunite, stayInTouch, leaveArea, afterEvacuation, familyPreparation
     case home, street, car, work, school, transit, wilderness, water, abroad, shelter
     case myself, adult, child, infant, pregnancy, older, disability, pet
     case prepare, danger, hours, day, extended, recovery
@@ -37,6 +40,12 @@ enum GuideGroup: String, CaseIterable, Identifiable {
 
     func label(_ app: AppLocale) -> (title: String, symbol: String) {
         switch self {
+        case .actNow: (app.text("Act now", table: "GuideBrowser"), "exclamationmark.triangle")
+        case .reunite: (app.text("Find each other", table: "GuideBrowser"), "person.2")
+        case .stayInTouch: (app.text("Contact your family", table: "GuideBrowser"), "message")
+        case .leaveArea: (app.text("Leave the danger area", table: "GuideBrowser"), "figure.walk.departure")
+        case .afterEvacuation: (app.text("After evacuation", table: "GuideBrowser"), "house")
+        case .familyPreparation: (app.text("Prepare as a family", table: "GuideBrowser"), "checklist")
         case .health: (app.text("Health and first aid", table: "GuideBrowser"), "cross.case")
         case .family: (app.text("Family and children", table: "GuideBrowser"), "figure.2.and.child.holdinghands")
         case .psychology: (app.text("Psychological support", table: "GuideBrowser"), "heart.text.square")
@@ -115,8 +124,8 @@ struct GuideTopics {
     static let membership: [String: Set<GuideGroup>] = [
         "abuse-warning-signs": [.safety, .home, .myself],
         "after-assault": [.safety, .hours, .recovery, .myself],
-        "after-earthquake": [.disasters, .hours, .day, .recovery, .home, .street],
-        "after-flood": [.disasters, .recovery, .home, .noWater],
+        "after-earthquake": [.disasters, .hours, .day, .recovery, .home, .street, .afterEvacuation],
+        "after-flood": [.disasters, .recovery, .home, .noWater, .afterEvacuation],
         "after-sexual-assault": [.safety, .hours, .day, .recovery, .myself],
         "after-strangulation": [.health, .pregnancy, .myself],
         "algae-water": [.wash, .hours, .water, .wilderness, .pet],
@@ -124,7 +133,7 @@ struct GuideTopics {
         "altitude-sickness": [.outdoors, .hours, .wilderness, .myself],
         "animal-bite": [.health, .hours, .street, .wilderness],
         "armed-attack": [.safety, .street, .work, .school, .transit, .myself],
-        "assisted-evacuation": [.evacuation, .older, .disability, .shelter, .noTransport],
+        "assisted-evacuation": [.evacuation, .older, .disability, .shelter, .noTransport, .leaveArea, .familyPreparation],
         "assisted-hygiene": [.wash, .day, .extended, .older, .disability, .home, .noWater],
         "asthma-attack": [.health, .adult, .child],
         "avalanche": [.disasters, .wilderness],
@@ -139,11 +148,14 @@ struct GuideTopics {
         "campfire": [.outdoors, .wilderness],
         "campfire-out": [.outdoors, .wilderness],
         "camping-carbon-monoxide": [.outdoors, .hours, .wilderness],
+        "cannot-evacuate": [.evacuation, .disability, .older, .noTransport, .home, .actNow, .leaveArea],
         "car-in-flood": [.travel, .car, .water, .myself],
         "car-in-snow": [.travel, .hours, .car, .myself, .noHeat],
         "carbon-monoxide": [.utilities, .home],
         "carbon-monoxide-prevention": [.utilities, .home, .noPower],
-        "chemical-release": [.civil, .home, .street, .work, .shelter],
+        "chemical-exposure": [.civil, .home, .street, .work, .myself, .actNow],
+        "chemical-indoors": [.civil, .home, .work, .school, .actNow],
+        "chemical-release": [.civil, .home, .street, .work, .shelter, .actNow],
         "chemical-water": [.wash, .hours, .home, .noWater],
         "child-dehydration": [.family, .hours, .child, .infant],
         "child-fever": [.family, .hours, .child, .infant],
@@ -151,7 +163,7 @@ struct GuideTopics {
         "choking-infant": [.health, .infant],
         "clothes-on-fire": [.utilities, .myself],
         "cold-water": [.outdoors, .water, .myself],
-        "contact-plan": [.digital, .home, .school, .abroad, .noSignal],
+        "contact-plan": [.digital, .home, .school, .abroad, .noSignal, .stayInTouch, .familyPreparation],
         "cook-without-power": [.supplies, .extended, .home, .noPower],
         "cooking-fire": [.utilities, .home],
         "cpr-adult": [.health, .adult],
@@ -170,10 +182,20 @@ struct GuideTopics {
         "electric-shock": [.health, .home, .work],
         "emergency-laundry": [.wash, .extended, .home, .shelter, .noWater],
         "emergency-shelter": [.outdoors, .hours, .wilderness, .noHeat],
-        "evacuation": [.evacuation, .hours, .home, .street],
-        "evacuation-plan": [.evacuation, .home, .noTransport],
+        "evacuate-or-shelter": [.evacuation, .home, .street, .shelter, .actNow],
+        "evacuation": [.evacuation, .hours, .home, .street, .leaveArea],
+        "evacuation-abroad": [.travel, .hours, .day, .abroad, .noDocuments, .leaveArea],
+        "evacuation-by-car": [.evacuation, .hours, .car, .leaveArea],
+        "evacuation-no-car": [.evacuation, .hours, .noTransport, .transit, .leaveArea],
+        "evacuation-plan": [.evacuation, .home, .noTransport, .familyPreparation],
+        "evacuation-route-blocked": [.evacuation, .hours, .street, .car, .leaveArea],
+        "evacuation-shelter": [.evacuation, .day, .extended, .shelter, .afterEvacuation],
+        "evacuation-with-infant": [.evacuation, .hours, .infant, .shelter, .leaveArea],
         "extreme-cold": [.disasters, .hours, .extended, .street, .home, .noHeat],
         "eye-injury": [.health, .hours, .home, .work],
+        "family-drill": [.family, .home, .school, .familyPreparation],
+        "family-separated": [.family, .hours, .day, .noSignal, .reunite],
+        "family-tracing": [.family, .extended, .recovery, .abroad, .reunite],
         "fell-through-ice": [.outdoors, .water, .wilderness],
         "field-toilet": [.wash, .extended, .wilderness, .noWater],
         "fight-back": [.safety, .myself],
@@ -192,7 +214,7 @@ struct GuideTopics {
         "gas-cylinder": [.utilities, .home],
         "gas-smell": [.utilities, .home],
         "generator-safety": [.utilities, .extended, .home, .noPower],
-        "go-bag": [.evacuation, .home],
+        "go-bag": [.evacuation, .home, .familyPreparation],
         "hail": [.disasters, .street, .home, .car, .school, .work, .hours],
         "handwashing-station": [.wash, .day, .extended, .home, .shelter, .noWater],
         "head-injury": [.health, .adult, .child],
@@ -212,44 +234,53 @@ struct GuideTopics {
         "kidnap-prevention": [.safety, .street, .school, .abroad, .child, .myself],
         "kidnapped": [.safety, .abroad, .myself],
         "landslide": [.disasters, .home, .street, .wilderness],
+        "leave-now": [.evacuation, .home, .actNow],
         "light-and-heat-without-power": [.utilities, .hours, .extended, .home, .noPower, .noHeat],
         "lightning": [.disasters, .street, .wilderness, .water, .car],
         "lightning-strike": [.disasters, .street, .water, .wilderness, .adult, .child],
+        "lost-child": [.family, .child, .street, .school, .transit, .actNow, .reunite],
         "lost-outdoors": [.outdoors, .hours, .wilderness, .myself, .noSignal],
         "low-blood-sugar": [.health, .adult, .child],
         "medical-devices-without-power": [.health, .hours, .extended, .home, .disability, .noPower],
-        "meeting-point": [.evacuation, .noSignal],
+        "meeting-point": [.evacuation, .noSignal, .reunite, .familyPreparation],
         "menstrual-hygiene": [.wash, .day, .extended, .home, .shelter, .noWater],
         "mercury-spill": [.utilities, .hours, .home, .pregnancy, .child],
-        "missing-child": [.family, .child, .school, .street],
-        "missing-relative": [.family, .hours, .day, .noSignal],
+        "missed-check-in": [.family, .hours, .noSignal, .reunite, .stayInTouch],
+        "missing-child": [.family, .child, .school, .street, .actNow, .reunite],
+        "missing-relative": [.family, .hours, .day, .noSignal, .actNow, .reunite],
+        "missing-vulnerable-adult": [.family, .older, .adult, .disability, .actNow, .reunite],
+        "no-communication": [.digital, .hours, .noSignal, .stayInTouch],
         "no-running-water": [.wash, .hours, .day, .home, .noWater],
         "nosebleed": [.health, .hours, .child, .adult],
         "older-fall": [.family, .hours, .home, .older, .myself],
-        "overloaded-networks": [.digital, .hours, .noSignal],
+        "overloaded-networks": [.digital, .hours, .noSignal, .stayInTouch],
         "person-in-water": [.outdoors, .water],
-        "pets": [.family, .pet, .home, .shelter],
+        "pets": [.family, .pet, .home, .shelter, .leaveArea, .familyPreparation],
         "phone-surveillance": [.digital, .hours, .myself],
+        "phone-unavailable": [.digital, .hours, .noSignal, .noPower, .stayInTouch],
         "poisoning": [.health, .home, .child, .adult],
         "power-cut": [.utilities, .hours, .home, .noPower],
         "power-line-down": [.utilities, .street, .car],
         "radiation-emergency": [.civil, .hours, .shelter, .home, .street],
         "ransom-demand": [.safety],
         "recovery-position": [.health, .adult, .child, .infant],
+        "return-home": [.evacuation, .recovery, .home, .afterEvacuation],
         "rip-current": [.outdoors, .water, .myself],
         "river-crossing": [.outdoors, .wilderness, .water],
         "road-crash": [.travel, .street, .car],
         "robbery": [.safety, .hours, .street, .myself, .noDocuments],
         "rockfall": [.disasters, .wilderness, .street, .car],
+        "safe-location-sharing": [.digital, .hours, .myself, .stayInTouch],
         "safer-meeting": [.safety, .street, .car, .myself],
         "safer-water": [.wash, .extended, .home, .noWater, .pregnancy],
+        "school-reunification": [.family, .school, .hours, .child, .reunite],
         "seizure": [.health, .adult, .child, .pregnancy],
         "self-defence-law": [.safety],
         "septic-failure": [.wash, .hours, .recovery, .home, .noWater],
         "severe-bleeding": [.health, .adult, .child, .noSignal],
         "sewage-spill": [.wash, .hours, .recovery, .home],
         "sewer-backup": [.wash, .hours, .home, .noWater],
-        "share-status": [.digital, .hours],
+        "share-status": [.digital, .hours, .stayInTouch],
         "shelter-hygiene": [.wash, .day, .extended, .shelter, .noWater],
         "sinking-car": [.disasters, .car, .water, .child, .infant],
         "snake-bite": [.health, .wilderness],
