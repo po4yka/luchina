@@ -121,23 +121,34 @@ extension SceneDrawing {
         let pitch = simd_quatf(angle: 0.173, axis: careRight)
         let head = V3(0, 0.36, 0)
         func point(_ p: V3) -> V3 { head + pitch.act(p) }
-        face(at: head, look: pitch, tiedHair: false, customExpression: true)
-        rod([0, 0.109, -0.096], [0, 0.27, -0.031], radius: 0.081, .skin)
-        ball([0, 0.079, -0.11], [0.482, 0.152, 0.306], .teal)
-        contact([0, 0, -0.11], width: 0.503, depth: 0.334)
+        face(at: head, look: pitch, tiedHair: false, customExpression: true, onePiece: true)
+        rod([0, 0.009, -0.126], [0, 0.27, -0.031], radius: 0.081, .skin)
+        turned([0, -0.055, -0.13], [0.631, 0.39, 0.419], .jacket, .teal)
+        contact([0, -0.25, -0.13], width: 0.68, depth: 0.45)
         for f: Float in [-1, 1] {
             ball(point([0.055 * f, 0.008, 0.158]), [0.029, 0.019, 0.015], .ink, rotation: pitch)
             ball(point([0.055 * f - 0.004, 0.011, 0.165]), V3(repeating: 0.006), .porcelain)
-            ball(point([0.018 * f, -0.036, 0.174]), [0.022, 0.022, 0.03], .skin, rotation: pitch)
-            ball(point([0.013 * f, -0.046, 0.185]), [0.014, 0.007, 0.009], .leather, rotation: pitch)
+            ball(point([0.013 * f, -0.0495, 0.187]), [0.014, 0.007, 0.011], .leather, rotation: pitch)
         }
         ball(point([0, -0.078, 0.152]), [0.07, 0.043, 0.021], .clay, rotation: pitch)
         ball(point([0, -0.078, 0.154]), [0.057, 0.031, 0.024], .ink, rotation: pitch)
         let approach = 1 - phase(t, 0.025, 0.47)
         let opening = 1 - phase(t, 0.43, 0.75)
-        let pads = point([0, -0.035, 0.174 + 0.117 * approach])
-        let frame = simd_quatf(simd_float3x3(columns: (careFront, -careUp, careRight)))
-        workingHand(at: pads, .pinch(gap: 0.058, open: opening), rotation: pitch * frame, scale: 0.204)
+        // The pads press the soft part of the nose, so the gap is less than its width.
+        let pads = point([0, -0.03, 0.182 + 0.117 * approach])
+        // The person's own hand comes from below. Its palm is toward the face. It turns to the nose as it arrives.
+        let drop = simd_quatf(angle: 0.85 + 0.42 * approach, axis: careRight)
+        // The hand leans with the forearm, so that the wrist does not bend far to the thumb.
+        let frame = simd_quatf(angle: 0.21, axis: careFront) * drop * simd_quatf(simd_float3x3(columns: (careFront, careUp, -careRight)))
+        let hand = HandAction.pinch(gap: 0.046, open: opening)
+        workingHand(at: pads, hand, rotation: frame, side: -1, scale: 0.204, sleeve: false)
+        let wrist = pads + frame.act(WorkingHand(hand, side: -1, scale: 0.204).base + [0.59 * 0.204, 0, 0])
+        let shoulder = V3(0.291, 0.02, -0.13)
+        recoveryArmLinks(shoulder, recoveryElbow(shoulder, wrist, [0, -1, 0.3]), wrist, .teal)
+        // Cover the end of the forearm where the wrist bends.
+        ball(wrist, [0.114, 0.114, 0.114], .skin)
+        // The other sleeve is cut, as on the trainers.
+        turned([-0.289, 0, -0.13], [0.147, 0.18, 0.211], .knuckle, .teal)
     }
 
     mutating func noseInterval(_ t: Float, alternate: Bool) {
