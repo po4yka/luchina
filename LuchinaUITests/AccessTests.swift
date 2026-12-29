@@ -2,6 +2,50 @@ import XCTest
 
 @MainActor
 final class AccessTests: XCTestCase {
+    private func revealWeatherRow(_ row: XCUIElement, in app: XCUIApplication) {
+        for _ in 0 ..< 24 {
+            if row.exists && row.isHittable && row.frame.midY < app.frame.height * 0.85 { return }
+            app.dragUp()
+        }
+        XCTAssertTrue(row.exists && row.isHittable)
+    }
+
+    func testWeatherFromLockedScreen() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15))
+            urgent.tap()
+            let weather = app.buttons["weather.open"]
+            revealWeatherRow(weather, in: app)
+            weather.tap()
+            let filter = app.buttons["weather.filter"]
+            revealWeatherRow(filter, in: app)
+            let card = app.buttons["guide.lightning"]
+            revealWeatherRow(card, in: app)
+            attach(app, "Weather-\(locale)")
+            card.tap()
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(next.appears(timeout: 10))
+            attach(app, "Lightning-\(locale)")
+            if locale == "ru-GE" {
+                next.tap()
+                let link = app.buttons["guide.link.lightning-strike"]
+                revealWeatherRow(link, in: app)
+                link.tap()
+                revealWeatherRow(app.buttons["guide.link.cpr-adult"], in: app)
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(app.buttons["guide.previous"].appears(timeout: 10))
+                revealWeatherRow(link, in: app)
+            }
+            app.terminate()
+        }
+    }
+
     func testUrgentBeforeSetup() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "setup", "-AppleLanguages", "(en)"]

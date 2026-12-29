@@ -32,12 +32,12 @@ extension SceneDrawing {
         }
     }
 
-    /// Separate engine cutaways. Each shaft coasts to rest before the kit is opened.
+    /// Separate engine cutaways. Both shafts coast to rest. Compare which engine was switched off first.
     mutating func crashIgnition(_ t: Float, alternate: Bool) {
         box([0, -0.055, 0], [3.45, 0.11, 2.135], .sand, radius: 0.046)
         contact([0, -0.11, 0], width: 3.72, depth: 2.4)
         for side: Float in [-1, 1] {
-            let stop: Float = side < 0 ? 0.36 : 0.565
+            let stop: Float = (side < 0) != alternate ? 0.36 : 0.68
             let u = min(1, t / stop)
             let spindle = V3(side * 0.807, 0.364, -0.16)
             box(spindle - front * 0.297, [1.202, 0.728, 0.58], .slate, radius: 0.058)
@@ -64,23 +64,13 @@ extension SceneDrawing {
         box(p + [0.164, 0.048, 0.046], [0.088, 0.036, 0.065], .wood, radius: 0.013)
         rod(p + [-0.185, 0.042, 0], p + [-0.143, 0.042, -0.147], radius: 0.018, .slate)
         rod(p + [-0.212, 0.09, -0.202], p + [0.212, 0.09, 0.202], radius: 0.036, .clay)
-        group(visible: !alternate) { d in
-            let hinge = V3(0.602, 0.184, 0.286)
-            d.box([0.602, 0.084, 0.606], [1.191, 0.168, 0.69], .teal, radius: 0.043)
-            let q = simd_quatf(angle: -1.601 * phase(t, 0.568, 0.81), axis: across)
-            d.box(hinge + q.act([0, 0.027, 0.332]), [1.191, 0.065, 0.675], .teal, radius: 0.029, rotation: q)
-            for size: V3 in [[0.366, 0.02, 0.1], [0.1, 0.02, 0.366]] {
-                d.box(hinge + q.act([0, 0.064, 0.332]), size, .porcelain, radius: 0.009, rotation: q)
-            }
-            for side: Float in [-1, 1] {
-                let lift = phase(t, 0.789, 0.974)
-                let palm = V3(0.602 + side * (0.238 + 0.113 * lift), 0.18 + lift * 0.36, 0.694)
-                d.box(palm, [0.263, 0.027, 0.243], .sky, radius: 0.012)
-                for k in 0 ..< 4 {
-                    let x = (Float(k) - 1.5) * 0.064
-                    d.rod(palm + [x, 0, -0.095], palm + [x, 0, -0.282 + 0.281 * abs(x)], radius: 0.029, .sky)
-                }
-                d.rod(palm - across * (side * 0.108), palm + [-side * 0.19, 0, -0.136], radius: 0.03, .sky)
+        // Both lamps come on together. They are independent of the engine switches.
+        for x: Float in [0.33, 1.04] {
+            let center = V3(x, 0.052, 0.644)
+            cylinder(center, radius: 0.172, height: 0.104, .graphite)
+            cylinder(center + up * 0.061, radius: 0.134, height: 0.022, .clay)
+            group(visible: cos(4 * .pi * t) >= 0) {
+                $0.cylinder(center + up * 0.081, radius: 0.127, height: 0.019, .amber)
             }
         }
     }

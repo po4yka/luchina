@@ -1,0 +1,134 @@
+{
+  "format": 2,
+  "id": "hot-car",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "heat": {
+      "title": "Child Heatstroke Prevention",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/campaign/heatstroke",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "heatcare": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Child locked in a hot car",
+    "ru": "Ребёнок в закрытой машине на жаре"
+  },
+  "scope": {
+    "en": "For a child alone in a parked car, even on a mild day.",
+    "ru": "Если ребёнок один в припаркованной машине, даже в нежаркий день."
+  },
+  "terms": {
+    "en": "child hot car infant locked heat stroke window",
+    "ru": "ребёнок один заперт жара машина младенец перегрев салон"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services immediately. Give your location and describe the car and the child’s condition. Do not wait for the driver.",
+        "ru": "Немедленно вызовите экстренные службы. Назовите место, опишите машину и состояние ребёнка. Не ждите водителя."
+      },
+      "support": [
+        {
+          "source": "heat",
+          "passage": "If you see a child alone in a locked car"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child is in distress, get them out as quickly as safely possible. Follow the dispatcher’s instructions. Check response and normal breathing. If unresponsive and not breathing normally, start CPR immediately.",
+        "ru": "Если ребёнку плохо, как можно скорее безопасно извлеките его. Следуйте указаниям диспетчера. Проверьте реакцию и нормальное дыхание. Если ребёнок без сознания и не дышит нормально, сразу начните реанимацию."
+      },
+      "support": [
+        {
+          "source": "heat",
+          "passage": "If you see a child alone in a locked car"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support. Calling for help when alone"
+        }
+      ],
+      "links": [
+        "cpr-child"
+      ]
+    },
+    {
+      "text": {
+        "en": "If breathing normally, move the child to a cool place and start cooling promptly with cool water. Keep watching their breathing until help arrives.",
+        "ru": "При нормальном дыхании перенесите ребёнка в прохладу и сразу начните охлаждать прохладной водой. Следите за дыханием до прибытия помощи."
+      },
+      "support": [
+        {
+          "source": "heat",
+          "passage": "If you see a child alone in a locked car"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured assessment, major bleeding and cervical spine"
+        },
+        {
+          "source": "heatcare",
+          "passage": "Cooling while waiting for help"
+        }
+      ],
+      "links": [
+        "heatstroke"
+      ]
+    }
+  ]
+}

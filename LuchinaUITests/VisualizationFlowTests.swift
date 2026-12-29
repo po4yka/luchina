@@ -39,7 +39,9 @@ import XCTest
             let slider = app.sliders["scene.progress"]
             XCTAssertTrue(app.reach(slider))
             capture("\(name)-start")
+            let step = app.staticTexts["scene.step"].firstMatch
             if name == "height" {
+                XCTAssertEqual(step.label, "The phone points at the base of the tower.")
                 tap("scene.highlight")
                 XCTAssertTrue(app.buttons["scene.highlight"].wait(for: \.isSelected, toEqual: true, timeout: 3))
                 capture("height-highlight")
@@ -55,6 +57,7 @@ import XCTest
             capture("\(name)-middle")
             slider.adjust(toNormalizedSliderPosition: 1)
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 4))
+            if name == "height" { XCTAssertEqual(step.label, "The phone points at the top of the tower.") }
             capture("\(name)-end")
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }

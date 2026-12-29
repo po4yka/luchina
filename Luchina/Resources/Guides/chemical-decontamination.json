@@ -1,0 +1,259 @@
+{
+  "format": 2,
+  "id": "chemical-decontamination",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.triangle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdcact": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "cdcwash": {
+      "title": "About Getting Chemicals Off Your Body",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "eye": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "rinse": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "eye",
+      "quote": "over your eyeball for at least 20 minutes"
+    },
+    "hour": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    },
+    "wash": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "cdcwash",
+      "quote": "at least 2 to 3 minutes",
+      "within": [
+        2,
+        3
+      ]
+    }
+  },
+  "title": {
+    "en": "Chemical on the body",
+    "ru": "Химическое вещество попало на человека"
+  },
+  "scope": {
+    "en": "After a chemical release. A chemical burn needs urgent medical help.",
+    "ru": "После химического выброса. При химическом ожоге нужна срочная медицинская помощь."
+  },
+  "terms": {
+    "en": "chemical splash skin eyes clothes powder wash contamination spill",
+    "ru": "химия на коже глазах одежде брызги порошок промыть загрязнение обеззараживание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get away from the source to clean air. Remove the chemical immediately. For a splash in the eye, start rinsing now. For a burn or trouble breathing, call emergency services immediately from safety. Avoid contaminating yourself when helping.",
+        "ru": "Уйдите от источника на чистый воздух. Немедленно удалите вещество. Попало в глаз? Сразу промывайте. При ожоге или затруднённом дыхании сразу вызовите экстренные службы из безопасного места. Помогая, берегите себя от загрязнения."
+      },
+      "support": [
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        },
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        },
+        {
+          "source": "eye",
+          "passage": "Chemicals in the eye"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for chemical burns"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Splash in the eye",
+            "ru": "Попало в глаз"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Skin burn or dry chemical",
+            "ru": "Ожог кожи или сухое вещество"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Contaminated clothes or skin",
+            "ru": "Загрязнены одежда или кожа"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a chemical splash in the eye, keep it open under a gentle flow of clean, cool or lukewarm water for at least {rinse} minutes. Call emergency services while rinsing. Continue until help takes over. Do not put drops in the eye. If skin or clothes are also affected, ask for help while rinsing.",
+        "ru": "Если химикат попал в глаз, держите глаз открытым. Промывайте слабой струёй чистой прохладной или чуть тёплой воды не меньше {rinse} минут. Одновременно вызовите экстренные службы. Продолжайте, пока вас не сменят медики. Не используйте глазные капли. Если пострадала и кожа или одежда, попросите помочь, продолжая промывание."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Chemicals in the eye"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for chemical burns"
+        },
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        }
+      ],
+      "links": [
+        "eye-injury"
+      ],
+      "timer": "rinse",
+      "choices": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Skin burn too",
+            "ru": "Есть и ожог кожи"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Other contamination",
+            "ru": "Есть другие загрязнения"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Only the eye, rinsing continues",
+            "ru": "Только глаз, промывание продолжается"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a skin burn, get emergency help now. Protect your hands, remove contaminated clothing and brush off dry chemicals before rinsing. Rinse the burn with plenty of cool or lukewarm running water for about {hour} hour. Do not try to neutralise it.",
+        "ru": "При ожоге кожи немедленно вызовите помощь. Защитите руки, снимите загрязнённую одежду, перед промыванием смахните сухое вещество. Промывайте ожог большим количеством прохладной или чуть тёплой проточной воды около {hour} часа. Не нейтрализуйте вещество."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for chemical burns"
+        },
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        }
+      ],
+      "links": [
+        "burns"
+      ],
+      "choices": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Other areas also contaminated",
+            "ru": "Загрязнены и другие участки"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Burn care is under way",
+            "ru": "Ожог уже промывают"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For contamination without a burn, blot without rubbing. Take off contaminated clothes, cutting off items that go over the head. Remove contact lenses. Seal clothes and lenses in a plastic bag and seal that bag inside another. Do not reuse the lenses.",
+        "ru": "При загрязнении без ожога промокните кожу, не растирая. Снимите загрязнённую одежду. То, что снимают через голову, разрежьте. Удалите контактные линзы. Закройте одежду и линзы в пакете, вложите в другой пакет и закройте его. Не используйте линзы снова."
+      },
+      "support": [
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash from head to feet, including hair, with mild soap and lukewarm water for at least {wash} minutes. Do not scrub. Keep runoff out of eyes, nose and mouth. Without a shower, blot with a damp cloth. Dry off and put on clean clothes.",
+        "ru": "Не меньше {wash} минуты мойтесь с головы до ног, включая волосы, чуть тёплой водой с мягким мылом. Не трите кожу. Не допускайте попадания стекающей воды в глаза, нос и рот. Без душа промокните кожу влажной тканью. Вытритесь и наденьте чистую одежду."
+      },
+      "support": [
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wear gloves and a mask to help a child. Double-bag used materials. Keep bags away from others and out of household rubbish. Tell responders where they are. Get medical help after cleaning, for symptoms or if any chemical remains.",
+        "ru": "Помогая ребёнку, наденьте перчатки и маску. Использованные вещи упакуйте в двойной пакет. Держите пакеты вдали от людей, не бросайте в бытовой мусор. Покажите их спасателям. После очистки, при симптомах или если вещество осталось, обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "cdcwash",
+          "passage": "Remove clothing, wash and get help"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
+        }
+      ]
+    }
+  ]
+}

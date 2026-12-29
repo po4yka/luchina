@@ -1,5 +1,6 @@
 import Foundation
 @testable import Luchina
+import simd
 import Testing
 import UIKit
 
@@ -29,6 +30,60 @@ import UIKit
         #expect(player.progress == 0)
         player.seek(2)
         #expect(player.progress == 1)
+    }
+
+    @Test func playbackRestsInEachPoseAndReducedMotionStopsAtTheNextOne() {
+        var player = ScenePlayback([
+            SceneKeyPose(0, hold: 1, "Start position"), SceneKeyPose(0.4, travel: 1, hold: 2, "Middle position"),
+            SceneKeyPose(1, travel: 4, "End position"),
+        ])
+        player.toggle()
+        var seen: [Float] = [], steps: [Int] = []
+        for _ in 0 ..< 16 {
+            player.advance(by: .milliseconds(500))
+            seen.append(player.position)
+            steps.append(player.step)
+        }
+        let expected: [Float] = [0, 0, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.475, 0.55, 0.625, 0.7, 0.775, 0.85, 0.925, 1]
+        #expect(zip(seen, expected).allSatisfy { abs($0 - $1) < 0.0001 })
+        #expect(steps == [0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2])
+        #expect(!player.playing && player.progress == 1)
+        for (progress, step, position) in [(Float(0.05), 0, Float(0)), (0.2, 1, 0.4), (0.45, 1, 0.4), (0.6, 2, 1)] {
+            player.seek(progress)
+            player.stop(reducedMotion: true)
+            #expect(player.step == step && player.position == position)
+        }
+    }
+
+    @Test func eachOpenSceneRestsInItsKeyPosesAndLeavesTimeToRead() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        for scene in VisualScene.available(in: library) {
+            for alternate in scene.comparison == nil ? [false] : [false, true] {
+                let poses = try #require(scene.keyPoses(alternate: alternate), "\(scene)")
+                let times = try #require(scene.keyPoses())
+                #expect(poses.map(\.position) == times.map(\.position) && poses.map(\.travel) == times.map(\.travel)
+                    && poses.map(\.hold) == times.map(\.hold), "\(scene)")
+                #expect(poses.first?.position == 0 && poses.first?.travel == 0, "\(scene)")
+                #expect(poses.last?.position == 1 && poses.last?.hold == 0, "\(scene)")
+                #expect(zip(poses, poses.dropFirst()).allSatisfy { $0.position < $1.position && $1.travel > 0 }, "\(scene)")
+                for pose in poses {
+                    let rest = scene.drawing(at: pose.position, alternate: alternate).parts
+                    for near in [pose.position - 0.004, pose.position + 0.004] {
+                        let parts = scene.drawing(at: near, alternate: alternate).parts
+                        #expect(zip(rest, parts).allSatisfy {
+                            simd_distance($0.center, $1.center) < 0.004 && simd_distance($0.size, $1.size) < 0.004
+                        }, "\(scene) moves at \(pose.position)")
+                    }
+                }
+                // The caption changes when the motion starts. A quiet reader needs about a second for 20 characters.
+                for pose in poses.dropFirst().dropLast() {
+                    for language in AppLanguage.allCases {
+                        let caption = AppLocale(language: language, region: "GE").text(pose.caption, table: "Visualizations")
+                        #expect(Float(caption.count) / 20 <= pose.travel + pose.hold, "\(scene) \(language) \(caption)")
+                    }
+                }
+            }
+        }
     }
 
     @Test(arguments: ["meeting-point", "share-status"])
@@ -271,7 +326,7 @@ import UIKit
             ("cooking-fire", [(.panExit, 1)]),
             ("oven-fire", [(.ovenClosed, 1)]),
             ("battery-fire", [(.packExit, 1)]),
-            ("vehicle-fire", [(.vehicleExit, 1)]),
+            ("vehicle-fire", [(.vehicleExit, 2)]),
             ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
             ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
             ("wildfire-smoke", [(.smokeRoom, 2), (.chestToBack, 3), (.recirculation, 4)]),
@@ -308,10 +363,12 @@ import UIKit
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
         #expect(additional.count == 280)
-        // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
-        let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
-        if !hiddenStudies.isEmpty {
-            Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
+        // The road crash guide no longer tells the reader to switch off the engines.
+        #expect(!studies.contains(.crashIgnition))
+        for scene in all where scene != .crashIgnition {
+            let source = try #require(sources[scene.id])
+            #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
+                    "Check the current step for \(scene.id)")
         }
         #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 59)
         for scene in current {

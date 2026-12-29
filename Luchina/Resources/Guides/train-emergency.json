@@ -1,0 +1,98 @@
+{
+  "format": 2,
+  "id": "train-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tram.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "train": {
+      "title": "On-board train emergency and evacuation instructions",
+      "publisher": "MTA Metro-North Railroad",
+      "url": "https://www.mta.info/document/76901#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "platform": {
+      "title": "What to do if…",
+      "publisher": "Tokyo Metro",
+      "url": "https://www.tokyometro.jp/lang_en/corporate/safety/safety_pocketguide/emergency/index.html",
+      "region": "JP",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "bart": {
+      "title": "Injury prevention and evacuations",
+      "publisher": "Bay Area Rapid Transit",
+      "url": "https://www.bart.gov/guide/safety/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Train crash or fire",
+    "ru": "Авария или пожар в поезде"
+  },
+  "scope": {
+    "en": "On a passenger train after a collision, derailment or fire.",
+    "ru": "В пассажирском поезде при столкновении, сходе с рельсов или пожаре."
+  },
+  "terms": {
+    "en": "passenger train derailed railway fire smoke carriage conductor",
+    "ru": "авария поезд электричка вагон сошёл с рельсов дым пожар проводник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Alert the crew immediately. Use the train alarm or intercom if available. Say what happened and which carriage you are in. If your carriage is unsafe and a safe passage is open, move to an unaffected carriage.",
+        "ru": "Сразу предупредите поездную бригаду. Если есть, используйте кнопку тревоги или переговорное устройство. Скажите, что случилось и в каком вы вагоне. Если в вагоне опасно и проход безопасен, перейдите в неповреждённый вагон."
+      },
+      "support": [
+        {
+          "source": "train",
+          "passage": "In an emergency"
+        },
+        {
+          "source": "platform",
+          "passage": "Fall from the platform, fire on a train and intercoms"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not climb down onto the tracks on your own. They may be live and other trains may still be moving. Listen for instructions from the crew or rescuers.",
+        "ru": "Не спускайтесь самостоятельно на пути. Они могут быть под напряжением, по соседним путям могут идти поезда. Слушайте указания бригады или спасателей."
+      },
+      "support": [
+        {
+          "source": "train",
+          "passage": "In an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When directed to evacuate, use the indicated exits and route. Tell staff if someone needs help to leave. Follow the safety signs for this train.",
+        "ru": "При команде на эвакуацию используйте указанные выходы и маршрут. Сообщите персоналу, если кому-то нужна помощь при выходе. Следуйте знакам безопасности этого поезда."
+      },
+      "support": [
+        {
+          "source": "train",
+          "passage": "In an emergency"
+        },
+        {
+          "source": "bart",
+          "passage": "Train and station safety, evacuation"
+        }
+      ]
+    }
+  ]
+}

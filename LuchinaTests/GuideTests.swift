@@ -178,7 +178,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     let source = try #require(GuideLibrary.bundledFiles["burns"])
     let text = try #require(String(data: source, encoding: .utf8))
     let changes = [
-        ("\"format\": 1", "\"format\": 2"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
+        ("\"format\": 1", "\"format\": 3"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
         ("{cooling} minutes", "30 minutes"), ("{cooling} minutes", "{missing} minutes"), ("\"timer\": \"cooling\"", "\"timer\": \"child\""),
         ("\"source\": \"nhs\"", "\"source\": \"none\""), ("\"soon\"", "\"later\""), ("\"scope\"", "\"range\""),
     ]
@@ -276,10 +276,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("after-earthquake", ["away": 6, "away-feet": 20, "first": 2, "last": 3]),
     ("tsunami", ["offshore": 180]),
     ("volcanic-ash", ["mask": 95]),
-    ("heatstroke", ["rest": 30, "fan": 35]),
-    ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3]),
-    ("car-in-snow", ["run": 10]),
-    ("extreme-cold", ["infant": 1]),
+    ("heat-exhaustion", ["rest": 30, "prolonged": 1, "cool": 15]),
+    ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3, "rest": 30, "prolonged": 1, "cool": 15]),
+    ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
+    ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
+    ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
     ("evacuation-plan", ["reserve": 0.5]),
     ("chemical-release", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
@@ -297,15 +298,21 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
-    ("lightning", ["wait": 30]),
+    ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
+    ("lightning-strike", ["first-breaths": 5, "weight": 25, "check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
+                          "child-depth": 5, "infant-depth": 4, "compressions": 30, "breaths": 2, "trained-compressions": 15]),
+    ("strong-wind", ["line": 10, "away-feet": 20]), ("weather-prepare", ["days": 3]),
     ("mercury-spill", ["air": 24]),
     ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
-    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("radiation-emergency", ["stay": 24]),
+    ("road-crash", ["alone": 1, "cooling": 20]),
+    ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
+    ("vehicle-fire", ["distance": 100, "metres": 30]),
     ("fell-through-ice", ["breaths": 5]),
     ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
-    ("unexploded-device", ["phone": 100, "clear": 300]),
+    ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
     ("after-fire", ["mask": 95]),
@@ -583,6 +590,142 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
 }
 
+@Test(arguments: [AppLanguage.english, .russian])
+func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
+    let id = "power-line-down"
+    let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    let guide = Guide(document, language)
+    #expect(guide.steps[0].spoken.hasPrefix(guide.steps[0].text))
+    var reader = OpenGuide(guide: guide)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 6) // The second step of the vehicle path cannot bypass the choice.
+    #expect(reader.step == 0)
+    reader.advance(to: 5)
+    #expect(reader.canAdvance)
+    reader.advance(to: 6)
+    #expect(!reader.canAdvance)
+    reader.advance(to: 7)
+    #expect(reader.step == 6)
+    reader.goBack()
+    #expect(reader.step == 5)
+    reader.goBack()
+    #expect(reader.step == 0)
+    reader.advance(to: 7)
+    #expect(reader.step == 7 && reader.canAdvance)
+    reader.goBack()
+    #expect(reader.step == 0)
+}
+
+@Test func rejectMalformedGuidePaths() throws {
+    let id = "power-line-down"
+    var file = try object(id)
+    var steps = try #require(file["steps"] as? [[String: Any]])
+    var choices = try #require(steps[0]["choices"] as? [[String: Any]])
+    for invalid in [0, 1, 6, steps.count + 1] {
+        // A duplicate of step six leaves the original fire escape path unreachable.
+        choices[0]["step"] = invalid
+        steps[0]["choices"] = choices
+        file["steps"] = steps
+        let data = try JSONSerialization.data(withJSONObject: file)
+        #expect(throws: (any Error).self) { try GuideDocument.load(data, id: id) }
+    }
+}
+
+@Test(arguments: [AppLanguage.english, .russian])
+func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
+    for id in ["sinking-car", "unexploded-device", "suspicious-item", "trapped-under-rubble", "gas-smell", "gas-cylinder", "hazardous-spill"] {
+        let document = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        let guide = Guide(document, language)
+        #expect(guide.callWarning == nil)
+        let warning = try #require(guide.actionWarning)
+        #expect(guide.steps.allSatisfy { $0.spoken.hasPrefix(warning) && $0.spoken.contains($0.text) })
+    }
+}
+
+@Suite struct WeatherGuideTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+
+    @Test func groupsAndLinksUseOnlyVisibleGuides() throws {
+        let ids = WeatherGuides.groups.flatMap(\.ids)
+        #expect(ids.count == 27 && Set(ids).count == 27)
+        #expect(Set(ids) == Set(WeatherGuides.related.keys))
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let visible = Set(catalog.map(\.id))
+            #expect(Set(ids + WeatherGuides.related.values.flatMap { $0 }).isSubset(of: visible))
+            let sections = WeatherGuides.sections(catalog, situation: nil)
+            #expect(sections.map(\.group.id) == ["storm", "heat", "cold", "water", "visibility", "planning"])
+            #expect(sections.flatMap(\.guides).map(\.id) == ids)
+            for filter in WeatherGuides.Situation.allCases {
+                let filtered = WeatherGuides.sections(catalog, situation: filter)
+                #expect(Set(filtered.flatMap(\.guides).map(\.id)) == filter.ids)
+                #expect(!filtered.contains { $0.guides.isEmpty })
+            }
+            let lightning = try #require(catalog.first { $0.id == "lightning" })
+            let strike = try #require(catalog.first { $0.id == "lightning-strike" })
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: catalog).first?.id == strike.id)
+            #expect(WeatherGuides.links(from: strike, step: 2, in: catalog).prefix(2).map(\.id) == ["cpr-adult", "cpr-child"])
+            #expect(WeatherGuides.links(from: lightning, step: 1, in: [lightning]).isEmpty)
+            #expect(WeatherGuides.sections([lightning], situation: .injured).isEmpty)
+            #expect(WeatherGuides.sections([], situation: nil).isEmpty)
+            let car = try #require(catalog.first { $0.id == "car-in-snow" })
+            #expect(car.steps[0].shortcuts.map(\.step) == [4])
+            #expect(car.steps[1].shortcuts.map(\.step) == [2, 7])
+            let surge = try #require(catalog.first { $0.id == "storm-surge" })
+            #expect(surge.steps[3].links == ["after-flood"])
+            #expect(surge.steps[4].links == ["tsunami"])
+            let flash = try #require(catalog.first { $0.id == "flash-flood" })
+            #expect(flash.steps[2].links.isEmpty)
+            #expect(flash.steps[3].links == ["flood-at-home"])
+            #expect(lightning.steps[1].links.contains(strike.id))
+            #expect(!lightning.related(at: 1, in: app, library: library).contains { $0.id == strike.id })
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let available = GuideSearch(app, library: library)
+        let limited = GuideSearch(app, library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals))
+        let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
+        var tested = 0
+        for id in WeatherGuides.ids {
+            let guide = try #require(library.guides.first { $0.id == id })
+            for alias in SearchTerms.bundled[id]?[language.rawValue]?.exact ?? [] {
+                let query = "  \(alias.uppercased())? "
+                #expect(available.find(query).first?.id == id, "\(query)")
+                #expect(available.near(query).first?.guide.id == id)
+                #expect(available.subjects(query).first?.subject.isCertain == true)
+                #expect(limited.find(query).map(\.id) == (guide.urgency == .immediate ? ["emergency-call"] : []))
+                #expect(noCall.find(query).isEmpty)
+                tested += 1
+            }
+        }
+        #expect(tested >= 16)
+    }
+
+    @Test func safetyPassagesStartWithPrerequisites() throws {
+        let app = AppLocale(language: .russian, region: "GE")
+        let catalog = Guide.catalog(app, library: library)
+        for id in ["frostbite", "car-in-snow", "car-in-flood", "heat-exhaustion", "heatstroke"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let passages = AnswerFinder.steps([guide], app)
+            #expect(passages.count == guide.steps.count)
+            for (index, source) in passages.enumerated() {
+                var passage = source
+                passage.isEnough = true
+                let entry = passage.safeEntry
+                #expect(entry.isEnough == (index == 0))
+                #expect(entry.text == guide.steps.first?.text && !entry.isForModel)
+                #expect(entry.target.id == SearchTarget.step(guide, 0).id)
+            }
+            let timers = guide.steps.compactMap(\.timer)
+            #expect(timers == (id == "heat-exhaustion" ? [1800] : []))
+        }
+    }
+}
+
 @Suite struct FireGuideTests {
     private func load(_ id: String) throws -> GuideDocument {
         try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
@@ -596,7 +739,7 @@ private final class ClickRecorder: @unchecked Sendable {
             for language in AppLanguage.guideLanguages {
                 let guide = Guide(document, language)
                 let scope = try #require(guide.scope)
-                #expect(guide.instruction(at: 0).hasPrefix(scope + " "), "\(id)")
+                #expect(OpenGuide(guide: guide).spoken.hasSuffix(" " + scope), "\(id)")
                 var visited = Set<Int>()
                 var queue = [OpenGuide(guide: guide)]
                 while let position = queue.popLast() {
@@ -634,7 +777,7 @@ private final class ClickRecorder: @unchecked Sendable {
         #expect(local.steps[0].choices.compactMap(\.step) == general.steps[0].choices.compactMap(\.step))
         let first = OpenGuide(guide: local)
         let scope = try #require(local.scope)
-        #expect(first.spoken == scope + " " + local.steps[0].text)
+        #expect(first.spoken == local.steps[0].text + " " + scope)
         for target in local.steps[0].choices.compactMap(\.step) {
             var place = first
             place.advance(to: target)

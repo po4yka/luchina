@@ -67,11 +67,15 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (186, 187))
+        self.assertEqual((total, linked), (186, 188))
         self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
         self.assertEqual(boards["hand"]["home-fire/2"]["scene"], "doorBackCheck")
-        self.assertNotIn("smokeCrawl", hidden)
-        for group, count in (("pair", 58), ("body", 83), ("hand", 43)):
+        statuses = verifier["coverage"](verifier["RESOURCES"], studies)
+        withdrawn = [name for (group, _, name), (_, state) in statuses.items()
+                     if group == "Debug" and state == "withdrawn"]
+        # The road crash guide no longer tells the reader to switch off the engines.
+        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
+        for group, count in (("pair", 59), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 425)
         self.assertEqual(len(boards["objects"]), 236)
@@ -80,11 +84,11 @@ class GuideSceneTests(unittest.TestCase):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "cook-without-power",
                   "cooking-fire", "electrical-fire", "home-fire", "home-fire-plan", "oven-fire",
                   "public-building-fire", "smoke-inhalation", "stairwell-smoke", "trapped-by-fire",
-                  "vehicle-fire", "wildfire-near-home", "wildfire-preparation", "wildfire-smoke", "wildfire-trapped"}
+                  "wildfire-near-home", "wildfire-preparation", "wildfire-smoke", "wildfire-trapped"}
         boards, studies = verifier["read_people"]()
         self.assertFalse(guides.intersection(self.check()[2]))
         scenes = {name: f"{s['guide']}/{s['step']}" for name, s in studies.items() if s["guide"] in guides}
-        self.assertEqual(len(scenes), 25)
+        self.assertEqual(len(scenes), 24)
         self.assertFalse(set(scenes).intersection(verifier["check_people"](self.groups, boards, studies)[2]))
         steps = {f"{name}/{i}" for group in self.groups.values() for name, row in group.items() if name in guides
                  for i, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
@@ -154,7 +158,7 @@ class GuideSceneTests(unittest.TestCase):
             path = verifier["RESOURCES"] / "Guides" / (source["guide"] + ".json")
             self.assertEqual(source["content"], verifier["GUIDES"]["content"](path.read_bytes()))
 
-    def test_home_and_camp_studies_cover_each_visual_step_once(self):
+    def test_home_and_camp_studies_cover_each_visual_step(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
                   "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
@@ -186,6 +190,28 @@ class GuideSceneTests(unittest.TestCase):
                   if row["guide"] in guides and name != "crashIgnition"]
         self.assertEqual(len(expected), count)
         self.assertCountEqual(actual, expected)
+
+    def test_revised_studies_need_both_the_original_and_current_step(self):
+        boards, studies = verifier["read_people"]()
+        rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
+        self.assertEqual(len(rows), 112)
+        for scene, field, value, error in [
+            ("cabinBreath", "designStep", 4, "original design"),
+            ("cabinBreath", "step", 5, "wrong step"),
+            ("smokeCrawl", "companion", "crashPerimeter", "missing companion"),
+            ("iceVoice", "check", "", "viewer check"),
+        ]:
+            with (self.subTest(scene=scene, field=field), mock.patch.dict(rows[scene], {field: value}),
+                  self.assertRaisesRegex(ValueError, error)):
+                verifier["check_people"](self.groups, boards, studies, rows)
+
+    def test_report_shows_both_actions_on_the_same_step(self):
+        output = io.StringIO()
+        with mock.patch("sys.argv", ["verify-guide-scenes.py", "older-fall"]), contextlib.redirect_stdout(output):
+            verifier["main"]()
+        step = output.getvalue().split("7. ", 1)[1].split("\n8. ", 1)[0]
+        self.assertIn("Debug study: rollToSupport", step)
+        self.assertIn("Debug study: riseToSeat", step)
 
     def test_a_study_needs_an_exact_visual_step(self):
         for change, error in [

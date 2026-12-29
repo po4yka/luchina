@@ -14,7 +14,7 @@
       "url": "https://www.weather.gov/safety/winter-during",
       "region": "US",
       "published": "2026-12-26",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "US public domain"
     },
     "cdcstranded": {
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
       "region": "US",
       "published": "2026-08-25",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "US public domain"
     },
     "wisdot": {
@@ -32,7 +32,7 @@
       "url": "https://wisconsindot.gov/Pages/safety/education/winter-drv/stranded.aspx",
       "region": "US",
       "published": "2026-12-26",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "co": {
@@ -41,8 +41,35 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-29",
+      "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "tail": {
+      "title": "Clear Snow from Tailpipes",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/clear-snow-from-tailpipes.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nhshypo": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2023-06-09",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -68,43 +95,33 @@
   "steps": [
     {
       "text": {
-        "en": "Stay in the car. You can quickly lose your way in a snowstorm. Call emergency services and give your location if you can. Keep seat belts fastened.",
-        "ru": "Оставайтесь в машине. В метель легко заблудиться. Если есть связь, вызовите экстренную службу и назовите место. Оставайтесь пристёгнутыми."
+        "en": "Stay buckled in the car while safe. If carbon monoxide is suspected, get everyone outside into fresh air immediately. Stop the engine if you can without delay. Call emergency services. If the exhaust may be blocked, stop the engine. Do not restart unless clear. Do not go back inside to stop the engine or attempt a rescue.",
+        "ru": "Оставайтесь в машине пристёгнутыми, пока это безопасно. При подозрении на угарный газ немедленно выведите всех на свежий воздух. Заглушите двигатель, если это не задержит выход. Звоните в экстренную службу. Если выхлопная труба может быть перекрыта, заглушите двигатель. Не заводите, пока труба не свободна. Не возвращайтесь в салон, чтобы заглушить двигатель или попытаться кого-то спасти."
       },
       "support": [
         {
           "source": "nwssurvival",
-          "passage": "+ In Vehicles"
+          "passage": "In a Vehicle"
         },
         {
-          "source": "cdcstranded",
-          "passage": "If you get stranded:"
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
           "source": "wisdot",
-          "passage": "If you become stranded"
+          "passage": "Stay buckled up"
+        },
+        {
+          "source": "tail",
+          "passage": "Blocked tailpipes"
         }
       ],
       "shortcuts": [
-        {
-          "step": 3,
-          "label": {
-            "en": "Before starting the engine",
-            "ru": "Перед запуском двигателя"
-          }
-        },
         {
           "step": 5,
           "label": {
             "en": "Headache, dizziness or nausea",
             "ru": "Болит или кружится голова, тошнит"
-          }
-        },
-        {
-          "step": 8,
-          "label": {
-            "en": "No heater or fuel",
-            "ru": "Нет отопления или топлива"
           }
         }
       ]
@@ -119,12 +136,28 @@
           "source": "wisdot",
           "passage": "If you become stranded"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Before starting the engine",
+            "ru": "Перед запуском двигателя"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "No heater or fuel",
+            "ru": "Нет отопления или топлива"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Before each start clear snow from the exhaust. Only run a fuel-burning engine if its exhaust system is working properly and unobstructed. Otherwise carbon monoxide can enter the cabin.",
-        "ru": "Перед каждым запуском очищайте выхлопную трубу от снега. Запускайте топливный двигатель только при исправной и свободной выхлопной системе. Иначе в салон может попасть угарный газ."
+        "en": "If it is unsafe to get out to check the exhaust, turn the engine off and keep it off. Before each start, clear snow from the tailpipe. Never run the engine with a faulty exhaust or if you cannot keep the pipe clear. Carbon monoxide has no smell or colour.",
+        "ru": "Если выходить для проверки выхлопной трубы опасно, заглушите двигатель и не запускайте его. Перед каждым запуском очистите трубу от снега. Не включайте двигатель при неисправном выхлопе или если трубу снова заносит снегом. Угарный газ не имеет запаха и цвета."
       },
       "support": [
         {
@@ -136,15 +169,23 @@
           "passage": "If you get stranded:"
         },
         {
+          "source": "tail",
+          "passage": "Blocked tailpipes"
+        },
+        {
           "source": "wisdot",
-          "passage": "Working exhaust system"
+          "passage": "Exhaust system"
+        },
+        {
+          "source": "co",
+          "passage": "Carbon monoxide"
         }
       ]
     },
     {
       "text": {
-        "en": "Only with a working and unobstructed exhaust, run the fuel-burning engine and heater for about {run} minutes each hour with a window slightly open. This schedule does not apply to electric cars.",
-        "ru": "Только при исправной и свободной выхлопной системе включайте топливный двигатель и отопитель примерно на {run} минут каждый час, слегка приоткрыв окно. Этот режим не относится к электромобилям."
+        "en": "Only when needed for warmth and with a working exhaust and a clear tailpipe, run the engine and heater for about {run} minutes each hour. Open a window slightly while the engine runs. Check the exhaust before every start. Never run it if poisoning is suspected.",
+        "ru": "Только если нужно согреться, выхлоп исправен и труба свободна от снега, включайте двигатель и печку примерно на {run} минут каждый час. Пока двигатель работает, приоткройте окно. Проверяйте трубу перед каждым запуском. При подозрении на отравление не оставляйте двигатель работающим и не запускайте его."
       },
       "support": [
         {
@@ -156,19 +197,19 @@
           "passage": "+ In Vehicles"
         },
         {
-          "source": "nwssurvival",
-          "passage": "In vehicles, staying warm"
+          "source": "wisdot",
+          "passage": "Exhaust system"
         },
         {
-          "source": "wisdot",
-          "passage": "Working exhaust system"
+          "source": "co",
+          "passage": "If you suspect carbon monoxide"
         }
       ]
     },
     {
       "text": {
-        "en": "Headache, dizziness or nausea? Stop the engine. Get into fresh air immediately and call emergency services. Carbon monoxide poisoning needs hospital assessment. See the card “Carbon monoxide”.",
-        "ru": "Болит или кружится голова, тошнит? Заглушите двигатель. Немедленно выйдите на свежий воздух и вызовите экстренную службу. При отравлении угарным газом нужен осмотр в больнице. См. карточку «Угарный газ»."
+        "en": "Possible carbon monoxide exposure with headache, dizziness, weakness, chest pain, nausea, confusion, breathing problems or collapse? Get everyone outside into fresh air immediately. Stop the engine if possible without delay. Call emergency services. Do not return until advised it is safe. Do not go back inside to stop the engine or attempt a rescue. Once safe, check response and breathing. If unresponsive and not breathing normally start CPR now. Follow the dispatcher. See the card “Carbon monoxide”.",
+        "ru": "Возможен угарный газ и есть головная боль, головокружение, слабость, боль в груди, тошнота, спутанность сознания, одышка или обморок? Сразу выведите всех на свежий воздух. Заглушите двигатель, если это не задержит выход. Звоните в экстренную службу. Не возвращайтесь, пока не получите подтверждение безопасности. Не возвращайтесь в салон, чтобы заглушить двигатель или попытаться кого-то спасти. В безопасности проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Сразу начните СЛР. Слушайте оператора. См. карточку «Угарный газ»."
       },
       "support": [
         {
@@ -178,6 +219,10 @@
         {
           "source": "co",
           "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
         }
       ],
       "links": [
@@ -186,8 +231,8 @@
     },
     {
       "text": {
-        "en": "Tie a bright cloth to the car. At night, turn on the light inside while the engine runs.",
-        "ru": "Привяжите к машине яркую ткань. Ночью включайте свет в салоне, пока работает двигатель."
+        "en": "If safe, tie a bright cloth to the car. At night use the interior light when the engine is already running safely.",
+        "ru": "Если это безопасно, привяжите к машине яркую ткань. Ночью включайте свет в салоне, когда двигатель уже работает и это безопасно."
       },
       "support": [
         {
@@ -198,8 +243,8 @@
     },
     {
       "text": {
-        "en": "When the snow stops, raise the bonnet: it shows that you need help.",
-        "ru": "Когда снег прекратится, поднимите капот: это знак, что нужна помощь."
+        "en": "When snow stops, raise the bonnet if safe to signal for help.",
+        "ru": "Когда снег прекратится, поднимите капот, если это безопасно. Это знак, что нужна помощь."
       },
       "support": [
         {
@@ -214,24 +259,20 @@
     },
     {
       "text": {
-        "en": "Wrap up in dry layers and blankets. Cover your head and stay close together for warmth. Remove excess layers before you start to sweat.",
-        "ru": "Укутайтесь в сухую одежду и одеяла. Укройте голову и прижмитесь друг к другу для тепла. Чтобы не вспотеть, снимите лишнюю одежду."
+        "en": "Wear dry layers. Cover your head and body with blankets or clothing. Sit close together. Remove extra layers before you start to sweat.",
+        "ru": "Наденьте несколько слоёв сухой одежды. Укройте голову и тело одеялами или одеждой. Сядьте ближе друг к другу. Снимайте лишние слои до появления пота."
       },
       "support": [
         {
           "source": "cdcstranded",
           "passage": "If you get stranded:"
-        },
-        {
-          "source": "nwssurvival",
-          "passage": "Remove layers to avoid overheating"
         }
       ]
     },
     {
       "text": {
-        "en": "Move your arms, legs, fingers and toes regularly. Stay awake.",
-        "ru": "Регулярно двигайте руками, ногами, пальцами рук и ног. Старайтесь не заснуть."
+        "en": "If carbon monoxide is possible, get everyone outside into fresh air immediately and call emergency services from outside. For drowsiness, confusion or slurred speech, call emergency services and report possible hypothermia. To prevent cooling while well and safe in the car, move your arms and legs often. Try to stay awake.",
+        "ru": "Если возможен угарный газ, сразу выведите всех на свежий воздух и звоните в экстренную службу снаружи. При сонливости, спутанности сознания или невнятной речи вызовите помощь и сообщите о возможном переохлаждении. Если вы хорошо себя чувствуете и в машине безопасно, чаще двигайте руками и ногами. Старайтесь не спать."
       },
       "support": [
         {
@@ -241,13 +282,21 @@
         {
           "source": "nwssurvival",
           "passage": "+ Outside"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "co",
+          "passage": "If you suspect poisoning"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not eat snow: it cools the body. Melt it first.",
-        "ru": "Не ешьте снег: он охлаждает организм. Сначала растопите его."
+        "en": "Use safe drinking water. Do not eat snow. It cools your body.",
+        "ru": "Используйте безопасную питьевую воду. Не ешьте снег. Он охлаждает организм."
       },
       "support": [
         {
