@@ -1,5 +1,5 @@
 {
-  "content": "f7041eae514c4e38",
+  "content": "f36bed1801140804",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -348,11 +348,117 @@
       "findings": [
         {
           "text": "Step 3 (EN/RU): The one-handed technique places the thumb on the sternum, which can misdirect compression. Wrap the hand around the lower chest at heart level, with the thumb on the upper side of the chest and fingers underneath.",
-          "resolution": null
+          "resolution": "Step 3 places the thumb on the upper side of the chest when the hand encircles the chest near the sternum at heart level, as shown in the Red Cross species guides."
         },
         {
           "text": "Step 5 (EN/RU): The instruction to return to the obstruction screen for complete blockage does not explicitly exclude cardiac arrest. If the heartbeat stops or cannot be confirmed, prioritize compressions immediately, as in steps 1 and 2.",
-          "resolution": null
+          "resolution": "Step 5 now places absent or uncertain heartbeat before any airway obstruction branch and specifies immediate compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c7a6e9dc04e4f3bc",
+      "findings": [
+        {
+          "text": "Steps 3–4 (EN/RU): Compression placement and the actual compression count, rate and depth are on separate screens. A rescuer starting compressions on step 3 lacks essential instructions. Show the count, rate, depth and recoil alongside placement.",
+          "resolution": "Step 3 now includes count, rate, depth and recoil on the positioning screen. See Red Cross Pet CPR."
+        },
+        {
+          "text": "Step 5 (EN/RU): Rescue breathing can continue until veterinary takeover without an explicit instruction to reassess the heartbeat. Cardiac arrest could go unnoticed. Tell rescuers to recheck the heartbeat regularly and start compressions immediately if it is absent or uncertain.",
+          "resolution": "Step 5 now calls for regular heartbeat checks and immediate compressions for an absent or uncertain heartbeat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "59fa613cf10c3084",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): If the animal loses consciousness during choking maneuvers, the instruction to repeat the cycle can obscure the change in treatment. Explicitly interrupt the cycle, check for cardiac arrest and, if a heartbeat remains and breathing is absent, give the five rescue breaths before further thrusts.",
+          "resolution": "Step 2 interrupts the sequence at loss of consciousness, rechecks breathing and heartbeat and places initial breaths before further thrusts in the unconscious animal with a heartbeat and no breathing."
+        },
+        {
+          "text": "Steps 3–4 (EN/RU): Step 3 ends after 30 compressions, but the next screen starts with another compression-first cycle. This can lead to 60 consecutive compressions before ventilation. End step 3 by directing the rescuer to give two breaths immediately, and begin step 4 with those breaths.",
+          "resolution": "The last sentence on screen 3 and the first on screen 4 both refer to the same breaths after the first set of compressions. The repeating cycle follows the initial breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "326f6ef6c1ab4f43",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): The repeated mouth checks do not say to remove a dislodged object. A rescuer may continue thrusts or blows unnecessarily. At each check, remove any visible, reachable object if safe. Never sweep blindly.",
+          "resolution": "The safe removal rule in step 1 now also appears before the repeated checks in step 2."
+        },
+        {
+          "text": "Step 2 (EN/RU): The instruction to repeat the cycle can be read as repeating five rescue breaths before every set of thrusts while unconscious. The Red Cross specifies five initial breaths on loss of consciousness. Separate that initial sequence from subsequent obstruction maneuvers and ongoing rescue breathing.",
+          "resolution": "Step 2 separates the one initial series after loss of consciousness from subsequent cycles. It retains rescue breathing when needed. See Red Cross choking FAQs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7494bb200ea4d8a7",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): The standing position for dog abdominal thrusts leaves no clear method for a collapsed or heavy dog that cannot be raised. State that thrusts can also be given with the dog lying on its side, as the Red Cross dog choking guide specifies.",
+          "resolution": "Step 2 includes the side position for a dog that the rescuer cannot lift, with the Red Cross FAQ as the source."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c5066323b812bdd3",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU): Requiring complete loss of airflow excludes choking animals with severe obstruction that are still gasping. The Red Cross choking instructions do not impose this threshold. Distinguish animals breathing adequately from those struggling to breathe with an obstruction that cannot be removed, and route the latter to choking relief.",
+          "resolution": "Step 1 identifies gasping as an emergency. Keep the AVMA direction to transport a pet that can still breathe. The Red Cross lists gasping among possible signs but this alone does not confirm a foreign body. Do not start thrusts on the basis of gasping alone."
+        },
+        {
+          "text": "Step 2 (EN/RU): After the five initial breaths, the guide can send an unconscious animal through repeated obstruction cycles without further ventilation, even when breaths produce chest rise. Distinguish persistent blockage from effective ventilation and continue rescue breathing during transport if spontaneous breathing has not returned and the heart is beating.",
+          "resolution": "Step 2 now specifies continued rescue breathing during transport with chest rise, a heartbeat and no spontaneous breathing, as in both Red Cross FAQs."
+        },
+        {
+          "text": "Steps 1 and 5 (EN/RU): The guide gives a rate of 10 breaths per minute without clearly making successful chest expansion a prerequisite. Give the first breath until the chest rises, promptly reassess the airway if it does not, and begin the maintenance rate once expansion is achieved.",
+          "resolution": "Steps 1 and 5 give the AVMA rate only after chest expansion. A failed breath triggers an immediate airway check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f36bed1801140804",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The 15-second rule requires both breathing and heartbeat to be unconfirmed. This can delay CPR when breathing is uncertain and the heartbeat cannot be established. For an unresponsive animal, start compressions if arrest remains uncertain after at most 15 seconds. Use rescue breaths alone when a heartbeat is confirmed and breathing is absent.",
+          "resolution": "The case described is already the immediate compression branch in step 1. Neither sign is confirmed when breathing is uncertain and a heartbeat cannot be established. The time is an upper limit in the Red Cross cat and dog CPR instructions. The separate AVMA branch requires a heartbeat for rescue breaths alone."
+        },
+        {
+          "text": "Step 2 (EN/RU): The five initial rescue breaths are tied to witnessing loss of consciousness. A rescuer who finds the animal already unconscious may skip them. Explicitly include animals already unconscious from choking, with no breathing and a confirmed heartbeat, before starting abdominal thrusts.",
+          "resolution": "The Red Cross choking FAQs specify the initial sequence on loss of consciousness. There is no requirement to witness the event. Step 1 checks an unresponsive animal on discovery and directs complete obstruction to step 2. The word once limits repetition. The initial series applies to the unconscious animal without breathing and with a heartbeat."
+        },
+        {
+          "text": "Step 2 (EN/RU): After obstruction relief, the instruction to continue rescue breathing assumes the earlier breaths raised the chest. If those attempts failed and the object was subsequently removed, the animal may still be apneic. Immediately reassess breathing and heartbeat after clearance. If the heart beats but breathing is absent, start rescue breathing again using step 5. If arrest is suspected, start CPR.",
+          "resolution": "Step 2 requires a heartbeat and breathing check after every cycle, including the cycle that clears the obstruction. Suspected arrest triggers CPR. For a clear airway with a heartbeat and absent breathing, steps 1 and 5 start ventilation and check for chest rise. The AVMA maintenance rate applies only after an effective breath. No earlier successful attempt is required."
         }
       ]
     }
