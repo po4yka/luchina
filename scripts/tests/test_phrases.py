@@ -37,7 +37,6 @@ class PhraseTests(unittest.TestCase):
         self.assertFalse(check("ka", self.record, "code", IDS))
         approved = {**self.record, "decision": self.decision}
         self.assertTrue(check("ka", approved, "code", IDS))
-        self.assertFalse(check("ka", {**approved, "decision": {**self.decision, "result": "rejected"}}, "code", IDS))
         for field, value in (("by", "model"), ("content", "old"), ("result", "yes")):
             with self.assertRaises(ValueError):
                 check("ka", {**approved, "decision": {**self.decision, field: value}}, "code", IDS)

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -415,4 +414,3 @@ private extension SceneDrawing {
         ball(root + up * 0.209, V3(repeating: 0.18), .blue)
     }
 }
-#endif

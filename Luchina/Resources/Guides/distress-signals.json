@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flashlight.on.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "mrew": {
       "title": "Safety",
@@ -89,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Try to call even if your own network is not available: the phone can use another network. First prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many of you there are, your phone number. Then call the emergency number.",
-        "ru": "Пробуйте звонить, даже если вашей сети нет: телефон может подключиться к другой. Сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
+        "en": "First check that you and others are not in immediate danger. If you are, get to a safer place if you can. Try to call even if your own network is not available: the phone can use another network. First prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many of you there are, your phone number. Then call the emergency number.",
+        "ru": "Сначала убедитесь, что вам и другим ничто не угрожает прямо сейчас. Если угрожает, по возможности перейдите в безопасное место. Пробуйте звонить, даже если вашей сети нет: телефон может подключиться к другой. Сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
       },
       "support": [
         {
@@ -108,13 +108,17 @@
         {
           "source": "mrew",
           "passage": "number of people in the party"
+        },
+        {
+          "source": "scothelp",
+          "passage": "aren't in immediate danger"
         }
       ]
     },
     {
       "text": {
-        "en": "If a call does not work, send a text message to the emergency number: what happened and where you are. There can still be enough signal for it. In some countries you must register for emergency text messages before you need them.",
-        "ru": "Если дозвониться не получается, отправьте СМС в экстренную службу: что случилось и где вы. На сообщение связи может хватить. В некоторых странах для СМС в экстренную службу нужно зарегистрироваться заранее."
+        "en": "If a call does not work, send a text message to the emergency number: what happened and where you are. There can still be enough signal for it. Not every country has this service, and in some you must register before you need it. Until you get a reply, do not count on the text: keep trying to call.",
+        "ru": "Если дозвониться не получается, отправьте СМС в экстренную службу: что случилось и где вы. На сообщение связи может хватить. Такая услуга есть не во всех странах, а в некоторых нужно зарегистрироваться заранее. Пока не пришёл ответ, не рассчитывайте на СМС и продолжайте звонить."
       },
       "support": [
         {

@@ -1,28 +1,5 @@
 import SwiftUI
 
-/// The languages in which the measured answers reach all four targets of `docs/SPECIFICATION.md`. A release shows the screen only for them.
-enum AnswerRelease {
-    static let languages: Set<AppLanguage> = []
-
-    static let isDebug: Bool = {
-        #if DEBUG
-        true
-        #else
-        false
-        #endif
-    }()
-
-    static func isAvailable(_ language: AppLanguage, isDebug: Bool = isDebug) -> Bool { isDebug || languages.contains(language) }
-
-    /// Only the answers use a language model, so a download without them has no use.
-    static func offers(_ package: PackageManifest, _ language: AppLanguage, isDebug: Bool = isDebug) -> Bool {
-        package.type != .model || isAvailable(language, isDebug: isDebug)
-    }
-
-    /// Setup has no session, and the urgent screen shows only what helps at once.
-    static func hasLink(_ language: AppLanguage, isUrgent: Bool?, isDebug: Bool = isDebug) -> Bool { isUrgent == false && isAvailable(language, isDebug: isDebug) }
-}
-
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app

@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -33,10 +32,10 @@ import Testing
     func armLengthsStayFixedWhileTheHandsApproachAndMeet(_ scene: VisualScene) throws {
         for frame in 0 ... 100 {
             let parts = scene.drawing(at: Float(frame) / 100).parts
-            let links = parts.filter { $0.size.x == 0.202 || $0.size.x == 0.145 }
+            let links = parts.filter { $0.size.x == AdultFigure.sleeve || $0.size.x == AdultFigure.forearmWidth }
             try #require(links.count == 4)
             for link in links {
-                let length: Float = link.size.x == 0.202 ? 0.464 + 0.123 : 0.427 + 0.041
+                let length: Float = link.size.x == AdultFigure.sleeve ? 0.464 + 0.123 : 0.427 + 0.041
                 #expect(abs(link.size.y - length) < tolerance)
             }
             let heads = parts.filter { $0.size == [0.289, 0.362, 0.345] }
@@ -48,7 +47,7 @@ import Testing
     @Test func theChestHasSupportBeforeTheTiltAndThroughoutBackContact() throws {
         func gaps(_ t: Float) throws -> SIMD2<Float> {
             let parts = VisualScene.backSupport.drawing(at: t).parts
-            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == 0.631 })
+            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == AdultFigure.jacket })
             let palms = parts.filter { $0.shape == .turned(.palm) }
             try #require(palms.count == 2 && palms.allSatisfy { $0.tint == .helperSkin })
             let normal = torso.rotation.act(front)
@@ -132,7 +131,7 @@ import Testing
     @Test func bothHeadSupportsFollowTheSameAxisAsTheBack() throws {
         for frame in 0 ... 100 {
             let parts = VisualScene.alignedRoll.drawing(at: Float(frame) / 100).parts
-            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == 0.631 })
+            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == AdultFigure.jacket })
             let skull = try #require(parts.first { $0.size == [0.289, 0.362, 0.345] })
             let palms = parts.filter { $0.shape == .turned(.palm) }
             try #require(palms.count == 4)
@@ -146,4 +145,3 @@ import Testing
         }
     }
 }
-#endif
