@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -119,4 +118,3 @@ import Testing
         #expect(end[1].y + 0.36 < end[0].y)
     }
 }
-#endif

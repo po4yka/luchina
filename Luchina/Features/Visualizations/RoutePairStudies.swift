@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -326,4 +325,3 @@ private extension SceneDrawing {
         turned(head + hood.act([0, 0.074, -0.031]), [0.406, 0.067, 0.455], .knuckle, .sand, rotation: hood)
     }
 }
-#endif

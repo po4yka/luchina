@@ -107,7 +107,7 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 
 ## Guide updates and withdrawal
 
-A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest version of a guide that passes the same approval rules as a bundled guide. In a package, `meeting-point` and `share-status` also need a review record. A guide can use only illustrations that are in the app.
+A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest valid version of a guide that is not withdrawn. The signature of the package is the permission to show it. The app does not read the review records, so run the verifier on the guides before you sign the package. A guide can use only illustrations that are in the app.
 
 `withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the entries of both files. The app only adds entries to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
 

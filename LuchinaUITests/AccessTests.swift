@@ -14,7 +14,7 @@ final class AccessTests: XCTestCase {
         continueAfterFailure = false
         for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
             let app = XCUIApplication()
-            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides",
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
             app.launch()
             let urgent = app.buttons["public.urgent"].firstMatch
@@ -64,7 +64,7 @@ final class AccessTests: XCTestCase {
         continueAfterFailure = false
         for (locale, word) in [("en-KG", "Kyrgyzstan"), ("ru-KG", "Кыргызстан")] {
             let app = XCUIApplication()
-            app.launchArguments = ["-appLocale", locale, "-showHiddenGuides",
+            app.launchArguments = ["-appLocale", locale,
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
             app.launch()
             let urgent = app.buttons["public.urgent"].firstMatch
@@ -94,7 +94,7 @@ final class AccessTests: XCTestCase {
         continueAfterFailure = false
         for (locale, language, running) in [("setup", "en", "Stop the rhythm"), ("en-GE", "en", "Stop the rhythm"), ("ru-GE", "ru", "Выключить ритм"), ("ka-GE", "ka", "რიტმის გამორთვა")] {
             let app = XCUIApplication()
-            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(\(language))", "-showHiddenGuides",
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(\(language))",
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
             app.launch()
             let urgent = app.buttons["public.urgent"].firstMatch
@@ -141,7 +141,7 @@ final class AccessTests: XCTestCase {
         // Kazakhstan has four emergency numbers.
         for locale in ["en-GE", "ru-KZ"] {
             let app = XCUIApplication()
-            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides"]
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)"]
             app.launch()
             let urgent = app.buttons["public.urgent"].firstMatch
             XCTAssertTrue(urgent.appears(timeout: 12))
@@ -182,7 +182,7 @@ final class AccessTests: XCTestCase {
     func testGuideReturnsAfterACall() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-showHiddenGuides"]
+        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)"]
         app.launch()
         let urgent = app.buttons["public.urgent"].firstMatch
         XCTAssertTrue(urgent.appears(timeout: 12))
@@ -225,7 +225,7 @@ final class AccessTests: XCTestCase {
     func testRhythmLocksAnOpenPlan() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)", "-showHiddenGuides", "-isolatedInventoryTests"]
+        app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
         app.launch()
         let supplies = app.tabBars.buttons["Supplies"]
         let add = app.buttons["inventory.add"]
@@ -305,7 +305,7 @@ final class AccessTests: XCTestCase {
     }
 
     func testLockedShelterTimerSurvivesRelaunch() {
-        let arguments = ["-showUnapprovedShelter", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        let arguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         // Each language after the first finds the timer of the previous launch, so three launches check two relaunches.
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: arguments)
@@ -463,7 +463,7 @@ final class AccessTests: XCTestCase {
 
     /// The rhythm in the Urgent sheet and the tool below it must not stop each other.
     func testRhythmRunsOverATool() {
-        let app = openTools(arguments: ["-showHiddenGuides", "-simulateLight", "-simulateSound", "YES", "-simulateSensors", "on"])
+        let app = openTools(arguments: ["-simulateLight", "-simulateSound", "YES", "-simulateSensors", "on"])
         func runRhythm() {
             app.buttons["public.urgent"].firstMatch.tap()
             open(app.buttons["guide.cpr-adult"].firstMatch, in: app)

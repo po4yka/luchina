@@ -93,7 +93,7 @@ The later revisions of `chemical-release` and `missing-child` changed the instru
 
 ## Weather guides
 
-The following comparison uses the [source steps](../../Luchina/Resources/Guides) in English and Russian and the existing scene code at `50741d3`. The full guides changed. Each row records which part of the new step still matches the existing Debug scene. No scene supplies the complete instruction. The check does not approve a scene for a guide or establish how it renders on a device.
+The following comparison uses the [source steps](../../Luchina/Resources/Guides) in English and Russian and the existing scene code at `50741d3`. The full guides changed. Each row records which part of the new step still matches the existing scene. No scene supplies the complete instruction. The check does not approve a scene for a guide or establish how it renders on a device.
 
 | Guide and step | Scene | What the scene shows and where it applies |
 | --- | --- | --- |

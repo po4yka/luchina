@@ -43,7 +43,7 @@ class SceneCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Lost 1"):
             self.report(after)
         report = self.output.getvalue()
-        self.assertIn("| Debug | 1 | 1 | 0 |", report)
+        self.assertIn("| Study | 1 | 1 | 0 |", report)
         self.assertIn("`paperBag` (removed)", report)
         self.assertIn("`secondModel` (available)", report)
 
@@ -76,7 +76,7 @@ class SceneCoverageTests(unittest.TestCase):
         with (mock.patch.dict(verifier["main"].__globals__, read_people=lambda: (boards, studies)),
               mock.patch("sys.argv", ["verify-guide-scenes.py", "after-assault"]), redirect_stdout(self.output)):
             verifier["main"]()
-        self.assertNotIn("Debug study: paperBag", self.output.getvalue())
+        self.assertNotIn("gallery study: paperBag", self.output.getvalue())
         self.assertIn("paperBag", self.output.getvalue())
 
     def test_only_a_withdrawal_of_the_bundled_version_exempts_a_loss(self):
@@ -96,4 +96,4 @@ class SceneCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Lost 3"):
             self.report(coverage(self.root, {"paperBag": self.study}))
         self.assertIn("| Public | 6 | 3 | 3 |", self.output.getvalue())
-        self.assertIn("| Debug | 1 | 1 | 0 |", self.output.getvalue())
+        self.assertIn("| Study | 1 | 1 | 0 |", self.output.getvalue())
