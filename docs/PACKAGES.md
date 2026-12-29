@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates, a language model or a model for speech recognition. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**Eight packages are available, version 1 of each: the map of Georgia, the satellite images of Georgia and the six [models](MODELS.md).** [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
+**Fourteen packages are available, version 1 of each: the maps and the satellite images of Armenia, Cyprus, France and Georgia, and the six [models](MODELS.md).** [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
