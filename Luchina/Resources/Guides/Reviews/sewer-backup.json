@@ -1,5 +1,5 @@
 {
-  "content": "4df6caf287a1e72d",
+  "content": "cd56d4ed3d293e65",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -85,6 +85,19 @@
       "date": "2026-12-29",
       "content": "4df6caf287a1e72d",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "654cba608f3813e2",
+      "findings": [
+        {
+          "text": "Step 4, high: Restart guidance omits disconnecting flooded appliances and checking their motors before reuse. These precautions appear only in the later cleanup referral. Seattle, Avoid danger, requires unplugging appliances and expert motor removal, drying and inspection.",
+          "resolution": "Step 4 now includes the Seattle precautions on professional disconnection before restoring power and motor inspection before reuse. This precedes any cleanup or laundry."
+        }
+      ]
     }
   ],
   "decision": null

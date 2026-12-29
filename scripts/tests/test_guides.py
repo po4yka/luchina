@@ -191,6 +191,7 @@ class GuideTests(unittest.TestCase):
                 "epa-low": ("percent", epa), "epa-high": ("percent", epa),
             },
             "sewage-spill": {
+                "wash": wash,
                 "wall": ("hour", "https://seattle.gov/utilities/your-services/sewer-and-drainage/side-sewers/backups"),
                 "air": air, "dry-low": dry, "dry-high": dry,
                 "dry": ("hour", "https://www.epa.gov/septic/resolving-septic-system-malfunctions"),

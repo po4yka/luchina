@@ -1,5 +1,5 @@
 {
-  "content": "975c83a24ceaad51",
+  "content": "f9f2611727f09625",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -118,6 +118,78 @@
           "resolution": "Step 7 now includes full contact time and the subsequent hot soapy wash required by CDC Clean and disinfect surfaces."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "975c83a24ceaad51",
+      "findings": [
+        {
+          "text": "Step 7, medium: Indoor disinfection lacks ventilation and label-directed protective equipment precautions, risking chemical fumes or eye exposure. CDC, How to disinfect safely, Before use, requires both.",
+          "resolution": "Step 7 now requires ventilation and the protective equipment on the label before disinfection."
+        },
+        {
+          "text": "Step 7, medium: The generic 20-second timer shares a step with disinfectant contact time, so users could rinse disinfectant off prematurely. CDC, How to disinfect safely, assigns 20 seconds to handwashing and requires the full label contact time.",
+          "resolution": "Step 8 now has a separate handwashing timer. Step 7 only uses the label contact time."
+        },
+        {
+          "text": "Step 8, high: Machine drying is instructed without extending Step 1's flooded-appliance restriction to the dryer, risking electrical injury. Livonia, Appliances and Clean-Up Tips, requires inspection of all affected appliances before operation.",
+          "resolution": "The step 1 electrical restriction now covers both the washer and the dryer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8c7b568613360293",
+      "findings": [
+        {
+          "text": "Step 5, medium: Unspecified gloves may allow contaminated liquid through to the skin. CDC, How to Prevent Norovirus, Wash laundry well, specifies rubber or disposable gloves.",
+          "resolution": "Specified rubber or disposable gloves as in CDC Wash laundry well."
+        },
+        {
+          "text": "Step 5, medium: Omits holding contaminated laundry away from the body, allowing germs to transfer to the handler's clothing. NHS Scotland, Washing clothes at home, Step 2, explicitly requires this precaution.",
+          "resolution": "Added the NHS Scotland instruction to keep contaminated laundry away from the body before transport."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "051ec3095e74c9e6",
+      "findings": [
+        {
+          "text": "Step 7, medium: The guide omits disinfectant dilution instructions. Using an incorrectly diluted concentrate can leave norovirus active. CDC, How to Prevent Norovirus, Clean and disinfect surfaces, requires following product label directions.",
+          "resolution": "Step 7 now requires the label instructions for protective equipment, dilution, application and contact time."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e60007d6bec24d0f",
+      "findings": [
+        {
+          "text": "Step 6, medium: Reusable rubber gloves are removed without instructions to wash them, allowing contamination during reuse. NHS Scotland, Step 2, directs users to wash rubber gloves and hands with soap and warm water after sorting dirty clothing.",
+          "resolution": "Step 6 now directs washing reusable rubber gloves with soap and warm safe water after loading and before removal, as in NHS Scotland Step 2."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9f2611727f09625",
+      "findings": []
     }
   ],
   "decision": null

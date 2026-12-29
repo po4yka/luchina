@@ -1,5 +1,5 @@
 {
-  "content": "dd3fed8195ec219b",
+  "content": "43a08e507b4be4f7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -475,6 +475,121 @@
         {
           "text": "Step 13, medium: The referral to emergency-laundry explicitly excludes sewage-contaminated clothing. Following its ordinary laundry routine could omit separate hot washing. CDC, Wash up with soap and water, requires separate washing with hot water and detergent.",
           "resolution": "Removed the link to ordinary laundry. Step 13 keeps the CDC separate hot wash instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dd3fed8195ec219b",
+      "findings": [
+        {
+          "text": "Step 9, medium: The 24-hour deadline omits contaminated paneling and wall coverings, which users may leave untreated. Seattle, Protect your home, requires sanitizing and repairing or discarding these within 24 hours.",
+          "resolution": "Step 9 now covers wall panels and coverings as well as plasterboard within the Seattle deadline."
+        },
+        {
+          "text": "Step 11, high: The HVAC shutdown warning comes after entry and cleaning have begun, allowing a contaminated system to spread mould during cleanup. EPA, Mold Cleanup, says not to run a system suspected of contamination.",
+          "resolution": "Step 1 now warns against running air systems before professional inspection and cleaning, per CDC Dry out your home to prevent mold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ddc5a7d77e406d7",
+      "findings": [
+        {
+          "text": "Step 10, high: The cleanup sequence omits removal of standing sewage before washing and disinfecting surfaces. EPA, Dealing with Debris and Damaged Buildings, Avoid problems from mold, bacteria, or insects, requires prompt removal of standing water.",
+          "resolution": "Added an explicit stop and prompt professional removal if standing sewage remains, before surface washing."
+        },
+        {
+          "text": "Step 12, medium: Only reusable boots and gloves are explicitly disinfected. Contaminated goggles and face shields could be reused without disinfection. EPA, Resolving Septic System Malfunctions, What to do if your home floods, requires disinfection of all exposed items.",
+          "resolution": "Step 12 now covers every reusable item of protective equipment, including goggles and shields."
+        },
+        {
+          "text": "Step 13, high: Washing work clothes in an affected laundry room is instructed before Step 14 establishes the minimum dry period for room use. EPA, Resolving Septic System Malfunctions, What to do if your home floods, prohibits use until the area has been completely dry for at least 24 hours.",
+          "resolution": "Step 13 restricts laundry to an unaffected clean room. The EPA waiting period still applies to all affected rooms in step 14."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "20d43cac296c22b1",
+      "findings": [
+        {
+          "text": "Step 8, high: The guide allows users to keep sewage-contaminated porous items they can clean and dry quickly, but subsequent disinfection instructions cover only hard surfaces and tools. EPA, Resolving Septic System Malfunctions, What to do if your home floods, requires disinfection of all exposed items.",
+          "resolution": "Step 8 now requires cleaning and disinfection of all exposed items that are kept. Discard porous items that cannot be disinfected promptly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09b19c7d51fdd67b",
+      "findings": [
+        {
+          "text": "Step 7, high: The warning to stay out while standing sewage remains comes only in Step 10, after instructions to enter and handle contaminated items. San Joaquin County, Drowning & Injury Prevention, says never to touch or wade into standing water.",
+          "resolution": "Already covered before entry. Step 1 says to stay away from water and step 4 explicitly requires staying out when there is standing water. Step 7 requires safe entry. This follows San Joaquin Drowning and Injury Prevention."
+        },
+        {
+          "text": "Step 15, high: Restoring power with flooded appliances still plugged in can energize them before inspection. Seattle, Avoid danger, requires unplugging appliances and inspecting flooded motors before reuse.",
+          "resolution": "Added disconnection by an electrician before power restoration and professional motor inspection, per Seattle Avoid danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "15f72c9bca627b37",
+      "findings": [
+        {
+          "text": "Step 8, high: Users are told to disinfect retained items before receiving the warning against mixing cleaners in Step 11. Seattle, Protect yourself, warns that mixing bleach and ammonia produces dangerous fumes.",
+          "resolution": "Placed the Seattle warning against mixing cleaners before the first disinfection instruction."
+        },
+        {
+          "text": "Step 12, medium: Handwashing after removing contaminated protective equipment lacks the minimum duration, allowing an inadequate wash. CDC, Guidelines for Personal Hygiene During an Emergency, Wash your hands, specifies at least 20 seconds.",
+          "resolution": "Added the CDC scrub duration, rinse and dry actions, and a handwashing timer immediately after removing protective equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4b7f4589f24ba59f",
+      "findings": [
+        {
+          "text": "Step 2, medium: Handling contaminated clothing before dressing wounds can recontaminate hands. CDC About Handwashing requires handwashing before and after treating a wound.",
+          "resolution": "Explicitly wash hands before and after applying dressings, as in CDC Key times to wash hands."
+        },
+        {
+          "text": "Step 7, high: The instruction to stay out until professionals remove standing sewage comes only in step 10, after cleanup begins. San Joaquin Flood Safety says to avoid touching or wading into standing water.",
+          "resolution": "Steps 1 and 4 already require staying out. Moved the professional removal condition from step 10 to the beginning of step 7 before any entry."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8cd51cbd06130f22",
+      "findings": [
+        {
+          "text": "Step 13, high: Laundry can resume after electrical clearance before Step 15 instructs users to disconnect flooded appliances before restoring power. Seattle, Avoid danger, requires unplugging electrical appliances and devices.",
+          "resolution": "Step 4 now includes the Seattle precautions on professional disconnection before restoring power and motor inspection before reuse. This precedes any cleanup or laundry."
         }
       ]
     }
