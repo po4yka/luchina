@@ -91,7 +91,7 @@ struct PackagesView: View {
             case .none, .done:
                 EmptyView()
             }
-            if store.check == .done, store.available.isEmpty {
+            if store.check == .done, available.isEmpty {
                 Text(app.text("There are no new packages.", table: "Packages")).foregroundStyle(.secondary)
             } else if !query.isEmpty, groups.isEmpty {
                 Text(app.text("No results")).foregroundStyle(.secondary)
@@ -119,7 +119,8 @@ struct PackagesView: View {
         }
     }
 
-    private var groups: [PackageGroup] { PackageGroup.all(store.available.filter { $0.matches(query, app) }, app) }
+    private var available: [PackageManifest] { store.available.filter { AnswerRelease.offers($0, app.language) } }
+    private var groups: [PackageGroup] { PackageGroup.all(available.filter { $0.matches(query, app) }, app) }
 
     private func sorted(_ manifests: [PackageManifest]) -> [PackageManifest] {
         manifests.sorted { $0.title(app).localizedStandardCompare($1.title(app)) == .orderedAscending }

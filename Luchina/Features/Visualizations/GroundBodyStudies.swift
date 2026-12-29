@@ -292,7 +292,10 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let ankle = V3(0.09 * side, 0.109 + level, z)
             floorLeg(hip + floorRight * side * 0.146, ankle, pole: floorFront, foot: pitchOnFloor(0))
-            armsClose(body, side)
+            // Keep both elbows tucked in and the hands against the chest throughout the jump.
+            floorArm(body, side, to: body.point(side * 0.151, 0.476, 0.251),
+                     fingers: body.frame.act([-side * 0.54, 0.83, 0.11]),
+                     palm: body.frame.act([0, 0, -1]), pole: body.frame.act([side * 0.11, -1, 0.23]), grip: 0.28)
             contact([ankle.x, 0.412, -0.36], width: 0.226, depth: 0.481, strength: 0.47 * (1 - phase(air, 0, 0.23)))
         }
     }

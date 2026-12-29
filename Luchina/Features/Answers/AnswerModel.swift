@@ -2,14 +2,8 @@ import Foundation
 import MLXLibrary
 import UIKit
 
-/// The complete input of a model. It never has a record of the plan.
-protocol ModelPrompt: Sendable {
-    var instructions: String { get }
-    var text: String { get }
-}
-
-/// It has the question and public passages only.
-struct AnswerPrompt: ModelPrompt {
+/// The complete input of a model: the question and public passages only. It never has a record of the plan.
+struct AnswerPrompt: Sendable {
     let question: String
     let passages: [String]
 
@@ -38,7 +32,7 @@ struct AnswerPrompt: ModelPrompt {
 /// The interface to a language model on the iPhone. `docs/ANSWERS.md` compares the libraries.
 /// The model must stop soon after the task is cancelled.
 protocol AnswerModel: Sendable {
-    func write(_ prompt: any ModelPrompt) async throws -> String
+    func write(_ prompt: AnswerPrompt) async throws -> String
     /// Frees the memory. Nobody calls `write` after it.
     func close() async
 }
@@ -142,7 +136,7 @@ final class AnswerModelHost {
         }
     }
 
-    func write(_ prompt: any ModelPrompt, with package: InstalledPackage) async throws -> String {
+    func write(_ prompt: AnswerPrompt, with package: InstalledPackage) async throws -> String {
         check()
         guard pause == nil else { throw AnswerModelError.paused }
         work?.cancel()
@@ -215,8 +209,7 @@ struct StandInModel: AnswerModel {
 
     func close() {}
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
-        guard let prompt = prompt as? AnswerPrompt else { return "[stand-in] " + prompt.text }
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         guard answer.isEmpty || answer == "STAND-IN" else { return answer }
         return prompt.passages.enumerated().map { index, text in
             (text.firstMatch(of: /^.+?[.!?…](?=\s|$)/).map { String($0.0) } ?? text) + " [\(index + 1)]"

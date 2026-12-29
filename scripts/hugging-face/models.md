@@ -1,6 +1,6 @@
 ## Models
 
-The app also downloads these models for speech recognition, answers and translation. This is not a project of Google, Prism ML, Liquid AI, Telegram or the Silero Team. If you want the models for your own work, use the original repositories below.
+The app also downloads these models for speech recognition and answers. A release of the app does not offer a language model yet. This is not a project of Google, Prism ML, Liquid AI, Telegram or the Silero Team. If you want the models for your own work, use the original repositories below.
 
 | Package | Model | Languages | License |
 | --- | --- | --- | --- |
@@ -26,4 +26,4 @@ The complete license texts are in the folder `licenses`.
 
 ### Limits
 
-The models make mistakes. Do not use their output as medical or safety advice. The app does not translate into Georgian with Gemma, because a test showed dangerous errors. For the same reason, it does not translate with Bonsai and LFM3.
+The models make mistakes. Do not use their output as medical or safety advice.

@@ -10,11 +10,11 @@ The app downloads two kinds of models as [packages](PACKAGES.md): five packages 
 | `model.bonsai-27b` | [Bonsai 27B](https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit), 1 bit, Apache-2.0 | 5.15 GB |
 | `model.lfm3-omni-2b` | [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-8bit), 8 bits, LFM Open License v1.0 | 2.73 GB |
 
-The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) and for the [translation](TRANSLATION.md#pairs-without-ios) of pairs that iOS does not have. A release hides the answers, so it uses the model only for the translation. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
+The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. A release hides the answers, so it does not offer a language model. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
 
 ## Models in the MLX format
 
-[MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published. A release hides the answers, and these models do not translate, so do not publish them before a release shows the answers.
+[MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published. Do not publish them before a release shows the answers.
 
 The table shows a test of 29 December 2026 on an iPhone 17 Pro Max with 12 GB and iOS 27.2.1. A small test app with the same package ran the models, because Luchina needs iOS 27.3. The models did not run in Luchina on an iPhone. The speed includes the time to read the question.
 
