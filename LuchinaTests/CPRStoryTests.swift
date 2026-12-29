@@ -222,5 +222,93 @@ import Testing
             }
         }
     }
+
+    /// The parts of a body as lines with a radius.
+    private func parts(_ joints: BodyJoints) -> [(from: V3, to: V3, radius: Float)] {
+        [(joints.point("head", [0, 1.56, 0.02]), joints.point("head", [0, 1.62, 0]), 0.095),
+         (joints.position("spine01"), joints.position("spine03"), 0.13), (joints.position("spine03"), joints.position("root"), 0.125)]
+            + Self.sides.flatMap { side in
+                [("upperarm01", "lowerarm01", Float(0.05)), ("lowerarm01", "wrist", 0.035), ("upperleg01", "lowerleg01", 0.08), ("lowerleg01", "foot", 0.055)]
+                    .map { (joints.position($0.0 + side.suffix), joints.position($0.1 + side.suffix), $0.2) }
+            }
+    }
+
+    @Test(arguments: scenes)
+    func theCameraSeesThePlaceOfEachStep(_ scene: VisualScene) throws {
+        let story = try #require(scene.story), length = story.beats.reduce(Float(0)) { $0 + $1.travel }, overview = SceneViewpoint.overview(scene)
+        var start: Float = 0
+        for (index, beat) in story.beats.enumerated() {
+            defer { start += beat.travel }
+            guard beat.caption != nil else { continue }
+            for part: Float in beat.travel == 0 ? [0] : beat.cycle == nil ? [0.85, 0.92, 1] : [0.7, 0.8, 0.9, 1] {
+                let stage = story.stage(at: (start + beat.travel * part) / length), point = try #require(stage.point, "\(scene) \(index)")
+                let view = SceneViewpoint(yaw: overview.yaw + stage.focus.turn, elevation: overview.elevation + stage.focus.tilt).direction
+                for (person, figure) in stage.people.enumerated() {
+                    for body in parts(BodyJoints(figure.pose, rig: .adult)) {
+                        let line = body.to - body.from
+                        let near = body.from + line * min(1, max(0, simd_dot(point - body.from, line) / simd_length_squared(line)))
+                        // The part of the body that has the point on its skin is not in front of it.
+                        guard simd_distance(point, near) > body.radius + 0.05 else { continue }
+                        for step in 0 ... 8 {
+                            let way = body.from + line * Float(step) / 8 - point, along = simd_dot(way, view)
+                            #expect(along < 0 || simd_length(way - view * along) > body.radius, "\(scene) \(index) \(part) person \(person)")
+                        }
+                    }
+                }
+                let right = simd_normalize(simd_cross([0, 1, 0], view)), offset = point - stage.focus.center
+                #expect(max(abs(simd_dot(offset, right)), abs(simd_dot(offset, simd_cross(view, right)))) < stage.focus.half * 0.95, "\(scene) \(index)")
+            }
+        }
+    }
+
+    @Test(arguments: scenes)
+    func aKneeThatCarriesWeightDoesNotSlide(_ scene: VisualScene) throws {
+        let seconds = try #require(scene.story).beats.reduce(Float(0)) { $0 + $1.travel }, frames = Int(seconds * 30)
+        var before = people(scene, 0)
+        for frame in 1 ... frames {
+            let now = people(scene, Float(frame) / Float(frames))
+            for (old, new) in zip(before, now).dropFirst() {
+                for side in Self.sides {
+                    let from = old.joints.position("lowerleg01" + side.suffix), to = new.joints.position("lowerleg01" + side.suffix)
+                    // The knee is on the floor in both frames.
+                    guard from.y < 0.062, to.y < 0.062 else { continue }
+                    #expect(simd_length(V3(to.x - from.x, 0, to.z - from.z)) * Float(frames) / seconds < 0.15, "\(scene) \(frame) \(side)")
+                }
+            }
+            before = now
+        }
+    }
+
+    @Test func theHeadStartsBeforeTheTrunkAndTheTrunkBeforeTheHand() throws {
+        // The helper bends down from an upright place to put the hands on the chest.
+        let story = try #require(VisualScene.adultHeel.story), length = story.beats.reduce(Float(0)) { $0 + $1.travel }, travel = story.beats[1].travel
+        let first = story.stage(at: 0).people[1].pose, last = story.stage(at: travel / length).people[1].pose
+        func start(_ part: (BodyPose) -> Float) -> Float {
+            let whole = part(last)
+            return (0 ... 200).map { Float($0) / 200 }.first { part(story.stage(at: travel * $0 / length).people[1].pose) > 0.03 * whole }! * travel
+        }
+        let head = start { ($0.head * first.head.inverse).angle }, chest = start { ($0.chest * first.chest.inverse).angle }
+        let hand = start { simd_distance($0.right.wrist, first.right.wrist) }
+        #expect(head < chest && chest < hand, "\(head) \(chest) \(hand)")
+        #expect(hand - head < 0.4, "\(head) \(chest) \(hand)")
+    }
+
+    @Test(arguments: scenes)
+    func onlyTheHelpersMoveInAPause(_ scene: VisualScene) throws {
+        let story = try #require(scene.story)
+        func joints(_ position: Float, _ clock: Float?) -> [[V3]] {
+            story.stage(at: position, clock: clock).people.map { BodyJoints($0.pose, rig: .adult).positions }
+        }
+        for position: Float in [0, 0.4, 1] {
+            let still = joints(position, nil), early = joints(position, 1.3), late = joints(position, 2.9)
+            // The same input gives the same picture, also after a different time.
+            #expect(joints(position, 1.3) == early)
+            #expect(early[0] == still[0] && late[0] == still[0], "\(scene) \(position)")
+            for person in still.indices.dropFirst() {
+                #expect(early[person] != late[person], "\(scene) \(position)")
+                #expect(zip(early[person], still[person]).allSatisfy { simd_distance($0, $1) < 0.03 }, "\(scene) \(position)")
+            }
+        }
+    }
 }
 #endif
