@@ -1,0 +1,144 @@
+{
+  "format": 2,
+  "id": "vehicle-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "vehicle": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "burnaby": {
+      "title": "Car Fire Safety",
+      "publisher": "City of Burnaby",
+      "url": "https://www.burnaby.ca/sites/default/files/acquiadam/2023-10/Car-Fire-Safety.pdf#page=1",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "hvb": {
+      "title": "Interim Guidance for Electric and Hybrid-Electric Vehicles",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/811575-interimguidehev-hv-batt_lawenforce-ems-firedept-v2.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {
+    "distance": {
+      "amount": 100,
+      "unit": "foot",
+      "source": "vehicle",
+      "quote": "at least 100 feet from the burning vehicle"
+    },
+    "metres": {
+      "amount": 30,
+      "unit": "metre",
+      "source": "burnaby",
+      "quote": "at least 30 metres from the burning car"
+    }
+  },
+  "title": {
+    "en": "Vehicle on fire",
+    "ru": "Горит автомобиль"
+  },
+  "scope": {
+    "en": "A fire or smoke in a road vehicle. A fallen power line changes how to get out.",
+    "ru": "Огонь или дым в автомобиле. При контакте с оборванным проводом выходить нужно иначе."
+  },
+  "terms": {
+    "en": "car fire smoke bonnet hood burning engine trunk",
+    "ru": "горит автомобиль дым машина пожар мотор капот багажник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Power line on a burning car? Jump clear without touching the car and ground together. Land feet together and shuffle away. Otherwise stop safely, switch off the engine and get everyone out now. Do not return or fight the fire.",
+        "ru": "Провод на горящей машине? Выпрыгните, не касаясь одновременно машины и земли. Приземлитесь на сомкнутые стопы и удаляйтесь скользящими шажками. Если провода нет, безопасно остановитесь, заглушите двигатель и сразу выведите всех. Не возвращайтесь и не тушите пожар сами."
+      },
+      "support": [
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        }
+      ],
+      "links": [
+        "power-line-down"
+      ]
+    },
+    {
+      "text": {
+        "en": "Move everyone at least {distance} feet (about {metres} metres) from the burning vehicle, well away from traffic. Call emergency services. Report anyone still inside.",
+        "ru": "Уведите всех минимум на {distance} футов (примерно {metres} метров) от горящей машины, подальше от движения. Вызовите экстренные службы. Сообщите, если внутри остались люди."
+      },
+      "support": [
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "burnaby",
+          "passage": "If your car catches fire"
+        },
+        {
+          "source": "ge",
+          "passage": "When and how to call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not open the bonnet or boot if you suspect a fire inside. Tell responders if the vehicle is electric or hybrid. Avoid exposed wiring.",
+        "ru": "Не открывайте капот или багажник, если подозреваете там пожар. Предупредите спасателей, если это электромобиль или гибрид. Не трогайте оголённые провода."
+      },
+      "support": [
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "hvb",
+          "passage": "Electric and hybrid-electric vehicle considerations"
+        }
+      ],
+      "links": [
+        "electric-vehicle-crash",
+        "burns"
+      ]
+    }
+  ]
+}

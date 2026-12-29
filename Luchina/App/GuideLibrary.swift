@@ -88,7 +88,7 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
-    /// A guide-specific warning in each interface language. The first step cites its source.
+    /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
     let callWarning: [String: String]?
     let symbol: String
     let license: String
@@ -117,7 +117,7 @@ struct GuideDocument: Decodable {
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        if let callWarning {
+        if let callWarning, format == 1 {
             guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
                 callWarning[language.rawValue]?.trimmed.isEmpty == false
             }) else { return false }
@@ -125,19 +125,19 @@ struct GuideDocument: Decodable {
         let anchors = steps.compactMap(\.anchor)
         let choices = steps.indices.filter { steps[$0].choice != nil }
         guard Set(anchors).count == anchors.count,
-              choices.isEmpty || (choices.first == 1 && choices.count > 1) else { return false }
+              choices.isEmpty || (format == 1 && choices.first == 1 && choices.count > 1) else { return false }
+        if let callWarning, format == 2, discreet == true || !medical || !readable(callWarning) { return false }
         var reachable: Set = [0]
         for (index, step) in steps.enumerated() {
             guard reachable.contains(index), valid(step, at: index) else { return false }
             if format == 1, step.continuations != nil || step.choices != nil || step.end != nil { return false }
-            if format == 2, step.choice != nil || step.shortcuts != nil { return false }
-            if let end = step.end, !end || step.choices != nil { return false }
             var destinations = Set<String>()
             for target in step.continuations ?? [] {
                 guard readable(target.label), !target.guide.isEmpty, target.guide != id, target.step > 0,
                       target.content.wholeMatch(of: /[0-9a-f]{16}/) != nil,
                       destinations.insert("\(target.guide)/\(target.step)").inserted else { return false }
             }
+            if let end = step.end, !end || step.choices != nil { return false }
             var links = step.links ?? []
             if let choices = step.choices {
                 guard choices.count >= 2, choices.contains(where: { $0.step != nil }) else { return false }
@@ -147,7 +147,10 @@ struct GuideDocument: Decodable {
                         guard target > index + 1, target <= steps.count else { return false }
                         reachable.insert(target - 1)
                     }
-                    if let key = choice.guide { links.append(key) }
+                    if let key = choice.guide {
+                        guard key != id, key.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil else { return false }
+                        links.append(key)
+                    }
                 }
                 for language in AppLanguage.guideLanguages {
                     let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
@@ -156,7 +159,8 @@ struct GuideDocument: Decodable {
             } else if step.end != true {
                 reachable.insert(index + 1)
             }
-            guard Set(links).count == links.count, links.allSatisfy({ !$0.isEmpty && $0 != id }) else { return false }
+            guard Set(links).count == links.count,
+                  links.isEmpty || discreet != true else { return false }
         }
         return true
     }
@@ -164,7 +168,7 @@ struct GuideDocument: Decodable {
     private func valid(_ step: Step, at index: Int) -> Bool {
         if let shortcuts = step.shortcuts {
             let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
-            guard !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
+            guard format == 1, !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
                   shortcuts.allSatisfy({ $0.step > index + 1 && $0.step <= last && readable($0.label) })
             else { return false }
         }
@@ -181,7 +185,7 @@ struct GuideDocument: Decodable {
         if let choice = step.choice, !readable(choice) { return false }
         if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
         if let links = step.links {
-            guard !links.isEmpty, Set(links).count == links.count,
+            guard !links.isEmpty,
                   links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
         }
         if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
@@ -282,18 +286,20 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water",
-        "self-rescue-water", "after-drowning", "submerged-person", "under-attack", "allergic-reaction",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "self-rescue-water", "after-drowning", "submerged-person", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
-        "sinking-car", "car-in-flood",
+        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
         "fell-through-ice", "ice-self-rescue", "cold-water", "rip-current", "swept-downstream", "river-rescue",
         "man-overboard", "capsized-boat", "water-seizure", "diving-injury", "drowning-symptoms", "spot-drowning",
         "cracking-ice", "drifting-ice", "cut-off-by-tide", "swept-off-rocks", "storm-on-water", "pet-in-water", "marine-injury",
         "avalanche-caught", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
         "electric-shock", "heart-attack", "after-strangulation",
-        "flash-flood", "dam-failure", "storm-surge", "tsunami",
+        "flood-warning", "snow-squall", "flash-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
-        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash",
+        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "crash-occupant",
+        "hot-car", "building-explosion", "chemical-decontamination", "hazardous-spill",
+        "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
+        "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
         "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",

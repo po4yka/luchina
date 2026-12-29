@@ -1,5 +1,5 @@
 {
-  "content": "d56eeed1f22c3edc",
+  "content": "130a398b5b920567",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 3, both, medium: The card closes the cylinder valve before ventilation. This follows the Scottish power-cut guidance, but Queensland first ventilates and then shuts off the supply if the smell persists. The card applies the Scottish sequence to all circumstances. Card keeps Scottish Fire and Rescue: \"turn off all appliances and the main cylinder valve, open all doors and windows\". Queensland: ventilate first and turn off the supply only \"if you can still smell gas\". Kept the early valve closure; it stops the gas sooner.",
-          "resolution": null
+          "resolution": "Steps 1 to 3 follow PERC evacuation and reporting guidance and the Queensland evacuation rule for fire. Local procedures differ and equipment is unknown. No valve operation, ventilation or firefighting is required before escape. Do not go back to try those actions."
         },
         {
           "text": "Step 3, both, 1 medium, 1 low: Ventilation read as unconditional and not all appliances and openings were named.",
@@ -135,7 +135,7 @@
         },
         {
           "text": "Step 3, both, medium: The card closes the cylinder valve before ventilation in every qualifying case. This follows the Scottish power-cut guidance, but Queensland says to ventilate first and shut off the supply if the smell persists. Same decision as before: Scottish Fire and Rescue closes the valve and ventilates; Queensland ventilates first.",
-          "resolution": null
+          "resolution": "Steps 1 to 3 follow PERC evacuation and reporting guidance and the Queensland evacuation rule for fire. Local procedures differ and equipment is unknown. No valve operation, ventilation or firefighting is required before escape. Do not go back to try those actions."
         },
         {
           "text": "Step 2, 4, 5, 6, 7, 8, both, 1 high, 5 medium: The fire case, the safe call place, the area and the reuse rules are in steps 1, 2 and 6; indoor use of barbecues is in the carbon monoxide prevention card.",
@@ -184,7 +184,7 @@
         },
         {
           "text": "Step 1, both, medium: The card omits Queensland's conditional instructions for a fire to shut off the appliance and supply if safe, use a fire blanket or extinguisher if safe, and ventilate after the fire is out. Its unconditional evacuation instruction removes these options even when they can be carried out safely. Queensland allows a blanket or extinguisher and the card evacuates, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Steps 1 to 3 follow PERC evacuation and reporting guidance and the Queensland evacuation rule for fire. Local procedures differ and equipment is unknown. No valve operation, ventilation or firefighting is required before escape. Do not go back to try those actions."
         },
         {
           "text": "Step 2, both, high: The weak-smell procedure does not explicitly exclude an explosion or an uncontrolled leak. A reader could satisfy the listed conditions in step 2 while also facing an emergency covered by step 1 and stay to operate the valve.",
@@ -200,7 +200,7 @@
         },
         {
           "text": "Step 2, both, medium: The card closes the cylinder valve before ventilation in every weak-smell case. Queensland ventilates first and shuts off the supply only if the smell persists, although the Scottish power-cut passage supports the card's order. Queensland ventilates first and the Scottish source closes the valve first, listed in the owner notes.",
-          "resolution": null
+          "resolution": "Steps 1 to 3 follow PERC evacuation and reporting guidance and the Queensland evacuation rule for fire. Local procedures differ and equipment is unknown. No valve operation, ventilation or firefighting is required before escape. Do not go back to try those actions."
         },
         {
           "text": "Step 2, both, medium: The instruction to go outside assumes an indoor leak, although the scope includes barbecues and heaters used outdoors. A reader already outside gets no clear instruction to move away from a weak outdoor leak or report it immediately.",
@@ -284,6 +284,14 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "d56eeed1f22c3edc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "130a398b5b920567",
       "findings": []
     }
   ],

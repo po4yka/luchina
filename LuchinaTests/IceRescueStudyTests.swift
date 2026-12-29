@@ -25,14 +25,14 @@ import Testing
     }
 
     @Test func faceStaysAboveWaterAsHipsRiseAndLimbsOpen() throws {
-        for scene in [VisualScene.coldGasp, .coldRecline, .floatFirst, .iceScull, .bankVoice] {
-            let start = pose(scene, 0)
-            let finish = pose(scene, 1)
+        for scene in [VisualScene.coldGasp, .coldRecline, .floatFirst, .iceScull, .iceVoice, .bankVoice] {
+            let start = pose(scene, 0, alternate: scene == .iceVoice)
+            let finish = pose(scene, 1, alternate: scene == .iceVoice)
             let firstHip = try #require(start.last { $0.tint == .graphite && $0.size.x == 0.515 })
             let lastHip = try #require(finish.last { $0.tint == .graphite && $0.size.x == 0.515 })
             #expect(lastHip.center.y > firstHip.center.y + 0.43)
             for i in 0 ... 32 {
-                let parts = pose(scene, Float(i) / 32)
+                let parts = pose(scene, Float(i) / 32, alternate: scene == .iceVoice)
                 let face = try #require(parts.last { $0.shape == .turned(.face) })
                 for feature in [V3(0, -0.077, 0.152), V3(0, -0.033, 0.174)] {
                     #expect((face.center + face.rotation.act(feature)).y > 0)
@@ -43,20 +43,36 @@ import Testing
         }
     }
 
-    @Test func neitherCallerSuggestsStandingOnAnUnknownBottom() throws {
+    @Test func theCallerStaysOnTheBankWhileThePersonSlidesOutOrFloats() throws {
+        func hip(_ t: Float, _ floating: Bool) throws -> V3 {
+            let parts = pose(.iceVoice, t, alternate: floating)
+            #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+            let hips = parts.filter { $0.tint == .graphite && $0.size.x == 0.515 }
+            try #require(hips.count == 2)
+            #expect(hips[0].center.x < -3.02)
+            return hips[1].center
+        }
+        for floating in [false, true] {
+            let start = try hip(0, floating)
+            #expect(try hip(0.22, floating) == start)
+            let end = try hip(1, floating)
+            #expect(floating ? end.x > 0 : end.x < -1)
+            #expect(end.y > start.y + 0.43)
+        }
+    }
+
+    @Test func theBankCallerNeverSuggestsStandingOnAnUnknownBottom() throws {
         for other in [false, true] {
             for i in 0 ... 24 {
                 let t = Float(i) / 24
-                for scene in [VisualScene.iceVoice, .bankVoice] {
+                for scene in [VisualScene.bankVoice] {
                     let parts = pose(scene, t, alternate: other)
                     #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
                     let shoes = parts.filter { $0.shape == .turned(.outsole) }
                     try #require(shoes.count == 4)
-                    let edge: Float = scene == .iceVoice ? -3.02 : -0.7
+                    let edge: Float = -0.7
                     #expect(shoes.prefix(2).allSatisfy { $0.center.x + $0.size.y / 2 < edge })
-                    if scene == .bankVoice || other {
-                        #expect(shoes.suffix(2).allSatisfy { $0.center.y < 0.22 })
-                    }
+                    #expect(shoes.suffix(2).allSatisfy { $0.center.y < 0.22 })
                 }
             }
         }

@@ -1,0 +1,110 @@
+{
+  "format": 2,
+  "id": "electric-vehicle-crash",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "hvb": {
+      "title": "Interim Guidance for Electric and Hybrid-Electric Vehicles",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/811575-interimguidehev-hv-batt_lawenforce-ems-firedept-v2.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "ev": {
+      "title": "Electric and Hybrid Vehicles",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/equipment/electric-and-hybrid-vehicles",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "vehicle": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Damaged electric or hybrid vehicle",
+    "ru": "Авария электромобиля или гибрида"
+  },
+  "scope": {
+    "en": "After a crash, flood or damage to a high-voltage battery.",
+    "ru": "После ДТП, затопления или повреждения тяговой батареи."
+  },
+  "terms": {
+    "en": "electric car ev hybrid crash battery orange wires high voltage charging",
+    "ru": "электромобиль гибрид авария оранжевые провода зарядка тяговая батарея ток"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move away from the damaged car, clear of traffic and smoke. Do not touch exposed electrical parts, the battery or orange cables. Call emergency services. Tell them it is an electric or hybrid vehicle.",
+        "ru": "Отойдите от повреждённой машины подальше от движения и дыма. Не трогайте открытые электрические детали, батарею и оранжевые кабели. Вызовите экстренные службы. Скажите, что это электромобиль или гибрид."
+      },
+      "support": [
+        {
+          "source": "hvb",
+          "passage": "Electric and hybrid-electric vehicle considerations"
+        },
+        {
+          "source": "ev",
+          "passage": "Flood exposure, damage and towing"
+        },
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        }
+      ],
+      "links": [
+        "vehicle-fire",
+        "power-line-down"
+      ]
+    },
+    {
+      "text": {
+        "en": "Battery damage can cause toxic fumes or fire even later. Stay upwind and uphill if possible. Keep others away. Do not approach to check the battery or handle damaged charging equipment.",
+        "ru": "Даже позже повреждённая батарея может выделить ядовитые газы или загореться. По возможности оставайтесь выше по склону, с наветренной стороны. Не подпускайте людей. Не подходите проверять батарею, не трогайте повреждённую зарядную технику."
+      },
+      "support": [
+        {
+          "source": "hvb",
+          "passage": "Electric and hybrid-electric vehicle considerations"
+        },
+        {
+          "source": "ev",
+          "passage": "Flood exposure, damage and towing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After flooding, report suspected battery damage to emergency services or the dealer. Arrange specialist recovery. Tell the recovery team about the damage and the drive type. Incorrect towing can damage the vehicle.",
+        "ru": "После затопления сообщите о возможном повреждении батареи экстренным службам или дилеру. Поручите эвакуацию специалистам. Сообщите им о повреждениях и типе привода. Неправильная буксировка может повредить машину."
+      },
+      "support": [
+        {
+          "source": "ev",
+          "passage": "Flood exposure, damage and towing"
+        },
+        {
+          "source": "hvb",
+          "passage": "Electric and hybrid-electric vehicle considerations"
+        }
+      ]
+    }
+  ]
+}

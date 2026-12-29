@@ -10,7 +10,7 @@ import Testing
     func spokenInstructionsAndRoutes(_ language: AppLanguage) throws {
         for id in WaterSafetySection.allCases.flatMap(\.ids) {
             let document = try #require(Self.all.destination(id))
-            #expect(document.format == (id == "sinking-car" ? 1 : 2))
+            #expect(document.format == 2)
             let guide = Guide(document, language)
             let first = try #require(guide.steps.first)
             let scope = try #require(guide.scope)
@@ -29,7 +29,7 @@ import Testing
                     #expect(!place.canAdvance)
                     place.advance(to: destination)
                     #expect(place.step == destination && destination > index)
-                    place.back()
+                    place.goBack()
                     #expect(place.step == index)
                 }
                 if step.end { #expect(!OpenGuide(guide: guide, step: index).canAdvance) }
@@ -86,11 +86,11 @@ import Testing
         for link in adult + child {
             let target = try #require(Self.all.destination(link.guide, step: link.step, content: link.content))
             var place = OpenGuide(guide: Guide(target, .english), step: link.step, entryStep: link.step)
-            place.back()
+            place.goBack()
             #expect(!place.canGoBack && place.step == link.step)
             place.advance(to: link.step + 1)
             #expect(place.canGoBack)
-            place.back()
+            place.goBack()
             #expect(!place.canGoBack && place.step == link.step)
             #expect(Self.all.destination(link.guide, step: link.step, content: "0000000000000000") == nil)
             #expect(Self.all.destination(link.guide, step: link.step) == nil)

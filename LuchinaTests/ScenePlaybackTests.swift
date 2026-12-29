@@ -365,10 +365,12 @@ import UIKit
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
         #expect(additional.count == 284)
-        // The app hides a study when its guide changes, until a review compares the two. Name the hidden studies.
-        let hiddenStudies = additional.subtracting(studies).map(\.id).sorted()
-        if !hiddenStudies.isEmpty {
-            Issue.record("\(hiddenStudies.count) studies need a review: \(hiddenStudies.joined(separator: ", "))", severity: .warning)
+        // The road crash guide no longer tells the reader to switch off the engines.
+        #expect(!studies.contains(.crashIgnition))
+        for scene in all where scene != .crashIgnition {
+            let source = try #require(sources[scene.id])
+            #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
+                    "Check the current step for \(scene.id)")
         }
         // All steps of after-sexual-assault keep the text first.
         #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 63)

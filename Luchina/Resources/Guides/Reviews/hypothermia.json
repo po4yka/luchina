@@ -1,5 +1,5 @@
 {
-  "content": "d4b78cfeea710722",
+  "content": "2c0b975f02c8fe93",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -234,6 +234,157 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ff6853b83a33946a",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Requiring persistent shivering excludes shivering recognized by NHS and CDC as a warning sign. High, step 1, EN/RU: Omits the emergency trigger of suspected hypothermia itself, including measured temperature below 35°C without listed symptoms. Medium, step 1, EN/RU: Omits CDC warning signs of fumbling hands and memory loss. High, step 2, EN/RU: Cold-water cases lack the drowning-specific instruction to give five initial rescue breaths before standard CPR when unresponsive and not breathing. High, step 2, EN/RU: The referenced unconscious-but-breathing card is absent, preventing verification of recovery-position precautions for trauma and agonal breathing. Medium, step 2, EN/RU: The supplied CDC excerpt lacks the cited severe-hypothermia guidance about apparent death. High, step 6, EN/RU: The supplied CDC excerpt lacks the cited warming procedure. Skin-to-skin contact and the specified warming sequence cannot be verified. Medium, step 7, EN/RU: Unlike the frostbite guide, oral feeding requires wakefulness but omits the ability to swallow safely.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cbfec0122b8fdb36",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: The recovery-position card may be unavailable. Include side positioning for normally breathing, unresponsive adults and children, except with trauma. High, step 2, EN/RU: No instruction to continue CPR until professional takeover, signs of life or exhaustion if linked cards are unavailable. High, step 2, EN/RU: The supplied CDC excerpt lacks the cited severe-hypothermia guidance supporting CPR despite apparent death. High, step 6, EN/RU: The supplied CDC excerpt lacks the cited guidance on skin-to-skin warming and prioritising the chest, neck, head and groin.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d55fadd8bbd3c790",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Does not clarify that gasping is abnormal breathing. Rescuers could withhold CPR or incorrectly use the recovery position. High, step 2, EN/RU: Cold-water exposure is in scope, but drowning cases lack the five initial rescue breaths required before standard CPR. High, step 2, EN/RU: Recovery positioning and breathing monitoring are deferred until step 10, after warming and feeding instructions. The linked card may be unavailable. High, step 10, EN/RU: Infant cradling lacks an explicit suspected-injury exception, potentially conflicting with the instruction to avoid turning injured patients. Medium, step 10, RU: Requires absence of injury rather than absence of suspected injury, potentially delaying recovery positioning when injury cannot be definitively excluded.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e06523c94c8356e6",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: CPR instructions omit when to continue or stop. Subsequent movement and warming instructions could interrupt resuscitation before help takes over. High, step 2, EN/RU: Only drowning explicitly triggers five initial rescue breaths. The supplied paediatric CPR guide also requires them for other causes when possible.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1d8991bb11e3b555",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Five initial rescue breaths are specified only after drowning, although children and infants also require five initial breaths when possible. High, step 2, EN/RU: CPR is ordered without explaining chest compressions or providing an offline fallback when dispatcher guidance is unavailable. High, step 2, EN/RU: Missing CPR continuation criteria could lead rescuers to interrupt resuscitation for subsequent warming or relocation steps. High, step 4, EN/RU: Unconditional relocation conflicts with the earlier injury precaution. Suspected spinal injury requires minimizing neck movement and prioritizing airway safety. Medium, step 5, EN/RU: Wet clothing removal omits the instruction to handle the person gently, particularly important in severe hypothermia.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc0655bb24f51dd6",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Open the airway before assessing breathing. The current sequence mentions airway management only after determining that breathing is normal. High, step 2, EN/RU: CPR is undefined. Explicitly start chest compressions after initial rescue breaths or immediately if breaths cannot be given. High, step 2, EN/RU: The drowning instructions omit the requirement to reach land or a rescue boat before standard CPR. High, step 4, EN/RU: Unconditional relocation conflicts with step 2’s injury precaution. Minimise neck movement when spinal injury is suspected.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8b517d124abb1348",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: CPR instructions omit continued rescue breaths after the initial five, particularly important for children and drowning casualties. High, step 2, EN/RU: The drowning CPR branch omits using an available AED after quickly drying the chest, as RCUK specifies. Medium, step 2, EN/RU: CDC advises continuing warming during CPR. Prohibiting interruptions alone does not convey simultaneous warming. Medium, step 2, EN/RU: The infant CPR instruction includes newborns under 24 hours, for whom RCUK recommends neonatal resuscitation outside hospital.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2e9b3ce8bd607510",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Missing scene safety check before approaching the person, particularly relevant after cold-water exposure. High, step 2, EN/RU: Slow or laboured breathing can indicate cardiac arrest. Explicitly identify these abnormal patterns and start CPR if uncertain. High, step 2, EN/RU: Uninterrupted warming conflicts with AED safety. Nobody should touch the person during rhythm analysis or shock delivery. High, step 2, EN/RU: Adult rescue breaths require training. Untrained rescuers should give continuous compressions unless directed otherwise by the dispatcher. Medium, step 2, EN/RU: The infant CPR instruction includes newborns under 24 hours, for whom supplied paediatric guidance recommends neonatal resuscitation outside hospital.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "868590f75fff4de6",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: The AED instructions omit following device prompts and immediately restarting compressions after a shock or a no-shock decision. High, step 2, RU: «Сделайте 5 вдохов» can mean breathing in yourself. Specify artificial rescue breaths delivered to the casualty.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2be20042db9a2df6",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Restricting subsequent rescue breaths to trained or dispatcher-directed rescuers excludes capable untrained rescuers from recommended paediatric ventilation.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "398b4957340c1e6a",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Unconditional compressions after five initial breaths omit the exception when a child shows clear signs of life. High, step 2, EN/RU: If a child shows definite signs of life without normal breathing, continued rescue breathing is omitted.",
+          "resolution": "NHS, CDC and RCUK support immediate help, abnormal breathing assessment, CPR despite apparent death, protection from the ground, careful movement and dry warming. The revision adds the drowning and child branches, AED and the injury exception. The baby position follows St John Ambulance. RCUK guidance on drowning and paediatric life support supplies the initial rescue breaths, signs of life, continued breaths when needed and AED precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2c0b975f02c8fe93",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "4bb19e0114f05589",
+  "content": "1043584692e5f91c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -289,6 +289,92 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "2e4eee839d180225",
+      "findings": [
+        {
+          "text": "High | Step 1 | EN/RU | NWS recommends immediate movement to higher ground in flood-prone areas, even before an evacuation order or visible water rise. High | Step 1 | EN/RU | Evidence missing for the enclosed-attic prohibition. Ready.gov is inaccessible, and the supplied London Fire Brigade excerpt lacks the cited passage. Medium | Step 3 | RU | «Позаботьтесь» weakens the explicit instruction to move people and pets to safety. Medium | Step 4 | EN/RU | Utility shutdown lacks the NWS condition that time must permit it without delaying evacuation. Medium | Step 5 | EN/RU | The source specifies accessible storage, not placement near the door, where incoming floodwater could compromise supplies. Medium | Step 5 | EN/RU | The referenced emergency bag guide was not supplied. Its availability and claimed complete checklist cannot be verified. Medium | Step 7 | EN/RU | Evidence missing for avoiding bridges over fast water. The sole cited Ready.gov source is inaccessible.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7adae80501d5dbd",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Interface urgency is 'soon', contradicting the instruction to move to higher ground immediately. Medium, step 5, EN/RU: Packing advice lacks a time condition. The source recommends advance preparation, and gathering supplies must not delay evacuation. Medium, step 5, EN/RU: Promises a full checklist in another card whose availability is unconfirmed. Medium, step 7, EN/RU: Evidence missing for avoiding bridges over fast water. Ready.gov is inaccessible, and supplied alternatives do not establish this advice. High, step 8, EN/RU: Directs users to a potentially unavailable card without restating what to do when water enters the home.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3037b138775f2b10",
+      "findings": [
+        {
+          "text": "Medium, step 5, EN/RU, The Emergency bag reference assumes the linked card is visible. Its review status is not supplied. Medium, step 7, EN/RU, Evidence missing for avoiding bridges over fast water. The sole cited Ready.gov source is inaccessible. Medium, step 8, EN/RU, The linked flood-at-home card may be unavailable. Include FEMA’s last-resort roof escape and signaling instructions here.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d26345883c0f4095",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: The “soon” urgency conflicts with the instruction to seek higher ground immediately under a flood warning. Medium, step 7, EN/RU: Evidence gap. Ready.gov is inaccessible, and no other supplied excerpt supports the specific warning about bridges over fast water.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5b41cd8e738bcfa",
+      "findings": [
+        {
+          "text": "Medium, step 5, EN/RU: The Emergency bag card may be hidden. The unconditional referral implies that users can access it. High, step 8, EN/RU: The potentially unavailable Flood water in the home card interrupts urgent instructions before the roof and signalling advice.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c8152b3f0bf97c4",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Calling emergency services and signalling appear unconditional. Restrict these instructions to people trapped or in immediate danger. High, step 1, EN/RU: Immediate departure precedes the bridge warning in step 7. A dry bridge over fast water can collapse. Medium, step 5, EN/RU: The Emergency bag reference assumes the card is visible. Its review status is not supplied. Medium, step 8, EN/RU: The Flood water in the home reference assumes the card is visible. Its review status is not supplied.",
+          "resolution": "NWS and FEMA put departure ahead of property, packing or utility work. The guide now has immediate urgency and gives the safe floor and roof conditions before the reference. FEMA CERT FL-6 covers fast water under bridges."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3aa5354a827a507d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "296d993ad0cdff45",
       "findings": [
         {
@@ -311,6 +397,14 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "4bb19e0114f05589",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1043584692e5f91c",
       "findings": []
     }
   ],

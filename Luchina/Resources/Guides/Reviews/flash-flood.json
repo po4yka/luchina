@@ -1,6 +1,40 @@
 {
-  "content": "e875662c8b577024",
+  "content": "d137bbfd95e679d5",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e3830c3dfff40b5f",
+      "findings": [
+        {
+          "text": "High, step 2, EN/RU: Prohibiting crossings leaves entry into other flooded roads or walking through floodwater insufficiently explicit. NWS prohibits entering flooded roadways and bypassing barricades, regardless of the intended crossing. Medium, step 2, RU: «Затопленный переход» suggests a pedestrian crossing or passage. The English underpass warning also covers road underpasses, where drivers may encounter concealed floodwater. Medium, step 3, EN/RU: Watching for a stream to rise precedes moving uphill. The hiking source warns that dry riverbeds and canyons can flood within seconds. Immediate ascent should come first. High, step 4, RU: «Как можно выше» omits the English requirement that the destination be safe. Avoiding the current alone does not preserve that restriction. Medium, step 4, EN/RU: Missing evidence. The Georgian 112 flood passage is absent. The supplied NWS passage supports reaching high ground and calling emergency services but does not mention signaling for help.",
+          "resolution": "NWS flood guidance for hikers and drivers supports immediate ascent, leaving gear, avoiding crossings and signalling from safety. The revision covers a blocked exit and distinguishes a trapped car from a person on foot."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9ff488d0d2ceecf7",
+      "findings": [
+        {
+          "text": "Medium, step 2, EN/RU: Omits the explicit NWS prohibition against driving around flood barricades, including where the road appears passable. Medium, step 2, RU: «Переход» does not specify an underpass. «Подземный переход» or «проезд под мостом» would identify the hazard more precisely. Medium, step 4, RU: «Поднимитесь как можно выше» omits the English requirement to choose a safe reachable location.",
+          "resolution": "NWS flood guidance for hikers and drivers supports immediate ascent, leaving gear, avoiding crossings and signalling from safety. The revision covers a blocked exit and distinguishes a trapped car from a person on foot."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be723e85a87f42e1",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -41,6 +75,27 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "e875662c8b577024",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "686b1ad5b401e337",
+      "findings": [
+        {
+          "text": "Low, step 3, EN/RU: The new flood-at-home link opens instructions for people inside a flooded building from a step specifically about escaping a canyon or campsite. The destination does not address that situation. Remove or relocate the link.",
+          "resolution": "The flooded building link now follows the blocked escape step, outside the instructions for a campsite or canyon."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d137bbfd95e679d5",
       "findings": []
     }
   ],
