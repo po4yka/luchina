@@ -1,0 +1,64 @@
+{
+  "content": "c9cb0a246538bbf3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a558d45e03cc8fce",
+      "findings": [
+        {
+          "text": "Step 2, high: Missing the exclusion for people at increased risk of Legionnaires’ disease, including those aged 50 or older, smokers and immunocompromised people. NJ introduction warns against their participation because draining can aerosolize bacteria.",
+          "resolution": "Step 2 excludes the higher-risk groups listed in the New Jersey introduction and explains the risk from droplets."
+        },
+        {
+          "text": "Step 3, high: EN can make avoiding wet electrical controls conditional on smelling gas, unlike RU. Both omit the prohibition on switching power while standing in water and the need for an electrician if dry access is impossible (CDC Reentering Your Flooded Home, initial safety steps).",
+          "resolution": "Step 3 separates the ban on wet electrical work from the gas warning and calls an electrician if dry access is impossible (CDC, Reentering Your Flooded Home)."
+        },
+        {
+          "text": "Step 3, high: The gas warning comes after tank inspection and omits suspected leaks without an odor, other ignition sources and the prohibition on returning before clearance (CDC Reentering Your Flooded Home, initial safety steps).",
+          "resolution": "Step 1 now addresses suspected gas leaks before inspection and covers sparks, exit and clearance to return (CDC, Reentering Your Flooded Home)."
+        },
+        {
+          "text": "Step 6, medium: The pressure-release instruction omits using an upper-floor hot tap and keeping it open throughout drainage to prevent a vacuum (NJ, step 5).",
+          "resolution": "Step 6 keeps a top-floor hot tap open throughout drainage (New Jersey, step 5)."
+        },
+        {
+          "text": "Step 6, high: A clean food-grade container may previously have held toxic substances. Explicitly exclude containers formerly used for pesticides, oils or solvents (Washington DOH Water Sources, indoor sources).",
+          "resolution": "Step 6 excludes containers that held pesticides, oils, solvents or other chemicals (Washington DOH, indoor sources)."
+        },
+        {
+          "text": "Step 7, high: Boiling lacks the required rolling-boil duration and altitude adjustment. CDC Boil specifies 1 minute, or 3 minutes above 6,500 feet. Washington DOH requires at least 1 minute when a hose is used.",
+          "resolution": "Step 7 now gives the rolling-boil duration and high-altitude exception (CDC, Boil and Avoid water that might be contaminated)."
+        },
+        {
+          "text": "Step 8, medium: The guide requires a full tank before restarting but omits how to verify it. NJ steps 10–11 require restoring the inlet supply and confirming clear, sediment-free flow at normal pressure before closing the tap and restarting.",
+          "resolution": "Step 8 now checks for normal pressure and clear, sediment-free flow after restoring the inlet and before restart (New Jersey, steps 10–11)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "67558622e565ee2b",
+      "findings": [
+        {
+          "text": "Step 8, high: After flooding, a full, leak-free tank alone does not establish electrical safety. Restarting could cause electrocution. CDC Reentering Your Flooded Home requires an electrician to check the electrical system before restoring power and electrical equipment to be completely dry before reuse.",
+          "resolution": "Step 8 now requires an electrician to check the system after flooding and all equipment to dry completely before restart (CDC Reentering Your Flooded Home, first steps and Use generators and other electrical equipment safely)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c9cb0a246538bbf3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

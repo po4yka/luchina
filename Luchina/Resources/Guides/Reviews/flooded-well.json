@@ -1,0 +1,43 @@
+{
+  "content": "7e5d1e7d8dbc2b2d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "90234f2aed4e54e3",
+      "findings": [
+        {
+          "text": "Step 4, high: Leaving the pump off does not ensure electrical isolation. CDC requires all electricity to the well area to be disconnected before debris removal (wells, Safety precautions before starting).",
+          "resolution": "Step 4 now requires an electrician to disconnect all power to the well area before anyone clears debris."
+        },
+        {
+          "text": "Step 6, high: Missing the explicit 7–10-day waiting period after disinfection before sampling, in addition to flushing all residual chlorine (wells, Sampling after disinfection).",
+          "resolution": "Step 6 now gives the CDC waiting period after disinfection and requires flushing residual chlorine before sampling."
+        },
+        {
+          "text": "Step 6, high: Testing does not specify total coliform and either E. coli or fecal coliform bacteria, leaving the microbiological clearance criteria undefined (wells, Sampling after disinfection).",
+          "resolution": "Step 7 now requests total coliforms and either E. coli or faecal coliforms from the laboratory."
+        },
+        {
+          "text": "Step 6, high: Missing instructions to repeat disinfection and testing after any positive coliform result and contact health authorities if contamination persists (wells, Sampling after disinfection).",
+          "resolution": "Step 8 now requires repeat disinfection and testing after any positive coliform result and contact with the health service for persistent contamination."
+        },
+        {
+          "text": "Step 6, medium: Missing follow-up testing at 2–4 weeks and 3–4 months to detect renewed contamination (wells, Sampling after disinfection).",
+          "resolution": "Step 9 now gives both CDC follow-up intervals after a clear result."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7e5d1e7d8dbc2b2d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

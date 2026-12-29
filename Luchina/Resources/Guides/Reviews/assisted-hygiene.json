@@ -1,0 +1,35 @@
+{
+  "content": "914346e56f1be403",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "702f6c7fee09cbbf",
+      "findings": [
+        {
+          "text": "Step 4, medium: Places the water temperature check after starting to wash the face. Confirm comfortable warmth before skin contact (NHS care, Safety tips).",
+          "resolution": "Corrected. Step 4 now requires a temperature check before washing, in line with NHS Safety tips."
+        },
+        {
+          "text": "Step 5, medium: Omits deliberate inspection for redness and sores, especially in skin folds and over bony areas. Step 8 only addresses findings already noticed (MedlinePlus bed, Why a Patient Might Need Bed Baths).",
+          "resolution": "Corrected. Step 5 now asks the caregiver to check the skin deliberately, with special attention to folds and bony areas, as in MedlinePlus Why a Patient Might Need Bed Baths."
+        },
+        {
+          "text": "Step 7, medium: Instructs dressing the person in clean clothes before removing gloves used for intimate care, risking contamination (CDC cdchandwash, About Handwashing and Key times to wash hands).",
+          "resolution": "Corrected. Step 7 now places glove removal and handwashing before contact with clean clothes to prevent transfer from intimate care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "914346e56f1be403",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

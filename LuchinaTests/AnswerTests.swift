@@ -241,6 +241,14 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
             #expect(GuideSearch(english, library: reviewed).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
         }
     }
+    @Test(arguments: [("en", "the lake looks like green paint", "algae-water"), ("ru", "озеро стало похоже на зелёную краску", "algae-water"),
+                      ("en", "can i cook for others after diarrhoea", "household-diarrhoea"), ("ru", "можно ли готовить другим после поноса", "household-diarrhoea"),
+                      ("en", "sewage is coming up the shower drain", "sewer-backup"), ("ru", "из душевого слива лезут стоки", "sewer-backup")])
+    func aWaterOrHygieneQuestionFindsItsSpecificGuide(_ language: String, _ question: String, _ id: String) {
+        let app = language == "en" ? english : russian
+        let matches = GuideSearch(app, library: everyGuide).near(question)
+        #expect(matches.first?.guide.id == id, "\(question) -> \(matches.map(\.guide.id))")
+    }
     @Test func eachGuideHasItsOwnPhrases() {
         let guides = Set(GuideLibrary.bundledFiles.keys).union(SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") })
         #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
