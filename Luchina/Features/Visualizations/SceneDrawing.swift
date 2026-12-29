@@ -5,7 +5,7 @@ typealias V3 = SIMD3<Float>
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
     case mat, still
-    case skin, nail, lips, helperSkin, helperNail, helperLips, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
+    case skin, nail, helperSkin, helperNail, grayHair, chestnut, darkHair, fairHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
 /// Each point is [height from the bottom, fraction of the outer radius].
@@ -68,7 +68,7 @@ struct SceneDrawing {
         }
     }
 
-    /// Give the helper a deeper skin tone. The hands then stay distinct where they touch the other person.
+    /// Give the helper a warmer light skin tone. The hands then stay distinct where they touch the other person.
     mutating func asHelper(draw: (inout SceneDrawing) -> Void) {
         let start = parts.count
         draw(&self)

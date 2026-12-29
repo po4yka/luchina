@@ -17,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
+from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
+
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
 OUTPUT = Path(__file__).resolve().parent.parent / "Luchina/Resources/Bodies"
 # Age and height positions on the MakeHuman scales for an average person, for the male and the female half of the mix.
@@ -28,20 +30,12 @@ AGES = ["newborn", "baby", "child", "young", "old"]
 # The face moves with the head. These joints of the source rig join their parent.
 MERGED = ("breast", "jaw", "levator", "oculi", "orbicularis", "oris", "risorius", "special", "temporalis", "tongue")
 SOLE = 0.018
+# The color and the pictures of each material. The app sets its own tones on the pictures.
 MATERIALS = {
-    "Skin": (0.72, 0.50, 0.40), "SkinUnderShirt": (0.72, 0.50, 0.40), "Lips": (0.62, 0.34, 0.30), "Nails": (0.80, 0.60, 0.52), "Eyes": (0.93, 0.92, 0.90),
-    "Iris": (0.24, 0.15, 0.09), "Pupil": (0.02, 0.02, 0.02), "Hair": (0.12, 0.08, 0.06), "Shirt": (0.16, 0.36, 0.60),
-    "Trousers": (0.16, 0.19, 0.25), "Shoes": (0.10, 0.12, 0.16),
+    "Skin": ((0.90, 0.68, 0.55), "skin"), "SkinUnderShirt": ((0.90, 0.68, 0.55), "skin"), "Eyes": ((1, 1, 1), "skin"),
+    "Hair": ((0.23, 0.14, 0.10), "hair"), "Shirt": ((0.16, 0.36, 0.60), "cloth"), "Trousers": ((0.16, 0.19, 0.25), "cloth"),
+    "Shoes": ((0.20, 0.24, 0.30), None), "Soles": ((0.93, 0.93, 0.92), None),
 }
-
-
-def unit(v):
-    return v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-15)
-
-
-def ramp(x, start, end):
-    t = np.clip((x - start) / (end - start), 0, 1)
-    return t * t * (3 - 2 * t)
 
 
 def turn(axis, angle):
@@ -75,11 +69,6 @@ class Smoother:
 
     def __call__(self, x):
         return np.stack([np.bincount(self.a, x[self.b, k], self.count) for k in range(x.shape[1])], 1) / self.degree
-
-    def grow(self, mask, rings=1):
-        for _ in range(rings):
-            mask = mask | (np.bincount(self.a, mask[self.b], self.count) > 0)
-        return mask
 
 
 class Source:
@@ -196,8 +185,8 @@ class Source:
 class Part:
     """One mesh. The deltas are the shapes that change it."""
 
-    def __init__(self, name, points, faces, weights, deltas, labels=None):
-        self.name, self.points, self.faces, self.weights = name, points, faces, weights
+    def __init__(self, name, points, faces, uvs, weights, deltas, labels=None):
+        self.name, self.points, self.faces, self.uvs, self.weights = name, points, faces, uvs, weights
         self.deltas = {k: d for k, d in deltas.items() if np.abs(d).max() > 1e-4}
         self.labels = labels
         self.triangles = triangles(faces)
@@ -217,6 +206,8 @@ class Body:
         self.main = np.array(s.names)[s.weights.argmax(1)]
         self.arm = np.array([m.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")) for m in self.main])
         self.foot = np.array([m.startswith(("foot", "toe")) for m in self.main])
+        head = np.array([m in ("head", "neck03", "neck02") for m in self.main]) & ~s.is_eye
+        self.head_middle = (self.points[head, 2].max() + self.points[head, 2].min()) / 2
         self.flatten_chest()
         self.soften_shoulders()
         self.normal = normals(self.points, self.tri)
@@ -401,8 +392,9 @@ def trim(faces):
 class Wardrobe:
     """Clothes from the body surface. Each piece is a separate mesh, so the app can hide it."""
 
-    def __init__(self, body):
-        self.body = b = body
+    def __init__(self, body, layout):
+        self.body, self.layout = body, layout
+        b = body
         self.points = b.points
         hip, neck = b.at("upperleg01.L")[1], b.at("neck01")[1]
         self.waist = hip + 0.30 * (b.at("spine01")[1] - hip)
@@ -414,6 +406,7 @@ class Wardrobe:
             self.sleeve[mine] = ((b.points[mine] - start) @ (end - start)) / ((end - start) @ (end - start))
         self.ankle = b.at("foot.L")[1]
         self.covered = self.smooth_cover()
+        self.hems = {}
 
     def smooth_cover(self):
         """A smooth surface over the trunk and legs, without the small shapes of the body."""
@@ -434,31 +427,31 @@ class Wardrobe:
             x = x + amount[:, None] * (b.smooth(x) - x)
         return x
 
-    def shell(self, name, mask, gap, edge=None):
+    def shell(self, name, mask, gap):
         """Copy the masked faces outside the body and turn the open edges back to the skin."""
         b = self.body
-        # With an exact edge, `edge` has the points of the faces that cross it. Without one, the hem is made level.
-        level = edge is None
-        faces = trim([f for f in b.faces if mask[f].all()]) if level else self.crossed(mask, edge)
+        faces = trim([f for f in b.faces if mask[f].all()])
+        place = {tuple(f): uv for f, uv in zip(b.faces, self.layout.cloth)}
+        uvs = [place[tuple(f)] for f in faces]
         used = np.unique(np.concatenate(faces))
         renumber = {v: i for i, v in enumerate(used)}
         faces = [[renumber[v] for v in f] for f in faces]
         border = open_edges(faces)
         line = np.zeros(len(used), bool)
         line[np.array(border).ravel()] = True
-        base, normal = (self.points if level else edge)[used], b.normal[used]
-        x = (self.covered if level else edge)[used].copy()
+        base, normal = self.points[used], b.normal[used]
+        x = self.covered[used].copy()
         # Straighten each hem along its own line.
         near = [[] for _ in used]
         for p, q in border:
             near[p].append(q)
             near[q].append(p)
-        for _ in range(60 if level else 2):
+        for _ in range(60):
             y = x.copy()
             for i in np.nonzero(line)[0]:
                 y[i] = 0.5 * x[i] + 0.5 * x[near[i]].mean(0)
             # Level the height of the hem. Keep its outline, which would shrink.
-            x += (y - x) * ([0.1, 1, 0.1] if level else 1)
+            x += (y - x) * [0.1, 1, 0.1]
         # Let the cloth settle: relax it, then push it out of the body.
         gap, relax = np.broadcast_to(gap, len(b.points))[used], Smoother(faces, len(used))
         x += normals(x, triangles(faces)) * gap[:, None]
@@ -476,9 +469,13 @@ class Wardrobe:
         # Close the space between the hem and the skin.
         ring = {v: len(used) + i for i, v in enumerate(np.nonzero(line)[0])}
         inner = np.array([base[v] - normal[v] * 0.002 for v in ring])
+        corner = {(f[i - 1], f[i]): (uv[i - 1], uv[i]) for f, uv in zip(faces, uvs) for i in range(len(f))}
+        # The fold at the hem has a narrow place in the picture, so that its normals are defined.
+        uvs += [np.array([corner[p, q][1], corner[p, q][0], corner[p, q][0] + 0.002, corner[p, q][1] + 0.002]) for p, q in border]
         faces += [[q, p, ring[p], ring[q]] for p, q in border]
         origin = np.r_[used, used[list(ring)]]
-        return Part(name, np.r_[x, inner], faces, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
+        self.hems[name] = np.array([x[p] + share * (x[q] - x[p]) for p, q in border for share in np.linspace(0, 0.9, 10)])
+        return Part(name, np.r_[x, inner], faces, uvs, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
 
     def shirt_area(self):
         x = self.points
@@ -499,60 +496,11 @@ class Wardrobe:
         gap = 0.006 + 0.006 * ramp(b.points[:, 1], self.waist, knee) + 0.012 * ramp(b.points[:, 1], knee, self.ankle)
         return self.shell("Trousers", self.legs(), gap * b.scale)
 
-    def crossed(self, mask, edge):
-        """The faces inside the edge and the cut parts of the faces that cross it."""
-        faces = [[v for v in f if np.isfinite(edge[v, 0])] for f in self.body.faces if mask[f].any()]
-        return [f for f in faces if len(f) > 2]
-
     def hair(self):
-        """Short hair: a thick shell over the scalp and two thin eyebrows."""
-        b, k = self.body, self.body.scale
-        eye = b.at("eye.L")
-        head = np.array([m in ("head", "neck03", "neck02") for m in b.main]) & ~b.source.is_eye
-        x = b.points - [0, eye[1], (b.points[head, 2].max() + b.points[head, 2].min()) / 2]
-        around = np.degrees(np.arctan2(abs(x[:, 0]), x[:, 2]))
-        line = np.interp(around, [0, 25, 45, 62, 74, 86, 90, 118, 124, 180],
-                         [0.068, 0.066, 0.056, 0.030, -0.004, -0.012, 0.022, 0.022, -0.050, -0.072]) * k
-        rise = x[:, 1] - line
-        mask = head & (rise > 0)
-        gap = (0.003 + 0.011 * ramp(rise, 0, 0.05 * k)) * k
-        # Move the points outside the hairline onto it, along the edges that cross it.
-        edge = np.full_like(b.points, np.nan)
-        edge[mask] = b.points[mask]
-        total, count = np.zeros_like(edge), np.zeros(len(edge))
-        cross = mask[b.smooth.b] & ~mask[b.smooth.a] & head[b.smooth.a]
-        out, into = b.smooth.a[cross], b.smooth.b[cross]
-        share = rise[out] / (rise[out] - rise[into])
-        np.add.at(total, out, b.points[out] + share[:, None] * (b.points[into] - b.points[out]))
-        np.add.at(count, out, 1)
-        edge[count > 0] = total[count > 0] / count[count > 0][:, None]
-        shell = self.shell("Hair", mask, gap, edge)
-        points, faces, weights = shell.points, list(shell.faces), shell.weights
-        for sign in (-1, 1):
-            strip, count = [], 9
-            for i, t in enumerate(np.linspace(0, 1, count)):
-                across = sign * (0.013 + 0.036 * t) * k
-                up = eye[1] + (0.021 + 0.010 * np.sin(np.pi * (0.15 + 0.62 * t)) - 0.004 * t) * k
-                half = 0.0038 * k * (0.55 + 0.45 * np.sin(np.pi * min(1, 0.25 + t * 0.6))) * (1 - 0.75 * t**3)
-                strip += [self.on_face(across, up + half), self.on_face(across, up - half)]
-                if i:
-                    j = len(points) + 2 * i
-                    quad = [j - 2, j - 1, j + 1, j]
-                    faces.append(quad if sign > 0 else quad[::-1])
-            points = np.r_[points, strip]
-        extra = np.zeros((len(points) - len(weights), weights.shape[1]))
-        extra[:, b.source.index["head"]] = 1
-        return Part("Hair", points, faces, np.r_[weights, extra], {})
-
-    def on_face(self, x, y):
-        """The point just in front of the face at this place."""
-        p, q, r = (self.points[self.body.tri[:, i]] for i in range(3))
-        area = (q[:, 0] - p[:, 0]) * (r[:, 1] - p[:, 1]) - (r[:, 0] - p[:, 0]) * (q[:, 1] - p[:, 1])
-        area = np.where(abs(area) < 1e-14, np.inf, area)
-        v = ((x - p[:, 0]) * (r[:, 1] - p[:, 1]) - (r[:, 0] - p[:, 0]) * (y - p[:, 1])) / area
-        w = ((q[:, 0] - p[:, 0]) * (y - p[:, 1]) - (x - p[:, 0]) * (q[:, 1] - p[:, 1])) / area
-        hit = (v >= 0) & (w >= 0) & (v + w <= 1) & np.isfinite(area)
-        return np.array([x, y, (p + v[:, None] * (q - p) + w[:, None] * (r - p))[hit, 2].max() + 0.0022])
+        points, faces, uvs = Hair(self.body).mesh()
+        weights = np.zeros((len(points), len(self.body.joints)))
+        weights[:, self.body.source.index["head"]] = 1
+        return Part("Hair", points, faces, uvs, weights, {})
 
     def shoe(self, side):
         """Stack smooth outlines of the foot from the sole to the ankle."""
@@ -560,18 +508,19 @@ class Wardrobe:
         chosen = np.array([m.endswith("." + side) and m.startswith(("foot", "toe", "lowerleg")) for m in b.main])
         top = self.ankle + 0.035 * b.scale
         chosen &= b.points[:, 1] < top + 0.03 * b.scale
-        foot, count = b.points[chosen], 32
+        foot, count = b.points[chosen], 40
         angles = np.arange(count) * 2 * np.pi / count
         ways = np.stack([np.cos(angles), np.sin(angles)], 1)
-        spine = np.array([self.body.at(f"foot.{side}")[0], self.body.at(f"foot.{side}")[2]])
+        spine, spine_height = np.array([self.body.at(f"foot.{side}")[0], self.body.at(f"foot.{side}")[2]]), self.body.at(f"foot.{side}")[1]
         levels = np.r_[SOLE + np.array([0.004, 0.014, 0.026, 0.036, 0.046, 0.056, 0.068, 0.082]) * b.scale]
         levels = np.r_[levels[levels < top - 0.02], np.linspace(top - 0.02, top, 3)]
         rings, gap = [], 0.006 * b.scale
+        middle = spine + [0, 0.45 * (foot[:, 2].max() - spine[1])]
         for y in levels:
             slab = foot[foot[:, 1] >= y - 0.004][:, [0, 2]]
             slab = foot[(foot[:, 1] >= y - 0.004) & (foot[:, 1] < y + 0.03)][:, [0, 2]] if y > top - 0.03 else slab
             support = (slab @ ways.T).max(0) + gap
-            rings.append(self.outline(support, ways, spine))
+            rings.append(self.outline(support, ways, spine + (middle - spine) * (1 - ramp(y, SOLE + 0.02 * b.scale, spine_height))))
         rings = np.array(rings)
         for _ in range(3):
             rings[1:-1] = (rings[:-2] + 2 * rings[1:-1] + rings[2:]) / 4
@@ -585,8 +534,14 @@ class Wardrobe:
             for i in range(count):
                 j = (i + 1) % count
                 faces.append([r * count + i, (r + 1) * count + i, (r + 1) * count + j, r * count + j])
+        labels = ["Soles"] * (4 * count) + ["Shoes"] * (len(faces) - 4 * count)
         points = np.r_[points, [[base[:, 0].mean(), 0, base[:, 1].mean()]]]
         faces += [[len(points) - 1, i, (i + 1) % count] for i in range(count)]
+        labels += ["Soles"] * count
+        for lace, bands in self.laces(points, triangles(faces), spine, b.at(f"toe2-1.{side}")[2]):
+            faces += [[v + len(points) for v in f] for f in bands]
+            labels += ["Soles"] * len(bands)
+            points = np.r_[points, lace]
         weights = np.zeros((len(points), len(self.body.joints)))
         ix = b.source.index
         toe, ankle = b.at(f"toe2-1.{side}")[2], b.at(f"foot.{side}")[1]
@@ -595,7 +550,32 @@ class Wardrobe:
         weights[:, ix[f"toe2-1.{side}"]] = bend
         weights[:, ix[f"lowerleg02.{side}"]] = shin * (1 - bend)
         weights[:, ix[f"foot.{side}"]] = (1 - shin) * (1 - bend)
-        return points, faces, weights
+        return points, faces, weights, labels
+
+    def laces(self, points, tri, ankle, toe):
+        """Flat bands across the top of the shoe."""
+        k, count = self.body.scale, 9
+        p, q, r = (points[tri[:, i]] for i in range(3))
+        area = (q[:, 0] - p[:, 0]) * (r[:, 2] - p[:, 2]) - (r[:, 0] - p[:, 0]) * (q[:, 2] - p[:, 2])
+        area = np.where(abs(area) < 1e-12, np.inf, area)
+
+        def top(x, z):
+            v = ((x - p[:, 0]) * (r[:, 2] - p[:, 2]) - (r[:, 0] - p[:, 0]) * (z - p[:, 2])) / area
+            w = ((q[:, 0] - p[:, 0]) * (z - p[:, 2]) - (x - p[:, 0]) * (q[:, 2] - p[:, 2])) / area
+            hit = (v >= 0) & (w >= 0) & (v + w <= 1) & np.isfinite(area)
+            return (p + v[:, None] * (q - p) + w[:, None] * (r - p))[hit, 1].max()
+        out = []
+        for share in (0.36, 0.52, 0.68, 0.84):
+            z, half = ankle[1] + share * (toe - ankle[1]), (0.017 + 0.007 * share) * k
+            middle = ankle[0] + 0.25 * share * (points[points[:, 1] < SOLE][:, 0].mean() - ankle[0])
+            band, wide = [], np.linspace(-half, half, count)
+            for back, lift in ((-0.0045, -0.0015), (-0.0028, 0.0026), (0.0028, 0.0026), (0.0045, -0.0015)):
+                rise = np.polyval(np.polyfit(wide, [top(middle + x, z + back * k) for x in wide], 2), wide)
+                band.append(np.stack([middle + wide, rise + lift * k, np.full(count, z + back * k)], 1))
+            band = np.stack(band, 1).reshape(-1, 3)
+            faces = [[4 * i + j, 4 * i + j + 1, 4 * i + j + 5, 4 * i + j + 4] for i in range(count - 1) for j in range(3)]
+            out.append((band, faces))
+        return out
 
     @staticmethod
     def outline(support, ways, center):
@@ -609,51 +589,13 @@ class Wardrobe:
     def shoes(self):
         left, right = self.shoe("L"), self.shoe("R")
         faces = left[1] + [[v + len(left[0]) for v in f] for f in right[1]]
-        return Part("Shoes", np.r_[left[0], right[0]], faces, np.r_[left[2], right[2]], {})
+        return Part("Shoes", np.r_[left[0], right[0]], faces, [np.zeros((len(f), 2)) for f in faces], np.r_[left[2], right[2]], {},
+                    np.array(left[3] + right[3], object))
 
 
-def label_faces(body):
-    """Name the material of each body face."""
-    s, x = body.source, body.points
-    eye = np.array([s.is_eye[f].all() for f in s.faces])
-    uv = np.array([np.mean(c, 0) for c in s.uvs])
-    labels = np.where(eye, "Eyes", "Skin").astype(object)
-    center = np.array([x[f].mean(0) for f in s.faces])
-    for side in "LR":
-        pole = body.at(f"eye.{side}")
-        mine = eye & (np.sign(center[:, 0]) == np.sign(pole[0]))
-        ball = center[mine] - pole
-        angle = np.degrees(np.arccos(np.clip(unit(ball)[:, 2], -1, 1)))
-        labels[np.where(mine)[0][angle < 30]] = "Iris"
-        labels[np.where(mine)[0][angle < 13]] = "Pupil"
-    # The mouth cavity has its own area in the texture map. The lips are the rings of faces around it.
-    cavity = ~eye & (uv[:, 0] > 0.75) & (uv[:, 1] < 0.145) & (center[:, 1] > body.at("neck01")[1])
-    inside = np.zeros(len(x), bool)
-    inside[np.unique(np.concatenate([s.faces[i] for i in np.nonzero(cavity)[0]]))] = True
-    lips = body.smooth.grow(inside, 6)
-    labels[[lips[f].all() and not e for f, e in zip(s.faces, eye)]] = "Lips"
-    normal = np.array([body.normal[f].mean(0) for f in s.faces])
-    for side in "LR":
-        back = unit(np.cross(body.at(f"finger5-1.{side}") - body.at(f"finger2-1.{side}"),
-                             body.at(f"finger3-1.{side}") - body.at(f"wrist.{side}")))
-        back = -back if side == "L" else back
-        for finger in "12345":
-            start, before = body.at(f"finger{finger}-3.{side}"), body.at(f"finger{finger}-2.{side}")
-            way = unit(start - before)
-            mine = [i for i, f in enumerate(s.faces) if (body.main[f] == f"finger{finger}-3.{side}").all()]
-            ahead = (center[mine] - start) @ way
-            up = unit(back - way * (back @ way))
-            if finger == "1":
-                up = unit(back + 0.9 * unit(body.at(f"finger2-1.{side}") - body.at(f"finger5-1.{side}")))
-                up = unit(up - way * (up @ way))
-            nail = (ahead > 0.42 * ahead.max()) & (normal[mine] @ up > 0.72)
-            labels[np.array(mine)[nail]] = "Nails"
-    return labels
-
-
-def assemble(body):
-    s, wardrobe = body.source, Wardrobe(body)
-    labels = label_faces(body)
+def assemble(body, layout):
+    s, wardrobe = body.source, Wardrobe(body, layout)
+    labels = np.where([s.is_eye[f].all() for f in s.faces], "Eyes", "Skin").astype(object)
     # The trousers and shoes stay on. Remove the skin below them, but keep all skin below the shirt.
     hidden = wardrobe.legs(0.03 * body.scale) | (body.points[:, 1] < wardrobe.ankle + 0.03 * body.scale) & ~body.arm
     hidden |= wardrobe.legs() & (body.points[:, 1] < wardrobe.ankle + 0.05 * body.scale)
@@ -672,9 +614,10 @@ def assemble(body):
     keep = [i for i, f in enumerate(s.faces) if not hidden[f].all()]
     used = np.unique(np.concatenate([s.faces[i] for i in keep]))
     renumber = {v: i for i, v in enumerate(used)}
-    skin = Part("Skin", body.points[used], [[renumber[v] for v in s.faces[i]] for i in keep], s.weights[used],
+    bare = Part("Skin", body.points[used], [[renumber[v] for v in s.faces[i]] for i in keep],
+                [layout.uvs[i] for i in keep], s.weights[used],
                 {k: d[used] for k, d in body.deltas.items()}, labels[keep])
-    return [skin, wardrobe.shirt(), wardrobe.trousers(), wardrobe.shoes(), wardrobe.hair()]
+    return [bare, wardrobe.shirt(), wardrobe.trousers(), wardrobe.shoes(), wardrobe.hair()], wardrobe.hems
 
 
 # USD
@@ -697,7 +640,7 @@ def merge(parts):
     deltas = {n: np.concatenate([p.deltas.get(n, np.zeros_like(p.points)) for p in parts]) for p in parts for n in p.deltas}
     labels = np.concatenate([p.labels if p.labels is not None else np.full(len(p.faces), p.name, object) for p in parts])
     return Part("Figure", np.concatenate([p.points for p in parts]), [[v + k for v in f] for p, k in zip(parts, first) for f in p.faces],
-                np.concatenate([p.weights for p in parts]), deltas, labels)
+                [uv for p in parts for uv in p.uvs], np.concatenate([p.weights for p in parts]), deltas, labels)
 
 
 def mesh(part):
@@ -719,12 +662,14 @@ def mesh(part):
             shapes += (f'  def BlendShape "{name}" {{\n   uniform vector3f[] offsets={numbers(delta[moved])}\n'
                        f"   uniform vector3f[] normalOffsets={numbers(change[moved], 4)}\n   uniform int[] pointIndices={flat(moved)}\n  }}\n")
     low, high = part.points.min(0) - 0.6, part.points.max(0) + 0.6
+    places, place = np.unique(np.concatenate(part.uvs).round(5), axis=0, return_inverse=True)
     return (f' def Mesh "{part.name}" (prepend apiSchemas=["SkelBindingAPI","MaterialBindingAPI"]) {{\n'
             f'  uniform token subdivisionScheme="none"\n  float3[] extent={numbers([low, high])}\n'
             f'  uniform token subsetFamily:materialBind:familyType="partition"\n'
             f"  int[] faceVertexCounts={flat([len(f) for f in part.faces])}\n"
             f"  int[] faceVertexIndices={flat(np.concatenate(part.faces))}\n"
             f'  point3f[] points={numbers(part.points)}\n  normal3f[] normals={numbers(normal, 4)} (interpolation="vertex")\n'
+            f'  texCoord2f[] primvars:st={numbers(places)} (interpolation="faceVarying")\n  int[] primvars:st:indices={flat(place)}\n'
             f"  matrix4d primvars:skel:geomBindTransform=((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))\n"
             f'  int[] primvars:skel:jointIndices={flat(order)} (elementSize=4; interpolation="vertex")\n'
             f'  float[] primvars:skel:jointWeights={flat(values, 5)} (elementSize=4; interpolation="vertex")\n'
@@ -738,15 +683,30 @@ def paths(source):
     return out
 
 
+def material(name, color, picture):
+    home = f"/Body/Materials/{name}"
+
+    def texture(label, file, more):
+        return (f'   def Shader "{label}" {{\n    uniform token info:id="UsdUVTexture"\n    asset inputs:file=@{file}@\n'
+                f"    float2 inputs:st.connect=<{home}/Place.outputs:result>\n    token inputs:wrapS=\"repeat\"\n    token inputs:wrapT=\"clamp\"\n"
+                f"{more}    float3 outputs:rgb\n   }}\n")
+    if picture:
+        surface = f"    color3f inputs:diffuseColor.connect=<{home}/Color.outputs:rgb>\n    normal3f inputs:normal.connect=<{home}/Bumps.outputs:rgb>\n"
+        shaders = ('   def Shader "Place" {\n    uniform token info:id="UsdPrimvarReader_float2"\n    string inputs:varname="st"\n    float2 outputs:result\n   }\n'
+                   + texture("Color", f"{picture}.jpg", f'    token inputs:sourceColorSpace="sRGB"\n    float4 inputs:scale=({color[0]},{color[1]},{color[2]},1)\n')
+                   + texture("Bumps", f"{picture}_bumps.jpg", '    token inputs:sourceColorSpace="raw"\n    float4 inputs:scale=(2,2,2,1)\n    float4 inputs:bias=(-1,-1,-1,0)\n'))
+    else:
+        surface, shaders = f"    color3f inputs:diffuseColor={color}\n", ""
+    return (f'  def Material "{name}" {{\n   token outputs:surface.connect=<{home}/Surface.outputs:surface>\n'
+            f'   def Shader "Surface" {{\n    uniform token info:id="UsdPreviewSurface"\n{surface}'
+            f"    float inputs:roughness={0.25 if name == 'Eyes' else 0.7}\n    token outputs:surface\n   }}\n{shaders}  }}\n")
+
+
 def scene(body, part):
     s = body.source
     joints = "[" + ",".join(f'"{p}"' for p in paths(s)) + "]"
     local = np.array([j - (body.joints[p] if p >= 0 else 0) for j, p in zip(body.joints, s.parents)])
-    colors = "".join(
-        f'  def Material "{name}" {{\n   token outputs:surface.connect = </Body/Materials/{name}/Surface.outputs:surface>\n'
-        f'   def Shader "Surface" {{\n    uniform token info:id="UsdPreviewSurface"\n    color3f inputs:diffuseColor={color}\n'
-        f"    float inputs:roughness={0.25 if name in ('Eyes', 'Iris', 'Pupil') else 0.7}\n    token outputs:surface\n   }}\n  }}\n"
-        for name, color in MATERIALS.items() if name in part.labels)
+    colors = "".join(material(name, *MATERIALS[name]) for name in MATERIALS if name in part.labels)
     shapes = list(part.deltas)
     weights = ""
     if shapes:
@@ -777,18 +737,25 @@ def record(body, parts):
 def build(name, root):
     body = Body(Source(root, FIGURES[name]))
     body.add_shapes()
-    parts = assemble(body)
+    layout = Layout(body)
+    parts, hems = assemble(body, layout)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         text, binary = Path(folder) / f"{name}.usda", Path(folder) / f"{name}.usdc"
         text.write_text(scene(body, merge(parts)))
+        pictures = Path(folder)
+        source = root / "src/anny/data/mpfb2/textures"
+        masks = {"lips": read_mask(source / "mpfb_lips.jpg", pictures), "nails": read_mask(source / "mpfb_fingernails.jpg", pictures)}
+        skin(body, layout, masks, pictures)
+        cloth(body, layout, hems, pictures)
+        Hair(body).paint(pictures)
         subprocess.run(["usdcat", text, "-o", binary], check=True)
         target = OUTPUT / f"{name}.usdz"
         target.unlink(missing_ok=True)
-        subprocess.run(["usdzip", target, binary.name], check=True, cwd=folder, stdout=subprocess.DEVNULL)
+        subprocess.run(["usdzip", target, binary.name, *sorted(f.name for f in pictures.glob("*.jpg"))], check=True, cwd=folder, stdout=subprocess.DEVNULL)
     subprocess.run(["usdchecker", "--arkit", target], check=True)
     data = record(body, parts)
-    assert len(data["joints"]) == 104 and data["triangles"] <= 30_000, data["triangles"]
+    assert len(data["joints"]) == 104 and data["triangles"] <= 36_000, data["triangles"]
     lines = json.dumps(data, indent=1)
     (OUTPUT / f"{name}.json").write_text(lines + "\n")
     print(name, data["height"], "m", data["triangles"], "triangles", {p.name: len(p.triangles) for p in parts},

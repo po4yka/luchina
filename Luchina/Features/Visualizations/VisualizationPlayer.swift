@@ -242,7 +242,7 @@ private struct SceneSurface: View {
                 renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, contrast: contrast == .increased, highlight: highlight,
                                  alternate: alternate, showsJoints: showsJoints)
             } placeholder: {
-                ProgressView()
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .contentShape(.rect)
             .gesture(SceneRotation(viewpoint: $viewpoint))

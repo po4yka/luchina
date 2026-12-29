@@ -128,7 +128,7 @@ import Testing
         let source = try await SceneBody.load()
         for bare in [false, true] {
             let mesh = try SceneBody.mesh(source, bareChest: bare), body = try SceneBody(source, mesh: mesh)
-            #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Nails", "Hair", "Lips", "Shirt", "Trousers", "Shoes"]))
+            #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers", "Shoes", "Soles"]))
             #expect(body.shapeNames.isSuperset(of: ["ChestPress", "ChestRise", "EyesClosed"]))
             #expect(body.shapeNames.isSuperset(of: BodyRig.adult.shapes.keys))
             #expect(mesh.contents.skeletons.contains { $0.joints.count == BodyRig.adult.names.count })
@@ -156,10 +156,20 @@ import Testing
         for look in looks {
             #expect(!tints(look, mark: nil).contains(.amber), "\(look)")
             let marked = tints(look, mark: .amber)
-            #expect(marked.isSuperset(of: [.amber, .ink]) && marked.isDisjoint(with: [.skin, .helperSkin, .sage, .blue, .teal]), "\(look)")
+            #expect(marked.isSuperset(of: [.amber, .ink]) && marked.isDisjoint(with: [.skin, .helperSkin, .sage, .blue, .teal, .chestnut, .darkHair, .fairHair]), "\(look)")
         }
         #expect(Set(looks.map { tints($0, mark: nil).intersection([.sage, .blue, .teal]) }).count == 3)
         #expect(body.materials.allSatisfy { ($0 as? PhysicallyBasedMaterial)?.metallic.scale ?? 0 == 0 })
+        // The pictures of the model have the lips, nails, brows, folds and locks. Without them, the people are plain shapes.
+        let pictures = body.materials.compactMap { $0 as? PhysicallyBasedMaterial }.filter { $0.baseColor.texture != nil && $0.normal.texture != nil }
+        #expect(pictures.count == 6)
+    }
+
+    /// Without the studio light, no example opens. Two loads must share one light.
+    @Test @MainActor func eachExampleGetsTheSameStudioLight() async throws {
+        let first = try await SceneStudio.light(), second = try await SceneStudio.light()
+        #expect(first === second)
+        for scene in [VisualScene.compass, .adultPads] { _ = try await SceneRenderer(scene) }
     }
 
     @Test func aDamagedModelFileGivesAnErrorInsteadOfACrash() {

@@ -216,10 +216,11 @@ import Testing
         SceneTint.luminance(tint.color(dark: dark, contrast: contrast)) + 0.05
     }
 
-    @Test func theHelperStaysDistinctFromTheOtherPerson() {
+    @Test func eachPersonHasLightSkinAndTheHelperStaysDistinct() {
         for dark in [false, true] {
-            #expect(light(.skin, dark: dark) / light(.helperSkin, dark: dark) >= 3)
-            #expect(light(.skin, dark: dark, contrast: true) / light(.helperSkin, dark: dark, contrast: true) >= 2)
+            for tint in [SceneTint.skin, .helperSkin, .nail, .helperNail] { #expect(light(tint, dark: dark) >= 0.5, "\(tint)") }
+            #expect(light(.skin, dark: dark) / light(.helperSkin, dark: dark) >= 1.25)
+            #expect(light(.skin, dark: dark, contrast: true) / light(.helperSkin, dark: dark, contrast: true) >= 1.15)
         }
     }
 

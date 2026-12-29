@@ -586,6 +586,9 @@ extension VisualScene {
 
     enum Failure: Error { case noSkeleton, unknownJoint }
 
+    /// The color of open skin in the picture. The nails are paler than it. `OPEN` in scripts/body_textures.py has the same values.
+    private static let openSkin: [CGFloat] = [0.97, 0.90, 0.86]
+
     /// Load the file once. Each person gets a clone, which shares the mesh.
     static func load() async throws -> Entity {
         guard let url = Bundle.main.url(forResource: "adult", withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
@@ -647,27 +650,47 @@ extension VisualScene {
         model.components.set(shapes)
     }
 
-    /// The parts of the model have names. The eyes keep the colors of the file.
-    /// A mark colors the skin. The clothes become dark, so the hands stay clear against them.
+    /// The parts of the model have names and pictures of the details. The eyes keep the colors of the file.
+    /// A mark colors the skin. The hair and the clothes become dark, so the hands stay clear against them.
     func paint(_ person: ScenePerson, mark: SceneTint?, _ material: (SceneTint) -> PhysicallyBasedMaterial) {
-        let dark = person.look == .helper
-        func cloth(_ tint: SceneTint) -> PhysicallyBasedMaterial {
-            var surface = material(tint)
-            surface.metallic = 0.0
-            surface.clearcoat = 0.0
-            surface.roughness = 0.9
-            return surface
-        }
+        let look = person.look
         model.model?.materials = parts.map { part in
+            let picture = part as? PhysicallyBasedMaterial
+            func surface(_ tint: SceneTint, roughness: Float) -> PhysicallyBasedMaterial {
+                var surface = material(tint)
+                surface.metallic = 0.0
+                surface.clearcoat = 0.0
+                surface.roughness = .init(floatLiteral: roughness)
+                surface.baseColor.texture = picture?.baseColor.texture
+                if let bumps = picture?.normal { surface.normal = bumps }
+                return surface
+            }
+            func cloth(_ tint: SceneTint) -> PhysicallyBasedMaterial {
+                var cloth = surface(mark == nil ? tint : .ink, roughness: 0.92)
+                // The edge of matte cloth catches the light.
+                cloth.sheen = .init(tint: UIColor(white: 0.32, alpha: 1))
+                return cloth
+            }
             switch part.name {
-            case "Skin", "SkinUnderShirt": mark.map(cloth) ?? material(dark ? .helperSkin : .skin)
-            case "Nails": mark.map(cloth) ?? material(dark ? .helperNail : .nail)
-            case "Hair": material(person.look == .second ? .leather : .rubber)
-            case "Lips": mark.map(cloth) ?? material(dark ? .helperLips : .lips)
-            case "Shirt": cloth(mark != nil ? .ink : person.look == .patient ? .sage : dark ? .blue : .teal)
-            case "Trousers": cloth(mark != nil ? .ink : person.look == .patient ? .graphite : dark ? .ink : .slate)
-            case "Shoes": material(.rubber)
-            default: part
+            case "Skin", "SkinUnderShirt":
+                var skin = surface(mark ?? (look == .patient ? .skin : .helperSkin), roughness: 0.62)
+                skin.specular = 0.32
+                if let space = CGColorSpace(name: CGColorSpace.sRGB), let tone = skin.baseColor.tint.cgColor
+                    .converted(to: space, intent: .defaultIntent, options: nil)?.components {
+                    let open = zip(tone, Self.openSkin).map { $0 / $1 }
+                    // A mark can be paler than open skin. Make it darker as a whole to keep its hue.
+                    let top = max(1, open.max() ?? 1)
+                    skin.baseColor.tint = UIColor(red: open[0] / top, green: open[1] / top, blue: open[2] / top, alpha: 1)
+                }
+                return skin
+            case "Hair":
+                let hair: SceneTint = look == .patient ? .chestnut : look == .helper ? .darkHair : .fairHair
+                return surface(mark == nil ? hair : .graphite, roughness: 0.55)
+            case "Shirt": return cloth(look == .patient ? .sage : look == .helper ? .blue : .teal)
+            case "Trousers": return cloth(look == .patient ? .slate : .graphite)
+            case "Shoes": return cloth(look == .helper ? .slate : .graphite)
+            case "Soles": return surface(.porcelain, roughness: 0.8)
+            default: return part
             }
         }
     }
@@ -696,6 +719,9 @@ extension VisualScene {
 
     init(_ scene: VisualScene) async throws {
         self.scene = scene
+        let studio = try await SceneStudio.light()
+        model.components.set(ImageBasedLightComponent(source: .single(studio)))
+        model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: model))
         layout = SceneLayout(scene)
         pose = scene.drawing(at: 0)
         var meshes = SceneMeshes()
@@ -734,32 +760,32 @@ extension VisualScene {
 
     func install(in content: inout RealityViewCameraContent) {
         content.camera = .virtual
-        let target = layout.bounds.center
+        for light in Self.lights(at: layout.bounds.center, size: simd_length(layout.bounds.extents),
+                                 side: scene.story?.mirror == true ? -1 : 1, people: !bodies.isEmpty) { content.add(light) }
+        content.add(camera)
+        content.add(model)
+    }
+
+    /// The side is -1 when a story shows the mirror image of the people. The light then stays on the same side of them.
+    static func lights(at target: V3, size: Float, side: Float, people: Bool) -> [Entity] {
         let key = DirectionalLight()
         key.light.intensity = 2050
         key.light.color = UIColor(red: 1, green: 0.96, blue: 0.91, alpha: 1)
-        // The light stays on the same side of the people when a story shows their mirror image.
-        let side: Float = scene.story?.mirror == true ? -1 : 1
         key.look(at: target, from: target + [-3.4 * side, 6.2, 3.2], relativeTo: nil)
         // One shadow map covers the whole motion, even when the camera moves.
-        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: simd_length(layout.bounds.extents)),
+        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size),
                            depthBias: 1.5)
-        content.add(key)
         let rim = PointLight()
         rim.position = target + [2.4 * side, 2.1, -2.7]
         rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
         rim.light.intensity = 1500
         rim.light.attenuationRadius = 9
-        content.add(rim)
-        if !bodies.isEmpty {
-            // People bend over each other, so the hands are often in the shadow of the key light.
-            let fill = DirectionalLight()
-            fill.light.intensity = 900
-            fill.look(at: target, from: target + [2.2 * side, 3.4, 3], relativeTo: nil)
-            content.add(fill)
-        }
-        content.add(camera)
-        content.add(model)
+        guard people else { return [key, rim] }
+        // People bend over each other, so the hands are often in the shadow of the key light.
+        let fill = DirectionalLight()
+        fill.light.intensity = 900
+        fill.look(at: target, from: target + [2.2 * side, 3.4, 3], relativeTo: nil)
+        return [key, rim, fill]
     }
 
     func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, contrast: Bool, highlight: Bool,

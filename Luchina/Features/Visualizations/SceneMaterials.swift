@@ -61,6 +61,46 @@ import UIKit
     }
 }
 
+/// Soft light from all sides, as in a photo studio. A fixed picture gives the same look on each iPhone and iOS version.
+@MainActor enum SceneStudio {
+    private static var made: EnvironmentResource?
+
+    static func light() async throws -> EnvironmentResource {
+        if let made { return made }
+        let width = 128, height = 64
+        var pixels: [Float] = []
+        pixels.reserveCapacity(width * height * 4)
+        for y in 0 ..< height {
+            let up = cos(.pi * (Float(y) + 0.5) / Float(height)), level = sqrt(1 - up * up)
+            for x in 0 ..< width {
+                let turn = 2 * .pi * (Float(x) + 0.5) / Float(width)
+                // The picture runs from left to right with -Z in the middle, so the first quarter is -X.
+                let way = SIMD3(-level * sin(turn), up, level * cos(turn))
+                // A light ceiling, a gray floor, one large lamp in front that fills the shadows of the main light, and a cool one behind.
+                let room = 0.42 + 0.3 * smooth(up, -0.5, 0.9)
+                let lamp = 2.4 * smooth(simd_dot(way, simd_normalize([0.4, 0.8, 0.5])), 0.72, 0.95)
+                let back = 0.9 * smooth(simd_dot(way, simd_normalize([-0.7, 0.35, -0.7])), 0.7, 0.95)
+                let color = room * SIMD3(1, 0.99, 0.98) + lamp * SIMD3(1, 0.97, 0.93) + back * SIMD3(0.86, 0.94, 1)
+                pixels += [color.x, color.y, color.z, 1]
+            }
+        }
+        guard let space = CGColorSpace(name: CGColorSpace.extendedLinearSRGB),
+              let provider = CGDataProvider(data: pixels.withUnsafeBytes { Data($0) } as CFData),
+              let image = CGImage(width: width, height: height, bitsPerComponent: 32, bitsPerPixel: 128, bytesPerRow: width * 16, space: space,
+                                  bitmapInfo: [.floatComponents, .byteOrder32Little, .init(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue)],
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { throw CocoaError(.coderInvalidValue) }
+        let light = try await EnvironmentResource(equirectangular: image)
+        made = light
+        return light
+    }
+
+    private static func smooth(_ value: Float, _ low: Float, _ high: Float) -> Float {
+        let t = simd_clamp((value - low) / (high - low), 0, 1)
+        return t * t * (3 - 2 * t)
+    }
+}
+
 extension SceneTint {
     func rgb(dark: Bool) -> Int {
         switch self {
@@ -76,18 +116,19 @@ extension SceneTint {
         case .amber: 0xFC8122
         case .gold: 0xFFC453
         case .sand: 0xE1C7A6
-        case .mat: dark ? 0x7C8898 : 0xE1C7A6
+        case .mat: dark ? 0x5F7088 : 0x8FA9C4
         case .still: dark ? 0x4F6078 : 0xA3B1C1
         case .clay: 0xC87855
         case .sage: 0x73AE92
         case .wood: 0xC68B58
-        case .skin: 0xD99F7B
-        case .nail: 0xE9B599
-        case .helperSkin: 0x7C4C33
-        case .helperNail: 0xC08E74
-        case .lips: 0xBE7563
-        case .helperLips: 0x6B3A30
+        case .skin: 0xF4C9B0
+        case .nail: 0xF8DDD0
+        case .helperSkin: 0xE3AE8A
+        case .helperNail: 0xF0CDB8
         case .grayHair: 0xA4A2A0
+        case .chestnut: 0x7A5238
+        case .darkHair: 0x4A352B
+        case .fairHair: 0x94704C
         case .bone: 0xF5E6CE
         case .fabric: 0x37658C
         case .rubber: dark ? 0x333F51 : 0x202C38
@@ -150,7 +191,7 @@ extension SceneTint {
         case .graphite, .ink, .slate:
             surface.metallic = 0.23
             surface.roughness = 0.46
-        case .bone, .skin, .helperSkin, .lips, .helperLips, .grayHair:
+        case .bone, .skin, .helperSkin, .grayHair, .chestnut, .darkHair, .fairHair:
             surface.roughness = 0.72
             surface.specular = 0.24
         case .nail, .helperNail:
