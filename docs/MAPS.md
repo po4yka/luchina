@@ -31,18 +31,26 @@ Before the map opens, the app checks each directory of the archive and the metad
 
 You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area. The OpenStreetMap extract must cover the complete box. An extract of one country has no places on the other side of the border, but the tiles show that area.
 
+For a country, use `--outline` with the `.poly` file of the same Geofabrik extract in place of `--box`. The map then has only the tiles that touch the outline. The box of France needs 11 GB, because it has parts of its neighbors, and the outline needs 5.4 GB.
+
 ```sh
 ./scripts/build-map.py --osm andorra-latest.osm.pbf --tiles 20261225.pmtiles --box 1.40,42.42,1.79,42.66 files/
+./scripts/build-map.py --osm cyprus-latest.osm.pbf --tiles 20261225.pmtiles --outline cyprus.poly files/
 ```
 
 Then write the manifest and [sign the package](PACKAGES.md#create-a-key-and-sign). Set `published` to the older one of the two dates that the script prints. Use the license `ODbL-1.0`, the attribution `© OpenStreetMap contributors` and the source `https://www.openstreetmap.org/copyright`. The script unpacks each tile and stops if a tile is damaged, larger than 2 MB, or larger than 8 MB after unpacking. It prints the date of each input and the number of places of each kind. Compare it with the previous version before you sign.
 
-The script leaves out places with the access `private` or `no` and places that are marked as closed, disused or abandoned. A place is a hospital only with the tag `amenity=hospital`. A hospital point without a name and without `emergency=yes` is in the list of clinics, because the data does not show what it is. In the data of Andorra, 11 places have a hospital tag. The rules keep four of them. The others are six points without a name and a Reiki practice. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. A large country was not tested.
+The script leaves out places with the access `private` or `no` and places that are marked as closed, disused or abandoned. A place is a hospital only with the tag `amenity=hospital`. A hospital point without a name and without `emergency=yes` is in the list of clinics, because the data does not show what it is. In the data of Andorra, 11 places have a hospital tag. The rules keep four of them. The others are six points without a name and a Reiki practice. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. France (5.1 GB) took 28 minutes with the download of the tiles, at a low priority on a busy Mac.
 
 | Area | `map.pmtiles` | `places.json` | Places |
 | --- | --- | --- | --- |
 | Andorra, zoom 0–15 | 8.7 MB | 30 KB | 309 |
 | Georgia, zoom 0–15, box `39.9,41.0,46.8,43.6` | 338 MB | 1.8 MB | 17,097 |
+| Armenia, zoom 0–15, outline | 93 MB | 0.9 MB | 9,278 |
+| Cyprus, zoom 0–15, outline | 56 MB | 0.4 MB | 3,980 |
+| France, zoom 0–15, outline | 5.4 GB | 18 MB | 178,822 |
+
+The app accepts 100,000 places at most (`PlaceIndex.countLimit`), because the map and the search read all of them. The map of France opens, but its list of places shows an error. Do not publish the map of a country with more places before the app has a spatial index. Without zoom 15, the tiles of France need 2.5 GB.
 
 ### Road tiles
 
