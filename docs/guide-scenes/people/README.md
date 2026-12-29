@@ -89,10 +89,55 @@ The three stages of the adult turn form one sequence for an adult with no respon
 
 Comparison on 2026-12-27 for the UK only. These checks do not give medical approval for any region.
 
-On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury. The studies stay in Debug for review.
+On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury.
 
 - Compare the adult models with the Resuscitation Council UK (RCUK) guidance for [adult life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) and [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). See also the St John Ambulance examples for [an adult](https://www.sja.org.uk/first-aid-advice/recovery-position/) and [a baby](https://www.sja.org.uk/first-aid-advice/baby-recovery-position/). Check limb supports and loose items against NHS guidance for [a leg](https://www.nhs.uk/conditions/broken-leg/) and [an arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/).
 - The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details differ between official sources, and the cards keep RCUK. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers.
+
+#### Adult CPR, 12 scenes
+
+Comparison on 2026-12-29 of the captions, the pictures and the movement with the sources below. The region is the UK. This is a check by two models. It is not a medical review.
+
+| Source | Date of the source | Used for |
+| --- | --- | --- |
+| [RCUK adult basic life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) | 2025-10-27 | Safety, call, breathing, hands, depth, rate, breaths, AED |
+| [RCUK first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines), sections "Cardiac arrest", "Choking in an adult" and "Recovery position" | 2025-10-27 | When to stop, no blind finger sweep |
+| [RCUK adult advanced life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines) | 2025-10-27 | Place of the left pad only |
+| [St John Ambulance, CPR](https://www.sja.org.uk/first-aid-advice/cpr/) | 2026-09-18 | Shake and question, call for help, head tilt, nose and mouth contact |
+| [St John Ambulance, defibrillator](https://www.sja.org.uk/first-aid-advice/how-to-use-a-defibrillator/) | 2026-09-18 | Clothes, wet chest, backing, warning before the shock, after a stop |
+
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the same passages, captions and 58 pictures. Neither saw the answer of the other. After the corrections, both models did a second check of the new pictures and of the captions in all nine languages, again separately. Both also read the card with the content code `dea0d6b0d60e7ab1`. The card did not change.
+
+| Step | Finding | Result from the source |
+| --- | --- | --- |
+| 1 | The helper only touched the shoulders. The caption said that the place is safe. | Corrected. The helper shakes the shoulders gently, asks loudly and shouts for help. The caption tells the reader to check the place. |
+| 2, 6, 7 | One hand covered the eyes and the nose. | Corrected. The palm is on the forehead. The captions say "gently". |
+| 2 | "Feel" and "normal breathing" were missing. | Corrected. |
+| 3 | Laboured breathing and panting were missing. | Corrected. |
+| 4, 5 | The hands looked too low. | Corrected. The contact moved 17 mm toward the head, onto the lower half of the breastbone. The caption names the heel of the second hand and the ribs. The depth of 5 to 6 cm comes from the guide. |
+| 6, 7 | The mouths did not make a seal. The end of the second breath was missing. | Corrected. The lips of the helper go around the mouth. The chest falls after each breath. |
+| 7 | A pause came before the compressions. The possible cause was missing. | Corrected. The hands go back at once. The caption about an object comes during the compressions. |
+| 8 | The hand covered both buttons. | Corrected. One finger is on the power button. |
+| 9 | The clothes, a wet chest and the backing of the pads were missing. The pads were not flat and the left pad was too far forward. | Corrected. The pads follow the skin. The left pad is below the armpit in the mid-axillary line. The captions name the side of the person. |
+| 10 | The device without a button came after the shock and looked like a second shock. The reason not to touch was missing. | Corrected. The device without a button comes first. |
+| 10 | A helper possibly touches the person. | Not confirmed. The smallest measured distance between a helper and the person is 10 cm, when the second helper reaches for the button. |
+| 11 | The caption did not say how long to continue. | Corrected. |
+| 1 | Second check: the caption shouted for help before it looked for a reply. | Corrected. |
+| 4, 5 | Second check: the fingers were not interlocked. | Corrected. |
+| 6 | Second check: St John Ambulance pinches the nose before the helper takes a breath. | Corrected. |
+| 9 to 11 | Second check: the pads had no cable. | Corrected. A cable goes from each pad to the device. |
+| 9 | Second check: "the left side" did not say whose side. | Corrected. |
+| 10 | Second check: the camera made the helpers look as if they touch the person. "The button" was not clear on a device with two buttons. | Corrected. The camera is higher and shows the space. The captions say "shock button". |
+| All | Second check: 34 translations were not exact or not natural, for example the Italian caption about when to stop. | Corrected. |
+| 12 | One sign of life must not be enough to stop. | Not changed. St John Ambulance asks for signs of life and normal breathing. RCUK names each sign as sufficient. The card uses RCUK. |
+| 12 | Exhaustion and the action after a stop were missing. | Corrected. |
+| 4 | St John Ambulance moves the person from a bed to the floor. | Not changed. RCUK advises against it and the card uses RCUK. |
+| 2, 6 | Add the limits of 10 seconds for the check and one second for a breath. | Not changed. Only St John Ambulance gives them, and the card has no such values. |
+| 1, 8 to 12 | The first caption stays for less than one second. | Not confirmed. The scene opens at rest and waits for the reader. |
+
+Known limits: the picture does not show the removal of the clothes and of the backing, the second helper already holds the device at the start of step 8, the phone is not in the later scenes, and the head of the helper hides the lips from the first camera position. The movement does not show the real force, depth or duration of a breath.
+
+Open for the owner, because each item changes the text of the approved card: the wet chest, the clothes and the backing in step 9, no search for an AED by a lone helper in step 8, a change of helpers every one to two minutes in step 12, "if needed" for the deeper compressions on a soft surface in step 4, a person who does not want to give breaths in step 6, and the limit of 10 seconds for the breathing check in step 2. The two St John Ambulance pages belong in the sources of the card with that change. Until then, the app does not show the source of the added captions.
 
 ### Working together
 
