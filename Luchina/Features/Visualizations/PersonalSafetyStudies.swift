@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -237,4 +236,3 @@ extension SceneDrawing {
         ball(point([0, 0.434, 0.101]), [0.29, 0.164, 0.062], .ink, rotation: rotation)
     }
 }
-#endif

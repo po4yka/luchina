@@ -119,7 +119,7 @@ struct PackagesView: View {
         }
     }
 
-    private var available: [PackageManifest] { store.available.filter { AnswerRelease.offers($0, app.language) } }
+    private var available: [PackageManifest] { store.available }
     private var groups: [PackageGroup] { PackageGroup.all(available.filter { $0.matches(query, app) }, app) }
 
     private func sorted(_ manifests: [PackageManifest]) -> [PackageManifest] {
@@ -253,7 +253,7 @@ private struct PackageDetail: View {
                 }
                 if installed {
                     Label(app.text("Installed. Works offline.", table: "Packages"), systemImage: "checkmark.circle.fill")
-                    if manifest.type == .model, AnswerModels.isSupported(manifest), AnswerRelease.isAvailable(app.language) {
+                    if manifest.type == .model, AnswerModels.isSupported(manifest) {
                         if AnswerModels.installed(store.installed.values, selected: model)?.id == manifest.id {
                             Label(app.text("The answers use this model.", table: "Answers"), systemImage: "checkmark").accessibilityIdentifier("package.selected")
                         } else {

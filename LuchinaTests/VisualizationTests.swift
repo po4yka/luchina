@@ -265,8 +265,8 @@ import Testing
             }
             try check(0.129, 0.122, width: 0.269, length: simd_length(V3(0.57, 0.044, 0)))
             try check(0.122, 0.098, width: 0.207, length: 0.553)
-            try check(0.128, 0.095, width: 0.202, length: 0.415)
-            try check(0.095, 0.072, width: 0.145, length: 0.37)
+            try check(0.128, 0.095, width: AdultFigure.sleeve, length: AdultFigure.upperArm)
+            try check(0.095, 0.072, width: AdultFigure.forearmWidth, length: AdultFigure.forearm)
         }
     }
 
@@ -338,8 +338,8 @@ import Testing
     @Test func theElbowsBendWithoutStretchingTheArms() throws {
         func armLengths(_ t: Float) -> [Float] {
             VisualScene.pair.drawing(at: t).parts.filter {
-                ($0.tint == .skin && $0.size.x == 0.145)
-                    || (($0.tint == .teal || $0.tint == .blue) && $0.size.x == 0.202)
+                ($0.tint == .skin && $0.size.x == AdultFigure.forearmWidth)
+                    || (($0.tint == .teal || $0.tint == .blue) && $0.size.x == AdultFigure.sleeve)
             }.map(\.size.y)
         }
         let lengths = armLengths(0)

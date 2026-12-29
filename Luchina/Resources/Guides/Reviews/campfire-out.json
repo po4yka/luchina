@@ -1,5 +1,5 @@
 {
-  "content": "e55384ed7829b964",
+  "content": "fa978ee47ccad608",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, 1 medium: Sources differ about dirt and sand when there is no water.",
-          "resolution": null
+          "resolution": "Corrected. Smokey Bear says not to use only dirt or sand, and the National Park Service allows them, stirred among spread coals, when there is no water. Step 2 keeps water as the rule and now gives the National Park Service method only for a person without water, who otherwise had no instruction."
         },
         {
           "text": "Step 3, both, 2 medium, 1 low: Supervision, earlier preparation of water and a container are not mentioned.",
@@ -128,7 +128,7 @@
         },
         {
           "text": "Step 7, both, 1 medium: 'Do not try to put it out alone' right after 'get everyone away' can be read as 'fight the spreading fire together with others', so the action is unclear.",
-          "resolution": null
+          "resolution": "Corrected. Step 7 now says to get everyone away, call, and not stay to fight the fire, so the words cannot mean that a group should fight it."
         },
         {
           "text": "Step 3, both, 1 low: Spreading the embers or coals out in the pit before adding water is missing.",
@@ -141,6 +141,31 @@
         {
           "text": "Card, both, 1 low: Nothing is said about what to do if clothing catches fire (stop, drop and roll).",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa978ee47ccad608",
+      "findings": [
+        {
+          "text": "Step 2, medium: Dirt or sand only is allowed when there is no water, but Smokey Bear forbids it without exception. Spreading the coals with a tool inside the pit is not stated.",
+          "resolution": "No change. Step 2 forbids it when there is water. Without water it follows the National Park Service method: spread the coals, stir sand or dirt in again and again, and do not leave while you feel heat. It does not allow simply burying the fire."
+        },
+        {
+          "text": "Step 3, medium: Spreading the coals in the pit before pouring water is missing when water is available (Alberta).",
+          "resolution": "No change. Step 3 soaks all the embers, step 4 stirs them with a shovel, and steps 5 and 6 repeat until there is no smoke, steam or heat."
+        },
+        {
+          "text": "Step 4, low: The card does not say to expose all material that still burns.",
+          "resolution": "No change. Step 4 stirs the embers and scrapes the sticks and logs, and steps 5 and 6 repeat until everything is cool."
+        },
+        {
+          "text": "Step 7, medium: The card does not say to find and report the location of the fire.",
+          "resolution": "No change. Step 7 says to call the emergency number at once or report to a ranger; the person who takes the call asks where the fire is."
         }
       ]
     }

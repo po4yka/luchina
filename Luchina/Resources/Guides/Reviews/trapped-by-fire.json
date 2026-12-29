@@ -1,5 +1,5 @@
 {
-  "content": "0d2093d6ccd6f523",
+  "content": "9636668cf7931107",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,7 +50,7 @@
         },
         {
           "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 and 8).",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
         },
         {
           "text": "Step 6, 7, ru, 2 high: The Russian floor numbers could be read one floor too high.",
@@ -127,7 +127,7 @@
         },
         {
           "text": "Step 5, 6, both, 1 medium, 1 low: Window escape from the first floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
         },
         {
           "text": "Step 6, en, low: “May you get out” expresses permission more strongly than the source’s “may be able to escape.” The Russian «иногда можно» preserves more of the uncertainty about whether escape is possible.",
@@ -172,7 +172,7 @@
         },
         {
           "text": "Step 5, both, high: The card limits the instruction to wait for rescue to people two or more floors above ground level. Fire Kills says to wait on any upper floor, while the Home Office allows possible window escape from one floor above ground. The card resolves this safety-critical difference without retaining the more cautious instruction for that floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
         },
         {
           "text": "Step 6, en, medium: “Only from the ground floor or one floor above may you get out” can sound like permission to escape from either floor. The Home Office says escape may be possible, and the Russian version retains that uncertainty with «иногда».",
@@ -201,7 +201,7 @@
         },
         {
           "text": "Step 5, both, high: Fire Kills waits on each upper floor; the Home Office permits one floor above The step names the limit of the Home Office.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
         },
         {
           "text": "Step 1, 2, 3, 4, 6, 7, both, 7 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -232,6 +232,43 @@
         {
           "text": "Card, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0150010984816adb",
+      "findings": [
+        {
+          "text": "Step 1, medium: Covering the nose and mouth with a cloth in smoke is missing.",
+          "resolution": "No change. The main action, to crawl below the smoke, is in step 1; a cloth is optional and must not delay the move."
+        },
+        {
+          "text": "Step 3, low: The Russian words for people who are missing suggest that their place is known.",
+          "resolution": "No change. The person says what they know; the call handler asks who may be inside and where."
+        },
+        {
+          "text": "Step 4, high: The card says to open the window without saying to close it if smoke comes in, and the Russian text can suggest leaning out.",
+          "resolution": "No change. Step 4 follows the UK Home Office, which says to open the window and shout; the card does not ask the person to lean out."
+        },
+        {
+          "text": "Step 5, high: Steps 5 and 6 contradict each other for one floor above ground.",
+          "resolution": "Corrected. Step 5 now says that the only exception is in the next step."
+        },
+        {
+          "text": "Step 6, high: The condition \"only if fire or smoke leaves no time to wait\" is in no source, and breaking glass should be limited.",
+          "resolution": "No change. The condition keeps people waiting for rescue, as Fire Kills says, unless they cannot; this is safer than an open permission to climb out. Step 6 applies only to getting out through the window."
+        },
+        {
+          "text": "Step 6, medium: The purpose of the bedding and the way to lower yourself are not explicit.",
+          "resolution": "No change. Step 6 says to throw bedding down, to lower yourself and not jump, and to cover the edges of the broken glass."
+        },
+        {
+          "text": "Step 7, medium: A meeting point and a head count are missing.",
+          "resolution": "No change. Step 7 says to keep away and to tell the firefighters at once if someone is missing."
         }
       ]
     }

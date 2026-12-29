@@ -23,7 +23,8 @@ license: GPL-3.0-or-later
    explicit guide languages and a change of region with the same language.
 5. Extend `VisualizationTests` for scene lookup, key positions and access.
    For a guide, match its exact version and content before linking a step.
-   Never use the step index alone. Limit unreviewed safety scenes to Debug.
+   Never use the step index alone. The scene is visible in the release
+   as soon as it merges, so finish its review before the merge.
 
 Follow `AGENTS.md` for project generation and testing. Identify the source,
 entry point and verified interactions in the handoff.

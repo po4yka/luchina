@@ -1,5 +1,5 @@
 {
-  "content": "a73950b631b135ac",
+  "content": "fbc8d7509873f6ec",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -135,7 +135,7 @@
         },
         {
           "text": "Step 6, both, medium: The condition that an ambulance can come makes the prohibition on someone else driving the patient conditional. The CDC gives no such exception, and the passages do not establish an alternative transport rule when an ambulance is unavailable. NHS forbids only driving yourself, CDC also forbids being driven; the owner question is open.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 now tells the helper not to drive the person and to call an ambulance and wait, and tells the patient not to drive, as CDC says. The one exception, when no ambulance can come, stays: CDC does not cover that case, and without it the person would get no hospital care."
         },
         {
           "text": "Step 1, both, low: The arm question reverses the direction of the other checks. A yes answer generally indicates normal arm function but a possible stroke sign in the face and speech questions, which could confuse a hurried reader.",
@@ -184,7 +184,7 @@
         },
         {
           "text": "Step 6, both, high: The prohibition on letting someone else drive the affected person is conditional on an ambulance being able to come. The CDC gives an unconditional prohibition, and none of the passages supports this exception. NHS forbids only driving yourself, CDC also forbids being driven; the owner question is open.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 now tells the helper not to drive the person and to call an ambulance and wait, and tells the patient not to drive, as CDC says. The one exception, when no ambulance can come, stays: CDC does not cover that case, and without it the person would get no hospital care."
         },
         {
           "text": "Step 1, 2, 3, 4, both, 7 medium, 7 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -201,11 +201,48 @@
       "findings": [
         {
           "text": "Step 6, both, medium: Step 6 speaks only to a patient ('Do not drive yourself... do not let someone else drive you'), while steps 1-5 speak to a helper. A helper is never told not to drive the person to hospital and may understand that they can. NHS forbids only driving yourself, CDC also forbids being driven; the owner question is open.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 now tells the helper not to drive the person and to call an ambulance and wait, and tells the patient not to drive, as CDC says. The one exception, when no ambulance can come, stays: CDC does not cover that case, and without it the person would get no hospital care."
         },
         {
           "text": "Step 2, both, low: The card says to call for stopped signs only if they were there within the last 24 hours and gives no action for signs that stopped earlier; such a reader may seek no help (uncertain).",
           "resolution": "No change, left out on purpose. The passages give the time window and no act for older signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "396451c0011ca9a2",
+      "findings": [
+        {
+          "text": "Step 1, high: It is not said that weakness of one arm is enough.",
+          "resolution": "Corrected. Step 1 now says that even one weak or numb arm counts (NHS)."
+        },
+        {
+          "text": "Step 2, high: The 24-hour limit can suggest that no help is needed later.",
+          "resolution": "Corrected. Step 2 now also says to call if you think there has been a stroke, as NHS says."
+        },
+        {
+          "text": "Step 3, high: The check of response and breathing comes after face, arms and speech; no operator instruction.",
+          "resolution": "No change. A person who does not respond cannot do these checks and the step 3 rule is direct; the CPR and unconscious cards give the operator instructions."
+        },
+        {
+          "text": "Step 3, medium: Only a card reference for reduced response.",
+          "resolution": "No change. The card Unconscious but breathing has the position and the injury rules."
+        },
+        {
+          "text": "Step 4, medium: Loss of coordination and trouble finding words are missing.",
+          "resolution": "No change. The listed difficulty walking or balancing and speaking or understanding cover these."
+        },
+        {
+          "text": "Step 5, low: Russian says remember or write down the time.",
+          "resolution": "No change. The time must be told to the medical team; writing must not delay the call."
+        },
+        {
+          "text": "Step 6, high: The exception that someone else drives when no ambulance can come has no source.",
+          "resolution": "Corrected. Step 6 now says to ask the emergency service what to do (NHS: the 999 operator gives advice)."
         }
       ]
     }

@@ -87,6 +87,11 @@ Keep the selected skills and their references on the same revision.
 
 ## Product constraints
 
+- Make each finished feature, guide, scene and tool available and visible in the release build as soon as it merges.
+  Do not add a Debug-only screen, a trial tier, a launch argument that reveals content, an approval flag or an empty
+  release list. If something is not good enough for users, finish it before the merge or do not merge it. Tell the
+  user about a known limit in the interface. Use `#if DEBUG` only for test helpers, such as stand-ins and isolated
+  storage. The withdrawal list and the check that the iPhone has the hardware stay, because they protect the user.
 - Keep startup, action cards, and local calculations available offline. A locked
   session must still allow access to emergency cards and the manual network check.
 - The project has no external specialists, such as a doctor, lawyer, instructor or native speaker.
