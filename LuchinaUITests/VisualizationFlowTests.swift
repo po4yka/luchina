@@ -16,6 +16,19 @@ import XCTest
         button.tap()
     }
 
+    /// The list of guides is too long to scroll to one guide.
+    private func openGuide(_ id: String, search query: String, file: StaticString = #filePath, line: UInt = #line) {
+        app.openTab(4, file: file, line: line)
+        let field = app.searchFields.firstMatch, card = app.descendants(matching: .any)["guide.\(id)"].firstMatch
+        XCTAssertTrue(app.reach(field), file: file, line: line)
+        field.tap()
+        field.typeText(query + "\n")
+        XCTAssertTrue(card.appears(), id, file: file, line: line)
+        // At large text sizes, a full swipe moves the first result from behind the tab bar to behind the search field.
+        for _ in 0 ..< 6 where card.frame.midY > app.frame.height * 0.7 { app.dragUp() }
+        card.tap()
+    }
+
     /// The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
     private func showTopOfModel() {
         guard !app.buttons["scene.viewpoint"].isHittable else { return }
@@ -308,8 +321,7 @@ import XCTest
 
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
-        app.openTab(4)
-        tap("guide.meeting-point")
+        openGuide("meeting-point", search: "договориться о встрече")
         tap("scene.disclosure")
         tap("scene.play")
         showTopOfModel()
@@ -327,13 +339,12 @@ import XCTest
     }
 
     func testEachStepOpensItsOwnPausedModel() {
-        launch("en-GE")
-        app.openTab(4)
-        for (id, titles) in [
-            ("meeting-point", ["Meeting points", "Check-in time", "Plan copies"]),
-            ("share-status", ["Local status", "SMS draft", "Waiting for a reply"]),
+        for (id, query, titles) in [
+            ("meeting-point", "meeting point", ["Meeting points", "Check-in time", "Plan copies"]),
+            ("share-status", "share your status", ["Local status", "SMS draft", "Waiting for a reply"]),
         ] {
-            tap("guide.\(id)")
+            launch("en-GE")
+            openGuide(id, search: query)
             for title in titles {
                 let play = app.buttons["scene.play"]
                 XCTAssertTrue(app.buttons["scene.disclosure"].appears())
