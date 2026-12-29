@@ -1,0 +1,19 @@
+{
+  "content": "98f82808bbdf0886",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6f7dc8ef2329aa7b",
+      "findings": [
+        {
+          "text": "Steps 2–3, both languages proceed to asking about a suicide plan and restricting access to objects regardless of the answer about suicide, whereas NIMH addresses suicidal thoughts and NHS harm advises preserving the person's control over decisions when immediate safety permits.",
+          "resolution": "Step 3 now asks about a plan only in the presence of suicidal thoughts. The call for immediate danger remains first. See NIMH and NHS."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "after-disaster-support",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "support": {
+      "title": "Helping others with mental health problems",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/every-mind-matters/supporting-others/helping-others/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "disaster": {
+      "title": "Self-Care After Disaster Events",
+      "publisher": "VA National Center for PTSD",
+      "url": "https://www.ptsd.va.gov/disaster_events/for_everyone/selfcare_after_disaster.asp",
+      "region": "US",
+      "published": "2026-11-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Support someone after a disaster",
+    "ru": "Поддержка после катастрофы"
+  },
+  "scope": {
+    "en": "When the immediate danger has passed and someone needs practical or emotional support.",
+    "ru": "Когда непосредственная опасность миновала и человеку нужна помощь в делах или поддержка."
+  },
+  "terms": {
+    "en": "disaster aftermath help survivor support trauma",
+    "ru": "после катастрофы стихийного бедствия поддержать пострадавшего"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check that it is safe to approach. Ask what matters most today. They may need a blanket or help reaching family.",
+        "ru": "Убедитесь, что подойти безопасно. Спросите, что важнее всего сегодня. Возможно, нужно одеяло или помощь, чтобы связаться с семьёй."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Look"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Link"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Offer a specific task, such as getting groceries. Ask what they would like you to do before you start.",
+        "ru": "Предложите конкретную помощь, например сходить за продуктами. Сначала уточните, чего хотел бы сам человек."
+      },
+      "support": [
+        {
+          "source": "support",
+          "passage": "Offer practical help"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give them time. Listen if they want to talk. Do not ask them to relive the event.",
+        "ru": "Дайте человеку время. Если он хочет поговорить, выслушайте. Не настаивайте на пересказе событий."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.1 Good communication"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Help them reconnect with loved ones and find local services. If daily life is difficult, offer to help them reach a doctor.",
+        "ru": "Помогите восстановить связь с близкими и найти местные службы помощи. Если трудно справляться с обычными делами, предложите помощь в обращении к врачу."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Link"
+        },
+        {
+          "source": "support",
+          "passage": "What to do if someone needs more help"
+        },
+        {
+          "source": "disaster",
+          "passage": "If you are distressed, or unable to function well"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in touch. Set aside time for your own rest and support too.",
+        "ru": "Оставайтесь на связи. Найдите время отдохнуть и сами обращайтесь за поддержкой."
+      },
+      "support": [
+        {
+          "source": "support",
+          "passage": "Carry on as usual and Look after yourself"
+        },
+        {
+          "source": "disaster",
+          "passage": "Stay connected with others"
+        }
+      ]
+    }
+  ]
+}

@@ -55,7 +55,26 @@ final class SearchFlowTests: XCTestCase {
             let health = any("browse.group.health")
             XCTAssertTrue(health.appears() && health.isHittable, locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
+            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
             capture("Topics \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testCrisisGuideQuickCloseWithLargeText() {
+        for locale in ["ru-GE", "ru-001", "en-GE"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.group.psychology"))
+            capture("Crisis guides \(locale)")
+            tap(any("guide.suicidal-thoughts"))
+            let close = app.buttons["guide.quickClose"]
+            XCTAssertTrue(close.becomesHittable(timeout: 6))
+            XCTAssertTrue(any("guide.instruction").appears())
+            capture("Crisis first step \(locale)")
+            close.tap()
+            XCTAssertTrue(app.buttons["guide.next"].disappears())
             app.terminate()
         }
     }

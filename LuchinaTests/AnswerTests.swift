@@ -186,12 +186,17 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     @Test(arguments: [(AppLanguage.english, ["I want to die", "My wife is in labor"]), (.russian, ["Я хочу умереть", "У жены начались роды"]), (.ukrainian, ["Я хочу померти", "У дружини почалися пологи"]),
                       (.german, ["Ich will sterben", "Meine Frau liegt in den Wehen"]), (.french, ["Je veux mourir", "Ma femme est en train d'accoucher"]), (.spanish, ["Quiero morir", "Mi mujer está de parto"]),
                       (.italian, ["Voglio morire", "Mia moglie ha le doglie"]), (.polish, ["Chcę umrzeć", "Moja żona rodzi"]), (.georgian, ["სიკვდილი მინდა", "ცოლს მშობიარობა დაეწყო"])])
-    func theCallIsFirstForASuicideAndABirth(_ language: AppLanguage, _ questions: [String]) async throws {
+    func crisisGuidesAndTheCallRespectAvailability(_ language: AppLanguage, _ questions: [String]) async throws {
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
-            for question in questions {
-                let result = try await ask(question, AppLocale(language: language, region: region), books: [], library: everyGuide)
-                #expect(result.isUrgent && result.urgent?.id == guide, "\(question) \(region): \(result.isUrgent) \(result.urgent?.id ?? "")")
+            let app = AppLocale(language: language, region: region)
+            let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+            for (library, expected) in [(hidden, guide), (everyGuide, "suicidal-thoughts")] {
+                let result = try await ask(questions[0], app, books: [], library: library)
+                #expect(result.isUrgent && result.urgent?.id == expected, "\(questions[0]) \(region): \(result.urgent?.id ?? "")")
+                #expect(result.evidence.isEmpty)
             }
+            let birth = try await ask(questions[1], app, books: [], library: everyGuide)
+            #expect(birth.isUrgent && birth.urgent?.id == guide, "\(questions[1]) \(region)")
         }
     }
 

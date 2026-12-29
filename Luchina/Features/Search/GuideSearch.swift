@@ -63,7 +63,7 @@ struct GuideSearch: Sendable {
         let calls = SearchTerms.urgent.filter { !shown.contains($0.id) }.map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0.id, languages, \.names), terms: terms($0), text: "", urgent: true, general: false)
         }
-        // A birth or a suicide has no guide. Without an entry of its own, a guide with a similar word would be first.
+        // Childbirth has no guide. Without an entry of its own, a guide with a similar word would be first.
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }

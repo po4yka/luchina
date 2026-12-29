@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "id": "suicidal-thoughts",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "heart.text.square",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "self": {
+      "title": "Help for suicidal thoughts",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/",
+      "region": "GB",
+      "published": "2024-04-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Suicide",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/suicide",
+      "region": "001",
+      "published": "2026-08-31",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I am thinking about suicide",
+    "ru": "У меня мысли о самоубийстве"
+  },
+  "scope": {
+    "en": "If you want to die or feel you cannot go on.",
+    "ru": "Если вы хотите умереть или чувствуете, что больше не можете жить."
+  },
+  "terms": {
+    "en": "suicide suicidal thoughts end my life want to die cannot go on kill myself",
+    "ru": "суицид самоубийство хочу умереть не хочу жить покончить с собой убью себя"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you may hurt yourself now, have taken an overdose or seriously hurt yourself, call the emergency service now. You can ask someone to call for you.",
+        "ru": "Если вы можете сейчас навредить себе, приняли слишком большую дозу или серьёзно ранили себя, сразу звоните в экстренную службу. Можно попросить другого человека позвонить за вас."
+      },
+      "support": [
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "self",
+          "passage": "Is your life in danger?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Another emergency option is to ask someone to take you to an emergency department now. Do not drive yourself.",
+        "ru": "В такой ситуации можно также попросить кого-нибудь сразу отвезти вас в приёмное отделение больницы. Не садитесь за руль."
+      },
+      "support": [
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "self",
+          "passage": "Is your life in danger?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go somewhere safe where you can be with other people. Tell someone you trust, “I am thinking about suicide. Please stay with me.”",
+        "ru": "Перейдите в безопасное место, где есть люди. Скажите тому, кому доверяете: «Я думаю о самоубийстве. Побудь со мной»."
+      },
+      "support": [
+        {
+          "source": "self",
+          "passage": "Talk to someone you trust and Tips for coping right now"
+        },
+        {
+          "source": "who",
+          "passage": "Do you feel like life is not worth living? What you can do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Even if you are safe right now, ask for an urgent appointment with a doctor. If you have a crisis team, contact them.",
+        "ru": "Даже если вы сейчас в безопасности, попросите врача срочно вас принять. Если вам помогает кризисная служба, свяжитесь с ней."
+      },
+      "support": [
+        {
+          "source": "self",
+          "passage": "Who else you can contact"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Focus on getting through today. Avoid alcohol and drugs. These thoughts are not a sign of weakness. Help is available.",
+        "ru": "Сосредоточьтесь на том, как пережить сегодняшний день. Избегайте алкоголя и наркотиков. Такие мысли не означают, что вы слабы. Помощь есть."
+      },
+      "support": [
+        {
+          "source": "self",
+          "passage": "Tips for coping right now"
+        },
+        {
+          "source": "who",
+          "passage": "Do you feel like life is not worth living? What you need to know"
+        }
+      ]
+    }
+  ]
+}

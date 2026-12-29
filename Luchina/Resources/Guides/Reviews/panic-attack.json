@@ -1,0 +1,27 @@
+{
+  "content": "ca046e5946786325",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ab03a49cd1115cec",
+      "findings": [
+        {
+          "text": "Step 1, both languages omit pain spreading to either arm, the neck, jaw, stomach or back and chest pain accompanied by sweating, nausea, light-headedness or breathlessness, which NHS chest identifies as independent emergency indications even without persistent pain.",
+          "resolution": "Added a separate emergency step for spreading pain and the associated symptoms in NHS Chest pain."
+        },
+        {
+          "text": "Step 1, both languages omit lips or skin turning very pale, blue or grey, an emergency sign in NHS breath that could be missed before proceeding to panic self-care.",
+          "resolution": "Step 1 includes the colour changes in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 2, both languages require immediate medical help for every first or different episode regardless of symptoms, whereas NHS panic recommends medical assessment and NHS chest and breath distinguish emergency, urgent and routine indications.",
+          "resolution": "The step on unfamiliar symptoms now says to seek medical advice. The preceding steps specify when to call immediately."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

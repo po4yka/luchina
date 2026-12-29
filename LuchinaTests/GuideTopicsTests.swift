@@ -33,6 +33,21 @@ import UIKit
         }
     }
 
+    @Test func crisisGuidesProtectPrivacyAndKeepTheExistingViolenceNotice() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))
+        let guides = index[.psychology]
+        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk"]
+        for id in crisis {
+            #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
+        }
+        #expect(guides.contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
+        #expect(index[.child].contains { $0.id == "frightened-child" })
+        #expect(index[.recovery].contains { $0.id == "bereavement" })
+        #expect(index[.extended].contains { $0.id == "caregiver-exhaustion" })
+        for guide in guides { #expect(UIImage(systemName: guide.icon) != nil, "\(guide.id)") }
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func onlyVisibleGuidesContributeToCollections(_ language: AppLanguage) {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)

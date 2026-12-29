@@ -1,0 +1,27 @@
+{
+  "content": "c337746fc73ecb07",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3fa7d15e2d5a1785",
+      "findings": [
+        {
+          "text": "Steps 1–2, both languages omit the explicit instruction to reassess responsiveness and breathing upon returning from calling for help when alone without a connection, which RCUK BLS Alerting the ambulance service uses to determine whether to start CPR immediately.",
+          "resolution": "Added the check on return in the no-signal branch from RCUK Alerting the ambulance service."
+        },
+        {
+          "text": "Steps 4–5, both languages leave a person who responds weakly but is neither fully alert nor suddenly confused without a clear action, whereas RCUK First Aid Recovery position covers decreased responsiveness with no indication for CPR and no trauma.",
+          "resolution": "The side position now covers reduced response with clearly normal breathing and no suspected injury, as in RCUK Recovery position."
+        },
+        {
+          "text": "Step 5, both languages place the emergency instruction for sudden confusion behind three screens for unresponsive people, delaying an independent immediate-call indication from NHS breath for someone who still responds.",
+          "resolution": "Moved sudden confusion to the first call decision, as required by NHS Shortness of breath."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

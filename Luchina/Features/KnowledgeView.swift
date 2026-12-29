@@ -29,6 +29,10 @@ struct Guide: Identifiable {
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
+    // Crisis guides also use Quick close and the speech prompt.
+    var showsViolenceNotice: Bool {
+        discreet && !["suicidal-thoughts", "suicide-concern", "self-harm-risk"].contains(id)
+    }
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -424,7 +428,7 @@ struct GuideView: View {
                         Text(app.text("Not reviewed by a medical professional.", table: "Guides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.disclaimer")
                     }
-                    if guide.discreet {
+                    if guide.showsViolenceNotice {
                         Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.supportDisclaimer")
                     }
