@@ -122,6 +122,8 @@ import UIKit
         #expect(guide.spokenStep(2).hasPrefix(guide.steps[2].text))
         let scope = try #require(guide.scope)
         #expect(guide.spokenStep(2).contains(scope))
+        let passages = AnswerFinder.steps([guide], AppLocale(language: .russian, region: "GE"))
+        #expect(String(passages[2].spoken.characters).contains(scope))
         #expect(guide.destinations(at: 0, in: all).map(\.id) == ["silent-help"])
         #expect(guide.destinations(at: 0, in: [guide]).isEmpty)
     }
@@ -130,7 +132,10 @@ import UIKit
         for (language, query, id) in [(AppLanguage.english, "A man is attacking me!", "under-attack"),
                                       (.russian, "Меня тащат к машине!", "abduction-attempt")] {
             let app = AppLocale(language: language, region: "GE")
-            #expect(GuideSearch(app, library: library).find(query).first?.id == id)
+            let search = GuideSearch(app, library: library)
+            #expect(search.find(query).first?.id == id)
+            #expect(search.isNearDanger(query))
+            #expect(search.urgent(query, certain: []).map(\.id) == id)
             let hidden = GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals)
             #expect(GuideSearch(app, library: hidden).find(query).first?.id == SearchTerms.call)
             #expect(GuideSearch(AppLocale(language: language, region: "001"), library: hidden).find(query).isEmpty)

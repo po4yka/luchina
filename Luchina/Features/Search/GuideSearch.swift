@@ -43,21 +43,39 @@ struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let phrases: PhraseIndex?
+
     // Full questions can have no lexical match. Never treat a merely similar phrase as an exact request.
     private static func normalized(_ text: String) -> String {
         text.lowercased().split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
-    private static let exact: [String: [String: String]] = GuidePhrases.bundled.mapValues { entries in
-        var result: [String: String] = [:]
-        for (id, phrases) in entries {
-            for phrase in phrases {
-                result[normalized(phrase.text)] = id.hasPrefix("call.") ? SearchTerms.call : id
-            }
-        }
-        return result
+    private struct Exact {
+        let id: String
+        let urgent: Bool
+        let danger: Bool
     }
+
+    private static let exact: [String: [String: Exact]] = {
+        let safety = Set(SafetySection.allCases.flatMap(\.ids))
+        let urgent = Set(SearchTerms.urgent.map(\.id))
+        return GuidePhrases.bundled.mapValues { entries in
+            var result: [String: Exact] = [:]
+            for (id, phrases) in entries where safety.contains(id) {
+                for phrase in phrases {
+                    result[normalized(phrase.text)] = Exact(id: id, urgent: urgent.contains(id), danger: phrase.danger)
+                }
+            }
+            return result
+        }
+    }()
+
     private let phraseLanguages: [String]
+
+    private func exactMatch(_ text: String) -> Exact? {
+        let key = Self.normalized(text)
+        return phraseLanguages.lazy.compactMap { Self.exact[$0]?[key] }.first
+    }
+
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
@@ -123,10 +141,16 @@ struct GuideSearch: Sendable {
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
-    func isNearDanger(_ text: String) -> Bool { phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false }
+    func isNearDanger(_ text: String) -> Bool {
+        if let match = exactMatch(text), match.urgent || match.danger { return true }
+        return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
+    }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
+        if let match = exactMatch(text), match.urgent {
+            return guides[match.id].flatMap { $0.urgency == .immediate ? $0 : nil } ?? guides[SearchTerms.call]
+        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate ? $0 : nil } }
@@ -137,10 +161,9 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
-        let key = Self.normalized(text)
-        if let id = phraseLanguages.lazy.compactMap({ Self.exact[$0]?[key] }).first {
-            if hidden.contains(id) || id == SearchTerms.call { return guides[SearchTerms.call].map { [$0] } ?? [] }
-            if let guide = guides[id] { return [guide] }
+        if let match = exactMatch(text) {
+            if hidden.contains(match.id) || match.danger { return guides[SearchTerms.call].map { [$0] } ?? [] }
+            if let guide = guides[match.id] { return [guide] }
         }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.

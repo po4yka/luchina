@@ -27,23 +27,32 @@
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
     },
-    "public": {
-      "title": "Personal safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/personal-safety/",
-      "region": "CA",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
     "security": {
       "title": "Personal security",
       "publisher": "ProtectUK",
       "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
       "region": "GB",
+      "published": "2022-03-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "spf": {
+      "title": "Outrage of Modesty",
+      "publisher": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/advisories/sexual-crimes/outrage-of-modesty",
+      "region": "SG",
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "lift": {
+      "title": "Stuck in an Elevator? 3 Things You Must Know",
+      "publisher": "Technical Safety BC",
+      "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
+      "region": "CA",
+      "published": "2019-08-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "steps": [
@@ -55,11 +64,15 @@
       "support": [
         {
           "source": "security",
-          "passage": "Travel and vehicle security"
+          "passage": "Personal security when travelling"
         },
         {
           "source": "met",
           "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "spf",
+          "passage": "Crime prevention tips for lifts and personal alarms"
         }
       ],
       "links": [
@@ -73,12 +86,16 @@
       },
       "support": [
         {
-          "source": "public",
-          "passage": "Personal safety in public places"
-        },
-        {
           "source": "met",
           "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "spf",
+          "passage": "Crime prevention tips for lifts and personal alarms"
+        },
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
         }
       ],
       "links": [
@@ -97,7 +114,7 @@
         },
         {
           "source": "security",
-          "passage": "Travel and vehicle security"
+          "passage": "Personal security when travelling"
         }
       ],
       "links": [
