@@ -19,7 +19,7 @@ import Testing
         }
     }
 
-    @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInBothLanguages() throws {
+    @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInBothLanguages() async throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let available = Set(VisualScene.studies(in: library))
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
@@ -35,10 +35,10 @@ import Testing
                 let label = try #require(scene.reviewSource(in: library, language: language))
                 #expect(!label.contains("{"))
             }
-            let renderer = try SceneRenderer(scene)
+            let renderer = try await SceneRenderer(scene)
             for t: Float in [0, 0.5, 1, 0.25] {
-                renderer.render(at: t, view: .overview(scene), aspect: 1, dark: t == 1, highlight: t == 0.5,
-                                alternate: false, showsJoints: false)
+                renderer.render(at: t, view: .overview(scene), aspect: 1, dark: t == 1, contrast: t == 0.25,
+                                highlight: t == 0.5, alternate: false, showsJoints: false)
             }
         }
     }
