@@ -1,0 +1,90 @@
+{
+  "content": "c6bb9e9515514e9d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ef844e2608440098",
+      "findings": [
+        {
+          "text": "Step 1: The return restriction covers only burning buildings. Require clearance from local authorities before returning to a disaster area to search.",
+          "resolution": "Step 1 requires official clearance to return to a disaster area and prohibits fire re-entry."
+        },
+        {
+          "text": "Step 3: Checking the registry phone number does not report the loss. Contact the microchip company and register the pet as missing.",
+          "resolution": "Step 3 reports the loss to the chip registry and limits restraint to a safe encounter. Trained help is needed for an aggressive or frightened animal."
+        },
+        {
+          "text": "Step 3: Unconditional restraint on reunion can expose the owner to bites. Avoid physically restraining a fearful or aggressive animal and seek animal-control assistance.",
+          "resolution": "Step 3 reports the loss to the chip registry and limits restraint to a safe encounter. Trained help is needed for an aggressive or frightened animal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1d9812c4afb9fe2b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1d9812c4afb9fe2b",
+      "findings": [
+        {
+          "text": "Step 3: \"Use a carrier or leash only if safe\" can read as if restraining the pet is optional or unsafe. In EN and RU, say to secure the pet with a carrier or leash, and to get trained help if approaching or handling it is unsafe.",
+          "resolution": "Step 3 separates safe restraint from a situation that needs trained help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "992544124fdaf2bb",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: “Secure the pet with a carrier or leash” follows reporting the loss with no condition that the pet has been found. The CDC leash or carrier advice applies when you have the animal with you. Begin that part with “When you find the pet” / “Когда найдёте питомца”, keeping the warning to stay back if handling is unsafe.",
+          "resolution": "Step 3 separates reporting a loss from what to do after finding the animal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "992544124fdaf2bb",
+      "findings": [
+        {
+          "text": "Step 3 (both languages): The instruction to restrain the pet precedes the safety warning and does not explicitly exclude fearful or aggressive animals. NYC Health, ‘Lost and Found Pets’, says not to handle or physically restrain a fearful or aggressive dog or cat. State this restriction before instructing users to secure the pet.",
+          "resolution": "Step 3 puts the warning about fearful and aggressive animals before the handling instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c6bb9e9515514e9d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c6bb9e9515514e9d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -6,6 +6,16 @@ import UIKit
 @Suite struct GuideTopicsTests {
     private static let appGuideFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
+    @Test func familyCoverage() {
+        let groups = GuideTopics.membership.filter { $0.value.contains(.family) }
+        #expect(groups.count == 45)
+        #expect(groups.values.filter { $0.contains(.pet) }.count == 12)
+        #expect(groups["sudden-confusion"]?.contains(.older) == true)
+        #expect(groups["infant-feeding"]?.contains(.noPower) == true)
+        #expect(groups["child-support"]?.contains(.disability) == true)
+        #expect(GuideTopics.membership["older-fall"]?.contains(.injuries) == true)
+    }
+
     @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         for language in AppLanguage.guideLanguages {
@@ -164,6 +174,8 @@ import UIKit
         let limited = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: withdrawn)
         #expect(Set(limited.guides.map(\.id)) == Set(library.guides.map(\.id)).subtracting([corrected.id]))
         #expect(GuideSearch(app, library: limited).find(query).first?.id == SearchTerms.call)
+        let locked = GuideLibrary(files: Self.appGuideFiles, withdrawals: list)
+        #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
     }
 
     @Test func withdrawalRemovesTheLastItemAndUnknownPackagesRemainDiscoverable() {

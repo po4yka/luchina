@@ -390,7 +390,7 @@ import UIKit
             ("toilet-without-water", [(.linedBucket, 4), (.linerChange, 7), (.wipeAndGel, 8)]),
             ("sewage-spill", [(.cleanBoundary, 12), (.workClothes, 13)]),
             ("tap-water-notice", [(.spongeWash, 5), (.tapDecision, 6)]),
-            ("infant-feeding", [(.feedingPause, 1), (.wristDrops, 9)]),
+            ("infant-feeding", [(.feedingPause, 4), (.wristDrops, 16)]),
             ("hygiene-without-water", [(.gelCoverage, 4), (.waterproofPatch, 10)]),
         ]
         for (guide, steps) in restored {

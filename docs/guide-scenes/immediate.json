@@ -97,6 +97,17 @@
       ["communication", "The family contact plan stays accessible in shelter. Leaving requires an official instruction. Trips to school and return trips for family or pets require safety clearance.", "Switch between a family message, an order to leave and an all-clear. A message by itself never opens a route outside."]
     ]
   },
+  "child-danger": {
+    "version": 1,
+    "content": "674446c0eb8bed7d",
+    "steps": [
+      ["decision", "Breathing, responsiveness and seizures", "Text first. Find the emergency action before the list of other signs."],
+      ["decision", "Airway swelling and skin changes", "Text first. Check that a single sign can require a call."],
+      ["decision", "Crying and signs of serious illness", "Text first. Find help without waiting for another symptom."],
+      ["decision", "Age and temperature", "Text first. Check both sides of each age boundary."],
+      ["decision", "Other signs that need urgent assessment", "Text first. Check the route for worsening skin inflammation."]
+    ]
+  },
   "choking": {
     "version": 1,
     "content": "f278f2ade1b0f2f5",
@@ -189,6 +200,15 @@
       ["decision", "Signs of life without normal breathing have a separate branch. A lone helper without a connection returns to reassess.", "Compare the branches with and without signs of life. Check the return after seeking help."]
     ]
   },
+  "dementia-missing": {
+    "version": 1,
+    "content": "ccce78444c92a5de",
+    "steps": [
+      ["decision", "Immediate danger and the search period", "Text first. Find the call that must not wait for the search period."],
+      ["communication", "A recent photograph is paired with the last location.", "Find clothing and time details without exposing real identity data."],
+      ["terrain", "A safe route branches near the last known location.", "Check the closest risks without entering a hazard."]
+    ]
+  },
   "earthquake": {
     "version": 1,
     "content": "7fb6c7ab435773db",
@@ -218,6 +238,27 @@
       ["decision", "After a fall, ask the person not to move their head and neck.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["supplies", "Call first. Show cooling only when safe, responsive and breathing normally. The guide interval ends with a loose nonstick cover.", "Open the burn shortcut. Check the call, clearance and CPR path before the cooling timer. Protect the spine after a fall."],
       ["communication", "Each figure exposed to the shock retains a route to a doctor, with or without visible injury.", "Hide external injury cues and verify that every affected figure still has a care path."]
+    ]
+  },
+  "fall-alone": {
+    "version": 1,
+    "content": "d0607250c4064bc9",
+    "steps": [
+      ["decision", "Immediate risks after a fall", "Text first. Find the emergency action before any attempt to stand."],
+      ["decision", "Severe bleeding while alone", "Text first. Check the restrictions before applying pressure."],
+      ["decision", "Possible injury while waiting", "Text first. Find the conditions that rule out movement."],
+      ["decision", "Advice after the fall", "Text first. Find the check for illness or injury even if the person can stand."]
+    ]
+  },
+  "febrile-seizure": {
+    "version": 1,
+    "content": "2b104f481f90b205",
+    "steps": [
+      ["decision", "First seizure or breathing problem", "Text first. Find immediate help without waiting for the duration limit."],
+      ["home", "Hard objects move away and a soft layer protects the head.", "Check that the helper does not restrain the child or put anything in the mouth."],
+      ["decision", "Breathing when the seizure ends", "Text first. Find the route for absent or abnormal breathing."],
+      ["decision", "Normal breathing after a seizure", "Text first. Check the airway before the recovery position."],
+      ["decision", "Unusual sleepiness", "Text first. Check the earlier reasons to call before waiting."]
     ]
   },
   "flood-at-home": {
@@ -322,6 +363,15 @@
       ["decision", "The response and breathing branches lead to different cards. Smoke exposure retains the medical help message.", "Compare the two branches and check the message in both."]
     ]
   },
+  "hot-car": {
+    "version": 1,
+    "content": "b52098e74d1dcf3a",
+    "steps": [
+      ["decision", "Emergency call for a child in a car", "Text first. Give the location and condition immediately. Do not wait for the driver."],
+      ["decision", "The car is locked", "Text first. Find how to get help with entry and report changes. Do not demonstrate a forced entry."],
+      ["decision", "Response and breathing after rescue", "Text first. Check the different actions for normal breathing and no normal breathing before showing any position or cooling method."]
+    ]
+  },
   "hypothermia": {
     "version": 1,
     "content": "d4b78cfeea710722",
@@ -337,6 +387,17 @@
       ["pair", "The helper stays close and talks to the person without implying a response.", "Advance the conversation and check that the helper stays beside the figure between prompts."]
     ]
   },
+  "lost-child": {
+    "version": 1,
+    "content": "72b17625aecc25dd",
+    "steps": [
+      ["terrain", "A child stops near a visible landmark away from danger.", "Check the location a child can describe to a dispatcher."],
+      ["communication", "A child calls to a nearby helper from the safe spot.", "The helper can hear the child without a search through the crowd."],
+      ["communication", "The child shows a request for help with a call.", "Check that the child stays in place and no real phone number appears."],
+      ["communication", "A shop sign helps a child describe the location to family.", "Match the spoken landmark to the sign without sharing a live location."],
+      ["decision", "A car follows the child or someone grabs the child", "Text first. Find the escape and help instructions immediately. Do not ask the child to watch a demonstration."]
+    ]
+  },
   "low-blood-sugar": {
     "version": 1,
     "content": "4bd539e67d3ce4da",
@@ -347,6 +408,67 @@
       ["supplies", "Only an awake person who can swallow sees juice, sugary drinks, sweets or glucose tablets. A sweetener alone stays excluded.", "Compare drink ingredients with and without sugar, then switch off safe swallowing and inspect all options."],
       ["decision", "At the repeat check, no improvement brings back the sugar option if swallowing remains safe. Persistent symptoms reveal the emergency phone.", "Trace the repeat check through continuing symptoms and locate where the emergency option appears."],
       ["supplies", "The improvement branch moves biscuits, a sandwich or the next meal into view.", "Compare the initial sugar choices with the foods that appear only after reported improvement."]
+    ]
+  },
+  "missing-vulnerable-adult": {
+    "version": 1,
+    "content": "0ac58ec43b7448fb",
+    "steps": [
+      ["decision", "Immediate danger or an unsafe search", "Text first. Find the call without requiring a search of the property."],
+      ["decision", "Health risks and identity", "Text first. Check what police need about behaviour and access to medicines. Do not show personal records."],
+      ["supplies", "A recent photo and a prepared information sheet are ready for police.", "Use a blank example and identify the last witness."],
+      ["communication", "A person describes familiar places to police.", "Separate planned destinations from places visited in the past."],
+      ["decision", "Search after reporting", "Text first. Check limits on entry, darkness and recording places already checked."],
+      ["decision", "The missing person is found", "Text first. Find urgent help first and the private update for police. Keep the location out of public appeals."]
+    ]
+  },
+  "newborn-ill": {
+    "version": 1,
+    "content": "814625c84636f633",
+    "steps": [
+      ["decision", "An infant who seems ill", "Text first. Find the immediate action without waiting for a temperature reading."],
+      ["decision", "Fever or a low temperature", "Text first. Check both temperature limits."],
+      ["decision", "Colour or breathing changes", "Text first. Check that the absence of one sign does not exclude danger."],
+      ["decision", "Abnormal vomit and feeding", "Text first. Identify the emergency signs without a colour chart."]
+    ]
+  },
+  "pet-breathing": {
+    "version": 1,
+    "content": "ff5a5e66630a2e3e",
+    "steps": [
+      ["decision", "Airway, breathing and heartbeat", "Text first. Distinguish choking, rescue breaths and the start of compressions. Do not delay veterinary help."],
+      ["decision", "Airway obstruction", "Text first. Check the warning against a blind sweep and the need for a vet after relief."],
+      ["decision", "Compression position by chest shape", "Text first. Check the species, size, position and hand placement together."],
+      ["decision", "Cycles of compressions and breaths", "Text first. Find the rate, depth, recoil and return to compressions."],
+      ["decision", "Rescue breathing with a heartbeat", "Text first. Distinguish the breathing rate from the rate of compressions."],
+      ["equipment", "A supported animal travels without pressure on its chest.", "Inspect the head position and free space for breathing."]
+    ]
+  },
+  "pet-heat": {
+    "version": 1,
+    "content": "245fb89685035096",
+    "steps": [
+      ["decision", "Suspected heatstroke", "Text first. Identify cooling and veterinary care without a delay."],
+      ["equipment", "Wet towels reach the locations named in the guide.", "Inspect the cooling sites without covering the airway."],
+      ["decision", "Unsafe cooling methods", "Text first. Check that the animal never enters a cold bath."]
+    ]
+  },
+  "pet-injury": {
+    "version": 1,
+    "content": "7ec5ac344aec9100",
+    "steps": [
+      ["decision", "Severe bleeding and possible internal injury", "Text first. Find immediate veterinary care even without an external wound."],
+      ["decision", "Direct pressure on an external wound", "Text first. Check for an embedded object before pressure."],
+      ["equipment", "A carrier and a firm support stand beside the vehicle.", "Compare support for a small and a large animal."]
+    ]
+  },
+  "pet-poisoning": {
+    "version": 1,
+    "content": "6ee6be1ebff645b8",
+    "steps": [
+      ["decision", "Exposure to a harmful product", "Text first. Find label instructions and veterinary help before moving the product."],
+      ["decision", "Vomiting and medicines", "Text first. Check that the reader must not start treatment independently."],
+      ["supplies", "A safe package stays separate from the animal.", "Identify product details for the vet without contact with the contents."]
     ]
   },
   "poisoning": {
@@ -434,15 +556,23 @@
   },
   "sudden-confusion": {
     "version": 1,
-    "content": "b9a96b8ce4b92bd6",
+    "content": "7881d761f104ec58",
     "steps": [
-      ["communication", "Name, age and date prompts appear in order. Sudden uncertainty or no answer reveals emergency and hospital options with driving blocked.", "Replay the questions and locate the transition from sudden uncertainty to care without self-driving."],
-      ["home", "Other sick occupants trigger an immediate exit for everyone. A separate optional appliance shutoff appears with return blocked pending advice.", "Reveal another affected occupant and check that the exit path never loops back to the appliance."],
-      ["body", "Separate facial droop, arm weakness and speech changes each open the stroke guide.", "Show each facial, arm or speech change alone and verify that each opens the stroke guide."],
-      ["decision", "The step links a known history of diabetes to the low blood sugar guide without inferring a cause from appearance.", "Text first. A model cannot establish a diabetes history. Check that the stated history leads to the low blood sugar guide."],
-      ["pair", "A nearby helper gives brief identity and location cues. Loss of response brings the recovery or CPR branch into focus according to breathing.", "Interrupt the brief conversation and compare both breathing paths after loss of response."],
-      ["communication", "Safe movement remains possible as a medication list passes to the medical team.", "Trace the medicine list to the medical team and verify that the person can still move in a safe area."],
-      ["decision", "The call stays first in the sequence. Possible causes stay separate and no diagnosis appears.", "Try selecting a possible cause before the call. The emergency option must stay first."]
+      ["decision", "Possible carbon monoxide", "Text first. Place the call outdoors when exposure is possible."],
+      ["decision", "Reduced response", "Text first. Distinguish trauma and abnormal breathing before side positioning."],
+      ["body", "Stroke check", "Observe a single drooping mouth corner without waiting for other signs."],
+      ["decision", "Time of onset", "Text first. Check resolved signs and the cooling instruction."],
+      ["decision", "Low blood sugar", "Text first. Keep the emergency call before the diabetes reference."],
+      ["pair", "Introduction", "Observe a brief introduction and a long pause without repeated questions."]
+    ]
+  },
+  "swallowed-battery-magnet": {
+    "version": 1,
+    "content": "4aeaa9a1c91816f6",
+    "steps": [
+      ["decision", "A suspected swallowed battery or magnet", "Text first. Find immediate hospital care even without symptoms."],
+      ["decision", "A possible button battery", "Text first. Identify what the hospital must learn immediately."],
+      ["decision", "Magnets and metal objects", "Text first. Check why the number of swallowed objects cannot establish safety."]
     ]
   },
   "trapped-by-fire": {
@@ -611,19 +741,17 @@
   },
   "missing-child": {
     "version": 2,
-    "content": "5d37c74c4373b506",
+    "content": "26423462ea095ce6",
     "steps": [
-      ["communication", "The police call remains available from the start of the search.", "Follow the phone while the lens moves. No completed search is necessary."],
-      ["terrain", "After the call starts, a marker passes a pool, a vehicle and a large appliance. In a shop, alert staff and call at once.", "Check both branches. The pool is an example of a hazard. The order depends on the risks to this child."],
-      ["communication", "An empty police report groups identity, date of birth, measurements, hair, eyes, clothing and distinguishing marks. Two timeline pins distinguish last seen from first noticed missing.", "Move one pin. The other time and last known place remain distinct. No fields accept real information."],
-      ["decision", "Urgent flags separate medicine and medical needs, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
-      ["home", "After the police call, a cutaway reveals the space under the bed and inside a cupboard. A wider review includes laundry, appliances, vehicles and trunks. Belongings stay in place.", "Rotate past the bed frame. Confirm the sight line under it and the unchanged position of possessions. No empty cutaway resolves the search."],
-      ["home", "During police review a threshold limits visitors. Waste, clothes, bedding, toothbrush and electronics remain in their original positions.", "Toggle the inspection layer. No cleanup or device search starts, and the screen never exposes data from the child’s devices."],
-      ["communication", "After police contact, a fictional search board distinguishes people asked from places checked. A dark or unfamiliar area reveals a companion or an itinerary notice.", "Hide the companion. Check the alternative notice and keep the inquiry log distinct from a record of the child’s location."],
-      ["supplies", "A police folder groups a recent photo placeholder, friends, frequent places and belongings. Vehicle identifiers appear only for a missing vehicle.", "Remove the vehicle. Make, colour and registration disappear. The current photo slot stays empty of real images."],
-      ["decision", "Keep devices intact for police.", "Text first. Check missing items and items left behind separately."],
-      ["communication", "A private checklist separates known facts, work already done, family risks, previous absences and missing items. An explicit none state differs from an unchecked field.", "Text first. Show no family incident or saved report. A negative answer about missing items must not mean that other concerns are absent."],
-      ["decision", "Contact a missing child line where available.", "Text first. Police contact must come first."]
+      ["communication", "In a shop, alert security or the manager at once. Call the police immediately in every setting. A second adult searches during the call. Check pools and hot tubs first. For a child with autism, check all nearby water first.", "Pause before the search starts and remove the helper. Neither action can delay the police call. The model cannot dial."],
+      ["terrain", "A marker passes a pool, a vehicle with a trunk and a large appliance. The car and trunk need an immediate check. In a shop, verify that security knows and someone has called the police. The child’s phone is a separate contact.", "Switch to the shop. The call and staff alert start together. Neither a search nor a staff response is required to call the police. No child appears in a hazard."],
+      ["communication", "An empty police report groups full name, birth date, height, weight, hair colour and length, eye colour, clothing and distinctive features. Two pins mark the last sighting and discovery of the absence.", "Move the discovery pin. The other time and the last known place stay fixed. No fields accept real information."],
+      ["decision", "Urgent flags identify medicine needs, whether the child has the medicine with them, illness, disability or autism, attraction to water or woods, suspected abduction and possible travel abroad.", "Select any one flag. Its prompt appears immediately without requiring every condition or implying a diagnosis."],
+      ["home", "After the police call, a cutaway of the home shows a bed, the space under it, a cupboard and laundry. The search for a trapped child includes the child’s room. After checking for the child, leave everything there untouched.", "Rotate past the bed frame. Verify that preserving the room does not prevent checking for a trapped child. No empty cutaway resolves the search."],
+      ["home", "During the police search, visitors stop at the boundary of the home and yard. Clothing, bedding, toothbrush, hairbrush, waste and devices stay in place for the police.", "Toggle the inspection layer. No cleanup or device search starts. The screens reveal no data from the child’s devices."],
+      ["communication", "A fictional log separates people asked from places checked. Helpers join the search while the caller stays available to police and close to home. A dark or unfamiliar area shows a companion or a route notice.", "Hide the companion. Check the alternative notice and distinguish search records from the child’s actual location."],
+      ["supplies", "An empty police folder has space for a clear current photo, friends, frequent places and likely belongings. Vehicle details appear only for a missing vehicle.", "Remove the vehicle. Make, model, colour and registration disappear. The photo slot contains no real images."],
+      ["communication", "The report to police separates facts, search actions, problems at home or school or with friends, custody disputes, previous absences and missing items. A clear negative answer differs from an unchecked field.", "Text first. Show no private incident or saved report. The absence of missing belongings does not exclude other concerns."]
     ]
   },
   "person-in-water": {

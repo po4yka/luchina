@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "accessible-alerts",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "access": {
+      "title": "Special Needs Preparedness",
+      "publisher": "Amador County",
+      "url": "https://www.amadorcounty.gov/departments/office-of-emergency-services/are-you-ready-preparedness-information/people-with-special-needs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ada": {
+      "title": "Emergency Planning",
+      "publisher": "US Department of Justice",
+      "url": "https://www.ada.gov/topics/emergency-planning/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Accessible warnings and assistance",
+    "ru": "Помощь при нарушении слуха или зрения"
+  },
+  "scope": {
+    "en": "Plan with the person who will use the alerts.",
+    "ru": "Составьте план вместе с получателем предупреждений."
+  },
+  "terms": {
+    "en": "deaf hearing blind sight disability warnings accessible alerts",
+    "ru": "глухой незрячий слабослышащий слух зрение предупреждения оповещение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask how the person wants to receive warnings and directions and explain their needs. Arrange a helper and a backup if calls or screens are inaccessible. Agree who will stand in if the helper is absent.",
+        "ru": "Спросите, как человеку удобнее получать предупреждения и указания о маршруте и сообщать о потребностях. Если звонок или экран недоступны, договоритесь с помощником о запасном способе связи. Назначьте того, кто подменит помощника при его отсутствии."
+      },
+      "support": [
+        {
+          "source": "ada",
+          "passage": "Effective communication"
+        },
+        {
+          "source": "access",
+          "passage": "Communication devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For hearing loss test text or flashing alerts. Pack a way to write messages and spare batteries for communication aids.",
+        "ru": "При нарушении слуха проверьте текстовые или световые сигналы. Возьмите средства для письменного общения и запасные батарейки для средств связи."
+      },
+      "support": [
+        {
+          "source": "access",
+          "passage": "Hearing loss"
+        },
+        {
+          "source": "ada",
+          "passage": "Accessible communication"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For vision loss arrange audible warnings and spoken directions. Prepare a recorded supply list or a Braille device if useful. Ask before helping and explain route changes.",
+        "ru": "При нарушении зрения подготовьте звуковые оповещения и устные инструкции. При необходимости запишите список запасов голосом или возьмите устройство со шрифтом Брайля. Предлагайте помощь с согласия человека и объясняйте изменения маршрута."
+      },
+      "support": [
+        {
+          "source": "access",
+          "passage": "Blindness and low vision"
+        },
+        {
+          "source": "ada",
+          "passage": "Accessible communication"
+        }
+      ]
+    }
+  ]
+}

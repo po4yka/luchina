@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "pet-return",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "vetfda": {
+      "title": "Who Do You Call if You Have a Pet Emergency?",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/who-do-you-call-if-you-have-pet-emergency",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Return home with a pet",
+    "ru": "Возвращение домой с питомцем"
+  },
+  "scope": {
+    "en": "After a disaster, when authorities permit return.",
+    "ru": "После бедствия, когда власти разрешили вернуться."
+  },
+  "terms": {
+    "en": "return pet home after flood smells damage debris",
+    "ru": "после наводнения возвращение домой питомец мусор запахи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep your pet on a leash or in a carrier. Familiar smells and landmarks may be gone. The animal may become disoriented and run away.",
+        "ru": "Держите питомца на поводке или в переноске. Привычные запахи и ориентиры могли исчезнуть. Животное может потерять ориентацию и убежать."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "After an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check first for downed power lines, debris, wildlife and snakes. Keep pets away from other animals, damaged areas, floodwater and contaminated food. Keep people and animals well away from fallen lines. Do not touch them. Report them to the power company.",
+        "ru": "Сначала проверьте, нет ли упавших проводов, обломков, диких животных и змей. Держите питомцев подальше от других животных, повреждённых мест, паводковой воды и загрязнённой еды. Не подпускайте людей и животных к упавшим проводам. Не трогайте их. Сообщите в электросетевую службу."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "After an emergency and disease prevention"
+        },
+        {
+          "source": "electric",
+          "passage": "Avoid and report fallen power lines"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Immediately wash bites and scratches with soap and water. Report any bite to medical staff at once and seek medical care for bites or scratches. See “Animal or human bite”. Handle a frightened animal carefully. If it appears sick or injured, call a vet.",
+        "ru": "Сразу промойте укусы и царапины водой с мылом. Немедленно сообщите медикам о любом укусе и обратитесь за медицинской помощью при укусах и царапинах. См. «Укус животного или человека». Обращайтесь с испуганным животным осторожно. Если оно выглядит больным или раненым, позвоните ветеринару."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Rabies"
+        },
+        {
+          "source": "vetfda",
+          "passage": "Veterinary advice"
+        }
+      ]
+    }
+  ]
+}
