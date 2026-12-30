@@ -281,7 +281,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **416 of the 417 studies on 411 steps in 105 guides**. `crashIgnition` stays hidden, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 416 studies on 411 steps in 105 guides**. The study `crashIgnition` was deleted, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |

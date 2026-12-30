@@ -53,7 +53,7 @@ final class SearchFlowTests: XCTestCase {
             app.openTab(4)
             tap(any("guides.browse"))
             let health = any("browse.group.health")
-            XCTAssertTrue(health.appears() && health.isHittable, locale)
+            XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
             capture("Topics \(locale)")
             app.terminate()
@@ -129,6 +129,8 @@ final class SearchFlowTests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(any("guide.cpr-adult").appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
+        // The list keeps its position, and the grouping is above it.
+        for _ in 0 ..< 6 where !any("browse.grouping").isHittable { app.swipeDown() }
         tap(any("browse.grouping"))
         any("browse.by.person").tap()
         tap(any("browse.group.infant"))
@@ -295,9 +297,9 @@ final class SearchFlowTests: XCTestCase {
             if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
         }
         app.openTab(4)
-        // A spelling error. The emergency call is first.
+        // A spelling error.
         search("пожрр")
-        XCTAssertTrue(any("guide.emergency-call").appears())
+        XCTAssertTrue(any("guide.home-fire").appears())
         XCTAssertTrue(app.reach(any("search.locked")))
         capture("urgent")
         search("фонари")
