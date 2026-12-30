@@ -143,6 +143,32 @@
           "resolution": "The HSE domestic gas FAQ lists flame colour exceptions, stains, pilot failures and condensation. Steps 2 and 3 include evacuation for suspected exposure and correction of unsafe faults."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "45748b27d84109c4",
+      "findings": [
+        {
+          "text": "Evidence gap: the supplied HSE passages do not contain the cited list of incomplete-combustion signs or the decorative and flueless appliance exceptions in step 2. Those distinctions cannot be verified from the supplied excerpts.",
+          "resolution": "The HSE domestic gas FAQ lists yellow or orange flames with the two exceptions, staining, pilot light failure and increased condensation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "45748b27d84109c4",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied HSE text does not contain the list of warning signs that step 2 relies on: soot or stains, frequent pilot failure, window condensation, yellow or orange flame, and the exception for decorative or flueless appliances. These details, including the exception, could not be checked.",
+          "resolution": "The HSE domestic gas FAQ lists yellow or orange flames with the two exceptions, staining, pilot light failure and increased condensation."
+        }
+      ]
     }
   ],
   "decision": null

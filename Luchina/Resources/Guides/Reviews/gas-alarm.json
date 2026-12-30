@@ -1,5 +1,5 @@
 {
-  "content": "030112350c0ac9c9",
+  "content": "3ddd07b7dcd5b83f",
   "checks": [
     {
       "vendor": "Google",
@@ -154,6 +154,70 @@
         {
           "text": "Add the gas emergency service and smoke exit guidance.",
           "resolution": "Added both instructions and clarified exposure. Only supplier-maintained alarms go to the supplier for service. For other alarms follow the model instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "030112350c0ac9c9",
+      "findings": [
+        {
+          "text": "Step 1, both languages: explicitly prohibit using a lift when a gas leak is possible. Connecticut's gas-leak instructions prohibit elevators, and the general electrical-equipment warning may not adequately communicate this evacuation hazard.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        },
+        {
+          "text": "Step 2, both languages: for a suspected propane leak, require a professional check of the entire propane system before reuse. PERC's instruction extends beyond the apparently affected appliances.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "030112350c0ac9c9",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied US Fire Administration excerpt does not contain the cited text on accessible alarms, so the advice on visual or vibrating alerts in step 3 could not be checked.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ddd07b7dcd5b83f",
+      "findings": [
+        {
+          "text": "Evidence gap in step 2: The supplied NHS excerpt does not establish the requirement for urgent medical advice before returning after asymptomatic CO exposure.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        },
+        {
+          "text": "Evidence gap in step 3: The supplied Con Edison manual specifies detector replacement for a low battery but does not establish the supplier-only maintenance rule.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ddd07b7dcd5b83f",
+      "findings": [
+        {
+          "text": "Evidence gap, not a finding: step 2 (EN and RU) says to get urgent medical advice before returning, even without symptoms. The supplied NHS excerpt shows only 'you think you might have symptoms', and its exposure list is cut off after 'exposed to carbon monoxide and:'. No supplied passage shows 'before returning' or 'even without symptoms'. The advice is conservative and contradicts nothing supplied.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 3 (EN and RU) says to contact the supplier about a supplier-maintained detector, and not to disconnect it or change its battery. The supplied Con Edison manual excerpt says only to replace the detector when its battery is low. The passage for the supplier instruction is not in the supplied text.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
         }
       ]
     }

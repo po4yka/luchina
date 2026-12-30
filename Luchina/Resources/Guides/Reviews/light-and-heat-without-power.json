@@ -1,5 +1,5 @@
 {
-  "content": "53c1e45a7a02fd1f",
+  "content": "7b5c169665a46df3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -440,6 +440,77 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "53c1e45a7a02fd1f",
+      "findings": [
+        {
+          "text": "Step 8 (RU): «Не запускайте двигатель в гараже» prohibits starting an engine but does not prohibit leaving it running. Match the English and NHS guidance by prohibiting engine operation in a garage.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "53c1e45a7a02fd1f",
+      "findings": [
+        {
+          "text": "Step 8, EN and RU: 'Never burn charcoal on an enclosed balcony' / 'Не жгите уголь на застеклённом балконе' narrows the source prohibition. CDC says never burn charcoal indoors, and CPSC says never inside a home, garage, vehicle or tent. The outdoor-only rule in this step names grills and camp stoves, not charcoal burned in another container. The gap matters most in this guide because its readers are looking for ways to heat a home. Use 'indoors or on an enclosed balcony' in both languages.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        },
+        {
+          "text": "Step 8, EN and RU, low severity: the distance for charcoal grills and camp stoves is given only in feet, which Russian readers do not normally use. Add a metric equivalent (20 feet is about 6.1 m).",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        },
+        {
+          "text": "EVIDENCE GAP, step 8: no supplied passage names an enclosed or glazed balcony. The warning is an inference from the listed enclosed spaces.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0395592ea4df796a",
+      "findings": [
+        {
+          "text": "Шаг 8, EN и RU. Запрет на работу двигателей, кроме отдельно описанного генератора, ограничен гаражом. Health Canada также запрещает запуск топливной техники в сарае, а NHS, строка 95, запрещает оставлять двигатели работающими в любых закрытых пространствах. Расширьте запрет на другие закрытые помещения.",
+          "resolution": "Both languages cover garages, sheds and all other enclosed spaces as in Health Canada and NHS guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0395592ea4df796a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7b5c169665a46df3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7b5c169665a46df3",
+      "findings": []
     }
   ],
   "decision": null

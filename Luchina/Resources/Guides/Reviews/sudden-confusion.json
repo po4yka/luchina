@@ -1,5 +1,5 @@
 {
-  "content": "7fa99d2df5629574",
+  "content": "9ad36ce5a585e940",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -229,6 +229,77 @@
           "resolution": "No change, left out on purpose. One confused person has many causes; the call covers this case, as decided before."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7fa99d2df5629574",
+      "findings": [
+        {
+          "text": "Evidence gap, step 2: The supplied RCUK excerpts omit the hypoglycaemia passage supporting the oral-intake restriction.",
+          "resolution": "The RCUK hypoglycaemia section limits oral glucose to people who are awake and able to swallow. Added CDC stroke guidance for ambulance transport."
+        },
+        {
+          "text": "Evidence gap, step 3: The supplied NHS confusion passage supports immediate emergency assessment and prohibits the affected person from driving. The separate stroke passage supporting the stricter prohibition on private transport for suspected stroke is absent.",
+          "resolution": "The RCUK hypoglycaemia section limits oral glucose to people who are awake and able to swallow. Added CDC stroke guidance for ambulance transport."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7fa99d2df5629574",
+      "findings": [
+        {
+          "text": "EVIDENCE GAP, step 2: 'Give nothing by mouth to a person who does not respond or cannot swallow safely' cites the Resuscitation Council UK passage 'Hypoglycaemia', which is not in the supplied excerpt. The instruction could not be checked against its source.",
+          "resolution": "The RCUK hypoglycaemia section limits oral glucose to people who are awake and able to swallow. Added CDC stroke guidance for ambulance transport."
+        },
+        {
+          "text": "EVIDENCE GAP, step 3: 'With signs of a stroke, call; do not drive them' is supported only by citations to the NHS confusion page. That page allows going to A&E or calling 999, allows someone else to drive, and has no separate rule for stroke. The NHS stroke page is listed as a source for this guide, but it is not cited in this step and its text was not supplied. The instruction is more conservative than the supplied passage, not contradictory. Cite the stroke passage if it supports the rule.",
+          "resolution": "The RCUK hypoglycaemia section limits oral glucose to people who are awake and able to swallow. Added CDC stroke guidance for ambulance transport."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e2bced095bd82de",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e2bced095bd82de",
+      "findings": [
+        {
+          "text": "Order problem (steps 3 and 4, EN and RU): step 3 lets the reader take the person to an emergency department and says to call instead 'with signs of a stroke', but those signs are first listed in step 4. A reader who leaves at step 3 may drive a stroke patient without having checked the face, arms and speech. The cited CDC passage says not to drive or let someone else drive, and to call an ambulance. Put the stroke check before the transport choice, or name the signs in step 3.",
+          "resolution": "Step 3 starts with an emergency call. It names stroke signs and requires an ambulance without private transport."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9ad36ce5a585e940",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9ad36ce5a585e940",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "78a397b1cbf2b3da",
+  "content": "0dd16eac087cc5b8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -454,6 +454,133 @@
           "resolution": "FDA directs people who depend on a device to stay alive to seek emergency services immediately and notify the utility and fire service. Step 6 specifies each cord. CPSC portgen.pdf covers the open canopy and three prongs. The two different CDC and Canadian distances must both be met."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78a397b1cbf2b3da",
+      "findings": [
+        {
+          "text": "Evidence gap: the Ready.gov outage excerpt is empty. The supplied excerpts do not show the complete requirement for carbon monoxide alarms on every level.",
+          "resolution": "Replaced the unavailable outage excerpt with the CPSC fact sheet for alarm location. Health Canada supports automatic shutdown. The CPSC generator leaflet and the FDA cover rain protection and wet electrical equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78a397b1cbf2b3da",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied Ready.gov 'outage' excerpt is empty, so its 'Generator Safety' citations in steps 3 and 4 could not be checked. The supplied CPSC, CDC and Health Canada passages support the main instructions in those steps.",
+          "resolution": "Replaced the unavailable outage excerpt with the CPSC fact sheet for alarm location. Health Canada supports automatic shutdown. The CPSC generator leaflet and the FDA cover rain protection and wet electrical equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "173d1d14a038709a",
+      "findings": [
+        {
+          "text": "Step 3 in both languages requires CO alarms in every room with a fuel appliance. This follows NHS guidance but conflicts with the supplied CPSC recommendation against installation in kitchens. Qualify placement according to applicable guidance and manufacturer instructions.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "173d1d14a038709a",
+      "findings": [
+        {
+          "text": "Source conflict, step 3 (EN and RU): the guide says to put a carbon monoxide alarm in each room with a fuel appliance. This matches the NHS passage. However, the supplied CPSC alarm text, which appears to be from the fact sheet also cited for this step, says CPSC does not recommend alarms in kitchens or above fuel-burning appliances, and says to follow the manufacturer's installation instructions. The guide gives no placement caveat, so a reader could mount an alarm directly above a cooker or heater. Suggested fix in both languages: position the alarm as its manufacturer directs, and not above a fuel-burning appliance.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 2 (EN and RU) says to keep people and pets away while the generator runs. This is not in the supplied CPSC generator leaflet or in the supplied CDC and Health Canada excerpts. The advice is conservative and contradicts nothing supplied.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7e9bb70c2d0e3f00",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The illness trigger is limited to people near the generator. Exhaust can enter a building and poison occupants away from the generator even without an alarm. Include suspected exposure or symptoms while the generator is running.",
+          "resolution": "Step 1 now covers symptoms while the generator runs, suspected exposure regardless of distance and permission to return after correction, per CPSC."
+        },
+        {
+          "text": "Step 1 (EN/RU): Require emergency responders' clearance before re-entry after a CO alarm. CPSC warns that dangerous CO levels can persist for hours after shutdown, even when the cause has been corrected.",
+          "resolution": "Step 1 now covers symptoms while the generator runs, suspected exposure regardless of distance and permission to return after correction, per CPSC."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7e9bb70c2d0e3f00",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ea73d920532057e5",
+      "findings": [
+        {
+          "text": "Шаг 1, EN и RU. После вызова экстренных служб пропущена проверка, все ли вышли. CPSC Carbon Monoxide Fact Sheet, строка 82, прямо предписывает пересчитать людей после звонка.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        },
+        {
+          "text": "Шаг 1, RU. «Есть подозрение на отравление» сужает английское «you suspect exposure». Следует указать подозрение на воздействие угарного газа даже без симптомов. CPSC Portable Generator Hazards, строки 10–13, предупреждает о возможном воздействии без заметного запаха выхлопа.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ea73d920532057e5",
+      "findings": [
+        {
+          "text": "Missing critical action (step 1, EN and RU): for an alarm, suspected exposure or illness, the text says only 'get outside' / 'сразу выйдите'. It does not say to get everyone out or check that nobody is left inside. The cited CPSC alarm section requires a head count after the emergency call. The matching steps in power-cut (step 4) and light-and-heat-without-power (step 9) do say to get everyone out.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd16eac087cc5b8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd16eac087cc5b8",
+      "findings": []
     }
   ],
   "decision": null

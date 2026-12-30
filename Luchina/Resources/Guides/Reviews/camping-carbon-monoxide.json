@@ -449,6 +449,32 @@
           "resolution": "Nidirect explicitly distinguishes a permanent, correctly installed and maintained fixture from portable fuel appliances. It covers hoses, symptoms, audible alarms and cold ashes. Step 6 names ashes and charcoal in Russian."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1324947bf6f126bd",
+      "findings": [
+        {
+          "text": "Evidence gap: the supplied nidirect and NHS symptom lists are incomplete. Loss of vision in step 3 cannot be verified from the supplied passages.",
+          "resolution": "The NHS symptom list includes loss of vision, tiredness and muscle pain. The full nidirect camping article includes drowsiness."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1324947bf6f126bd",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied nidirect and NHS excerpts cut off their symptom lists. 'Loss of vision', 'sleepiness', 'tiredness' and the cited NHS emergency signs in step 3 could not be fully checked.",
+          "resolution": "The NHS symptom list includes loss of vision, tiredness and muscle pain. The full nidirect camping article includes drowsiness."
+        }
+      ]
     }
   ],
   "decision": null

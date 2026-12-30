@@ -1,5 +1,5 @@
 {
-  "content": "503047261ac24599",
+  "content": "0dd4616397702ed5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -492,6 +492,154 @@
           "resolution": "Added an audible alarm, regular tests per the manufacturer and a closed connecting door. CDC and Health Canada give different limits for openings and buildings. Both apply. FEMA page 23 names charcoal grills and camp stoves. HSE lists all four signs."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "503047261ac24599",
+      "findings": [
+        {
+          "text": "Evidence gap: the Ready.gov outage excerpt is empty. The supplied FEMA excerpt supports the 20-foot cooking clearance, but its alarm-placement sentence is truncated before the complete location requirement.",
+          "resolution": "Replaced the unavailable outage reference with the CPSC fact sheet for alarm placement. CDC and Health Canada cover indoor heating. The HSE domestic gas FAQ lists the four warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "503047261ac24599",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied Ready.gov 'outage' excerpt is empty, so its citations in steps 1 and 5 could not be checked. Other supplied sources support the main instructions in those steps.",
+          "resolution": "Replaced the unavailable outage reference with the CPSC fact sheet for alarm placement. CDC and Health Canada cover indoor heating. The HSE domestic gas FAQ lists the four warning signs."
+        },
+        {
+          "text": "Evidence gap (not a finding): the supplied HSE text does not contain the cited 'Signs of incomplete combustion' passage. The soot, pilot light and flame colour signs in step 7 could not be checked.",
+          "resolution": "Replaced the unavailable outage reference with the CPSC fact sheet for alarm placement. CDC and Health Canada cover indoor heating. The HSE domestic gas FAQ lists the four warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3522edc307fdb5d",
+      "findings": [
+        {
+          "text": "Step 1 in both languages requires CO alarms in every room with a fuel appliance. This follows NHS guidance but conflicts with the supplied CPSC recommendation against installation in kitchens. Qualify placement according to applicable guidance and manufacturer instructions.",
+          "resolution": "The step now follows local rules and device instructions for fuel appliance rooms and avoids mounting above an appliance. NHS advises medical help before return when poisoning is possible. Health Canada lists dryer outlets, snow, ice and debris under exhaust vent inspection."
+        },
+        {
+          "text": "Evidence gap in step 1: The supplied NHS excerpt does not establish the requirement for urgent medical advice before returning after every possible CO exposure.",
+          "resolution": "The step now follows local rules and device instructions for fuel appliance rooms and avoids mounting above an appliance. NHS advises medical help before return when poisoning is possible. Health Canada lists dryer outlets, snow, ice and debris under exhaust vent inspection."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3522edc307fdb5d",
+      "findings": [
+        {
+          "text": "Source conflict, step 1 (EN and RU): the guide says to put a carbon monoxide alarm in each room with a fuel appliance. This matches the NHS passage. However, the supplied CPSC alarm text, which appears to be from the fact sheet also cited for this step, says CPSC does not recommend alarms in kitchens or above fuel-burning appliances, and says to follow the manufacturer's installation instructions. The guide mentions the manufacturer only for replacement, not for placement. Suggested fix in both languages: position the alarm as its manufacturer directs, and not above a fuel-burning appliance.",
+          "resolution": "The step now follows local rules and device instructions for fuel appliance rooms and avoids mounting above an appliance. NHS advises medical help before return when poisoning is possible. Health Canada lists dryer outlets, snow, ice and debris under exhaust vent inspection."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 1 (EN and RU) says to get urgent medical advice before returning after possible exposure. The supplied NHS and Health Canada excerpts are cut off and do not show the 'before returning' condition. The advice is conservative and contradicts nothing supplied.",
+          "resolution": "The step now follows local rules and device instructions for fuel appliance rooms and avoids mounting above an appliance. NHS advises medical help before return when poisoning is possible. Health Canada lists dryer outlets, snow, ice and debris under exhaust vent inspection."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 9 (EN and RU) says to keep outlets, including the dryer's, clear of dirt, snow and ice. The supplied excerpts from this guide's cited sources support clean, clear chimneys and flues, but do not show the snow, ice or dryer wording. Snow and ice appear only in a City of Lethbridge excerpt, which this guide does not cite.",
+          "resolution": "The step now follows local rules and device instructions for fuel appliance rooms and avoids mounting above an appliance. NHS advises medical help before return when poisoning is possible. Health Canada lists dryer outlets, snow, ice and debris under exhaust vent inspection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b6469de40fcda843",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Professional correction of the cause does not establish that residual CO has cleared. Include emergency responders' permission before re-entry after an alarm, as specified by CPSC.",
+          "resolution": "Added CPSC clearance and the unvented appliance warning for sleeping rooms. An enclosed balcony is an example of an enclosed space. The supplier number belongs to the Georgia-specific reference rather than general advice."
+        },
+        {
+          "text": "Step 5 (EN/RU): The indoor-use qualification for fuel heaters and lamps omits CPSC's prohibition on operating unvented fuel-burning appliances in rooms where people are sleeping.",
+          "resolution": "Added CPSC clearance and the unvented appliance warning for sleeping rooms. An enclosed balcony is an example of an enclosed space. The supplier number belongs to the Georgia-specific reference rather than general advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b6469de40fcda843",
+      "findings": [
+        {
+          "text": "Step 4, EN and RU, low severity: the distance for charcoal grills and camp stoves is given only in feet, while the generator distance from buildings in the same step is in metres. Russian readers do not normally use feet ('не ближе 20 футов'), so they may misjudge this safety distance. Add a metric equivalent (20 feet is about 6.1 m).",
+          "resolution": "Added CPSC clearance and the unvented appliance warning for sleeping rooms. An enclosed balcony is an example of an enclosed space. The supplier number belongs to the Georgia-specific reference rather than general advice."
+        },
+        {
+          "text": "EVIDENCE GAP, step 4: the supplied passages prohibit burning charcoal indoors and in a home, garage, shed, vehicle, camper or tent. None names an enclosed or glazed balcony. The balcony warning is a reasonable conservative inference, not a sourced statement.",
+          "resolution": "Added CPSC clearance and the unvented appliance warning for sleeping rooms. An enclosed balcony is an example of an enclosed space. The supplier number belongs to the Georgia-specific reference rather than general advice."
+        },
+        {
+          "text": "EVIDENCE GAP, steps 7 and 8: these steps refer to the gas emergency service, but no supplied guide text contains the Georgian number 114, so its wording could not be checked. The SOCAR excerpt does support 114 as the emergency service number of SOCAR Georgia Gas / Sakorggazi.",
+          "resolution": "Added CPSC clearance and the unvented appliance warning for sleeping rooms. An enclosed balcony is an example of an enclosed space. The supplier number belongs to the Georgia-specific reference rather than general advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f14dec36c41940d4",
+      "findings": [
+        {
+          "text": "Шаг 1, EN и RU. После вызова экстренных служб пропущена проверка, все ли вышли. CPSC Carbon Monoxide Fact Sheet, строка 82, прямо предписывает пересчитать людей после звонка. О тех, кто мог остаться внутри, следует сообщить спасателям, не возвращаясь самостоятельно.",
+          "resolution": "The alarm response now includes the CPSC head count after the call and notification of responders."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f14dec36c41940d4",
+      "findings": [
+        {
+          "text": "Missing critical action (step 1, EN and RU): when the alarm sounds, the reader is told only to leave ('leave immediately' / 'сразу выйдите'). Nothing says to get everyone out or check that nobody is left inside. The cited CPSC alarm section says to do a head count after calling, to check that all persons are accounted for. 'Get everyone outside' appears only in step 8, for a suspected gas appliance leak. Add getting everyone out, and telling the dispatcher if someone is missing, to step 1.",
+          "resolution": "The alarm response now includes the CPSC head count after the call and notification of responders."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd4616397702ed5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd4616397702ed5",
+      "findings": []
     }
   ],
   "decision": null

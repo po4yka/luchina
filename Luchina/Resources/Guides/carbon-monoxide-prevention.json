@@ -35,15 +35,6 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
-      "region": "US",
-      "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
     "gas": {
       "title": "Domestic gas: frequently asked questions",
       "publisher": "UK Health and Safety Executive",
@@ -78,6 +69,15 @@
       "region": "US",
       "published": "2026-12-29",
       "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cpscalarm": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
       "license": "US public domain"
     }
   },
@@ -116,8 +116,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds or poisoning is suspected, leave immediately. Do not search for the source. Call emergency services from outside and stay out until a professional has corrected the cause. After possible exposure, get urgent medical advice before returning. Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Choose audible alarms. Test them regularly and replace them as the manufacturer directs. A smoke-only alarm does not detect it.",
-        "ru": "При тревоге датчика угарного газа или подозрении на отравление сразу выйдите. Не ищите источник. С улицы вызовите экстренную службу и не возвращайтесь, пока специалист не устранит причину. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью до возвращения. Угарный газ не пахнет и может убить. Поставьте его датчики с питанием или резервным питанием от батареи у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Выберите датчики с громким сигналом. Регулярно проверяйте их и заменяйте по инструкции изготовителя. Обычный датчик дыма без функции обнаружения угарного газа его не обнаружит."
+        "en": "If a carbon monoxide alarm sounds or poisoning is suspected, everyone must leave immediately. Do not search for the source. Call emergency services from outside. Check that everyone got out. Tell responders who may be inside. Stay out until a professional has corrected the cause and emergency responders say it is safe to return. After possible exposure, get urgent medical advice before returning. Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it on every level and outside sleeping areas. For rooms with fuel appliances, follow local rules and the alarm instructions. Do not mount an alarm directly above an appliance. Choose audible alarms. Test them regularly and replace them as the manufacturer directs. A smoke-only alarm does not detect it.",
+        "ru": "При тревоге датчика угарного газа или подозрении на отравление всем нужно сразу выйти. Не ищите источник. С улицы вызовите экстренную службу. Проверьте, все ли вышли. Скажите спасателям, кто мог остаться внутри. Не возвращайтесь, пока специалист не устранит причину и спасатели не разрешат войти. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью до возвращения. Угарный газ не пахнет и может убить. Поставьте его датчики с питанием или резервным питанием от батареи на каждом этаже и снаружи у входа в спальни. В помещениях с топливными приборами учитывайте местные правила и инструкцию к датчику. Не ставьте его прямо над прибором. Выберите датчики с громким сигналом. Регулярно проверяйте их и заменяйте по инструкции изготовителя. Обычный датчик дыма без функции обнаружения угарного газа его не обнаружит."
       },
       "support": [
         {
@@ -133,16 +133,24 @@
           "passage": "Carbon monoxide alarms"
         },
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
-        },
-        {
           "source": "cohome",
           "passage": "If your carbon monoxide alarm sounds"
         },
         {
           "source": "cohome",
           "passage": "Test carbon monoxide alarms regularly"
+        },
+        {
+          "source": "cpscalarm",
+          "passage": "Battery or battery-backup alarms on every level and outside sleeping areas"
+        },
+        {
+          "source": "cpscalarm",
+          "passage": "Where should I place a CO alarm? Follow the manufacturer. Do not install above fuel appliances."
+        },
+        {
+          "source": "cpscalarm",
+          "passage": "When the alarm sounds, stay out until emergency responders permit re-entry"
         }
       ]
     },
@@ -204,8 +212,8 @@
     },
     {
       "text": {
-        "en": "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent. Indoors, do not use flameless chemical heaters. Indoors, use kerosene, propane or oil heaters and lamps only if made for indoor use.",
-        "ru": "Не грейтесь газовой плитой или духовкой и не топите печь или камин без дымохода или другого отвода продуктов горения. В помещении не используйте химические обогреватели без пламени. В помещении не используйте обогреватели и лампы на керосине, пропане или жидком топливе, если они для этого не предназначены."
+        "en": "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent. Indoors, do not use flameless chemical heaters. Indoors, use kerosene, propane or oil heaters and lamps only if made for indoor use. Never run a fuel appliance without an exhaust vent in a room where anyone is sleeping.",
+        "ru": "Не грейтесь газовой плитой или духовкой и не топите печь или камин без дымохода или другого отвода продуктов горения. В помещении не используйте химические обогреватели без пламени. В помещении не используйте обогреватели и лампы на керосине, пропане или жидком топливе, если они для этого не предназначены. В комнате, где кто-то спит, не используйте топливные приборы без отвода продуктов горения."
       },
       "support": [
         {
@@ -217,16 +225,16 @@
           "passage": "Chimneys, charcoal, and portable appliances"
         },
         {
-          "source": "outage",
-          "passage": "Power Outage Tips"
-        },
-        {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
         },
         {
           "source": "co",
           "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "cpscalarm",
+          "passage": "Preventing poisoning, unvented appliances in sleeping rooms"
         }
       ]
     },

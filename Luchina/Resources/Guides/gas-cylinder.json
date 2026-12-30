@@ -72,12 +72,21 @@
       "license": "Facts only. No text reproduced."
     },
     "firegas": {
-      "title": "GN 30: Action in the event of fire",
+      "title": "GN 30. The safe use of gases in the beverage dispense industry. Revision 1. Action in the event of fire",
       "publisher": "British Compressed Gases Association",
-      "url": "https://www.lancaster.gov.uk/assets/attach/12660/gn30.pdf",
+      "url": "https://www.lancaster.gov.uk/assets/attach/12660/GN30.pdf",
       "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "published": "2017-01-05",
+      "checked": "2026-12-30",
+      "license": "Facts only. No text reproduced."
+    },
+    "firecall": {
+      "title": "Making a 999 call",
+      "publisher": "North Yorkshire Fire and Rescue Service",
+      "url": "https://www.northyorksfire.gov.uk/contact/making-a-999-call/",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
       "license": "Facts only. No text reproduced."
     }
   },
@@ -97,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone away immediately. Do not smoke, vape, light flames or use switches, plugs, electrical devices or phones near the leak. Call emergency services from safety and ask for the fire service. Report any fire, hissing or visible gas cloud.",
-        "ru": "Сразу уведите всех подальше. Рядом с утечкой не курите, не пользуйтесь вейпом, огнём, телефоном, выключателями, розетками и электроприборами. Из безопасного места вызовите экстренные службы и попросите пожарных. Сообщите об огне, шипении или видимом облаке газа."
+        "en": "Get everyone away immediately. Do not smoke, vape, light flames or use switches, plugs, electrical devices or phones near the leak. Call emergency services from safety and ask for the fire service. Report the cylinder, its location if known, and any fire, hissing or visible gas cloud. Tell the dispatcher immediately if anyone is ill, unconscious or still inside. Do not go back for them.",
+        "ru": "Сразу уведите всех подальше. Рядом с утечкой не курите, не пользуйтесь вейпом, огнём, телефоном, выключателями, розетками и электроприборами. Из безопасного места вызовите экстренные службы и попросите пожарных. Сообщите о баллоне и его местонахождении, если оно известно. Скажите, есть ли огонь, шипение или видимое облако газа. Сразу сообщите диспетчеру, если кому-то плохо, кто-то без сознания или остался внутри. Не возвращайтесь за ними."
       },
       "support": [
         {
@@ -116,13 +125,25 @@
         {
           "source": "odor",
           "passage": "If you smell gas, avoid sparks and flames"
+        },
+        {
+          "source": "gassafe",
+          "passage": "Gas leak, symptoms and emergency response"
+        },
+        {
+          "source": "firegas",
+          "passage": "Page 43, call the fire service without approaching the cylinder"
+        },
+        {
+          "source": "firecall",
+          "passage": "Location of the incident and hazards such as gas cylinders near the fire"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not approach a leaking cylinder or return to operate a valve or open windows. Stay clear of flames or a visible gas cloud. Follow the fire service’s instructions. Do not move a hot cylinder or touch its valve. Do not start a vehicle or drive nearby.",
-        "ru": "Не приближайтесь к протекающему баллону и не возвращайтесь ради вентиля или окон. Держитесь вдали от огня и видимого облака газа. Следуйте указаниям пожарных. Не перемещайте нагретый баллон и не трогайте вентиль. Не заводите машину и не ездите рядом."
+        "en": "Do not approach a leaking cylinder or return to operate a valve or open windows. Stay clear of flames or a visible gas cloud. Follow the fire service’s instructions. If the cylinder is hot or a fire is nearby, do not move the cylinder or touch the valve. Do not start a vehicle or drive nearby.",
+        "ru": "Не приближайтесь к протекающему баллону и не возвращайтесь ради вентиля или окон. Держитесь вдали от огня и видимого облака газа. Следуйте указаниям пожарных. Если баллон нагрет или рядом пожар, не двигайте баллон и не трогайте вентиль. Не заводите машину и не ездите рядом."
       },
       "support": [
         {
@@ -145,8 +166,8 @@
     },
     {
       "text": {
-        "en": "From a safe place, also notify your gas supplier. Keep people away even if the smell fades. Wait for clearance. Report anyone ill, unconscious or still inside to the dispatcher. Do not go back to rescue them.",
-        "ru": "Из безопасного места также сообщите поставщику газа. Не подпускайте людей, даже если запах исчез. Дождитесь разрешения служб. Сообщите диспетчеру, если кому-то плохо, кто-то без сознания или остался внутри. Не возвращайтесь за ними."
+        "en": "From a safe place, also notify your gas supplier. Keep people away even if the smell fades. Wait for clearance.",
+        "ru": "Из безопасного места также сообщите поставщику газа. Не подпускайте людей, даже если запах исчез. Дождитесь разрешения служб."
       },
       "support": [
         {
@@ -156,10 +177,6 @@
         {
           "source": "portable",
           "passage": "If there are signs of a leak"
-        },
-        {
-          "source": "gassafe",
-          "passage": "Gas leak, symptoms and emergency response"
         }
       ]
     },
@@ -181,8 +198,8 @@
     },
     {
       "text": {
-        "en": "After a fire, wait for the fire service to allow entry. For a leak without fire, wait for clearance from the fire service or gas supplier. Do not use the cylinder, hose or appliance until a licensed gas fitter has repaired the leak and they have been checked.",
-        "ru": "После пожара возвращайтесь только с разрешения пожарных. При утечке без пожара дождитесь разрешения пожарных или поставщика газа. Не пользуйтесь баллоном, шлангом и прибором, пока газовый мастер с лицензией не устранит утечку и их не проверят."
+        "en": "After a fire, wait for the fire service to allow entry. Do not use any cylinder, fittings or appliance exposed to fire, smoke or excessive heat. Contact the supplier for inspection or collection. After a leak without fire, wait for clearance from the fire service or gas supplier. Do not use the equipment until a licensed professional repairs the leak and checks the entire system.",
+        "ru": "После пожара возвращайтесь только с разрешения пожарных. Не используйте баллон, арматуру и приборы после воздействия огня, дыма или сильного нагрева. Попросите поставщика проверить или забрать их. После утечки без пожара дождитесь разрешения пожарных или поставщика газа. Не пользуйтесь оборудованием, пока газовый специалист с допуском не устранит утечку и не проверит всю систему."
       },
       "support": [
         {
@@ -208,6 +225,10 @@
         {
           "source": "firegas",
           "passage": "Wait for permission to re-enter after fire"
+        },
+        {
+          "source": "firegas",
+          "passage": "Page 43, inspection or collection of equipment after a fire"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.questionmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "confusion": {
       "title": "Sudden confusion (delirium)",
@@ -70,6 +70,15 @@
       "published": "2024-11-12",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcstroke": {
+      "title": "Signs and Symptoms of Stroke",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -143,8 +152,8 @@
     },
     {
       "text": {
-        "en": "For any sudden confusion, call the emergency number or go to an emergency department at once: it can be life-threatening. With signs of a stroke, call; do not drive them. The person must not drive. Take their medicines with you.",
-        "ru": "При любой внезапной спутанности сразу звоните в экстренную службу или везите человека в приёмное отделение: это может быть опасно для жизни. При признаках инсульта звоните, не везите сами. Самому за руль ему нельзя. Возьмите его лекарства с собой."
+        "en": "For any sudden confusion, call the emergency number now. It can be life-threatening. If the face droops, an arm is weak or speech is affected, ask for an ambulance. Do not drive the person or let them drive. Take their medicines with you.",
+        "ru": "При внезапной спутанности сознания сразу звоните в экстренную службу. Это может быть опасно для жизни. Если лицо перекошено, рука ослабла или нарушена речь, вызовите скорую. Не везите человека сами и не позволяйте ему садиться за руль. Возьмите с собой его лекарства."
       },
       "support": [
         {
@@ -162,6 +171,14 @@
         {
           "source": "confusion",
           "passage": "Things you can do while waiting for an ambulance"
+        },
+        {
+          "source": "cdcstroke",
+          "passage": "Signs and symptoms of stroke. Call an ambulance. Do not drive or let someone else drive you."
+        },
+        {
+          "source": "stroke",
+          "passage": "Face, arm and speech signs and the emergency call"
         }
       ]
     },

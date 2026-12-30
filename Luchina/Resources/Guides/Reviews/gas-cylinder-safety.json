@@ -1,5 +1,5 @@
 {
-  "content": "9a51f860d78fd52f",
+  "content": "c0c60fa4d0d87819",
   "checks": [
     {
       "vendor": "Google",
@@ -143,6 +143,99 @@
           "resolution": "Fire and Rescue NSW covers storage and relief valves. Queensland and PERC support immediate safe shutoff during the routine outdoor check. Never approach a leak. PERC specifies direct travel and immediate unloading. Updated both translations."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9a51f860d78fd52f",
+      "findings": [
+        {
+          "text": "Step 4, both languages: explicitly exclude the passenger compartment when transporting cylinders. A ventilated vehicle can still have cylinders beside passengers, which Queensland's transport guidance expressly prohibits.",
+          "resolution": "Step 4 now excludes the passenger compartment as Queensland requires. Step 1 includes GN 30 inspection or collection after fire, smoke or heat."
+        },
+        {
+          "text": "Step 1, both languages: distinguish fire-, smoke- or heat-damaged equipment from an ordinary leak. BCGA directs users not to use damaged equipment and to arrange supplier inspection or collection.",
+          "resolution": "Step 4 now excludes the passenger compartment as Queensland requires. Step 1 includes GN 30 inspection or collection after fire, smoke or heat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9a51f860d78fd52f",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU), transport omission: the guide says to secure cylinders upright 'in a ventilated vehicle' ('в проветриваемой машине') but does not say to keep them out of the passenger compartment. The guide's own Queensland Government source (gassafe, 'Transporting cylinders') says 'don't carry them in the passenger compartment'. As written, a reader could carry a cylinder beside passengers with a window open. Add this restriction in both languages.",
+          "resolution": "Step 4 now excludes the passenger compartment as Queensland requires. Step 1 includes GN 30 inspection or collection after fire, smoke or heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2befdca0d905efec",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2befdca0d905efec",
+      "findings": [
+        {
+          "text": "Evidence gap, not a finding: step 4 (EN and RU) asks for a ventilated vehicle. The supplied excerpts support an upright, secured cylinder, no carriage in the passenger compartment, a direct trip and removal on arrival. They mention ventilation only for use and storage.",
+          "resolution": "Queensland excludes the passenger compartment. Ventilation during transport is a separate precaution for escaped LPG."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e14596a9d47d3a6",
+      "findings": [
+        {
+          "text": "firegas.published должен быть 2017-01-05. Предисловие BCGA GN 30 Revision 1 на странице 3 PDF содержит точную дату первой публикации 05/01/2017.",
+          "resolution": "Checked the foreword. Revision 1 was first published on 5 January 2017."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e14596a9d47d3a6",
+      "findings": [
+        {
+          "text": "Source date (firegas): 'published' is 2017-01-01, but the supplied GN 30 preface gives 05/01/2017, which is 5 January 2017 in UK format. The day is verified, so the Jan 1 convention does not apply. Use 2017-01-05. The page 43 content supports the revised step 1 text on equipment exposed to fire, smoke or heat.",
+          "resolution": "Checked the foreword. Revision 1 was first published on 5 January 2017."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c0c60fa4d0d87819",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c0c60fa4d0d87819",
+      "findings": []
     }
   ],
   "decision": null
