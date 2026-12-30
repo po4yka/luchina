@@ -1,0 +1,48 @@
+{
+  "content": "53cd58e963f6ce67",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4d729f2625b32745",
+      "findings": [
+        {
+          "text": "The helper step omitted a clear warning against approaching either person and continuing an unsafe conversation. Some languages referred only to an incoming caller.",
+          "resolution": "The last step now covers both people and stopping unsafe contact. The alert now covers either party on the phone. Its title still warns about nearby listeners."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca26adf870580ef0",
+      "findings": [
+        {
+          "text": "After departure, the advice did not address continued contact with the trafficker or the risk of signing in again on a monitored device.",
+          "resolution": "The Canadian safety plan and NNEDV guidance now support explicit advice to limit contact when safe and avoid a new sign-in on a monitored device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53cd58e963f6ce67",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53cd58e963f6ce67",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

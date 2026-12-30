@@ -165,6 +165,17 @@ Status on 26 December 2026: the guide format, the approval rule and the withdraw
 
 On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review rules](GUIDES.md#publication-check) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
 
+### Injury guides, 30 December 2026
+
+The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. It includes 22 new guides, 11 revised guides and the frostbite guide from the weather update. The related guide for a severe allergic reaction stays in Health and first aid. The new guides extend the original targets below.
+
+- Immediate danger covers internal bleeding, open chest wounds, abdominal injuries, embedded objects, amputation, tourniquets, spinal injuries and crush injuries.
+- Other injuries cover small wounds, punctures, wound infections, sprains, dislocations, rib injuries, finger injuries, splinters, face injuries, tooth injuries and sunburn. Separate guides cover insect stings, spiders and scorpions, and marine stings.
+- The topic, [search](SEARCH.md#guides-and-urgent-terms), links and step shortcuts use the local catalog. All nine interface languages have topic labels and search terms. The new [scene plans](guide-scenes/step-comparisons.md#injury-guides) do not enable public scenes.
+- **Before merge** — Resolve each open finding in the [review records](../Luchina/Resources/Guides/Reviews) and run the [publication check](GUIDES.md#publication-check). The release shows each merged guide. The owner requested a separate decision on `severe-bleeding` version 2 before the merge. Four guides refer to it, including `recovery-position`.
+
+### Original targets
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |

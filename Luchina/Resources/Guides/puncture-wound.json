@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "id": "puncture-wound",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "tet": {
+      "title": "Clinical Guidance for Wound Management to Prevent Tetanus",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+      "region": "US",
+      "published": "2026-09-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Dirty or puncture wound",
+    "ru": "Грязная или колотая рана"
+  },
+  "scope": {
+    "en": "After a nail, thorn or contact with soil or saliva.",
+    "ru": "После прокола гвоздём, шипом, загрязнения землёй или слюной."
+  },
+  "terms": {
+    "en": "puncture rusty nail dirt soil tetanus prick",
+    "ru": "прокол гвоздь ржавый наступил грязь земля столбняк укололся"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object. Do not pull it out. Press a clean cloth on a bleeding cut, only beside any stuck object. Do not remove it.",
+        "ru": "Срочно вызывайте помощь, если кровь не останавливается, порез глубокий или очень большой, пропала чувствительность или подвижность, в ране застрял предмет. Не вынимайте его. Прижмите порез чистой тканью. Если застрял предмет, давите только по бокам от него. Не вынимайте его."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek prompt medical assessment for a puncture or contamination with soil or saliva. Tell the clinician about tetanus vaccinations, even if dates are uncertain.",
+        "ru": "После прокола или попадания земли или слюны в рану как можно скорее обратитесь к врачу. Сообщите о прививках от столбняка, даже если не помните даты."
+      },
+      "support": [
+        {
+          "source": "tet",
+          "passage": "Wound assessment and vaccination recommended"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once bleeding stops, wash and dry your hands. Rinse a small wound with clean tap or bottled water. Pat dry with clean gauze.",
+        "ru": "Когда кровь остановится, вымойте и высушите руки. Промойте небольшую рану чистой водопроводной или бутилированной водой. Промокните чистой марлей."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "How to clean and dress a cut or graze"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get help if dirt remains. A clinician may need to clean the wound and assess tetanus protection. Antibiotics do not prevent tetanus.",
+        "ru": "Если грязь осталась, обратитесь за помощью. Врач оценит необходимость обработки раны и профилактики столбняка. Антибиотики не защищают от столбняка."
+      },
+      "support": [
+        {
+          "source": "tet",
+          "passage": "Wound assessment and vaccination recommended"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        },
+        {
+          "source": "tet",
+          "passage": "Antibiotic prophylaxis against tetanus"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.",
+        "ru": "Срочно обратитесь к врачу, если боль усиливается, появилась краснота, отёк, гной, жар или ухудшилось самочувствие."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice and immediate action required"
+        }
+      ]
+    }
+  ]
+}

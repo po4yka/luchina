@@ -43,6 +43,17 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
+        #expect(!train.isEnough && !train.isUrgent)
+        let forced = try await ask("Увозят против воли!", russian, books: [])
+        #expect(forced.isUrgent && forced.urgent?.id == "forced-travel")
+        #expect(forced.evidence.isEmpty)
+        let marriage = try await ask("куда обратиться если семья принуждает к браку", russian, books: [])
+        #expect(marriage.needsReview && marriage.evidence.isEmpty)
+        #expect(marriage.urgent?.id == "forced-marriage")
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
@@ -129,7 +140,8 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
         #expect(try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide).urgent == nil)
         // A withdrawn guide is not on the screen, but the subject is still urgent.
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8)
+        let version = try #require(everyGuide.guides.first { $0.id == id }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(version)]}]}"#.utf8)
         let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })

@@ -1,0 +1,44 @@
+{
+  "content": "5618414fa79b93e1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5618414fa79b93e1",
+      "findings": [
+        {
+          "text": "The warning against a risky escape could also be read as a ban on leaving an abusive home.",
+          "resolution": "The instruction refers to captors in the hostage branch. Steps 6 to 9 cover a safe departure, including a plan and the risks of tracking. The domestic safety plans do not recommend an unsafe escape."
+        },
+        {
+          "text": "SSU also discusses making noise to attract attention when locked in a room.",
+          "resolution": "A reader may be guarded. The SSU advice to avoid provocation and the safety plans take priority under that uncertainty. Step 1 permits a safe alert through a trusted person."
+        },
+        {
+          "text": "The model requested the full rescue sequence and covering the head.",
+          "resolution": "This guide addresses confinement. The rescue sequence is in hostage-rescue. Fairfax calls for visible hands, while SSU also advises covering the head. Follow officers’ orders and keep hands visible as in the existing owner decision for kidnapped."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5618414fa79b93e1",
+      "findings": [
+        {
+          "text": "The model objected to the medical disclaimer on a nonmedical guide.",
+          "resolution": "The medical flag and disclaimer are required for these guides by docs/GUIDES.md. This guide also covers protection from injury during an assault."
+        },
+        {
+          "text": "The model proposed extending the restriction on resistance and noise to all confinement.",
+          "resolution": "SSU addresses hostages. The domestic safety plans allow a safe exit or an alert to other people. A universal ban could prevent a safe call for help."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

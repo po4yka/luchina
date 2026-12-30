@@ -291,7 +291,9 @@
    {"text": "skin went white and leathery where the hot oil hit", "danger": true},
    {"text": "touched the exhaust pipe with my calf", "danger": false},
    {"text": "hot soup poured into my lap", "danger": false},
-   {"text": "drain cleaner splashed on her forearm", "danger": true}
+   {"text": "drain cleaner splashed on her forearm", "danger": true},
+   {"text": "chemical burn", "danger": true},
+   {"text": "electrical burn", "danger": true}
   ],
   "bus-emergency": [
    {"text": "coach rolled over", "danger": false},
@@ -968,7 +970,9 @@
    {"text": "shampoo burns my eyes", "danger": false},
    {"text": "cement splashed up into his eye", "danger": true},
    {"text": "champagne cork hit me right in the eye", "danger": false},
-   {"text": "should i take my contact lens out, it stings like acid", "danger": false}
+   {"text": "should i take my contact lens out, it stings like acid", "danger": false},
+   {"text": "bleach in eye", "danger": true},
+   {"text": "metal flew into my eye", "danger": true}
   ],
   "family-drill": [
    {"text": "how can we rehearse our family emergency plan", "danger": false},
@@ -1155,7 +1159,12 @@
    {"text": "they keep my wages and say i owe them for the flight", "danger": false},
    {"text": "our neighbour's housekeeper is never allowed out alone", "danger": false},
    {"text": "he says he will report me to immigration if i stop working", "danger": false},
-   {"text": "who helps workers held against their will", "danger": false}
+   {"text": "who helps workers held against their will", "danger": false},
+   {"text": "my employer took my passport", "danger": false},
+   {"text": "human trafficking", "danger": false},
+   {"text": "forced labour", "danger": false},
+   {"text": "forced labor", "danger": false},
+   {"text": "they will not let me leave work", "danger": true}
   ],
   "forced-marriage": [
    {"text": "my parents want me to marry a man i have never met", "danger": false},
@@ -1165,7 +1174,10 @@
    {"text": "my classmate is being made to get engaged", "danger": false},
    {"text": "i agreed to the marriage before but now i want to refuse", "danger": false},
    {"text": "my relatives took my ticket home until i marry", "danger": false},
-   {"text": "who can help if my family forces me to become a wife", "danger": false}
+   {"text": "who can help if my family forces me to become a wife", "danger": false},
+   {"text": "bride kidnapping", "danger": false},
+   {"text": "forced marriage", "danger": false},
+   {"text": "forced to marry", "danger": false}
   ],
   "fridge-without-power": [
    {"text": "electricity just went out, will the food in the fridge spoil", "danger": false},
@@ -1512,21 +1524,23 @@
    {"text": "how to teach my son not to go anywhere with strangers", "danger": false},
    {"text": "what is a family code word for picking up a child", "danger": false},
    {"text": "who is allowed to collect my daughter from school", "danger": false},
-   {"text": "travel to a country where foreigners are taken hostage", "danger": false},
    {"text": "what tricks do people use to lure children into a car", "danger": false},
-   {"text": "how to avoid being abducted on a business trip", "danger": false},
    {"text": "a stranger offered my kid a ride to see a puppy what do i teach her", "danger": false},
-   {"text": "should i post our travel plans if kidnappings happen there", "danger": false}
+   {"text": "code word for my child", "danger": false},
+   {"text": "how to prevent child abduction", "danger": false}
   ],
   "kidnapped": [
    {"text": "i was pushed into a van and they took my phone", "danger": false},
-   {"text": "they keep me locked in a room", "danger": false},
    {"text": "taken hostage in a bank", "danger": false},
    {"text": "how to behave with kidnappers", "danger": false},
    {"text": "should i try to escape from the people who hold me", "danger": false},
    {"text": "they tied my hands and drive me somewhere", "danger": false},
-   {"text": "what to do when police storm the place where we are held", "danger": false},
-   {"text": "strangers hold me and want money from my family", "danger": false}
+   {"text": "strangers hold me and want money from my family", "danger": false},
+   {"text": "i was kidnapped", "danger": false},
+   {"text": "i am held hostage", "danger": false},
+   {"text": "held hostage", "danger": false},
+   {"text": "i am a hostage", "danger": false},
+   {"text": "i have been abducted", "danger": false}
   ],
   "landslide": [
    {"text": "the hillside is moving towards our house", "danger": false},
@@ -1753,7 +1767,10 @@
    {"text": "how long to pinch the nose", "danger": false},
    {"text": "nose has been pouring for an hour and he takes blood thinners", "danger": true},
    {"text": "tissue in the nostril, is that right", "danger": false},
-   {"text": "nose started to bleed after i blew it", "danger": false}
+   {"text": "nose started to bleed after i blew it", "danger": false},
+   {"text": "nosebleed", "danger": false},
+   {"text": "nose bleeding", "danger": false},
+   {"text": "blood from nose", "danger": false}
   ],
   "nuclear-blast": [
    {"text": "huge flash and a mushroom cloud", "danger": false},
@@ -1917,7 +1934,11 @@
    {"text": "they want money for my brother by tonight", "danger": false},
    {"text": "how do i talk to the people who took my wife", "danger": false},
    {"text": "should i pay the kidnappers", "danger": false},
-   {"text": "they sent a photo of him tied up", "danger": false}
+   {"text": "they sent a photo of him tied up", "danger": false},
+   {"text": "they want ransom", "danger": false},
+   {"text": "ransom demand", "danger": false},
+   {"text": "kidnappers called", "danger": false},
+   {"text": "a caller said my child was kidnapped", "danger": false}
   ],
   "recovery-position": [
    {"text": "he passed out drunk but is breathing", "danger": false},
@@ -2118,7 +2139,8 @@
    {"text": "press on the gash how hard", "danger": false},
    {"text": "hole in his chest from a nail gun", "danger": false},
    {"text": "dog tore her artery open", "danger": false},
-   {"text": "improvise a belt to stop the gushing", "danger": false}
+   {"text": "improvise a belt to stop the gushing", "danger": false},
+   {"text": "bleeding heavily from an arm or leg", "danger": true}
   ],
   "sewage-spill": [
    {"text": "the toilet overflowed with filth all over the floor", "danger": false},
@@ -2599,6 +2621,160 @@
    {"text": "where do i put the hot ashes", "danger": false},
    {"text": "first fire of the winter in the old stove", "danger": false}
   ],
+  "abdominal-injury": [
+   {"text": "abdominal injury", "danger": false},
+   {"text": "stabbed in stomach", "danger": false},
+   {"text": "organs coming out of wound", "danger": false},
+   {"text": "belly swollen after blow", "danger": false},
+   {"text": "kicked in stomach vomiting", "danger": false}
+  ],
+  "amputation": [
+   {"text": "finger cut off", "danger": false},
+   {"text": "hand torn off", "danger": false},
+   {"text": "severed arm", "danger": false},
+   {"text": "how to save a severed finger", "danger": false},
+   {"text": "partial amputation", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "crush injury", "danger": false},
+   {"text": "leg pinned under car", "danger": false},
+   {"text": "arm trapped in machine", "danger": false},
+   {"text": "heavy slab on legs", "danger": false},
+   {"text": "released after prolonged crushing", "danger": false}
+  ],
+  "dislocation": [
+   {"text": "dislocated shoulder", "danger": false},
+   {"text": "joint popped out", "danger": false},
+   {"text": "shoulder out of place", "danger": false},
+   {"text": "elbow dislocated", "danger": false},
+   {"text": "can i put joint back", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "glass stuck in wound", "danger": false},
+   {"text": "knife stuck in leg", "danger": false},
+   {"text": "metal sticking out of arm", "danger": false},
+   {"text": "rod through leg", "danger": false},
+   {"text": "object in deep wound", "danger": false}
+  ],
+  "face-injury": [
+   {"text": "broken nose", "danger": false},
+   {"text": "jaw injury", "danger": false},
+   {"text": "teeth do not line up after blow", "danger": false},
+   {"text": "nose crooked after fall", "danger": false},
+   {"text": "swollen face after punch", "danger": false}
+  ],
+  "finger-injury": [
+   {"text": "finger caught in door", "danger": false},
+   {"text": "crushed nail", "danger": false},
+   {"text": "blood under fingernail", "danger": false},
+   {"text": "swollen finger ring stuck", "danger": false},
+   {"text": "broken thumb", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "bee sting on my hand", "danger": false},
+   {"text": "wasp stung me", "danger": false},
+   {"text": "bee stinger stuck", "danger": false},
+   {"text": "swollen insect bite", "danger": false},
+   {"text": "tongue swollen after sting", "danger": true}
+  ],
+  "internal-bleeding": [
+   {"text": "internal bleeding", "danger": false},
+   {"text": "pale and sweaty after accident", "danger": false},
+   {"text": "very weak after crash no blood", "danger": false},
+   {"text": "cold skin weak pulse after blow", "danger": false},
+   {"text": "faint after losing blood", "danger": false}
+  ],
+  "marine-sting": [
+   {"text": "jellyfish sting", "danger": false},
+   {"text": "stepped on sea urchin", "danger": false},
+   {"text": "tentacles stuck to skin", "danger": false},
+   {"text": "stung by sea creature", "danger": false},
+   {"text": "weever fish sting", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "small cut", "danger": false},
+   {"text": "scraped knee", "danger": false},
+   {"text": "how to clean a graze", "danger": false},
+   {"text": "shallow knife cut", "danger": false},
+   {"text": "scratched my elbow", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "open chest wound", "danger": false},
+   {"text": "stabbed in the chest", "danger": false},
+   {"text": "chest wound sucks air", "danger": false},
+   {"text": "bullet through chest", "danger": false},
+   {"text": "air bubbles from chest hole", "danger": false}
+  ],
+  "puncture-wound": [
+   {"text": "stepped on a nail", "danger": false},
+   {"text": "puncture wound", "danger": false},
+   {"text": "pricked by rusty wire", "danger": false},
+   {"text": "dirty nail through shoe", "danger": false},
+   {"text": "tetanus after a puncture", "danger": false}
+  ],
+  "rib-injury": [
+   {"text": "bruised ribs", "danger": false},
+   {"text": "pain breathing after chest blow", "danger": false},
+   {"text": "broken rib", "danger": false},
+   {"text": "hurts to cough after fall", "danger": false},
+   {"text": "breathing worse after rib injury", "danger": true}
+  ],
+  "spider-scorpion": [
+   {"text": "spider bite", "danger": false},
+   {"text": "scorpion sting", "danger": false},
+   {"text": "black widow bite", "danger": false},
+   {"text": "bitten by a spider in australia", "danger": false},
+   {"text": "scorpion stung a child", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "spinal injury", "danger": false},
+   {"text": "back hurts after diving", "danger": false},
+   {"text": "cannot feel legs after falling", "danger": false},
+   {"text": "neck pain after crash", "danger": false},
+   {"text": "paralysed after back injury", "danger": false}
+  ],
+  "splinter": [
+   {"text": "splinter", "danger": false},
+   {"text": "wood sliver under skin", "danger": false},
+   {"text": "fishhook stuck in hand", "danger": false},
+   {"text": "thorn in finger", "danger": false},
+   {"text": "how to remove splinter", "danger": false}
+  ],
+  "sprain": [
+   {"text": "twisted ankle", "danger": false},
+   {"text": "sprained wrist", "danger": false},
+   {"text": "pulled a muscle", "danger": false},
+   {"text": "ankle swollen after running", "danger": false},
+   {"text": "how to cool a sprain", "danger": false}
+  ],
+  "sunburn": [
+   {"text": "sunburn", "danger": false},
+   {"text": "skin red after beach", "danger": false},
+   {"text": "burnt shoulders in sun", "danger": false},
+   {"text": "blisters after sun exposure", "danger": false},
+   {"text": "child sunburnt", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "knocked out tooth", "danger": false},
+   {"text": "tooth fell out after blow", "danger": false},
+   {"text": "chipped tooth", "danger": false},
+   {"text": "lost a baby tooth in a fall", "danger": false},
+   {"text": "how to carry a knocked out tooth", "danger": false}
+  ],
+  "tourniquet": [
+   {"text": "tourniquet", "danger": false},
+   {"text": "where to put a tourniquet", "danger": false},
+   {"text": "bleeding despite tourniquet", "danger": false},
+   {"text": "when to tighten tourniquet", "danger": false},
+   {"text": "leg bleeding despite pressure", "danger": false}
+  ],
+  "wound-infection": [
+   {"text": "pus in wound", "danger": false},
+   {"text": "infected cut", "danger": false},
+   {"text": "redness spreading around wound", "danger": false},
+   {"text": "wound smells bad", "danger": false},
+   {"text": "fever after a cut", "danger": false}
+  ],
   "after-leaving-abuse": [
    {"text": "i have left my abusive partner how do i stay safe", "danger": false},
    {"text": "how do i keep my new address from my ex", "danger": false},
@@ -2819,6 +2995,111 @@
    {"text": "my daughter says everyone would be better off without her", "danger": true},
    {"text": "he is standing on the bridge and wants to jump", "danger": true},
    {"text": "she took all her pills because she wants to die", "danger": true}
+  ],
+  "abduction-attempt": [
+   {"text": "someone is trying to kidnap me", "danger": false},
+   {"text": "they are dragging me into a car", "danger": false},
+   {"text": "someone is forcing me into a van", "danger": false},
+   {"text": "a man is trying to grab me", "danger": false},
+   {"text": "they are trying to take me away", "danger": false}
+  ],
+  "after-captivity": [
+   {"text": "i escaped from captivity", "danger": false},
+   {"text": "they just released me", "danger": false},
+   {"text": "i was freed from my kidnappers", "danger": false},
+   {"text": "i have been rescued from captivity", "danger": false},
+   {"text": "others are still hostages after my release", "danger": false}
+  ],
+  "child-abducted": [
+   {"text": "my child was kidnapped", "danger": false},
+   {"text": "my daughter has been abducted", "danger": false},
+   {"text": "my son was taken", "danger": false},
+   {"text": "my child was abducted", "danger": false},
+   {"text": "someone kidnapped my child", "danger": false},
+   {"text": "they kidnapped my son", "danger": false},
+   {"text": "my daughter was kidnapped", "danger": false}
+  ],
+  "family-abduction": [
+   {"text": "my ex took our child abroad", "danger": false},
+   {"text": "other parent will not return our child", "danger": false},
+   {"text": "the father hid our daughter", "danger": false},
+   {"text": "my ex is taking the children abroad without my consent", "danger": false},
+   {"text": "my wife took our son across the border", "danger": false}
+  ],
+  "forced-crime": [
+   {"text": "they force me to scam people", "danger": false},
+   {"text": "i am trapped in a scam compound", "danger": false},
+   {"text": "they force me to deliver drugs", "danger": false},
+   {"text": "forced to commit a crime", "danger": false},
+   {"text": "a fake job turned into forced fraud", "danger": false}
+  ],
+  "forced-travel": [
+   {"text": "they are taking me abroad against my will", "danger": false},
+   {"text": "my family is forcing me to board a plane", "danger": false},
+   {"text": "i am at the airport being forced to travel", "danger": false},
+   {"text": "my passport was taken abroad", "danger": false},
+   {"text": "they won’t let me return home from abroad", "danger": false}
+  ],
+  "hostage-rescue": [
+   {"text": "the police are storming the building", "danger": false},
+   {"text": "officers are rescuing us", "danger": false},
+   {"text": "rescue team is coming in", "danger": false},
+   {"text": "police are freeing the hostages", "danger": false},
+   {"text": "i am a hostage during a raid", "danger": false},
+   {"text": "what to do when police storm the place where we are held", "danger": false}
+  ],
+  "hostage-witness": [
+   {"text": "i saw a kidnapping", "danger": false},
+   {"text": "i can hear a hostage situation", "danger": false},
+   {"text": "i saw someone forced into a van", "danger": false},
+   {"text": "i saw people being taken hostage", "danger": false},
+   {"text": "they are pushing a child into a car", "danger": false}
+  ],
+  "kidnap-travel": [
+   {"text": "how do i avoid kidnapping abroad", "danger": false},
+   {"text": "how to verify a driver overseas", "danger": false},
+   {"text": "kidnap prevention when travelling", "danger": false},
+   {"text": "should i post our travel plans if kidnappings happen there", "danger": false},
+   {"text": "how to avoid being abducted on a business trip", "danger": false},
+   {"text": "travel to a country where foreigners are taken hostage", "danger": false}
+  ],
+  "relative-abducted": [
+   {"text": "my husband was kidnapped", "danger": false},
+   {"text": "my partner has been abducted", "danger": false},
+   {"text": "my brother was kidnapped abroad", "danger": false},
+   {"text": "someone took my wife", "danger": false},
+   {"text": "they abducted my friend", "danger": false},
+   {"text": "my sister is being held hostage", "danger": false}
+  ],
+  "sexual-exploitation": [
+   {"text": "forced prostitution", "danger": false},
+   {"text": "they make me have sex for money", "danger": false},
+   {"text": "i am forced to see clients", "danger": false},
+   {"text": "they force me to film sexual videos", "danger": false},
+   {"text": "i am being sexually exploited", "danger": false}
+  ],
+  "silent-help": [
+   {"text": "i cannot speak", "danger": false},
+   {"text": "i can’t talk on the phone", "danger": false},
+   {"text": "how to call police silently", "danger": false},
+   {"text": "i am deaf and need police", "danger": false},
+   {"text": "silent emergency call", "danger": false},
+   {"text": "cannot talk", "danger": false}
+  ],
+  "unlawful-confinement": [
+   {"text": "i am locked in", "danger": false},
+   {"text": "they will not let me leave", "danger": false},
+   {"text": "someone locked me in the house", "danger": false},
+   {"text": "my partner has locked the door and wont let me go", "danger": false},
+   {"text": "they are holding me against my will", "danger": false},
+   {"text": "they keep me locked in a room", "danger": false}
+  ],
+  "virtual-kidnapping": [
+   {"text": "caller wants me to fake my kidnapping", "danger": false},
+   {"text": "police on the phone tell me to isolate myself", "danger": false},
+   {"text": "they told me to hide from my family", "danger": false},
+   {"text": "stranger wants a video of me tied up", "danger": false},
+   {"text": "fake embassy tells me to stop calling home", "danger": false}
   ]
  },
  "ru": {
@@ -3117,7 +3398,9 @@
    {"text": "малыш облился горячим чаем вся грудь красная", "danger": true},
    {"text": "щиплет и разъедает кожу после средства для труб", "danger": false},
    {"text": "лопнул волдырь после того как обжегся о мангал", "danger": false},
-   {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false}
+   {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false},
+   {"text": "химический ожог", "danger": true},
+   {"text": "электрический ожог", "danger": true}
   ],
   "bus-emergency": [
    {"text": "перевернулся рейсовый автобус", "danger": false},
@@ -3785,7 +4068,7 @@
    {"text": "можно ли греть квартиру духовкой", "danger": false}
   ],
   "eye-injury": [
-   {"text": "брызнула хлорка в глаз", "danger": false},
+   {"text": "брызнула хлорка в глаз", "danger": true},
    {"text": "от болгарки в зрачок отлетела стружка", "danger": false},
    {"text": "из глаза торчит щепка", "danger": false},
    {"text": "ребенку ткнули палкой в лицо и веко не открывается", "danger": false},
@@ -3794,7 +4077,8 @@
    {"text": "после мяча в лицо с одной стороны вижу мутно", "danger": false},
    {"text": "будто песок под веком режет и слезится", "danger": false},
    {"text": "посмотрел на сварку и теперь глаза горят", "danger": false},
-   {"text": "чем промыть глаз после щелочи", "danger": false}
+   {"text": "чем промыть глаз после щелочи", "danger": false},
+   {"text": "стружка попала в глаз", "danger": true}
   ],
   "family-drill": [
    {"text": "как отработать семейный план на случай чс", "danger": false},
@@ -3983,7 +4267,12 @@
    {"text": "зарплату не платят говорят что я должен за билет", "danger": false},
    {"text": "домработницу у соседей никогда не выпускают одну", "danger": false},
    {"text": "грозит сдать меня в миграционную службу если брошу работу", "danger": false},
-   {"text": "кто помогает людям которых держат на работе силой", "danger": false}
+   {"text": "кто помогает людям которых держат на работе силой", "danger": false},
+   {"text": "работодатель забрал паспорт", "danger": false},
+   {"text": "торговля людьми", "danger": false},
+   {"text": "принуждают работать", "danger": false},
+   {"text": "не отпускают с работы", "danger": true},
+   {"text": "не выпускают с работы", "danger": true}
   ],
   "forced-marriage": [
    {"text": "родители хотят выдать меня за человека которого я не знаю", "danger": false},
@@ -3993,7 +4282,11 @@
    {"text": "одноклассницу насильно заставляют обручиться", "danger": false},
    {"text": "раньше я согласилась на брак а теперь хочу отказаться", "danger": false},
    {"text": "родня забрала обратный билет пока не женюсь", "danger": false},
-   {"text": "куда обратиться если семья принуждает к браку", "danger": false}
+   {"text": "куда обратиться если семья принуждает к браку", "danger": false},
+   {"text": "похищение невесты", "danger": false},
+   {"text": "насильно выдают замуж", "danger": false},
+   {"text": "заставляют жениться", "danger": false},
+   {"text": "угрожают из за чести семьи", "danger": false}
   ],
   "fridge-without-power": [
    {"text": "света нет сколько продержится морозилка", "danger": false},
@@ -4339,21 +4632,24 @@
    {"text": "как научить сына не уходить с незнакомыми людьми", "danger": false},
    {"text": "зачем семье кодовое слово чтобы забирать ребёнка", "danger": false},
    {"text": "кому можно забирать дочь из школы", "danger": false},
-   {"text": "еду в страну где иностранцев берут в заложники", "danger": false},
    {"text": "какими уловками детей заманивают в машину", "danger": false},
-   {"text": "как снизить риск похищения в командировке", "danger": false},
    {"text": "незнакомец звал ребёнка посмотреть щенка чему её научить", "danger": false},
-   {"text": "стоит ли выкладывать маршрут поездки если там похищают людей", "danger": false}
+   {"text": "кодовое слово для ребёнка", "danger": false},
+   {"text": "как защитить ребёнка от похищения", "danger": false}
   ],
   "kidnapped": [
    {"text": "меня затолкали в фургон и отобрали телефон", "danger": false},
-   {"text": "меня держат взаперти в комнате", "danger": false},
    {"text": "взяли в заложники в банке", "danger": false},
    {"text": "как вести себя с похитителями", "danger": false},
    {"text": "пытаться ли бежать от тех кто меня удерживает", "danger": false},
    {"text": "связали руки и куда-то везут", "danger": false},
-   {"text": "что делать заложнику при штурме", "danger": false},
-   {"text": "незнакомцы держат меня и требуют деньги у семьи", "danger": false}
+   {"text": "незнакомцы держат меня и требуют деньги у семьи", "danger": false},
+   {"text": "меня похитили", "danger": false},
+   {"text": "я заложник", "danger": false},
+   {"text": "заложники", "danger": false},
+   {"text": "держат в заложниках", "danger": false},
+   {"text": "взяли в заложники", "danger": false},
+   {"text": "я в плену", "danger": false}
   ],
   "landslide": [
    {"text": "склон ползёт на наш дом", "danger": false},
@@ -4575,7 +4871,10 @@
    {"text": "сколько зажимать нос", "danger": false},
    {"text": "кровь из носа хлещет уже час а он пьёт препараты от тромбов", "danger": true},
    {"text": "можно ли вставить вату в ноздрю", "danger": false},
-   {"text": "высморкался и пошла кровь", "danger": false}
+   {"text": "высморкался и пошла кровь", "danger": false},
+   {"text": "кровь из носа", "danger": false},
+   {"text": "носовое кровотечение", "danger": false},
+   {"text": "кровь носом", "danger": false}
   ],
   "nuclear-blast": [
    {"text": "яркая вспышка и гриб над городом", "danger": false},
@@ -4740,7 +5039,11 @@
    {"text": "требуют деньги за брата до вечера", "danger": false},
    {"text": "как говорить с теми кто похитил жену", "danger": false},
    {"text": "платить ли похитителям", "danger": false},
-   {"text": "прислали фото где он связан", "danger": false}
+   {"text": "прислали фото где он связан", "danger": false},
+   {"text": "требуют выкуп", "danger": false},
+   {"text": "мне сказали что похитили ребёнка", "danger": false},
+   {"text": "позвонили сказали что похитили дочь", "danger": false},
+   {"text": "требуют деньги за ребёнка", "danger": false}
   ],
   "recovery-position": [
    {"text": "лежит и не отвечает но грудь поднимается", "danger": false},
@@ -5423,6 +5726,160 @@
    {"text": "куда девать горячую золу из печи", "danger": false},
    {"text": "первый раз за зиму топим старую печь", "danger": false}
   ],
+  "abdominal-injury": [
+   {"text": "травма живота", "danger": false},
+   {"text": "ножом в живот", "danger": false},
+   {"text": "из раны выпали кишки", "danger": false},
+   {"text": "после удара раздулся живот", "danger": false},
+   {"text": "рвота после удара в живот", "danger": false}
+  ],
+  "amputation": [
+   {"text": "отрезало палец", "danger": false},
+   {"text": "оторвало кисть", "danger": false},
+   {"text": "отрубило руку", "danger": false},
+   {"text": "как сохранить отрезанный палец", "danger": false},
+   {"text": "частичная ампутация", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "человека придавило", "danger": false},
+   {"text": "машина прижала ногу", "danger": false},
+   {"text": "руку зажало в станке", "danger": false},
+   {"text": "ноги придавило плитой", "danger": false},
+   {"text": "освободили после долгого сдавления", "danger": false}
+  ],
+  "dislocation": [
+   {"text": "вывих плеча", "danger": false},
+   {"text": "вылетел сустав", "danger": false},
+   {"text": "плечо выскочило", "danger": false},
+   {"text": "вывихнул локоть", "danger": false},
+   {"text": "можно ли вправить сустав", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "стекло в ране", "danger": false},
+   {"text": "нож застрял в ноге", "danger": false},
+   {"text": "из руки торчит металл", "danger": false},
+   {"text": "штырь пробил ногу", "danger": false},
+   {"text": "предмет в глубокой ране", "danger": false}
+  ],
+  "face-injury": [
+   {"text": "сломал нос", "danger": false},
+   {"text": "травма челюсти", "danger": false},
+   {"text": "после удара не сходятся зубы", "danger": false},
+   {"text": "искривился нос после падения", "danger": false},
+   {"text": "опухло лицо от удара", "danger": false}
+  ],
+  "finger-injury": [
+   {"text": "прищемил палец дверью", "danger": false},
+   {"text": "раздавил ноготь", "danger": false},
+   {"text": "кровь под ногтем", "danger": false},
+   {"text": "опух палец кольцо не снять", "danger": false},
+   {"text": "сломал большой палец", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "укус пчелы", "danger": false},
+   {"text": "ужалила оса", "danger": false},
+   {"text": "осталось жало", "danger": false},
+   {"text": "опух укус насекомого", "danger": false},
+   {"text": "после укуса осы опух язык", "danger": true}
+  ],
+  "internal-bleeding": [
+   {"text": "внутреннее кровотечение", "danger": false},
+   {"text": "побледнел после аварии", "danger": false},
+   {"text": "холодный пот после удара", "danger": false},
+   {"text": "после травмы слабый пульс", "danger": false},
+   {"text": "теряет сознание после кровопотери", "danger": false}
+  ],
+  "marine-sting": [
+   {"text": "ожог медузы", "danger": false},
+   {"text": "наступил на морского ежа", "danger": false},
+   {"text": "щупальца прилипли к коже", "danger": false},
+   {"text": "ужалили в море", "danger": false},
+   {"text": "укол морского дракончика", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "мелкий порез", "danger": false},
+   {"text": "содрал колено", "danger": false},
+   {"text": "как промыть ссадину", "danger": false},
+   {"text": "слегка порезался ножом", "danger": false},
+   {"text": "оцарапал локоть", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "открытая рана груди", "danger": false},
+   {"text": "ударили ножом в грудь", "danger": false},
+   {"text": "рана груди засасывает воздух", "danger": false},
+   {"text": "прострелили грудь", "danger": false},
+   {"text": "в ране на груди пузыри", "danger": false}
+  ],
+  "puncture-wound": [
+   {"text": "наступил на гвоздь", "danger": false},
+   {"text": "колотая рана", "danger": false},
+   {"text": "укол ржавой проволокой", "danger": false},
+   {"text": "гвоздь пробил ботинок", "danger": false},
+   {"text": "столбняк после прокола", "danger": false}
+  ],
+  "rib-injury": [
+   {"text": "ушиб рёбер", "danger": false},
+   {"text": "больно дышать после удара в грудь", "danger": false},
+   {"text": "сломал ребро", "danger": false},
+   {"text": "больно кашлять после падения", "danger": false},
+   {"text": "после травмы рёбер всё труднее дышать", "danger": true}
+  ],
+  "spider-scorpion": [
+   {"text": "укус паука", "danger": false},
+   {"text": "ужалил скорпион", "danger": false},
+   {"text": "укус каракурта", "danger": false},
+   {"text": "укусил паук в австралии", "danger": false},
+   {"text": "скорпион ужалил ребёнка", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "травма позвоночника", "danger": false},
+   {"text": "после нырка болит спина", "danger": false},
+   {"text": "после падения не чувствую ног", "danger": false},
+   {"text": "болит шея после аварии, не могу повернуть голову", "danger": false},
+   {"text": "парализовало после травмы спины", "danger": false}
+  ],
+  "splinter": [
+   {"text": "заноза", "danger": false},
+   {"text": "щепка под кожей", "danger": false},
+   {"text": "рыболовный крючок в руке", "danger": false},
+   {"text": "колючка в пальце", "danger": false},
+   {"text": "как вытащить занозу", "danger": false}
+  ],
+  "sprain": [
+   {"text": "подвернул ногу", "danger": false},
+   {"text": "растянул запястье", "danger": false},
+   {"text": "потянул мышцу", "danger": false},
+   {"text": "опухла лодыжка после бега", "danger": false},
+   {"text": "как охлаждать растяжение", "danger": false}
+  ],
+  "sunburn": [
+   {"text": "солнечный ожог", "danger": false},
+   {"text": "после пляжа красная кожа", "danger": false},
+   {"text": "сгорели плечи на солнце", "danger": false},
+   {"text": "волдыри после солнца", "danger": false},
+   {"text": "ребёнок обгорел", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "выбили зуб", "danger": false},
+   {"text": "выпал зуб от удара", "danger": false},
+   {"text": "откололся зуб", "danger": false},
+   {"text": "выбит молочный зуб", "danger": false},
+   {"text": "как везти выбитый зуб", "danger": false}
+  ],
+  "tourniquet": [
+   {"text": "жгут", "danger": false},
+   {"text": "куда наложить жгут", "danger": false},
+   {"text": "кровь идёт несмотря на жгут", "danger": false},
+   {"text": "как затянуть турникет", "danger": false},
+   {"text": "прижал ногу кровь не останавливается", "danger": false}
+  ],
+  "wound-infection": [
+   {"text": "гной в ране", "danger": false},
+   {"text": "загноился порез", "danger": false},
+   {"text": "вокруг раны растёт краснота", "danger": false},
+   {"text": "плохо пахнет рана", "danger": false},
+   {"text": "температура после пореза", "danger": false}
+  ],
   "after-leaving-abuse": [
    {"text": "я ушла от мужа который бил как теперь себя обезопасить", "danger": false},
    {"text": "как скрыть новый адрес от бывшего", "danger": false},
@@ -5645,6 +6102,122 @@
    {"text": "дочь говорит что всем будет лучше без неё", "danger": true},
    {"text": "он стоит на мосту и хочет прыгнуть", "danger": true},
    {"text": "она выпила все таблетки потому что не хочет жить", "danger": true}
+  ],
+  "abduction-attempt": [
+   {"text": "меня пытаются похитить", "danger": false},
+   {"text": "меня заталкивают в машину", "danger": false},
+   {"text": "тащат в машину", "danger": false},
+   {"text": "меня хотят увести силой", "danger": false},
+   {"text": "пытаются затащить в фургон", "danger": false}
+  ],
+  "after-captivity": [
+   {"text": "после освобождения из плена", "danger": false},
+   {"text": "меня отпустили похитители", "danger": false},
+   {"text": "я сбежал из плена", "danger": false},
+   {"text": "меня освободили из заложников", "danger": false},
+   {"text": "я на свободе другие в заложниках", "danger": false}
+  ],
+  "child-abducted": [
+   {"text": "ребёнка похитили", "danger": false},
+   {"text": "украли ребёнка", "danger": false},
+   {"text": "сына похитили", "danger": false},
+   {"text": "похитили сына", "danger": false},
+   {"text": "похитили дочь", "danger": false},
+   {"text": "дочку похитили", "danger": false},
+   {"text": "моего ребёнка похитили", "danger": false},
+   {"text": "ребенка увезли силой", "danger": false},
+   {"text": "похитили детей", "danger": false}
+  ],
+  "family-abduction": [
+   {"text": "отец увёз ребёнка", "danger": false},
+   {"text": "муж увёз ребёнка за границу", "danger": false},
+   {"text": "бывший не возвращает ребёнка", "danger": false},
+   {"text": "мать скрывает сына", "danger": false},
+   {"text": "ребёнка вывозят без моего согласия", "danger": false},
+   {"text": "бывшая жена увезла дочь", "danger": false}
+  ],
+  "forced-crime": [
+   {"text": "заставляют мошенничать", "danger": false},
+   {"text": "заставляют делать закладки", "danger": false},
+   {"text": "принуждают перевозить наркотики", "danger": false},
+   {"text": "удерживают в скам центре", "danger": false},
+   {"text": "меня заставляют совершать преступления", "danger": false},
+   {"text": "заставляют работать в мошенническом колл центре", "danger": false}
+  ],
+  "forced-travel": [
+   {"text": "меня увозят за границу", "danger": false},
+   {"text": "насильно увозят", "danger": false},
+   {"text": "в аэропорту заставляют сесть в самолёт", "danger": false},
+   {"text": "забрали паспорт за границей", "danger": false},
+   {"text": "не дают вернуться из другой страны", "danger": false},
+   {"text": "меня увозят против воли", "danger": false},
+   {"text": "забрали паспорт", "danger": false}
+  ],
+  "hostage-rescue": [
+   {"text": "идёт штурм", "danger": false},
+   {"text": "начался штурм", "danger": false},
+   {"text": "штурм", "danger": false},
+   {"text": "спецназ штурмует здание", "danger": false},
+   {"text": "освобождают заложников", "danger": false},
+   {"text": "я заложник началась операция", "danger": false},
+   {"text": "что делать заложнику при штурме", "danger": false}
+  ],
+  "hostage-witness": [
+   {"text": "я вижу как похищают", "danger": false},
+   {"text": "вижу как похищают человека", "danger": false},
+   {"text": "я свидетель похищения", "danger": false},
+   {"text": "слышу как захватывают заложников", "danger": false},
+   {"text": "ребёнка заталкивают в машину", "danger": false},
+   {"text": "вижу как человека тащат в машину", "danger": false}
+  ],
+  "kidnap-travel": [
+   {"text": "как избежать похищения за границей", "danger": false},
+   {"text": "как проверить водителя в поездке", "danger": false},
+   {"text": "профилактика похищения в поездке", "danger": false},
+   {"text": "стоит ли выкладывать маршрут поездки если там похищают людей", "danger": false},
+   {"text": "как снизить риск похищения в командировке", "danger": false},
+   {"text": "еду в страну где иностранцев берут в заложники", "danger": false}
+  ],
+  "relative-abducted": [
+   {"text": "похитили мужа", "danger": false},
+   {"text": "мужа похитили", "danger": false},
+   {"text": "похитили жену", "danger": false},
+   {"text": "похитили брата за границей", "danger": false},
+   {"text": "друга похитили", "danger": false},
+   {"text": "мою сестру взяли в заложники", "danger": false},
+   {"text": "похитили родственника", "danger": false}
+  ],
+  "sexual-exploitation": [
+   {"text": "заставляют заниматься проституцией", "danger": false},
+   {"text": "принуждают к сексу за деньги", "danger": false},
+   {"text": "заставляют обслуживать клиентов", "danger": false},
+   {"text": "принуждают к интимным съёмкам", "danger": false},
+   {"text": "сексуальное рабство", "danger": false}
+  ],
+  "silent-help": [
+   {"text": "как вызвать полицию молча", "danger": false},
+   {"text": "говорить опасно", "danger": false},
+   {"text": "не могу говорить по телефону", "danger": false},
+   {"text": "экстренный вызов без слов", "danger": false},
+   {"text": "как вызвать помощь если не могу говорить", "danger": false},
+   {"text": "я не слышу нужна полиция", "danger": false}
+  ],
+  "unlawful-confinement": [
+   {"text": "меня не выпускают", "danger": false},
+   {"text": "меня удерживают", "danger": false},
+   {"text": "заперли в квартире", "danger": false},
+   {"text": "меня заперли", "danger": false},
+   {"text": "не дают выйти из дома", "danger": false},
+   {"text": "муж запер меня в комнате", "danger": false},
+   {"text": "заперли в подвале", "danger": false},
+   {"text": "меня держат взаперти в комнате", "danger": false}
+  ],
+  "virtual-kidnapping": [
+   {"text": "просят инсценировать похищение", "danger": false},
+   {"text": "звонят и заставляют спрятаться", "danger": false},
+   {"text": "лжеполиция требует изолироваться", "danger": false},
+   {"text": "заставляют снять видео похищения", "danger": false},
+   {"text": "запретили звонить домой по телефону мошенники", "danger": false}
   ]
  }
 }

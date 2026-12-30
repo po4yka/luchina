@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5df1c6d4ffabf2ed",
+      "findings": [
+        {
+          "text": "Step 1, High, EN/RU: Require immediate medical help for deeply embedded fishhooks regardless of proximity to listed structures (MedlinePlus Fishhook removal L76).",
+          "resolution": "Step 1 now sends a deep hook to immediate care as in MedlinePlus, Fishhook removal."
+        },
+        {
+          "text": "Steps 1–2, High, EN/RU: Exclude splinters in or near the eye from self-removal and direct users to medical care (MedlinePlus Splinter removal L62).",
+          "resolution": "Steps 1 and 2 require medical help near the eye and exclude removal there, as in MedlinePlus, Splinter removal."
+        },
+        {
+          "text": "Step 1, High, EN/RU: Add instructions to keep an injured eye still and protect it without pressure or contact with an embedded hook (MedlinePlus Fishhook removal L77).",
+          "resolution": "Step 1 now keeps the eye still and protects it from contact, as in MedlinePlus, Fishhook removal."
+        },
+        {
+          "text": "Steps 1–2, High, EN/RU: Resolve the conflicting urgency for embedded glass and explicitly exclude glass in a wound from the separate tweezer instructions (NHS Cuts and grazes L62 and MedlinePlus Splinter removal L47–50).",
+          "resolution": "Step 1 follows NHS Cuts and grazes for glass in a wound. Step 2 excludes glass and hooks."
+        },
+        {
+          "text": "Step 3, Moderate, EN/RU: Add clinician contact after a fishhook injury when tetanus vaccination is overdue or uncertain (MedlinePlus Fishhook removal L82–84).",
+          "resolution": "Step 3 now includes the uncertain or overdue vaccination condition from MedlinePlus, Fishhook removal."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5df1c6d4ffabf2ed",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "42d7fec6e38b1d2c",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages omit emergency escalation for uncontrolled or spurting bleeding, loss of sensation or impaired movement near the wound (NHS cuts and grazes L55–59).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Both languages omit bleeding control around an embedded object, including firm pressure on either side without pressing the object (NHS cuts and grazes L23–25).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Both languages omit lying down with the head slightly raised for a fishhook in the eye (MedlinePlus fishhook removal L77).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Both languages direct people with embedded glass or a deep wound to immediate medical help without specifying emergency services or an emergency department and avoiding self-driving (NHS cuts and grazes L55–66).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — Moderate — Both languages leave a superficial fishhook with an unembedded barb without a removal or referral pathway (MedlinePlus fishhook removal L62).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — Moderate — Both languages provide no next action for a superficial splinter that cannot be grasped or removed with tweezers (MedlinePlus splinter removal L54–62).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High — Both languages fail to limit washing and drying to completed removal, leaving the standalone screen applicable to retained objects and eye injuries (MedlinePlus splinter removal L61, fishhook removal L76–77).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Moderate — Both languages apply conditional splinter dressing advice to fishhook wounds without specifying a loose sterile dressing and avoiding tape closure (MedlinePlus fishhook removal L69–75).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Moderate — Both languages omit increasing pain or drainage after fishhook removal and urgent assessment for fever or general illness after a cut (MedlinePlus fishhook removal L84, NHS cuts and grazes L46–52).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "42d7fec6e38b1d2c",
+      "findings": [
+        {
+          "text": "Step 1 (high, urgent omission): Omits how to control heavy bleeding around an embedded object by pressing on either side without pressing on the object and calling emergency services if bleeding cannot be stopped (cuts-and-grazes).",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "content": "42d7fec6e38b1d2c",
+  "decision": null
+}

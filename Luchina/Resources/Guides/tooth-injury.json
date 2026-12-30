@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "tooth-injury",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "knocked-out-tooth": {
+      "title": "Knocked-out tooth",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/knocked-out-tooth/",
+      "region": "GB",
+      "published": "2025-02-06",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "tooth": {
+      "title": "Chipped, broken or cracked tooth",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/chipped-broken-or-cracked-tooth/",
+      "region": "GB",
+      "published": "2025-01-09",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Knocked-out or broken tooth",
+    "ru": "Выбитый или сломанный зуб"
+  },
+  "scope": {
+    "en": "For baby and permanent teeth.",
+    "ru": "Для молочных и постоянных зубов."
+  },
+  "terms": {
+    "en": "tooth knocked out dental chipped cracked dentist",
+    "ru": "выбили выбит сломан зуб зубы скол стоматолог молочный"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Hold a knocked-out tooth only by the white crown. Never replace a baby tooth. If a permanent tooth cannot go straight back, put it in milk now. Get emergency dental care immediately even if the tooth is lost.",
+        "ru": "Держите выбитый зуб только за белую коронку. Молочный зуб не вставляйте. Если постоянный зуб нельзя сразу вернуть на место, положите его в молоко. Срочно обратитесь к стоматологу, даже если зуб потерян."
+      },
+      "support": [
+        {
+          "source": "knocked-out-tooth",
+          "passage": "What to do if a tooth has been knocked out"
+        },
+        {
+          "source": "knocked-out-tooth",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "knocked-out-tooth",
+          "passage": "First aid"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold a permanent tooth by its white crown. Do not touch the root. If dirty, rinse gently with milk or saline.",
+        "ru": "Постоянный зуб берите за белую коронку. Корень не трогайте. Если зуб грязный, осторожно ополосните молоком или физраствором."
+      },
+      "support": [
+        {
+          "source": "knocked-out-tooth",
+          "passage": "What to do if a tooth has been knocked out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For your own permanent tooth, if it fits easily, put it back and bite gently on clean cloth. If unsure or unable to replace it, put it in milk and take it to the dentist immediately.",
+        "ru": "Свой постоянный зуб можно вернуть на место, если он входит легко. Осторожно прикусите чистую ткань. Если сомневаетесь или вставить зуб не получается, положите его в молоко и сразу везите к стоматологу."
+      },
+      "support": [
+        {
+          "source": "knocked-out-tooth",
+          "passage": "What to do if a tooth has been knocked out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If only a piece broke off, keep the piece in milk or saliva and take it to a dentist.",
+        "ru": "Если откололся кусочек зуба, сохраните его в молоке или слюне и отнесите стоматологу."
+      },
+      "support": [
+        {
+          "source": "tooth",
+          "passage": "What to do if you chip or break a tooth"
+        }
+      ]
+    }
+  ]
+}
