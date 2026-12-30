@@ -106,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not enter smoke. Trapped, or safe inside with no instruction to leave? Keep the door closed and call the emergency number now.\n\nIf heat, smoke or fire reaches you or the plan or emergency services require evacuation, warn others and leave now by a safe route. Check the door and handle with the back of your hand. Keep it shut if either is warm or smoke leaks through. Otherwise open slowly. Use stairs unless firefighters direct otherwise. Call from safety.\n\nGive the address, floor, flat and fire location if known. Say how many are trapped and why.",
-        "ru": "Не выходите в дым. Если путь отрезан или вам внутри ничего не угрожает и уходить не требуется, держите дверь закрытой и сразу вызовите пожарных.\n\nЕсли до вас дошли жар, дым или огонь либо эвакуации требует план дома или экстренная служба, предупредите других и сразу уходите безопасным путём. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Иначе открывайте медленно. Идите по лестнице, если пожарные не распорядились иначе. Звоните из безопасного места.\n\nНазовите адрес, этаж, квартиру и где горит, если знаете. Скажите, сколько человек не могут выйти и почему."
+        "en": "Fire elsewhere in the building? If heat, smoke or fire threatens you, or the plan or emergency services require evacuation, leave by a safe route now. Follow the plan for an alarm. Crawl low under smoke inside. Do not enter smoky stairs or corridors.\n\nTrapped, or safe inside without orders to leave? Shut the door and call the emergency number now. If leaving, call from safety. Give your address, floor, flat, number trapped and fire location if known.\n\nCheck doors and handles with the back of your hand. Keep it shut if either is warm or smoke leaks through.",
+        "ru": "Горит вне вашей квартиры? Если угрожают жар, дым или огонь либо план дома или спасатели требуют эвакуации, сразу уходите безопасным путём. При сигнале тревоги действуйте по плану. Под дымом в квартире ползите. Не входите в задымлённый коридор или на лестницу в дыму.\n\nПуть отрезан или внутри безопасно и уходить не требуется? Закройте дверь и сразу вызовите пожарных. При эвакуации звоните из безопасного места. Назовите адрес, этаж, квартиру, сколько человек не могут выйти и где горит, если знаете.\n\nПроверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте."
       },
       "support": [
         {
@@ -156,8 +156,8 @@
         },
         {
           "label": {
-            "en": "In danger, no safe exit",
-            "ru": "Есть угроза, выход отрезан"
+            "en": "No safe exit",
+            "ru": "Нет безопасного выхода"
           },
           "step": 6
         }
@@ -200,13 +200,20 @@
             "ru": "По плану или команде остаёмся"
           },
           "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Нет безопасного выхода"
+          },
+          "step": 6
         }
       ]
     },
     {
       "text": {
-        "en": "Stay inside while safe unless the plan, firefighters or police require evacuation. Close windows as the plan requires. Close the door, block gaps with cloth and wait by a window. If heat, smoke or fire reaches you, warn others and leave now if you have a safe way out. Otherwise take refuge in a safer room and close the door. Call for help now or update the operator.",
-        "ru": "Оставайтесь внутри, пока безопасно и план, пожарные или полиция не требуют эвакуации. Если так предписывает план, закройте окна. Закройте дверь, заткните щели тканью и ждите у окна. Если до вас дошли жар, дым или огонь, предупредите других и сразу уходите, если есть безопасный выход. Иначе укройтесь в более безопасной комнате и закройте дверь. Сразу вызовите спасателей или сообщите диспетчеру, что изменилось."
+        "en": "Stay inside while safe unless the plan, firefighters or police require evacuation. Close windows as the plan requires or immediately if smoke comes in. Close the door, block gaps with cloth and wait by a window. If heat, smoke or fire reaches you, warn others and leave now if you have a safe way out. Otherwise take refuge in a safer room and close the door. Call for help now or update the operator.",
+        "ru": "Оставайтесь внутри, пока безопасно и план, пожарные или полиция не требуют эвакуации. Закройте окна по плану дома или сразу, если через них идёт дым. Закройте дверь, заткните щели тканью и ждите у окна. Если до вас дошли жар, дым или огонь, предупредите других и сразу уходите, если есть безопасный выход. Иначе укройтесь в более безопасной комнате и закройте дверь. Сразу вызовите спасателей или сообщите диспетчеру, что изменилось."
       },
       "support": [
         {
@@ -228,6 +235,10 @@
         {
           "source": "diverse",
           "passage": "Introduction and Fire Action procedures"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you cannot get out"
         }
       ],
       "choices": [
@@ -249,8 +260,8 @@
     },
     {
       "text": {
-        "en": "When in danger or required to leave, warn others and take a safe route now. Leave belongings. Before opening a door, check it and the handle with the back of your hand. If either is warm or smoke comes through, keep it shut and try another safe exit. Otherwise open slowly and shut it if you see fire or thick smoke. Close doors. Use stairs, a lift only if firefighters direct you. Sound the alarm on your way out. Do not enter a smoke-filled route. If you meet smoke, stay low. If blocked, return to your flat or a safer neighbour’s flat if safe, close the door and call for rescue.",
-        "ru": "Если вам угрожает опасность или пора эвакуироваться, предупредите других и сразу уходите безопасным путём. Оставьте вещи. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте и ищите другой безопасный выход. Иначе открывайте медленно. При огне или густом дыме сразу закройте. Закрывайте двери. Идите по лестнице, лифт — только по команде пожарных. По пути включите пожарную сигнализацию. Не входите в дым. Если дым застал вас в пути, держитесь ниже. Если путь отрезан и это безопасно, вернитесь к себе или укройтесь у соседей, где безопаснее. Закройте дверь и вызовите спасателей."
+        "en": "When in danger or required to leave, warn others and take a safe route now. Leave belongings. Before opening a door, check it and the handle with the back of your hand. If either is warm or smoke comes through, keep it shut and try another safe exit. Otherwise open slowly and shut it if you see fire or thick smoke. Close doors. Use stairs, a lift only if firefighters direct you. Sound the alarm on your way out. Crawl low under smoke inside the flat. Do not enter a smoky corridor or stairwell. Smoke in the corridor or stairwell? Turn back and stay low. If safe, return to your flat or a safer neighbour’s flat. Close the door and call for rescue.",
+        "ru": "Если вам угрожает опасность или пора эвакуироваться, предупредите других и сразу уходите безопасным путём. Оставьте вещи. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте и ищите другой безопасный выход. Иначе открывайте медленно. При огне или густом дыме сразу закройте. Закрывайте двери. Идите по лестнице, лифт — только по команде пожарных. По пути включите пожарную сигнализацию. Под дымом в квартире ползите. Не входите в задымлённый коридор или на лестницу в дыму. В коридоре или на лестнице дым? Поверните назад, держитесь ниже. Если безопасно, вернитесь к себе или укройтесь у соседей, где безопаснее. Закройте дверь и вызовите спасателей."
       },
       "support": [
         {
@@ -330,8 +341,8 @@
     },
     {
       "text": {
-        "en": "If you cannot get out safely, gather in a room away from the fire, preferably with a window. Close the door. Call the emergency number now. Give your current location, even if you are in a neighbour’s flat. Give the address, floor, flat, room, number trapped and what blocks your exit. Report any agreed evacuation arrangements. Seal door gaps and vents with cloth. At the window, shout for help and signal with a light-coloured cloth or flashlight. Open the window only if safe. Close it at once if smoke enters. Do not jump or climb down from a height.",
-        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите спасателей. Скажите, где вы сейчас, даже если укрылись у соседей. Назовите адрес, этаж, квартиру и комнату. Скажите, сколько вас и что мешает выйти. Сообщите о согласованном порядке эвакуации, если он есть. Закройте тканью щели у двери и вентиляцию. У окна зовите на помощь и подайте сигнал светлой тканью или фонариком. Открывайте окно только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь с высоты ни из окна, ни с балкона."
+        "en": "If you cannot get out safely, gather in a room away from the fire, preferably with a window. Close the door. If smoke gets in, stay low. Call the emergency number now. Follow the operator’s instructions and report any change. Give your current location, even if you are in a neighbour’s flat. Give the address, floor, flat, room, number trapped and what blocks your exit. Report any agreed evacuation arrangements. Seal door gaps and vents with cloth. At the window, shout for help and signal with a light-coloured cloth or flashlight. Open the window only if safe. Close it at once if smoke enters. Do not jump or climb down from a height.",
+        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Если внутрь идёт дым, держитесь ниже. Сразу вызовите спасателей. Следуйте указаниям диспетчера и сообщайте об изменениях. Скажите, где вы сейчас, даже если укрылись у соседей. Назовите адрес, этаж, квартиру и комнату. Скажите, сколько вас и что мешает выйти. Сообщите о согласованном порядке эвакуации, если он есть. Закройте тканью щели у двери и вентиляцию. У окна зовите на помощь и подайте сигнал светлой тканью или фонариком. Открывайте окно только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь с высоты ни из окна, ни с балкона."
       },
       "support": [
         {

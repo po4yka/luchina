@@ -1,5 +1,5 @@
 {
-  "content": "78afef03413837a2",
+  "content": "c4d094f827f8a678",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -228,6 +228,70 @@
         {
           "text": "Step 2, ru: 'дымит, горит или уже погас' does not clearly carry 'was smoking'. 'Погас' refers to something that was alight and can be read oddly for a battery. A user whose battery smoked earlier and then stopped may not think this route applies. Sources: NSW L43; Lithium L75–77.",
           "resolution": "Corrected. The Russian opening of step 2 now explicitly covers both past smoke and past fire. See Fire and Rescue NSW, If overheating, on calling after signs have stopped."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78afef03413837a2",
+      "findings": [
+        {
+          "text": "Step 1: For hissing, swelling, leaks and other non-flame warning signs, evacuation and the emergency call come after a lengthy list and an unplugging exception. Put getting away and calling alongside the warning signs, before the narrow overheating exception, because failure can escalate rapidly (nsw L22–31, raleigh L49–57).",
+          "resolution": "Corrected. Step 1 now tells everyone to move away and call in the warning-sign paragraph, before the exception for a safe socket already at hand. See Fire and Rescue NSW, Warning signs, and City of Raleigh Fire Department, How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "text": "Steps 2–3: Urgent medical help is stated generally, but the specific emergency-care threshold for burns larger than a 20-cent piece is omitted. Tell callers to report these burns immediately and follow the emergency operator's instructions (nsw L19).",
+          "resolution": "Steps 2 and 3 already call emergency services and require urgent medical attention for all exposed people. They now explicitly report any burn during that call. Fire and Rescue NSW, If on fire, gives an Australian coin as an emergency threshold. Reporting all burns covers that group without asking people to identify a foreign coin or measure a burn first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78afef03413837a2",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): for swelling, hissing, fumes and similar signs, 'get everyone away' comes only after the unplugging exception. A listener may linger beside a failing battery. Put getting away immediately after 'Do not touch', before the unplugging condition (signs L93–98, nsw warning signs).",
+          "resolution": "Corrected. Step 1 places evacuation and the call with the danger signs before the narrow exception for a small device that has just started overheating. See New York DHSES, warning signs, and Fire and Rescue NSW, Warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "180fdf843c574cba",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The instruction to call emergency services even for isolated early overheating extends beyond the supplied evidence. NY signs 84–98 and Raleigh 49–57 identify extreme heat, while NSW 34–43 discusses early overheating and calling even after visible smoke or flames cease. Distinguish isolated early overheating from emergency warning signs or supply explicit support for universal emergency calls.",
+          "resolution": "Confirmed. FDNY G-93, section 7, Lithium-ion battery safety, page 28, explicitly lists overheating alone among the reasons to stop use or charging and call emergency services. This does not include the normal warmth described by New York DHSES. Fire and Rescue NSW also includes the emergency call under If overheating. Source checked 2026-12-30, https://www.nyc.gov/assets/fdny/downloads/pdf/business/cof-g93-noe-study-materials.pdf#page=28"
+        },
+        {
+          "text": "Steps 2–3: The burn instructions omit the emergency-care threshold. NSW 19 specifically requires emergency care for burns larger than an Australian 20-cent coin. State this threshold and explicitly request emergency medical care for qualifying burns during the call.",
+          "resolution": "No change. Steps 2 and 3 already call emergency services, require the caller to report every burn and seek urgent care for every exposure. This includes all burns above the Fire and Rescue NSW threshold. The reader need not identify an Australian coin or measure a burn before the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "180fdf843c574cba",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'Only a small device just starting to overheat' reads as an exception to the preceding instruction to get away and call, and gives only unplugging advice. Add that everyone must still get away and the emergency number must still be called, as step 3 does.",
+          "resolution": "Clarified in step 1. The restricted safe-disconnection case does not cancel evacuation or the emergency call. See FDNY G-93, section 7, and Fire and Rescue NSW, If overheating."
+        },
+        {
+          "text": "Step 3 (EN and RU): for swelling, hissing or other danger signs, the step discusses unplugging an early-overheating device before telling people to get away. Put 'Get everyone away and call now' first and the conditional unplugging note after it.",
+          "resolution": "Step 3 now gives evacuation and emergency calling before the narrow unplugging condition. See New York DHSES, warning signs, and City of Raleigh Fire Department, How Do I Know If My Battery Is Defective?"
         }
       ]
     }

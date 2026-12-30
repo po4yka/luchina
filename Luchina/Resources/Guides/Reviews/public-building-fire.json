@@ -1,5 +1,5 @@
 {
-  "content": "31f27ecff04880d4",
+  "content": "7c3524aff0a813a7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -237,6 +237,94 @@
         {
           "text": "Step 5, en and ru, shelter-in-place branch: 'alert the operator immediately' (ru: «сразу сообщите диспетчеру») comes before leaving or moving to a safer room. Someone not already on the line could stay in heat or smoke to make the call instead of getting away first. Sources: escape, If you discover a fire (get out, then call once safely outside); high, If a fire occurs (proceed to the stair exit, then call).",
           "resolution": "The shelter paragraph now puts movement before the call from safety. USFA, If a fire occurs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "31f27ecff04880d4",
+      "findings": [
+        {
+          "text": "Step 1: Readers are told to leave immediately before receiving door safety checks, and the direct outside branch bypasses those checks entirely. Ready.gov and Fire Kills L67 require checking before opening. Put the essential warning against opening warm or smoke-leaking doors before the first movement instruction.",
+          "resolution": "Step 1 now warns against opening warm doors and doors with smoke in the gaps before giving the exit instruction. The outside option is for people already out. See escape and fires."
+        },
+        {
+          "text": "Step 5: The shelter branch says only to report the fire, without explicitly directing an emergency call or giving the shelter location. The preceding step requires a call only when escape is blocked. USFA L157, L170 and National 911 Program L132 support calling for help and identifying the room. Make this explicit before sealing gaps.",
+          "resolution": "Step 5 now tells the reader to call emergency services and give the address, floor and room on sheltering. See high, room and call."
+        },
+        {
+          "text": "Step 5: The floor-change branch can end on another floor without any instruction to call emergency services. USFA L157 and L171 support following relocation instructions and calling for help. Direct readers to call from the safe destination if they have not already called.",
+          "resolution": "Step 5 now requires a call from the safe floor if the reader has not called and a location report. See high."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "31f27ecff04880d4",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU), shelter-in-place branch: it says only to \"report the fire\", with no instruction to call the emergency number now or to give your floor and room. The explicit call appears under \"Trapped?\", which a person told to shelter may not think applies, so rescuers may not learn where they are. The high, room and call sources support this. Change to: call the emergency number now and give the address, floor and room.",
+          "resolution": "Step 5 gives the emergency call and location before sealing gaps on the shelter path. See high, room and call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "879c31e3d4fb6987",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The opening puts door checks before the immediate response to an alarm and delays the trapped-person instructions until the end of a long paragraph. Hotel L57–58 and high L162–170 require prompt action. Lead with the evacuation or shelter decision and immediate call if trapped, keeping door precautions before opening doors.",
+          "resolution": "Step 1 now leads with the exit decision and emergency call. The door check is separate and applies before opening a door. See hotel and high."
+        },
+        {
+          "text": "Step 5 (EN/RU): The terminal step combines four scenarios in nearly 200 English words, burying urgent relocation and rescue instructions. High L170–171 distinguishes sheltering from directed relocation. Split these into selectable branches with direct routes to the trapped and outside instructions.",
+          "resolution": "Steps 3 and 4 now separate shelter from relocation. Both lead directly to rescue, the assembly point or waiting in safety."
+        },
+        {
+          "text": "Step 5 (EN/RU): People who have already called and then move to another floor may interpret the conditional call instruction as requiring no location update. Call L132 and room's Emergency Phone Procedure establish the importance of the current room and floor. Explicitly tell them to update the operator after relocating.",
+          "resolution": "The floor change now requires reporting the new location even after an earlier call. See call and room."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "879c31e3d4fb6987",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU: the urgent 'leave now' action comes only after the shout and door text, inside a long two-paragraph step, which can delay escape. Lead with leaving by a safe exit, then give the door check briefly, and keep the no-exit action short.",
+          "resolution": "The alarm and blocked exit actions now precede door details. See hotel and high."
+        },
+        {
+          "text": "Step 3, EN and RU (including the direct path 1 to 3): a trapped person is never told to stay low in smoke. Add it (escape and fires support staying low under smoke, though both describe it for escaping).",
+          "resolution": "The rescue step now includes staying low if smoke enters. See escape."
+        },
+        {
+          "text": "Step 5, EN and RU: one end step combines shelter, floor change, trapped and outside instructions. A person told to change floors must get through the shelter text first, and the spoken version is very long. Split these into separate choice-linked steps.",
+          "resolution": "The two instructions now have separate choices and separate steps. Rescue and the assembly point have their own steps."
+        },
+        {
+          "text": "Step 5, shelter paragraph, EN and RU: it omits following the operator's instructions and staying on the line until told to hang up. These appear only under 'Trapped?', which a person sheltering as directed may not read. Add them to the shelter paragraph (call).",
+          "resolution": "Step 3 requires following directions and staying on the call until released. See call."
+        },
+        {
+          "text": "Step 5, shelter paragraph, EN and RU: 'Update the operator from safety' can delay reporting a new location when the safer room is still inside and the person still needs rescue. Say to tell the operator the new location as soon as the immediate move is made (call).",
+          "resolution": "Step 3 requires a location update immediately after moving. See call."
+        },
+        {
+          "text": "Step 5, floor-change paragraph, EN and RU: it says to take the stairs but gives nothing for someone who cannot use them, and 'Trapped?' does not clearly cover that case. Add that they should call now, say they cannot use the stairs, and shelter while awaiting help (high, Additional considerations).",
+          "resolution": "Step 4 gives the shelter and call instruction first for a person who cannot use stairs. See high."
         }
       ]
     }

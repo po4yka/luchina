@@ -1,5 +1,5 @@
 {
-  "content": "9287d50472f438ce",
+  "content": "f560c29824ad3f89",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -214,6 +214,94 @@
       "version": 1,
       "content": "fec28d71a5147604",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9287d50472f438ce",
+      "findings": [
+        {
+          "text": "Step 1: The stay-inside instruction precedes the scope and could be applied to a fire in the reader’s own flat. Scottish Fire and Rescue Service L89–110 distinguishes these scenarios. State the external-fire condition before advising anyone to stay.",
+          "resolution": "Step 1 now starts with the condition that the fire is outside the flat. See high, If a fire is not in your flat."
+        },
+        {
+          "text": "Step 1: The long opening combines staying, escaping, door checks and dispatch details before readers can select their situation. USFA L128–129 stresses that escape time may be under two minutes. Shorten the opening to immediate decisions and move detailed instructions to the relevant branches.",
+          "resolution": "Step 1 keeps the door checks, the two immediate actions and a short location report. Step 6 gives the full rescue report."
+        },
+        {
+          "text": "Steps 1–2: Someone required to evacuate but unable to leave safely can miss the rescue branch because the direct option requires being in danger and step 2 offers no blocked-exit option. Cheshire L105 and Manchester cover inability to evacuate regardless of immediate exposure. Offer step 6 whenever evacuation is required but impossible.",
+          "resolution": "Steps 1 and 2 now offer the direct route to step 6 for any blocked exit, as in cheshire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9287d50472f438ce",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU), path where the reader leaves straight from this step: it says to open the door slowly but not to shut it at once if fire or thick smoke is behind it, or to close doors behind you. A cool door can still lead into smoke, and doors left open spread it. Both points are supported (fires, During a Fire; high, If a fire is in your flat; escape). Add both here; at present they appear only in step 4.",
+          "resolution": "Step 1 now requires the reader to close the door again at fire or smoke and close doors on the way out. See high and fires."
+        },
+        {
+          "text": "Step 4 (EN/RU): \"Do not enter a smoke-filled route. If you meet smoke, stay low\" can read as permission to carry on down a smoky stairwell by crouching. The Cheshire passage on a blocked stairwell or corridor says to return to a flat. Say that if smoke is in the stairs or corridor you should turn back, staying low while retreating, and shelter.",
+          "resolution": "Step 4 now says to turn back, stay low and take refuge when smoke blocks a corridor or stairs. See cheshire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "57634410d2a4db37",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long opening delays the evacuation decision and puts calling before checking whether the building plan requires immediate departure. High L72 and diverse L73–75 require building-specific instructions to take priority. Lead with the evacuation conditions, including a qualifying alarm, and move detailed escape procedures to step 4.",
+          "resolution": "Step 1 now starts with the conditions for evacuation and uses the building plan for alarm response. Step 4 holds the full escape procedure."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU): People already exposed to smoke inside the flat receive no instruction to crawl beneath it. Step 4 only says to stay low when turning back from communal areas. High L94 and escape L65 require crawling low when escaping through smoke. Add this distinction while retaining the warning against entering smoky communal routes.",
+          "resolution": "Steps 1 and 4 distinguish crawling low in the flat from avoiding smoke on a shared route. See high and cheshire."
+        },
+        {
+          "text": "Step 1 (EN/RU): The emergency call instructions omit the fire's location if known. High L103 explicitly requests it. Tell callers to report where the fire is, separately from their own location, without investigating.",
+          "resolution": "Step 1 asks for the fire location if known, separately from the flat and floor. See high."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "57634410d2a4db37",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU: this immediate first step packs stay, trapped and evacuate branches plus the full door procedure into one long text, which can delay calling or leaving. Shorten it to the branch decision and immediate actions, and leave the route detail to step 4, making sure the evacuate branch leads there before any door is opened.",
+          "resolution": "Step 1 gives the decisions and a short warning about warm doors. Both evacuation choices lead to step 4 for the full door and stair sequence."
+        },
+        {
+          "text": "Step 1, RU: 'Если они тёплые' can be read as requiring both the door and the handle to be warm, unlike EN 'either' and RU step 4. Change it to say that if at least one is warm, or smoke comes through, the door stays shut.",
+          "resolution": "Both texts now say either the door or the handle is enough to keep the door closed."
+        },
+        {
+          "text": "Step 3, EN and RU: windows are closed only if the plan requires it, and the person is told to wait by a window. Smoke from another flat could enter through an open window while they stay put. Add that the window must be closed at once if smoke enters (escapeplan; diverse also supports keeping windows closed).",
+          "resolution": "Step 3 now tells the reader to close windows immediately if smoke enters. See escapeplan."
+        },
+        {
+          "text": "Step 6, EN and RU (including the direct path 1 to 6): there is no instruction to stay low if smoke gets into the refuge, and nothing earlier on this path says it. Add it (cheshire and escape support staying low in smoke).",
+          "resolution": "Step 6 now requires staying low in smoke in the refuge. See cheshire."
+        },
+        {
+          "text": "Step 6, EN and RU: after calling, the person is not told to follow the operator's instructions or to report worsening conditions, so survival guidance may be missed. Add it (cheshire says to follow their advice; escapeplan says Fire Control will issue Fire Survival Guidance).",
+          "resolution": "Step 6 now requires following instructions and reporting changes. See cheshire and escapeplan."
+        }
+      ]
     }
   ],
   "decision": null

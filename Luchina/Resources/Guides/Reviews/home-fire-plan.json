@@ -1,5 +1,5 @@
 {
-  "content": "d59591d19489be4d",
+  "content": "4c37e45f6e77ac6a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -129,6 +129,53 @@
       "version": 1,
       "content": "953dfdfc44333721",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d59591d19489be4d",
+      "findings": [
+        {
+          "text": "Step 5: The drill omits immediate evacuation without stopping to investigate or collect possessions. Fire Kills lines 58–59 require both. Include these actions in the practised escape sequence so household members do not lose time during a real fire.",
+          "resolution": "Step 5 includes immediate departure without searching for fire or picking up belongings during practice. See escape on discovering a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d59591d19489be4d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3830dbc1b5899ffe",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (EN/RU): The high-rise escape plan omits activating the communal fire alarm on the way out, potentially delaying warning to other residents. USFA usplan L149–153 specifies this action. Include it in the high-rise plan where a manual alarm is available, consistent with building procedures.",
+          "resolution": "Step 1 locates the high-rise alarm. Step 5 covers raising it on the way out in a real emergency under the building plan. See usplan."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3830dbc1b5899ffe",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU), sources escape L58 and usplan L151: neither the drill nor the real-fire instructions say to alert other occupants (shout, or use the building fire alarm on the way out). Counting people outside happens too late to wake or warn someone still inside. Add raising the alarm and getting everyone out, including the building alarm where one exists.",
+          "resolution": "Step 5 includes the shout and getting everyone out in the drill. It distinguishes a real fire from a drill for use of the building alarm. See escape and usplan."
+        }
+      ]
     }
   ],
   "decision": null

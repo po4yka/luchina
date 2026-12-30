@@ -1,5 +1,5 @@
 {
-  "content": "d9c723709e1fa09c",
+  "content": "0fef4d189012cb70",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -159,6 +159,62 @@
         {
           "text": "Step 4, en and ru: The instruction to call for severe breathing trouble comes only in the last step, after the return, utility and cleanup steps. A reader who follows the guide in order, or stops once cleanup begins, may not see it before or during exposure. Move it ahead of the cleanup instructions. Sources: breath, 'Immediate action required'; after, 'Protect yourself from ash'.",
           "resolution": "The emergency call is now in step 1 before return and cleanup. NHS, Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d9c723709e1fa09c",
+      "findings": [
+        {
+          "text": "Steps 1–2: The lengthy first step delays the gas-leak warning until after return instructions. Washington DOH requires immediate evacuation if gas is smelled. Move that warning and the instruction to call from safety into step 1.",
+          "resolution": "The gas warning now comes before return or cleanup in step 1. See wa on natural gas."
+        },
+        {
+          "text": "Step 1: The severe-breathlessness threshold can delay emergency care for children. NHS breath lines 29–33 require immediate help for any breathing difficulty in a child, limpness or abnormal responsiveness. Add these pediatric triggers in both languages.",
+          "resolution": "The first step now includes the lower threshold for children from the NHS child emergency section."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d9c723709e1fa09c",
+      "findings": [
+        {
+          "text": "Step 1, emergency criteria (EN and RU): only severe breathing trouble and adult-type signs are listed. NHS 'breath' (L29-33) sets a lower threshold for children: any difficulty breathing, grunting or stomach sucking in under the ribs, or being limp or unresponsive. A parent could delay calling for a child after smoke or ash exposure. Add a short child-specific line.",
+          "resolution": "Step 1 names any breathing difficulty, limpness or changed response in a child in both languages. See breath on when to seek emergency help for a child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7df411fc6a1c7d85",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): General advice to seek medical help can delay urgent assessment of new or worsening breathlessness after smoke exposure. NHS breath L35–43 calls for urgent advice. Specify urgent medical assessment for breathing difficulty below the emergency threshold.",
+          "resolution": "Step 4 now calls for urgent medical advice for new or worsening breathing problems below the emergency threshold. See breath."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7df411fc6a1c7d85",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU), source after L48: \"with clean water known to be safe\" can delay rinsing ash from eyes, skin or mouth while the reader tries to confirm water safety, especially after step 2's water warning. The source says to wash it off as soon as possible and gives no such precondition. Say to rinse immediately, preferring clean or bottled water, without waiting for confirmation.",
+          "resolution": "Step 4 now requires immediate rinsing with clean water without a separate confirmation step. See after, Protect yourself from ash."
         }
       ]
     }

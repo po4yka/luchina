@@ -46,18 +46,19 @@
   },
   "cook-without-power": {
     "version": 1,
-    "content": "dd790bfb95b88efa",
+    "content": "4589f724426c339b",
     "steps": [
-      ["decision", "A meal needs neither heat nor refrigeration.", "Text first. Check that cold canned food must meet all storage and packaging conditions."],
-      ["decision", "The package or food shows damage.", "Text first. Identify the separate advice for food that may have touched floodwater."],
-      ["decision", "Outdoor cooking site and ventilation.", "Text first. Use the distances in the guide and reject enclosed spaces."],
-      ["decision", "Grill placement and fuel changes.", "Text first. Check clearances from walls, branches and roof edges."],
+      ["decision", "A package shows damage or the food has changed.", "Text first. Do not taste food to test it."],
+      ["decision", "A refrigerator loses power.", "Text first. Check the time limit and how the presence of ice changes the decision."],
+      ["decision", "Outdoor cooking site and ventilation.", "Text first. Check the distance from windows and both routes to help for suspected carbon monoxide poisoning."],
+      ["decision", "Grill placement and fuel changes.", "Text first. Check clearance and the exit from the area if gas leaks."],
       ["pair", "An adult watches a pan with the child outside the cooking area.", "Check the adult’s position and the child’s distance in both views."],
       ["decision", "A pan catches fire during a power outage.", "Text first. Check that the exit takes priority. The pan stays in place and no water is used."],
       ["hand", "The label comes off the can before cleaning and opening.", "Check that the lid is open before any heat. Use the guide for cleaning quantities."],
-      ["decision", "A refrigerator loses power.", "Text first. Check the time limit and how the presence of ice changes the decision."],
       ["decision", "Meat, poultry, fish and eggs still need cooking.", "Text first. Check that the instruction covers each food group."],
-      ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."]
+      ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."],
+      ["decision", "A person is in fresh air after possible carbon monoxide exposure.", "Text first. Check for a response and normal breathing in safety."],
+      ["decision", "A gas leak or fire has stopped the cooking.", "Text first. Call for help from safety and stay away. No route leads back to the stove."]
     ]
   },
   "earthquake-prepare": {
@@ -327,7 +328,7 @@
   },
   "home-fire-plan": {
     "version": 1,
-    "content": "d59591d19489be4d",
+    "content": "4c37e45f6e77ac6a",
     "steps": [
       ["decision", "A household maps its exits before a fire.", "Text first. Check the alternatives against the building plan. A diagram cannot certify a local route."],
       ["decision", "Alarm placement in sleeping areas and on each level.", "Text first. Check all locations and how linked alarms work together."],

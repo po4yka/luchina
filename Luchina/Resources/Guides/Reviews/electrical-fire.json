@@ -1,5 +1,5 @@
 {
-  "content": "f104b7ac3b8c5160",
+  "content": "002176da79589559",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,6 +249,90 @@
         {
           "text": "Steps 4 and 5, EN and RU: An unresponsive casualty who is breathing normally gets no instruction beyond calling an ambulance. There is nothing about keeping the airway open (recovery position) or rechecking breathing, so a blocked airway or a later cardiac arrest could be missed. The electric-shock and CPR links are optional. This is an omission that the supplied hd passage does not cover either (evidence gap).",
           "resolution": "Steps 4 and 5 now cover keeping the airway open and continued breathing checks. Step 5 directs the reader to the operator for positioning. Resuscitation Council UK excludes trauma from routine side positioning. A fall or other injury is possible after a shock, so a blanket instruction to roll the casualty would be unsafe. The separate positioning guide is also linked."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f104b7ac3b8c5160",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy opening delays the emergency call and electrical contact warning, especially for trapped readers. Following electrical, hd and high, put these warnings and the call conditions immediately after the evacuation alert. Move secondary details to subsequent steps.",
+          "resolution": "The alert and instruction to leave now lead directly to the outside or trapped call rule and the electrical contact warning. Route checks remain before the first choice because some readers use the direct outside route."
+        },
+        {
+          "text": "Steps 1 and 5: The direct outside-after-shock branch bypasses step 3 and delays the instruction to stay out until after first aid directions. Per escape and fires, explicitly prohibit re-entry before directing readers to check casualties.",
+          "resolution": "Step 5 now starts with staying out after escape and keeping the door closed if trapped. This covers the direct route from step 1 before any casualty check."
+        },
+        {
+          "text": "Steps 4 and 5: The enclosed hd excerpt supports CPR and ambulance escalation but does not cover airway management or positioning. The cited rcuk and sja passages are missing. Supply those excerpts to verify the advice for unconscious people breathing normally.",
+          "resolution": "The earlier packet omitted two cited passages. The full Resuscitation Council UK recovery section and St John Ambulance airway, monitoring and spinal injury sections were checked. The new packet includes that evidence. No blanket instruction to roll a possible trauma patient was added."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f104b7ac3b8c5160",
+      "findings": [
+        {
+          "text": "Step 4, order: blocking gaps and vents and signalling come after the whole shock first-aid sequence, with 'Without interrupting first aid'. A lone rescuer giving CPR may never seal the room, and readers with no shock casualty must get through that text first. Move the sealing right after closing the door and calling, as in the escapeplan and fires excerpts, then give first aid (EN and RU).",
+          "resolution": "Sealing and signalling now follow the call. The instruction explicitly excludes delay to first aid. It must not require a lone rescuer to postpone or interrupt CPR, as the Resuscitation Council UK cardiac arrest guidance shows."
+        },
+        {
+          "text": "Step 5, path 1→5 ('Outside after an electric shock'): this path skips step 3, and step 1 never says to stay out. Step 5 opens with a casualty still in contact and 'Once safe, check response', while 'stay out' comes much later. A reader could go back into the burning building. Put 'Stay out; never go back in for anyone' near the start (escape, 'Never go back inside').",
+          "resolution": "The direct shock step now starts by prohibiting re-entry after escape. It also preserves the closed-door rule for readers who reached it from shelter."
+        },
+        {
+          "text": "Steps 4 and 5, CPR: neither says that gasping is not normal breathing, or to follow the call handler's CPR instructions (step 5 mentions the operator only for positioning). CPR could be delayed or done badly, and the CPR links are optional. Add both lines in EN and RU. The excerpts supplied for this guide do not contain this wording, so add a supporting passage.",
+          "resolution": "Both steps now identify gasping as abnormal and direct readers to follow the operator during CPR. The supporting adult basic life support and first aid passages were added to the evidence."
+        },
+        {
+          "text": "Steps 4 and 5, missing source: keeping the airway open, monitoring breathing and operator-led positioning cite rcuk and sja, but no passage from either is supplied for this guide. The hd excerpt supports only checking, calling and CPR. This is not a contradiction; supply the passages.",
+          "resolution": "The previously omitted recovery and airway passages from Resuscitation Council UK and St John Ambulance were verified and supplied. This corrects the evidence gap."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "720ee03697f9dc10",
+      "findings": [
+        {
+          "text": "Step 1: The long opening can delay escape and access to trapped-person instructions. Homefire and escape prioritize immediate evacuation. Shorten the opening and move secondary instructions into the relevant branches.",
+          "resolution": "The first step already begins with the alert, evacuation and the outside or trapped call instruction. The choices are available before speech finishes. Moving the remaining electrical, smoke, stair or door warnings past the choice would omit them on direct paths. They are retained."
+        },
+        {
+          "text": "Steps 4–5: Checking breathing before requesting an ambulance can delay dispatch. ABLS and PLS require calling immediately on finding no response. Request an ambulance first and assess breathing while connecting.",
+          "resolution": "Steps 4 and 5 now check the response first, request an ambulance immediately for no response and assess breathing during the call. The CPR trigger still requires both no response and no normal breathing."
+        },
+        {
+          "text": "Step 5: The ambulance criteria broaden very fast or very slow heartbeat to any fast or slow heartbeat. Healthdirect specifies extreme rates or irregular rhythm. Restore the severity qualifiers in both languages.",
+          "resolution": "The detailed Healthdirect list mentions very fast or very slow rates, but its opening emergency warning explicitly calls for an ambulance for a slow or fast heartbeat after a shock. That warning is now cited directly. The broader heartbeat wording is intentional. The breathing-rate qualifiers are explicit."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "720ee03697f9dc10",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 to step 6 (also the step 4 body): the response, breathing and CPR instructions apply only after an electric shock. A person overcome by smoke and left unresponsive or not breathing normally gets no action on the 'No electric shock' path, and the CPR links exist only on shock step 5. Make the check in step 4, and one before or in step 6, apply to any casualty: call an ambulance, and start CPR if unresponsive and not breathing normally. The abls and rcuk excerpts support this.",
+          "resolution": "Step 4 and the no-shock outcome on step 6 now use response and breathing checks and dispatcher-guided CPR for any casualty once safe. The clinical trigger is independent of whether there was an electrical injury. The CPR guides are additional links on step 6."
+        },
+        {
+          "text": "Step 6 (end of the no-shock path): burns from the fire are not addressed and only optional links mention them. Breathing difficulty also gets no urgent escalation beyond 'get medical help'. Add when burns need emergency care (the nidirect excerpt supports large, deep, white or charred, and certain blistering burns). Burn cooling and an ambulance call for breathing difficulty after smoke need a supporting source, which these excerpts lack for this path.",
+          "resolution": "Step 6 now requests an ambulance for breathing difficulty, with NSW Emergency Care Institute support. The no-shock route includes NHS thermal burn cooling after safety and life support, and the separate NHS and nidirect emergency referral indications."
         }
       ]
     }

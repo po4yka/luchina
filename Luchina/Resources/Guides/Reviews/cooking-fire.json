@@ -1,5 +1,5 @@
 {
-  "content": "fd51925c2c8113fa",
+  "content": "4644fc0b4b294349",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -407,6 +407,98 @@
         {
           "text": "Step 1, EN and RU: The heat-off instruction names only the hob (RU \"Конфорку\"), although the guide also covers deep fryers. A user with a plug-in fryer is not told to switch its heat off when that is safe and quick, so it may keep heating the oil. Sources: homefire, \"Turn off the heat if it's safe to do so\"; kitchen, chip pan fire.",
           "resolution": "The Home Office and West Sussex passages refer specifically to pans. Health Canada covers an actual deep fryer fire but does not instruct the reader to operate a burning electric fryer. The control instruction is now explicitly conditional on a pan on the hob. For an electric fryer the guide keeps the no-water and no-movement warnings, escape and emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd51925c2c8113fa",
+      "findings": [
+        {
+          "text": "Step 1: The long opening leaves the emergency call until after escape details and optional heat shutdown. Per homefire, high and fryer, move the outside-or-trapped call instruction alongside evacuation and shorten the initial emergency sequence.",
+          "resolution": "The emergency call is now adjacent to the order to leave and before optional shutdown or route details. The short warning for clothes on fire stays before movement."
+        },
+        {
+          "text": "Step 1: The cited roll excerpt is missing. Homefire supports stopping, dropping and rolling but does not establish the face-covering instruction. Supply the US Fire Administration passage to verify the added action.",
+          "resolution": "The US Fire Administration pictograph text explicitly covers the face with the hands. The cited passage was absent from the earlier review packet and is now included."
+        },
+        {
+          "text": "Steps 3 and 4: Both terminal branches prescribe cooling burns under running water, but the supplied nidirect excerpt covers medical referral only. Supply the cited treatment passage and specify the supported cooling duration so readers know how long to continue.",
+          "resolution": "Both routes now give a duration. The NHS specifies 20 minutes and St John Ambulance also recommends at least 20 minutes. This follows the NHS source used in the burns guide. The Northern Ireland page says 30 minutes and is used for referral, not the duration. The new packet identifies both passages."
+        },
+        {
+          "text": "Steps 3 and 4: Generic medical help understates the emergency department referral specified by nidirect for large or deep burns, white or charred skin and blistering at specified sites. State the urgent referral criteria in both terminal branches.",
+          "resolution": "Both outcomes now call for an ambulance for burns requiring emergency care, including the size, depth, colour and blistering criteria from nidirect and affected areas from the NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd51925c2c8113fa",
+      "findings": [
+        {
+          "text": "Step 1, RU: 'Стойте' for 'Stop' can be read as 'stand', which muddles the clothes-on-fire action and may keep the person upright. Use 'Остановитесь, лягте на пол…' (homefire, 'clothes catch fire').",
+          "resolution": "The Russian action now explicitly says to stop moving, lie down, cover the face and roll until the flames go out."
+        },
+        {
+          "text": "Step 1, order: turning off the heat comes after 'Leave now', the whole escape route and 'Do not fight the fire'. A reader who has started leaving could go back to the burning pan. Place the conditional heat-off before 'Leave now', or add 'only on your way out; never go back' (homefire, kitchen).",
+          "resolution": "The conditional hob action is now restricted to the way out. It must not delay escape or require reaching over the pan."
+        },
+        {
+          "text": "Steps 3 and 4, cooling burns: no duration is given, so cooling may stop after a few seconds. Step 3 also puts it after the headcount reports. Say to cool at once when safe and for how long (normally at least 20 minutes). The cited nidirect 'Treating burns and scalds' passage is not supplied, so the cooling advice and any duration need a source.",
+          "resolution": "Cooling now precedes the headcount on the outside route. The NHS time is stated in both outcomes, with the exact passage added to the evidence. The longer time on nidirect is documented separately."
+        },
+        {
+          "text": "Step 4: 'start cooling burned skin under cool running water' may send a trapped person out of the closed room to find a tap. Add 'only with water already in the room; do not leave the room for it' (escapeplan, keep the door closed).",
+          "resolution": "Step 4 explicitly prohibits leaving the room to get water. It limits cooling to materials already in the room and includes the NHS alternatives of cool bottled water or a wet towel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c87c04197950e634",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy opening delays access to escape and trapped-person branches. Homefire and escape prioritize rapid evacuation. Retain immediate fire prohibitions, burning-clothing action, evacuation and calling instructions, and move secondary details into branches.",
+          "resolution": "The fire warning, burning-clothing action, evacuation and emergency call are already first. The alternatives are available without waiting for speech. Retain the short restrictions on heat shutdown and unsafe exits because some readers will go directly outside and would skip later route checks."
+        },
+        {
+          "text": "Step 3: The 20-minute cooling instruction precedes counting everyone and reporting missing people or pets. Escape and fires require immediate reporting. Account for everyone and report missing people and pets before or concurrently with cooling.",
+          "resolution": "Step 3 now reports known missing or trapped people and pets in the first call. The count and immediate updates must not delay first aid and precede the timed cooling instruction."
+        },
+        {
+          "text": "Steps 3–4: Serious-burn ambulance instructions come after 20 minutes of cooling, risking delayed dispatch. NHS specifies immediate emergency action. Request appropriate emergency care during the initial call and cool without delaying it.",
+          "resolution": "Both routes give the emergency call and urgent ambulance indications before the timed cooling instruction. The casualty check and CPR take priority over cooling."
+        },
+        {
+          "text": "Steps 3–4: The supplied cooling durations conflict. NHS specifies 20 minutes and nidirect specifies 30. Reconcile the discrepancy and explicitly establish which protocol governs the displayed duration.",
+          "resolution": "The source for the cooling value is the NHS, which gives 20 minutes in its treatment section. This is the same protocol as the burns guide. The 30-minute Northern Ireland treatment passage is a different protocol. Only its emergency department referral section is cited for this instruction."
+        },
+        {
+          "text": "Steps 3–4: The blanket ambulance instruction includes blistered limbs and white, charred or hand-sized-plus burns. Nidirect specifies emergency-department assessment for these criteria, without a blanket ambulance requirement. Distinguish the supported emergency-department and emergency-call indications.",
+          "resolution": "The NHS emergency call criteria are separate from the additional nidirect criteria for emergency department assessment. The latter no longer mandate an ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c87c04197950e634",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (both end the guide): there is no instruction for a casualty who is unresponsive, not breathing normally or struggling to breathe after smoke or burns. 'Get medical help' and the burn-only ambulance criteria could delay an emergency call and CPR. Add an immediate ambulance request, a response and breathing check and CPR following the operator, placed before burn cooling. These excerpts lack a source for this, so one must be added.",
+          "resolution": "Both outcomes now give an ambulance call for trouble breathing or absent response, breathing assessment during the call and dispatcher-guided CPR for absent response plus abnormal breathing. They precede cooling. The emergency care and resuscitation sources are now included."
         }
       ]
     }

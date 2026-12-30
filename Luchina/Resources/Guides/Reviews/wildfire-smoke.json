@@ -1,5 +1,5 @@
 {
-  "content": "4bbd23ce1394a56d",
+  "content": "882cfe10bf29c2b6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -519,6 +519,94 @@
         {
           "text": "Step 3, EN/RU: The step for someone who feels ill lists when to call or seek advice, but not to move them to cleaner air. It is an end step, so a user who chose it directly may leave the person in smoke while waiting for help. Sources: masks, go to a place with cleaner air; clean, seek shelter elsewhere if smoke keeps getting in.",
           "resolution": "Step 3 now directs the reader to cleaner air when safe without delaying the emergency call. The EPA clean room guidance and NIOSH guidance on troubling symptoms support reducing exposure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4bbd23ce1394a56d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The opening emergency warning covers breathing difficulty alone. Readers with chest heaviness, spreading pain, sudden confusion, abnormal skin colour or a limp child can encounter routine smoke advice without reaching step 3. Include these immediate emergency triggers before routine actions, per NHS L16–33.",
+          "resolution": "Added the other immediate adult and child warning signs to the first action in both languages. The illness branch retains the detailed NHS signs and urgent-care distinctions."
+        },
+        {
+          "text": "Step 2: The homemade fan instructions omit the explicit child-supervision precaution. Require supervision of children around the fan, per EPA Clean Room L97–99.",
+          "resolution": "Added an explicit instruction to supervise children around the homemade unit in both languages. EPA gives this separately from general fan attendance."
+        },
+        {
+          "text": "Step 5: The respirator symptom instruction directs everyone to cleaner air and medical help without distinguishing emergency symptoms that arise during use. Require an immediate emergency call for severe breathing difficulty or a child struggling to breathe, without delaying for relocation, per NHS L16–33 and NIOSH masks L77–78.",
+          "resolution": "Added an immediate emergency call for severe breathing trouble or a child struggling to breathe, before the NIOSH cleaner-air sequence. The text and speech both prohibit delaying the call to move."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4bbd23ce1394a56d",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'Move to cleaner, cooler air if hot or smoky' has no indoor condition. In a guide about outdoor smoke, it may send people out of a closed building that is still their best shelter. Source: clean, 'When should I use a clean room?', applies this when you cannot stay cool or too much smoke is still getting in, or power fails. Say to seek safer shelter only if the indoor space stays too hot or smoky.",
+          "resolution": "The opening now specifies a room that remains hot or smoky and directs people to cooler shelter with cleaner air. Outdoor smoke alone does not trigger relocation."
+        },
+        {
+          "text": "Step 2 (EN and RU): the homemade box-fan filter advice omits that children must not be left unsupervised near it, a risk of injury or fire. Source: clean, DIY air cleaner fire precautions. Add the supervision warning and to follow the fan maker's directions.",
+          "resolution": "Added child supervision and the fan maker’s instructions to the homemade filter precautions, alongside the CDC attendance rule."
+        },
+        {
+          "text": "Step 4 (RU): 'Если жарко, смените укрытие' turns 'if you cannot stay cool' into 'if it is hot'. It may prompt an unnecessary move through smoke. Source: air, 'Keep windows and doors closed'. Use wording equivalent to 'Если не удаётся сохранять прохладу, перейдите в другое безопасное помещение'.",
+          "resolution": "Restored the indoor cooling condition in Russian. Relocation applies if the person cannot keep the room cool."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2ddace47891a7983",
+      "findings": [
+        {
+          "text": "Step 1: The long symptom list precedes the evacuation instruction, delaying it for readers facing approaching flames or an evacuation order. EPA air L34 and L71 and Salt Lake County L53–57 require immediate evacuation when directed. Shorten the opening and surface both urgent actions immediately.",
+          "resolution": "Moved immediate evacuation and the trapped response ahead of symptoms in both languages. The NHS emergency signs still precede routine advice so a person with severe symptoms need not open another step."
+        },
+        {
+          "text": "Step 5, displayed and spoken: The respirator instructions omit the recommendation for people with heart or lung problems to consult their doctor before use. Add this warning from NIOSH masks L77 without delaying emergency evacuation.",
+          "resolution": "Added the NIOSH warning to consult a doctor before respirator use with heart or lung disease. Both text and speech make clear that evacuation must not wait."
+        },
+        {
+          "text": "Step 5, displayed and spoken: The general N95 instruction precedes the child restrictions by two paragraphs, allowing caregivers to act before hearing the age and fit limits. Put the child exception beside the first respirator recommendation, consistent with CDC smoke L66–70 and NIOSH masks L61–63.",
+          "resolution": "The age limit and child fit conditions now come before the respirator recommendation in the visible and spoken text. The same sourced age and mask values are used in both."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2ddace47891a7983",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): the evacuation and trapped instructions come after a long list of medical symptoms. A reader facing an approaching fire may be delayed. Put 'if fire threatens or you are told to leave, evacuate now' first, then the emergency symptoms.",
+          "resolution": "Evacuation and blocked escape now precede the symptom list. The immediate medical warning still comes before routine indoor protection."
+        },
+        {
+          "text": "Step 3 (EN/RU): someone who chooses 'feels ill' while wearing a respirator is not told to remove it in cleaner air. Only step 5 says this, and this path does not pass through it. Add it from masks L77–78, without delaying the emergency call.",
+          "resolution": "Added removal of the respirator in cleaner air if unwell to the illness route. The emergency call must not wait for the move. The existing NIOSH reference supports the action."
+        },
+        {
+          "text": "Step 4 (RU): 'Move elsewhere if you cannot stay cool' is rendered as moving to another safe 'помещение', which can be read as just another room in the same overheated home. The air source says to seek shelter elsewhere. Say to go to another, cooler place or shelter with cleaner air.",
+          "resolution": "The Russian text now specifies another cooler shelter with clean air if the person cannot stay cool. It no longer suggests changing rooms in the same overheated home."
+        },
+        {
+          "text": "Step 5 (EN/RU): respirator use is advised without the caution to ask a doctor before wearing one if you have a heart or lung problem (masks source, NIOSH L77). Add this, without letting it delay evacuation.",
+          "resolution": "The visible and spoken versions now give the NIOSH heart and lung caution immediately before the general respirator advice and explicitly rule out delaying evacuation."
         }
       ]
     }

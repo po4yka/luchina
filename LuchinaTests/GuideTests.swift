@@ -270,6 +270,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
     ("after-fire", ["mask": 95]),
     ("clothes-on-fire", ["cooling": 20, "breaths": 5, "check": 10]),
+    ("cooking-fire", ["cooling": 20]),
+    ("electrical-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120]),
     ("intimate-image-threats", ["minor": 18]),
@@ -717,6 +719,61 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
                     }
                 }
                 #expect(visited.count == guide.steps.count, "\(id)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func aBlockedExitLeadsDirectlyToRescueBeforeAndAfterCheckingThePlan(_ language: AppLanguage) throws {
+        let guide = Guide(try load("stairwell-smoke"), language)
+        let start = OpenGuide(guide: guide)
+        var plan = start
+        plan.advance(to: 1)
+        #expect(plan.step == 1)
+        for origin in [start, plan] {
+            var place = origin
+            place.advance(to: 5)
+            #expect(place.step == 5)
+            #expect(!place.canAdvance)
+            place.advance(to: 4)
+            #expect(place.step == 5)
+            place.goBack()
+            #expect(place == origin)
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func shelterAndRelocationCanBothReachRescueOrSafety(_ language: AppLanguage) throws {
+        let guide = Guide(try load("public-building-fire"), language)
+        for instruction in [2, 3] {
+            var place = OpenGuide(guide: guide)
+            place.advance(to: instruction)
+            try #require(place.step == instruction)
+            for destination in [4, 5, 6] { // Rescue, assembly point or a safe place inside.
+                place.advance(to: destination)
+                #expect(place.step == destination)
+                #expect(!place.canAdvance)
+                place.goBack()
+                #expect(place.step == instruction)
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func cookingEndsOnTheSelectedEmergencyPath(_ language: AppLanguage) throws {
+        let guide = Guide(try load("cook-without-power"), language)
+        // Follow displayed step numbers. Neither an alarm nor a fire can lead back to cooking.
+        for route in [[1, 2, 3, 10], [1, 2, 3, 9, 10], [1, 2, 3, 4, 11],
+                      [1, 2, 3, 4, 5, 6, 11], [1, 2, 3, 4, 5, 6, 7, 8]] {
+            var place = OpenGuide(guide: guide)
+            for number in route.dropFirst() {
+                place.advance(to: number - 1)
+                try #require(place.step == number - 1)
+            }
+            #expect(!place.canAdvance)
+            for number in route.dropLast().reversed() {
+                place.goBack()
+                #expect(place.step == number - 1)
             }
         }
     }

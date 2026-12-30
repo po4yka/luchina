@@ -1,5 +1,5 @@
 {
-  "content": "9d1ff0e7d5da182d",
+  "content": "90404440c8776cd4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -340,6 +340,150 @@
         {
           "text": "Steps 3 and 4, en and ru: after cooling, there is no instruction to cover the burn with cling film laid over it, not wrapped around it. The burn may be left exposed or covered with something unsuitable while waiting for help. The burns link is optional. Source: NHS L28.",
           "resolution": "The NHS lists film after cooling as an option if available. The immediate clothing-fire steps prioritise extinguishing, breathing, urgent help and cooling. The linked burns guide covers subsequent protection. See NHS, Burns and scalds, What to do if you have a burn or scald."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9d1ff0e7d5da182d",
+      "findings": [
+        {
+          "text": "Step 1: The instruction to shout directions interrupts the immediate stop, drop and roll sequence for someone whose own clothing is burning. Give the complete self-rescue sequence first, then address helpers (roll L171, cool L201–203).",
+          "resolution": "Corrected. Step 1 now gives the whole self-rescue action before addressing helpers. See US Fire Administration, Stop, Drop and Roll, and Buckinghamshire Fire and Rescue Service, clothing fires."
+        },
+        {
+          "text": "Step 2 to step 4: The blocked-exit choice does not require the clothing flames to be out. A helper can reach shelter and burn-cooling instructions while clothing is still burning. Require extinguishment before proceeding with casualty care, or explicitly address an unreachable casualty (roll L175, cool L206, fires).",
+          "resolution": "Corrected. The trapped helper can still request rescue for an unreachable person. Step 4 now reports anyone out of reach and restricts casualty care to safe access after extinguishment. Step 2 starts with extinguishing flames when safe. See USFA, Stop, Drop and Roll, Buckinghamshire Fire and Rescue Service and Fire Kills, Escape."
+        },
+        {
+          "text": "Steps 3–4: The instruction to compress the lower half of the breastbone has no supporting passage in this guide's supplied excerpts, despite the cited heading. Supply the relevant compression-technique evidence, including age-specific technique.",
+          "resolution": "Confirmed from the full sources and added the missing excerpts. RCUK adult basic life support line 120 and paediatric life support lines 364–366 identify the lower half of the sternum. The linked cpr-child step 7 gives infant and child hand placement."
+        },
+        {
+          "text": "Steps 3–4: The CPR sequence gives five initial paediatric breaths but no subsequent compression-to-breath ratios, and does not clearly direct untrained adult rescuers to continuous compressions. Add the appropriate sequences and dispatcher guidance (pls L329–346, abls L101–114).",
+          "resolution": "Steps 3 and 4 now explicitly give continuous compressions for an untrained adult helper and for anyone unable to give breaths, plus dispatcher guidance and initial child breaths. The full ratios and age-specific technique remain together in the linked cpr-adult steps 4–6 and cpr-child steps 5–9. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3–4: The immediate transition from CPR instructions to cooling and its timer could prompt interruption of CPR. Explicitly require continued CPR until recognized stopping criteria and restrict cooling to when it will not interrupt CPR (rcuk L69–71, pls L348–352).",
+          "resolution": "Corrected. Both branches explicitly continue CPR until signs of life, handover, a professional instruction to stop or exhaustion. Cooling must not interrupt CPR. See RCUK, First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Steps 3–4: The infant neutral-head instruction is not supported by the supplied excerpts, which only specify head tilt and chin lift. Supply an excerpt establishing the infant-specific airway technique.",
+          "resolution": "Confirmed on the cited RCUK Paediatric life support page, Airway and assessment of breathing, line 354. The slight tilt and chin lift place an infant’s head in neutral alignment. Added the missing source excerpt."
+        },
+        {
+          "text": "Step 4: The trapped branch requests rescue but leaves urgent medical help until after the cooling instructions. Request medical assistance during the initial call, especially for an unresponsive casualty (cool L206, abls L76–85, pls L340–346).",
+          "resolution": "Corrected. Step 4 now requests an ambulance during the initial rescue call. See Buckinghamshire Fire and Rescue Service, clothing fires, and RCUK, Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9d1ff0e7d5da182d",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN and RU): CPR has no compression-to-breath ratio. A rescuer who can give breaths gets 5 initial child breaths and then only 'press', with no further breaths; trained adult rescuers get no ratio either. Add 30:2, 15:2 for those trained in child CPR, and continuous compressions only if breaths cannot be given (pls L346, abls L133).",
+          "resolution": "The first-aid branch now explicitly distinguishes continuous compressions if breaths are impossible or the helper is untrained for an adult. Initial breaths for children and the dispatcher remain explicit. The linked cpr-adult and cpr-child instructions give the trained and untrained ratios with the full procedures. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3 and 4: the CPR technique is missing. There is no rate, depth, hand placement, infant two-thumb method or breath technique (mouth seal, mouth and nose for infants, chest rise). These are terminal steps and the CPR links are optional. Add them (abls L119–136, pls L358–370).",
+          "resolution": "Both steps give the compression site and initial child breaths. The linked adult and child CPR guides give the age-specific hand placement, depth, rate, rhythm cue and ventilation in sequence. Repeating both procedures here would delay the route to cooling for someone breathing normally. See RCUK adult lines 119–136 and paediatric lines 358–370."
+        },
+        {
+          "text": "Steps 3 and 4: there is no defibrillator instruction. Add: use an AED as soon as available, follow its prompts, use child mode where applicable, and do not leave CPR to fetch it if alone (abls L152–155, pls L348–349 and L371–375).",
+          "resolution": "Added immediate AED use and following the device in both branches. The linked cpr-child steps 10–13 cover when to fetch a device, paediatric mode and pad placement. See RCUK, When and how to use an AED and Paediatric life support, Using an Automated External Defibrillator."
+        },
+        {
+          "text": "Steps 3 and 4: only gasps are named as abnormal breathing, so slow, laboured breathing or panting may be taken as normal and CPR withheld. Name these signs too (abls L93).",
+          "resolution": "Corrected. The breathing check now includes slow laboured breathing and panting as well as gasps. See RCUK, Recognising cardiac arrest."
+        },
+        {
+          "text": "Steps 3 and 4: there is no instruction on how long to continue CPR. Add the stop criteria: signs of life, professionals take over or say stop, or exhaustion (rcuk L69–71).",
+          "resolution": "Corrected. Steps 3 and 4 now give the criteria for continuing and stopping CPR. See RCUK First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 5: this terminal path gives nothing to do if the person gets out or is brought out, so burn cooling and breathing checks can be missed. Add a choice or instruction leading to step 3.",
+          "resolution": "Corrected. Step 5 keeps the stay-out rule and now gives a response and breathing check and an explicit return to the safe branch if the casualty gets out and the flames are out. See Fire Kills, After you’ve escaped, and RCUK, Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ae6b1f6f47c8722",
+      "findings": [
+        {
+          "text": "Step 1: The English choice 'Help someone who cannot roll' excludes a person whose own clothes are burning and who cannot roll. USFA 175 explicitly covers self-help. Make the choice inclusive and give the towel or heavy-coat alternatives immediately alongside the blanket.",
+          "resolution": "The first choice now covers self-help and helping another person. The initial action and the next step both give the blanket, heavy coat and towel options. See USFA, Stop, Drop and Roll, and GOV.UK, Fire safety in the home."
+        },
+        {
+          "text": "Steps 3–4: Responsive casualties must read extensive resuscitation instructions before reaching burn cooling. Buckinghamshire 206 and NHS 25–26 require immediate cooling once flames are out. Put the cooling instruction directly after the immediate response and breathing assessment for casualties who do not need CPR.",
+          "resolution": "Corrected. Both routes place cooling with the normal breathing decision instead of after all CPR instructions. CPR must not be interrupted for cooling. See Buckinghamshire Fire and Rescue Service, clothing fires, and NHS, Burns and scalds."
+        },
+        {
+          "text": "Steps 3–4: Rescuers able to give breaths receive no continuing compression-to-breath ratio. ABLS 133 and PLS 329–346 specify 30:2 for trained adults and standard paediatric CPR, or 15:2 for rescuers trained in paediatric BLS. State these ratios.",
+          "resolution": "The immediate instructions distinguish initial child breaths, continuous compressions for an adult without training and the fallback when ventilation is impossible. The linked cpr-adult steps 4–6 and cpr-child steps 5–9 keep further ratios together with hand placement, ventilation and rhythm. See RCUK adult lines 133–136 and paediatric lines 329–346."
+        },
+        {
+          "text": "Steps 3–4: Generic breastbone compression instructions omit the infant technique. PLS 364–365 specifies encircling the chest and using both thumbs. Include this distinction.",
+          "resolution": "Corrected. Both branches now distinguish encircling the infant chest and using both thumbs. See RCUK Paediatric life support, Chest compressions, lines 364–365."
+        },
+        {
+          "text": "Steps 3–4: The supplied excerpts lack adult and paediatric compression rate and depth targets. Obtain supporting excerpts and include the targets so the independent CPR instructions address compression quality.",
+          "resolution": "Depth, rate and hand placement are given with the rhythm cue in cpr-adult steps 4–5 and cpr-child steps 7–8. The clothing fire guide gives the immediate actions and direct links from every CPR path. It does not repeat both age-specific procedures on every branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Step 5: The terminal branch directs readers back through navigation if the casualty escapes, potentially delaying CPR or cooling, and gives no transition if clothing is still burning. ABLS 76–85, PLS 329–346, USFA 171–175 and Buckinghamshire 206 require immediate action. Provide direct choices to the extinguishing and post-extinguishing steps, with an immediate CPR instruction for unresponsiveness and abnormal breathing.",
+          "resolution": "Step 5 now gives the immediate actions for continuing flames, CPR and cooling without requiring navigation. It links directly to both CPR guides and burns. No backward step is needed. See USFA, Stop, Drop and Roll, Buckinghamshire Fire and Rescue Service, clothing fires, and RCUK, Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ae6b1f6f47c8722",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN and RU): no compression-to-breath ratio is given. Children, infants and adults helped by trained rescuers get initial breaths or a mention of breaths, then only 'press'. Add 30:2, 15:2 for rescuers trained in child CPR, and 30:2 for adults when the rescuer is trained and able (ABLS L133, PLS L346).",
+          "resolution": "The first actions state when to give initial child breaths and when to compress continuously. Ratios for trained adults and the paediatric training exception stay with the full technique in cpr-adult step 6 and cpr-child step 9. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): rescue breaths are requested without any technique, and these end branches have only optional CPR links. Add head position, nose and mouth seal (mouth and nose for infants) and chest rise. The supplied excerpts for this guide do not describe breath technique, so add a supporting source.",
+          "resolution": "The child CPR guide linked from both branches describes nose pinch, seal, infant exception, rise and failed attempts in steps 5–7. Full sources checked include RCUK, Paediatric life support, Rescue breaths without equipment, and St John Ambulance, How to do CPR, step 4, https://www.sja.org.uk/first-aid-advice/cpr/. The fire guide keeps the immediate actions before cooling."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): infant compression technique is missing, so an infant may be compressed like an adult. Add the two-thumb encircling method (PLS L365).",
+          "resolution": "Corrected. Both steps now give the infant two-thumb encircling technique. See RCUK, Paediatric life support, Chest compressions, line 365."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): compression rate and depth are absent, as is adult hand placement with the heel of the hand. Add them. Heel placement is in ABLS L120; the supplied excerpts for this guide lack rate and depth, so a supporting source is needed.",
+          "resolution": "Depth, rate and hand placement are given with the rhythm cue in cpr-adult steps 4–5 and cpr-child steps 7–8. The clothing fire guide gives the immediate actions and direct links from every CPR path. It does not repeat both age-specific procedures on every branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): CPR is ordered without saying to put the person on their back, although the same step may have just placed them on their side. Add 'turn them onto their back' before compressions (PLS L352 summary).",
+          "resolution": "Corrected. Turn the person onto their back before CPR. See RCUK, Paediatric life support, line 352, and cpr-adult step 4."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): burn cooling is at the very end of a long step, after the whole breathing and CPR text. For the usual responsive casualty this can delay cooling. Move a short 'responding and breathing normally: cool the burn now for 20 minutes' action up, next to the call (Bucks Fire, NHS).",
+          "resolution": "Corrected. A responsive person breathing normally reaches the immediate cooling instruction directly after the call and safety check. See Buckinghamshire Fire and Rescue Service, clothing fires, and NHS, Burns and scalds."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): 'Remove loose clothes and jewellery' (RU 'свободную одежду', meaning loose-fitting) may leave tight rings or clothing on a burn that will swell. NHS says to remove any clothing or jewellery near the burn unless it is stuck. Drop 'loose' and say 'not stuck'.",
+          "resolution": "Corrected. Remove clothes and jewellery near the burn unless stuck, regardless of fit. See NHS, Burns and scalds, line 27."
+        },
+        {
+          "text": "Steps 1 and 2 (EN and RU): in a building fire, everyone is told to leave only once the clothing flames are out, which holds back people not needed to help. Say that others must get out immediately while one person helps only if safe (Home Office: get everyone out as soon as possible).",
+          "resolution": "Corrected. Both steps tell others to evacuate immediately by a safe exit. Helping is conditional on safety. See GOV.UK, Fire safety in the home, and Fire Kills, Escape."
         }
       ]
     }

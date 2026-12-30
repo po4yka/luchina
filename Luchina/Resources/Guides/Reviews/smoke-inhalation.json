@@ -1,5 +1,5 @@
 {
-  "content": "a1d28360dd1b1641",
+  "content": "d9a26c56a9862b92",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -340,6 +340,138 @@
         {
           "text": "Step 2, en and ru: the AED advice omits paediatric mode, where available, for infants and children under 25 kg (about 8 years). A rescuer may leave an AED in adult mode for a small child. Source: PLS L371–375.",
           "resolution": "The instruction is to attach the available AED and follow its prompts. Child mode depends on weight and device availability. The linked cpr-child steps 10–13 specify the threshold, mode, fallback and age-specific pad placement together. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a1d28360dd1b1641",
+      "findings": [
+        {
+          "text": "Step 1: The long opening mixes escape, ambulance criteria and CPR before giving essential escape precautions. Move crawling low and checking doors alongside the immediate escape instruction, and shorten the route to the response choices (escape L58–67, fires, abls L79–84).",
+          "resolution": "Grouped crawling, door checks and the use of stairs with the route to fresh air. The first step still gives the immediate ambulance and CPR triggers for readers in safety. See Fire Kills, Escaping through smoke, and RCUK adult basic life support, Check, call and CPR."
+        },
+        {
+          "text": "Steps 2–4: CPR instructions omit compression rate and depth, risking ineffective compressions. Specify 100–120/min, 5–6 cm for adults and adolescents, and at least one-third of chest depth for younger children and infants, never exceeding 6 cm (abls L119–129, pls L363–370).",
+          "resolution": "The linked cpr-adult steps 4–5 and cpr-child steps 7–8 give depth, age-specific limits, rate and recoil with a rhythm cue. These are complete procedures. The smoke guide retains initial actions and does not repeat both procedures in every branch. See RCUK, High-quality chest compressions and Paediatric life support, Chest compressions."
+        },
+        {
+          "text": "Steps 2–4: The breathing check does not explain that chest movement without airflow can be misleading in children. Instruct rescuers to look, listen and feel for airflow and readjust the airway if necessary (pls L354–356).",
+          "resolution": "Step 2 now explicitly checks airflow and corrects airway opening when movement is present but airflow is absent. Steps 3 and 4 give the initial manoeuvre and check limit and link to cpr-child steps 3–4 for the same assessment. See RCUK, Paediatric life support, Airway and assessment of breathing."
+        },
+        {
+          "text": "Steps 2–4: Paediatric rescue breaths lack instructions to readjust the airway if the chest does not rise. Add this correction during the initial five breaths, especially for infants (pls L358–361).",
+          "resolution": "Added head and chin adjustment for failed chest rise in step 2. The child CPR link from every affected step gives the detailed correction and the limit on initial attempts in steps 5–7. See RCUK, Paediatric life support, Rescue breaths without equipment."
+        },
+        {
+          "text": "Steps 2–4: AED instructions omit paediatric mode for children under 25 kg when available. Specify the mode and standard-mode fallback to prevent inappropriate settings (pls L371–375).",
+          "resolution": "No change. The guide calls for immediate use and following prompts. The linked cpr-child steps 10–13 give mode selection by weight, fallback when paediatric mode is unavailable and pad placement by size as one procedure. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
+        },
+        {
+          "text": "Step 2: The unresponsive branch omits turning the head to the side if vomiting, particularly relevant when suspected injury precludes the recovery position. Add the aspiration precaution (smoke L205–209).",
+          "resolution": "Corrected. Step 2 now states the vomiting precaution when monitoring normal breathing. See Healthdirect, When to seek emergency care."
+        },
+        {
+          "text": "Steps 3–4: CPR instructions give no continuation or stopping criteria before moving on to medical follow-up. State when to continue, pause or stop CPR (rcuk L69–71, pls L350).",
+          "resolution": "Corrected. Both routes now give continuation and stopping criteria alongside the operator and defibrillator prompts. See RCUK, First Aid, Cardiac arrest and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 3: Urgent care for other symptoms and medical assessment even when well are buried after extensive arrest instructions on the responsive branch. Move these instructions immediately after the ambulance criteria so symptomatic readers do not delay care (smoke L193, nidirect L197–202).",
+          "resolution": "Corrected. The responsive branch now places the urgent care and delayed symptom instructions directly after emergency signs. See Healthdirect, What should I do if I inhale chemical or toxic fumes?, and nidirect, When to get medical attention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a1d28360dd1b1641",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): the order can keep the reader in smoke. Symptom-based ambulance calling and CPR come before how to escape (crawl low, check doors, use stairs, stay out), and the whole block delays the choices. Sources fires, escape and smoke put getting out first. Move the escape actions directly after the trapped line, and leave CPR detail to step 2.",
+          "resolution": "Corrected. Escape precautions now follow the trapped instruction before the symptom list. The short CPR trigger remains for someone already safe. See Fire Kills, Escape, and Healthdirect, What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "text": "Steps 2, 3 and 4: CPR gives no compression rate or depth, and no adult or child hand placement (heel of hand, one or two hands). A rescuer can compress ineffectively, and the CPR links are optional. Add 100–120 per minute, 5–6 cm for adults, at least one third of chest depth for children and infants (not over 6 cm), and the hand technique (abls L119–129, pls L363–370).",
+          "resolution": "The steps specify the lower half of the breastbone and the two-thumb infant technique. Detailed hand position, age-specific limits, depth, recoil and the rhythm cue stay together in the linked cpr-adult steps 4–5 and cpr-child steps 7–8. See RCUK, High-quality chest compressions and Paediatric life support, Chest compressions."
+        },
+        {
+          "text": "Steps 3 and 4: the reader is told to give 5 child or infant breaths and 2-breath cycles without any breath technique. These paths, including the trapped path, never pass through step 2. Add head position, nose pinch and mouth seal, mouth-and-nose seal for infants, and blowing until the chest rises (abls, sja, pls L358–361).",
+          "resolution": "The branches open the airway, give the initial paediatric breaths and distinguish trained adults from compression-only CPR. The direct age-specific links give the technique in cpr-child steps 5–7 and cpr-adult step 6. Step 2 gives the full seal instructions. See RCUK, Rescue breaths and PBLS in paediatric OHCA, and St John Ambulance, How to do CPR."
+        },
+        {
+          "text": "Step 2: no action is given when a breath does not raise the chest, apart from resuming compressions. The initial child or infant breaths can all fail, which matters in smoke-related arrest. Add: readjust the airway opening before trying again (pls L358–361; abls L134–136).",
+          "resolution": "Corrected. Step 2 now directs the reader to readjust the head and chin when the chest fails to rise. It still limits breath attempts after compressions. See RCUK, Paediatric life support, Rescue breaths without equipment."
+        },
+        {
+          "text": "Steps 2, 3 and 4: the defibrillator instructions omit paediatric mode for infants and children under 25 kg where available. Add it, with adult mode if no child setting exists (pls L371–375).",
+          "resolution": "The guide directs immediate use of an available AED and following its prompts. Choosing adult or paediatric mode, the weight threshold, fallback and pad placement stay together in the linked cpr-child steps 10–13. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
+        },
+        {
+          "text": "Steps 3 and 4: after starting CPR, there is no instruction on how long to continue, so a rescuer may stop too early. Add: continue until there are clear signs of life, professionals take over or say stop, or you are exhausted (rcuk L71).",
+          "resolution": "Corrected. Steps 3 and 4 now explicitly give the criteria for continuing and stopping CPR. See RCUK, First Aid, Cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b321dcc25b48498f",
+      "findings": [
+        {
+          "text": "Step 1: Extensive escape instructions delay the ambulance and CPR instructions for casualties already in safety. ABLS 76–85 and PLS 329–345 require immediate assessment and calling. Put the safe-casualty emergency actions immediately after the initial safety warning.",
+          "resolution": "The initial warning gives the action for a blocked exit and the safe route out. The immediate ambulance and CPR triggers remain on the first screen. Moving them ahead of the escape precautions risks asking a rescuer in smoke to stay there. See Healthdirect, What should I do if I inhale chemical or toxic fumes?, Fire Kills, Escape, and RCUK adult basic life support, scene safety."
+        },
+        {
+          "text": "Steps 2–4: CPR instructions omit compression rate and depth, risking ineffective compressions. ABLS 119–129 and PLS 363–370 specify 100–120/min, adult and adolescent depth 5–6 cm, and at least one-third chest depth in younger children and infants, never exceeding 6 cm. Include these targets on each independent CPR path.",
+          "resolution": "Depth, rate and hand placement are given with the rhythm cue in cpr-adult steps 4–5 and cpr-child steps 7–8. The smoke guide gives the immediate actions and direct links from every CPR path. It does not repeat both age-specific procedures on every branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Steps 3–4: A casualty who deteriorates in the recovery position may receive CPR while still on their side. PLS 352 requires returning the child to their back and reopening the airway when breathing becomes doubtful. Include this transition before CPR.",
+          "resolution": "Corrected. All three paths turn the person back from the side and immediately reopen the airway and recheck breathing if it becomes doubtful. See RCUK, Paediatric life support, PBLS in paediatric OHCA, line 352."
+        },
+        {
+          "text": "Steps 3–4: Rescue breaths are prescribed without instructions for delivering them, particularly the infant mouth-and-nose seal. PLS 358–361 and SJA 173–184 support age-specific seals, approximately one-second breaths, visible chest rise and airway adjustment. Include concise technique and limit interruptions after unsuccessful breaths.",
+          "resolution": "Step 2 gives the age-specific seal, airway correction, rise and limit on attempts. Steps 3 and 4 already open the airway and give the breathing sequence, compression-only fallback and direct links to cpr-child steps 5–7 and cpr-adult steps 4–7. Those procedures cover age-specific technique and failed attempts. See RCUK, Rescue breaths and Paediatric life support, and St John Ambulance, How to do CPR."
+        },
+        {
+          "text": "Steps 2–4: AED instructions omit paediatric mode selection. PLS 371–375 specifies paediatric mode when available for infants and children under 25 kg, with adult mode otherwise or when unavailable. Add this distinction without delaying CPR.",
+          "resolution": "The links open cpr-child steps 10–13 as part of the complete procedure. Those steps give paediatric mode, weight threshold, fallback and pad locations. The smoke guide prioritises immediate use of the available defibrillator and following its prompts. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
+        },
+        {
+          "text": "Step 4: The trapped branch ends with general medical attention after rescue and omits delayed serious symptoms and their emergency response. ECI 'What to expect' identifies a possible 24–36-hour delay and ambulance indications. Include these warnings on this terminal path.",
+          "resolution": "Corrected. Step 4 now includes the possible delay, ambulance warning signs and the instruction to get medical attention even when well. See NSW Emergency Care Institute, What to expect, and nidirect, When to get medical attention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b321dcc25b48498f",
+      "findings": [
+        {
+          "text": "Steps 2, 3 and 4 (EN and RU): CPR gives no compression rate or depth, so compressions may be ineffective. The supplied ABLS L119-129 and PLS L363-370 support 100-120 per minute, 5-6 cm for adults, at least one third of chest depth for children, and full recoil. Add these, with basic hand placement (heel of the hand for adults, one or two hands for children).",
+          "resolution": "Depth, rate and hand placement are given with the rhythm cue in cpr-adult steps 4–5 and cpr-child steps 7–8. The smoke guide gives the immediate actions and direct links from every CPR path. It does not repeat both age-specific procedures on every branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): they ask for rescue breaths but never say how to give them. These are end branches that do not pass through step 2, and the CPR links are optional. Add head position, nose pinch and mouth seal, mouth over mouth and nose for infants, visible chest rise, and returning to compressions if the breaths fail (ABLS, SJA L173-184, PLS L358-361).",
+          "resolution": "The existing branches include the head position and initial actions and link directly to the age-specific procedures. cpr-child steps 5–7 explain the infant seal, visible chest rise, airway correction and failed attempts. For adults, rescue breaths require prior training. See RCUK, Rescue breaths and Paediatric life support, and St John Ambulance, How to do CPR."
+        },
+        {
+          "text": "Steps 3 and 4 (EN and RU): a person placed on their side who stops breathing normally is told to receive CPR, but not to be turned onto their back. Compressions may be attempted in the side position. Add 'turn them onto their back' before compressions (PLS L352; step 2 already says this).",
+          "resolution": "Corrected. All three paths turn the person back from the side and immediately reopen the airway and recheck breathing if it becomes doubtful. See RCUK, Paediatric life support, PBLS in paediatric OHCA, line 352."
+        },
+        {
+          "text": "Step 2 (EN and RU): AED use covers infants and children but omits paediatric mode or pads for infants and children under 25 kg where available, and standard mode if not (PLS L371-375). Add this.",
+          "resolution": "The links open cpr-child steps 10–13 as part of the complete procedure. Those steps give paediatric mode, weight threshold, fallback and pad locations. The smoke guide prioritises immediate use of the available defibrillator and following its prompts. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
         }
       ]
     }

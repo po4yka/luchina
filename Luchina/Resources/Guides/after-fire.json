@@ -95,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number now for severe breathing trouble, a tight or heavy chest, pain spreading to the arms, back, neck or jaw, sudden confusion, or very pale, blue or grey lips or skin.\n\nReturn only in daylight after officials allow it. Do not enter or clean a damaged building until authorities confirm it is safe. Stay out of enclosed spaces with lithium-ion devices. Fire can restart. Buildings can collapse. Avoid fallen wires, burned trees, damaged gas cylinders and hot ash. After a wildfire, embers can burn underground. Check local air quality. Smoke can linger for days. Avoid exertion in smoke.",
-        "ru": "Сразу вызовите скорую при сильной одышке, сдавлении или тяжести в груди, боли, отдающей в руки, спину, шею или челюсть, внезапной спутанности сознания, резкой бледности, синеве или сером оттенке губ или кожи.\n\nВозвращайтесь только днём с разрешения властей. Не входите в повреждённое здание и не начинайте уборку, пока власти не подтвердят, что это безопасно. Не заходите в замкнутые помещения с устройствами на литий-ионных аккумуляторах. Огонь может вспыхнуть снова, здания — обрушиться. Избегайте упавших проводов, обгоревших деревьев, повреждённых газовых баллонов и горячей золы. Под землёй могут тлеть угли. Проверьте качество воздуха. Дым может держаться несколько дней. Избегайте нагрузок в дыму."
+        "en": "Smell gas? Leave now. Call the gas service from safety.\n\nCall the emergency number now for severe breathing trouble, a tight or heavy chest, pain spreading to the arms, back, neck or jaw, sudden confusion, or very pale, blue or grey lips or skin. For a child, also call now for any difficulty breathing, limpness or a change in responsiveness.\n\nReturn only in daylight after officials allow it. Do not enter or clean a damaged building until authorities confirm it is safe. Stay out of enclosed spaces with lithium-ion devices. Fire can restart. Buildings can collapse. Avoid fallen wires, burned trees, damaged gas cylinders and hot ash. After a wildfire, embers can burn underground. Check local air quality. Smoke can linger for days. Avoid exertion in smoke.",
+        "ru": "Пахнет газом? Сразу уйдите. Из безопасного места позвоните в газовую службу.\n\nСразу вызовите скорую при сильной одышке, сдавлении или тяжести в груди, боли, отдающей в руки, спину, шею или челюсть, внезапной спутанности сознания, резкой бледности, синеве или сером оттенке губ или кожи. Если ребёнку трудно дышать, он обмяк или реагирует не как обычно, также сразу вызовите скорую.\n\nВозвращайтесь только днём с разрешения властей. Не входите в повреждённое здание и не начинайте уборку, пока власти не подтвердят, что это безопасно. Не заходите в замкнутые помещения с устройствами на литий-ионных аккумуляторах. Огонь может вспыхнуть снова, здания — обрушиться. Избегайте упавших проводов, обгоревших деревьев, повреждённых газовых баллонов и горячей золы. Под землёй могут тлеть угли. Проверьте качество воздуха. Дым может держаться несколько дней. Избегайте нагрузок в дыму."
       },
       "support": [
         {
@@ -126,6 +126,14 @@
         {
           "source": "breath",
           "passage": "Immediate action required for severe difficulty breathing"
+        },
+        {
+          "source": "wa",
+          "passage": "Returning Home After a Fire, natural gas"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required if your child has difficulty breathing or is not responding as usual"
         }
       ],
       "links": [
@@ -186,8 +194,8 @@
     },
     {
       "text": {
-        "en": "Severe trouble breathing, gasping or unable to speak? Call the emergency number now. If ash gets on your skin or in your eyes or mouth, rinse it off as soon as possible with clean water known to be safe. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
-        "ru": "Очень трудно дышать, человек задыхается или не может говорить из-за одышки? Сразу вызовите скорую. Если зола попала на кожу, в глаза или рот, как можно скорее смойте её чистой водой, в безопасности которой вы уверены. При появлении симптомов после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
+        "en": "Severe trouble breathing, gasping or unable to speak? Call the emergency number now. For a child, call now for any difficulty breathing, limpness or unusual response. Get urgent medical advice for other new or worsening breathing trouble. If ash gets on your skin or in your eyes or mouth, rinse it off immediately with clean water. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
+        "ru": "Очень трудно дышать, человек задыхается или не может говорить из-за одышки? Сразу вызовите скорую. У ребёнка повод для такого вызова — любое затруднение дыхания, вялость или необычная реакция. При другой новой или усиливающейся одышке срочно обратитесь за медицинской помощью. Если зола попала на кожу, в глаза или рот, сразу смойте её чистой водой. При появлении симптомов после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
       },
       "support": [
         {
@@ -201,6 +209,10 @@
         {
           "source": "breath",
           "passage": "Immediate action required for severe difficulty breathing"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action for children and urgent advice for other breathing difficulty"
         }
       ]
     }

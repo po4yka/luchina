@@ -346,16 +346,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **259 guides and 1,847 steps**. The design register contains 171 records with 1,289 rows. **100 complete records with 718 steps** match the current guides. Another 71 records with 629 current steps need a new comparison. The other 88 guides with 500 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **259 guides and 1,850 steps**. The design register contains 171 records with 1,292 rows. **100 complete records with 721 steps** match the current guides. Another 71 records with 629 current steps need a new comparison. The other 88 guides with 500 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Steps with a player in the guide | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 67 | 487 | 0 | 369 | 118 |
+| [Immediate](guide-scenes/immediate.json) | 67 | 489 | 0 | 369 | 120 |
 | [Soon](guide-scenes/soon.json) | 74 | 580 | 0 | 313 | 267 |
-| [Plan](guide-scenes/plan.json) | 30 | 222 | 6 | 149 | 67 |
-| Total | 171 | 1,289 | 6 | 831 | 452 |
+| [Plan](guide-scenes/plan.json) | 30 | 223 | 6 | 149 | 68 |
+| Total | 171 | 1,292 | 6 | 831 | 455 |
 
 #### Additional gallery studies
 
@@ -370,7 +370,7 @@ These 280 studies refer to 59 guides. The table groups the 15 studies in **Safet
 
 The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 94 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
-The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 88 steps. There are 23 models for 20 steps across 12 guides. The other 68 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
+The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 90 steps. There are 23 models for 20 steps across 12 guides. The other 70 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
 The [water and sanitation models](../Luchina/Features/Visualizations/WaterStudies.swift) show the two water circuits, separate containers, a handwashing station, a temporary toilet and the boundary between clean and dirty areas. The gallery checks these five models and nine existing studies against their steps in eight guides.
 

@@ -1,5 +1,5 @@
 {
-  "content": "dd790bfb95b88efa",
+  "content": "4589f724426c339b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -508,6 +508,98 @@
         {
           "text": "Step 10, EN and RU: An unresponsive person who is breathing normally gets no recovery-position or breathing-monitoring instruction. A blocked airway or deterioration could be missed, especially after carbon monoxide exposure. The CPR links are optional, and the supplied rcuk, abls and pls excerpts do not cover this (evidence gap).",
           "resolution": "Step 10 now instructs the reader to maintain an open airway and monitor breathing while awaiting help. It defers positioning to the dispatcher because a collapse may involve trauma, an exception under Resuscitation Council UK guidance. The positioning guide is available as additional help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd790bfb95b88efa",
+      "findings": [
+        {
+          "text": "Step 3: Readers must choose whether poisoning signs are present before seeing the symptom list in step 9. Per co, include recognizable symptoms before the choice so exposed readers do not continue cooking.",
+          "resolution": "Step 3 now gives examples of common symptoms from the NHS before the reader selects a path. Step 9 retains the fuller list of emergency signs."
+        },
+        {
+          "text": "Steps 4–5: The gas-leak instruction flows directly into operating the burner. Per portable and gassafe, separate suspected leakage into a terminal evacuation-and-call branch so readers do not return to operate equipment.",
+          "resolution": "Step 4 now separates the suspected leak from normal cooking. Evacuation and calling remain on step 4. The leak path ends on step 11, with no return to burner instructions."
+        },
+        {
+          "text": "Step 4: The ignition warning omits vaping and narrows the electrical precaution to switches. Per portable and gassafe, prohibit vaping and switching any electrical device on or off near a suspected leak.",
+          "resolution": "The warning now names vaping and covers switching any electrical device on or off, as in the portable cylinder and Queensland sources."
+        },
+        {
+          "text": "Steps 6–7: The pan-fire response leads directly into heating food. Per homefire and escape, provide a terminal fire branch that keeps people away from the fire instead of continuing cooking instructions.",
+          "resolution": "The pan fire actions remain on step 6. A fire now leads to the separate terminal safety step 11. Only the no-fire choice leads to heating food."
+        },
+        {
+          "text": "Steps 8–10: With no branching or end at step 8, readers without a CO incident proceed to casualty assessment in step 10. End the normal cooking path or explicitly restrict first aid to a suspected casualty.",
+          "resolution": "Normal cooking ends at step 8. Only the alarm, suspected poisoning and unresponsive-person routes reach the casualty assessment. Step 10 ends that route."
+        },
+        {
+          "text": "Step 10: Both languages condition CPR on abnormal breathing without explicitly requiring continued unresponsiveness. A responsive person with breathing difficulty could receive CPR. Per abls, require both unresponsiveness and abnormal breathing.",
+          "resolution": "Step 10 now explicitly requires both lack of response and lack of normal breathing for CPR in both languages, as in Resuscitation Council UK guidance."
+        },
+        {
+          "text": "Step 10: The supplied rcuk, abls and pls excerpts do not establish the airway and positioning advice for unconscious people breathing normally. Supply the missing rcuk recovery-position and sja passages to verify it.",
+          "resolution": "The omitted Resuscitation Council UK recovery section and St John Ambulance airway, monitoring and spinal injury passages are included in the source material. They support maintaining an open airway and avoiding automatic turning after possible injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd790bfb95b88efa",
+      "findings": [
+        {
+          "text": "Step 3: it bans using a grill or stove indoors but not bringing it inside after cooking. Hot or smouldering charcoal still releases carbon monoxide. Add 'never bring it indoors, garage or tent, even while cooling' (cohome, no fuel or charcoal equipment inside).",
+          "resolution": "The Scottish Fire and Rescue Service says to use a barbecue outdoors and allow it to cool completely before moving it. Step 3 now explicitly keeps equipment outdoors during cooling."
+        },
+        {
+          "text": "Step 10: it says 'start CPR now' but follows the operator only for positioning. An untrained rescuer gets no CPR method, including for a child, where the paediatric sequence differs, and the CPR links are optional. Add 'follow the call handler's CPR instructions' in EN and RU (rcuk, 'Cardiac arrest'; pls, dispatcher-assisted CPR).",
+          "resolution": "The CPR instruction in step 10 now specifically directs the reader to follow the call handler during resuscitation, as both the first aid and paediatric dispatcher guidance specify. No external card is required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e9cb5a8a2a7f390",
+      "findings": [
+        {
+          "text": "Step 3: The symptom list omits breathlessness, chest or muscle pain, vomiting and fainting before readers choose the no-symptoms branch. NHS CO identifies these signs, several requiring emergency care. Include them before the choice so affected readers reach step 9.",
+          "resolution": "Step 3 now includes all the signs listed in step 9 before the reader decides whether to continue cooking. The NHS symptoms and immediate action sections cover both common symptoms and severe signs, including loss of consciousness."
+        },
+        {
+          "text": "Step 3: Keeping a grill outdoors while cooling still permits moving it while hot. Scottish Fire and Rescue's bbq excerpt requires complete cooling before movement. Add that condition explicitly.",
+          "resolution": "The grill must now be completely cold before it is moved. The Scottish Fire and Rescue Service gives this condition separately from outdoor use."
+        },
+        {
+          "text": "Step 4: Prohibiting only switching electrical devices on or off leaves ordinary phone use near a gas leak unaddressed. The propane excerpt prohibits operating phones there. Explicitly prohibit phone use until clear of the leak.",
+          "resolution": "Step 4 now prohibits phone use near a leak and still requires calling only from safety. The propane guidance explicitly mentions both telephones and mobile phones."
+        },
+        {
+          "text": "Step 11: Staying away from the equipment does not establish when the surrounding leak area is safe to re-enter. The propane excerpt requires professional clearance of the area. State that condition separately from equipment inspection before reuse.",
+          "resolution": "The leak area now needs explicit safety clearance before return. A separate sentence requires professional equipment inspection before reuse, as in the propane guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e9cb5a8a2a7f390",
+      "findings": [
+        {
+          "text": "Step 7: in both languages, 'Open before heating' sits at the end of the branch for cans untouched by flood water. A flood-salvaged can, which the preceding sentences allow to be kept, could be heated sealed and burst. Make opening any can before heating an unconditional instruction near the start of the step (foodstock, Cooking).",
+          "resolution": "Opening the can before heating the food is now unconditional at the start of step 7. Opening follows the applicable cleaning and disinfection procedure. This distinguishes food heating from the FDA flood treatment, which is performed on an intact sealed package."
         }
       ]
     }

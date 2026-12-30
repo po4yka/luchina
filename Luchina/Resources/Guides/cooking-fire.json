@@ -97,9 +97,61 @@
       "published": "2026-05-01",
       "checked": "2026-12-30",
       "license": "US public domain"
+    },
+    "nhs": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eci": {
+      "title": "Smoke inhalation",
+      "publisher": "NSW Health, Emergency Care Institute",
+      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/smoke-inhalation",
+      "region": "AU",
+      "published": "2026-12-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "nhs",
+      "quote": "running water for 20 minutes"
+    }
+  },
   "title": {
     "en": "Pan or cooking oil fire",
     "ru": "Горит масло или посуда на плите"
@@ -115,8 +167,8 @@
   "steps": [
     {
       "text": {
-        "en": "Never use water on the fire or move the pan or fryer. Shout “Fire!” Clothes burning? Stop, drop, cover your face and roll until out. Leave now. Crawl under smoke. Keep warm or smoke-leaking doors shut. Try another exit. Use stairs, never lifts. Close doors behind you. Do not fight the fire. For a pan, turn off heat only if safe without delay or reaching over it. Call emergency services outside or now if trapped.",
-        "ru": "Не лейте воду на огонь. Не двигайте посуду или фритюрницу. Крикните «Пожар!» Горит одежда? Стойте, лягте, закройте лицо руками и перекатывайтесь, пока огонь не погаснет. Сразу выходите. В дыму ползите низко. Тёплую дверь или дверь с дымом из щелей не открывайте. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте двери за собой. Не тушите сами. Если горит посуда на плите, выключите конфорку только без риска и задержки. Не тянитесь над посудой. Звоните в экстренную службу с улицы, а если выход отрезан — сразу."
+        "en": "Never use water on the fire or move the pan or fryer. Shout “Fire!” Clothes burning? Stop, drop, cover your face and roll until out. Leave now. Call emergency services outside or now if trapped. Do not fight the fire. For a pan, turn off heat only on exit without risk, delay or reaching over it. Crawl under smoke. Keep warm or smoke-leaking doors shut. Try another exit. Take stairs, never lifts. Close doors behind you.",
+        "ru": "Не лейте воду на огонь. Не двигайте посуду или фритюрницу. Крикните «Пожар!» Горит одежда? Остановитесь, лягте, закройте лицо руками и перекатывайтесь, пока огонь не погаснет. Сразу выходите. Звоните в экстренную службу с улицы, а если выход отрезан — сразу. Не тушите сами. Если горит посуда на плите, выключите конфорку только по пути, без риска и задержки. Не тянитесь над посудой. В дыму ползите низко. Тёплую дверь или дверь с дымом из щелей не открывайте. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери."
       },
       "support": [
         {
@@ -246,8 +298,8 @@
     },
     {
       "text": {
-        "en": "Once outside, call the emergency number if you have not called. Say who is trapped and where. Stay out. Meet away from the building. Count everyone. Tell firefighters at once who is missing, where they may be and if pets are inside. Report burns. When safe, start cooling burned skin under cool running water. Get medical help for burns or inhaled smoke or fumes. Symptoms can appear later.",
-        "ru": "С улицы позвоните в экстренную службу, если ещё не звонили. Скажите, кто внутри и где. Не возвращайтесь. Соберитесь подальше от здания. Пересчитайте людей. Сразу скажите пожарным, кого не хватает, где эти люди могут быть и остались ли внутри животные. Сообщите об ожогах. Как только станет безопасно, начните охлаждать обожжённую кожу прохладной проточной водой. При ожогах или вдыхании дыма либо паров нужна медицинская помощь. Симптомы могут появиться позже."
+        "en": "Stay out. Call emergency services now if you have not called. Report burns and anyone trapped or missing, their location and pets inside.\nOnce safe, check response. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing.\nAsk for an ambulance now for very large or deep burns or burns on the face, genitals or buttocks.\nMeet away from the building. Count everyone and report anyone missing at once without delaying first aid.\nWhen safe, cool burns under cool running water for {cooling} minutes. If unavailable, use cool bottled water or a wet towel. Do not interrupt CPR.\nBurns larger than the person’s hand, white or charred skin or blisters on hands, arms, feet or legs also need emergency department care. Get medical help after breathing smoke or fumes. Symptoms may appear later.",
+        "ru": "Не возвращайтесь. Если ещё не звонили, сразу вызовите экстренную службу. Сообщите об ожогах, кто остался внутри или пропал, где эти люди могут быть и остались ли внутри животные.\nКак только станет безопасно, проверьте реакцию. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием.\nСразу попросите скорую при очень обширном или глубоком ожоге, ожогах лица, половых органов или ягодиц.\nСоберитесь подальше от здания. Не задерживая помощь, пересчитайте всех и сразу сообщите, кого не хватает.\nКак только это безопасно, охлаждайте обожжённую кожу прохладной проточной водой {cooling} минут. Если её нет, используйте прохладную воду из бутылки или мокрое полотенце. Не прерывайте реанимацию.\nПри ожоге больше кисти пострадавшего, белой или обугленной коже, волдырях на руках или ногах тоже нужна помощь в приёмном отделении больницы. После вдыхания дыма или паров нужен осмотр врача. Симптомы могут появиться позже."
       },
       "support": [
         {
@@ -271,20 +323,42 @@
           "passage": "When to get medical attention, breathing in smoke or fumes"
         },
         {
+          "source": "nhs",
+          "passage": "What to do if you have a burn or scald and Immediate action required"
+        },
+        {
           "source": "nidirect",
-          "passage": "Treating burns and scalds and When to get medical attention"
+          "passage": "When to get medical attention, large, deep, white, charred or blistering burns"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect, emergency symptoms after smoke inhalation"
         }
       ],
       "end": true,
       "links": [
         "smoke-inhalation",
-        "burns"
+        "burns",
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out safely, gather in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Say where you are trapped and where others may be trapped. Block door gaps and vents with cloth. Signal from the window. Do not jump. Report burns. When safe, start cooling burned skin under cool running water. Get medical help for burns or inhaled smoke or fumes. Symptoms can appear later.",
-        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и где могут быть другие люди. Закройте тканью щели у двери и вентиляционные отверстия. Подайте сигнал из окна. Не прыгайте. Сообщите об ожогах. Как только станет безопасно, начните охлаждать обожжённую кожу прохладной проточной водой. При ожогах или вдыхании дыма либо паров нужна медицинская помощь. Симптомы могут появиться позже."
+        "en": "If trapped, gather in a room away from the fire, preferably with a window. Shut the door. Call emergency services now. Report your location, others trapped and any burns. Without delaying first aid, seal door gaps and vents with cloth. Signal at the window. Never jump.\nOnce safe, check response. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing.\nAsk for an ambulance now for very large or deep burns or burns on the face, genitals or buttocks.\nDo not leave the room for water.\nWhen safe, cool burns under cool running water for {cooling} minutes. If unavailable, use cool bottled water or a wet towel. Do not interrupt CPR.\nBurns larger than the person’s hand, white or charred skin or blisters on hands, arms, feet or legs also need emergency department care. Get medical help after breathing smoke or fumes. Symptoms may appear later.",
+        "ru": "Если выход отрезан, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Сообщите, где вы и другие оставшиеся внутри люди, есть ли ожоги. Не задерживая помощь, закройте щели и вентиляцию тканью. Подайте сигнал из окна. Не прыгайте.\nКак только станет безопасно, проверьте реакцию. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием.\nСразу попросите скорую при очень обширном или глубоком ожоге, ожогах лица, половых органов или ягодиц.\nНе выходите из комнаты за водой.\nКак только это безопасно, охлаждайте обожжённую кожу прохладной проточной водой {cooling} минут. Если её нет, используйте прохладную воду из бутылки или мокрое полотенце. Не прерывайте реанимацию.\nПри ожоге больше кисти пострадавшего, белой или обугленной коже, волдырях на руках или ногах тоже нужна помощь в приёмном отделении больницы. После вдыхания дыма или паров нужен осмотр врача. Симптомы могут появиться позже."
       },
       "support": [
         {
@@ -308,14 +382,36 @@
           "passage": "When to get medical attention, breathing in smoke or fumes"
         },
         {
+          "source": "nhs",
+          "passage": "What to do if you have a burn or scald and Immediate action required"
+        },
+        {
           "source": "nidirect",
-          "passage": "Treating burns and scalds and When to get medical attention"
+          "passage": "When to get medical attention, large, deep, white, charred or blistering burns"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect, emergency symptoms after smoke inhalation"
         }
       ],
       "end": true,
       "links": [
         "trapped-by-fire",
-        "burns"
+        "burns",
+        "cpr-adult",
+        "cpr-child"
       ]
     }
   ]
