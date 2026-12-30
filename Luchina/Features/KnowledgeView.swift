@@ -1114,8 +1114,34 @@ struct GuideView: View {
                 Label(label, systemImage: target.icon)
                     .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
             }
+            .id("guide.link.\(id).\(step + 1)")
             .accessibilityIdentifier("guide.link.\(id)" + (content == nil ? "" : ".\(step + 1)"))
         }
+    }
+
+    // The instruction needs the screen space at accessibility sizes. Keep the complete
+    // name for VoiceOver even when there is only room for the symbol.
+    @ViewBuilder private func stepLabel(_ title: String, symbol: String) -> some View {
+        ViewThatFits(in: .horizontal) {
+            Label(title, systemImage: symbol).fixedSize()
+            Label(title, systemImage: symbol).labelStyle(.iconOnly)
+        }
+        .accessibilityLabel(title)
+    }
+
+    private var firstCareLink: String? {
+        guard textSize.isAccessibilitySize, guide.format == 2, !sensitive, !usesSafetyRoutes,
+              !place.canAdvance, guide.steps[step].choices.isEmpty,
+              GuideTopics.membership[guide.id]?.contains(.waterSafety) == true else { return nil }
+        let _ = PackageStore.shared.guideRevision
+        let library = GuideLibrary.bundled
+        let current = guide.steps[step]
+        for link in current.continuations {
+            if library.destination(link.guide, step: link.step, content: link.content) != nil {
+                return "\(link.guide).\(link.step + 1)"
+            }
+        }
+        return current.links.first { library.destination($0) != nil }
     }
 
     private func stepControls(_ proxy: ScrollViewProxy) -> some View {
@@ -1142,21 +1168,37 @@ struct GuideView: View {
                     if let target = guide.steps[step].choices.compactMap(\.step).first {
                         // The reader may need several swipes to reach the choices at large sizes.
                         // Only the row for a specific situation changes the step.
-                        Button(app.text("Choices", table: "GuideBrowser"), systemImage: "arrow.down") {
+                        Button {
                             proxy.scrollTo("choice.\(target)", anchor: .top)
                             focusedChoice = target
+                        } label: {
+                            stepLabel(app.text("Choices", table: "GuideBrowser"), symbol: "arrow.down")
                         }
                         .buttonStyle(.glassProminent)
                         .accessibilityIdentifier("guide.choices")
                     } else {
-                        Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
+                        if let link = firstCareLink {
+                            Button(app.text("Choices", table: "GuideBrowser"), systemImage: "arrow.down") {
+                                proxy.scrollTo("guide.link.\(link)", anchor: .top)
+                            }
+                            .labelStyle(.iconOnly).buttonStyle(.glass)
+                            .accessibilityIdentifier("guide.links")
+                        }
+                        Button {
                             if let next = place.next { place.advance(to: next) } else { finish() }
+                        } label: {
+                            let title = place.canAdvance ? app.text("Next") : app.text("Done")
+                            if textSize.isAccessibilitySize {
+                                stepLabel(title, symbol: place.canAdvance ? "chevron.forward" : "checkmark")
+                            } else {
+                                Text(title)
+                            }
                         }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                     }
                 }
             }
         }
-        .controlSize(.large)
+        .controlSize(textSize.isAccessibilitySize ? .regular : .large)
         .padding(.horizontal).padding(.vertical, 8)
     }
 }
@@ -1232,6 +1274,7 @@ private struct RelatedGuides: View {
                     Label(label ?? place.guide.title, systemImage: place.guide.icon)
                         .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                 }
+                .id("guide.link.\(link)")
                 .accessibilityIdentifier("guide.link.\(link)")
             }
         }
