@@ -157,14 +157,14 @@ struct OutdoorStudyLink: View {
             stopReading()
             showing = true
         } label: {
-            Label(app.text("Show in 3D", table: "Visualizations") + " · " + scene.title(app), systemImage: "cube")
+            Label(app.text("Show in 3D", table: "Visualizations") + " · " + scene.title(app.guides), systemImage: "cube")
                 .frame(minHeight: 44, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityIdentifier("guide.study.\(scene.id)")
         .sheet(isPresented: $showing) {
             NavigationStack {
-                VisualExample(scene: scene, preview: true)
+                VisualExample(scene: scene, preview: true, guideLanguage: true)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button(app.text("Done")) { showing = false }
@@ -180,6 +180,7 @@ struct OutdoorStudyLink: View {
 private struct VisualExample: View {
     let scene: VisualScene
     let preview: Bool
+    var guideLanguage = false
     @Environment(\.appLocale) private var app
 
     var body: some View {
@@ -191,7 +192,7 @@ private struct VisualExample: View {
                         .font(.subheadline.bold())
                 }
                 if scene.availableNow {
-                    VisualizationPlayer(scene: scene, gallery: true)
+                    VisualizationPlayer(scene: scene, guideLanguage: guideLanguage, gallery: true)
                     if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
                         Divider()
                         Text(verbatim: source)
@@ -209,7 +210,7 @@ private struct VisualExample: View {
         .safeAreaInset(edge: .bottom) {
             if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
         }
-        .navigationTitle(scene.title(app))
+        .navigationTitle(scene.title(guideLanguage ? app.guides : app))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -265,25 +266,50 @@ private struct PreviewNotice: View {
 
 /// Stay on the same step so closing the model cannot end the guide session or interrupt its clock.
 struct VisualizationDisclosure: View {
-    let scene: VisualScene
-    var guideLanguage = false
+    private let scenes: [VisualScene]
+    private let guideLanguage: Bool
     @Environment(\.appLocale) private var app
-    @State private var expanded = false
+    @State private var selected: VisualScene?
+
+    init(scene: VisualScene) {
+        scenes = [scene]
+        guideLanguage = false
+    }
+
+    init(guideScenes: [VisualScene]) {
+        scenes = guideScenes
+        guideLanguage = true
+    }
 
     var body: some View {
-        if scene.availableNow {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(scenes) { scene in
+                let expanded = scene == selected
                 Button {
-                    expanded.toggle()
+                    selected = expanded ? nil : scene
                 } label: {
-                    Label(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"),
-                          systemImage: expanded ? "chevron.up" : "cube")
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(.rect)
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"))
+                            if scene.isStudy {
+                                Text(scene.title(app.guides)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: expanded ? "chevron.up" : "cube")
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.borderless)
-                .accessibilityIdentifier("scene.disclosure")
-                if expanded { VisualizationPlayer(scene: scene, guideLanguage: guideLanguage) }
+                .accessibilityAddTraits(expanded ? .isSelected : [])
+                .accessibilityIdentifier(scene.isStudy ? "scene.disclosure.\(scene.id)" : "scene.disclosure")
+            }
+            if let selected, scenes.contains(selected) {
+                if selected.isStudy { PreviewNotice(firstAid: selected.firstAidStudy) }
+                VisualizationPlayer(scene: selected, guideLanguage: guideLanguage)
+                    .id(selected)
             }
         }
     }

@@ -689,7 +689,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // Kept separate from guideScene and available. A study can illustrate only part of a step.
+    // A study can illustrate only part of a step. Keep the gallery order when two share a step.
+    private static let studiesByGuide: [String: [Int: [Self]]] = {
+        var index: [String: [Int: [Self]]] = [:]
+        for scene in allCases {
+            guard let source = studySources[scene.id] else { continue }
+            index[source.guide, default: [:]][source.step, default: []].append(scene)
+        }
+        return index
+    }()
+
+    var isStudy: Bool { Self.studySources[id] != nil }
+
     static func studies(in library: GuideLibrary) -> [Self] {
         allCases.filter { scene in
             guard let source = studySources[scene.id] else { return false }
@@ -697,26 +708,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // More than one example can belong to a step. Keep partial demonstrations out of guideScene.
-    static func outdoorStudies(for guide: Guide, step: Int, in library: GuideLibrary) -> [Self] {
-        guard OutdoorTopic.allIDs.contains(guide.id), !guide.discreet,
-              guide.steps.indices.contains(step), !guide.steps[step].isRegional,
-              let content = guide.bundledContent, !library.withdrawals.contains(guide.id, guide.version),
-              let current = library.guides.first(where: { $0.id == guide.id }),
-              current.discreet != true, current.version == guide.version, current.bundledContent == content else { return [] }
-        return allCases.filter { scene in
-            guard let source = studySources[scene.id], source.step == step + 1 else { return false }
-            return source.matches(current)
-        }
-    }
-
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
-    static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
+    static func guideScenes(for guide: Guide, step: Int, in library: GuideLibrary) -> [Self] {
         guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,
               let current = library.guides.first(where: { $0.id == guide.id }),
-              guide.version == current.version, guide.bundledContent == current.bundledContent else { return nil }
+              let content = current.bundledContent, guide.bundledContent == content,
+              guide.version == current.version, guide.steps.count == current.steps.count else { return [] }
+        if current.medical {
+            let candidates = studiesByGuide[guide.id]?[step + 1] ?? []
+            return candidates.filter { studySources[$0.id]?.matches(current) == true }
+        }
         let steps = scenes(for: current)
-        return steps.indices.contains(step) ? steps[step] : nil
+        return steps.indices.contains(step) ? [steps[step]] : []
     }
 
     var symbol: String {
