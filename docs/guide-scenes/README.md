@@ -17,7 +17,7 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 80 studies from the 11 guides below and five more about water and sanitation. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. `crashIgnition` stays hidden, because the guide no longer tells the reader to switch off the engines. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 80 studies from the 11 guides below and five more about water and sanitation. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
 
 Use the same camera position and time when you change a condition. The 36 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
