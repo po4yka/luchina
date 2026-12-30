@@ -31,22 +31,30 @@ import Testing
     }
 
     @Test(arguments: [false, true])
-    func switchesStopBothEnginesAndTheLightsFlashTogether(_ reverse: Bool) throws {
-        func blades(_ t: Float) -> [V3] {
-            parts(.crashIgnition, t, reverse).filter { $0.tint == .gold }.map(\.center)
+    func theSwitchTravelsBeforeAllFourIndicatorsFlash(_ frontView: Bool) throws {
+        func buttonDepth(_ t: Float) throws -> Float {
+            try #require(parts(.crashWarningLights, t, frontView).first { $0.size == [0.746, 0.74, 0.256] }).center.z
         }
-        let final = blades(1)
-        let between = blades(0.4)
-        try #require(final.count == 2 && between.count == 2)
-        let first = reverse ? 1 : 0
-        #expect(between[first] == final[first])
-        #expect(between[1 - first] != final[1 - first])
-        #expect(blades(0.68) == final)
-        for i in 0 ... 4 {
-            let pose = parts(.crashIgnition, Float(i) / 4, reverse)
-            let lights = pose.filter { $0.tint == .amber && $0.size.x == 0.254 }
-            #expect(lights.count == (i.isMultiple(of: 2) ? 2 : 0))
-            #expect(!pose.contains { $0.size == [1.191, 0.065, 0.675] })
+        let start = try buttonDepth(0)
+        let pressed = try buttonDepth(0.18)
+        #expect(start - pressed > 0.1)
+        #expect(try buttonDepth(0.32) == start)
+        let wheels = parts(.crashWarningLights, 0, frontView).filter { $0.tint == .rubber }.map(\.center)
+        try #require(wheels.count == 4)
+        for i in 0 ... 40 {
+            let pose = parts(.crashWarningLights, Float(i) / 40, frontView)
+            #expect(pose.filter { $0.tint == .rubber }.map(\.center) == wheels)
+            let plate = try #require(pose.first { $0.size == [0.61, 0.179, 0.031] })
+            #expect((plate.center.z < 0) == frontView)
+            let lamps = pose.filter { $0.tint == .gold && $0.size.x == 0.235 }
+            let signal = pose.contains { $0.tint == .gold && $0.size.x == 0.082 }
+            #expect(lamps.count == (signal ? 4 : 0))
+            if i <= 7 || [13, 23, 33].contains(i) { #expect(!signal) }
+            if [8, 18, 28, 38].contains(i) { #expect(signal) }
+            if signal {
+                #expect(lamps.filter { $0.center.z > 0 }.count == 2)
+                #expect(lamps.filter { $0.center.x < 0 }.count == 2)
+            }
         }
     }
 

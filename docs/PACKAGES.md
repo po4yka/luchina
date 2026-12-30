@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates, a language model or a model for speech recognition. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**Thirty packages are available: the maps and the satellite images of Armenia, Azerbaijan, Belgium, Cyprus, France, Georgia, Luxembourg, Malta, Moldova, the Netherlands, Slovakia and Slovenia, and the six [models](MODELS.md).** The images of Armenia, Cyprus and France have version 2, which corrects the [colors](MAPS.md#colors-of-neighboring-mosaics). All other packages have version 1. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
+**Forty-six packages are available: the maps and the satellite images of Armenia, Austria, Azerbaijan, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, France, Georgia, Hungary, Latvia, Lithuania, Luxembourg, Malta, Moldova, the Netherlands, Slovakia and Slovenia, and the six [models](MODELS.md).** The images of Armenia, Cyprus, France and Georgia have version 2, which corrects the [colors](MAPS.md#colors-of-neighboring-mosaics). All other packages have version 1. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 

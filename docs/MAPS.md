@@ -57,6 +57,14 @@ The script leaves out places with the access `private` or `no` and places that a
 | Netherlands, zoom 0–15, outline | 1.2 GB | 2.6 MB | 23,963 |
 | Slovakia, zoom 0–15, outline | 459 MB | 2.7 MB | 28,346 |
 | Slovenia, zoom 0–15, outline | 436 MB | 0.8 MB | 7,119 |
+| Austria, zoom 0–15, outline | 1.0 GB | 4.4 MB | 41,730 |
+| Bulgaria, zoom 0–15, outline | 370 MB | 2.1 MB | 22,123 |
+| Croatia, zoom 0–15, outline | 384 MB | 1.3 MB | 12,393 |
+| Czechia, zoom 0–15, outline | 1.1 GB | 3.6 MB | 38,742 |
+| Estonia, zoom 0–15, outline | 242 MB | 0.4 MB | 3,355 |
+| Hungary, zoom 0–15, outline | 512 MB | 4.0 MB | 41,227 |
+| Latvia, zoom 0–15, outline | 294 MB | 0.6 MB | 5,459 |
+| Lithuania, zoom 0–15, outline | 445 MB | 0.7 MB | 6,061 |
 
 The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 178,822 places of France need about 160 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
@@ -103,7 +111,7 @@ You need `uv` and `pmtiles`. The script gets `rasterio`, `numpy` and `scipy` (al
 
 The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two satellite passes. The share includes the edges of the outer tiles that are outside the box. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
 
-The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 258 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. The published version 1 of Georgia is older than the correction of the colors below, so the edges of its mosaics are visible on the sea. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. Georgia is the largest area that was built. The simulator installed this file from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
+The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 257 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build of version 1, without the correction of the colors below, took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. Version 2 has the correction. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. The simulator installed version 1 of the file of Georgia from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
 
 ### Colors of neighboring mosaics
 
@@ -132,10 +140,18 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Country | Mosaics | Download | Tiles of zoom 13 | Archive |
 | --- | --- | --- | --- | --- |
 | Armenia | 11 | 5.5 GB | 2,422 | 58 MB |
+| Austria | 21 | 11 GB | 8,237 | 253 MB |
 | Azerbaijan | 36 | 17 GB | 10,636 | 213 MB |
 | Belgium | 14 | 6.8 GB | 3,663 | 102 MB |
+| Bulgaria | 24 | 11 GB | 10,226 | 213 MB |
+| Croatia | 27 | 12 GB | 9,132 | 149 MB |
 | Cyprus | 8 | 3.1 GB | 2,356 | 34 MB |
+| Czechia | 22 | 11 GB | 8,417 | 201 MB |
+| Estonia | 20 | 8.0 GB | 12,667 | 118 MB |
 | France | 116 | 53 GB | 70,307 | 1.6 GB |
+| Hungary | 22 | 11 GB | 8,874 | 218 MB |
+| Latvia | 19 | 7.9 GB | 12,907 | 166 MB |
+| Lithuania | 18 | 8.1 GB | 9,131 | 156 MB |
 | Luxembourg | 5 | 2.5 GB | 320 | 9.0 MB |
 | Malta | 2 | 0.8 GB | 364 | 2.6 MB |
 | Moldova | 11 | 5.3 GB | 3,432 | 63 MB |
@@ -143,7 +159,7 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
 | Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
 
-These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta and Azerbaijan.
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia and Georgia.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 

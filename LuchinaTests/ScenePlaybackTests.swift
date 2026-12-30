@@ -204,7 +204,7 @@ import UIKit
                             .wipeSeals, .returnNotice,
                             .dryRefuge, .leaveTrailer, .roadCover, .wheelGap, .reportWire, .stormKit,
                             .wetEquipment,
-                            .crashPerimeter, .crashIgnition, .crashReport, .crashCabin, .crashResponse,
+                            .crashPerimeter, .crashWarningLights, .crashReport, .crashCabin, .crashResponse,
                             .crashDressing, .crashCover,
                             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp,
                             .fieldVerge, .fieldBoundaries,
@@ -342,9 +342,7 @@ import UIKit
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
         #expect(additional.count == 272)
-        // The road crash guide no longer tells the reader to switch off the engines.
-        #expect(!studies.contains(.crashIgnition))
-        for scene in all where scene != .crashIgnition {
+        for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")

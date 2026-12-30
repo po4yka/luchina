@@ -1,0 +1,47 @@
+{
+  "content": "c6f95208746f4053",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6f95208746f4053",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6f95208746f4053",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6f95208746f4053",
+      "findings": [
+        {
+          "text": "Step 2: Unsupported claim - text states 'If you suspect monitoring, try to use a device the person cannot access and has never accessed, in person or remotely' but source passage 'nnedvplan' only states 'try using a different device that the person hasn't had physical or remote access to in the past, and doesn't have access to now' - the 'never accessed' qualifier is not in the source.",
+          "resolution": "No change needed. NNEDV excludes both past and current access, including remote access. Step 2 states those conditions in both languages."
+        },
+        {
+          "text": "Step 3: Unsupported claim - text states 'You can ask for help while you stay. The abuse is not your fault' but this is a general statement not supported by specific source passage evidence in this step's context.",
+          "resolution": "No change needed. The Office on Women’s Health explicitly rules out victim blame and encourages help without a decision to leave. Queensland also covers planning while staying."
+        },
+        {
+          "text": "Step 4: Unsupported claim - text states 'Choose someone you trust. Agree on safe times and ways to check in. Choose a code word for danger' but no source passage provides this specific code word check-in procedure; sources mention code words but not this exact procedure.",
+          "resolution": "No change needed. Military OneSource describes scheduled contact, missed check-ins, a code word and agreeing on a response. Oregon also describes a code word to call for help."
+        },
+        {
+          "text": "Step 5: Unsupported claim - text states 'Plan a way out of each room and a backup route' but no source passage provides this specific room-by-room planning advice; sources discuss escape plans generally.",
+          "resolution": "No change needed. Shropshire explicitly advises an escape route from every room and an alternative route under Safety tips for those living in abusive relationships."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "id": "crisis-anxiety",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "ear",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "disaster": {
+      "title": "Self-Care After Disaster Events",
+      "publisher": "VA National Center for PTSD",
+      "url": "https://www.ptsd.va.gov/disaster_events/for_everyone/selfcare_after_disaster.asp",
+      "region": "US",
+      "published": "2026-11-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Intense anxiety in an emergency",
+    "ru": "Сильная тревога во время ЧС"
+  },
+  "scope": {
+    "en": "When fear makes it hard to decide what to do in a disaster.",
+    "ru": "Если из-за страха во время бедствия трудно решить, что делать."
+  },
+  "terms": {
+    "en": "overwhelmed anxious scared disaster emergency",
+    "ru": "тревога тревожно страшно бедствие чс боюсь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for danger first. Use current safety instructions to find a safe place. If you cannot keep yourself or someone else safe, call the emergency service now.",
+        "ru": "Сначала проверьте, нет ли опасности. Найдите безопасное место по текущим указаниям служб. Если не можете обеспечить безопасность себе или другому человеку, сразу звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "Increase your sense of safety"
+        },
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, notice what you can see, hear and feel around you. Try breathing slowly and steadily.",
+        "ru": "Когда будете в безопасности, обратите внимание на то, что видите, слышите и ощущаете вокруг. Попробуйте дышать медленно и ровно."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "Increase your sense of safety"
+        },
+        {
+          "source": "disaster",
+          "passage": "Find ways to be calmer"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pick the most urgent task. Ask someone you trust to help with it. If you are apart, try calling or sending a message.",
+        "ru": "Выберите самое срочное дело. Попросите о помощи того, кому доверяете. Если вы далеко друг от друга, попробуйте позвонить или написать."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "Decide what your most important problems are and Stay connected with others"
+        },
+        {
+          "source": "disaster",
+          "passage": "Increase your sense of safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep access to safety updates. Take a break from news that makes you more anxious, especially before sleep.",
+        "ru": "Оставьте доступ к оповещениям об опасности. Сделайте перерыв в просмотре тревожных новостей, особенно перед сном."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "Find ways to be calmer"
+        },
+        {
+          "source": "disaster",
+          "passage": "Increase your sense of safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If anxiety makes daily tasks hard, ask a mental health professional for help.",
+        "ru": "Если из-за тревоги трудно справляться с повседневными делами, обратитесь за помощью к специалисту по психическому здоровью."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "If you are distressed, or unable to function well"
+        }
+      ]
+    }
+  ]
+}

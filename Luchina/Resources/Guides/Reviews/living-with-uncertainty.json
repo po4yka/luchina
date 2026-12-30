@@ -1,0 +1,43 @@
+{
+  "content": "d64054536c51a55b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f02c2853a34d041",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f02c2853a34d041",
+      "findings": [
+        {
+          "text": "Step 5 cites NHS urgent («Urgent advice») for an urgent assessment, but the guide omits the higher-priority NHS urgent «Immediate action required» instruction to call the emergency service now if you cannot keep yourself safe.",
+          "resolution": "Added the immediate safety condition from NHS Immediate action required before the advice for daily worries."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d64054536c51a55b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d64054536c51a55b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

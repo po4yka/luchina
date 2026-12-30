@@ -1,5 +1,5 @@
 {
-  "content": "76a562025b68fb60",
+  "content": "6232f09d259663ab",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -449,13 +449,350 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "eda4d420c218c8d7",
+      "findings": [
+        {
+          "text": "High | Steps 1–9, EN/RU | The monitored-device warning comes after instructions to contact others, collect evidence and report abuse. Those actions may be visible to the abuser. Put the safer-device warning before the first sensitive action, without delaying emergency help.",
+          "resolution": "Step 1 warns about monitoring before support or reports. Emergency help stays first. Step 9 gives device selection details."
+        },
+        {
+          "text": "Medium | Step 4, EN/RU | Recording selected details does not explicitly preserve existing evidence. NCA advises against deleting relevant messages, account details and payment records. Add a safe-preservation instruction while retaining the prohibition on copying or saving sexual images of minors.",
+          "resolution": "Step 4 preserves existing threats, account names and payment records when safe. The ban on copying sexual images of minors still applies."
+        },
+        {
+          "text": "Medium | Step 4, RU | The Russian warning covers shared cloud storage only. An abuser may also access a private cloud account. Match the English warning by covering any cloud account accessible to that person.",
+          "resolution": "Step 4 covers any cloud account or device the person can access in both languages."
+        },
+        {
+          "text": "Medium | Step 7, EN/RU | StopNCII eligibility is broader than the supplied eligibility questions. Specify that the applicant must be depicted nude, partially nude or engaged in sexual activity. Retain both distinct age conditions.",
+          "resolution": "Step 7 specifies who is depicted and the eligible content. Both age tests appear in the text and scene caption."
+        },
+        {
+          "text": "Medium | Step 7, EN/RU | Saying that only a fingerprint reaches the service can imply that no other information is collected. StopNCII says the hash is the only file shared and that minimal personal information is stored. Qualify the claim accordingly.",
+          "resolution": "Step 7 states that StopNCII collects minimal data. The scene and guide distinguish the fingerprint from the original file."
+        },
+        {
+          "text": "Medium | Step 8, EN/RU | Take It Down identifies exact copies of eligible nude, partially nude or sexually explicit material. Specify these limits to avoid implying coverage of all intimate material or altered copies.",
+          "resolution": "Step 8 specifies the eligible images and videos, exact matches and participating public or unencrypted platforms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a7819a94f94a37bd",
+      "findings": [
+        {
+          "text": "High — Step 4 (EN/RU): Safe storage alone does not prevent exposure while collecting evidence on a monitored device. Explicitly require a safer device for collection as well as storage, and skip collection if unsafe.",
+          "resolution": "Step 4 now directs the reader to skip unsafe collection and use a safe device to collect evidence."
+        },
+        {
+          "text": "Medium — Steps 5–6 (EN/RU): For images already posted, the platform report comes after blocking, although StopNCII recommends reporting posted images first. After safely documenting evidence, prioritize reporting the posted content and requesting removal before blocking when safe.",
+          "resolution": "Step 5 now places the platform report and removal request before blocking in step 6, subject to safety."
+        },
+        {
+          "text": "Medium — Step 8 (RU): The translation prohibits downloading and forwarding but omits the separate prohibition on sharing. Explicitly prohibit downloading, sending or otherwise sharing the file to use Take It Down.",
+          "resolution": "Step 8 prohibits downloading, sending and any other form of sharing in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a7819a94f94a37bd",
+      "findings": [
+        {
+          "text": "high Step 1. English says \"Stop replying if it is safe\" while Russian says \"Если безопасно, перестаньте отвечать\" (stop if safe), which reverses the conditional and could instruct a user to stop replying only when safe rather than continue replying when unsafe; NCA advises stop contact and block, but the wording mismatch creates ambiguity about when to stop. Align both languages to: stop replying if it is safe to do so; if not safe, plan with a support service before stopping contact.",
+          "resolution": "No change needed. Both versions already make stopping conditional on safety. Step 5 covers planning for escalation."
+        },
+        {
+          "text": "high Step 4. The placeholder {minor} is rendered as \"18 лет\" in Russian but the English template leaves {minor} unresolved; the card defines minor as 18 years, so English should say \"anyone under 18\" and Russian \"младше 18 лет\". Replace {minor} with 18 in both languages and ensure Russian grammar uses \"младше 18 лет\".",
+          "resolution": "No change needed. The app resolves the same minor value in both languages. Literal numbers violate the guide format."
+        },
+        {
+          "text": "high Step 7. Russian says \"Если вам больше {minor} лет\" (older than 18), excluding people exactly 18, while English says \"over {minor} and were at least {minor}\" (18 or older); StopNCII eligibility is 18 or older at image creation and currently over 18, so the Russian threshold is wrong and could deny help to an 18-year-old. Change Russian to \"Если вам 18 лет и больше, а при съёмке вам было не менее 18 лет\" to match English and source eligibility.",
+          "resolution": "No change needed. The source requires current age over 18 and at least 18 at capture. Both languages match these distinct tests."
+        },
+        {
+          "text": "high Step 8. Russian says \"до {minor} лет\" (before 18 years) which can be read as before turning 18, matching under 18, but English says \"before age {minor}\" with unresolved placeholder; both should explicitly state under 18. Replace {minor} with 18 and word both as \"under 18\" / \"до 18 лет\".",
+          "resolution": "Step 8 says under the threshold in English. Both languages render the same value from the table."
+        },
+        {
+          "text": "medium Step 1. Card says \"call the emergency number\" without specifying a number; regional emergency controls may be unavailable and users may not know which number to call, especially in GB where 999/101 apply. Add region-specific emergency numbers (e.g., GB: 999 for immediate risk, 101 for non-emergency) or instruct to call local emergency services.",
+          "resolution": "Step 1 explicitly says local emergency services. Regional controls supply the number."
+        },
+        {
+          "text": "medium Step 4. Card instructs to keep notes and screenshots out of devices/cloud the person can access, but does not say to use a safer device or secure account, which source evidence passages emphasize; omission could leave evidence accessible to an abuser. Add: store evidence on a safe device or secure online account the person cannot access, or ask a trusted person to hold it.",
+          "resolution": "Step 4 includes safe collection and storage on a device or cloud account inaccessible to the person."
+        },
+        {
+          "text": "medium Step 5. Russian example says \"партнёра, который может к вам прийти\" (partner who can come to you), narrowing the source's broader escalation risk when access is removed; this could cause users to underestimate danger from non-physical or remote abusers. Broaden Russian to \"например, если человек может усилить контроль или угрозы, когда потеряет доступ\" to match source planning guidance.",
+          "resolution": "Step 5 now covers escalation of threats or control without assuming physical access."
+        },
+        {
+          "text": "medium Step 6. Card says report to police and app/site but omits that reporting may remove content completely and evidence should be documented first, per plan source; users could lose evidence by reporting before saving. Add: save evidence (usernames, messages, links, dates, screenshots) before reporting or blocking, because reporting may remove content.",
+          "resolution": "Step 4 explains that reports can remove content and identifies evidence to preserve before reporting if safe."
+        },
+        {
+          "text": "medium Step 7. Card says StopNCII shares a digital fingerprint with partners and image stays on device, but omits that the user must keep the case number and PIN and that no email/account is needed; Russian includes PIN/case number but English does not emphasize safekeeping enough. Add in English: keep the case number and PIN safe; no email or account is required.",
+          "resolution": "No change needed. Both versions require keeping the case number and PIN safe. No account creation is suggested."
+        },
+        {
+          "text": "medium Step 8. Card says Take It Down can identify exact copies on participating public or unencrypted platforms but omits that images/videos must not be sent, shared, or downloaded; source explicitly warns not to send/share/download. English says do not download/send/share, Russian omits \"do not download\". Add Russian: \"Не скачивайте, не отправляйте и не делитесь им\" and keep English warning prominent.",
+          "resolution": "Step 8 explicitly prohibits downloading, sending or otherwise sharing the file in both languages."
+        },
+        {
+          "text": "low Step 2. Card says seek mental health support now if desperate or thinking of self-harm, and call emergency if might act now; sources support this but no specific helpline is provided, which may delay urgent help. Add a note to call local emergency services or a crisis helpline immediately if there is imminent risk of self-harm.",
+          "resolution": "No change needed. Step 2 already directs readers at immediate risk of self-harm to call the emergency number."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "38c84490f11a5b9d",
+      "findings": [
+        {
+          "text": "High — Step 4 (EN/RU): The prohibition on saving intimate images of anyone under 18 can be read as referring to their current age. Specify that it applies to anyone who was under 18 when the image or video was made, even if they are now an adult.",
+          "resolution": "Step 4 sets the threshold at capture, even if the person is now an adult. It also covers chat screenshots."
+        },
+        {
+          "text": "Medium — Step 5 (RU): «Служба поддержки» can mean platform customer support, especially alongside the reporting instructions. Specify «служба помощи пострадавшим от насилия» so users seek appropriate safety planning before cutting contact.",
+          "resolution": "Step 5 specifies an abuse support service for safety planning in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0023d125c4292c04",
+      "findings": [
+        {
+          "text": "High — Step 4 (EN/RU): Instructions to retain evidence and store screenshots precede the warning about sexual images of minors. Put the prohibition first so users do not capture prohibited material while following the earlier instructions.",
+          "resolution": "Step 4 now opens with the prohibition on saving, copying or forwarding images of minors, before any evidence handling."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0023d125c4292c04",
+      "findings": [
+        {
+          "text": "high Step 4. English says 'If you paid, contact your bank' and Russian says 'Если вы уже заплатили, обратитесь в банк'; no source passage supports contacting a bank after payment. Remove the bank-contact instruction.",
+          "resolution": "No change needed. Police Scotland explicitly advises contacting the bank after payment in step 3."
+        },
+        {
+          "text": "high Step 4. English says 'Keep threats, user names and payment records' and Russian says 'Не удаляйте угрозы, имена пользователей и данные о платежах'; source says avoid deleting evidence but does not command keeping payment records specifically. Change to 'Avoid deleting threats, usernames and messages that could be evidence.'",
+          "resolution": "Step 4 uses payment details. NCA lists bank account details as evidence and advises against deleting relevant messages and profile details."
+        },
+        {
+          "text": "high Step 4. English says 'Reports may remove content' and Russian says 'После жалобы материалы могут исчезнуть'; source says reporting may remove content completely, but card omits that documentation should happen before reporting. Add 'Document before reporting because reports may remove content.'",
+          "resolution": "Step 4 explicitly places documentation before reporting or blocking because material can disappear."
+        },
+        {
+          "text": "high Step 4. English says 'Do not copy, save or forward intimate images, even in chat screenshots, if anyone shown was under {minor} at the time, even if now an adult' and Russian says 'Если на момент съёмки кому-то на интимном фото или видео не было {minor} лет, даже если сейчас это взрослый человек, не копируйте, не сохраняйте и не пересылайте изображение, даже в составе снимка экрана'; source says do not save nudes of anyone under 18, but card extends to 'even if now an adult' without source support. Remove 'even if now an adult' or cite supporting source.",
+          "resolution": "Step 4 adds StopNCII FAQ and Take It Down for age at capture. The eSafety warning applies to the image of a minor."
+        },
+        {
+          "text": "high Step 5. English says 'If images are already online and it is safe, report them to the platform and request removal before blocking' and Russian says 'Если изображения уже в сети и это безопасно, до блокировки пожалуйтесь на них и попросите площадку их удалить'; source says report to platforms but does not support 'request removal before blocking' as a safety rule. Remove 'before blocking' or mark as optional.",
+          "resolution": "Step 5 makes a platform report and removal request a safe option before blocking, consistent with the StopNCII FAQ."
+        },
+        {
+          "text": "high Step 6. English says 'Stop contact and block the person on each account they used' and Russian says 'Прекратите общение и заблокируйте человека во всех аккаунтах, с которых он вам писал'; source says stop contact and block, but card omits the source warning that blocking may escalate threats. Add escalation warning from step 5 before this instruction.",
+          "resolution": "Step 6 repeats the escalation precaution and makes blocking conditional on safety."
+        },
+        {
+          "text": "high Step 7. English says 'If you are over {minor} and were at least {minor} when filmed or photographed, you can use StopNCII.org' and Russian says 'Если вам больше {minor} лет, а при съёмке было хотя бы {minor}, можно обратиться на StopNCII.org'; source says 18 or older at the time the image was taken and currently over 18, but card says 'over {minor}' (strictly over 18) which mismatches '18 or older'. Change 'over {minor}' to '{minor} or older' in both languages.",
+          "resolution": "No change needed. StopNCII asks separately about current age over 18 and age at capture of at least 18. The suggested change would merge the two tests."
+        },
+        {
+          "text": "high Step 7. English says 'The service collects minimal data. It shares a digital fingerprint with partners. The image stays on your device' and Russian says 'Сервис собирает минимум данных и передаёт партнёрам цифровой отпечаток. Само изображение остаётся на устройстве'; source supports hash sharing and image staying on device, but 'minimal data' is vague and unsupported by specific passage. Change to 'It shares only a digital fingerprint (hash) with partners; the image stays on your device.'",
+          "resolution": "No change needed. StopNCII privacy and FAQ explicitly describe minimum data collection and fingerprint sharing."
+        },
+        {
+          "text": "high Step 8. English says 'If a photo or video shows you nude, partly nude or in a sexually explicit situation when you were under {minor}, Take It Down can help even now as an adult' and Russian says 'Если на фото или видео вы полностью или частично обнажены или сняты в откровенной сексуальной сцене до {minor} лет, Take It Down может помочь и после совершеннолетия'; source supports under 18, but card says 'even now as an adult' without explicit source confirmation for adults using the service. Remove 'even now as an adult' or cite source confirming adult eligibility.",
+          "resolution": "No change needed. The cited StopNCII FAQ directs adults to Take It Down for images made before age 18."
+        },
+        {
+          "text": "high Step 8. English says 'It can identify exact copies on participating public or unencrypted platforms' and Russian says 'Сервис помогает выявить точные копии на участвующих открытых площадках или площадках без шифрования'; source supports identifying exact copies on participating platforms, but 'unencrypted' is not in source. Remove 'or unencrypted'.",
+          "resolution": "No change needed. Take It Down explicitly limits detection to participating public or unencrypted platforms."
+        },
+        {
+          "text": "high Step 8. English says 'Use only a file already on your device. Do not download, send or share it to use this service' and Russian says 'Используйте только файл, который уже есть на устройстве. Для обращения в сервис не скачивайте файл, не отправляйте его и не делитесь им другими способами'; source supports not sending/sharing/downloading to submit, but card's 'Do not download' is broader than source. Change to 'Do not send or share the image to use this service.'",
+          "resolution": "No change needed. Both versions already limit the ban on downloading to use of the service, as NCMEC requires."
+        },
+        {
+          "text": "high Step 9. English says 'If this phone may be monitored, seek support from another phone that the person cannot access and has never had access to, even remotely' and Russian says 'Если за этим телефоном могут следить, обращайтесь за поддержкой с другого телефона, к которому у этого человека нет и никогда не было доступа, даже удалённого'; source says use a different device the person hasn't had physical or remote access to in the past and doesn't have access now, but card's 'never had access, even remotely' is stronger and unsupported. Change to 'use a safer device the person has not accessed and does not access now.'",
+          "resolution": "No change needed. NNEDV Prioritize Safety covers both past and current physical and remote access."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "87503f3eb39ed55c",
+      "findings": [
+        {
+          "text": "High — Step 7 (EN/RU): Eligibility checks only the user's age at capture. An adult depicted alongside a minor could consequently be directed to StopNCII despite its FAQ directing images of anyone under 18 to Take It Down. Exclude images depicting a minor from the StopNCII instructions and clarify that Take It Down is for the person depicted as a minor.",
+          "resolution": "The StopNCII condition now covers everyone shown at capture. Step 8 already limits Take It Down to the person depicted as a minor."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "87503f3eb39ed55c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f92cb7e3a8aef415",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f92cb7e3a8aef415",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1d9a18370ae9252d",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (EN/RU): The screenshot warning covers minors only. eSafety also warns against capturing other illegal or restricted content. Explicitly exclude such content from evidence screenshots and record links or account details instead.",
+          "resolution": "Step 4 now excludes other illegal or restricted content and gives a way to record details without those images."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1d9a18370ae9252d",
+      "findings": [
+        {
+          "text": "High — Step 1. English step says 'call local emergency services' but UI shows country-specific number when available; Russian step omits the country-specific number and says 'local emergency service'. Show the country-specific emergency number in step 1 for both languages when available.",
+          "resolution": "The regional emergency button supplies the verified number in both languages. A fixed number in this international guide could be wrong."
+        },
+        {
+          "text": "High — Step 4. Russian says 'do not save, copy or forward intimate images even in chat screenshots' while English says 'do not save, copy or forward intimate images, even in chat screenshots' but then says 'keep threats, user names and payment details'; Russian says 'do not delete threats...' which conflicts with the under-18 prohibition and source guidance not to save illegal content. Clarify in both languages that under-18 intimate images must not be saved, copied, forwarded, or screenshot, and that only non-illegal threat metadata should be kept.",
+          "resolution": "Step 4 now limits retained messages and payment records to those without the prohibited material. Record details without copying images."
+        },
+        {
+          "text": "Medium — Step 4. English says 'Reports may remove content' without specifying that documentation should happen before reporting; source says content may be removed completely and should be documented prior to reports. Add that evidence should be documented before reporting because reports may remove content.",
+          "resolution": "Step 4 already puts documentation before reporting or blocking. The updated wording keeps that order and explains why."
+        },
+        {
+          "text": "Medium — Step 7. English says 'If you are over {minor} years old' which could be read as strictly older than 18; source says 18 or older at the time the image was taken. Change to '18 or older' in both languages to match eligibility.",
+          "resolution": "The two dates have different conditions. The StopNCII homepage asks whether the user is over 18 now and was at least 18 when recorded. Take It Down also refers images taken at age 18 to StopNCII. Keep both conditions."
+        },
+        {
+          "text": "Medium — Step 7. English says 'The service collects minimal data' and Russian says 'Сервис собирает минимум данных'; source says StopNCII.org collects minimum data to run the service, but the card does not state what data is collected, which could be a missing disclosure. Specify that only the hash and case/PIN are retained, no email or personal details are required.",
+          "resolution": "The FAQ explains minimal collection and that an email address is unnecessary. It does not establish that the listed data are the only data retained. Keep the narrower claim."
+        },
+        {
+          "text": "Low — Step 8. English says 'Take It Down can help even now as an adult' but source says if the image is of someone under 18 – even if now over 18 – submit to Take It Down; wording is acceptable but could be clearer that current age does not disqualify. Clarify that being an adult now does not prevent using Take It Down for images taken under 18.",
+          "resolution": "Step 8 already says the service can help an adult with an image made before age 18. The Russian text gives the same condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "01e6aacb8769ae91",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (EN/RU): Written notes may omit evidence needed for an investigation. Add a brief instruction to preserve existing messages, account details and payment records when safe, without saving or copying prohibited images.",
+          "resolution": "Step 4 now tells the reader to retain existing text messages and payment records without prohibited material when safe, in addition to noting account details."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "01e6aacb8769ae91",
+      "findings": [
+        {
+          "text": "High — Step 1. Step 1 says call local emergency services but omits the country-specific number that the call button shows when available. Add the country-specific emergency number to step 1.",
+          "resolution": "The region controls which emergency number appears next to the steps. Both versions use the same call button."
+        },
+        {
+          "text": "High — Step 4. Step 4 says do not save intimate images if anyone shown was under 18, but the source passage only says do not save nudes or sexual images of anyone under 18; it does not extend this prohibition to adults who were under 18 at the time of recording. Limit the prohibition to images of people currently under 18, or cite a source that covers adults who were minors when recorded.",
+          "resolution": "Keep the prohibition. Take It Down and the StopNCII FAQ use age at the time of recording and explicitly cover people who are adults now."
+        },
+        {
+          "text": "High — Step 4. Step 4 says reports may remove content, but the source passage says reporting content may remove it completely and should be documented prior to reports. State that reporting may remove content completely and that evidence should be documented before reporting.",
+          "resolution": "Step 4 gives the order and risk in both languages. The new wording puts the timing and action in the same sentence."
+        },
+        {
+          "text": "High — Step 5. Step 5 says report images to the platform and ask for removal, but omits the source warning that reporting may remove content completely and should be documented first. Add that reporting may remove content completely and evidence should be documented before reporting.",
+          "resolution": "Step 4 precedes this report and explains that material may disappear. The reader must not delay help for unsafe evidence collection."
+        },
+        {
+          "text": "High — Step 6. Step 6 says report threats to police and app/site, but omits the source warning that reporting may remove content completely and evidence should be documented first. Add that reporting may remove content completely and evidence should be documented before reporting.",
+          "resolution": "Step 4 already puts safe documentation before the reports in steps 5 and 6. The revision keeps that order."
+        },
+        {
+          "text": "High — Step 7. Step 7 says StopNCII.org can be used if over 18 and everyone shown was at least 18 at recording, but the source says victims of intimate image abuse are adults and images of under-18s should go to Take It Down; the card does not clarify that StopNCII is for adults only and under-18 content goes to Take It Down. Clarify StopNCII.org is for adults and under-18 content should use Take It Down.",
+          "resolution": "Step 7 already specifies both age conditions. Step 8 gives the separate Take It Down route for an image made before age 18."
+        },
+        {
+          "text": "High — Step 8. Step 8 says Take It Down can help even now as an adult if the image was taken under 18, but the source says Take It Down is for images taken when under 18 and the person may now be any age; the wording is acceptable but the support passage 'Who are victims of intimate image abuse?' says if the image is of someone under 18 – even if now over 18 – submit to Take It Down, which supports the step. No error found. No correction needed.",
+          "resolution": "The check confirms the wording. The service considers age when the image was made."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6232f09d259663ab",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6232f09d259663ab",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "76a562025b68fb60"
-  }
+  "decision": null
 }

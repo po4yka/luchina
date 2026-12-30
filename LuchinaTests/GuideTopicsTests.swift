@@ -3,7 +3,27 @@ import Foundation
 import Testing
 import UIKit
 
+/// The files of a library where all other guides are withdrawn.
+private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
+
 @Suite struct GuideTopicsTests {
+    @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let topic = GuideTopics(catalog)[.violence]
+            #expect(Set(GuideTopics.routes.keys) == Set(topic.map(\.id)))
+            for guide in topic {
+                let ids = try #require(GuideTopics.routes[guide.id])
+                let links = guide.related(at: 0, in: app, library: library)
+                #expect(Set(ids).isSubset(of: Set(links.map(\.id))))
+                #expect(links.allSatisfy { $0.discreet && $0.id != guide.id })
+                #expect(guide.related(at: 0, in: app, library: GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals)).isEmpty)
+            }
+        }
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))
@@ -14,7 +34,15 @@ import UIKit
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 13)
+        #expect(topics == GuideGrouping.topic.groups.filter { $0 != .other })
+        #expect(Set(index[.violence].map(\.id)) == [
+            "abuse-warning-signs", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+            "after-violence-support", "assault-medical-follow-up", "cannot-call-safely", "caregiver-abuse",
+            "child-discloses-abuse", "danger-at-home", "financial-abuse", "help-someone-abused",
+            "intimate-image-threats", "partner-stalking", "reproductive-coercion", "sexual-coercion",
+            "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
+        ])
+        #expect(index[.violence].allSatisfy { $0.discreet })
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })
@@ -33,9 +61,35 @@ import UIKit
         }
     }
 
+    @Test(arguments: [AppLanguage.english, .russian])
+    func crisisGuideLinksToFirstAidInBothGuideLanguages(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let guides = GuideTopics(Guide.catalog(app, library: library))[.psychology]
+        let guide = try #require(guides.first { $0.id == "frozen-or-unresponsive" })
+        for (step, target) in [(2, "cpr-adult"), (4, "recovery-position")] {
+            #expect(guide.related(at: step, in: app, library: library).contains { $0.id == target })
+        }
+    }
+
+    @Test func crisisGuidesProtectPrivacyAndKeepTheExistingViolenceNotice() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))
+        let guides = index[.psychology]
+        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk"]
+        for id in crisis {
+            #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
+        }
+        #expect(index[.violence].contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
+        #expect(index[.child].contains { $0.id == "frightened-child" })
+        #expect(index[.recovery].contains { $0.id == "bereavement" })
+        #expect(index[.extended].contains { $0.id == "caregiver-exhaustion" })
+        for guide in guides { #expect(UIImage(systemName: guide.icon) != nil, "\(guide.id)") }
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func onlyVisibleGuidesContributeToCollections(_ language: AppLanguage) {
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let library = GuideLibrary(files: appFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         for region in ["001", "GE", "KZ"] {
             let app = AppLocale(language: language, region: region)
             let index = GuideTopics(Guide.catalog(app, library: library))
@@ -65,7 +119,7 @@ import UIKit
         #expect(location.related(at: 0, in: app, library: library).isEmpty)
         let selection = Set(GuideGrouping.evacuationFamily.groups.flatMap { index[$0].map(\.id) })
         #expect(selection.isSuperset(of: ["chemical-release", "chemical-exposure", "chemical-indoors", "evacuation-with-infant", "family-drill"]))
-        let publicOnly = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        let publicOnly = GuideLibrary(files: appFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         for mode in [Mode.offline, .evacuating] {
             #expect(Set(mode.availableGuides(in: Guide.catalog(app, library: publicOnly)).map(\.id)) == GuideLibrary.appGuides)
         }
@@ -94,13 +148,13 @@ import UIKit
         #expect(library.withdrawals.contains("missing-child", 1))
         let corrected = try #require(library.guides.first { $0.id == "missing-child" })
         #expect(corrected.version > 1)
-        let locked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        let locked = GuideLibrary(files: appFiles, withdrawals: list)
         #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
     }
 
     @Test func withdrawalRemovesTheLastItemAndUnknownPackagesRemainDiscoverable() {
         let withdrawals = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[2]}]}"#.utf8)
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: withdrawals)
+        let library = GuideLibrary(files: appFiles, withdrawals: withdrawals)
         let app = AppLocale(language: .english, region: "GE")
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)

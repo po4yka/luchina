@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "suicide-concern",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Suicide",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/suicide",
+      "region": "001",
+      "published": "2026-08-31",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nimh": {
+      "title": "5 Action Steps to Help Someone Having Thoughts of Suicide",
+      "publisher": "National Institute of Mental Health",
+      "url": "https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "self": {
+      "title": "Help for suicidal thoughts",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/",
+      "region": "GB",
+      "published": "2024-04-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Suicide risk in another person",
+    "ru": "Риск самоубийства у другого человека"
+  },
+  "scope": {
+    "en": "If someone talks about dying or you are worried about suicide.",
+    "ru": "Если человек говорит о желании умереть или вы опасаетесь самоубийства."
+  },
+  "terms": {
+    "en": "friend wants to die kill himself herself suicide farewell",
+    "ru": "близкий друг хочет умереть покончить с собой прощается суицид"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency service now if you cannot keep the person safe, they may hurt themselves now, have taken an overdose or seriously hurt themselves. Stay with them if safe for you.",
+        "ru": "Сразу звоните в экстренную службу, если вы не можете обеспечить безопасность человека, он может сейчас навредить себе, принял слишком большую дозу или серьёзно ранил себя. Оставайтесь рядом, если это безопасно для вас."
+      },
+      "support": [
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you can do"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Look, check for safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no immediate danger, choose a quiet place if possible. Say you are ready to listen.",
+        "ru": "Если непосредственной опасности нет, по возможности найдите тихое место. Скажите, что готовы выслушать."
+      },
+      "support": [
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you can do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask directly, “Are you thinking about suicide?” Asking does not put the idea into their head.",
+        "ru": "Спросите прямо: «Ты думаешь о самоубийстве?» Такой вопрос не подталкивает к самоубийству."
+      },
+      "support": [
+        {
+          "source": "nimh",
+          "passage": "ASK"
+        },
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you should know"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Listen without judging. Take what they tell you seriously. You do not need to have all the answers.",
+        "ru": "Выслушайте без осуждения. Отнеситесь к словам человека серьёзно. Вам не обязательно знать ответы на все вопросы."
+      },
+      "support": [
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you can do"
+        },
+        {
+          "source": "nimh",
+          "passage": "BE THERE"
+        },
+        {
+          "source": "self",
+          "passage": "Worried about someone else?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask if they have a plan. If you cannot keep them safe, call the emergency service now. If safe for you, limit their access to dangerous items and places, including at home.",
+        "ru": "Спросите, есть ли у человека план. Если не можете обеспечить безопасность человека, сразу звоните в экстренную службу. Если для вас это безопасно, ограничьте доступ к опасным предметам и местам, в том числе дома."
+      },
+      "support": [
+        {
+          "source": "nimh",
+          "passage": "HELP KEEP THEM SAFE"
+        },
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you can do"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Look, check for safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Help them contact a doctor or mental health professional. In a crisis, ask for an urgent assessment now. A crisis line can also help. Offer to go to an appointment together. Stay in touch.",
+        "ru": "Помогите связаться с врачом или специалистом по психическому здоровью. При кризисе сразу попросите о срочном приёме. Можно также позвонить на линию кризисной помощи. Предложите пойти на приём вместе. Оставайтесь на связи."
+      },
+      "support": [
+        {
+          "source": "who",
+          "passage": "Do you know someone who may be considering suicide? What you can do"
+        },
+        {
+          "source": "nimh",
+          "passage": "HELP THEM CONNECT and FOLLOW UP"
+        },
+        {
+          "source": "urgent",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}
