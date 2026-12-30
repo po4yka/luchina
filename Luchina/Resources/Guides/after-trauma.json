@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "after-trauma",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Distress after violence or a frightening event",
+    "ru": "Переживания после насилия или сильного испуга"
+  },
+  "scope": {
+    "en": "You are now away from danger. You feel numb, tense or unable to sleep after the event.",
+    "ru": "Опасность позади. После случившегося вы чувствуете оцепенение, напряжение или не можете уснуть."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "nhsabuse": {
+      "title": "Getting help for domestic violence and abuse",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
+      "region": "GB",
+      "published": "2026-06-23",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "trauma": {
+      "title": "Information for patients following a major incident",
+      "publisher": "Leeds Teaching Hospitals NHS Trust",
+      "url": "https://www.leedsth.nhs.uk/patients/resources/information-for-patients-following-a-major-incident/",
+      "region": "GB",
+      "published": "2025-07-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check that you are safe. If you are in immediate danger or cannot keep yourself safe, seek emergency help now. Get medical help for injuries.",
+        "ru": "Убедитесь, что вы в безопасности. Если вам грозит непосредственная опасность или вы не можете обеспечить свою безопасность, срочно обратитесь за экстренной помощью. При травмах обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "trauma",
+          "passage": "Common reactions and when to get help"
+        },
+        {
+          "source": "nhsabuse",
+          "passage": "Where to get help for domestic abuse"
+        }
+      ],
+      "links": [
+        "after-assault"
+      ]
+    },
+    {
+      "text": {
+        "en": "Fear, numbness, anger or distressing memories can come and go. There is no need to retell the event now. When ready, make time to think, write or talk about it with someone you trust.",
+        "ru": "Страх, оцепенение, злость или тяжёлые воспоминания могут возвращаться. Необязательно рассказывать о случившемся сейчас. Когда будете готовы, выделите время, чтобы обдумать пережитое, записать мысли или поговорить с тем, кому доверяете."
+      },
+      "support": [
+        {
+          "source": "trauma",
+          "passage": "Common reactions and when to get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Try to keep regular meals, sleep and contact with people you trust. Avoid using alcohol or drugs to cope.",
+        "ru": "Старайтесь регулярно есть, спать и поддерживать связь с теми, кому доверяете. Избегайте попыток справиться с помощью алкоголя или наркотиков."
+      },
+      "support": [
+        {
+          "source": "trauma",
+          "passage": "Common reactions and when to get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If distress is severe, gets worse, persists or interferes with daily life, contact a health professional. If you are helping someone, listen without pressing for details.",
+        "ru": "Если переживания сильные, усиливаются, не проходят или мешают повседневной жизни, обратитесь за медицинской помощью. Если поддерживаете другого, выслушайте без расспросов."
+      },
+      "support": [
+        {
+          "source": "trauma",
+          "passage": "Common reactions and when to get help"
+        }
+      ]
+    }
+  ],
+  "terms": {
+    "en": "trauma nightmares flashbacks shock numbness",
+    "ru": "кошмары флешбэки оцепенение стресс бессонница"
+  }
+}

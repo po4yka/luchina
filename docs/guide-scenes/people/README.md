@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 197 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 195 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). The studies are in the gallery and not in the guide player.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 197 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 195 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -54,7 +54,7 @@ Open **Now → Tools → 3D examples**. Select **Care, search and personal safet
 | earthquake/6 | On a chair | Rotate behind the shoulders. Check both hands at the neck, the seat and both feet. |
 | earthquake/4 | In bed | Follow the turn and the two hands at the pillow seams. Check the head and neck from above. |
 | stuck-in-lift/6 | Inside the lift | Compare the jacket seam with the wall through one breath. The vents stay open. The model gives no air reading. |
-| older-fall/8 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
+| older-fall/9 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
 | assisted-evacuation/1 | Exit rehearsal | Check each foot at the threshold and count the people on the far side. |
 | assisted-evacuation/8 | Quiet corner | The two people keep pace. Follow the blanket on the forearms from the opening to the mat. |
 | pets/2 | Leaving with pets | Follow the lead from hand to collar. Locate both animals after the crossing. |
@@ -62,7 +62,7 @@ Open **Now → Tools → 3D examples**. Select **Care, search and personal safet
 
 ### First aid studies
 
-These models are for design review only. They do not show a complete procedure. Do not infer force, depth, frequency or success from the motion. The numbers below refer to guide steps. Consecutive rows can have different starting conditions.
+Each model shows only part of a procedure. Do not infer force, depth, frequency or success from the motion. The numbers below refer to guide steps. Consecutive rows can have different starting conditions.
 
 | Guide and step | Model | What to inspect |
 | --- | --- | --- |
@@ -165,7 +165,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | poisoning/2 | Compare the pauses in speech and the independent chest movement. The container stays aside. | Switch to no response with continued chest movement. |
 | sudden-confusion/6 | Watch the hand indicate the speaker and then the place. The other hand stays on the thigh. | Two short phrases. The house represents the location. |
 | heatstroke/8 | The fingers surround the handle as the fan turns. Keep the seated person in view. | Cooling and observation only. No time limit or outcome. |
-| eye-injury/1 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
+| eye-injury/2 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
 | hygiene-without-water/6 | Trace the adult's gaze to the child's sliding palms. Check both feet on the raised support. | Bottle away from the mouth. No quantity or duration. |
 | extreme-cold/4 | The forearms carry the infant towards the adult. The head and trunk move together. | Last resort in severe cold. The adult remains awake. |
 | infant-feeding/1 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
@@ -218,7 +218,7 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 | power-line-down/10 | After landing | Follow the slides after landing. Both soles stay down. Only part of the route is shown. |
 | older-fall/5 | A pause after a fall | Only the mark moves. The model does not test for injury or show a decision to stand. |
 | older-fall/7 | From the floor to a support | Only for a person without injury who can get up. Follow the roll, then the transfer to palms, knees and fixed furniture. |
-| older-fall/7 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
+| older-fall/8 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
 | broken-bone/4 | Hip and groin | Check the hip and groin separately. The person does not stand or put weight on the injured leg. |
 | heart-attack/5 | Rest with support | Compare the back and foot supports on the floor and on the chair. No transfer is shown. |
 | car-in-snow/9 | Movement in the seat | Check knee clearance and the bend at the elbows. The feet rise in turn. The hips stay on the seat. |
@@ -358,7 +358,7 @@ Check the complete step, its sources and the applicable region before the merge.
 
 ### Verification
 
-[StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The public gallery and the guide player use a separate list of active examples.
+[StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The gallery and the guide use the same study sources. A regional replacement of a step omits its base model in the guide.
 
 The geometry tests cover [adult and limb contacts](../../../LuchinaTests/AdultAidStudyTests.swift), [pose continuity during the turn](../../../LuchinaTests/RecoveryStudyTests.swift), [child supports](../../../LuchinaTests/ChildStudyTests.swift) and [infant supports and finger motion](../../../LuchinaTests/InfantStudyTests.swift). They check model geometry only.
 

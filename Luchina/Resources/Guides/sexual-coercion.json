@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "sexual-coercion",
-  "version": 1,
-  "urgency": "soon",
+  "version": 2,
+  "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "hand.raised.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "pressure": {
       "title": "Sexual coercion",
@@ -105,12 +105,28 @@
           "source": "leaving",
           "passage": "Protect your online security"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "After a possible assault",
+            "ru": "Если насилие могло произойти"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Ask for support",
+            "ru": "Обратиться за поддержкой"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If you may have been assaulted recently, go now to a sexual assault centre or emergency department even without visible injuries. Ask about infection prevention. If pregnancy is possible, also ask about emergency contraception. See the card “Medical help in the first days”.",
-        "ru": "Если недавно могло произойти сексуальное насилие, сразу обратитесь в центр помощи после сексуального насилия или приёмное отделение больницы, даже без видимых травм. Спросите о профилактике инфекций. Если возможна беременность, спросите и об экстренной контрацепции. Откройте карточку «Помощь врача в первые дни»."
+        "en": "If you may have been assaulted recently, go now to a sexual assault centre or emergency department even without visible injuries. Ask about infection prevention. If pregnancy is possible, also ask about emergency contraception. See the card “Medical help in the first days”. If you want evidence collected, avoid washing or changing clothes if possible. Do not delay care. You can still ask for help after washing.",
+        "ru": "Если недавно могло произойти сексуальное насилие, сразу обратитесь в центр помощи после сексуального насилия или приёмное отделение больницы, даже без видимых травм. Спросите о профилактике инфекций. Если возможна беременность, спросите и об экстренной контрацепции. Откройте карточку «Помощь врача в первые дни». Если хотите сохранить доказательства, по возможности не мойтесь и не переодевайтесь. Не откладывайте помощь. За ней можно обратиться и после мытья."
       },
       "support": [
         {
@@ -132,6 +148,10 @@
         {
           "source": "whoec",
           "passage": "Key facts"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Forensic medical examination"
         }
       ]
     },

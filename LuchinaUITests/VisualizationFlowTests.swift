@@ -321,6 +321,56 @@ import XCTest
     }
     #endif
 
+    func testTwoModelsShareOneGuideStep() {
+        launch("en-GE")
+        app.openTab(4)
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("road crash\n")
+        tap("guide.road-crash")
+        let first = app.buttons["scene.disclosure.crashPerimeter"].firstMatch
+        let second = app.buttons["scene.disclosure.crashWarningLights"].firstMatch
+        XCTAssertTrue(app.reach(second))
+        XCTAssertFalse(app.buttons["scene.play"].exists)
+        XCTAssertTrue(first.isHittable)
+        first.tap()
+        let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+        XCTAssertTrue(surface.wait(for: \.label, toEqual: "Approaching traffic", timeout: 8))
+        XCTAssertTrue(second.isHittable)
+        second.tap()
+        XCTAssertTrue(surface.wait(for: \.label, toEqual: "Hazard warning lights", timeout: 8))
+        let play = app.buttons["scene.play"]
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        play.tap()
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 4))
+        capture("guide-warning-lights")
+        XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
+        app.buttons["guide.next"].tap()
+        XCTAssertTrue(play.disappears())
+        XCTAssertTrue(app.reach(app.buttons["scene.disclosure.crashReport"]))
+        XCTAssertFalse(first.exists || second.exists)
+        app.buttons["guide.previous"].tap()
+        XCTAssertTrue(app.reach(second))
+        XCTAssertFalse(play.exists)
+    }
+
+    func testFirstAidModelBeforeSetup() {
+        launch("setup")
+        tap("public.urgent")
+        tap("guide.cpr-adult")
+        let button = app.buttons["scene.disclosure.adultResponse"].firstMatch
+        XCTAssertTrue(app.reach(button))
+        button.tap()
+        XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
+        XCTAssertTrue(app.reach(app.buttons["scene.play"]))
+        XCTAssertTrue(app.buttons["guide.next"].isHittable)
+        XCTAssertFalse(app.buttons["inventory.add"].exists)
+        capture("urgent-first-aid-model")
+        app.buttons["guide.next"].tap()
+        XCTAssertTrue(app.buttons["scene.play"].disappears())
+    }
+
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
         openGuide("meeting-point", search: "договориться о встрече")
