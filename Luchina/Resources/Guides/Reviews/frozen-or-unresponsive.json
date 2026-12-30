@@ -1,0 +1,234 @@
+{
+  "content": "4f712d9d90f06f14",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3fa7d15e2d5a1785",
+      "findings": [
+        {
+          "text": "Steps 1–2, both languages omit the explicit instruction to reassess responsiveness and breathing upon returning from calling for help when alone without a connection, which RCUK BLS Alerting the ambulance service uses to determine whether to start CPR immediately.",
+          "resolution": "Added the check on return in the no-signal branch from RCUK Alerting the ambulance service."
+        },
+        {
+          "text": "Steps 4–5, both languages leave a person who responds weakly but is neither fully alert nor suddenly confused without a clear action, whereas RCUK First Aid Recovery position covers decreased responsiveness with no indication for CPR and no trauma.",
+          "resolution": "The side position now covers reduced response with clearly normal breathing and no suspected injury, as in RCUK Recovery position."
+        },
+        {
+          "text": "Step 5, both languages place the emergency instruction for sudden confusion behind three screens for unresponsive people, delaying an independent immediate-call indication from NHS breath for someone who still responds.",
+          "resolution": "Moved sudden confusion to the first call decision, as required by NHS Shortness of breath."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c337746fc73ecb07",
+      "findings": [
+        {
+          "text": "Steps 1–3 in both languages place an entire no-phone contingency screen between assessing breathing and the general instruction to start CPR, potentially delaying the immediate CPR required by RCUK Recognising cardiac arrest.",
+          "resolution": "The first screen now gives the immediate CPR decision before the telephone contingency, as in RCUK Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 5 in both languages tells readers to start CPR if breathing becomes abnormal but omits absent or uncertain breathing from this separate deterioration instruction, although RCUK Recognising cardiac arrest requires CPR whenever there is doubt in an unresponsive person.",
+          "resolution": "Both checks now include absent, doubtful and abnormal breathing when there is no response."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c337746fc73ecb07",
+      "findings": [
+        {
+          "text": "Step 1 triggers an emergency call only for «No response or sudden confusion», whereas Step 5 covers «Little or no response» with normal breathing without stating to call the emergency service, leaving decreased responsiveness without an explicit call prompt per RCUK first and bls.",
+          "resolution": "The first call decision now includes reduced response, as in RCUK First Aid."
+        },
+        {
+          "text": "Step 3 uses «Press hard and fast» instead of the depth, rate and recoil limits stated in RCUK bls (5–6 cm, 100–120/min, full chest recoil), even though it points to the companion card «CPR for an adult».",
+          "resolution": "Added depth, rate and recoil from RCUK High-quality chest compressions to step 3."
+        },
+        {
+          "text": "Step 5 says «If unresponsive with abnormal breathing, start CPR now» without including uncertain or doubtful breathing, whereas Step 3 and RCUK bls instruct starting CPR whenever there is any doubt.",
+          "resolution": "The deterioration check now includes uncertain or absent breathing, as in RCUK Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "313238150c2dbfe6",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU) give an unconditional instruction to start CPR before displaying the exception for a lone rescuer without a phone or signal, whereas RCUK Alerting the ambulance service directs them to summon help first if nobody is likely to come.",
+          "resolution": "The first screen now directs a lone helper without a connection to the next step before the CPR decision. It retains immediate CPR during a call, as in RCUK Alerting the ambulance service."
+        },
+        {
+          "text": "Steps 1 and 3 (EN/RU) delay the explanation that gasping or slow, laboured breathing is abnormal until two screens after the initial CPR decision, risking missed cardiac arrest under RCUK Recognising cardiac arrest.",
+          "resolution": "The first screen now identifies gasping and slow or laboured breathing as abnormal, as in RCUK Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 5 (EN/RU) includes people with reduced responsiveness and normal breathing but gives no explicit emergency-call instruction for someone who responds weakly without sudden confusion, leaving that branch outside the escalation instructions in step 1 despite RCUK First Aid Guidelines identifying decreased responsiveness as a priority.",
+          "resolution": "Step 1 now covers a weak response as well as no response, consistent with the early call and initial assessment in RCUK First Aid."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d502a7eac0af798",
+      "findings": [
+        {
+          "text": "Step 1, both languages omit the initial check for life-threatening bleeding, which Resuscitation Council UK First Aid Guidelines, Initial assessment, prioritises alongside safety and responsiveness.",
+          "resolution": "Added a check for severe bleeding to the initial assessment and call, as in RCUK First Aid."
+        },
+        {
+          "text": "Step 1, EN “No response and no normal breathing or in doubt?” leaves it unclear whether doubt alone warrants CPR in a responsive person, whereas Resuscitation Council UK Adult Basic Life Support, Recognising cardiac arrest, applies the breathing assessment to an unresponsive person.",
+          "resolution": "The English text now explicitly requires no response before starting CPR for uncertain breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d01c4c9c7c662c61",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU) direct lone rescuers without a phone or signal to step 2 for every emergency, but that screen covers only complete unresponsiveness, leaving severe bleeding, reduced responsiveness and sudden confusion without instructions for summoning help despite RCUK First Aid, Expectations of a first aid provider, and NHS Shortness of breath, Immediate action required.",
+          "resolution": "The instruction now covers a lone helper with no signal in all call branches. The assessment on return distinguishes the CPR condition."
+        },
+        {
+          "text": "Step 5 (EN) says to check breathing and responsiveness without specifying continued monitoring, unlike the Russian instruction to keep watching, which matters because deterioration requires immediate CPR under RCUK BLS, Recognising cardiac arrest.",
+          "resolution": "The English step now says to keep checking, in line with the Russian step and the checks for cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "16e93eeb1c72648d",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) omits severe breathing difficulty as an independent reason to call emergency services, so a responsive adult in respiratory distress could be directed to psychological support instead (NHS Shortness of breath, Immediate action required, adults).",
+          "resolution": "Step 1 now lists severe trouble breathing as a separate emergency trigger from NHS Shortness of breath."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU) do not explicitly direct a lone rescuer without a connection to start CPR immediately if help is expected and breathing is abnormal, leaving the CPR instruction tied to returning from a call (RCUK BLS, Alerting the ambulance service and Recognising cardiac arrest).",
+          "resolution": "The no-signal step now covers both the arrival of help and leaving to call as in RCUK Alerting the ambulance service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f77e9165676ee7aa",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): If someone is likely to come but has not yet confirmed they are coming, the instructions leave the rescuer without a clear action and may delay CPR, whereas RCUK BLS requires immediate CPR for an unresponsive person with abnormal breathing unless the rescuer must leave to summon help.",
+          "resolution": "The no-phone branch now states when to leave and directs immediate CPR in every other case with no response and absent, abnormal or doubtful breathing. It never requires confirmation that help is coming."
+        },
+        {
+          "text": "Step 2 (EN/RU): When someone responds to the shout for help, neither version instructs the rescuer to have that person call emergency services, leaving the immediate emergency call required by RCUK BLS unconfirmed.",
+          "resolution": "The bystander now receives the call task explicitly, as in RCUK Adult basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eeee86b14f92fdce",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU) does not explicitly limit the instruction to leave and summon help to situations without a phone or signal, so a lone rescuer who has already called could interrupt CPR, contrary to RCUK BLS, Alerting the ambulance service.",
+          "resolution": "The step already starts with the no-phone condition. Repeated it at the decision to leave so a reader who has already called can skip this contingency, as required by RCUK Alerting the ambulance service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f70f021aca3b6eb",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU) instructs users without a phone or signal to seek emergency help without restricting this action to the emergency signs in step 1, so someone could leave an alert but distressed adult alone unnecessarily, contrary to RCUK BLS “Alerting the ambulance service” and WHO PFA §3.3.",
+          "resolution": "The no-phone step now explicitly requires an emergency from the first step, leaving quiet support for an alert adult as in WHO PFA."
+        },
+        {
+          "text": "Step 2 (EN) can be read as asking a bystander to both call and check breathing, whereas RU assigns the breathing check to the rescuer, consistent with RCUK BLS “Key points” and “Alerting the ambulance service”.",
+          "resolution": "Separated the request to call from the breathing check in both languages, as in RCUK Key points."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "00bbf5818b330c92",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) omits panting as a sign of abnormal breathing in an unresponsive adult, which could lead a rescuer to mistake cardiac arrest for a stress reaction and delay CPR (RCUK BLS, Recognising cardiac arrest).",
+          "resolution": "Added panting to the list of abnormal breathing patterns in RCUK Recognising cardiac arrest."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU) leave no clear route to summon emergency services when several rescuers are present but none has a working connection, because leaving to call is restricted to a lone rescuer, whereas RCUK BLS, Key points and Alerting the ambulance service, prioritises having a bystander summon help while assessment continues.",
+          "resolution": "The step now explicitly asks a bystander to go to call if necessary while the first helper checks breathing. Only a lone helper without a connection needs to leave the person, as in RCUK Alerting the ambulance service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92ae5c7775f3474e",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU): The instruction to advance immediately when alone without a phone or signal skips the explanation of abnormal breathing, which is absent from step 2 despite being essential to recognising cardiac arrest (BLS, Recognising cardiac arrest).",
+          "resolution": "Repeated the abnormal breathing patterns at the no-connection check so this route also covers recognition of cardiac arrest."
+        },
+        {
+          "text": "Step 3 (EN/RU): The compression instructions omit the need to minimise interruptions and continue compressions without pauses if untrained in rescue breaths (BLS, High-quality chest compressions and Rescue breaths).",
+          "resolution": "Added minimal pauses and continuous compressions for people without rescue breath training. The approved adult CPR guide has the full procedure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f712d9d90f06f14",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f712d9d90f06f14",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

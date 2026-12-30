@@ -288,9 +288,9 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 | LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
 | LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
 
-### Progress on 29 December 2026
+### Progress on 30 December 2026
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 416 studies on 411 steps in 105 guides**. The study `crashIgnition` was deleted, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 417 studies on 411 steps in 105 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -301,7 +301,7 @@ The public gallery has three tools, six examples of objects and people, and six 
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. Then new transport, industrial and weather text changed the source of 13 models. Twelve match the new steps. The instruction for `crashIgnition` is no longer in its guide, so 111 models on 107 steps in 46 guides keep a comparison. The comparison with `9d1d0c5` shows 92 more available models (324 to 416). Count each model once. Five steps have two models each.
+The [112 viewer checks](guide-scenes/revisions.json) cover 108 steps in 47 guides. The step number changed for 41 models. When the road crash guide changed, the old engine example lost its source. The new `crashWarningLights` model shows the warning part of step 1. The switch must be within safe reach. The lamps flash together and no other vehicle is shown stopping. This brings the gallery from 416 to 417 studies. Six steps have two models each.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -310,6 +310,7 @@ We then compared the [remaining 112 models](guide-scenes/revisions.json) with 10
 | `home-fire/3` | Movement below smoke and a separate check of the door and handle |
 | `clothes-on-fire/2` | Cover of the face during the drop and the roll on the ground |
 | `older-fall/7` | Transfer to a support and the rise to a seat |
+| `road-crash/1` | Approaching traffic and a close view of the hazard switch and lamps |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to see both models with the current text. The report omits obsolete design instructions when the full guide needs review.
 

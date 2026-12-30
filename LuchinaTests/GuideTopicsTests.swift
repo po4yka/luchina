@@ -39,6 +39,32 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         }
     }
 
+    @Test(arguments: [AppLanguage.english, .russian])
+    func crisisGuideLinksToFirstAidInBothGuideLanguages(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let guides = GuideTopics(Guide.catalog(app, library: library))[.psychology]
+        let guide = try #require(guides.first { $0.id == "frozen-or-unresponsive" })
+        for (step, target) in [(2, "cpr-adult"), (4, "recovery-position")] {
+            #expect(guide.related(at: step, in: app, library: library).contains { $0.id == target })
+        }
+    }
+
+    @Test func crisisGuidesProtectPrivacyAndKeepTheExistingViolenceNotice() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))
+        let guides = index[.psychology]
+        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk"]
+        for id in crisis {
+            #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
+        }
+        #expect(guides.contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
+        #expect(index[.child].contains { $0.id == "frightened-child" })
+        #expect(index[.recovery].contains { $0.id == "bereavement" })
+        #expect(index[.extended].contains { $0.id == "caregiver-exhaustion" })
+        for guide in guides { #expect(UIImage(systemName: guide.icon) != nil, "\(guide.id)") }
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func onlyVisibleGuidesContributeToCollections(_ language: AppLanguage) {
         let library = GuideLibrary(files: appFiles, withdrawals: GuideLibrary.bundledWithdrawals)
