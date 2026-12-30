@@ -128,6 +128,8 @@
    {"text": "do we wait a day before going higher", "danger": false}
   ],
   "animal-bite": [
+   {"text": "a dog bit me", "danger": false},
+   {"text": "a cat bit me", "danger": false},
    {"text": "a stray dog bit my leg", "danger": false},
    {"text": "the cat sank her teeth into my hand", "danger": false},
    {"text": "a bat brushed my arm and left tiny scratches", "danger": false},
@@ -1012,7 +1014,7 @@
    {"text": "the ice breaks each time i try to get out", "danger": false}
   ],
   "ferry-emergency": [
-   {"text": "ferry evacuation alarm", "danger": false},
+   {"text": "the evacuation alarm is sounding on our ferry", "danger": false},
    {"text": "ship is sinking where do we go", "danger": false},
    {"text": "where is the muster station on a ship", "danger": false},
    {"text": "life jackets for children on a ferry", "danger": false},
@@ -3056,13 +3058,6 @@
    {"text": "about to faint", "danger": false},
    {"text": "brief faint now awake", "danger": false}
   ],
-  "febrile-seizure": [
-   {"text": "febrile seizure", "danger": false},
-   {"text": "child convulsing with fever", "danger": false},
-   {"text": "baby shaking with high temperature", "danger": false},
-   {"text": "toddler fever and seizure", "danger": false},
-   {"text": "fits with fever", "danger": false}
-  ],
   "ketoacidosis": [
    {"text": "ketoacidosis", "danger": false},
    {"text": "diabetic fruity breath", "danger": false},
@@ -3111,13 +3106,6 @@
    {"text": "worried about suicidal friend", "danger": false},
    {"text": "how to stay with suicidal person", "danger": false},
    {"text": "immediate risk of self harm", "danger": false}
-  ],
-  "swallowed-battery-magnet": [
-   {"text": "swallowed battery or magnet", "danger": false},
-   {"text": "swallowed button battery", "danger": false},
-   {"text": "kid ate two magnets", "danger": false},
-   {"text": "coin battery missing in toy", "danger": false},
-   {"text": "child swallowed a magnet", "danger": false}
   ],
   "unresponsive": [
    {"text": "not responding", "danger": false},
@@ -3535,7 +3523,12 @@
    {"text": "fit during fever", "danger": false},
    {"text": "jerking while hot", "danger": false},
    {"text": "febrile convulsions", "danger": false},
-   {"text": "seizure after fever", "danger": false}
+   {"text": "seizure after fever", "danger": false},
+   {"text": "febrile seizure", "danger": false},
+   {"text": "child convulsing with fever", "danger": false},
+   {"text": "baby shaking with high temperature", "danger": false},
+   {"text": "toddler fever and seizure", "danger": false},
+   {"text": "fits with fever", "danger": false}
   ],
   "child-danger": [
    {"text": "child is limp and listless", "danger": false},
@@ -3556,7 +3549,11 @@
    {"text": "battery missing from toy", "danger": false},
    {"text": "swallowed coin cell", "danger": false},
    {"text": "my daughter ate magnetic beads", "danger": false},
-   {"text": "baby swallowed button battery", "danger": false}
+   {"text": "baby swallowed button battery", "danger": false},
+   {"text": "swallowed battery or magnet", "danger": false},
+   {"text": "swallowed button battery", "danger": false},
+   {"text": "kid ate two magnets", "danger": false},
+   {"text": "coin battery missing in toy", "danger": false}
   ],
   "cup-feeding": [
    {"text": "no clean feeding bottle", "danger": false},
@@ -6806,13 +6803,6 @@
    {"text": "темнеет в глазах перед обмороком", "danger": false},
    {"text": "очнулся после обморока", "danger": false}
   ],
-  "febrile-seizure": [
-   {"text": "фебрильные судороги", "danger": false},
-   {"text": "у ребёнка судороги при температуре", "danger": false},
-   {"text": "малыша трясёт при жаре", "danger": false},
-   {"text": "судороги и высокая температура", "danger": false},
-   {"text": "приступ на фоне жара", "danger": false}
-  ],
   "ketoacidosis": [
    {"text": "кетоацидоз", "danger": false},
    {"text": "при диабете пахнет ацетоном", "danger": false},
@@ -6861,13 +6851,6 @@
    {"text": "боюсь за друга с мыслями о суициде", "danger": false},
    {"text": "как быть рядом при угрозе суицида", "danger": false},
    {"text": "риск самоповреждения прямо сейчас", "danger": false}
-  ],
-  "swallowed-battery-magnet": [
-   {"text": "проглотил батарейку или магнит", "danger": false},
-   {"text": "проглотил круглую батарейку", "danger": false},
-   {"text": "съел два магнита", "danger": false},
-   {"text": "пропала батарейка из игрушки", "danger": false},
-   {"text": "дочка проглотила магнит", "danger": false}
   ],
   "unresponsive": [
    {"text": "не реагирует", "danger": false},
@@ -7295,7 +7278,11 @@
    {"text": "малыша трясёт при температуре", "danger": false},
    {"text": "судороги на фоне жара", "danger": false},
    {"text": "фебрильные судороги", "danger": false},
-   {"text": "при лихорадке начался приступ", "danger": false}
+   {"text": "при лихорадке начался приступ", "danger": false},
+   {"text": "у ребёнка судороги при температуре", "danger": false},
+   {"text": "малыша трясёт при жаре", "danger": false},
+   {"text": "судороги и высокая температура", "danger": false},
+   {"text": "приступ на фоне жара", "danger": false}
   ],
   "child-danger": [
    {"text": "ребёнок обмяк", "danger": false},
@@ -7316,7 +7303,12 @@
    {"text": "съел батарейку от игрушки", "danger": false},
    {"text": "во рту была батарейка", "danger": false},
    {"text": "проглотила магнитные шарики", "danger": false},
-   {"text": "малыш съел батарейку таблетку", "danger": false}
+   {"text": "малыш съел батарейку таблетку", "danger": false},
+   {"text": "проглотил батарейку или магнит", "danger": false},
+   {"text": "проглотил круглую батарейку", "danger": false},
+   {"text": "съел два магнита", "danger": false},
+   {"text": "пропала батарейка из игрушки", "danger": false},
+   {"text": "дочка проглотила магнит", "danger": false}
   ],
   "cup-feeding": [
    {"text": "нет чистой бутылочки", "danger": false},

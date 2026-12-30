@@ -35,6 +35,12 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             verifier["check_review"](review, self.guide, code)
 
+    def test_each_search_resource_has_unique_keys(self):
+        # A repeated ID hides one language's phrases when the app decodes the dictionary.
+        for name in ("GuidePhrases.json", "SearchTerms.json"):
+            with self.subTest(resource=name):
+                verifier["load"](GUIDES.parent / name)
+
     def test_bundled_guides(self):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()

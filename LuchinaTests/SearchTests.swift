@@ -48,6 +48,10 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let locale = app(.russian)
         let check = SubjectCheck(locale)
         let search = GuideSearch(locale, library: complete)
+        let english = SubjectCheck(app(.english))
+        #expect(!english.isUrgent("ferry timetable"))
+        #expect(english.isUrgent("Ferry evacuation alarm!"))
+        #expect(english.isUrgent("The ferry is on fire"))
         let question = "Есть ли на пароме ресторан?"
         #expect(!check.isUrgent(question))
         for alarm in ["Тревога на пароме!", "На пароме объявили тревогу, куда идти?", "Паром тонет"] {

@@ -228,6 +228,20 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
+    @Test func aMeetingPointIsDifferentFromASeparatedFamily() async throws {
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point")
+        }
+        let search = GuideSearch(english, library: everyGuide)
+        #expect(search.near("Our family got split up during the evacuation").first?.guide.id == "family-separated")
+    }
+
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)
