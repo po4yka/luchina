@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "abdominal-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Abdominal injury",
+    "ru": "Ранение или удар в живот"
+  },
+  "scope": {
+    "en": "After a hard blow or penetrating wound.",
+    "ru": "После сильного удара или проникающего ранения живота."
+  },
+  "terms": {
+    "en": "stomach belly knife intestines organs puncture",
+    "ru": "живот кишки органы нож рана удар живот вздутие"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Report a wound, severe pain, bruising, a tender, swollen or rigid belly, nausea, vomiting or shock after injury. Never press on an open wound or push organs back.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Сообщите о ране, сильной боли, синяках, болезненности, вздутии или напряжении живота, тошноте, рвоте или шоке. Не давите на открытую рану и не вправляйте органы."
+      },
+      "support": [
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Signs and symptoms"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave stuck objects in place. Loosely cover the open wound with dressings moistened with clean warm water or saline. Loosely cover these with plastic wrap if available.",
+        "ru": "Не вынимайте застрявшие предметы. Свободно прикройте открытую рану повязкой, смоченной чистой тёплой водой или физраствором. Сверху свободно положите плёнку, если она есть."
+      },
+      "support": [
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For suspected head, neck or back injury leave in place unless safety, CPR or bleeding control requires movement. Otherwise help the person lie on their back with knees bent if painless.",
+        "ru": "При возможной травме головы, шеи или спины перемещайте только ради безопасности, СЛР или остановки крови. Иначе помогите лечь на спину с согнутыми коленями, если это не вызывает боли."
+      },
+      "support": [
+        {
+          "source": "abdomen",
+          "passage": "General Care"
+        },
+        {
+          "source": "chest",
+          "passage": "General Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "embedded-object",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {
+    "above-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    },
+    "above-max": {
+      "amount": 7,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    }
+  },
+  "title": {
+    "en": "Object stuck in a wound",
+    "ru": "Предмет застрял в ране"
+  },
+  "scope": {
+    "en": "For a deeply embedded object such as glass, metal or a knife.",
+    "ru": "Если глубоко застряло стекло, металл или нож."
+  },
+  "terms": {
+    "en": "impaled impalement shard knife rebar lodged glass",
+    "ru": "торчит нож осколок арматура стекло предмет в ране"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Do not pull it out or push it in. Do not press on an eye or open abdomen. Leave a chest wound uncovered.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Не вынимайте предмет и не вдавливайте его. Не давите на глаз или открытую рану живота. Рану груди не закрывайте."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "eyepro",
+          "passage": "First aid"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Life-threatening limb bleeding despite pressure",
+            "ru": "Давление не останавливает опасное для жизни кровотечение из конечности"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not press on the eye or an open abdomen. Leave a chest opening clear. Where safe press firmly beside the object. Never press on or remove it. If pressure fails to stop life-threatening limb bleeding, use a tourniquet above it. Otherwise maintain pressure until bleeding stops.",
+        "ru": "Не давите на глаз или открытую рану живота. Не закрывайте отверстие в груди. Если безопасно, сильно прижмите ткани по бокам от предмета. Не давите на него и не вынимайте. Если давление не останавливает опасное для жизни кровотечение из конечности, наложите жгут выше предмета. Без жгута продолжайте прижимать до остановки крови."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Embedded objects"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if direct pressure fails to stop life-threatening limb bleeding. Place the tourniquet around the limb {above-min}–{above-max} cm above the injury, above any stuck object and off joints. Tighten until bleeding stops. Note the application time. Never loosen it. If bleeding persists a second tourniquet above the first may be necessary.",
+        "ru": "Только если прямое давление не остановило опасное для жизни кровотечение из конечности. Наложите жгут вокруг конечности на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время наложения. Не ослабляйте. Если кровь продолжает идти, может понадобиться второй жгут выше первого."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get emergency department care even if the bleeding stops. Do not drive yourself.",
+        "ru": "Даже если кровь остановилась, немедленно обратитесь в приёмное отделение больницы. Не садитесь за руль сами."
+      },
+      "support": [
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    }
+  ]
+}

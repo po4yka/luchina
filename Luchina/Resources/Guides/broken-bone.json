@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "broken-bone",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "figure.walk",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "arm": {
       "title": "Broken arm or wrist",
@@ -14,24 +14,6 @@
       "url": "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
       "region": "GB",
       "published": "2026-10-02",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "leg": {
-      "title": "Broken leg",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/broken-leg/",
-      "region": "GB",
-      "published": "2025-06-11",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "hip": {
-      "title": "Broken hip",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/broken-hip/",
-      "region": "GB",
-      "published": "2026-07-29",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
@@ -43,6 +25,24 @@
       "published": "2024-10-01",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hip": {
+      "title": "Broken hip",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-hip/",
+      "region": "GB",
+      "published": "2026-07-29",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "leg": {
+      "title": "Broken leg",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-leg/",
+      "region": "GB",
+      "published": "2025-06-11",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "sjabone": {
       "title": "Broken bones and fractures",
@@ -95,24 +95,48 @@
   "steps": [
     {
       "text": {
-        "en": "Call for an ambulance after a major accident. Also call if the person is unconscious, or if the head, neck or back may be injured. After such an accident or injury, move the person only if they are in danger. If they do not respond and do not breathe normally, start CPR (cardiopulmonary resuscitation): use the CPR card for their age.",
-        "ru": "Вызывайте скорую после тяжёлого несчастного случая. Вызывайте также, если человек без сознания или могли пострадать голова, шея или спина. После такого случая или травмы перемещайте человека, только если ему угрожает опасность. Если он не реагирует и не дышит нормально, начинайте сердечно-лёгочную реанимацию (СЛР) по карточке СЛР для его возраста."
+        "en": "Keep still. Call an ambulance for any wound over a suspected break, possible long bone, hip, pelvis, head or spinal injury, major accident, severe bleeding or loss of consciousness. Press around the wound, never over the break. Do not push bone back.",
+        "ru": "Не двигайтесь. Вызовите скорую при любой ране над возможным переломом, травме длинной кости, бедра, таза, головы или позвоночника, тяжёлой аварии, сильном кровотечении или потере сознания. Давите вокруг раны, не на перелом. Кость не вправляйте."
       },
       "support": [
         {
-          "source": "fracture",
-          "passage": "Introduction"
+          "source": "sjabone",
+          "passage": "Open fracture and emergency help"
+        },
+        {
+          "source": "hip",
+          "passage": "Immediate action"
         },
         {
           "source": "fracture",
-          "passage": "When should I call for an ambulance or go to the emergency department?"
+          "passage": "When to call an ambulance"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Long bones and pelvis"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Hip pain",
+            "ru": "Болит бедро"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Open fracture",
+            "ru": "Открытый перелом"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Call for an ambulance or go to a hospital emergency department at once if the pain is severe, the limb is twisted, bent, oddly shaped or has changed colour, the injured part is numb or tingles, a wound bleeds heavily, or an injured leg has a bad cut or wound. Do not go by car if a bone comes through the skin or the hip may be broken. For heavy bleeding, do the step about the wound now.",
-        "ru": "Сразу вызывайте скорую или отправляйтесь в приёмное отделение больницы, если боль сильная, конечность вывернута, искривлена, необычной формы или изменила цвет, повреждённое место онемело или покалывает, рана сильно кровоточит либо на повреждённой ноге есть серьёзная рана или порез. Не везите на машине, если кость вышла наружу или возможен перелом в области тазобедренного сустава. При сильном кровотечении сразу выполните шаг о ране."
+        "en": "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut. Leave the person still until the injury is supported unless in immediate danger. Do not move a suspected spinal injury.",
+        "ru": "При сильной боли, деформации, изменении цвета, онемении, покалывании или серьёзном порезе вызовите скорую. Не перемещайте человека до фиксации травмы, если нет непосредственной опасности. При подозрении на травму позвоночника не двигайте человека."
       },
       "support": [
         {
@@ -134,6 +158,10 @@
         {
           "source": "hip",
           "passage": "Call 999 or go to A&E if: Information"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Securing the injury"
         }
       ]
     },
@@ -211,8 +239,8 @@
     },
     {
       "text": {
-        "en": "Cover a wound with a clean cloth. If a bone comes through the skin or the break may be under the wound, press only around the wound, never on the bone or the break. Otherwise press on the wound to stop bleeding. Bandage it. Every {check} minutes, check that the bandage is not too tight: the hand or foot must not feel cold or change colour.",
-        "ru": "Накройте рану чистой тканью. Если кость вышла наружу или перелом может быть под раной, нажимайте только вокруг раны, но не на кость и не на место перелома. Иначе прижмите рану, чтобы остановить кровь. Забинтуйте. Каждые {check} минут проверяйте, не тугая ли повязка: кисть или стопа не должна холодеть и менять цвет."
+        "en": "Cover with sterile dressing or clean cloth. Press around the wound, never on the break. Support above and below the injury. Check colour, warmth and feeling every {check} minutes. Report any change to emergency services.",
+        "ru": "Прикройте рану стерильной салфеткой или чистой тканью. Давите вокруг раны, не на перелом. Поддерживайте конечность выше и ниже травмы. Каждые {check} минут проверяйте цвет, тепло и чувствительность. При изменениях сообщите в экстренную службу."
       },
       "support": [
         {
@@ -230,6 +258,10 @@
         {
           "source": "fracture",
           "passage": "What should I do while waiting for the ambulance?"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Support and check sensation"
         }
       ]
     },
