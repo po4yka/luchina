@@ -64,7 +64,9 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(freezer.steps[4].text.contains(ru ? "6 часов" : "6 hours"))
         let boil = try #require(food.steps.firstIndex { $0.timer == 120 })
         #expect(food.steps[boil + 1].text.contains(ru ? "1 часа" : "1 hour"))
-        #expect(food.steps[2].text.contains(ru ? "топливо" : "fuel"))
+        #expect(food.steps[3].text.contains(ru ? "топливо" : "fuel"))
+        let cleaning = try #require(food.steps.firstIndex { $0.links.contains("kitchen-cleaning") })
+        #expect(cleaning < boil)
         #expect(kitchen.steps[3].text.contains(ru ? "не смешивайте" : "Never mix"))
         #expect(kitchen.steps[5].text.contains(ru ? "3,8" : "3.8"))
         #expect(try card("unsafe-cans").steps.allSatisfy { $0.timer == nil })
@@ -255,6 +257,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("generator-safety", ["away": 6, "away-feet": 20]),
     ("food-supply", ["days": 3, "water": 3, "fridge": 4, "cold": 4]),
     ("food-plan", ["fridge": 4, "weeks": 2, "cold": 4]),
+    ("dry-food", ["air": 30]),
     ("food-dates", ["cold": 4, "keep": 48, "thaw": 24, "rice": 24, "cool": 1]),
     ("fridge-without-power", ["fridge": 4, "cold": 4, "full": 48, "half": 24]),
     ("food-after-power-cut", ["fridge": 4, "cold": 4, "warm": 2, "heat": 1, "hot": 32]),

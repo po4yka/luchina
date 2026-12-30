@@ -85,12 +85,37 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(any("guide.botulism").appears())
         tap(any("guide.unsafe-cans"))
         let original = any("guide.instruction").label
-        tap(any("guide.related.botulism"))
+        tap(any("guide.link.botulism"))
         XCTAssertTrue(any("guide.instruction").appears())
         XCTAssertNotEqual(any("guide.instruction").label, original)
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(any("guide.related.botulism").appears())
+        XCTAssertTrue(any("guide.link.botulism").appears())
         XCTAssertEqual(any("guide.instruction").label, original)
+    }
+
+    func testFoodCanExamples() {
+        for (query, id, step, title) in [
+            ("cook without power", "cook-without-power", 4, "Before heating"),
+            ("food in floodwater", "food-after-flood", 7, "Record before peeling"),
+        ] {
+            launch("en-GE")
+            app.openTab(4)
+            search(query)
+            tap(any("guide.\(id)"))
+            for _ in 1 ..< step { tap(any("guide.next")) }
+            tap(any("scene.disclosure"))
+            let surface = any("scene.surface")
+            XCTAssertTrue(surface.appears())
+            XCTAssertEqual(surface.label, title)
+            let slider = app.sliders["scene.progress"]
+            XCTAssertTrue(app.reach(slider))
+            for fraction in [0.0, 0.4, 1.0, 0.2] {
+                slider.adjust(toNormalizedSliderPosition: fraction)
+                capture("\(id) at \(fraction)")
+            }
+            XCTAssertTrue(any("guide.next").isHittable)
+            app.terminate()
+        }
     }
 
     func testBrowseGuidesWithLockedPlan() {

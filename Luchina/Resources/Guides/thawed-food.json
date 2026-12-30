@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chart": {
       "title": "Food Safety During Power Outage",
@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Freezer only. Never taste food to check. Check each pack before it cools again. Discard food if it may have warmed and refrozen for an unknown time. Fresh crystals do not prove safe storage. Check breast milk separately.",
-        "ru": "Только для морозилки. Не пробуйте еду для проверки. Проверьте упаковки до повторного охлаждения. Если еда могла нагреться и снова замёрзнуть за неизвестное время, выбросьте её. Новые кристаллы не гарантируют безопасность. Грудное молоко проверьте отдельно."
+        "en": "Freezer only. Never taste food to check. Check each pack as soon as power returns. Discard food if it may have thawed and refrozen and you do not know how warm it got or for how long. Discard food that exceeded safe time or temperature limits even if crystals reformed. Check breast milk separately.",
+        "ru": "Только для морозилки. Не пробуйте еду для проверки. Проверьте каждую упаковку сразу после включения света. Если еда могла оттаять и снова замёрзнуть, а температура или время нагрева неизвестны, выбросьте её. При нарушении безопасных сроков или температуры выбросьте еду даже при появлении новых кристаллов. Грудное молоко проверьте отдельно."
       },
       "support": [
         {
@@ -85,6 +85,10 @@
         {
           "source": "cdc",
           "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "chart",
+          "passage": "Frozen food chart"
         }
       ],
       "links": [
@@ -94,7 +98,7 @@
     {
       "text": {
         "en": "Discard ice cream and frozen yoghurt even with crystals. Discard food with unusual colour, smell or texture and anything contaminated, including ready-to-eat food touched by raw juices.",
-        "ru": "Выбросьте мороженое и замороженный йогурт даже с кристаллами льда. Выбросьте всё с необычным цветом, запахом или консистенцией и загрязнённые продукты, в том числе готовую еду, на которую попал сок сырого мяса."
+        "ru": "Выбросьте мороженое и замороженный йогурт даже с кристаллами льда. Выбросьте всё с необычным цветом, запахом или консистенцией и загрязнённые продукты, в том числе готовую еду, на которую попал сок сырого мяса, птицы, рыбы или морепродуктов."
       },
       "support": [
         {
@@ -113,8 +117,8 @@
     },
     {
       "text": {
-        "en": "For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} °C or below, refreeze or cook it. Quality can suffer.",
-        "ru": "Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} °C или ниже. Качество может ухудшиться."
+        "en": "As a precaution discard eggs frozen in their shells. For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} °C or below, refreeze or cook it. Quality can suffer.",
+        "ru": "Для предосторожности выбросьте яйца, замёрзшие в скорлупе. Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} °C или ниже. Качество может ухудшиться."
       },
       "support": [
         {
@@ -130,14 +134,14 @@
         "cooking-temperatures"
       ],
       "speech": {
-        "en": "For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} degrees Celsius or below, refreeze or cook it. Quality can suffer.",
-        "ru": "Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} градусах Цельсия или ниже. Качество может ухудшиться."
+        "en": "As a precaution discard eggs frozen in their shells. For other food, if ice crystals remain and the food feels cold, or you can confirm it stayed at {cold} degrees Celsius or below, refreeze or cook it. Quality can suffer.",
+        "ru": "Для предосторожности выбросьте яйца, замёрзшие в скорлупе. Остальную еду можно заморозить снова или приготовить, если остались кристаллы льда и еда холодная либо известно, что она всё время была при {cold} градусах Цельсия или ниже. Качество может ухудшиться."
       }
     },
     {
       "text": {
-        "en": "If neither condition is met, discard thawed meat, poultry, seafood, eggs, milk, soft or shredded cheese, cream-filled pastries and prepared meals. Of the cheeses, only clean blocks of hard cheese can be refrozen in this case.",
-        "ru": "Если ни одно условие не выполнено, выбросьте оттаявшее мясо, птицу, рыбу и морепродукты, яйца, молоко, мягкий или тёртый сыр, выпечку с кремом и готовые блюда. Из сыров повторно заморозить можно чистый твёрдый сыр куском."
+        "en": "If neither condition is met, discard thawed meat, poultry, seafood, eggs, milk, soft or shredded cheese, cheesecake, cakes and pastries with cream, custard or cheese fillings and prepared meals. Of the cheeses, only clean blocks of hard cheese can be refrozen in this case.",
+        "ru": "Если ни одно условие не выполнено, выбросьте оттаявшее мясо, птицу, рыбу и морепродукты, яйца, молоко, мягкий или тёртый сыр, чизкейк, торты и выпечку с кремом или сырной начинкой и готовые блюда. Из сыров повторно заморозить можно чистый твёрдый сыр куском."
       },
       "support": [
         {

@@ -1,6 +1,6 @@
 # Food and storage
 
-The [guide browser](../Luchina/App/GuideTopics.swift) groups the food guides in **Water, food and self-sufficiency**. These are the 20 IDs in the bundle. The app shows only guides that pass the [approval and withdrawal checks](GUIDES.md#approval-gate). A language does not select a country.
+The [guide browser](../Luchina/App/GuideTopics.swift) groups the food guides in **Water, food and self-sufficiency**. These are the 20 IDs in the bundle. The app shows valid guides in all builds, subject to the [withdrawal list](GUIDES.md#publication-check). A language does not select a country.
 
 | Section | Guide IDs |
 | --- | --- |
@@ -29,4 +29,4 @@ Use the sources in each [guide file](../Luchina/Resources/Guides) to check the s
 - Run `python3 scripts/verify-guides.py`, `python3 scripts/verify-regions.py` and `python3 -B -m unittest discover -s scripts/tests`.
 - Run `FoodGuideTests`, `GuideTopicsTests`, `GuideSearchTests` and `AnswerFinderTests`. Test the full catalog, unavailable guides and a withdrawal. Test Georgia and Worldwide separately.
 - Run `SearchFlowTests/testFoodSearchAndRelatedEmergencyGuide` on a simulator. Check the first instruction at the largest text size, the related guide and Back.
-- Recheck the review record whenever the content code changes. A successful test or a model check cannot set the owner decision.
+- Recheck the review record whenever the content code changes. Resolve findings before merge. A model check is not a professional review.

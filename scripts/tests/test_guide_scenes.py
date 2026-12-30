@@ -74,7 +74,7 @@ class GuideSceneTests(unittest.TestCase):
         withdrawn = [name for (group, _, name), (_, state) in statuses.items()
                      if group == "Study" and state == "withdrawn"]
         # The road crash guide no longer tells the reader to switch off the engines.
-        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition", "tinBeforeHeat"])
+        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 417)

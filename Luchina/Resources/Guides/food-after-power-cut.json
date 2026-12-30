@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "fork.knife",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cdc": {
       "title": "Keep Food Safe After a Disaster or Emergency",
@@ -167,7 +167,7 @@
     {
       "text": {
         "en": "Check both fridge and freezer immediately. Use a thermometer. After cooling resumes, a cold reading does not prove earlier safe storage. Consider all outages. Discard perishables if you cannot establish safe storage.",
-        "ru": "Сразу проверьте холодильник и морозилку термометром. После возобновления охлаждения низкая температура не доказывает безопасность хранения. Учтите все отключения. Выбросьте скоропортящееся, если безопасное хранение нельзя подтвердить."
+        "ru": "Сразу проверьте холодильник и морозилку термометром. После возобновления охлаждения низкая температура не доказывает, что продукты хранились безопасно до этого. Учтите все отключения. Выбросьте скоропортящееся, если безопасное хранение нельзя подтвердить."
       },
       "support": [
         {
@@ -185,8 +185,8 @@
     },
     {
       "text": {
-        "en": "Fridge without extra cooling. At {fridge} hours without power, discard perishables. For a shorter outage rely on this time only if the door stayed shut and the thermometer confirms {cold} °C or below.",
-        "ru": "Холодильник без дополнительного охлаждения. Через {fridge} часа без света выбросьте скоропортящееся. Если света не было меньше, ориентируйтесь на срок только при закрытой дверце и показании термометра не выше {cold} °C."
+        "en": "Fridge without extra cooling. At {fridge} hours without power, discard perishables. For a shorter outage keep perishables only if the door stayed shut and the thermometer confirms {cold} °C or below. Otherwise discard them.",
+        "ru": "Холодильник без дополнительного охлаждения. Через {fridge} часа без света выбросьте скоропортящееся. При более коротком отключении оставляйте скоропортящиеся продукты только при закрытой дверце и показании термометра не выше {cold} °C. Иначе выбросьте их."
       },
       "support": [
         {
@@ -199,8 +199,8 @@
         }
       ],
       "speech": {
-        "en": "Fridge without extra cooling. At {fridge} hours without power, discard perishables. For a shorter outage rely on this time only if the door stayed shut and the thermometer confirms {cold} degrees Celsius or below.",
-        "ru": "Холодильник без дополнительного охлаждения. Через {fridge} часа без света выбросьте скоропортящееся. Если света не было меньше, ориентируйтесь на срок только при закрытой дверце и показании термометра не выше {cold} градусов Цельсия."
+        "en": "Fridge without extra cooling. At {fridge} hours without power, discard perishables. For a shorter outage keep perishables only if the door stayed shut and the thermometer confirms {cold} degrees Celsius or below. Otherwise discard them.",
+        "ru": "Холодильник без дополнительного охлаждения. Через {fridge} часа без света выбросьте скоропортящееся. При более коротком отключении оставляйте скоропортящиеся продукты только при закрытой дверце и показании термометра не выше {cold} градусов Цельсия. Иначе выбросьте их."
       }
     },
     {
@@ -244,8 +244,8 @@
     },
     {
       "text": {
-        "en": "Apply the fridge and cooler discard rules to opened creamy dressings, pasta sauce and vegetable juice. Uncontaminated mustard, ketchup, soy sauce, vinegar dressings and opened fruit juice can usually stay. Follow stricter labels.",
-        "ru": "Открытые кремообразные заправки, соус для пасты и овощной сок проверяйте по правилам для скоропортящихся продуктов выше. Чистые горчицу, кетчуп, соевый соус, уксусные заправки и открытый фруктовый сок обычно можно оставить. Учтите указания этикетки."
+        "en": "Apply the fridge and cooler discard rules to opened mayonnaise, tartar sauce, horseradish, creamy dressings, fish sauce, oyster sauce, pasta sauce and vegetable juice. Uncontaminated mustard, ketchup, soy sauce, vinegar dressings and opened fruit juice can usually stay. Follow stricter labels.",
+        "ru": "Открытые майонез, соус тартар, хрен, сливочные заправки, рыбный и устричный соусы, соус для пасты и овощной сок проверяйте по правилам для скоропортящихся продуктов выше. Чистые горчицу, кетчуп, соевый соус, уксусные заправки и открытый фруктовый сок обычно можно оставить. Учтите указания этикетки."
       },
       "support": [
         {
@@ -280,7 +280,7 @@
     {
       "text": {
         "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
-        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
+        "ru": "Выбросьте скоропортящуюся еду, если она оставалась вне холодильника при комнатной температуре {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
       },
       "support": [
         {
@@ -294,7 +294,7 @@
       ],
       "speech": {
         "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
-        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
+        "ru": "Выбросьте скоропортящуюся еду, если она оставалась вне холодильника при комнатной температуре {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
       }
     },
     {

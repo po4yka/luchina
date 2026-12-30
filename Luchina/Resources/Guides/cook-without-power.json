@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -133,6 +133,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. Short numerical quotation for the approximate unit equivalence."
+    },
+    "lids": {
+      "title": "Serving Up Safe Buffets",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/serving-safe-buffets",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -196,7 +205,7 @@
     {
       "text": {
         "en": "Headache, dizziness, nausea or confusion near a stove can mean carbon monoxide poisoning. Never use a camping stove indoors, in a tent or garage, even with windows open. Do not use a barbecue during the outage.",
-        "ru": "Головная боль, головокружение, тошнота или спутанность сознания у плиты могут указывать на отравление угарным газом. Не используйте горелку в помещении, палатке или гараже даже при открытых окнах. Откажитесь от гриля и мангала на время отключения."
+        "ru": "Головная боль, головокружение, тошнота или спутанность сознания у плиты могут указывать на отравление угарным газом. Не используйте туристическую горелку в помещении, палатке или гараже даже при открытых окнах. Откажитесь от гриля и мангала на время отключения."
       },
       "support": [
         {
@@ -237,8 +246,8 @@
     },
     {
       "text": {
-        "en": "Choose intact factory-sealed shelf-stable food marked ready to eat. Eat it cold or transfer to a clean pan for heating. Do not heat a closed can.",
-        "ru": "Берите целые заводские упаковки готовой еды, не требующей холодильника. Ешьте её холодной или для нагрева переложите в чистую кастрюлю. Не грейте закрытую банку."
+        "en": "Choose intact factory-sealed shelf-stable food marked ready to eat. Clean the lid with safe water before opening a can. Eat the food cold or transfer to a clean pan for heating. Do not heat a closed can.",
+        "ru": "Берите целые заводские упаковки готовой еды, не требующей холодильника. Перед открытием банки очистите крышку безопасной водой. Ешьте еду холодной или для нагрева переложите в чистую кастрюлю. Не грейте закрытую банку."
       },
       "support": [
         {
@@ -256,6 +265,10 @@
         {
           "source": "chart",
           "passage": "Refrigerated food, cold target"
+        },
+        {
+          "source": "lids",
+          "passage": "Clean lids before opening"
         }
       ],
       "links": [
@@ -265,7 +278,7 @@
     {
       "text": {
         "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} °C or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} °C or below. Never taste to check.",
-        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} °C или ниже. Не пробуйте для проверки."
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} °C или ниже. Не пробуйте для проверки."
       },
       "support": [
         {
@@ -282,13 +295,13 @@
       ],
       "speech": {
         "en": "Keep the fridge shut. Discard perishables if they get warmer than {cold} degrees Celsius or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} degrees Celsius or below. Never taste to check.",
-        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не удерживало {cold} градусов Цельсия или ниже. Не пробуйте для проверки."
+        "ru": "Не открывайте холодильник. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} градусов Цельсия или ниже. Не пробуйте для проверки."
       }
     },
     {
       "text": {
-        "en": "Use a camping stove only if local rules and its instructions allow it. Stay in open air at least {away-feet} feet, just over {away} metres, from all openings, including neighbours’ windows, doors, garages and vents. No balconies or covered areas. If unsure, eat cold food.",
-        "ru": "Горелка допустима только по инструкции и местным правилам, под открытым небом. До всех окон, дверей, гаражей и вентиляции, включая соседские, минимум {away-feet} футов, чуть больше {away} метров. Исключите балконы, лоджии и навесы. Сомневаетесь — ешьте готовую еду холодной."
+        "en": "Use a camping stove only if local rules and its instructions allow it. Set up and use the stove in open air at least {away-feet} feet, just over {away} metres, from all openings, including neighbours’ windows, doors, garages and vents. No balconies or covered areas. If unsure, eat cold food.",
+        "ru": "Туристическая горелка допустима только по инструкции и местным правилам, под открытым небом. До всех окон, дверей, гаражей и вентиляции, включая соседские, минимум {away-feet} футов, чуть больше {away} метров. Исключите балконы, лоджии и навесы. Сомневаетесь — ешьте готовую еду холодной."
       },
       "support": [
         {

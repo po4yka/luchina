@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "car",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chart": {
       "title": "Food Safety During Power Outage",
@@ -70,6 +70,15 @@
       "published": "2026-08-12",
       "checked": "2026-12-29",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "milkstorage": {
+      "title": "Breast Milk Storage and Preparation",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html",
+      "region": "US",
+      "published": "2026-08-14",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -125,8 +134,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you cannot keep food cold, take shelf-stable single portions that need no cooking or added water. Check dietary needs. Pack safe drinking water.",
-        "ru": "Без охлаждения берите разовые порции, которым не нужны холодильник, готовка и добавление воды. Учтите диеты. Возьмите безопасную питьевую воду."
+        "en": "If you cannot keep food cold, take shelf-stable single portions that need no cooking or added water. Check allergies and dietary needs. Pack safe drinking water.",
+        "ru": "Без охлаждения берите разовые порции, которым не нужны холодильник, готовка и добавление воды. Учтите аллергии и особенности питания. Возьмите безопасную питьевую воду."
       },
       "support": [
         {
@@ -141,8 +150,8 @@
     },
     {
       "text": {
-        "en": "Use ice or frozen packs to keep food at {cold} °C or below. Check with a thermometer. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
-        "ru": "Держите еду со льдом или аккумуляторами холода при {cold} °C или ниже. Проверяйте термометром. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
+        "en": "For breast milk see the separate rules below. Use ice or frozen packs to keep food at {cold} °C or below. Check with a thermometer. If the cooler warms above this limit, apply the time limits below. If the time is unknown, discard perishables. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
+        "ru": "Для грудного молока действуют отдельные правила ниже. Держите еду со льдом или аккумуляторами холода при {cold} °C или ниже. Проверяйте термометром. При превышении порога применяйте сроки ниже. Если время неизвестно, выбросьте скоропортящееся. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
       },
       "support": [
         {
@@ -155,8 +164,8 @@
         }
       ],
       "speech": {
-        "en": "Use ice or frozen packs to keep food at {cold} degrees Celsius or below. Check with a thermometer. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
-        "ru": "Держите еду со льдом или аккумуляторами холода при {cold} градусах Цельсия или ниже. Проверяйте термометром. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
+        "en": "For breast milk see the separate rules below. Use ice or frozen packs to keep food at {cold} degrees Celsius or below. Check with a thermometer. If the cooler warms above this limit, apply the time limits below. If the time is unknown, discard perishables. Keep drinks in another cooler if possible. Open the food cooler as little as possible.",
+        "ru": "Для грудного молока действуют отдельные правила ниже. Держите еду со льдом или аккумуляторами холода при {cold} градусах Цельсия или ниже. Проверяйте термометром. При превышении порога применяйте сроки ниже. Если время неизвестно, выбросьте скоропортящееся. По возможности везите напитки отдельно. Сумку с едой открывайте как можно реже."
       }
     },
     {
@@ -180,8 +189,8 @@
     },
     {
       "text": {
-        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
-        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
+        "en": "Discard perishables left out or held above the cold limit for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения или выше указанной температуры хранения {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
       },
       "support": [
         {
@@ -194,13 +203,13 @@
         }
       ],
       "speech": {
-        "en": "Discard perishables left out for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
-        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
+        "en": "Discard perishables left out or held above the cold limit for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте скоропортящуюся еду, если она была без охлаждения или выше указанной температуры хранения {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
       }
     },
     {
       "text": {
-        "en": "Transport freshly expressed breast milk in a cooler with frozen packs for up to {milk} hours. On arrival use, refrigerate or freeze immediately.",
+        "en": "Transport freshly expressed breast milk in a cooler with frozen packs for up to {milk} hours. On arrival, immediately use, refrigerate or freeze the milk.",
         "ru": "Свежесцеженное грудное молоко везите в сумке-холодильнике с замороженными аккумуляторами холода до {milk} часов. По прибытии сразу используйте, уберите в холодильник или заморозьте."
       },
       "support": [
@@ -222,6 +231,10 @@
         {
           "source": "baby",
           "passage": "Transporting previously frozen milk"
+        },
+        {
+          "source": "milkstorage",
+          "passage": "Never refreeze thawed breast milk"
         }
       ],
       "links": [

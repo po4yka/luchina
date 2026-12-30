@@ -340,9 +340,8 @@ import UIKit
         let additional = Set(hazards + home + outdoor + protection)
         #expect(additional.count == 272)
         // The road crash guide no longer tells the reader to switch off the engines.
-        // The new text for cooking no longer has a step about the label of the can.
-        #expect(Set(studies).isDisjoint(with: [.crashIgnition, .tinBeforeHeat]))
-        for scene in all where ![.crashIgnition, .tinBeforeHeat].contains(scene) {
+        #expect(!studies.contains(.crashIgnition))
+        for scene in all where scene != .crashIgnition {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")

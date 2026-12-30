@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "shippingbox",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "dry": {
       "title": "How do I store dry goods?",
@@ -34,9 +34,25 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "droppings": {
+      "title": "How to Clean Up After Rodents",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html",
+      "region": "US",
+      "published": "2024-04-08",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
-  "values": {},
+  "values": {
+    "air": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "droppings",
+      "quote": "Open all doors and windows for 30 minutes before cleaning"
+    }
+  },
   "title": {
     "en": "Dry food and pantry pests",
     "ru": "Крупы, мука и вредители"
@@ -64,7 +80,7 @@
     },
     {
       "text": {
-        "en": "Store in a cool dry place in tightly closed food containers. Keep the product name, ingredients, instructions and date. Clean containers before refilling. Do not mix batches.",
+        "en": "Store in a cool dry place in tightly closed food containers. Keep the product name, ingredients, instructions and date. Wash and dry containers before refilling. Do not mix batches.",
         "ru": "Храните в сухом прохладном месте в плотно закрытых пищевых ёмкостях. Сохраните название, состав, инструкцию и дату. Вымойте и высушите тару перед заполнением. Не смешивайте партии."
       },
       "support": [
@@ -83,6 +99,78 @@
     },
     {
       "text": {
+        "en": "If there are signs of rodents, do not sweep or vacuum. For heavy infestation get local health advice before entering. Before cleanup open doors and windows for {air} minutes and leave during that time. On return put on rubber or plastic gloves.",
+        "ru": "При следах грызунов не подметайте и не пылесосьте. При сильном заражении обратитесь в санитарную службу до входа. Перед уборкой откройте окна и двери на {air} минут и на это время выйдите. По возвращении наденьте резиновые или пластиковые перчатки."
+      },
+      "support": [
+        {
+          "source": "droppings",
+          "passage": "Homes and outbuildings, prepare"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Thoroughly wet urine and droppings with disinfectant. Follow its label for the contact time. Wipe up with paper towels. Discard them in a covered bin. Disinfect hard surfaces. Keep gloves on to handle contaminated packs.",
+        "ru": "Обильно смочите мочу и помёт грызунов дезинфицирующим средством. Выдержите время по этикетке. Вытрите бумажными полотенцами и выбросьте их в закрытый бак. Обеззаразьте твёрдые поверхности. Работайте с загрязнёнными упаковками в перчатках."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Handwashing and cleaning the storage area"
+        },
+        {
+          "source": "droppings",
+          "passage": "Clean up urine and droppings, steps 1 through 7"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check recalls and follow the notice first. Never taste, donate or eat food exposed to rodents. Discard exposed paper and plastic packs even if they look clean. Secure waste in a covered bin away from people and animals.",
+        "ru": "Проверьте, не отозвана ли партия, и выполните указания. Не пробуйте, не раздавайте и не ешьте продукты, до которых добрались грызуны. Выбросьте бумажные и пластиковые упаковки, до которых добрались грызуны, даже если следов нет. Поместите отходы в закрытый бак вне доступа людей и животных."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Discard exposed foods"
+        },
+        {
+          "source": "droppings",
+          "passage": "Gloves and precautions against airborne contamination"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard dented, swollen, rusty, damaged or unsealed packs. If you do not have the FDA instructions for salvaging intact cans and jars exposed to rodents, discard those too. Never improvise treatment.",
+        "ru": "Выбросьте мятые, вздутые, ржавые, повреждённые и негерметичные упаковки. Если у вас нет инструкции FDA по обработке целых банок после контакта с грызунами, выбросьте и их. Не подбирайте способ обработки самостоятельно."
+      },
+      "support": [
+        {
+          "source": "rodents",
+          "passage": "Inspect cans and glass containers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Clean and disinfect the storage area again after disposal. Wash gloved hands with soap and water. Remove gloves and wash hands again with soap and safe water.",
+        "ru": "После удаления отходов снова очистите и обеззаразьте место хранения. Вымойте руки в перчатках водой с мылом. Снимите перчатки и снова вымойте руки с мылом безопасной водой."
+      },
+      "support": [
+        {
+          "source": "droppings",
+          "passage": "Wash gloved hands and bare hands"
+        },
+        {
+          "source": "rodents",
+          "passage": "Clean and disinfect the storage area"
+        }
+      ]
+    },
+    {
+      "text": {
         "en": "Discard mouldy, wet or infested food. Check all stored food, including pet food. Remove the source of the infestation before restocking. Clean shelves, corners and crevices.",
         "ru": "Выбросьте заплесневелые, отсыревшие и заражённые вредителями продукты. Проверьте все запасы, в том числе корм. Устраните источник заражения до пополнения запасов. Очистите полки, углы и щели."
       },
@@ -94,42 +182,6 @@
         {
           "source": "dry",
           "passage": "Moisture and insects"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "After rodent exposure check recalls and follow the notice first. Do not taste the food. Discard food in paper or plastic exposed to rodents, their urine or droppings. Put all discarded food out of reach of people and animals in a secure bin.",
-        "ru": "После контакта с грызунами проверьте, не отозвана ли партия, и выполните указания из уведомления. Не пробуйте еду. Если до бумажной или пластиковой упаковки добрались грызуны или на неё попал их помёт или моча, выбросьте продукт. Все отходы держите в закрытом баке вне доступа людей и животных."
-      },
-      "support": [
-        {
-          "source": "rodents",
-          "passage": "Discard exposed foods"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "After rodent exposure discard dented, swollen, rusty, damaged or unsealed packs. Only intact metal cans and sealed glass jars can be kept after the full authority cleaning and sanitising procedure. Otherwise discard.",
-        "ru": "После контакта с грызунами выбросьте мятые, вздутые, ржавые, повреждённые или негерметичные упаковки. Целые закрытые металлические и стеклянные банки оставляйте лишь после полной очистки и обеззараживания по правилам санитарной службы. Иначе выбросьте."
-      },
-      "support": [
-        {
-          "source": "rodents",
-          "passage": "Inspect cans and glass containers"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "While the containers are being sanitised, clean and disinfect all work surfaces and sinks used for them. Clean and disinfect the storage area before restocking. Wash hands after handling exposed products and after cleanup.",
-        "ru": "Пока банки обеззараживаются, очистите и обеззаразьте рабочие поверхности и раковины, где их мыли. До пополнения запаса очистите и обеззаразьте место хранения. Мойте руки после работы с загрязнёнными упаковками и после уборки."
-      },
-      "support": [
-        {
-          "source": "rodents",
-          "passage": "Handwashing and cleaning the storage area"
         }
       ]
     }

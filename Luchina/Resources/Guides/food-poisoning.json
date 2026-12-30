@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhsbot": {
       "title": "Botulism",
@@ -79,6 +79,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "conversion": {
+      "title": "Fever: First aid",
+      "publisher": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org/first-aid/first-aid-fever/basics/art-20056685?p=1",
+      "region": "US",
+      "published": "2024-06-25",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -103,8 +112,8 @@
     "fever": {
       "amount": 38.9,
       "unit": "celsius",
-      "source": "fever",
-      "quote": "102°F to 104°F or 38.9°C to 40°C"
+      "source": "conversion",
+      "quote": "102  | 38.9"
     },
     "infant": {
       "amount": 3,
@@ -205,8 +214,8 @@
     },
     {
       "text": {
-        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} °C or more, contact a doctor immediately. At any age contact a doctor immediately for fever above {fever} °C. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
-        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} °C, сразу свяжитесь с врачом. В любом возрасте при температуре выше {fever} °C немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
+        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} °C or more, contact a doctor immediately. If you suspect fever in a baby this young, do not delay contact to get a rectal reading. At any age contact a doctor immediately for fever above {fever} °C. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
+        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} °C, сразу свяжитесь с врачом. При подозрении на жар у такого малыша не откладывайте звонок ради измерения. В любом возрасте при температуре выше {fever} °C немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
       },
       "support": [
         {
@@ -215,15 +224,19 @@
         },
         {
           "source": "sick",
-          "passage": "Severe symptoms"
+          "passage": "Severe symptoms, fever over 102°F"
+        },
+        {
+          "source": "conversion",
+          "passage": "Fahrenheit and Celsius table for the CDC severe symptom threshold"
         }
       ],
       "links": [
         "child-fever"
       ],
       "speech": {
-        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} degrees Celsius or more, contact a doctor immediately. At any age contact a doctor immediately for fever above {fever} degrees Celsius. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
-        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} градусов Цельсия, сразу свяжитесь с врачом. В любом возрасте при температуре выше {fever} градуса Цельсия немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
+        "en": "For a baby aged {infant} months or younger with a rectal temperature of {baby-fever} degrees Celsius or more, contact a doctor immediately. If you suspect fever in a baby this young, do not delay contact to get a rectal reading. At any age contact a doctor immediately for fever above {fever} degrees Celsius. Do not wait for this limit in a sick child. For fever with weak immunity or serious chronic illness contact a doctor immediately.",
+        "ru": "Если младенцу {infant} месяца или меньше и ректальная температура достигла {baby-fever} градусов Цельсия, сразу свяжитесь с врачом. При подозрении на жар у такого малыша не откладывайте звонок ради измерения. В любом возрасте при температуре выше {fever} градуса Цельсия немедленно свяжитесь с врачом. Не ждите этого порога у больного ребёнка. При лихорадке на фоне слабого иммунитета или тяжёлой хронической болезни сразу свяжитесь с врачом."
       }
     },
     {
@@ -235,10 +248,6 @@
         {
           "source": "sick",
           "passage": "Severe symptoms"
-        },
-        {
-          "source": "fever",
-          "passage": "Fever, equivalent temperature scales"
         }
       ]
     },
@@ -264,7 +273,7 @@
     {
       "text": {
         "en": "For ordinary diarrhoea or vomiting, drink safe fluids to prevent dehydration only if fully alert and able to swallow. This does not apply to suspected chemical, plant or mushroom poisoning or botulism. Follow age-specific guidance.",
-        "ru": "При обычном поносе или рвоте пейте безопасную жидкость для профилактики обезвоживания, только если сознание ясное и глотать легко. Это не относится к подозрению на отравление химикатами, растениями, грибами или ботулизм. Учитывайте возраст заболевшего."
+        "ru": "При обычном поносе или рвоте пейте безопасную жидкость для профилактики обезвоживания, только если сознание ясное и глотать легко. Это не относится к подозрению на отравление химикатами, растениями, грибами или ботулизм. Следуйте рекомендациям для возраста заболевшего."
       },
       "support": [
         {
