@@ -245,6 +245,23 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
+    @Test func aLostChildAndAPlannedMeetingHaveDifferentRoutes() async throws {
+        let lost = "I got separated from the adults!"
+        let question = try await ask(lost, books: [])
+        #expect(question.isUrgent && question.urgent?.id == "lost-child-outdoors")
+        let hidden = try await ask(lost, AppLocale(language: .english, region: "GE"), books: [], library: appGuides)
+        #expect(hidden.isUrgent && hidden.urgent?.id == SearchTerms.call)
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point")
+        }
+    }
+
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)
@@ -555,14 +572,15 @@ private final class SlowModel: AnswerModel {
     func close() {}
 }
 
-@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false }
+@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false, freeMemory = 1 << 30 }
 
 @MainActor @Suite struct AnswerModelHostTests {
     private let phone = Phone()
 
     private func host(_ open: @escaping @Sendable (InstalledPackage) async throws -> any AnswerModel = AnswerModels.open) -> AnswerModelHost {
         let phone = phone
-        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground }), open: open)
+        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground },
+                                                  freeMemory: { phone.freeMemory }), open: open)
     }
 
     private let prompt = AnswerPrompt(question: "How much is a ferry ticket?", passages: ["A ferry ticket costs 4 coins. Children travel free of charge."])
@@ -616,6 +634,37 @@ private final class SlowModel: AnswerModel {
         #expect(host.isLoaded)
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         #expect(!host.isLoaded && host.pause == nil)
+    }
+
+    /// iOS also warns when only the other apps need memory, so a large model can finish its text.
+    @Test func aMemoryWarningStopsTheWorkOnlyWithoutFreeMemory() async throws {
+        final class Waiting: AnswerModel {
+            let started: AsyncStream<Void>.Continuation, end: AsyncStream<Void>
+            init(_ started: AsyncStream<Void>.Continuation, _ end: AsyncStream<Void>) { (self.started, self.end) = (started, end) }
+            func write(_: AnswerPrompt) async throws -> String {
+                started.yield()
+                for await _ in end { break }
+                return "text"
+            }
+            func close() {}
+        }
+        for freeMemory in [1 << 30, 100 << 20] {
+            phone.freeMemory = freeMemory
+            let (starts, started) = AsyncStream.makeStream(of: Void.self), (ends, end) = AsyncStream.makeStream(of: Void.self)
+            let host = host { _ in Waiting(started, ends) }
+            let package = try model()
+            let work = Task { try await host.write(prompt, with: package) }
+            for await _ in starts { break }
+            NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+            if freeMemory == 1 << 30 {
+                #expect(host.isLoaded)
+                end.yield()
+                #expect(try await work.value == "text")
+            } else {
+                await #expect(throws: CancellationError.self) { try await work.value }
+            }
+            #expect(!host.isLoaded)
+        }
     }
 
     /// Each screen has its own host, but only one model fits in the memory.

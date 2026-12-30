@@ -241,6 +241,7 @@ import UIKit
                             .stoveService, .ashLid,
                             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot,
                             .wildfireDrill, .buriedHeat, .wetRubble,
+                            .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
                             .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch,
                             .wasteLayers, .airAfterSpill,
                             .innerShelter, .coverThenMove, .dustyCoat, .washAfterDust, .shelterWait,
@@ -269,7 +270,7 @@ import UIKit
                             .riverStop, .riverPace, .riverBuckles, .riverRehearsal, .riverPole,
                             .riverShuffle, .riverDrift, .riverDryLayers,
                             .ripSurface, .ripFooting, .ripSignal, .ripWitness, .ripBreakers,
-                            .floatFirst, .lowHead, .lastSight, .streamFloat,
+                            .floatFirst, .lowHead, .lastSight,
                             .overboardPoint, .invertedHull, .jacketFit, .sideWindow,
                             .unevenIce, .floeSignal, .petFromShore, .tideGap,
                             .coastWarning, .coastShaking, .coastAscent, .coastDamage, .coastTimber,
@@ -278,6 +279,12 @@ import UIKit
                             .trailReply, .trailReturn,
                             .signalReport, .signalDraft, .signalCadence, .signalDirection,
                             .signalClearing, .signalPosition, .beaconSky,
+                            .childLandmark, .lastKnownPoint, .positionAndPin, .compareReception,
+                            .visibleBivouac, .navigationKit, .routeOptions, .orientMap,
+                            .slabEdge, .canyonExit, .feetDownstream, .bankObserver,
+                            .checkApproach, .stonePath, .snowRegroup, .smokeExit,
+                            .dryTerrace, .shadePause, .shadeLayers, .rainBarrier,
+                            .bearDistance, .animalCorridor, .waterChoice, .campWash,
                             .noseTransport, .noseContact, .noseInterval, .noseReview,
                             .snakeDistance, .snakeUrgency, .snakeSupport, .snakeClasp, .snakeRecall,
                             .tickAllergy, .tickTips, .tickClean, .tickHistory, .tickInspection, .tickCuff,
@@ -319,13 +326,13 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 95)
+        #expect(home.count == 103)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
-        #expect(outdoor.count == 100)
+        #expect(outdoor.count == 123)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
-        #expect(outdoor.filter { $0.comparison != nil }.count == 51)
+        #expect(outdoor.filter { $0.comparison != nil }.count == 54)
         let protection = all.filter(\.protectionStudy)
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
@@ -355,7 +362,7 @@ import UIKit
             ("self-rescue-water", [(.floatFirst, 1)]),
             ("spot-drowning", [(.lowHead, 1)]),
             ("submerged-person", [(.lastSight, 2)]),
-            ("swept-downstream", [(.streamFloat, 1)]),
+            ("swept-downstream", [(.feetDownstream, 1)]),
             ("man-overboard", [(.overboardPoint, 1)]),
             ("capsized-boat", [(.invertedHull, 2)]),
             ("life-jacket", [(.jacketFit, 2)]),
@@ -374,7 +381,24 @@ import UIKit
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
-            ("home-fire", [(.doorBackCheck, 3)]),
+            ("earthquake-prepare", [(.householdDrill, 3)]),
+            ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
+            ("food-after-flood", [(.floodTin, 4)]),
+            ("after-flood", [(.cleanupHands, 12)]),
+            ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
+            ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),
+            ("trapped-by-fire", [(.sealDoor, 2), (.windowSignal, 3)]),
+            ("cooking-fire", [(.panExit, 1)]),
+            ("oven-fire", [(.ovenClosed, 1)]),
+            ("battery-fire", [(.packExit, 1)]),
+            ("battery-warning", [(.swollenCell, 3)]),
+            ("vehicle-fire", [(.vehicleExit, 2)]),
+            ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
+            ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
+            ("wildfire-smoke", [(.smokeRoom, 2), (.chestToBack, 3), (.recirculation, 4)]),
+            ("wildfire-trapped", [(.wildfireLights, 2)]),
+            ("wildfire-preparation", [(.wildfireDrill, 1), (.clearLot, 2)]),
+            ("after-fire", [(.buriedHeat, 1), (.wetRubble, 3)]),
             ("missing-child", [(.searchNoWait, 1), (.searchPriority, 2), (.searchTimes, 3), (.searchAlert, 4),
                                (.roomSurvey, 5), (.searchThreshold, 6), (.searchCompanion, 7), (.searchFolder, 8)]),
             ("chemical-release", [(.irritationSites, 2), (.eyewearAside, 3)]),
@@ -404,14 +428,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 293)
+        #expect(additional.count == 324)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        // All steps of after-sexual-assault keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 72)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 105)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
@@ -424,6 +447,14 @@ import UIKit
                 #expect(label.contains(guide.render(scope, language)))
                 #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))
                 #expect(!label.contains("{"))
+                if let variants = guide.steps[step - 1].regional {
+                    for (region, variant) in variants {
+                        let local = Guide(guide, language, region: region)
+                        #expect(local.steps[step - 1].isRegional)
+                        #expect(local.steps[step - 1].text == guide.render(variant.text, language))
+                        #expect(VisualScene.guideScenes(for: local, step: step - 1, in: review).isEmpty)
+                    }
+                }
             }
         }
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
@@ -441,6 +472,19 @@ import UIKit
         #expect(removed.withdrawals.contains(id, source.version))
         #expect(VisualScene.studies(in: removed).isEmpty)
         #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data())).isEmpty)
+    }
+
+    @Test func rockfallCoverDependsOnDistanceFromTheCliff() throws {
+        func jacket(_ t: Float, valley: Bool = false) throws -> V3 {
+            let parts = VisualScene.stonePath.drawing(at: t, alternate: valley).parts
+            return try #require(parts.first { $0.visible && $0.shape == .turned(.jacket) }).center
+        }
+        let near = try jacket(0.5)
+        let valley = try jacket(0.5, valley: true)
+        #expect(try near == jacket(1))
+        #expect(near.y < valley.y)
+        #expect(try valley.z > jacket(0, valley: true).z)
+        #expect(try jacket(1, valley: true).z > valley.z)
     }
 
     @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups + VisualScene.protectionGroups).flatMap(\.scenes))

@@ -12,7 +12,9 @@ import XCTest
 
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[id].firstMatch
-        XCTAssertTrue(app.reach(button), id, file: file, line: line)
+        // A full swipe can skip a group before the list creates its row.
+        let isGroup = id.hasPrefix("scene.") && id.hasSuffix("Studies")
+        XCTAssertTrue(app.reach(button, shortDrags: isGroup), id, file: file, line: line)
         button.tap()
     }
 
@@ -151,7 +153,7 @@ import XCTest
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
         capture("hand-contact-comparison")
-        checkSource("3/9")
+        checkSource("2/5")
     }
 
     func testQuickCloseLeavesTheDiscreetReviewAndItsList() {
@@ -229,6 +231,24 @@ import XCTest
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
+    func testFireSequenceKeepsTheFullStep() {
+        launch("en-001")
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.homeStudies")
+        tap("scene.stopDropRoll")
+        let slider = app.sliders["scene.progress"].firstMatch
+        XCTAssertTrue(app.reach(slider))
+        for position in [0.15, 0.495, 0.62, 1] {
+            slider.adjust(toNormalizedSliderPosition: position)
+            capture("clothing-fire-\(position)")
+        }
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.contains("Clothes on fire · 1/5"))
+        XCTAssertTrue(source.label.contains("Roll until the flames go out"))
+    }
+
     func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
         launch("ru-GE")
         tap("now.tools")
@@ -248,9 +268,9 @@ import XCTest
         capture("wildfire-order")
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source))
-        XCTAssertTrue(source.label.contains("6/11"))
-        XCTAssertTrue(source.label.contains("«Дым от природного пожара»"))
-        XCTAssertTrue(source.label.contains("N95"))
+        XCTAssertTrue(source.label.contains("2/6"))
+        XCTAssertTrue(source.label.contains("Дым от природного пожара"))
+        XCTAssertTrue(source.label.contains("очиститель"))
     }
 
     func testSafetyGalleryKeepsTheSelectedWaterLevel() {
@@ -341,6 +361,36 @@ import XCTest
     }
     #endif
 
+    func testOutdoorExampleOpensPausedAndReturnsToTheSameStep() {
+        launch("en-001")
+        app.openTab(4)
+        tap("guides.outdoors")
+        tap("outdoors.preparation")
+        tap("guide.hiking-kit")
+        let instruction = app.staticTexts["guide.instruction"].firstMatch
+        XCTAssertTrue(instruction.appears())
+        let first = instruction.label
+        let entry = app.buttons["guide.study.navigationKit"]
+        XCTAssertTrue(app.reach(entry))
+        XCTAssertEqual(app.buttons.matching(identifier: "guide.study.navigationKit").count, 1)
+        XCTAssertFalse(app.buttons["scene.disclosure.navigationKit"].exists)
+        entry.tap()
+        XCTAssertTrue(app.staticTexts["scene.previewNotice"].firstMatch.appears())
+        let play = app.buttons["scene.play"].firstMatch
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        capture("Outdoor kit in 3D")
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.hasPrefix("What to pack for a hike · 1/5"))
+        tap("scene.returnToStep")
+        XCTAssertTrue(play.disappears())
+        XCTAssertTrue(instruction.appears())
+        XCTAssertEqual(instruction.label, first)
+        tap("guide.next")
+        XCTAssertTrue(app.buttons["guide.study.navigationKit"].disappears())
+    }
+
     func testTwoModelsShareOneGuideStep() {
         launch("en-GE")
         app.openTab(4)
@@ -381,6 +431,7 @@ import XCTest
         tap("guide.cpr-adult")
         let button = app.buttons["scene.disclosure.adultResponse"].firstMatch
         XCTAssertTrue(app.reach(button))
+        XCTAssertFalse(app.buttons["guide.study.adultResponse"].exists)
         button.tap()
         XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
         XCTAssertTrue(app.reach(app.buttons["scene.play"]))

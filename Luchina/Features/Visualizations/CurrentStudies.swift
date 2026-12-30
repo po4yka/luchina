@@ -4,7 +4,7 @@ import simd
 private let surfaceUp = V3(0, 1, 0)
 private let acrossStream = V3(0, 0, 1)
 
-private extension SceneDrawing {
+extension SceneDrawing {
     /// In the river sections the bed is at zero, the banks run along X,
     /// and the current travels towards positive X. A clear section exposes the feet.
     mutating func channel(_ t: Float, level: Float = 0.56, width: Float = 3.7, depth: Float = 2.75,
@@ -40,7 +40,9 @@ private extension SceneDrawing {
             }
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func currentStick(_ p: V3, _ angle: Float) {
         let q = simd_quatf(angle: angle, axis: surfaceUp)
         let tip = p + q.act([0.232, 0.009, 0])
@@ -231,18 +233,6 @@ extension SceneDrawing {
             riverLeg(model, side, sole: sole, bed: 0)
             let wrist = model.at(0.675 * side, 0.175 - shift * side, 0.363)
             riverReach(model, side, wrist, direction: [side, -0.2, 0.28], palm: -surfaceUp)
-        }
-    }
-
-    mutating func streamFloat(_ t: Float) {
-        channel(t, level: 1.08, width: 5.255, depth: 2.796, speed: 2.932)
-        let model = RiverBody([-0.836 + 1.732 * t, 0.993, 0], pitch: -1.42, yaw: .pi / 2, shirt: .teal)
-        riverTorso(model, gaze: 0.198)
-        for side: Float in [-1, 1] {
-            let sweep = 0.163 * sin(11 * t) * side
-            riverKick(model, side, beat: sweep, feetUp: true)
-            let hand = model.at(0.914 * side, 0.414 + sweep, -0.046)
-            riverReach(model, side, hand, direction: [sweep, 0, -side], palm: [0, -1, 0])
         }
     }
 

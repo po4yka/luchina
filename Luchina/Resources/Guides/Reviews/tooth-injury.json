@@ -9,15 +9,15 @@
       "findings": [
         {
           "text": "Steps 1–3, High, EN/RU: Present gentle rinsing of a dirty permanent tooth and easy reinsertion before the first screen suggests immediate replacement (NHS Knocked-out tooth L20–24).",
-          "resolution": null
+          "resolution": "The first screen puts a gentle rinse before easy reinsertion and excludes baby teeth per NHS."
         },
         {
           "text": "Steps 1–3, Moderate, EN/RU: Provide the patient's own saliva in a container as an immediate storage alternative when milk is unavailable (NHS Knocked-out tooth L29–31).",
-          "resolution": null
+          "resolution": "The first screen gives milk or a container with the patient’s own saliva immediately per NHS."
         },
         {
           "text": "Step 4, Moderate, EN/RU: Recommend dental assessment for cracked or broken teeth even when no fragment is available (NHS Chipped, broken or cracked tooth L16–20).",
-          "resolution": null
+          "resolution": "Step 4 requests dental review for cracks and breaks even without a fragment per NHS."
         }
       ]
     },
@@ -28,8 +28,54 @@
       "date": "2026-12-29",
       "content": "3654bfd0a0ad5e24",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "84c8cd4d353170b4",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate. The unconditional opening instruction to obtain emergency dental care also applies to readers with only a chipped, cracked or broken tooth. Distinguish these non-urgent injuries from a knocked-out tooth before giving emergency instructions. Sources: tooth L15–20, knocked-out-tooth L33–35.",
+          "resolution": "Step 1 distinguishes NHS emergency avulsion from a simple chip or crack."
+        },
+        {
+          "text": "Steps 1–3 — High. The sequence puts obtaining dental help before immediate reimplantation or storage, then repeats handling, rinsing and reimplantation after the tooth may already be back in place. Give one uninterrupted preservation sequence before departure for emergency dental care, without suggesting repeat removal or handling. Source: knocked-out-tooth L15–24, L29–35.",
+          "resolution": "Step 1 now puts preservation before the appointment and step 2 protects an already replaced tooth per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "84c8cd4d353170b4",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 | severity: moderate | Issue: Replacing the tooth is limited to 'your own permanent tooth' (RU 'свой постоянный зуб'). The source excludes only baby teeth and also addresses parents of an injured child. A parent helping a child with a knocked-out permanent tooth gets no instruction to try putting it back and may go straight to storage, losing the source's first option. | Source: knocked-out-tooth L15, L20-23, L27-31",
+          "resolution": "The NHS permanent tooth route now includes a helper when safe. Baby teeth remain excluded."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2d370d4dec4254eb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2d370d4dec4254eb",
+      "findings": []
     }
   ],
-  "content": "3654bfd0a0ad5e24",
+  "content": "2d370d4dec4254eb",
   "decision": null
 }

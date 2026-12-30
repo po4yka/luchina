@@ -22,6 +22,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+The [outdoor collections](GUIDES.md#outdoor-survival) share this index. **Outdoor survival** is a navigation entry. A search still covers the full visible catalog. Each outdoor guide has search words in all nine interface languages and sample questions in English and Russian.
+
 For injury guides, an exact match with a search name or an example phrase selects that guide in the guide list and in the question search. The comparison ignores case and punctuation and treats Russian ё and е alike. It uses the interface language, the guide language and English. For example, “рана груди засасывает воздух” selects `open-chest`. If the guide is unavailable, the list shows a general notice. A dangerous phrase or an urgent subject can still give a verified regional call. Without a verified number the app gives no substitute guide. Other queries use the ordinary index.
 
 For domestic and sexual violence, the full Russian or English phrase can identify an event that the title omits. Compare complete words after case folding, punctuation removal and the Russian ё to е conversion. A whole example from `GuidePhrases.json` moves its visible guide to the front. An extra symptom prevents this shortcut. The ordinary search then ranks the full query. A hidden exact target gives only the regional emergency call, or no result where the app has no number. The shortcut does not open a guide, make a call or save a query.
@@ -45,6 +47,24 @@ The search uses the words in the language of the interface, in the language of t
 An optional `exact` array gives whole queries for one guide. The app ignores case, punctuation, extra spaces and the difference between Russian е and ё. Use a complete phrase when a shared word alone can suggest a different emergency. For `lightning-strike` and `swept-away`, the word index uses only hazard names. The app also compares complete entries from [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) for these two subjects. This keeps words such as “hit” and “current” out of the list of isolated triggers.
 
 An exact match selects the same guide in the list, in question suggestions and in subject detection. An unavailable urgent guide gives the regional call if there is one. An unavailable nonurgent guide or a missing call gives no guide for that exact query. A situation filter in Extreme weather has no effect on search.
+
+### Fire and smoke
+
+Keep separate entries for a burning vehicle and a wildfire around a vehicle,
+a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
+Keep the trail guide under Natural disasters. Use trail and hiking terms to
+distinguish it from a wildfire near a home. Keep the home storage system in
+the power group. Use its storage terms for search. A house fire alone does not
+identify a storage system. Use signs such as arcing, sparks or a burning socket
+to distinguish a wiring fault from a person who received an electric shock.
+Use the complete example phrases in both guide languages before ranking single
+words. Match the full title of a visible fire guide before ranking its words.
+Index the scenario names separately from low-weight words in the full
+instructions. For example, a breathing check by itself does not imply smoke.
+When a withdrawn urgent fire guide wins, show only the regional call if available.
+For a multiword search that selects an immediate fire guide, keep that guide and
+any call result. A second set of instructions can contradict the first one.
+Test both the list and the example phrases in `GuideSearchTests`.
 
 ### Children, older adults and pets
 

@@ -1,0 +1,451 @@
+{
+  "format": 2,
+  "id": "stairwell-smoke",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "building.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cheshire": {
+      "title": "High rise homes, flats and apartments",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/high-rise-homes-flats-and-apartments/",
+      "region": "GB",
+      "published": "2026-05-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "manchester": {
+      "title": "Fire safety information for residents in flats",
+      "publisher": "Greater Manchester Fire and Rescue Service",
+      "url": "https://manchesterfire.gov.uk/media/xhodi32j/flat-fire-safety-evacuation-strategy-over-11m.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "diverse": {
+      "title": "High-rise block fire evacuation procedure",
+      "publisher": "Oxford City Council",
+      "url": "https://www.oxford.gov.uk/building-safety-council-housing/high-rise-block-fire-evacuation-procedure",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2025-04-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eci": {
+      "title": "Smoke inhalation",
+      "publisher": "NSW Health, Emergency Care Institute",
+      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/smoke-inhalation",
+      "region": "AU",
+      "published": "2026-12-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Smoke in the stairwell or fire in another flat",
+    "ru": "Дым в подъезде или пожар у соседей"
+  },
+  "scope": {
+    "en": "For people inside a flat when there is fire elsewhere in the building or smoke in the stairwell.",
+    "ru": "Вы в квартире. В другой части дома пожар или на лестнице дым."
+  },
+  "terms": {
+    "en": "smoke stairs stairwell common hallway corridor landing neighbour neighbor apartment fire another flat building evacuation stay put",
+    "ru": "дым в подъезде задымление лестница лестничная клетка площадка коридор соседи у соседей снизу этаж многоквартирный дом за дверью"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Trapped or staying inside? Close the door and call the emergency number now.\nNever enter a smoky corridor or stairwell. Before opening a door, check it and handle with the back of your hand. If either is warm or smoke leaks through, keep it shut.\nIn danger or told to leave by the building plan or emergency services? Leave by a safe route now. Crawl low under smoke inside. Call from safety. Give your address, floor, flat, number trapped and fire location if known.",
+        "ru": "Путь отрезан или остаётесь в квартире? Закройте дверь и сразу вызовите пожарных.\nНе входите в задымлённый коридор или на лестницу в дыму. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если дверь или ручка тёплая либо идёт дым, не открывайте.\nВам угрожает опасность, план дома или спасатели требуют эвакуации? Сразу уходите безопасным путём. Под дымом в квартире ползите. Звоните из безопасного места. Назовите адрес, этаж, квартиру, число оставшихся внутри и место пожара, если знаете."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "Stay put and building-specific fire evacuation plans"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "manchester",
+          "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
+        },
+        {
+          "source": "diverse",
+          "passage": "Introduction and Fire Action procedures"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Safe inside, checking the plan",
+            "ru": "Внутри безопасно, сверяюсь с планом"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Danger or evacuation required",
+            "ru": "Угроза или требуется эвакуация"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Нет безопасного выхода"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the building plan. Leave if the plan requires it, including on an alarm if specified, or if firefighters or police tell you to. If the plan says to stay and you are safe, stay inside with the door closed. If unsure, ask the emergency operator.",
+        "ru": "Следуйте плану дома. Уходите, если этого требует план, в том числе по сигналу тревоги, если так указано, или по команде пожарных или полиции. Если план предписывает остаться и вам ничего не угрожает, оставайтесь за закрытой дверью. Если сомневаетесь, спросите диспетчера."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "Stay put and building-specific fire evacuation plans"
+        },
+        {
+          "source": "diverse",
+          "passage": "Introduction and Fire Action procedures"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We need to leave",
+            "ru": "Нужно выходить"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Plan or firefighters say to stay",
+            "ru": "По плану или команде остаёмся"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Нет безопасного выхода"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay inside while safe unless the plan, firefighters or police require evacuation. Close windows as the plan requires or immediately if smoke comes in. Close the door, block gaps with cloth and wait by a window. If heat, smoke or fire reaches you, warn others and leave now if you have a safe way out. Otherwise take refuge in a safer room and close the door. Call for help now or update the operator.",
+        "ru": "Оставайтесь внутри, пока безопасно и план, пожарные или полиция не требуют эвакуации. Закройте окна по плану дома или сразу, если через них идёт дым. Закройте дверь, заткните щели тканью и ждите у окна. Если до вас дошли жар, дым или огонь, предупредите других и сразу уходите, если есть безопасный выход. Иначе укройтесь в более безопасной комнате и закройте дверь. Сразу вызовите спасателей или сообщите диспетчеру, что изменилось."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "diverse",
+          "passage": "Introduction and Fire Action procedures"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you cannot get out"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Danger or order to leave, check the route",
+            "ru": "Угроза или команда выйти, надо проверить путь"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Need to leave, exit blocked",
+            "ru": "Надо выйти, путь отрезан"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When in danger or required to leave, warn others and take a safe route now. Leave belongings. Before opening a door, check it and the handle with the back of your hand. If either is warm or smoke comes through, keep it shut and try another safe exit. Otherwise open slowly and shut it if you see fire or thick smoke. Close doors. Use stairs, a lift only if firefighters direct you. Sound the alarm on your way out. Crawl low under smoke inside the flat. Do not enter a smoky corridor or stairwell. Smoke in the corridor or stairwell? Turn back and stay low. If safe, return to your flat or a safer neighbour’s flat. Close the door and call for rescue.",
+        "ru": "Если вам угрожает опасность или пора эвакуироваться, предупредите других и сразу уходите безопасным путём. Оставьте вещи. Перед открытием проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте и ищите другой безопасный выход. Иначе открывайте медленно. При огне или густом дыме сразу закройте. Закрывайте двери. Идите по лестнице, лифт — только по команде пожарных. По пути включите пожарную сигнализацию. Под дымом в квартире ползите. Не входите в задымлённый коридор или на лестницу в дыму. В коридоре или на лестнице дым? Поверните назад, держитесь ниже. Если безопасно, вернитесь к себе или укройтесь у соседей, где безопаснее. Закройте дверь и вызовите спасателей."
+      },
+      "support": [
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "plan",
+          "passage": "High-rise residents"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Нет безопасного выхода"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once outside, call the emergency number yourself. Stay out.\nNo response or difficulty breathing? Request an ambulance now. If safe to help, check breathing during the call. No response and no normal breathing? Start CPR immediately. Gasps are not normal breathing. Follow the operator. After breathing smoke, also request an ambulance now for hoarseness, prolonged coughing or confusion.\nMeet away from the building and count everyone. Tell firefighters at once who is missing, where they may be and if pets are inside. Get medical help for anyone who breathed in smoke.",
+        "ru": "С улицы сами позвоните в экстренную службу. Не возвращайтесь.\nНет реакции или трудно дышать? Сразу вызовите скорую. Если помогать безопасно, проверьте дыхание во время звонка. Нет реакции и нормального дыхания? Сразу начните сердечно-лёгочную реанимацию. Судорожные вдохи не считаются нормальным дыханием. Следуйте указаниям диспетчера. После вдыхания дыма сразу вызовите скорую также при осиплости, длительном кашле или спутанности сознания.\nСоберитесь подальше от здания и пересчитайте людей. Сразу скажите пожарным, кого не хватает, где эти люди могут быть и остались ли внутри животные. Тем, кто вдохнул дым, нужна медицинская помощь."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect, emergency symptoms after smoke inhalation"
+        }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out safely, gather in a room away from the fire, preferably with a window. Close the door. If smoke gets in, stay low. Call the emergency number now. Give your location. Have a helper seal gaps if possible. Do not delay first aid.\nNo response or difficulty breathing? Request an ambulance now. If safe to help, check breathing during the call. No response and no normal breathing? Start CPR immediately. Gasps are not normal breathing. Follow the operator. After breathing smoke, also request an ambulance now for hoarseness, prolonged coughing or confusion. Report any smoke exposure. Get medical help even if symptoms have not yet appeared.\nFollow the operator’s instructions and report any change. Give your current location, even if you are in a neighbour’s flat. Give the address, floor, flat, room, number trapped and what blocks your exit. Report any agreed evacuation arrangements. Seal door gaps and vents with cloth. At the window, shout for help and signal with a light-coloured cloth or flashlight. Open the window only if safe. Close it at once if smoke enters. Do not jump or climb down from a height.",
+        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Если внутрь идёт дым, держитесь ниже. Сразу вызовите спасателей. Назовите место. По возможности поручите помощнику заделать щели. Не откладывайте первую помощь.\nНет реакции или трудно дышать? Сразу вызовите скорую. Если помогать безопасно, проверьте дыхание во время звонка. Нет реакции и нормального дыхания? Сразу начните сердечно-лёгочную реанимацию. Судорожные вдохи не считаются нормальным дыханием. Следуйте указаниям диспетчера. После вдыхания дыма сразу вызовите скорую также при осиплости, длительном кашле или спутанности сознания. Сообщите о вдыхании дыма. Обратитесь за медицинской помощью, даже если симптомов пока нет.\nСледуйте указаниям диспетчера и сообщайте об изменениях. Скажите, где вы сейчас, даже если укрылись у соседей. Назовите адрес, этаж, квартиру и комнату. Скажите, сколько вас и что мешает выйти. Сообщите о согласованном порядке эвакуации, если он есть. Закройте тканью щели у двери и вентиляцию. У окна зовите на помощь и подайте сигнал светлой тканью или фонариком. Открывайте окно только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь с высоты ни из окна, ни с балкона."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your building"
+        },
+        {
+          "source": "manchester",
+          "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect, emergency symptoms after smoke inhalation"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, delayed symptoms after smoke exposure"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    }
+  ]
+}

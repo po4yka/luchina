@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "fell-through-ice",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "snowflake.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -88,6 +88,15 @@
       "published": "2025-04-28",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhschild": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -325,8 +334,8 @@
     },
     {
       "text": {
-        "en": "On land, check for a response. No response? Open the airway. Look, listen and feel for normal breathing for up to {check} seconds. Gasps or doubt count as abnormal. Alone, unable to call and no one coming? For a child or baby needing CPR, give CPR for {alone} minute before going for help. Otherwise get help immediately. Return and recheck. No response and no normal breathing? If unable to give breaths or the full initial set was attempted on land or in a rescue boat, start chest compressions now. Otherwise give a total of {breaths} initial breaths on land or in a rescue boat, watching for chest rise. Then start compressions if still unresponsive and not breathing normally. Continue CPR with breaths if possible until signs of life or help takes over. Once help is on the way, stay and follow the operator. Send someone for a defibrillator. Dry the chest and follow its prompts. If they vomit, turn to the side, clear the airway, recheck breathing and resume CPR if needed. With normal breathing, keep the airway open and monitor. Only if breathing normally, not fully alert and no injury suspected, turn onto the side. Shelter from wind, gently replace wet clothes if possible and insulate above and below. Get an immediate hospital check.",
-        "ru": "На суше проверьте реакцию. Нет реакции — откройте дыхательные пути. До {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, связи нет и никто не идёт? Если ребёнку или младенцу нужна реанимация, проводите её {alone} минуту, затем идите за помощью. В остальных случаях идите за помощью сразу. Вернитесь и проверьте снова. Нет реакции и нормального дыхания? Если вдохи невозможны или всю начальную серию на суше или в спасательной лодке уже пробовали сделать, сразу нажимайте на грудь. Иначе сделайте на суше или в спасательной лодке в общей сложности {breaths} начальных вдохов, следя за подъёмом груди. Затем сразу нажимайте, если по-прежнему нет реакции и нормального дыхания. Продолжайте реанимацию, по возможности со вдохами, до признаков жизни или смены спасателями. После вызова оставайтесь рядом и слушайте оператора. Пошлите кого-нибудь за дефибриллятором. Вытрите грудь и следуйте его подсказкам. При рвоте поверните на бок, очистите дыхательные пути, проверьте дыхание и при необходимости возобновите реанимацию. Дыхание нормальное — следите за ним и держите дыхательные пути открытыми. Если сознание нарушено, поверните на бок только при нормальном дыхании и без подозрения на травму. Защитите от ветра, по возможности осторожно смените мокрую одежду, утеплите сверху и снизу. Немедленно нужен осмотр в больнице."
+        "en": "On land, check for a response. No response? Open the airway. Look, listen and feel for normal breathing for up to {check} seconds. Gasps or doubt count as abnormal. Alone, unable to call and no one coming? For a child or baby needing CPR, give CPR for {alone} minute before going for help. Otherwise get help immediately. Return and recheck. No response and no normal breathing? If possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Continue CPR with breaths if possible until signs of life or help takes over. Once help is on the way, stay and follow the operator. Send someone for a defibrillator. Dry the chest and follow its prompts. If they vomit, turn to the side, clear the airway, recheck breathing and resume CPR if needed. With normal breathing, keep the airway open and monitor. Only if breathing normally, not fully alert and no injury suspected, turn onto the side. Shelter from wind, gently replace wet clothes if possible and insulate above and below. Get an immediate hospital check.",
+        "ru": "На суше проверьте реакцию. Нет реакции — откройте дыхательные пути. До {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, связи нет и никто не идёт? Если ребёнку или младенцу нужна реанимация, проводите её {alone} минуту, затем идите за помощью. В остальных случаях идите за помощью сразу. Вернитесь и проверьте снова. Нет реакции и нормального дыхания? По возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Продолжайте реанимацию, по возможности со вдохами, до признаков жизни или смены спасателями. После вызова оставайтесь рядом и слушайте оператора. Пошлите кого-нибудь за дефибриллятором. Вытрите грудь и следуйте его подсказкам. При рвоте поверните на бок, очистите дыхательные пути, проверьте дыхание и при необходимости возобновите реанимацию. Дыхание нормальное — следите за ним и держите дыхательные пути открытыми. Если сознание нарушено, поверните на бок только при нормальном дыхании и без подозрения на травму. Защитите от ветра, по возможности осторожно смените мокрую одежду, утеплите сверху и снизу. Немедленно нужен осмотр в больнице."
       },
       "support": [
         {
@@ -372,6 +381,10 @@
         {
           "source": "pls",
           "passage": "Paediatric basic life support, single rescuer without a mobile phone"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Assess the circulation (signs of life)"
         }
       ],
       "links": [

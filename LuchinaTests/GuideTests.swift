@@ -172,17 +172,25 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
                     "check": 10, "breath": 1, "swap-min": 1, "swap-max": 2]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
                     "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
-    ("severe-bleeding", ["above-min": 5, "above-max": 7]),
+    ("severe-bleeding", ["above-min": 5, "above-max": 7, "check": 10]),
     ("tourniquet", ["above-min": 5, "above-max": 7]),
     ("amputation", ["above-min": 5, "above-max": 7]),
     ("crush-injury", ["above-min": 5, "above-max": 7]),
     ("embedded-object", ["above-min": 5, "above-max": 7]),
-    ("sprain", ["cold": 20]),
-    ("marine-sting", ["soak": 30]),
-    ("insect-sting", ["infant": 1, "second": 5]),
+    ("dislocation", ["return": 2]),
+    ("face-injury", ["swelling": 3, "pinch": 15]),
+    ("minor-wound", ["length": 5]),
+    ("splinter", ["length": 5]),
+    ("snake-bite", ["width-min": 10, "width-max": 15, "repeat": 5]),
+    ("spider-scorpion", ["repeat": 5]),
+    ("sunburn", ["cooling": 15, "core": 39]),
+    ("wound-infection", ["tetanus": 10, "length": 5, "wash": 15]),
+    ("sprain", ["cold": 20, "days-min": 2, "days-max": 3, "gap-min": 2, "gap-max": 3]),
+    ("marine-sting", ["soak": 30, "warm": 45, "blue": 20]),
+    ("insect-sting", ["infant": 1, "second": 5, "cold": 20]),
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
-    ("burns", ["line": 10, "cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
+    ("burns", ["line": 10, "cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38, "healing": 2]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15, "epa-low": 6, "epa-high": 8.25]),
     ("recovery-position", ["infant": 1, "turn": 30]),
@@ -192,11 +200,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("seizure", ["limit": 5, "breaths": 5]),
     ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45, "tablets": 5]),
     ("poisoning", ["rinse": 1, "eye": 20]),
-    ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3]),
+    ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3, "review": 2]),
     ("electric-shock", ["line": 10, "cooling": 20]),
     ("broken-bone", ["cold": 20, "gap-min": 2, "gap-max": 3, "check": 15]),
-    ("eye-injury", ["rinse": 20, "chemical": 1, "better": 24]),
-    ("animal-bite", ["wash": 15, "above-min": 5, "above-max": 7]),
+    ("eye-injury", ["rinse": 20, "chemical": 1, "better": 24, "flush": 15, "glue": 15]),
+    ("animal-bite", ["wash": 15, "above-min": 5, "above-max": 7, "tetanus": 10, "dirty": 5, "check": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
     ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 24, "dry": 12, "stay": 2, "awake": 8]),
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "aspirin": 16, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "seizure": 5, "day": 24, "sleepy": 1, "child": 5, "dry": 12, "us": 6, "days": 3, "baby": 3, "kg": 4, "weeks": 37]),
@@ -218,7 +226,12 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("expressed-milk", ["travel": 24, "chilled": 24, "off": 4, "cold-f": 40, "cold": 4, "alcohol": 60]),
     ("fall-alone", ["move": 30]),
     ("home-fire", ["escape": 2]),
-    ("wildfire-smoke", ["mask": 95, "child": 2]),
+    ("wildfire-smoke", ["mask": 95, "child": 2, "merv": 13, "fan": 2012]),
+    ("smoke-inhalation", ["check": 10, "breaths": 5, "standard": 30, "trained": 15, "pair": 2, "early": 24, "late": 36]),
+    ("battery-warning", ["cooling": 20]),
+    ("battery-fire", ["cooling": 20]),
+    ("wildfire-trapped", ["metres": 30, "distance": 100, "exits": 2]),
+    ("home-fire-plan", ["battery": 9, "replace": 10]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
     ("storage-fire", ["cooling": 20]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
@@ -227,7 +240,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40, "hot-f": 90, "hot": 32]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
     ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1, "min": 4, "max": 8]),
-    ("cook-without-power", ["away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1, "hot": 32, "hot-f": 90]),
+    ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1,
+                             "hot": 32, "hot-f": 90, "bleach": 1, "water": 10]),
     ("food-supply", ["days": 3, "water": 3]),
     ("heater-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "risk-age": 50]),
     ("water-temperature", ["cool-c-low": 10, "cool-c-high": 21, "cool-low": 50, "cool-high": 70]),
@@ -270,11 +284,13 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("power-cut", ["away-feet": 20, "away": 6, "line": 10, "fridge": 4]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
-    ("avalanche", ["time": 15, "slope": 30, "strip": 40, "edge": 20]),
-    ("camp-site", ["food": 100]),
-    ("campfire", ["flames": 3, "trees": 15, "clear": 1, "size": 0.5]),
-    ("camping-carbon-monoxide", ["tents": 6]),
-    ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
+    ("avalanche", ["slope": 30, "distance": 10, "strip": 40, "edge": 20, "depth": 1, "shallow": 1, "deep": 2]),
+    ("forest-night", ["wait": 30]),
+    ("camp-hygiene", ["cook": 74, "cook-f": 165, "cold": 4, "cold-f": 40]),
+    ("camp-site", ["food": 100, "hang": 4, "bear-separation": 200]),
+    ("campfire", ["flames": 3, "trees": 5, "size": 0.5]),
+    ("camping-carbon-monoxide", ["tents": 6, "generator": 6]),
+    ("distress-signals", ["signals": 6, "minute": 1, "letters": 3, "uk-sms": 999, "flashes": 3]),
     ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
     ("lightning-strike", ["first-breaths": 5, "weight": 25, "check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
                           "child-depth": 5, "infant-depth": 4, "compressions": 30, "breaths": 2, "trained-compressions": 15]),
@@ -284,7 +300,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("radiation-emergency", ["stay": 24]),
     ("road-crash", ["alone": 1, "cooling": 20]),
     ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
-    ("vehicle-fire", ["distance": 100, "metres": 30]),
+    ("vehicle-fire", ["distance": 100, "metres": 30, "line": 10]),
     ("fell-through-ice", ["breaths": 5, "check": 10, "alone": 1]),
     ("person-in-water", ["breaths": 5, "check": 10, "alone": 1]),
     ("water-seizure", ["breaths": 5, "check": 10]),
@@ -297,9 +313,18 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("after-drowning", ["breaths": 5, "breath": 1, "alone": 1, "check": 10, "rate-min": 100, "rate-max": 120,
                         "compressions": 30, "trained-compressions": 15, "cycle-breaths": 2]),
     ("river-crossing", ["angle": 45, "pole": 2, "adults": 3, "children": 2, "group": 5]),
-    ("tick-bite", ["late": 3, "early": 1, "early-end": 4, "limit": 96]),
+    ("exposed-heat", ["prolonged": 1]),
+    ("out-of-water", ["prolonged": 1]),
+    ("bear-encounter", ["wash": 15]),
+    ("wild-animals", ["wash": 15]),
+    ("tick-bite", ["limit": 96, "late": 3, "early": 1, "early-end": 4, "wait": 5, "repeat": 5]),
     ("unexploded-device", ["phone": 100]),
-    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
+    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2, "metres": 30, "distance": 100]),
+    ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
+    ("after-fire", ["mask": 95]),
+    ("clothes-on-fire", ["cooling": 20, "breaths": 5, "check": 10, "standard": 30, "trained": 15, "pair": 2]),
+    ("cooking-fire", ["cooling": 20]),
+    ("electrical-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]),
     ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120, "course": 28, "trace": 12, "drive": 24, "vomit": 2]),
@@ -714,5 +739,168 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             let timers = guide.steps.compactMap(\.timer)
             #expect(timers == (id == "heat-exhaustion" ? [1800] : []))
         }
+    }
+}
+
+@Suite struct FireGuideTests {
+    private func load(_ id: String) throws -> GuideDocument {
+        try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    }
+
+    @Test func everyRouteIsReachableAndHasASafeEnd() throws {
+        #expect(GuideTopics.fireIDs.count == 18)
+        for id in GuideTopics.fireIDs {
+            let document = try load(id)
+            #expect(document.format == 2 && document.medical, "\(id)")
+            for language in AppLanguage.guideLanguages {
+                let guide = Guide(document, language)
+                let scope = try #require(guide.scope)
+                #expect(OpenGuide(guide: guide).spoken.hasSuffix(" " + scope), "\(id)")
+                var visited = Set<Int>()
+                var queue = [OpenGuide(guide: guide)]
+                while let position = queue.popLast() {
+                    let origin = position.step
+                    guard visited.insert(origin).inserted else { continue }
+                    let step = guide.steps[origin]
+                    if step.end || !step.choices.isEmpty { #expect(!position.canAdvance) }
+                    var destinations = step.choices.compactMap(\.step)
+                    if position.canAdvance { destinations.append(origin + 1) }
+                    for target in destinations {
+                        var place = position
+                        place.advance(to: target)
+                        #expect(place.step == target && target > origin)
+                        queue.append(place)
+                        place.goBack()
+                        #expect(place == position)
+                    }
+                    for link in step.links + step.choices.compactMap(\.guide) {
+                        let destination = try load(link)
+                        #expect(destination.discreet != true && link != id)
+                    }
+                }
+                #expect(visited.count == guide.steps.count, "\(id)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func aBlockedExitLeadsDirectlyToRescueBeforeAndAfterCheckingThePlan(_ language: AppLanguage) throws {
+        let guide = Guide(try load("stairwell-smoke"), language)
+        let start = OpenGuide(guide: guide)
+        var plan = start
+        plan.advance(to: 1)
+        #expect(plan.step == 1)
+        for origin in [start, plan] {
+            var place = origin
+            place.advance(to: 5)
+            #expect(place.step == 5)
+            #expect(!place.canAdvance)
+            place.advance(to: 4)
+            #expect(place.step == 5)
+            place.goBack()
+            #expect(place == origin)
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func shelterAndRelocationCanBothReachRescueOrSafety(_ language: AppLanguage) throws {
+        let guide = Guide(try load("public-building-fire"), language)
+        for instruction in [2, 3] {
+            var place = OpenGuide(guide: guide)
+            place.advance(to: instruction)
+            try #require(place.step == instruction)
+            for destination in [4, 5, 6] { // Wait inside, request rescue or report to the assembly point.
+                place.advance(to: destination)
+                #expect(place.step == destination)
+                #expect(!place.canAdvance)
+                if destination == 4 {
+                    for next in [5, 6] {
+                        place.advance(to: next)
+                        #expect(place.step == next)
+                        #expect(guide.steps[next].end)
+                        place.goBack()
+                        #expect(place.step == destination)
+                    }
+                }
+                place.goBack()
+                #expect(place.step == instruction)
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func cookingEndsOnTheSelectedEmergencyPath(_ language: AppLanguage) throws {
+        let guide = Guide(try load("cook-without-power"), language)
+        // Follow displayed step numbers. Neither an alarm nor a fire can lead back to cooking.
+        for route in [[1, 11], [1, 10], [1, 9, 10], [1, 2, 3, 10], [1, 2, 3, 9, 10], [1, 2, 3, 4, 11],
+                      [1, 2, 3, 4, 5, 6, 11], [1, 2, 3, 4, 5, 6, 7, 8]] {
+            var place = OpenGuide(guide: guide)
+            for number in route.dropFirst() {
+                place.advance(to: number - 1)
+                try #require(place.step == number - 1)
+            }
+            #expect(!place.canAdvance)
+            for number in route.dropLast().reversed() {
+                place.goBack()
+                #expect(place.step == number - 1)
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func fireRoutesKeepRegionalTextAndHistory(_ language: AppLanguage) throws {
+        let document = try load("wildfire-near-home")
+        let general = Guide(document, language, region: "001")
+        let local = Guide(document, language, region: "GE")
+        #expect(local.steps[0].isRegional && !general.steps[0].isRegional)
+        #expect(local.steps[0].text != general.steps[0].text)
+        #expect(local.steps[0].choices.compactMap(\.step) == general.steps[0].choices.compactMap(\.step))
+        let first = OpenGuide(guide: local)
+        let scope = try #require(local.scope)
+        #expect(first.spoken == local.steps[0].text + " " + scope)
+        for target in local.steps[0].choices.compactMap(\.step) {
+            var place = first
+            place.advance(to: target)
+            #expect(place.step == target)
+            place.goBack()
+            #expect(place == first)
+        }
+    }
+
+    @Test func answersAlwaysStartBeforeTheFirstChoice() throws {
+        let app = AppLocale(language: .english, region: "GE")
+        let guide = try Guide(load("home-fire"), .english)
+        let passages = AnswerFinder.steps([guide], app)
+        #expect(passages.count == 1)
+        let first = try #require(passages.first)
+        guard case let .step(target, number) = first.target else {
+            Issue.record("Missing guide destination")
+            return
+        }
+        #expect(target.id == guide.id && number == 0)
+    }
+
+    @Test func aBranchCannotBecomeLinear() throws {
+        var file = try object("home-fire")
+        var steps = try #require(file["steps"] as? [[String: Any]])
+        func rejected() throws {
+            file["steps"] = steps
+            let data = try JSONSerialization.data(withJSONObject: file)
+            #expect(throws: (any Error).self) { try GuideDocument.load(data, id: "home-fire") }
+        }
+        file["format"] = 1
+        try rejected()
+        file["format"] = 2
+        var choices = try #require(steps[0]["choices"] as? [[String: Any]])
+        for bad in [0, 1, steps.count + 1] {
+            choices[0]["step"] = bad
+            steps[0]["choices"] = choices
+            try rejected()
+        }
+        steps[0]["choices"] = []
+        try rejected()
+        steps[0]["choices"] = nil
+        steps[0]["end"] = true
+        try rejected()
     }
 }

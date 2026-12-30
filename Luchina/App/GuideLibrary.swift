@@ -27,7 +27,17 @@ struct GuideDocument: Decodable {
         let source: String
     }
 
+    /// A link to a numbered step is valid only in the specified edition.
+    struct Link: Decodable {
+        let guide: String
+        let step: Int
+        let content: String
+        let label: [String: String]
+    }
+
     struct Step: Decodable {
+        let entries: [Link]?
+        let next: Int?
         struct Support: Decodable {
             let source: String
             let passage: String
@@ -44,14 +54,7 @@ struct GuideDocument: Decodable {
             let guide: String?
         }
 
-        struct Continuation: Decodable {
-            let label: [String: String]
-            let guide: String
-            let step: Int
-            let content: String
-        }
-
-        let continuations: [Continuation]?
+        let continuations: [Link]?
         let choices: [Choice]?
         let end: Bool?
 
@@ -99,14 +102,15 @@ struct GuideDocument: Decodable {
     let scope: [String: String]?
     let terms: [String: String]
     let steps: [Step]
-    fileprivate(set) var contentCode: String?
     fileprivate(set) var bundledContent: String?
+
+    private(set) var navigationContent: String?
 
     static func load(_ data: Data, id: String) throws -> Self {
         var guide = try JSONDecoder().decode(Self.self, from: data)
         // Only the library may associate a file with an example in this build.
         guide.bundledContent = nil
-        guide.contentCode = nil
+        guide.navigationContent = GuideReview.content(data)
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
         return guide
     }
@@ -166,6 +170,20 @@ struct GuideDocument: Decodable {
     }
 
     private func valid(_ step: Step, at index: Int) -> Bool {
+        if let next = step.next {
+            guard format == 1, next > index + 1, next <= steps.count,
+                  steps[(index + 1)..<next].allSatisfy({ $0.choice == nil }) else { return false }
+        }
+        if let entries = step.entries {
+            let linked = Set((step.links ?? []).map { $0.prefix { $0 != "#" } })
+            guard format == 1, !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
+                  entries.allSatisfy({ entry in
+                      entry.guide != id && !linked.contains(entry.guide[...]) && entry.step > 1 &&
+                      entry.guide.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil &&
+                      entry.content.wholeMatch(of: /[0-9a-f]{16}/) != nil && readable(entry.label) &&
+                      !entry.label.values.contains { $0.contains("{") }
+                  }) else { return false }
+        }
         if let shortcuts = step.shortcuts {
             let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
             guard format == 1, !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
@@ -258,28 +276,32 @@ struct GuideLibrary {
         "person-in-water", "self-rescue-water", "after-drowning", "submerged-person", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
         "earthquake", "home-fire", "electrical-fire", "storage-fire", "trapped-by-fire", "clothes-on-fire",
-        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
+        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "smoke-inhalation", "stairwell-smoke",
+        "public-building-fire", "wildfire-trapped", "nuclear-blast",
         "fell-through-ice", "ice-self-rescue", "cold-water", "rip-current", "swept-downstream", "river-rescue",
         "man-overboard", "capsized-boat", "water-seizure", "diving-injury", "drowning-symptoms", "spot-drowning",
         "cracking-ice", "drifting-ice", "cut-off-by-tide", "swept-off-rocks", "storm-on-water", "pet-in-water", "marine-injury",
         "avalanche-caught", "avalanche", "asthma-attack", "medical-devices-without-power", "recovery-position", "power-line-down", "electricity-water",
         "electric-shock", "heart-attack", "after-strangulation",
-        "flood-warning", "snow-squall", "flash-flood", "dam-failure", "storm-surge", "tsunami",
+        "flood-warning", "snow-squall", "flash-flood", "canyon-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
         "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "crash-occupant",
         "hot-car", "building-explosion", "chemical-decontamination", "hazardous-spill",
         "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
         "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
         "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
+        "carbon-monoxide", "camping-carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "oven-fire",
+        "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
-        "child-danger", "newborn-ill", "heatstroke", "hypothermia", "stroke", "seizure", "febrile-seizure",
-        "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "child-danger", "newborn-ill", "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter",
+        "stroke", "seizure", "febrile-seizure",
+        "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite",
+        "insect-sting", "spider-scorpion", "marine-sting", "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
-        "missing-child", "lost-child", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
+        "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
         "ransom-demand", "virtual-kidnapping",
         "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
         "weapon-threat", "child-disclosure", "break-free", "blocked-exit", "robbery", "fight-back",
@@ -349,9 +371,8 @@ struct GuideLibrary {
         }
 
         func visible(_ id: String, _ data: Data, bundled: Bool) -> GuideDocument? {
-            guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
-            let code = GuideReview.content(data)
-            guide.contentCode = code
+            guard var guide = try? GuideDocument.load(data, id: id), let code = guide.navigationContent,
+                  !list.contains(id, guide.version) else { return nil }
             if bundled { guide.bundledContent = code }
             return guide
         }
@@ -370,7 +391,7 @@ struct GuideLibrary {
     func destination(_ id: String, step: Int = 0, content: String? = nil) -> GuideDocument? {
         guides.first { guide in
             guide.id == id && guide.discreet != true && guide.steps.indices.contains(step)
-                && (content.map { $0 == guide.contentCode } ?? (step == 0))
+                && (content.map { $0 == guide.navigationContent } ?? (step == 0))
         }
     }
 

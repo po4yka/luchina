@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "swept-downstream",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "water.waves",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "metcold": {
       "title": "Cold water shock: what it is and how to stay safe",
@@ -61,6 +61,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "strainer": {
+      "title": "Water Rescue and Emergency Response, Student Workbook, March 2017 revision",
+      "publisher": "Pennsylvania Fish and Boat Commission",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/pawr/instructors/wrerstudentmanual.pdf#page=39",
+      "region": "US",
+      "published": "2017-03-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -94,6 +103,10 @@
         {
           "source": "ozark",
           "passage": "If your vessel capsizes"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
         }
       ],
       "links": [
@@ -102,29 +115,37 @@
     },
     {
       "text": {
-        "en": "Shout for help. Look for a bank with a clear way out. Once you can breathe steadily, swim on your back across the current towards that bank. Keep your feet up. Avoid fallen trees, roots and branches.",
-        "ru": "Зовите на помощь. Ищите берег, где можно выбраться. Когда дыхание выровняется, плывите на спине поперёк потока к этому берегу. Не опускайте ноги. Избегайте упавших деревьев, корней и веток."
+        "en": "Look ahead. Avoid rocks, trees and tangled branches. When breathing is steady, shout for help. Swim on your back across the current to a clear bank, feet up. Only if you cannot avoid a tangle of roots or branches, roll onto your stomach, feet up. Swim hard headfirst downstream to a low point and pull yourself up and over fast so you do not get pulled under. If a pack helps you float, lean back on it. If it catches, release the chest and waist straps, raise your arms and slip free. In cold water with no safe exit in reach, keep floating, avoid obstacles and save energy while waiting for rescue.",
+        "ru": "Смотрите вперёд. Избегайте камней, деревьев и сплетений веток. Когда дыхание выровняется, зовите на помощь. Плывите на спине поперёк потока к свободному берегу, не опуская ног. Только если обойти сплетение корней или веток невозможно, перевернитесь на живот, держа ноги у поверхности. Изо всех сил плывите головой вперёд по течению к низкому месту завала. Быстро подтянитесь и перелезьте через него, чтобы вас не затянуло под ветки. Если рюкзак держит вас на воде, откиньтесь на него. Если зацепился, расстегните нагрудный и поясной ремни, поднимите руки и выскользните из лямок. В холодной воде, если до безопасного выхода не добраться, оставайтесь на плаву, обходите препятствия и берегите силы в ожидании помощи."
       },
       "speech": {
-        "en": "Shout for help. Once breathing is steady, swim on your back across the flow to a clear bank. Keep feet up. Avoid trees, roots and branches.",
-        "ru": "Зовите на помощь. Восстановив дыхание, плывите на спине поперёк потока к берегу со свободным выходом. Ноги держите у поверхности. Избегайте деревьев, корней и веток."
+        "en": "Look ahead. Avoid rocks, trees and tangled branches. When breathing is steady, shout for help. Swim on your back across the current to a clear bank, feet up. Only if you cannot avoid a tangle of roots or branches, roll onto your stomach, feet up. Swim hard headfirst downstream to a low point and pull yourself up and over fast so you do not get pulled under. If a pack helps you float, lean back on it. If it catches, release the chest and waist straps, raise your arms and slip free. In cold water with no safe exit in reach, keep floating, avoid obstacles and save energy while waiting for rescue.",
+        "ru": "Смотрите вперёд. Избегайте камней, деревьев и сплетений веток. Когда дыхание выровняется, зовите на помощь. Плывите на спине поперёк потока к свободному берегу, не опуская ног. Только если обойти сплетение корней или веток невозможно, перевернитесь на живот, держа ноги у поверхности. Изо всех сил плывите головой вперёд по течению к низкому месту завала. Быстро подтянитесь и перелезьте через него, чтобы вас не затянуло под ветки. Если рюкзак держит вас на воде, откиньтесь на него. Если зацепился, расстегните нагрудный и поясной ремни, поднимите руки и выскользните из лямок. В холодной воде, если до безопасного выхода не добраться, оставайтесь на плаву, обходите препятствия и берегите силы в ожидании помощи."
       },
       "support": [
         {
-          "source": "nwsf",
-          "passage": "Float on your back with your feet up, pointing downstream"
-        },
-        {
-          "source": "metcold",
-          "passage": "What to do if you fall into cold water"
+          "source": "mscriver",
+          "passage": "What to do if swept away, obstacles and exit"
         },
         {
           "source": "ozark",
-          "passage": "Climb That Rootwad"
+          "passage": "Rootwads and strainers"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, conserve energy and heat while awaiting rescue if unable to swim to safety"
+        },
+        {
+          "source": "strainer",
+          "passage": "Strainer self-rescue, avoid first, then swimming and pulling up over an unavoidable obstruction"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water, regain breathing control and recover from the initial shock before swimming to safety"
         },
         {
           "source": "mscriver",
-          "passage": "How to Choose a Safe Place to Cross"
+          "passage": "What to do if swept away, a pack caught on an obstacle"
         }
       ]
     },

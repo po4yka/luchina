@@ -1,5 +1,5 @@
 {
-  "content": "d5566c886ef0d21c",
+  "content": "2171843529897223",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -8,6 +8,267 @@
       "date": "2026-12-29",
       "content": "d5566c886ef0d21c",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d5566c886ef0d21c",
+      "findings": [
+        {
+          "text": "Step 1 (RU): 'Провод на горящей машине?' does not say it is a power line. It can be read as the car's own wiring, leading to the wrong exit method, or the electrocution risk can be missed. Say 'Оборванный провод линии электропередачи на горящей машине?'.",
+          "resolution": "The Russian text now specifies a power line. It distinguishes this hazard from vehicle wiring in step 3."
+        },
+        {
+          "text": "Step 1 (EN and RU): the first step opens with the rare power-line case and its jumping technique before the ordinary stop, engine off and get out actions. This can delay escape, especially when read aloud. Lead with getting out, with a brief power-line exception that is clearly flagged, or branch to a separate step.",
+          "resolution": "The first instruction now covers stopping, switching off and the exception for live lines. The separate paragraph gives the exit procedure for a burning car in contact with a line."
+        },
+        {
+          "text": "Step 1, cited source line: its excerpt is not supplied, so the jump, feet-together landing and shuffle instructions cannot be verified. This is a missing source, not a contradiction. Supply the BC Hydro passage and check the wording against it, including how far to move and how others should exit.",
+          "resolution": "Checked BC Hydro, If your vehicle contacts a power pole. The text covers each occupant, simultaneous contact, feet together and the minimum shuffle distance. Step 2 requires more distance because of fire."
+        },
+        {
+          "text": "Steps 1–2, power-line path: nothing tells rescuers and bystanders not to approach or touch the energized car, or to keep clear of the line while moving away. 'Move everyone' and reporting people inside could draw someone into an electrocution hazard. Add an explicit stay-away warning, supported by the line source.",
+          "resolution": "Steps 1 and 2 now warn bystanders to keep away from the vehicle and fallen line. BC Hydro, If you witness a vehicle contact a power pole."
+        },
+        {
+          "text": "Step 2, power-line path (EN and RU): the emergency call does not include reporting the fallen power line, so responders may arrive unaware of it and the power may not be cut promptly. The linked guide is optional. Say to report the line.",
+          "resolution": "Step 2 adds the location and fallen line to the report. BC Hydro requires an emergency call for a downed line."
+        },
+        {
+          "text": "Step 3 (EN and RU), source uscar L140: the warning not to open the bonnet or boot comes only after evacuation and the emergency call. A driver seeing smoke may already have opened it and fed the fire. Move the warning into step 1.",
+          "resolution": "Step 1 now includes the USFA warning about the bonnet and boot."
+        },
+        {
+          "text": "Sources for steps 2–3: the burnaby, ge and hvb excerpts are not supplied, and the supplied Zorra 'road' excerpt is not among the document's cited sources. The electric or hybrid and exposed-wiring advice is therefore unverified (missing source). Supply the cited passages and align the evidence list.",
+          "resolution": "The metric distance now cites the supplied Zorra passage. Checked the Georgia emergency call guidance and NHTSA high-voltage precautions separately. Tell responders the vehicle type and avoid the cables. No procedure for trained responders is given."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "656ef639082ce42c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The unconditional instruction to get out comes before the power-line exception and its technique. Occupants could step onto the ground while touching an energized vehicle. BC Hydro requires jumping clear. Put the exception and escape technique before the ordinary exit instruction.",
+          "resolution": "The power line check and escape technique now precede normal exit. BC Hydro, If your vehicle contacts a power pole."
+        },
+        {
+          "text": "Step 1 (EN/RU): The scope includes smoke alone, but the power-line escape instructions apply only to a burning vehicle. BC Hydro identifies fire as a reason to exit an energized vehicle. Clarify when emergency exit is necessary and obtain supporting guidance for the smoke-only case.",
+          "resolution": "Added FirstEnergy, When Staying Put Is Not Safe. The emergency exit condition covers both fire and smoke."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU): Bystanders are told to stay back without a minimum distance from fallen lines. The 10-metre instruction addresses escaping occupants only. BC Hydro requires bystanders to remain at least 10 metres away. State this explicitly to prevent electrical injury.",
+          "resolution": "The minimum distance from the line now covers bystanders explicitly. BC Hydro, If you witness a vehicle contact a power pole."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "656ef639082ce42c",
+      "findings": [
+        {
+          "text": "Step 1 (en, ru): 'Get everyone out now' comes before the power-line exception. A reader or listener may step out normally, touching car and ground together, and be electrocuted. The scope warning is read only after this action. Per BC Hydro, put the power-line check before the exit order, give the jump method immediately, then the normal exit, bonnet and firefighting advice.",
+          "resolution": "The first action checks the line before any ordinary exit instruction. BC Hydro describes the jump for a forced exit."
+        },
+        {
+          "text": "Step 1 (en, ru): the scope covers fire or smoke, but the exception applies only to a 'burning' vehicle. With smoke and no visible flames, the reader may make a normal exit from an energized car. Apply the jump instruction to any exit forced by fire or smoke while a line may be energizing the car.",
+          "resolution": "FirstEnergy explicitly covers smoke as well as visible fire. The forced exit procedure now covers both."
+        },
+        {
+          "text": "Step 1 (en, ru): the exception requires the line to be touching the vehicle. A line down beside the car, or a struck pole with uncertain contact, can lead to a normal step onto energized ground. BC Hydro says a fallen line or vehicle may be energized. Tell the reader to assume it is live when contact is possible or uncertain, and to use the jump and shuffle method if fire or smoke forces them out.",
+          "resolution": "The warning now covers a nearby line and possible pole contact. BC Hydro says to assume the vehicle is energized."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "961f88203a3064ef",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU: The instruction to remain inside a potentially energized vehicle when staying is safe leads directly to an unconditional instruction to move at least 100 feet away. This could prompt occupants to leave an energized vehicle unnecessarily and suffer electrocution. Apply step 2's evacuation distance only to those already outside. Sources: BC Hydro L35–60, FirstEnergy L189–204.",
+          "resolution": "Step 2 now separates waiting in the car from the fire distance after exit. BC Hydro and FirstEnergy, When Staying Put Is Not Safe."
+        },
+        {
+          "text": "Step 1, EN/RU: The warning to bystanders specifies 10 metres from the fallen line but omits the potentially energized vehicle itself, including when contact with a pole is suspected without a visible fallen line. Bystanders could approach the vehicle and receive an electric shock. Source: BC Hydro L35–60.",
+          "resolution": "The distance now covers the vehicle as well as the line. BC Hydro, If you witness a vehicle contact a power pole."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "961f88203a3064ef",
+      "findings": [
+        {
+          "text": "Steps 1–2, en and ru: Step 1 tells occupants of a possibly live vehicle to stay inside unless fire or smoke makes that unsafe. Next then leads to step 2, which says without any condition to stay at least 100 feet (about 30 metres) from the vehicle. Someone who is correctly waiting inside may read this as an order to get out, risking electric shock. Step 2 should say that the distance applies only after a safe exit. Sources: line, pole-contact instructions; smoke, 'Stay Put to Stay Safe'; vehicle, 'If your vehicle catches fire'.",
+          "resolution": "The fire distance now applies only after exit. BC Hydro and FirstEnergy cover the case where it is safer to stay inside."
+        },
+        {
+          "text": "Step 1, en and ru: Others are told to stay 10 metres from the line, but not from the possibly energized vehicle. After contact with a pole, the line may not be visibly down or near where bystanders stand, so someone could approach or touch the live vehicle to help. The warning should cover both the vehicle and the line. Sources: line, bystander instructions; smoke, the ground and nearby objects may be energized.",
+          "resolution": "The warning now specifies both hazards. BC Hydro treats the vehicle as energized."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "44003a0428f1f765",
+      "findings": [
+        {
+          "text": "Step 1: Occupants without an electrical hazard must read a long power-line escape procedure before reaching the instruction to evacuate. USFA lines 124–138 warn that occupants can quickly become trapped. Put the conditional immediate evacuation instruction directly after the electrical hazard check, before detailed electrical escape instructions.",
+          "resolution": "The first check now covers the line and power pole from inside. The immediate exit for a vehicle without that hazard comes before the electrical escape sequence. See vehicle and road."
+        },
+        {
+          "text": "Steps 1–2: The English instruction to call for help while remaining inside is ambiguous, and the explicit emergency call appears under the outside condition. BC Hydro requires calling emergency services. Explicitly direct occupants staying inside to call emergency services immediately in both languages.",
+          "resolution": "Steps 1 and 2 name emergency services for callers who wait inside. The location and line report follow the BC Hydro guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "44003a0428f1f765",
+      "findings": [
+        {
+          "text": "Step 1, order and length: in the ordinary case with no power line, 'Get everyone out immediately' comes last, after the whole electrical escape procedure, which can delay leaving a burning vehicle (vehicle, L138; road, step 3). Put a short line check first, then the no-line evacuation instruction, then the fallen-line branch.",
+          "resolution": "The normal exit now follows the short line check and comes before the exceptional jump and shuffle. See vehicle and road."
+        },
+        {
+          "text": "Step 1, 'Check for a fallen power line' (EN and RU): it does not say to look from inside. A reader could step out to check and touch energized ground or bridge the car and ground (line; smoke). Say to check without getting out or touching the ground.",
+          "resolution": "The check now explicitly takes place from inside. This avoids contact with the ground. See line and smoke."
+        },
+        {
+          "text": "Step 1, RU translation: 'Оставайтесь внутри и вызовите спасателей, если огонь или дым не угрожают вам' makes calling for rescue conditional on there being no fire or smoke threat. EN applies the condition to staying inside, and sources line and smoke do not limit the call. Make the call unconditional, for example: 'Вызовите спасателей. Оставайтесь внутри, пока огонь или дым не делают это опасным.'",
+          "resolution": "Both languages require a call as soon as safe. The stay condition applies only to remaining inside, not to calling. Step 2 covers both locations."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d125472d21ad7cbe",
+      "findings": [
+        {
+          "text": "Steps 1–2 (EN/RU): Occupants without an electrical hazard must read the lengthy power-line instructions before learning to move away from the burning vehicle and traffic and call for help. USFA L138–144 and Zorra steps 3–4 require prompt withdrawal and calling. Put these actions directly after normal evacuation in step 1.",
+          "resolution": "Both languages now give the full withdrawal distance, avoidance of traffic and call immediately after ordinary evacuation. See vehicle and road."
+        },
+        {
+          "text": "Step 1 (EN/RU): The electrical-hazard path gives a 10-metre withdrawal and bystander distance without immediately explaining that the burning vehicle requires greater separation. BC Hydro specifies 10 metres for electricity, while USFA L142 and Zorra step 3 require 100 feet (about 30 metres) for fire. Direct everyone to continue beyond the electrical clearance to the fire-safe distance immediately.",
+          "resolution": "The electrical branch now requires continuing to the fire clearance beyond the electrical clearance. It names the different hazards for the two distances."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d125472d21ad7cbe",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU), power-line branch, sources line and smoke: the whole guide is for a vehicle already showing fire or smoke, yet the branch first says to call and report, then to stay inside unless fire or smoke makes it unsafe, and only then explains how to escape. A reader may wait in a burning vehicle. Lead with: if the vehicle is on fire or filling with smoke, jump clear now using the safe method, then call. Keep staying inside for cases where the fire or smoke does not make it unsafe.",
+          "resolution": "The immediate jump and shuffle now come first if fire or smoke makes staying unsafe. Only someone safe inside may wait in the vehicle. See line and smoke."
+        },
+        {
+          "text": "Step 1 (EN/RU), source vehicle L138-140: \"Do not open the bonnet or boot. Do not go back or fight the fire\" sits only under the no-electrical-hazard branch. A reader on the power-line branch could return to or fight a fire on a live vehicle, and step 2 does not forbid either. Make these prohibitions apply to both branches.",
+          "resolution": "Both paths now prohibit returning, opening covers and trying to put out the fire. Step 2 repeats the return and firefighting warnings. See vehicle."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ca517f5485406a3",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy electrical-hazard instructions bury the decision to stay inside and call for help after the entire escape procedure. This can delay the call or prompt an unnecessary exit from an energized vehicle. BC Hydro and FirstEnergy support staying inside when safe. Present that decision immediately after the electrical check, with separate instructions for forced escape.",
+          "resolution": "While checking for a line, readers without an electrical hazard still see the immediate USFA exit. The electrical branch now puts the safe stay and call before forced escape, per BC Hydro."
+        },
+        {
+          "text": "Step 1: The 10-metre bystander exclusion explicitly covers the line but not the potentially energized vehicle, especially when occupants remain inside. BC Hydro requires bystanders to stay at least 10 metres away. Specify both the vehicle and the line, and warn others back immediately.",
+          "resolution": "The first electrical warning now keeps bystanders away from both the line and the vehicle per BC Hydro."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ca517f5485406a3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a16546e9329439d8",
+      "findings": [
+        {
+          "text": "Step 1, power-line path with fire or smoke making the vehicle unsafe: the jump-clear instruction comes after the ordinary exit procedure and the entire stay-inside, call and warn sequence. This delays escape from a vehicle that can quickly trap occupants (uscar L124; FirstEnergy L189–204). Put the immediate jump-and-shuffle instruction directly after identifying the electrical hazard, before the safe-to-wait instructions.",
+          "resolution": "The power line branch now states the exception and immediate jump together. The bystander warning no longer separates the condition from forced escape. BC Hydro and FirstEnergy require staying inside if safe. The ordinary exit only applies if there is no electrical hazard."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a16546e9329439d8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ef3c3eca0158fe3",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Occupants forced out by fire or smoke near a power line must read through the ordinary evacuation instructions before reaching the lifesaving jump technique. USFA emphasizes rapid escape, and FirstEnergy requires a special exit. Put the electrical hazard decision first and make the forced-exit instructions immediately accessible.",
+          "resolution": "The very first instruction already calls for the electrical check from inside. Keep the short ordinary exit explicitly conditional on no hazard. Otherwise the longer jump procedure would precede the USFA immediate exit for everyone. The electrical branch gives the jump next to the forced exit condition."
+        },
+        {
+          "text": "Step 1 (EN/RU): Telling bystanders to stay at least 10 metres from the vehicle can leave them dangerously close to a burning vehicle. BC Hydro's 10-metre electrical clearance does not replace USFA's 100-foot fire clearance. Tell others to stay at least 100 feet (about 30 metres) from the burning vehicle and at least 10 metres from the line.",
+          "resolution": "Both occupants and bystanders now have the full USFA fire clearance as well as the BC Hydro electrical clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ef3c3eca0158fe3",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU, last paragraph, power-line route: 'Warn others to stay at least {line} metres from both the vehicle and the line' gives bystanders only 10 m from a burning vehicle. This applies both while occupants wait inside and after they get out. USFA (at least 100 feet) and Zorra (at least 30 m) require a larger fire distance. The BC Hydro 10 m figure covers the electrical hazard only. Change it to tell others to stay at least {distance} feet (about {metres} metres) from the burning vehicle and at least {line} metres from the line, without approaching either.",
+          "resolution": "Both occupants and bystanders now have the full USFA fire clearance as well as the BC Hydro electrical clearance."
+        }
+      ]
     }
   ],
   "decision": null

@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Add severe bruising, flushed skin and signs of shock as emergency indications (American Red Cross Chest Injury L111–121).",
-          "resolution": null
+          "resolution": "Step 1 includes severe bruising, flushed skin and shock signs per Red Cross."
         },
         {
           "text": "Step 1, High, EN/RU: Include localized bleeding control while keeping an open chest wound uncovered (RCUK L193–199).",
-          "resolution": null
+          "resolution": "Step 1 follows RCUK advice to control local bleeding while leaving the opening exposed."
         },
         {
           "text": "Steps 1–2, High, EN/RU: Add monitoring of breathing and responsiveness while awaiting help and restrict movement when spinal injury is suspected (American Red Cross Chest Injury L137–148).",
-          "resolution": null
+          "resolution": "Step 2 monitors response and breathing and restricts movement for suspected spinal injury per Red Cross and RCUK."
         },
         {
           "text": "Step 3, Moderate, EN/RU: Restore the several-week threshold for unimproved pain and distinguish very high temperature from an unspecified fever (NHS Broken or bruised ribs L59–65).",
-          "resolution": null
+          "resolution": "Step 3 uses the NHS several-week pain threshold and very high temperature or hot, cold and shivery symptoms."
         }
       ]
     },
@@ -32,8 +32,208 @@
       "date": "2026-12-29",
       "content": "9bfcf3b3848fb0a4",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a0da594a63029aa2",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages omit the initial scene-safety check and assessment for life-threatening bleeding before care. Source: American Red Cross Chest Injury L104; RCUK L55–56, L74–76.",
+          "resolution": "Step 1 checks safety and severe bleeding before care per RCUK."
+        },
+        {
+          "text": "Step 1 — High: Suspected shock prompts positioning but does not independently trigger an ambulance call. The listed emergency signs do not cover every presentation of shock. Source: American Red Cross Chest Injury L119–127.",
+          "resolution": "Step 1 explicitly calls an ambulance for suspected shock per Red Cross."
+        },
+        {
+          "text": "Step 1 — High: The Russian translation narrows a serious accident to «серьёзной аварии», which can exclude a serious fall from the immediate ambulance instruction. Source: NHS Broken or bruised ribs L70–75.",
+          "resolution": "Both languages now cover serious trauma including falls."
+        },
+        {
+          "text": "Step 1 — High: Both languages instruct the rescuer to lay a person with suspected shock flat before warning against movement for possible head, neck or back injury. State the movement restriction and airway priority before repositioning. Source: American Red Cross Chest Injury L137–139; RCUK L175–178.",
+          "resolution": "Steps 1 and 2 protect spinal injury before positioning and agree on essential movement exceptions per RCUK and Red Cross."
+        },
+        {
+          "text": "Steps 1–2 — High: Both languages omit dispatcher guidance and CPR continuation limits. Subsequent positioning and self-care instructions could interrupt CPR before professional takeover, recovery or rescuer exhaustion. Source: RCUK L69–71.",
+          "resolution": "Steps 1 and 2 include dispatcher direction and RCUK CPR endpoints."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a0da594a63029aa2",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | Severity: medium | Issue: Unsafe speech order. 'If shock is suspected, help the person lie flat' comes before 'If a head, neck or back injury is suspected, do not move them'. A user following the steps as they are read may reposition a person after a fall or serious accident before hearing the spinal restriction. The source puts the spinal restriction first and shock positioning second. State the head, neck or back restriction before any positioning instruction. | Source: American Red Cross Chest Injury, General Care, L138-L139; RCUK First Aid Guidelines 2025, Cervical spinal motion restriction, L174-L175",
+          "resolution": "Steps 1 and 2 protect spinal injury before positioning and agree on essential movement exceptions per RCUK and Red Cross."
+        },
+        {
+          "text": "Steps 1 and 2 (EN and RU) | Severity: low | Issue: The exceptions to not moving a person with possible spinal injury are inconsistent, and each list is incomplete. Step 1 allows movement only for danger, CPR or bleeding control and omits opening the airway, which has priority over immobilisation. Step 2 allows danger, airway or CPR and omits bleeding control. Use the same full list in both steps: danger, airway, CPR and bleeding control. | Source: RCUK First Aid Guidelines 2025, Cervical spinal motion restriction, L177-L178; American Red Cross Chest Injury, L138 and L155",
+          "resolution": "Steps 1 and 2 protect spinal injury before positioning and agree on essential movement exceptions per RCUK and Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6478731e646e085f",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages use serious trauma as an emergency trigger instead of explicitly including a serious accident regardless of apparent injury severity. A person with initially mild symptoms after a major accident could incorrectly proceed to self-care. Source: NHS Broken or bruised ribs, lines 70–80.",
+          "resolution": "The emergency mechanism explicitly includes serious accidents per NHS."
+        },
+        {
+          "text": "Step 1 — High: Neither language explicitly directs an emergency call for an unresponsive person who is breathing normally. The CPR condition excludes this person, and the remaining triggers require the rescuer to recognize another emergency sign. Source: RCUK First Aid Guidelines, lines 33, 41 and 53–56, and American Red Cross Chest Injury, lines 119–127 and 157.",
+          "resolution": "Reduced or absent response now triggers an ambulance. Step 2 protects normal breathing after trauma per RCUK."
+        },
+        {
+          "text": "Step 1 — Moderate: Russian 'сердцебиении' does not specify a fast heartbeat, and 'сильной боли или синяках' makes any bruising an ambulance trigger. Specify rapid heartbeat and severe bruising. Source: American Red Cross Chest Injury, lines 112–114, and NHS Broken or bruised ribs, line 24.",
+          "resolution": "Russian now specifies a fast heartbeat and severe bruising per Red Cross."
+        },
+        {
+          "text": "Step 2 — High: In both languages, instructions for minor-injury breathing exercises interrupt the CPR instructions before the dispatcher and CPR continuation guidance. Keep the CPR sequence together before switching to self-care so rescuers do not interrupt compressions or mistake the final CPR instruction for part of minor-injury care. Source: RCUK First Aid Guidelines, lines 69–71, and NHS Broken or bruised ribs, lines 42–47.",
+          "resolution": "Step 2 completes the dispatcher and CPR sequence before clearly addressing the person with a minor closed injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6478731e646e085f",
+      "findings": [
+        {
+          "text": "Step 2 | high | The CPR sequence is interrupted by self-care advice in both languages. After 'start CPR' the text moves to spinal stillness, normal breathing, coughing with a pillow and slow deep breaths, and only then says 'Follow the dispatcher. Continue CPR until...'. Read aloud in order, this can distract or stop a rescuer during cardiac arrest, and the final CPR sentences appear to belong to the minor injury advice. Put all CPR instructions together, directly after 'start CPR', and separate the minor injury advice. | Source: RCUK Cardiac arrest L69-71; NHS Broken or bruised ribs L42-47.",
+          "resolution": "Step 2 completes the dispatcher and CPR sequence before clearly addressing the person with a minor closed injury."
+        },
+        {
+          "text": "Steps 1-2 | medium | A person who is unresponsive or less responsive but still breathing normally has no explicit instruction to call an ambulance and no care instruction. The card links unresponsiveness to a call only when breathing is also abnormal, and the list of ambulance triggers omits reduced response or confusion. 'Suspected shock' does not tell a layperson that these are signs. Add reduced response as a trigger, with airway care and minimal movement. | Source: Red Cross Shock L110 and L114; RCUK Recovery position L82-83 and Cervical spinal motion restriction L175-178.",
+          "resolution": "Reduced or absent response now triggers an ambulance. Step 2 protects normal breathing after trauma per RCUK."
+        },
+        {
+          "text": "Step 2 | medium | The person addressed changes without notice. 'Watch breathing and response' and 'start CPR' address the rescuer, but 'Keep still if spinal injury is possible' is meant for the injured person. The Russian 'не двигайтесь, кроме случаев... провести СЛР или остановить кровь' literally tells the reader performing CPR not to move, and it does not say to keep the injured person still. Say that the injured person should stay still and should not be moved except for the listed reasons. | Source: Red Cross Chest Injury L138 and L155; RCUK Cervical spinal motion restriction L175.",
+          "resolution": "Step 2 completes the dispatcher and CPR sequence before clearly addressing the person with a minor closed injury."
+        },
+        {
+          "text": "Step 1 | low | Russian translation: 'a racing heart' is given as 'сердцебиении', which literally means 'heartbeat' and does not clearly state a fast rate, so an ambulance trigger is unclear to laypeople. Use 'учащённом сердцебиении' or 'очень частом пульсе'. | Source: Red Cross Chest Injury L112 (fast heart rate).",
+          "resolution": "Russian now specifies a fast heartbeat and severe bruising per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6c9b75678df7a238",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate — Both languages give an ambulance instruction before checking scene safety. The initial safety check must precede approaching or assessing the casualty. Source: RCUK First Aid Guidelines L53–56, American Red Cross Chest Injury L100–110.",
+          "resolution": "Step 1 now opens with the RCUK safety check."
+        },
+        {
+          "text": "Step 1 — High — Both languages instruct people with shock to lie flat without limiting this instruction to alert casualties or addressing an endangered airway in a casualty with reduced responsiveness. The subsequent airway instruction does not clarify when positioning must change to protect breathing. Source: American Red Cross Chest Injury L138–139, L155–157, RCUK First Aid Guidelines L82–83, L177–178.",
+          "resolution": "Flat positioning is now limited to alert people with the spinal and airway precautions per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6c9b75678df7a238",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a913e18e9688d359",
+      "findings": [
+        {
+          "text": "Step 1, high, RU: The shock-positioning instruction excludes suspected spinal injury but omits suspected head injury, potentially overriding the preceding movement restriction. American Red Cross Chest Injury L138–139 and L155 requires leaving people with suspected head, neck or back injury in the position found unless essential movement is necessary.",
+          "resolution": "Both languages explicitly protect possible head, neck and back injury before shock positioning per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a913e18e9688d359",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f8c11cecfda070b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f8c11cecfda070b",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU) | severity: low | issue: For an unresponsive person who is breathing normally, the card says 'keep the airway open' and allows movement for the airway, but no step says how a layperson should do this. Add that if the airway cannot be kept open or the person vomits, they should be turned onto the side with head, neck and body aligned. Keep the default of not moving a person with possible spinal injury. Rated low because the card mainly covers pain after a chest impact and already directs the reader to an ambulance and the dispatcher. | source: Red Cross Chest Injury L157 (recovery position if unresponsive and breathing); RCUK L83 (default of not using the recovery position after trauma); RCUK L177 (airway has priority)",
+          "resolution": "The text describes a turn only for airway protection and keeps the spine aligned per RCUK and Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "75beca7913db6908",
+      "findings": [
+        {
+          "text": "Steps 1–2 (moderate) — Both languages explicitly address suspected shock but omit maintaining body temperature and withholding food and drink while awaiting help. Red Cross Chest Injury L143–145 and Shock L134–135.",
+          "resolution": "Shock care now includes temperature protection and no oral intake per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "75beca7913db6908",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1b0de4f85b61ff5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1b0de4f85b61ff5",
+      "findings": []
     }
   ],
-  "content": "9bfcf3b3848fb0a4",
+  "content": "f1b0de4f85b61ff5",
   "decision": null
 }

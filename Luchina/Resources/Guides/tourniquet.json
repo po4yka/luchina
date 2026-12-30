@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "tourniquet",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bleed": {
       "title": "Bleeding (Life-Threatening External)",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -23,7 +23,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -32,8 +32,17 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -65,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Press firmly, around any stuck object. If pressure fails to control life-threatening limb bleeding, apply a tourniquet promptly. Without one keep pressing. Never loosen it.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Сильно прижмите рану, при наличии предмета давите вокруг него. Если давление не останавливает опасное для жизни кровотечение из конечности, срочно наложите жгут. Без жгута продолжайте давить. Не ослабляйте жгут."
+        "en": "Ensure safety. Call an ambulance. Check response and breathing. If unresponsive and not breathing normally start CPR and follow the dispatcher. For life-threatening limb bleeding such as continuous or spurting blood press firmly around any fracture or object or directly on a simple wound. Use a dressing or clean cloth if at hand, otherwise your hand. Never remove objects. If pressure fails use a tourniquet immediately if trained or dispatcher-directed. Without one keep pressing. If pressure alone works check colour, warmth and feeling toward the hand or foot beyond the injury before and after securing the dressing. Watch for new bleeding.",
+        "ru": "Убедитесь в безопасности. Вызовите скорую. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР и слушайте диспетчера. При опасном для жизни кровотечении из конечности, например непрерывном или струёй, сразу сильно прижмите рану, обходя перелом или предмет. Используйте перевязочный материал или чистую ткань, если есть под рукой, иначе прижимайте рукой. Предметы не извлекайте. Если давление не помогает, сразу наложите жгут, если обучены или по указанию диспетчера. Если жгута нет, продолжайте давить. Если хватило давления, проверьте цвет, тепло и чувствительность за раной в сторону кисти или стопы до и после закрепления повязки. Следите за повторным кровотечением."
       },
       "support": [
         {
@@ -88,13 +97,25 @@
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "Training and embedded objects"
+        },
+        {
+          "source": "bleed",
+          "passage": "Signs of life-threatening bleeding"
         }
       ]
     },
     {
       "text": {
-        "en": "Place the tourniquet around the limb {above-min}–{above-max} cm above the injury, above any stuck object and off joints. Tighten until bleeding stops. Note the application time. Never loosen it. Keep pressing until bleeding stops, around any stuck object.",
-        "ru": "Наложите жгут вокруг конечности на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время наложения. Не ослабляйте. Прижимайте до остановки крови, при застрявшем предмете — вокруг него."
+        "en": "Maintain pressure until bleeding stops, around any stuck object. While pressing, place the tourniquet around the limb {above-min}–{above-max} cm above the injury, above any stuck object and off joints. Tighten until bleeding stops. Note the time. Never loosen it.",
+        "ru": "Пока кровь не остановится, продолжайте давить, при застрявшем предмете — вокруг него. Продолжая давление, наложите жгут на конечность на {above-min}–{above-max} см выше раны, выше застрявшего предмета, не на сустав. Затяните до остановки крови. Запишите время. Не ослабляйте жгут."
       },
       "support": [
         {
@@ -116,6 +137,10 @@
         {
           "source": "bleed",
           "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Maintain pressure until bleeding stops or the tourniquet works, lines 158–161"
         }
       ]
     },
@@ -133,8 +158,8 @@
     },
     {
       "text": {
-        "en": "Do not loosen or remove a tourniquet. Only a healthcare professional may release it. Without a tourniquet keep pressing, around any stuck object.",
-        "ru": "Не ослабляйте и не снимайте жгут. Это может сделать только медработник. Без жгута продолжайте давить, при застрявшем предмете — вокруг него."
+        "en": "Never loosen or remove a tourniquet. Only a healthcare professional may release it. If no tourniquet is available maintain pressure around any fracture or embedded object. Only if trained in wound packing and no tourniquet is available, pack a life-threatening limb wound as trained.",
+        "ru": "Не ослабляйте и не снимайте жгут. Это может сделать только медик. Если жгута нет, давите вокруг возможного перелома или застрявшего предмета. Только при отсутствии жгута и наличии навыка тампонады тампонируйте угрожающую жизни рану конечности согласно обучению."
       },
       "support": [
         {
@@ -148,18 +173,46 @@
         {
           "source": "bleed",
           "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Wound packing if trained"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
-        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+        "en": "Monitor response and breathing. If unresponsive and not breathing normally call and start CPR. Follow the dispatcher until professional takeover or advice to stop, normal breathing or response returns or you are exhausted. With trauma avoid moving a possible fracture. If breathing normally but the airway is threatened, turn onto the side only as necessary, keeping the spine aligned. If alert lie flat if safe and comfortable. Do not raise legs after trauma. If bleeding returns through a dressing remove the outer bandage and press on the first pad directly over a simple wound or around fractures or objects. Never loosen the tourniquet. Protect from heat and cold. No food or drink.",
+        "ru": "Следите за реакцией и дыханием. Если нет реакции и нормального дыхания, вызовите помощь и начните СЛР. Слушайте диспетчера. Продолжайте до передачи помощи медикам, команды остановиться, восстановления нормального дыхания или реакции либо полного истощения сил. Не перемещайте возможный перелом. При нормальном дыхании и угрозе закрытия дыхательных путей поверните на бок только по необходимости, удерживая позвоночник ровно. В ясном сознании можно лечь ровно, если безопасно и удобно. После травмы не поднимайте ноги. Если кровь снова идёт через повязку, снимите наружный бинт и давите на первую салфетку прямо над простой раной либо вокруг перелома или предмета. Жгут не ослабляйте. Берегите от жары и холода. Не давайте есть или пить."
       },
       "support": [
         {
           "source": "shock",
           "passage": "Giving First Aid Care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest, lines 69–71"
+        },
+        {
+          "source": "bleed",
+          "passage": "Rebleeding"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "shock",
+          "passage": "Care for shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     }

@@ -17,7 +17,9 @@ private extension SceneDrawing {
         let q = simd_quatf(from: alpineUp, to: simd_normalize(b - a))
         turned((a + b) / 2, [width, simd_distance(a, b), width], profile, tint, rotation: q)
     }
+}
 
+extension SceneDrawing {
     /// Footfalls are in terrain coordinates. One boot is planted while the other advances.
     /// The two ends of the path lie on one plane, which also supplies the angle of each sole.
     mutating func hiker(_ a: V3, to b: V3? = nil, progress: Float = 0, size s: Float = 0.8,
@@ -90,7 +92,9 @@ private extension SceneDrawing {
             ball(wrist, V3(0.066, 0.087, 0.069) * s, .skin, rotation: look)
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func alpineBase(_ tint: SceneTint, y: Float = 0) {
         box([0, y - 0.118, 0], [4.56, 0.236, 3.16], tint, radius: 0.091)
         contact([0, y - 0.236, 0], width: 5.22, depth: 3.87)
@@ -228,8 +232,10 @@ extension SceneDrawing {
         contact([-0.777, 0, -1.31 + 2.556 * p], width: 0.391, depth: 0.465)
         group(visible: !alternate) { d in
             d.hiker([0.831, 0, -1.31], to: [0.831, 0, 1.246], progress: p, coat: .blue, helmet: true)
-            d.hiker([-1.834, 0, -0.76], size: 1.054, facing: 0.24, phone: phase(t, 0, 0.26), helmet: true)
-            d.signalArcs([-1.673, 0.948, -0.626], strength: phase(t, 0.18, 0.42))
+            // Separate inset. The distance in the guide cannot be read from this cutaway.
+            d.box([-3.427, -0.118, -0.76], [1.234, 0.236, 1.349], .porcelain, radius: 0.091)
+            d.hiker([-3.427, 0, -0.76], size: 1.054, facing: 0.24, phone: phase(t, 0, 0.26), helmet: true)
+            d.signalArcs([-3.266, 0.948, -0.626], strength: phase(t, 0.18, 0.42))
         }
         for i in 0 ..< 10 {
             let z = -1.283 + Float(i) * 0.256

@@ -63,16 +63,16 @@ import Testing
     @Test func theBankCallerNeverSuggestsStandingOnAnUnknownBottom() throws {
         for other in [false, true] {
             for i in 0 ... 24 {
-                let t = Float(i) / 24
-                for scene in [VisualScene.bankVoice] {
-                    let parts = pose(scene, t, alternate: other)
-                    #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
-                    let shoes = parts.filter { $0.shape == .turned(.outsole) }
-                    try #require(shoes.count == 4)
-                    let edge: Float = -0.7
-                    #expect(shoes.prefix(2).allSatisfy { $0.center.x + $0.size.y / 2 < edge })
-                    #expect(shoes.suffix(2).allSatisfy { $0.center.y < 0.22 })
-                }
+                let parts = pose(.bankVoice, Float(i) / 24, alternate: other)
+                #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+                let shoes = parts.filter { $0.shape == .turned(.outsole) }
+                try #require(shoes.count == 4)
+                #expect(shoes.prefix(2).allSatisfy { $0.center.x + $0.size.y / 2 < -0.7 })
+                #expect(shoes.suffix(2).allSatisfy { $0.center.y < 0.22 })
+                let hip = try #require(parts.last { $0.tint == .graphite && $0.size.x == 0.515 })
+                #expect(hip.center.x > 0.5)
+                let helper = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
+                #expect(helper.center.x < -0.7)
             }
         }
         let clear = try jacket(pose(.iceVoice, 1))
@@ -93,7 +93,7 @@ import Testing
     }
 
     @Test func theRiverCarriesTheFeetFirstAboveTheBed() throws {
-        for scene in [VisualScene.streamFloat, .riverDrift] {
+        for scene in [VisualScene.feetDownstream, .riverDrift] {
             var previous: Float = -2
             for i in 0 ... 24 {
                 let parts = pose(scene, Float(i) / 24)

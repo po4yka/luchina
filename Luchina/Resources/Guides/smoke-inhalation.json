@@ -1,0 +1,513 @@
+{
+  "format": 2,
+  "id": "smoke-inhalation",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "lungs.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "smoke": {
+      "title": "Inhaled substance or foreign object",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/inhaled-substance-or-object",
+      "region": "AU",
+      "published": "2026-03-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eci": {
+      "title": "Smoke inhalation",
+      "publisher": "NSW Health, Emergency Care Institute",
+      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/smoke-inhalation",
+      "region": "AU",
+      "published": "2026-12-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "sja": {
+      "title": "How to do CPR",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/cpr/",
+      "region": "GB",
+      "published": "2026-09-18",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "Give five initial rescue breaths."
+    },
+    "early": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "eci",
+      "quote": "up to 24—36 hours"
+    },
+    "late": {
+      "amount": 36,
+      "unit": "hour",
+      "source": "eci",
+      "quote": "up to 24—36 hours"
+    },
+    "standard": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
+    },
+    "trained": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "15:2"
+    },
+    "pair": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
+    }
+  },
+  "title": {
+    "en": "Breathed in smoke from a fire",
+    "ru": "Надышался дымом при пожаре"
+  },
+  "scope": {
+    "en": "After breathing in fire smoke, even without burns.",
+    "ru": "Если вдохнули дым при пожаре, даже без ожогов."
+  },
+  "terms": {
+    "en": "smoke inhalation breathed smoke inhaled fumes fire coughing hoarse voice soot shortness of breath breathing after fire",
+    "ru": "надышался надышалась надышались наглотался наглоталась наглотались дыма дымом вдохнул вдохнула гарью продуктами горения отравление пожар кашель кашляет осип трудно дышать ребёнок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to fresh air safely. Never enter smoke to help. Trapped? Shut the door and call now.\nEscaping? Crawl under smoke. Check doors and handles with the back of your hand. If either is warm or smoke comes through, try another exit. Use stairs, never lifts. Close doors behind you. Stay out.\nSafe to help? Check for a response. None? Call an ambulance now. Check breathing as you call. Gasping or slow, laboured breaths are abnormal. Breathing abnormal, absent or uncertain? Start CPR immediately. Also call for breathing trouble, hoarseness, prolonged coughing, confusion, drowsiness or reduced response.\nReport the fire, missing people and their last known locations.",
+        "ru": "Безопасным путём выйдите на свежий воздух. Не идите за людьми в дым. Выход отрезан? Закройте дверь и сразу звоните.\nВыходите? В дыму ползите низко. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна тёплая или идёт дым, ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери. Не возвращайтесь.\nПомогать безопасно? Проверьте реакцию. Её нет? Сразу вызывайте скорую и проверяйте дыхание. Судорожные вздохи и редкое натужное дыхание ненормальны. Дыхание ненормальное, отсутствует или под сомнением? Сразу начните реанимацию. Сразу вызывайте скорую и при одышке, осиплости, затяжном кашле, спутанности сознания, сонливости или слабой реакции.\nСообщите о пожаре, кого не хватает и где этих людей видели в последний раз."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke"
+        },
+        {
+          "source": "eci",
+          "passage": "Symptoms"
+        },
+        {
+          "source": "high",
+          "passage": "If there is a fire, close doors behind you as you escape"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "In safety, no response",
+            "ru": "В безопасности, человек не реагирует"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "In safety, for myself or someone who responds",
+            "ru": "В безопасности, помощь нужна мне или тому, кто реагирует"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response? Call an ambulance on speaker. Report smoke inhalation. Check breathing as you call.\nTilt the head back and lift the chin. For an infant, tilt slightly to neutral. Lift the chin bone with two fingers, avoiding soft tissue. For children, look, listen and feel for breathing for up to {check} seconds. Chest movement but no airflow? Reopen the airway. Gasps, panting or slow, laboured breaths are abnormal.\nNormal breathing? Keep the airway open. If no trauma is suspected, turn them onto their side, especially if vomiting. With suspected trauma, minimise neck movement. Keeping the airway open comes first. Watch breathing continuously. Unsure of breathing on their side? Turn them onto their back, reopen the airway and recheck now.\nNo response and breathing absent, abnormal or uncertain? Turn onto the back and start CPR immediately. For a child or infant, give {breaths} initial breaths if able. Follow the dispatcher’s CPR instructions.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Let the chest recoil fully.\nUnable to give breaths? Press continuously. For an adult, press continuously unless trained to give rescue breaths. Otherwise alternate {standard} compressions and {pair} breaths. For children and infants use {trained} compressions if trained in child CPR.\nPinch the nose and seal your mouth over theirs. For infants cover mouth and nose instead. Blow until the chest just rises. If it does not rise, readjust the head and chin. After each set of compressions, try only {pair} breaths. Resume compressions even if the chest did not rise.\nSwitch on an available defibrillator now. Attach pads as shown and follow prompts. Never delay the call or CPR to fetch it.\nContinue CPR until clear signs of life such as normal breathing or purposeful movement, professionals take over or tell you to stop, or you are exhausted.",
+        "ru": "Нет реакции? Вызовите скорую по громкой связи. Сообщите о вдыхании дыма. Проверяйте дыхание, пока звоните.\nЗапрокиньте голову и поднимите подбородок. Младенцу отклоните голову чуть назад до линии шеи. Поднимите подбородок двумя пальцами за кость, не давите на мягкие ткани. У детей до {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Грудь движется без потока воздуха? Снова откройте дыхательные пути. Судорожные вздохи, частое поверхностное или редкое натужное дыхание ненормальны.\nДышит нормально? Держите дыхательные пути открытыми. Если не подозреваете травму, поверните на бок, особенно при рвоте. При подозрении на травму как можно меньше двигайте шею. Главное — оставить дыхательные пути открытыми. Следите за дыханием непрерывно. Сомневаетесь? Поверните с бока на спину, откройте дыхательные пути и снова проверьте дыхание.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Поверните на спину и сразу начните реанимацию. Ребёнку или младенцу сначала сделайте {breaths} вдохов, если можете. Следуйте указаниям диспетчера по реанимации.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди полностью расправиться.\nНе можете делать вдохи? Нажимайте непрерывно. Если вы не обучены искусственному дыханию, взрослому тоже делайте только нажатия. Иначе чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий.\nЗажмите нос и охватите губами рот. Младенцу охватите рот и нос вместе. Вдувайте до лёгкого подъёма груди. Она не поднимается? Поправьте положение головы и подбородка. После серии нажатий сделайте {pair} попытки вдоха и сразу возобновите нажатия, даже если вдохи не удались.\nЕсть дефибриллятор? Сразу включите его. Приклейте электроды по рисунку и следуйте подсказкам. Не откладывайте вызов и реанимацию ради поиска прибора.\nПродолжайте до явных признаков жизни (нормального дыхания, осознанных движений), смены медиками, их команды остановиться или полного истощения сил."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        },
+        {
+          "source": "sja",
+          "passage": "What to do, step 4, rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Using an Automated External Defibrillator"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths without equipment and Chest compressions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
+        }
+      ],
+      "end": true,
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call an ambulance now for trouble breathing, hoarseness, prolonged coughing, confusion, drowsiness or reduced or no response. Report smoke inhalation.\nGet urgent care for any other symptoms. Even if well, seek medical attention. Serious lung irritation can start early or take up to {early}–{late} hours to appear.\nNo response? Call on speaker. Tilt the head back, lift the chin and check breathing. Keep an infant’s head neutral. For children, watch the chest and listen and feel for airflow for up to {check} seconds. Chest movement without airflow? Reopen the airway now. Gasps, panting or slow, laboured breaths are abnormal.\nReduced or no response but normal breathing? Keep the airway open. If no trauma is suspected, turn them onto their side, especially if vomiting. With suspected trauma, minimise neck movement. Keeping the airway open comes first. Watch breathing continuously. Unsure of breathing on their side? Turn them onto their back, reopen the airway and recheck now.\nUnresponsive and breathing absent, abnormal or uncertain? Turn onto the back. Start CPR now. For children and infants, first give {breaths} breaths if able. Follow the dispatcher’s CPR instructions.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Release fully.\nUnable to give breaths? Press continuously. For an adult, press continuously unless trained to give rescue breaths. Otherwise alternate {standard} compressions and {pair} breaths. For children and infants use {trained} compressions if trained in child CPR.\nFor breaths, pinch the nose and seal over the mouth. For infants cover mouth and nose instead. Blow until the chest just rises. No rise? Adjust head and chin. Resume compressions promptly.\nSwitch on an available defibrillator now. Apply pads as shown. Follow prompts. Never delay CPR or the call to fetch it.\nContinue CPR until clear signs of life, professionals take over or tell you to stop, or you are exhausted.",
+        "ru": "Сразу вызовите скорую при одышке, осиплости, затяжном кашле, спутанности сознания, сонливости, слабой реакции или её отсутствии. Сообщите о вдыхании дыма.\nПри других симптомах срочно обратитесь к врачу. Даже при хорошем самочувствии обратитесь за медицинской помощью. Признаки серьёзного раздражения лёгких могут появиться вскоре после пожара или с задержкой до {early}–{late} часов.\nНет реакции? Вызовите скорую по громкой связи. Запрокиньте голову, поднимите подбородок и проверьте дыхание. У младенца держите голову на линии шеи. У детей до {check} секунд смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но воздух не проходит? Сразу снова откройте дыхательные пути. Судорожные вздохи, частое поверхностное или редкое натужное дыхание ненормальны.\nРеакция слабая или её нет, дыхание нормальное? Держите дыхательные пути открытыми. Если не подозреваете травму, поверните на бок, особенно при рвоте. При подозрении на травму как можно меньше двигайте шею. Главное — оставить дыхательные пути открытыми. Постоянно следите за дыханием. Сомневаетесь? Поверните с бока на спину, откройте дыхательные пути и снова проверьте дыхание.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Поверните на спину. Сразу начните реанимацию. Ребёнку или младенцу сначала сделайте {breaths} вдохов, если можете. Следуйте указаниям диспетчера по реанимации.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди расправиться.\nНе можете делать вдохи? Нажимайте непрерывно. Если вы не обучены искусственному дыханию, взрослому тоже делайте только нажатия. Иначе чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий.\nДля вдохов зажмите нос и охватите губами рот. Младенцу охватите рот и нос вместе. Вдувайте до лёгкого подъёма груди. Она не поднимается? Поправьте положение головы и подбородка. Сразу вернитесь к нажатиям.\nЕсть дефибриллятор? Сразу включите его. Приклейте электроды по рисунку. Следуйте подсказкам. Не откладывайте вызов и реанимацию ради поиска прибора.\nПродолжайте до явных признаков жизни, смены медиками, их команды остановиться или полного истощения сил."
+      },
+      "support": [
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
+        },
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "eci",
+          "passage": "Symptoms"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "What to do, step 4, rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths without equipment and Chest compressions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway and assessment of breathing, chest movement without airflow"
+        }
+      ],
+      "end": true,
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position",
+        "burns",
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "Trapped? Gather away from the fire in a room with a window if possible. Shut the door. Call for rescue now on speaker. Report your location and smoke exposure. Request an ambulance immediately for breathing trouble, hoarseness, prolonged cough, confusion, drowsiness or reduced or no response. Check for a response when safe. Report changes immediately. Block door gaps and vents with cloth and signal from the window without delaying first aid. Ask a helper if possible. Open the window only if safe. Close it immediately if smoke enters. Do not jump from height.\nNo response? Help only if safe. Tilt the head back, lift the chin and check breathing. Keep an infant’s head neutral. For children, watch the chest and listen and feel for airflow for up to {check} seconds. Chest movement without airflow? Reopen the airway now. Gasps, panting or slow, laboured breaths are abnormal.\nReduced or no response but normal breathing? Keep the airway open. If no trauma is suspected, turn them onto their side, especially if vomiting. With suspected trauma, minimise neck movement. Keeping the airway open comes first. Watch breathing continuously. Unsure of breathing on their side? Turn them onto their back, reopen the airway and recheck now.\nUnresponsive and breathing absent, abnormal or uncertain? Turn onto the back. Start CPR now. For children and infants, first give {breaths} breaths if able. Follow the dispatcher’s CPR instructions.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Release fully.\nUnable to give breaths? Press continuously. For an adult, press continuously unless trained to give rescue breaths. Otherwise alternate {standard} compressions and {pair} breaths. For children and infants use {trained} compressions if trained in child CPR.\nFor breaths, pinch the nose and seal over the mouth. For infants cover mouth and nose instead. Blow until the chest just rises. No rise? Adjust head and chin. Resume compressions promptly.\nSwitch on an available defibrillator now. Apply pads as shown. Follow prompts. Never delay CPR or the call to fetch it.\nContinue CPR until clear signs of life, professionals take over or tell you to stop, or you are exhausted.\nAfter rescue, call an ambulance now for hoarseness, trouble breathing, prolonged coughing, confusion, drowsiness or reduced response. Get urgent care for other symptoms. Even if well, seek medical attention. Serious symptoms may take up to {early}–{late} hours to appear.",
+        "ru": "Выход отрезан? Соберитесь подальше от огня в комнате с окном, если возможно. Закройте дверь. Сразу вызовите спасателей по громкой связи. Скажите, где вы и кто вдохнул дым. При одышке, осиплости, затяжном кашле, спутанности сознания, сонливости, слабой реакции или её отсутствии сразу попросите скорую. Когда безопасно, проверьте реакцию. Сразу сообщайте об изменениях. Не задерживая помощь, закройте тканью щели и вентиляцию и подайте сигнал из окна. По возможности поручите это другому. Открывайте окно, только если безопасно. Если идёт дым, сразу закройте. Не прыгайте с высоты.\nНет реакции? Запрокиньте голову, поднимите подбородок и проверьте дыхание. У младенца держите голову на линии шеи. У детей до {check} секунд смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но воздух не проходит? Сразу снова откройте дыхательные пути. Судорожные вздохи, частое поверхностное или редкое натужное дыхание ненормальны.\nРеакция слабая или её нет, дыхание нормальное? Держите дыхательные пути открытыми. Если не подозреваете травму, поверните на бок, особенно при рвоте. При подозрении на травму как можно меньше двигайте шею. Главное — оставить дыхательные пути открытыми. Постоянно следите за дыханием. Сомневаетесь? Поверните с бока на спину, откройте дыхательные пути и снова проверьте дыхание.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Поверните на спину. Сразу начните реанимацию. Ребёнку или младенцу сначала сделайте {breaths} вдохов, если можете. Следуйте указаниям диспетчера по реанимации.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди расправиться.\nНе можете делать вдохи? Нажимайте непрерывно. Если вы не обучены искусственному дыханию, взрослому тоже делайте только нажатия. Иначе чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий.\nДля вдохов зажмите нос и охватите губами рот. Младенцу охватите рот и нос вместе. Вдувайте до лёгкого подъёма груди. Она не поднимается? Поправьте положение головы и подбородка. Сразу вернитесь к нажатиям.\nЕсть дефибриллятор? Сразу включите его. Приклейте электроды по рисунку. Следуйте подсказкам. Не откладывайте вызов и реанимацию ради поиска прибора.\nПродолжайте до явных признаков жизни, смены медиками, их команды остановиться или полного истощения сил.\nПосле спасения сразу вызывайте скорую при осиплости, одышке, затяжном кашле, спутанности сознания, сонливости или слабой реакции. При других симптомах срочно обратитесь к врачу. Даже при хорошем самочувствии обратитесь за медицинской помощью. Серьёзные симптомы могут появиться с задержкой до {early}–{late} часов."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "smoke",
+          "passage": "When to seek emergency care"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "smoke",
+          "passage": "What should I do if I inhale chemical or toxic fumes?"
+        },
+        {
+          "source": "sja",
+          "passage": "What to do, step 4, rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths without equipment and Chest compressions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway and assessment of breathing, chest movement without airflow"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire",
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    }
+  ]
+}

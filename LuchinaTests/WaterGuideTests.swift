@@ -41,6 +41,29 @@ import Testing
         }
     }
 
+    @Test(arguments: [AppLanguage.russian, .english])
+    func speechKeepsTheConditionsForIceExitAndResuscitation(_ language: AppLanguage) throws {
+        let ru = language == .russian
+        let ice = try #require(Self.all.destination("ice-self-rescue"))
+        let exit = Guide(ice, language).steps[1]
+        for text in [exit.text, exit.spoken] {
+            #expect(text.contains(ru ? "против течения или вбок" : "upstream or to the side"))
+        }
+        let routes = ["person-in-water": 6, "fell-through-ice": 6, "river-rescue": 3, "marine-injury": 1,
+                      "diving-injury": 2, "water-seizure": 3, "submerged-person": 3, "drowning-symptoms": 1]
+        for (id, number) in routes {
+            let source = try #require(Self.all.destination(id))
+            let step = Guide(source, language).steps[number - 1]
+            for text in [step.text, step.spoken] {
+                #expect(text.contains(ru ? "Учитывайте уже сделанные" : "counting earlier attempts"), "\(id)")
+                #expect(text.contains(ru ? "без нажатий" : "without compressions"), "\(id)")
+                if id == "submerged-person" || id == "drowning-symptoms" {
+                    #expect(text.contains(ru ? "Если человек реагирует" : "to a responsive person"), "\(id)")
+                }
+            }
+        }
+    }
+
     @Test func rejectBrokenStepGraphs() throws {
         let id = "ice-self-rescue"
         let data = try #require(GuideLibrary.bundledFiles[id])

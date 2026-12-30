@@ -49,7 +49,9 @@ func sign(_ keyFile: String, _ manifestFile: String, _ folder: URL, _ output: UR
     let key = try readKey(keyFile)
     let files = FileManager.default
     let paths = try files.subpathsOfDirectory(atPath: folder.path).sorted().filter { path in
-        guard !path.hasSuffix(".DS_Store") else { return false }
+        // macOS adds "._" files on a disk without extended attributes, such as exFAT.
+        let name = (path as NSString).lastPathComponent
+        guard name != ".DS_Store", !name.hasPrefix("._") else { return false }
         let type = try files.attributesOfItem(atPath: folder.appending(path: path).path)[.type] as? FileAttributeType
         guard type == .typeRegular || type == .typeDirectory else { throw Failure(text: "Not a regular file: \(path)") }
         return type == .typeRegular

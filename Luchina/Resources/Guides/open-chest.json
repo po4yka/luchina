@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "open-chest",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chest": {
       "title": "Chest Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -32,7 +32,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -41,7 +41,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -101,13 +101,25 @@
     },
     {
       "text": {
-        "en": "Report sucking sounds, worse breathing, uneven chest movement, blue or grey skin or coughing blood. If head, neck or back injury is possible, move only for safety, CPR or bleeding control.",
-        "ru": "Сообщите оператору о звуке всасывания воздуха, ухудшении дыхания, неравномерном движении груди, синюшности, серой коже или крови при кашле. При возможной травме головы, шеи или спины перемещайте только ради безопасности, СЛР или остановки крови."
+        "en": "Report any breathing difficulty, sucking sound, uneven chest movement, blue or grey skin or coughing blood. Keep the airway open. If unresponsive but breathing normally do not turn routinely after trauma. If needed to protect breathing turn onto the side keeping the spine aligned. For possible head, neck or back injury move only for safety, airway, CPR or bleeding control. Otherwise if alert with shock lie flat unless another position helps breathing or comfort.",
+        "ru": "Сообщите о любом затруднении дыхания, всасывающем звуке, неравномерном движении груди, синюшной или серой коже или крови при кашле. Следите за проходимостью дыхательных путей. Если нет реакции, но дыхание нормальное, после травмы не поворачивайте без необходимости. Для защиты дыхательных путей при необходимости поверните на бок, удерживая позвоночник ровно. При возможной травме головы, шеи или спины перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Иначе при шоке и ясном сознании помогите лечь ровно, если только в другой позе не удобнее или легче дышать."
       },
       "support": [
         {
           "source": "chest",
           "passage": "Emergency Steps and General Care"
+        },
+        {
+          "source": "chest",
+          "passage": "Breathing and positioning, lines 111–121 and 138–139"
+        },
+        {
+          "source": "shock",
+          "passage": "Position of comfort, line 132"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
@@ -125,13 +137,17 @@
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher. Continue CPR until professionals take over or direct stopping, normal breathing or response returns, or you are exhausted.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте диспетчера. Продолжайте СЛР до передачи помощи медикам, команды остановиться, восстановления нормального дыхания или реакции либо полного истощения сил."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     }

@@ -114,7 +114,7 @@ final class AnswerFinder {
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
-        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, String?) in
+        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
@@ -129,7 +129,7 @@ final class AnswerFinder {
                 .prefix(2).map(\.guide)
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
-            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
+            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
             let guides = Guide.catalog(app, library: library).filter {
@@ -162,9 +162,12 @@ final class AnswerFinder {
         guard number == self.number else { return }
         if let first = next.passages.first, case let .step(guide, _) = first.target {
             // If the user sees a different step, the nearest example must also confirm the guide.
-            next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3 == guide.id
+            next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3?.guide.id == guide.id
         }
-        if !next.isEnough, let best = found.3 {
+        // A passage about the same words can rank above a complete guide query.
+        // Keep explicit destinations first without changing emergency or evidence checks.
+        if let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
+            let best = match.guide.id
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
             if let step = Self.rank(question, steps).first ?? steps.first {
                 next.passages = Array(([step] + next.passages.filter { $0 != step }).prefix(Self.limit))
@@ -196,13 +199,17 @@ final class AnswerFinder {
     nonisolated static func steps(_ guides: [Guide], _ app: AppLocale) -> [AnswerPassage] {
         let languages = [app.language, app.guides.language].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         return guides.flatMap { guide in
-            let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
+            let names = SearchTerms.join(guide.id, languages, \.names)
+            // A hotel room or a parked car alone must not supply an answer about fire.
+            let fire = GuideTopics.fireIDs.contains(guide.id)
+            let terms = fire ? names
+                : guide.keywords + " " + names + " " + SearchTerms.join(guide.id, languages, \.terms)
             // Never present a treatment quantity without the source exclusions or the applicable warning.
             // Match all the steps, but never skip a decision that makes a later instruction safe.
             let includeScope = guide.readScopeAtEachStep
             let startAtBeginning = includeScope || guide.hasChoices
-            let entries = startAtBeginning ? guide.steps.prefix(1) : guide.steps[...]
-            let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
+            let entries = startAtBeginning || guide.steps.contains(where: \.end) ? guide.steps.prefix(1) : guide.steps[...]
+            let searchTerms = startAtBeginning && !fire ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
             return entries.enumerated().map { index, step in
                 let text = includeScope ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text
                 return AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: searchTerms, text: text,

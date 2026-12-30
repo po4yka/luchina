@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 203 movement storyboards in 86 guides. The original 145 models and the additional groups below describe the design history. On 30 December 2026, all 201 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 200 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 202 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -9,18 +9,18 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 203 mo
 | [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 | 0 |
 | Total | 145 | 12 | 18 | 31 | 55 | 29 |
 
-### Additional storyboards
+### Current coverage
 
 | Family | New steps | All steps | Linked models | Available in the gallery |
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 | 43 |
-| Body position and movement | 27 | 89 | 88 | 88 |
+| Body position and movement | 24 | 86 | 89 | 89 |
 | People together | 25 | 71 | 70 | 70 |
-| Total | 58 | 203 | 201 | 201 |
+| Total | 55 | 200 | 202 | 202 |
 
-Two storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The roll in `home-fire/8` still needs a separate check. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water.
+One storyboard has no model link. The step on consent in `after-sexual-assault/9` keeps the text first. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
-The [water and ice studies](../README.md#water-and-ice-safety) add four body positions and two interactions. The new comparison for `fell-through-ice/2` also restores the call from the bank. The rescuer stays on dry land in both conditions. The four self-rescue movements now have their own source in `ice-self-rescue`.
+The [water and ice studies](../README.md#water-and-ice-safety) add three body positions and two interactions. The new comparison for `fell-through-ice/2` also restores the call from the bank. The rescuer stays on dry land in both conditions. The four self-rescue movements now have their own source in `ice-self-rescue`.
 
 The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 
@@ -40,6 +40,7 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 - **check** says what to inspect and which result the model must leave open.
 - **content** identifies the source. Review the whole sequence when it changes.
 - **scene** identifies the model for that step. A null value means that the step has no model.
+- **details** optionally lists additional views of a movement. Each view must match the same guide and step as the primary study.
 
 ## Inspect a model
 
@@ -91,7 +92,7 @@ The three stages of the adult turn form one sequence for an adult with no respon
 
 Comparison on 2026-12-27 for the UK only. These checks do not give medical approval for any region.
 
-On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury.
+On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury. The release gallery includes these studies with the medical review notice.
 
 - Compare the adult models with the Resuscitation Council UK (RCUK) guidance for [adult life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) and [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). See also the St John Ambulance examples for [an adult](https://www.sja.org.uk/first-aid-advice/recovery-position/) and [a baby](https://www.sja.org.uk/first-aid-advice/baby-recovery-position/). Check limb supports and loose items against NHS guidance for [a leg](https://www.nhs.uk/conditions/broken-leg/) and [an arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/).
 - The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details differ between official sources, and the cards keep RCUK. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers.
@@ -147,7 +148,7 @@ The card has a change of helpers every one to two minutes in step 5, but the sce
 
 ### Working together
 
-Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the 46 entries in [pair.json](pair.json). Select **Working together** in the review gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
+Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the original 46 entries in [pair.json](pair.json). Select **Working together** in the gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
 
 | Guide and step | Support and movement to inspect | Scope or comparison |
 | --- | --- | --- |
@@ -180,7 +181,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
 | contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
 | evacuation-plan/8 | Follow the helpers to the child, the older person and the person with a walking aid. | The model shows assigned positions. No lifting. |
-| cook-without-power/6 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
+| cook-without-power/5 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
 | pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
 
 The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
@@ -189,7 +190,7 @@ For the UK, compare the trunk position with [NHS guidance on asthma](https://www
 
 ### Body movements
 
-Select **Body movements** for the 55 studies below. The other seven entries in [body.json](body.json) are in **Movement studies** and **First aid studies**. The sections and the titles below follow the English gallery. A model can show only part of a step. Check its conditions and limits against the complete guide and its `support` entries.
+Select **Body movements** for the 55 studies below. The other seven original studies in [body.json](body.json) are in **Movement studies** and **First aid studies**. The sections and the titles below follow the English gallery. A model can show only part of a step. Check its conditions and limits against the complete guide and its `support` entries.
 
 Inspect the support before, during and after each change. Look from the side to check clearance. Look from above to check which hand or foot carries the body. An outline or a moving mark can show a location while the person stays still. The model cannot measure force, balance, temperature, breathing rate or pain. It cannot diagnose an illness or decide whether a person can stand.
 
@@ -203,10 +204,10 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 | earthquake/3 | Moving with the table | Check the hand against the table leg as the trunk shifts over the knees. |
 | after-earthquake/4 | A second tremor | Follow the grip through both shifts. The other arm covers the neck. |
 | earthquake-prepare/3 | Rehearsal in pairs | Compare the timing of two adults. Each holds a separate table leg. |
-| home-fire/3 | Below the smoke | The revised step combines movement and the door check. Open each model separately. |
+| home-fire/3 | Below the smoke | Compare head height with the smoke boundary. The model cannot identify safe air. |
 | clothes-on-fire/1 | The last step | Follow the last foot to the ground and check the bend at the knee. |
-| clothes-on-fire/2 | Hands over the face | Follow the load from the feet to the pelvis and then to the back. The hands cover the face. |
-| clothes-on-fire/2 | Rolling from side to side | Track contact from the back to each side. The mark stays on the clothing. There is no count. |
+| clothes-on-fire/1 | Hands over the face | Follow the load from the feet to the pelvis and then to the back. The hands cover the face. |
+| clothes-on-fire/1 | Rolling from side to side | Track contact from the back to each side. The flame goes out. The example gives no fixed count. |
 | trapped-under-rubble/1 | A cloth in a small space | Check the cloth against the palm, mouth and nose under the slab. This view omits eye protection. |
 | trapped-under-rubble/3 | Within sight | Follow the marks over the visible arm and trunk. The model gives no result for hidden limbs. |
 | trapped-under-rubble/8 | Space above the head | Check elbow clearance under the slab. Both hands stay over the head during the last tremor. |
@@ -263,7 +264,7 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 | poisoning/6 | First water contact | The stream reaches the eye before the guide symbol appears. The symbol has no effect on the water. |
 | eye-injury/1 | The open eye | Follow the stream between the lids. No pressure, duration or result is shown. |
 | eye-injury/5 | No rubbing | For dust only. Check that the hand stays clear of the eye. The example excludes chemicals. |
-| clothes-on-fire/5 | Water on the forearm | After the fire is out, check where water first reaches the forearm. The mark stays visible. |
+| clothes-on-fire/3 | Water on the forearm | After the fire is out, check where water first reaches the forearm. The mark stays visible. |
 | burns/2 | The loose cuff | Compare the loose cuff with the fixed patch. The forearm stays in the stream. No interval is shown. |
 | heatstroke/1 | Dry and damp skin | Compare the same area on both foreheads. Droplets appear in only one example. |
 | hot-weather/4 | A damp sleeve | Check the gap at the sleeve end. The water follows the cloth as the forearm turns. |
@@ -291,7 +292,7 @@ Checks on 27 December 2026 apply to the regions below. They do not give medical 
 
 ### Hands and objects
 
-Select **Hands and objects** for these 29 studies. The other eight [hand steps](hand.json) are in **Movement studies** and **First aid studies**. Pause before contact and move the timeline past the first change in the object. Use the side view to check a gap and the top view to check the two sides of a grip. For the 16 rows with a switch, change the condition at the same position. With Reduce Motion, use the three still positions.
+Select **Hands and objects** for these 29 studies. The other eight original [hand steps](hand.json) are in **Movement studies** and **First aid studies**. Pause before contact and move the timeline past the first change in the object. Use the side view to check a gap and the top view to check the two sides of a grip. For the 16 rows with a switch, change the condition at the same position. With Reduce Motion, use the three still positions.
 
 The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) uses three segments for each finger. The thumb has a metacarpal and two phalanges. Each nail follows its last segment. A pinch uses two opposite surfaces. A handle sets the radius around which the fingers close. A change in the thickness of the cloth, the position of a cover or the angle of a handle shows how the load moves. The examples use fixed dimensions and prescribed motion. They do not calculate force, injury, temperature or time.
 
@@ -300,10 +301,10 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | Guide and step | Study | Switch | Contact or change to inspect |
 | --- | --- | --- | --- |
 | assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
-| home-fire/3 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
+| home-fire/2 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
 | toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
-| cook-without-power/2 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
 | infant-feeding/16 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 

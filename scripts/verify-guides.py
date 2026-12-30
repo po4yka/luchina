@@ -64,7 +64,7 @@ def check_text(guide, text, used):
     require(isinstance(text, dict) and set(text) == LANGUAGES, f"{name} has a missing or unknown language")
     names = {}
     for language, value in text.items():
-        require(value.strip(), f"{name}/{language} has an empty text")
+        require(isinstance(value, str) and value.strip(), f"{name}/{language} has an empty text")
         names[language] = set(re.findall(r"\{([a-z-]+)\}", value))
         require(names[language] <= set(guide["values"]), f"{name}/{language} uses an unknown value")
         rest = re.sub(r"\{[a-z-]+\}", "", value)
@@ -145,9 +145,17 @@ def check_references(guides, withdrawn=frozenset(), *, codes=None):
                 require(not anchor or any(s.get("anchor") == anchor for s in guides[target]["steps"]),
                         f"{name}: missing step {link}")
                 targets.add(target)
+            for entry in step.get("entries", []):
+                target = entry["guide"]
+                require(target in guides and target != name, f"{name} links to an unknown card or itself: {target}")
+                require(not guides[target].get("discreet"), f"{name}: entry into discreet guide {target}")
+                require(entry["step"] <= len(guides[target]["steps"]), f"{name}: missing step in {target}")
+                require(entry["content"] == content((RESOURCES / "Guides" / f"{target}.json").read_bytes()),
+                        f"{name}: stale entry into {target}")
+                targets.add(target)
             texts = [step[key] for key in ("text", "speech", "choice", "timerEnd") if key in step]
             texts.extend(item["text"] for item in step.get("regional", {}).values())
-            texts.extend(item["label"] for field in ("choices", "shortcuts") for item in step.get(field, []))
+            texts.extend(item["label"] for field in ("choices", "shortcuts", "entries") for item in step.get(field, []))
             if index == 0:
                 texts.extend([guide["scope"] or {}, guide.get("callWarning", {})])
             # Format 2 buttons disappear if a target is withdrawn. Prose still needs a visible target.
@@ -157,7 +165,7 @@ def check_references(guides, withdrawn=frozenset(), *, codes=None):
                 for text in texts:
                     for title in named_cards(text.get(language, ""), language):
                         require(title in titles, f"{name}/{language} names an unknown card {title}")
-                        if "links" in step:
+                        if "links" in step or "entries" in step:
                             require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
                         required.add(titles[title])
             for target in required:
@@ -207,7 +215,7 @@ def check_guide(guide, stem, resources=RESOURCES):
     require(not branches or (guide["format"] == 1 and branches[0] == 1 and len(branches) > 1), f"{name}: invalid choices")
     fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "anchor", "choice", "regional"}
     if guide["format"] == 1:
-        fields.add("shortcuts")
+        fields |= {"shortcuts", "entries", "next"}
     else:
         fields |= {"choices", "continuations", "end"}
     reachable = {1}
@@ -225,6 +233,23 @@ def check_guide(guide, stem, resources=RESOURCES):
                     and len(set(links)) == len(links) and all(link.partition("#")[0] != name for link in links)
                     and all(re.fullmatch(r"[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?", x) for x in links),
                     f"{name}: invalid links")
+        if "entries" in step:
+            entries = step["entries"]
+            require(isinstance(entries, list) and entries, f"{name}: invalid entries")
+            seen = {link.partition("#")[0] for link in step.get("links", [])}
+            for entry in entries:
+                require(isinstance(entry, dict) and set(entry) == {"guide", "step", "content", "label"}
+                        and isinstance(entry["guide"], str) and re.fullmatch(r"[a-z]+(-[a-z]+)*", entry["guide"])
+                        and entry["guide"] != name and type(entry["step"]) is int and entry["step"] > 1
+                        and isinstance(entry["content"], str) and re.fullmatch(r"[a-f0-9]{16}", entry["content"]),
+                        f"{name}: invalid entry")
+                require(entry["guide"] not in seen, f"{name}: duplicate entry for {entry['guide']}")
+                seen.add(entry["guide"])
+                check_text(guide, entry["label"], used)
+                require(all("{" not in value for value in entry["label"].values()), f"{name}: values in an entry label")
+        last = next((i for i in branches if i >= number), len(guide["steps"]))
+        if "next" in step:
+            require(type(step["next"]) is int and number < step["next"] <= last, f"{name}: invalid next step")
         check_text(guide, step["text"], used)
         choices = step.get("choices", [])
         require(isinstance(choices, list) and ("end" not in step or step["end"] is True and not choices),
@@ -270,7 +295,6 @@ def check_guide(guide, stem, resources=RESOURCES):
         if "shortcuts" in step:
             shortcuts = step["shortcuts"]
             require(isinstance(shortcuts, list) and shortcuts, f"{name} needs shortcuts")
-            last = next((i for i in branches if i >= number), len(guide["steps"]))
             seen = {number}
             for choice in shortcuts:
                 require(isinstance(choice, dict) and set(choice) == {"step", "label"} and type(choice["step"]) is int

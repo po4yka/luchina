@@ -94,6 +94,12 @@ final class SpeechInput {
         var write: @Sendable (SpeechSound, String, InstalledPackage) async throws -> String = { try await SpeechModels.write($0, language: $1, package: $2) }
     }
 
+    #if DEBUG
+    /// NOT SPEECH RECOGNITION. A UI test has no person who speaks, so it gets a fixed text without the microphone.
+    static let standIn = System(isAllowed: { true }, record: { (SpeechSound(rate: 16000), {}) },
+                                write: { _, language, _ in language == "de" ? "Er kommt um 15:30 Uhr." : "Where is the station?" })
+    #endif
+
     private(set) var state = State.idle
     private(set) var problem: Problem?
     private let system: System
@@ -101,7 +107,14 @@ final class SpeechInput {
     @ObservationIgnored private var recording: (sound: SpeechSound, stop: @MainActor () -> Void)?
     @ObservationIgnored private var finish: (() -> Void)?
 
-    init(system: System = System()) { self.system = system }
+    init(system: System? = nil) {
+        #if DEBUG
+        let isTest = ProcessInfo.processInfo.arguments.contains("-speechStandIn")
+        self.system = system ?? (isTest ? Self.standIn : System())
+        #else
+        self.system = system ?? System()
+        #endif
+    }
 
     func start(_ language: String, _ package: InstalledPackage, done: @escaping (String) -> Void) {
         guard state == .idle else { return }
@@ -194,6 +207,8 @@ struct SpeechRows: View {
     var store = PackageStore.shared
     let input: SpeechInput
     let language: String
+    /// Two people have one screen: it has its own note and message, and the button names the language.
+    var isConversation = false
     /// Stops other sound of the screen.
     var starts: () -> Void = {}
     let done: (String) -> Void
@@ -206,12 +221,14 @@ struct SpeechRows: View {
                     starts()
                     input.start(language, package) { text in
                         done(text)
+                        if isConversation { return }
                         var spoken = AttributedString(text)
                         spoken.languageIdentifier = language
                         AccessibilityNotification.Announcement(spoken).post()
                     }
                 }
                 .disabled(input.state == .starting)
+                .accessibilityLabel(label)
                 .accessibilityIdentifier("speech.start")
             case .recording:
                 Button(app.text("Stop and write the text", table: "Speech"), systemImage: "stop.circle.fill", role: .destructive) { input.stop() }
@@ -225,8 +242,10 @@ struct SpeechRows: View {
                     Button(app.text("Open Settings", table: "Speech"), systemImage: "gear") { openURL(url) }
                 }
             }
-            Text(app.text("The iPhone writes at most one minute of speech, without internet. It does not save the sound. Check the text, especially numbers.", table: "Speech"))
-                .font(.footnote).foregroundStyle(.secondary)
+            if !isConversation {
+                Text(app.text("The iPhone writes at most one minute of speech, without internet. It does not save the sound. Check the text, especially numbers.", table: "Speech"))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         } else if SpeechModels.hasRows(for: language, in: store) {
             SpeechOffer(store: store, language: language).id(language)
         }
@@ -272,6 +291,17 @@ private struct SpeechOffer: View {
             if SpeechModels.offer(for: language, in: store) == nil { await store.checkForPackages() }
             if let offer = SpeechModels.offer(for: language, in: store) { store.start(offer.id) }
         }
+    }
+}
+
+extension SpeechRows {
+    private var label: Text {
+        var words = AttributedString(app.text("Speak", table: "Speech"))
+        words.languageIdentifier = app.language.rawValue
+        guard isConversation, let name = Locale(identifier: language).localizedString(forLanguageCode: language) else { return Text(words) }
+        var spoken = AttributedString(", " + name)
+        spoken.languageIdentifier = language
+        return Text(words + spoken)
     }
 }
 

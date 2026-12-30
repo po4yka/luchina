@@ -1,0 +1,100 @@
+{
+  "content": "9652feabede27dd9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5ee6879ec72c67f",
+      "findings": [
+        {
+          "text": "Steps 1–3: Injury assessment and first aid appear only after shelter and visibility instructions. NZMSC places required first aid immediately after stopping. Mountaineering Scotland calls for an immediate danger check for everyone.",
+          "resolution": "Moved the safety and injury checks to the start."
+        },
+        {
+          "text": "Step 1 (RU): «Передайте новые координаты» narrows the English instruction to coordinates. NZMSC accepts location and terrain descriptions and treats coordinates as helpful. Allow reporting a new position without GPS.",
+          "resolution": "Both languages allow a description of the new location."
+        },
+        {
+          "text": "Steps 2–3: Explicitly advise putting on spare clothes and continuing to eat and drink. NZMSC includes all three while awaiting rescue. Checking supplies alone omits these actions.",
+          "resolution": "Added spare layers and food and drink for the waiting party."
+        },
+        {
+          "text": "Steps 2–3: Ground insulation and the claim that help can take hours lack direct support in the supplied extracts. The Scottish emergency instructions are truncated.",
+          "resolution": "Removed the wait estimate. Mountaineering Scotland supports insulation for a casualty."
+        },
+        {
+          "text": "Steps 2 and 4: The linked emergency-shelter and distress-signals guides are absent from the supplied cards. Their first steps and consistency with the stay-put instruction cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d999c348b0bdbfa3",
+      "findings": [
+        {
+          "text": "Step 1: First aid precedes checking for immediate danger. Mountaineering Scotland directs users to check the safety of themselves, the casualty and the group before assessing and treating injuries.",
+          "resolution": "The first action is now to check for danger."
+        },
+        {
+          "text": "Steps 1–2: The card covers injured casualties but omits insulation from the ground. Mountaineering Scotland specifically directs rescuers to insulate the casualty from the ground and add clothing.",
+          "resolution": "Added the insulation instruction for an injured person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9928141a20e44ba6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "646d4e4c12345e10",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "646d4e4c12345e10",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "646d4e4c12345e10",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9652feabede27dd9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9652feabede27dd9",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -80,10 +80,24 @@ def coverage(resources, studies=None):
     return records
 
 
+# The wildfire guide was split. Each record identifies the same model at both exact steps.
+# Moving a different model or losing the original without a current replacement is still a loss.
+WILDFIRE_MOVES = {
+    "wildfireLights": (2, "wildfire-trapped", 2),
+    "smokeRoom": (6, "wildfire-smoke", 2),
+    "clearLot": (8, "wildfire-preparation", 2),
+    "wildfireDrill": (9, "wildfire-preparation", 1),
+    "buriedHeat": (10, "after-fire", 1),
+    "wetRubble": (11, "after-fire", 3),
+}
+
+
 # A split can move a reviewed study to a new card. Match both step numbers
 # and the same model. A hidden, replaced or previously present target cannot
 # compensate for a lost study, and public guide sequences cannot move.
 STUDY_TRANSFERS = {
+    **{("wildfire-near-home", number, scene): (target, step)
+       for scene, (number, target, step) in WILDFIRE_MOVES.items()},
     ("fell-through-ice", 6, "iceCollar"): ("ice-self-rescue", 1),
     ("fell-through-ice", 7, "iceLip"): ("ice-self-rescue", 2),
     ("fell-through-ice", 8, "iceRoll"): ("ice-self-rescue", 3),
@@ -204,7 +218,7 @@ def check_people(groups, boards, studies, revisions=None):
         require(set(board) == keys, f"{family}: check storyboards for {sorted(keys ^ set(board))}")
         for key, row in board.items():
             guide = expected[key][1]
-            require(isinstance(row, dict) and set(row) == set(fields) | {"scene", "content"},
+            require(isinstance(row, dict) and set(row) - {"details"} == set(fields) | {"scene", "content"},
                     f"{key}: invalid storyboard fields")
             require(row["content"] == guide["content"], f"{key}: stale storyboard")
             require(all(isinstance(row[k], str) and row[k].strip() for k in fields)
@@ -214,6 +228,11 @@ def check_people(groups, boards, studies, revisions=None):
             designs[design] = key
             if row["scene"] is not None:
                 bind(key, row["scene"])
+            if "details" in row:
+                require(row["scene"] is not None and isinstance(row["details"], list) and row["details"],
+                        f"{key}: details need a primary study and a nonempty list")
+                for detail in row["details"]:
+                    bind(key, detail)
     movements = len(used)
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")

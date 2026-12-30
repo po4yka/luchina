@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "id": "camp-hygiene",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "fork.knife",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "npsclean": {
+      "title": "Food Handling & Sanitation",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/cany/planyourvisit/riversanitation.htm",
+      "region": "US",
+      "published": "2025-04-18",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npsmeal": {
+      "title": "Cooking in Camp",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/camping/cooking-in-camp.htm",
+      "region": "US",
+      "published": "2022-06-22",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npshygiene": {
+      "title": "How to Maintain Personal Hygiene While Camping, for Everyone’s Sake",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/hygienewhilecamping.htm",
+      "region": "US",
+      "published": "2017-03-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npswater": {
+      "title": "Two Ways to Purify Water",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/2wayspurifywater.htm",
+      "region": "US",
+      "published": "2022-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "chescamp": {
+      "title": "Camping safety",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/",
+      "region": "GB",
+      "published": "2025-07-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npswaste": {
+      "title": "Leave No Trace in Alaska",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/locations/alaska/leave-no-trace.htm",
+      "region": "US",
+      "published": "2017-07-14",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npswatch": {
+      "title": "7 Ways to Safely Watch Wildlife",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm",
+      "region": "US",
+      "published": "2024-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "foodsafe": {
+      "title": "Four Steps to Food Safety",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2023-09-18",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of the text."
+    }
+  },
+  "values": {
+    "cook": {
+      "amount": 74,
+      "unit": "celsius",
+      "source": "foodsafe",
+      "quote": "165°F (74°C)"
+    },
+    "cook-f": {
+      "amount": 165,
+      "unit": "fahrenheit",
+      "source": "foodsafe",
+      "quote": "165°F (74°C)"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodsafe",
+      "quote": "40°F (4°C)"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodsafe",
+      "quote": "40°F (4°C)"
+    }
+  },
+  "title": {
+    "en": "Food, waste and hygiene at camp",
+    "ru": "Еда, отходы и гигиена в лагере"
+  },
+  "scope": {
+    "en": "For a campsite or a stop on the trail. Follow local rules for safe food preparation and storage, toilets and waste disposal.",
+    "ru": "Для стоянки и привала в походе. Соблюдайте местные правила безопасного приготовления и хранения еды, пользования туалетами и утилизации отходов."
+  },
+  "terms": {
+    "en": "food safety campsite hygiene handwashing soap kitchen dishes raw meat toilet waste trash rubbish garbage wildlife food poisoning",
+    "ru": "еда хранение лагерь привал санитария пищевое отравление гигиена мыть руки мыло посуда сырое мясо туалет отходы мусор животные"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Wash your hands with soap and safe water before eating or handling food, after using the toilet and after touching raw meat. Keep soap away from lakes, streams and springs.",
+        "ru": "Мойте руки с мылом и чистой питьевой водой перед едой и работой с продуктами, после туалета и после контакта с сырым мясом. Пользуйтесь мылом вдали от водоёмов, ручьёв и родников."
+      },
+      "support": [
+        {
+          "source": "npsclean",
+          "passage": "Food preparation, hand washing after the toilet and raw meat"
+        },
+        {
+          "source": "npsmeal",
+          "passage": "Wash Your Hands"
+        },
+        {
+          "source": "npshygiene",
+          "passage": "Bathe with soap away from water sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Separate raw meat from ready-to-eat food. Wash and sanitise utensils, cutting boards and food surfaces before reuse. Wash produce in drinking water. If you have diarrhoea, a contagious illness, infected wounds or boils, do not prepare food for others or handle their utensils. Use the card “Make water safer” for untreated water.",
+        "ru": "Отделяйте сырое мясо от готовой еды. Перед повторным использованием мойте и обеззараживайте посуду, доски и рабочие поверхности. Мойте овощи и фрукты питьевой водой. При диарее, заразной болезни, инфицированных ранах или фурункулах не готовьте еду для других и не прикасайтесь к их посуде и столовым приборам. Если вода не обработана, откройте карточку «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "npsclean",
+          "passage": "Food handlers, clean equipment and washing produce in potable water"
+        },
+        {
+          "source": "npswater",
+          "passage": "Potable water and treatment"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Cook outside, well away from the tent. Never use a stove in the tent or bring a cooling barbecue inside. Use the card “Carbon monoxide in tents and cabins”. Use a food thermometer. Cook meat and poultry and reheat leftovers to {cook} °C ({cook-f} °F) inside. Keep all perishables at {cold} °C ({cold-f} °F) or below. Refrigerate perishable leftovers immediately or discard them safely.",
+        "ru": "Готовьте на открытом воздухе подальше от палатки. Не включайте в палатке горелку и не заносите внутрь остывающий мангал. Откройте карточку «Угарный газ в палатке или каюте». Измеряйте температуру пищевым термометром. При готовке мяса и птицы и при разогреве остатков температура внутри должна достичь {cook} °C ({cook-f} °F). Храните все скоропортящиеся продукты при {cold} °C ({cold-f} °F) или ниже. Остатки такой еды сразу уберите в холодильник или выбросьте в ёмкость для отходов."
+      },
+      "support": [
+        {
+          "source": "chescamp",
+          "passage": "Cooking outside and carbon monoxide from barbecues"
+        },
+        {
+          "source": "npswaste",
+          "passage": "Cook and eat away from the tent"
+        },
+        {
+          "source": "npsclean",
+          "passage": "Food handling, cold storage of perishables, cooking of meat and poultry, immediate refrigeration and reheating of leftovers"
+        },
+        {
+          "source": "foodsafe",
+          "passage": "Cook and Chill, food thermometer, equivalent temperatures and refrigerator setting"
+        }
+      ],
+      "links": [
+        "camping-carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "Collect food scraps, wash dishes away from the sleeping area and water sources with a little biodegradable soap and rinse them well. Pack out scraps and rubbish. Do not burn or bury them.",
+        "ru": "Соберите остатки пищи. Подальше от спальных мест и источников воды вымойте посуду с небольшим количеством биоразлагаемого мыла и тщательно ополосните. Унесите с собой пищевые отходы и мусор. Не сжигайте и не закапывайте их."
+      },
+      "support": [
+        {
+          "source": "npsmeal",
+          "passage": "Cleaning up and backcountry washing"
+        },
+        {
+          "source": "npswaste",
+          "passage": "Dispose of Waste Properly, pack out food and rubbish"
+        },
+        {
+          "source": "npshygiene",
+          "passage": "Using soap away from water"
+        },
+        {
+          "source": "npshygiene",
+          "passage": "Wash dishes away from camp and water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep food and rubbish away from sleeping areas. Use the local animal-resistant lockers or containers where available or required. Close them securely. In bear country, use the card “Choose a place for a tent”.",
+        "ru": "Храните еду и мусор вдали от спальных мест. Используйте защитные шкафы или контейнеры, которые животные не могут открыть, если они доступны или обязательны. Плотно закрывайте их. В местах обитания медведей откройте карточку «Где поставить палатку»."
+      },
+      "support": [
+        {
+          "source": "npswatch",
+          "passage": "Know before you go and Store your food and stash your trash"
+        },
+        {
+          "source": "npswaste",
+          "passage": "Be extra clean in bear country"
+        },
+        {
+          "source": "npshygiene",
+          "passage": "Food storage away from camp in bear country"
+        }
+      ],
+      "links": [
+        "camp-site"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a toilet where available. If there is none, follow local rules. Near water or on busy routes, use a portable toilet bag and carry it out for disposal. Pack out toilet paper and hygiene products in a sealed bag.",
+        "ru": "Если есть туалет, пользуйтесь им. Если нет, соблюдайте местные правила. Вблизи воды или на оживлённых маршрутах используйте туалетный пакет и унесите его для утилизации. Туалетную бумагу и средства гигиены унесите в герметичном пакете."
+      },
+      "support": [
+        {
+          "source": "npswaste",
+          "passage": "Dispose of Waste Properly, toilet in a bag, toilet paper and hygiene products"
+        }
+      ]
+    }
+  ]
+}
