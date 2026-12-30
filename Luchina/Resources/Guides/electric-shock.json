@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "electric-shock",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bolt.fill",
@@ -110,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not touch the person. If near a fallen wire, shuffle away with feet touching each other and the ground. Call emergency services from safety. Stay out of water. If water, a wet appliance or an unknown voltage is involved, do not approach or try to pull the person away.",
-        "ru": "Не трогайте человека. Если рядом упавший провод, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Из безопасного места вызовите экстренную службу. Не входите в воду. Если рядом вода, прибор мокрый или напряжение неизвестно, не приближайтесь и не пытайтесь оттащить человека."
+        "en": "Do not touch the person. Stay at least {line} metres from fallen wires. If too close on foot, shuffle away with feet together on the ground. Stay out of water. Call emergency services from safety. Switch off household power only if safe and dry. Once clear of electricity check response and breathing. If unresponsive and not breathing normally, start CPR. Get medical care even after a mild shock.",
+        "ru": "Не трогайте человека. До упавшего провода должно быть не меньше {line} метров. Если вы пешком и ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Не входите в воду. Из безопасного места вызовите экстренную службу. Дома отключите ток, только если сухо и безопасно. Когда ток уже не угрожает, проверьте реакцию и дыхание. Нет реакции и нормального дыхания — начните реанимацию. Даже после слабого удара током нужен врач."
       },
       "support": [
         {
@@ -125,17 +125,76 @@
         {
           "source": "line",
           "passage": "Safe retreat from a downed wire"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        },
+        {
+          "source": "hd",
+          "passage": "How to help someone with electric shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "hd",
+          "passage": "When to call an ambulance"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "Fallen powerlines"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I see my doctor?"
         }
       ],
       "links": [
         "electricity-water",
         "power-line-down"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Fallen power line",
+            "ru": "Оборванный провод"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "Power is off",
+            "ru": "Ток отключён"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Burn",
+            "ru": "Ожог"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "For household power, switch off mains only at a safe dry panel from dry ground with dry hands. Switch off a socket or unplug only if safe and dry. If impossible, stay back and follow the dispatcher. Only for known dry household power, if safe and directed, use a dry non-conducting object such as a dry wooden broom handle to separate the source. Never try this with water, fallen lines or unknown voltage.",
-        "ru": "В бытовой сети выключите главный выключатель только у безопасного сухого щитка сухими руками с сухого места. Отключайте розетку или вынимайте вилку, только если сухо и безопасно. Если нельзя, отойдите и следуйте указаниям диспетчера. Только в заведомо сухой бытовой сети, по его указанию и если безопасно отделите источник сухим непроводящим предметом, например сухой деревянной ручкой метлы. Никогда не делайте этого при воде, упавших проводах или неизвестном напряжении."
+        "en": "Stay away from water, wet appliances, fallen lines, high or unknown voltage. For household power only, switch off the mains only if the panel, your hands and the ground are dry and safe. Switch off the socket or unplug the appliance only if safe and dry. If you cannot cut the power, stay back and call emergency services. Only for known dry household power, if safe and directed by the dispatcher, use a dry wooden broom handle to separate the source. Do not touch the person.",
+        "ru": "Не подходите, если рядом вода, мокрый прибор или оборванный провод, напряжение высокое или неизвестно. Дома выключите главный выключатель, только если это безопасно, а щиток, руки и пол сухие. Выключите розетку или выньте вилку, только если сухо и безопасно. Если отключить ток нельзя, отойдите и вызовите экстренную службу. Только в заведомо сухой бытовой сети, если безопасно и диспетчер дал такое указание, отделите источник тока сухой деревянной ручкой метлы. Не трогайте человека."
       },
       "support": [
         {
@@ -158,8 +217,8 @@
     },
     {
       "text": {
-        "en": "For a fallen line, stay at least {line} metres from it and anything it touches. If already closer on foot, shuffle away with feet together. Do not approach until the electricity company confirms safety.",
-        "ru": "При обрыве держитесь не ближе {line} метров от провода и всего, чего он касается. Если вы пешком и уже ближе, отойдите скользящими шажками, не раздвигая ступни. Не подходите без разрешения сетевой компании."
+        "en": "Assume fallen lines are live. Stay at least {line} metres from them and anything they touch. If too close on foot, shuffle away with feet together on the ground. If a line touches your vehicle, stay inside unless in immediate danger. See the fallen line guide for vehicle instructions. Warn others. Call emergency services. Wait for the utility to confirm safety.",
+        "ru": "Считайте упавшие провода под напряжением. Держитесь не ближе {line} метров от них и всего, чего они касаются. Если вы пешком и ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Если провод касается машины, оставайтесь внутри, пока нет непосредственной угрозы. Откройте карточку об оборванном проводе для действий в машине. Предупредите окружающих. Вызовите экстренную службу и ждите подтверждения безопасности от сетевой компании."
       },
       "support": [
         {
@@ -177,8 +236,8 @@
     },
     {
       "text": {
-        "en": "When safe and clear of electricity, check response and severe bleeding. Apply firm pressure to life-threatening bleeding. Open the airway and check breathing. If unresponsive and not breathing normally, call emergency services and start CPR. Follow the dispatcher. Ask a helper to maintain pressure during CPR.",
-        "ru": "Когда опасности тока больше нет, проверьте реакцию и сильное кровотечение. При опасном кровотечении сильно прижмите рану. Откройте дыхательные пути и проверьте дыхание. Нет реакции и нормального дыхания? Вызовите экстренную службу и начните реанимацию. Следуйте указаниям диспетчера. Поручите помощнику прижимать рану во время реанимации."
+        "en": "Only when safe from electricity, speak to the person and touch their shoulder. If no response, call emergency services immediately. Apply firm pressure to life-threatening bleeding. Open the airway and check breathing. After a fall keep the neck aligned if you must turn the person. The airway comes first. If unresponsive and not breathing normally, start CPR. Follow the dispatcher. Ask a helper to maintain pressure during CPR.",
+        "ru": "Только когда ток уже не угрожает, окликните человека и коснитесь плеча. Нет реакции — немедленно вызовите экстренную службу. При опасном кровотечении сильно прижмите рану. Откройте дыхательные пути и проверьте дыхание. Если после падения необходим поворот, удерживайте шею на одной линии с туловищем. Прежде всего обеспечьте проходимость дыхательных путей. Нет реакции и нормального дыхания — начните реанимацию. Следуйте указаниям диспетчера. Поручите помощнику прижимать рану во время реанимации."
       },
       "support": [
         {
@@ -196,12 +255,17 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, unconscious person lying face down"
         }
       ],
       "links": [
         "severe-bleeding",
         "cpr-child",
-        "cpr-adult"
+        "cpr-adult",
+        "spine-injury"
       ]
     },
     {
@@ -237,8 +301,8 @@
     },
     {
       "text": {
-        "en": "After a fall, ask the person not to move their head and neck. Move them only if there is more danger or if necessary to open the airway or start CPR.",
-        "ru": "После падения просите человека не двигать головой и шеей. Перемещайте его, только если грозит новая опасность или иначе не открыть дыхательные пути или не начать реанимацию."
+        "en": "After a fall, ask the person not to move their head and neck. Move them only if there is more danger or if necessary to open the airway or start CPR. If unresponsive and face down, check the airway and support the neck. If needed to open the airway, roll the whole body onto the back with help if possible. Keep the neck in line with the body. The airway comes first.",
+        "ru": "После падения просите человека не двигать головой и шеей. Перемещайте его, только если грозит новая опасность или иначе не открыть дыхательные пути или не начать реанимацию. Человек лежит лицом вниз и не реагирует? Проверьте проходимость дыхательных путей и поддерживайте шею. Если нужно открыть дыхательные пути, поверните всё тело на спину, по возможности с помощниками. Держите шею на одной линии с туловищем. Главное — открыть дыхательные пути."
       },
       "support": [
         {
@@ -248,13 +312,20 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, unconscious person lying face down"
         }
+      ],
+      "links": [
+        "spine-injury"
       ]
     },
     {
       "text": {
-        "en": "For an electrical burn, call emergency services. Only when clear of electrical danger, with the person responsive and breathing normally, cool the burn under cool running water for at least {cooling} minutes. Use cool bottled water if necessary. Do not move a person with a suspected spinal injury for cooling. Leave stuck clothing in place. Do not burst blisters.",
-        "ru": "При электрическом ожоге вызовите экстренную службу. Только после обесточивания, если человек в сознании и нормально дышит, охлаждайте ожог прохладной проточной водой не менее {cooling} минут. При необходимости используйте прохладную воду из бутылки. Не перемещайте человека с возможной травмой позвоночника ради охлаждения. Не отрывайте прилипшую одежду и не вскрывайте пузыри."
+        "en": "For an electrical burn, call emergency services. Only when clear of electrical danger, with the person responsive and breathing normally, cool the burn under cool running water for at least {cooling} minutes. Use cool bottled water if necessary. Do not move a person with a possible spinal injury for cooling. Remove nearby clothing and jewellery unless stuck. Do not burst blisters. After cooling, cover loosely with a clean, non-stick dressing.",
+        "ru": "При электрическом ожоге вызовите экстренную службу. Только когда ток уже не угрожает, а человек в сознании и нормально дышит, охлаждайте ожог прохладной проточной водой не менее {cooling} минут. При необходимости используйте прохладную воду из бутылки. При возможной травме позвоночника не перемещайте человека ради охлаждения. Снимите одежду и украшения рядом с ожогом, кроме прилипших. Не вскрывайте пузыри. После охлаждения прикройте ожог чистой неприлипающей повязкой без давления."
       },
       "support": [
         {

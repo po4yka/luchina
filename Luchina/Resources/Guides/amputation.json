@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "amputation",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {
+    "above-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    },
+    "above-max": {
+      "amount": 7,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    }
+  },
+  "title": {
+    "en": "Traumatic amputation",
+    "ru": "Травматическая ампутация"
+  },
+  "scope": {
+    "en": "If a finger or limb is partly or completely torn off.",
+    "ru": "Если палец или конечность оторваны полностью или частично."
+  },
+  "terms": {
+    "en": "severed finger cut off limb amputated",
+    "ru": "оторвало отрезало палец кисть ногу руку отпилил"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Stop severe bleeding first. Without a fracture press directly on the bleeding wound. Press firmly around any fracture. If direct pressure fails to control life-threatening limb bleeding, apply a tourniquet.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Сначала остановите сильное кровотечение. Если нет перелома, сильно прижмите кровоточащую рану. При переломе прижимайте ткани вокруг него. Если прямое давление не останавливает опасное для жизни кровотечение из конечности, наложите жгут."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Preservation of an amputated body part"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "fracture",
+          "passage": "What to do for an open fracture"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Life-threatening limb bleeding despite pressure",
+            "ru": "Давление не останавливает опасное для жизни кровотечение из конечности"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if direct pressure fails to stop life-threatening limb bleeding. Place the tourniquet around the limb {above-min}–{above-max} cm above the injury, above any stuck object and off joints. Tighten until bleeding stops. Note the application time. Never loosen it. If bleeding persists a second tourniquet above the first may be necessary. Maintain pressure until bleeding stops, including when no tourniquet is available.",
+        "ru": "Только если прямое давление не остановило опасное для жизни кровотечение из конечности. Наложите жгут вокруг конечности на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время наложения. Не ослабляйте. Если кровь продолжает идти, может понадобиться второй жгут выше первого. Прижимайте до остановки крови, в том числе если жгута нет."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a completely detached part, wrap it in clean cloth moistened with water or saline. Seal it in a clean waterproof bag or container.",
+        "ru": "Только полностью отделившуюся часть заверните в чистую ткань, смоченную водой или физраствором. Поместите в чистый герметичный пакет или контейнер."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Preservation of an amputated body part"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put the sealed container in a bag with ice or ice water. Keep it cold without freezing or direct ice contact. Mark the patient’s name and storage time. Send it with them to the same hospital immediately.",
+        "ru": "Положите закрытую ёмкость в пакет со льдом или ледяной водой. Держите в холоде без замораживания и контакта со льдом. Укажите имя пострадавшего и время упаковки. Сразу отправьте вместе с ним в ту же больницу."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Preservation of an amputated body part"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    }
+  ]
+}
