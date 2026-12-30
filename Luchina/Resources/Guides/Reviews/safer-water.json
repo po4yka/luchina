@@ -1,5 +1,5 @@
 {
-  "content": "21c50373ce94091a",
+  "content": "2108ca112066dc3a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -846,6 +846,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "21c50373ce94091a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "21c50373ce94091a",
+      "findings": [
+        {
+          "text": "Scope and step 1 (RU): bare «цветение» does not clearly mean an algal bloom and could be read as pollen or plant flowering, so a user may treat bloom water. Say «цветение воды (водорослей)» in both places.",
+          "resolution": "Both references now name water and algae."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2108ca112066dc3a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2108ca112066dc3a",
       "findings": []
     }
   ],

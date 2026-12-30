@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "swallowed-battery-magnet",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "battery": {
+      "title": "Button batteries campaign: how to stay safe",
+      "publisher": "UK Office for Product Safety and Standards",
+      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
+      "region": "GB",
+      "published": "2019-06-27",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "magnet": {
+      "title": "Magnets",
+      "publisher": "US CPSC",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Magnets",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swallowed a button battery or magnet",
+    "ru": "Ребёнок проглотил батарейку-таблетку или магнит"
+  },
+  "scope": {
+    "en": "Even if you only suspect it and the child seems well.",
+    "ru": "Даже если вы только подозреваете это и ребёнок выглядит здоровым."
+  },
+  "terms": {
+    "en": "button battery coin cell magnet magnetic ball swallowed",
+    "ru": "магнит шарик проглотил батарейку таблетку дисковая батарейка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency medical care immediately. Go straight to an emergency department or call an ambulance. Do not wait for symptoms.",
+        "ru": "Немедленно везите ребёнка в приёмное отделение или вызывайте скорую. Не ждите появления симптомов."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "What to do if a child swallows a battery"
+        },
+        {
+          "source": "magnet",
+          "passage": "Magnet ingestion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Suspect a button battery? Tell the hospital now. Even a used one can burn the oesophagus. Do not induce vomiting or give food or drink.",
+        "ru": "Подозреваете, что это батарейка-таблетка? Сразу скажите врачам. Даже разряженная батарейка может обжечь пищевод. Не вызывайте рвоту, не давайте еду или питьё."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "If a child swallows a button battery"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Magnets can trap the bowel wall between them or attract a metal object. Tell staff if other magnets or metal could be missing. Symptoms can resemble a stomach illness. Several magnets may look like one on an X-ray.",
+        "ru": "Магниты могут зажать стенку кишечника между собой или притянуть металлический предмет. Сообщите врачам, если могли пропасть и другие магниты или детали из металла. Симптомы могут напоминать кишечную инфекцию. На снимке несколько магнитов могут выглядеть как один."
+      },
+      "support": [
+        {
+          "source": "magnet",
+          "passage": "Magnets and metal objects"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "content": "245fb89685035096",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1202ada50a86c715",
+      "findings": [
+        {
+          "text": "Step 1: The scope covers heat exposure alone, while recognition signs appear only on the last screen. Identify suspected heatstroke on the first screen using rapid breathing or heavy panting, excessive drooling, weakness, confusion or collapse.",
+          "resolution": "The scope and first action now cover rapid breathing, heavy panting and other AVMA signs in both languages. A suspected case needs cooling and immediate veterinary care."
+        },
+        {
+          "text": "Steps 1–3: Cooling starts before the user sees the warning against cool or cold immersion. Put the room-temperature towel method and immersion warning on the first cooling screen.",
+          "resolution": "Steps 1–2 give room-temperature wet towels, no cold immersion, rewetting and replacement every few minutes. See AVMA heatstroke."
+        },
+        {
+          "text": "Step 2: Both languages replace the specified towel replacement interval with 'frequently'. Restore rewetting and replacing every few minutes.",
+          "resolution": "Steps 1–2 give room-temperature wet towels, no cold immersion, rewetting and replacement every few minutes. See AVMA heatstroke."
+        },
+        {
+          "text": "Step 3: Russian translates heavy panting as shortness of breath, which can miss rapid panting. Include rapid or heavy panting explicitly in Russian.",
+          "resolution": "The scope and first action now cover rapid breathing, heavy panting and other AVMA signs in both languages. A suspected case needs cooling and immediate veterinary care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c744760956172e1f",
+      "findings": [
+        {
+          "text": "Step 1: The initial emergency criteria omit rapid breathing alone, drowsiness, vomiting, diarrhoea and abnormal, dry or sticky gums. Some appear only on the last screen. Include these warning signs on the first screen so cooling and emergency care are not delayed.",
+          "resolution": "The scope and first action now cover rapid breathing, heavy panting and other AVMA signs in both languages. A suspected case needs cooling and immediate veterinary care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4c51b9b666e612cf",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c51b9b666e612cf",
+      "findings": [
+        {
+          "text": "Step 1 (RU): \"Внезапное падение\" suggests an accidental fall, not collapse. Say the animal becomes very weak, falls or cannot stand.",
+          "resolution": "The Russian text now describes sudden weakness or inability to stand."
+        },
+        {
+          "text": "Step 3 (RU): Grammar error \"об частом\". Use \"о частом\".",
+          "resolution": "The Russian preposition is corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "245fb89685035096",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "245fb89685035096",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

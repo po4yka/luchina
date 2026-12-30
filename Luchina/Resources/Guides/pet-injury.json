@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "pet-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "vet": {
+      "title": "First aid tips for pet owners",
+      "publisher": "American Veterinary Medical Association",
+      "url": "https://avma.org/resources-tools/pet-owners/emergencycare/first-aid-tips-pet-owners",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "vetkit": {
+      "title": "Pet first aid",
+      "publisher": "American Veterinary Medical Association",
+      "url": "https://ebusiness.avma.org/files/productdownloads/LR_COM_FirstAid_010816.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "press": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "vet",
+      "quote": "applied pressure for at least three minutes"
+    }
+  },
+  "title": {
+    "en": "Injured or bleeding pet",
+    "ru": "Травма или кровотечение у питомца"
+  },
+  "scope": {
+    "en": "Bleeding or a possible fracture in a dog or cat.",
+    "ru": "Кровотечение или возможный перелом у собаки или кошки."
+  },
+  "terms": {
+    "en": "dog cat wound bleeding hit car injury blood",
+    "ru": "собаку сбила машина кошка ранена травма течёт кровь рана кровотечение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Heavy bleeding, pale gums, collapse, blood in urine or coughing blood? Go to an emergency vet now. For external bleeding press a clean towel on the wound unless an object or bone protrudes. Beware of bites. Bleeding from the nose, mouth or rectum or a weak rapid pulse can also mean internal bleeding. Go now. Keep warm and quiet.",
+        "ru": "Сильное кровотечение, бледные дёсны, резкая слабость или невозможность стоять, кровь в моче или кашель с кровью? Срочно в ветклинику. При наружном кровотечении прижмите рану чистым полотенцем, если из неё не выступает предмет или кость. Берегитесь укусов. Кровь из носа, пасти или заднего прохода, слабый частый пульс тоже могут указывать на внутреннее кровотечение. Сразу везите в клинику. Обеспечьте тепло и покой."
+      },
+      "support": [
+        {
+          "source": "vet",
+          "passage": "Bleeding"
+        },
+        {
+          "source": "vetkit",
+          "passage": "Handling an injured pet"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For an external bleeding wound without a protruding object or bone, press firmly with a clean towel. If blood soaks through, keep it in place and add another towel on top. Press firmly without lifting for at least {press} minutes. Do not remove embedded objects. For heavy bleeding, keep pressure on during transport. Do not delay departure.",
+        "ru": "При наружном кровотечении, если из раны не выступает предмет или кость, плотно прижмите чистое полотенце. Если оно промокнет, не снимайте его, положите сверху ещё одно. Продолжайте плотно прижимать полотенце, не отрывая, минимум {press} минуты. Не извлекайте застрявшие предметы. При сильном кровотечении продолжайте прижимать рану в пути. Не откладывайте выезд."
+      },
+      "support": [
+        {
+          "source": "vet",
+          "passage": "External bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Limit movement. Use a carrier for a small pet or a flat support for a larger one. Do not try to set a fracture. Go to an emergency vet now.",
+        "ru": "Ограничьте движения. Для небольшого животного используйте переноску, для крупного — плоскую опору. Не пытайтесь вправить перелом. Немедленно везите животное в ветклинику."
+      },
+      "support": [
+        {
+          "source": "vetkit",
+          "passage": "Transport"
+        },
+        {
+          "source": "vet",
+          "passage": "Fractures"
+        }
+      ]
+    }
+  ]
+}
