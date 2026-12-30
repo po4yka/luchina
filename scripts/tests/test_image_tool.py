@@ -1,12 +1,15 @@
 """Check the image tool with synthetic mosaics. Run with: uv run --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py"""
 
 import importlib.util
+import io
 import json
 import shutil
 import subprocess
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 READY = all(importlib.util.find_spec(name) for name in ("rasterio", "numpy", "scipy")) and shutil.which("pmtiles")
 if READY:
@@ -151,6 +154,17 @@ class ImageToolTests(unittest.TestCase):
         self.assertEqual(found, {"near": "/eodata/near"})
         self.assertIn("Sentinel-2_mosaic_2026_Q3_", addresses[0])
         self.assertEqual(addresses[1:], ["next"])
+
+    def test_a_lost_connection_starts_again(self):
+        missing = urllib.error.HTTPError("https://example.org", 404, "Not Found", {}, None)
+        for errors, calls in (([TimeoutError(), io.BytesIO(b"page")], 2), ([missing], 1), ([TimeoutError()] * 3, 3)):
+            with mock.patch("urllib.request.urlopen", side_effect=errors) as opened:
+                if calls == 2:
+                    self.assertEqual(country.get("https://example.org", 3, 0), b"page")
+                else:
+                    with self.assertRaises(type(errors[0])):
+                        country.get("https://example.org", 3, 0)
+                self.assertEqual(opened.call_count, calls)
 
     def test_each_country_has_a_manifest(self):
         self.assertEqual([country.last_day(f"2028-Q{number}") for number in (1, 2, 3, 4)], ["2028-03-31", "2028-06-30", "2028-09-30", "2028-12-31"])
