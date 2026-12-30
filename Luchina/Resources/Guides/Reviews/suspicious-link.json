@@ -1,5 +1,5 @@
 {
-  "content": "a9a7e1428e3d9392",
+  "content": "0788fad01cb6a64d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -59,6 +59,61 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a9a7e1428e3d9392",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9a7e1428e3d9392",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU), high: The step covers suspected remote access but never says to end it. A scammer who is still connected can keep using signed-in bank or mail sessions while the user contacts support and installs updates. The supplied excerpts do not cover disconnection, so this needs a supporting source. Correction: start with 'End the remote session and disconnect the device from the internet. Reconnect only to update and scan it once the remote access is removed.' Add the same text in Russian.",
+          "resolution": "The Redmond police report supports disconnecting the device and getting expert help. Both steps 1 and 4 now cover isolation and support before reconnection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6dde2d23360ec9a8",
+      "findings": [
+        {
+          "text": "Steps 1, 3–4 | High | Password changes are conditional on knowingly disclosing credentials or approving a sign-in. Remote access alone can expose credentials. After disconnecting, immediately change all passwords from another safe device and monitor bank accounts.",
+          "resolution": "Step 4 now directs the reader to change passwords from a safe device and check bank activity after remote access even without a known disclosure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6dde2d23360ec9a8",
+      "findings": [
+        {
+          "text": "Step 4, high: for remote access or malware, EN and RU never say to change passwords from another device or to check bank accounts. Step 3 covers passwords only if the user gave a code or password or approved a sign-in, and step 5 covers monitoring only if documents or personal details were disclosed. A victim whose device was accessed could therefore leave exposed accounts open to takeover and theft. The cited redmond passage advises immediately changing all passwords from a different device and monitoring bank accounts. Correction: add 'From another safe device, change all your passwords now and check bank accounts for unauthorized transactions.' / 'С другого безопасного устройства сразу смените все пароли и проверьте банковские счета на чужие операции.'",
+          "resolution": "Step 4 now directs the reader to change passwords from a safe device and check bank activity after remote access even without a known disclosure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0788fad01cb6a64d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0788fad01cb6a64d",
       "findings": []
     }
   ],

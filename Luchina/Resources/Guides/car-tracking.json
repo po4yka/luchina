@@ -81,6 +81,15 @@
       "published": "2026-09-24",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gps": {
+      "title": "Location Tracking",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/location-tracking",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -100,7 +109,7 @@
     {
       "text": {
         "en": "Do not read or change settings while driving. When safe, stop in a safe public place. In danger, call emergency services. If the route may be visible, avoid going to a confidential address.",
-        "ru": "Не читайте и не меняйте настройки за рулём. Как только возможно, остановитесь в безопасном людном месте. При угрозе вызовите экстренную помощь. Если маршрут могут видеть, не направляйтесь по конфиденциальному адресу."
+        "ru": "Не читайте и не меняйте настройки за рулём. Когда это будет безопасно, остановитесь в безопасном людном месте. При угрозе вызовите экстренную помощь. Если маршрут могут видеть, не направляйтесь по конфиденциальному адресу."
       },
       "support": [
         {
@@ -110,22 +119,6 @@
         {
           "source": "nistalking",
           "passage": "Staying safe and reporting stalking"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
-        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
-      },
-      "support": [
-        {
-          "source": "nnedvplan",
-          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
-        },
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
         }
       ]
     },
@@ -142,6 +135,22 @@
         {
           "source": "nnedvplan",
           "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
         }
       ]
     },
@@ -167,8 +176,8 @@
     },
     {
       "text": {
-        "en": "A car can share trips without a tag. The account holder may see checks or changes. Only when safe, check the account owner, access to the car app and paired phones. A former driver may still have access.",
-        "ru": "Машина может передавать данные о поездках без метки. Владелец аккаунта может заметить проверку или изменения. Только в безопасности проверьте владельца аккаунта, доступ к приложению машины и сопряжённые телефоны. Доступ может остаться у прежнего водителя."
+        "en": "A car can share trips without a tag. The account owner may notice checks or changes. Only if safe, check access to the car app and paired phones. Ask both your phone carrier and the car’s wireless provider who can see trips. When safe, secure the service accounts you control from a safer device.",
+        "ru": "Машина может передавать данные о поездках без метки. Владелец аккаунта может заметить проверку или изменения. Только если безопасно, проверьте доступ к приложению машины и сопряжённые телефоны. Спросите у операторов связи телефона и автомобиля, кому видны поездки. Когда безопасно, с надёжного устройства защитите свои аккаунты у операторов."
       },
       "support": [
         {
@@ -178,13 +187,17 @@
         {
           "source": "nnedvplan",
           "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "gps",
+          "passage": "Shared phone accounts and access to location"
         }
       ]
     },
     {
       "text": {
-        "en": "From a safer phone ask the manufacturer or dealer about sharing and change alerts. No phone alert does not rule out a tracker. Ask police or a trusted mechanic about an inspection. Removal can alert the owner. Ask police about preserving evidence first.",
-        "ru": "С безопасного телефона уточните у производителя или дилера, какие данные и уведомления передаются. Отсутствие оповещения не исключает трекер. Обсудите осмотр с полицией или надёжным механиком. Снятие могут заметить. Сначала спросите в полиции, как сохранить доказательства."
+        "en": "From a safer phone ask the manufacturer or dealer what data is shared and whether changes notify the account holder. No phone alert does not rule out a tracker. Ask police or a trusted mechanic about an inspection. Removal can alert the owner. Ask police about preserving evidence first.",
+        "ru": "С безопасного телефона уточните у производителя или дилера, какие данные передаются и получит ли владелец аккаунта уведомления об изменениях. Отсутствие оповещения не исключает трекер. Обсудите осмотр с полицией или надёжным механиком. Снятие могут заметить. Сначала спросите в полиции, как сохранить доказательства."
       },
       "support": [
         {
@@ -200,6 +213,22 @@
           "passage": "Find, identify or disable an item and view past alerts"
         }
       ]
+    },
+    {
+      "support": [
+        {
+          "source": "car",
+          "passage": "Regaining control of car accounts and connected phones"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Plan and document before making changes"
+        }
+      ],
+      "text": {
+        "en": "Only after safety planning and recording evidence when safe, use a safer device to change your car account password. Ask the manufacturer how to revoke access for other users and paired phones, especially if you do not control the account. Make changes only if safe.",
+        "ru": "Сначала продумайте безопасность и, если безопасно, сохраните доказательства. Только когда безопасно, с надёжного устройства смените пароль своего аккаунта автомобиля. Спросите у производителя, как закрыть доступ другим людям и сопряжённым телефонам, особенно если аккаунт не под вашим контролем."
+      }
     }
   ]
 }

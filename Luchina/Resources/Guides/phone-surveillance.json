@@ -8,7 +8,7 @@
   "digitalSection": "tracking",
   "symbol": "lock.iphone",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nistalking": {
       "title": "Stalking",
@@ -216,8 +216,8 @@
     },
     {
       "text": {
-        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
-        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
       },
       "support": [
         {
@@ -232,8 +232,8 @@
     },
     {
       "text": {
-        "en": "Only if safe, record dates, times and events somewhere private. Shared photos or cloud accounts can expose notes. Some apps announce screenshots. If unsure, write down details on paper you can keep safe.",
-        "ru": "Только если безопасно, запишите даты, время и события в недоступном для обидчика месте. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимке экрана. Если сомневаетесь, записывайте на бумаге и храните её в безопасном месте."
+        "en": "Only if safe, privately note dates, times, events and who has access before making changes. Include devices, numbers, sharing and forwarding rules. Shared photos or cloud storage may expose notes. Some apps announce screenshots. Consider paper you can keep safe.",
+        "ru": "Только если безопасно, до изменений запишите даты, время, события и у кого есть доступ. Отметьте устройства, номера, общий доступ и правила пересылки. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимках экрана. Можно записать на бумаге и спрятать её."
       },
       "support": [
         {
@@ -247,6 +247,10 @@
         {
           "source": "record",
           "passage": "Incident logs and original evidence"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Document incidents before changing access"
         }
       ]
     },
@@ -332,6 +336,30 @@
     },
     {
       "text": {
+        "en": "When safe, use a safer device to secure your Apple Account and recovery email. Locked out? Use official recovery. Keep a private way back in. Change both passwords and any reused copies to strong unique passwords. Sign out all sessions. Enable two-factor authentication you control. Stay off monitored devices.",
+        "ru": "Когда безопасно, с другого надёжного устройства защитите Аккаунт Apple и почту восстановления. Доступ закрыт? Начните официальное восстановление. Сохраните личный способ входа. Смените оба пароля и все их повторы на разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите с устройства под наблюдением."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Recover an Apple Account if you cannot sign in"
+        }
+      ]
+    },
+    {
+      "text": {
         "en": "When safe, review devices, trusted numbers and emergency contacts. Where available, check synced computers and iPhone Mirroring. Keep your own way to sign in before removing access. Check other devices and social networks separately.",
         "ru": "Когда безопасно, проверьте устройства, доверенные номера и экстренные контакты. Если доступно, проверьте синхронизированные компьютеры и видеоповтор iPhone. Перед отзывом доступа сохраните свой способ входа. Отдельно проверьте другие устройства и соцсети."
       },
@@ -352,8 +380,8 @@
     },
     {
       "text": {
-        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
-        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. If safe, privately note unfamiliar devices and forwarding rules first. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
       },
       "support": [
         {
@@ -363,13 +391,17 @@
         {
           "source": "appleid",
           "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "cloud",
+          "passage": "Document devices before changing access"
         }
       ]
     },
     {
       "text": {
-        "en": "When safe, set a private iPhone passcode. For up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. Review biometrics too.",
-        "ru": "Когда это безопасно, смените код‑пароль iPhone. Ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Проверьте биометрию."
+        "en": "When safe, change your iPhone passcode to a new one only you know. For up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. Review biometrics too.",
+        "ru": "Когда это безопасно, смените код‑пароль iPhone на новый, известный только вам. Ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Проверьте биометрию."
       },
       "support": [
         {
@@ -379,26 +411,6 @@
         {
           "source": "applecheck",
           "passage": "Manage Sharing & Access and Emergency Reset"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
-        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
-      },
-      "support": [
-        {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
-        },
-        {
-          "source": "mail",
-          "passage": "Account recovery, sign out, forwarding and contacts"
         }
       ]
     },
@@ -416,8 +428,8 @@
     },
     {
       "text": {
-        "en": "Spyware can be hard to detect. Erasing the phone to restore factory settings is different from Emergency Reset. It destroys local data and may destroy evidence. Ask police about an examination first. If unsafe, use another device for private tasks.",
-        "ru": "Шпионскую программу бывает трудно обнаружить. Возврат к заводским настройкам со стиранием телефона отличается от «Экстренного сброса». Он удалит местные данные и может уничтожить доказательства. Сначала спросите в полиции об осмотре. При риске используйте для личных дел другое устройство."
+        "en": "Spyware can be hard to detect. A factory reset is different from Emergency Reset. It erases local data and may destroy evidence. Before erasing, ask police about an examination and, if safe, protect permitted originals in separate private storage. If unsafe, use another device for private tasks.",
+        "ru": "Шпионскую программу бывает трудно обнаружить. Сброс телефона до заводских настроек отличается от «Экстренного сброса». Он стирает местные данные и может уничтожить доказательства. До стирания обсудите осмотр с полицией и, если безопасно, сохраните допустимые оригиналы отдельно в защищённом хранилище. При риске используйте другое устройство."
       },
       "support": [
         {
@@ -427,6 +439,10 @@
         {
           "source": "reset",
           "passage": "Requirements, loss of data and backups"
+        },
+        {
+          "source": "evidence",
+          "passage": "Keep originals in a secure place"
         }
       ]
     },
@@ -448,8 +464,8 @@
     },
     {
       "text": {
-        "en": "You can keep your eSIM when erasing the iPhone. Do not erase it to fix a problem unless the carrier directs you to. If erased, you need a replacement from your carrier. If the erased eSIM used iPhone Handoff, ask the carrier to turn off that service to stop charges.",
-        "ru": "При стирании iPhone можно сохранить eSIM. Для устранения неполадок не удаляйте её без указания оператора. После удаления придётся получить у оператора новую eSIM. Если для удалённой eSIM использовался iPhone Handoff, попросите оператора отключить услугу, чтобы остановить списания."
+        "en": "You can keep your eSIM when erasing the iPhone. Do not erase it to fix a problem unless the carrier directs you to. If erased, you need a replacement from your carrier. If the erased eSIM used iPhone Handoff, ask the carrier to turn off that service to stop charges. Ask the carrier separately to cancel a cellular plan.",
+        "ru": "При стирании iPhone можно сохранить eSIM. Для устранения неполадок не удаляйте её без указания оператора. После удаления придётся получить у оператора новую eSIM. Если для удалённой eSIM использовался iPhone Handoff, попросите оператора отключить услугу, чтобы остановить списания. Для отмены тарифа обратитесь к оператору отдельно."
       },
       "support": [
         {
@@ -460,8 +476,8 @@
     },
     {
       "text": {
-        "en": "If you suspect malicious software and it is safe to replace or erase the phone, set it up as new. Do not restore the backup. Consider a separate account with no link to numbers or accounts the person controls. A reset cannot stop access through another account. Avoid transferring old files or linking old accounts that might expose you.",
-        "ru": "Если подозреваете вредоносное ПО и менять или стирать телефон безопасно, настройте его заново без восстановления копии. Рассмотрите отдельный аккаунт без связи с доступными обидчику номерами и аккаунтами. Сброс не прекращает слежку через другой аккаунт. Не переносите файлы и не подключайте прежние аккаунты, если они могут выдать вас."
+        "en": "If you suspect malicious software and it is safe to replace or erase the phone, set it up as new. Do not restore the backup. Consider a separate account with no link to old numbers or accounts. A reset cannot stop access through another account. Avoid transferring old files or linking old accounts that might expose you.",
+        "ru": "Если подозреваете вредоносное ПО и менять или стирать телефон безопасно, настройте его заново без восстановления копии. Рассмотрите отдельный аккаунт без связи с прежними номерами и аккаунтами. Сброс не прекращает слежку через другой аккаунт. Не переносите файлы и не подключайте прежние аккаунты, если они могут выдать вас."
       },
       "support": [
         {

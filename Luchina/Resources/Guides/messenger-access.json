@@ -8,7 +8,7 @@
   "digitalSection": "accounts",
   "symbol": "message",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "wa": {
       "title": "How to recover a compromised account",
@@ -81,6 +81,15 @@
       "published": "2019-10-23",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "telegram": {
+      "title": "Telegram FAQ",
+      "publisher": "Telegram",
+      "url": "https://telegram.org/faq",
+      "region": "001",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -112,8 +121,8 @@
   "steps": [
     {
       "text": {
-        "en": "Never share a registration code. If someone might retaliate, plan from a safer device before warning others, reporting or disconnecting devices. When safe, warn contacts by another route not to pay or follow links sent in your name.",
-        "ru": "Никому не сообщайте код регистрации. При риске мести продумайте безопасность с другого устройства до предупреждения знакомых, жалоб и отключений. Когда безопасно, другим способом попросите близких не платить и не открывать ссылки от вашего имени."
+        "en": "Never share a registration code. Try to recover your own WhatsApp account before reporting it. A report may lead to a ban and data loss. If retaliation is possible, plan on a safer device first. When safe, warn contacts by another route not to pay or open links sent in your name.",
+        "ru": "Не сообщайте код регистрации. До жалобы на свой аккаунт WhatsApp попробуйте вернуть доступ. Жалоба может привести к блокировке и потере данных. При риске мести сначала составьте план на безопасном устройстве. Когда безопасно, другим путём попросите знакомых не платить и не открывать ссылки от вашего имени."
       },
       "support": [
         {
@@ -132,8 +141,8 @@
     },
     {
       "text": {
-        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
-        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
       },
       "support": [
         {
@@ -148,8 +157,8 @@
     },
     {
       "text": {
-        "en": "Still signed in? If safe, privately note unfamiliar devices before disconnecting them. On the main phone, open Linked Devices in WhatsApp or Settings → Linked devices in Signal. This alone cannot recover a stolen registration.",
-        "ru": "Вход сохранился? Если безопасно, запишите в недоступном другим месте сведения о чужих устройствах перед их отключением. На основном телефоне откройте «Связанные устройства» в WhatsApp или «Настройки» → «Связанные устройства» в Signal. При перехвате регистрации этого недостаточно."
+        "en": "Still signed in? If safe, privately note linked devices before changes. On the main phone, use WhatsApp → Linked Devices or Signal → Settings → Linked devices. When safe, log out each linked WhatsApp device and unlink any untrusted Signal device. This alone cannot recover a stolen registration.",
+        "ru": "Вход сохранился? Если безопасно, до изменений запишите список устройств в недоступном другим месте. На основном телефоне откройте «Связанные устройства» в WhatsApp или «Настройки» → «Связанные устройства» в Signal. Когда безопасно, завершите все связанные сеансы WhatsApp и отвяжите ненадёжные устройства Signal. При захвате регистрации этого недостаточно."
       },
       "support": [
         {
@@ -167,9 +176,57 @@
       ]
     },
     {
+      "support": [
+        {
+          "source": "telegram",
+          "passage": "Stolen phone and active sessions"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Plan and document before revoking access"
+        }
+      ],
       "text": {
-        "en": "If you lost the number, contact your carrier now. Check bank activity and report unknown payments immediately. Once you regain the number, change passwords on affected accounts. For WhatsApp try recovery before reporting your own account.",
-        "ru": "Если вы потеряли контроль над номером, сразу обратитесь к оператору. Немедленно проверьте платежи и сообщите банку о чужих операциях. Вернув номер, смените пароли затронутых аккаунтов. В WhatsApp попробуйте восстановление до жалобы на свой аккаунт."
+        "en": "Telegram still open elsewhere? If safe, privately record sessions. In Settings → Privacy and Security, enable Two-Step Verification. In Settings → Devices, end the lost phone’s session and any other untrusted sessions. For a lost phone, then ask the carrier to block the old SIM and replace it with the same number.",
+        "ru": "Telegram открыт на другом устройстве? Если безопасно, запишите сеансы в недоступном другим месте. В настройках конфиденциальности включите двухэтапную проверку. В настройках в разделе «Устройства» завершите сеанс потерянного телефона и другие ненадёжные сеансы. При потере телефона затем попросите оператора заблокировать SIM и выдать новую с тем же номером."
+      }
+    },
+    {
+      "support": [
+        {
+          "source": "telegram",
+          "passage": "Stolen phone and active sessions"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Plan and document before revoking access"
+        }
+      ],
+      "text": {
+        "en": "Lost the phone and cannot access Telegram on another device? First ask the carrier to block the old SIM and issue a replacement with the same number. Sign in with it on a safer phone. In Settings → Devices, privately note sessions first if safe. When safe, end the lost phone’s session and any other untrusted sessions. Then enable Two-Step Verification.",
+        "ru": "Потеряли телефон и нет доступа к Telegram с других устройств? Сначала попросите оператора заблокировать старую SIM и выдать новую с тем же номером. Войдите с ней на безопасном телефоне. В настройках в разделе «Устройства» сначала запишите сеансы в недоступном другим месте, если безопасно. Когда безопасно, завершите сеанс потерянного телефона и другие ненадёжные сеансы. Затем включите двухэтапную проверку."
+      }
+    },
+    {
+      "text": {
+        "en": "Switching numbers while signed in? Before losing access, use Change Number in WhatsApp. In Telegram, open Settings, tap your number and choose Change Number. Use a number you control without another Telegram account.",
+        "ru": "Меняете номер, пока вы в аккаунте? До потери доступа используйте функцию смены номера в WhatsApp. В Telegram откройте настройки, нажмите свой номер и выберите смену номера. Используйте свой номер без другого аккаунта Telegram."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Register your number again"
+        },
+        {
+          "source": "telegram",
+          "passage": "Change Number in Settings"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Lost the number? Ask the carrier now for a replacement SIM with that number. SIM blocking does not end WhatsApp sessions. From a safer device, check all financial accounts and cards. Report unauthorized changes and charges now. Change affected passwords as soon as you regain the number. Do not wait for WhatsApp.",
+        "ru": "Потеряли номер? Сразу запросите у оператора новую SIM с тем же номером. Блокировка SIM не завершает сеансы WhatsApp. С надёжного устройства проверьте все счета и карты. Сразу сообщите о чужих изменениях и списаниях. Вернув номер, сразу смените затронутые пароли. Не ждите восстановления WhatsApp."
       },
       "support": [
         {
@@ -183,9 +240,25 @@
       ]
     },
     {
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Recover the mailbox and remove unauthorized forwarding"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Plan and document changes first"
+        }
+      ],
       "text": {
-        "en": "To recover WhatsApp, use a safe phone and register the original number again in the official app. Enter the {digits}-digit SMS code only there. This signs other devices out even if you are asked for an unknown two-step PIN. Without that PIN wait {wait} days before retrying.",
-        "ru": "Для восстановления WhatsApp на безопасном телефоне заново зарегистрируйте исходный номер в официальном приложении. Только там введите код из {digits} цифр, полученный по СМС. Это завершит чужие сеансы даже при запросе неизвестного ПИН-кода двухшаговой проверки. Без ПИН-кода повторите попытку через {wait} дней."
+        "en": "Before using email for recovery, secure it on a safer device. If needed, use official recovery. Keep a private way back in. If safe, privately record suspicious access. Change the password and all reused copies to unique passwords. End all sessions, fix recovery details and remove unwanted forwarding. Enable two-factor authentication.",
+        "ru": "Прежде чем восстанавливать доступ через почту, защитите её с надёжного устройства. При необходимости верните доступ официальным путём. Сохраните личный способ входа. Если безопасно, запишите чужие входы в недоступном другим месте. Смените пароль и все повторы на разные пароли. Завершите все сеансы, исправьте данные восстановления и отмените чужую пересылку. Включите двухфакторную защиту."
+      }
+    },
+    {
+      "text": {
+        "en": "Locked out of WhatsApp? On a safe phone, re-register the number currently on the account in the official app. If offered, use a previously verified email only after securing it. Enter the {digits}-digit code from the SMS or phone call only there. This signs other devices out even if you are asked for an unknown two-step PIN. Without that PIN wait {wait} days before retrying.",
+        "ru": "Доступ в WhatsApp закрыт? На безопасном телефоне в официальном приложении заново зарегистрируйте текущий номер аккаунта. Если предложено, используйте заранее подтверждённую почту, только защитив её. Только там введите код из {digits} цифр, полученный по СМС или звонку. Это завершит чужие сеансы даже при запросе неизвестного ПИН-кода двухшаговой проверки. Без ПИН-кода повторите попытку через {wait} дней."
       },
       "support": [
         {
@@ -196,20 +269,8 @@
     },
     {
       "text": {
-        "en": "Switched to a different number but still signed in under the old one? Use Change Number in WhatsApp before losing access.",
-        "ru": "У вас другой номер, но вход в WhatsApp остался по прежнему? Пока есть доступ, используйте функцию смены номера в WhatsApp."
-      },
-      "support": [
-        {
-          "source": "wa",
-          "passage": "Register your number again"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "After recovery, check linked devices again and turn on two-step verification. If the number was stolen, check bank activity and secure email too.",
-        "ru": "После восстановления снова проверьте связанные устройства и включите двухшаговую проверку. При захвате номера проверьте операции в банке и защитите почту."
+        "en": "After recovery, check linked devices again and turn on two-step verification. Do not sign in again on a device that may be monitored.",
+        "ru": "После восстановления снова проверьте связанные устройства и включите двухшаговую проверку. Не входите снова на устройстве, за которым могут следить."
       },
       "support": [
         {
@@ -217,8 +278,8 @@
           "passage": "Register your number again"
         },
         {
-          "source": "swap",
-          "passage": "Regain control of the number and protect accounts"
+          "source": "nnedvphone",
+          "passage": "Use a safer device"
         }
       ]
     },

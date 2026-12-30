@@ -1,5 +1,5 @@
 {
-  "content": "9f7e6552876af526",
+  "content": "25dad7dbda9d33a6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -71,6 +71,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "9f7e6552876af526",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9f7e6552876af526",
+      "findings": [
+        {
+          "text": "Step 4 (RU) | severity: low | Problem: in 'Если он был выключен заранее', the word 'он' can be read as the phone, not Find My. A reader may conclude that a powered-off phone cannot be marked as lost or erased and skip the lock command, although step 2 says the command takes effect after reconnection. | Correction: 'Если «Локатор» не был включён до пропажи, через него нельзя заблокировать или стереть телефон.'",
+          "resolution": "Step 4 repeats Find My by name. Apple distinguishes a disabled service from a phone that is offline."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25dad7dbda9d33a6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25dad7dbda9d33a6",
       "findings": []
     }
   ],

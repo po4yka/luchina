@@ -1,5 +1,5 @@
 {
-  "content": "0b75881fbd8a4b54",
+  "content": "ab01491691afbdd7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -33,6 +33,77 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "0b75881fbd8a4b54",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0b75881fbd8a4b54",
+      "findings": [
+        {
+          "text": "Step 4 (medium): 'Once the number is back' also delays signing out sessions and checking email forwarding. The FTC SIM swap passage ties only password changes to regaining the number. If restoring the line is slow, an intruder can stay in the email account and intercept resets. Correction: say to sign out unknown sessions and check forwarding from a safe device as soon as you can access the account, and keep the password change after the number is recovered, as the source says.",
+          "resolution": "Step 4 now separates the initial session and forwarding checks from password changes after recovery of the number. This follows both FTC guides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54188d9992f4feec",
+      "findings": [
+        {
+          "text": "Steps 4–5 — High: Signing out all sessions before securing an independent recovery method can lock the user out if the attacker changed recovery details. Verify a working recovery method under the user's control before signing out all sessions.",
+          "resolution": "Step 4 now requires a working private recovery method before session removal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54188d9992f4feec",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7c3d7c90c4fa7661",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7c3d7c90c4fa7661",
+      "findings": [
+        {
+          "text": "Steps 4-5, severity low: The user is told to sign out unknown sessions and remove unauthorized recovery methods, devices and forwarding rules, but is never told to record them first. Deleting them can permanently lose the attacker's forwarding address, recovery contact or device details. The supplied cloud passage describes capturing the device list before making changes. Correction, before the sign-out instruction in step 4 in both languages: 'If it does not delay securing your accounts, first note unknown devices, recovery contacts and forwarding addresses.'",
+          "resolution": "Step 4 now keeps a private record of unauthorized access when safe and without delaying protection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab01491691afbdd7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab01491691afbdd7",
       "findings": []
     }
   ],

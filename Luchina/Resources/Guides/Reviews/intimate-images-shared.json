@@ -1,5 +1,5 @@
 {
-  "content": "9e727149870a77f7",
+  "content": "b3ea2de187f3f132",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -63,6 +63,105 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "9e727149870a77f7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e727149870a77f7",
+      "findings": [
+        {
+          "text": "Step 3 | medium | For money demands it says only not to pay. It omits the advice in the card's own NCA source to stop all communication and not meet the offender's other demands, so a victim may keep negotiating or send more images. | Correction (EN and RU): add 'Do not send more images or meet other demands. When safe, save the threats, then stop replying and block.'",
+          "resolution": "The NCA steps now include refusing further demands and stopping replies safely."
+        },
+        {
+          "text": "Step 4 | medium | 'Never save' sexual images of minors, with no instruction against deleting what already exists, can lead a victim to erase the chat or original file. NCA says to avoid deleting messages, images and offender details, and the tools in steps 7 and 8 need the file on the device. | Correction (EN and RU): add 'Do not delete existing messages, files or account details before getting police advice. Do not make new copies of images of minors.'",
+          "resolution": "The evidence step now separates existing records from new copies. The NCA warns that deletion can destroy evidence."
+        },
+        {
+          "text": "Step 7, text and speech | medium | Limits CyberTipline to blackmail. A person whose under-18 image was published without blackmail, and who lacks the original capture device, is left without the route given in takefaq, which directs anyone without that device to CyberTipline and also accepts reports of images found online. | Correction (EN and RU, text and speech): 'If you do not have the original device, or if the image is already online or someone is blackmailing you, report at cybertipline.org from a safer device.'",
+          "resolution": "Both text and speech now give the NCMEC reporting route for publication, blackmail or loss of the original device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16fa79bc04194c01",
+      "findings": [
+        {
+          "text": "Steps 3–4 | High | Evidence collection precedes the warning that screenshots can alert the sender. Move the warning and the prohibition on copying minors’ sexual images before the first collection instruction.",
+          "resolution": "Step 3 now directs the reader to the warnings in step 4 before saving evidence, reporting or blocking."
+        },
+        {
+          "text": "Step 4, Russian | High | The wording suggests someone might notice a screenshot, omitting automatic sender notifications. Explicitly warn that some apps notify the sender.",
+          "resolution": "The Russian text now explicitly warns that the app can notify the sender of a screenshot."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16fa79bc04194c01",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8273471cd57a0cd",
+      "findings": [
+        {
+          "text": "Steps 3–6 — Medium — Step 3 anticipates blocking, but no subsequent step instructs users to block the offender. After preserving evidence and reporting, block the sender on all affected accounts when safe.",
+          "resolution": "Step 6 now blocks the sender after evidence and reporting and only when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8273471cd57a0cd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc360a0cf5ce41f2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc360a0cf5ce41f2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3ea2de187f3f132",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3ea2de187f3f132",
       "findings": []
     }
   ],

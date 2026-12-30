@@ -1,5 +1,5 @@
 {
-  "content": "72af77496ea9017c",
+  "content": "e9812de4f11b0244",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -20,6 +20,119 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "72af77496ea9017c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72af77496ea9017c",
+      "findings": [
+        {
+          "text": "Step 1 (low, Russian): 'Как только возможно, остановитесь' means 'stop as soon as possible', while the English says 'When safe, stop'. This can encourage a hurried stop while driving. Correction: 'Когда это безопасно, остановитесь в безопасном людном месте.'",
+          "resolution": "The Russian step now makes a safe stop conditional on road safety."
+        },
+        {
+          "text": "Step 2 (medium, Russian): 'Если это усилит опасность' means 'if this will increase danger', while the English says to plan first if increased danger is merely possible. The higher threshold may lead users to skip safety planning. Correction: 'Если это может усилить опасность, сначала обсудите...'.",
+          "resolution": "NNEDV warns that changing access may increase the risk. Both languages now call for safety planning on a safer device if that risk is possible."
+        },
+        {
+          "text": "Steps 2 and 3 (medium): Step 2 tells the user to plan with a support service or police before step 3 warns that the phone may be monitored. A user following the order may reveal the plan on a watched phone. Correction: move step 3 before step 2, or say in step 2 to make contact from a safer device.",
+          "resolution": "The safer device and microphone precautions now precede contact with a support service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6c60bec0f5e04d37",
+      "findings": [
+        {
+          "text": "Steps 5–6 — High. The checks omit carrier accounts and family mobile plans that can independently reveal vehicle trips. When safe, ask the carrier about vehicle tracking services and who can access them.",
+          "resolution": "Step 5 adds the mobile carrier and the people who can see location data. Step 6 covers vehicle services separately."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6c60bec0f5e04d37",
+      "findings": [
+        {
+          "text": "Step 1 (RU), low: The English says to stop in a 'safe public place', but the Russian says only a crowded place («в людном месте»). Correction: «остановитесь в безопасном людном месте».",
+          "resolution": "The Russian instruction now specifies a safe public place."
+        },
+        {
+          "text": "Step 6 (RU), low: 'Ask about sharing and change alerts' became a question about which data and notifications are transmitted. The Russian user is not told to ask whether changing access will notify the account holder, which could provoke escalation. Correction: «уточните, какие данные передаются и получит ли владелец аккаунта уведомление об изменениях».",
+          "resolution": "The dealer question now asks if changes trigger notifications to the account holder."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2e0389437317c8e4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2e0389437317c8e4",
+      "findings": [
+        {
+          "text": "Step 5 (medium): The card tells the user to check who has access to the car account, app and paired phones, but never says how to end unauthorized access, so location tracking can continue after it is found. The cited car passage says to change the password from a device that cannot be monitored. Correction: add \"After safety planning and saving evidence, use a safer device to change the car account password and remove unauthorized users and paired phones. If you do not control the account, ask the manufacturer how to end the other person's access.\"",
+          "resolution": "Step 7 now addresses changing the car password and asking the manufacturer about ending access after safety planning."
+        },
+        {
+          "text": "Step 6, EN (medium): \"Ask the manufacturer or dealer about sharing and change alerts\" can be read as an instruction to change the alert settings, which could notify the account holder. RU correctly asks whether the account holder is notified of changes. Correction: \"Ask the manufacturer or dealer what data is shared and whether the account holder is notified of any changes.\"",
+          "resolution": "The English question now names the shared information and whether a change notifies the account holder."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78d82ddfe93c54d6",
+      "findings": [
+        {
+          "text": "Steps 5–7 — High. The card checks the phone plan but overlooks a separate vehicle wireless-service account that can expose trips even after the car account password changes. When safe, check access with the vehicle’s wireless provider and secure that account if you control it.",
+          "resolution": "Step 5 now checks both the phone carrier and the wireless account for the vehicle."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78d82ddfe93c54d6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e9812de4f11b0244",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e9812de4f11b0244",
       "findings": []
     }
   ],

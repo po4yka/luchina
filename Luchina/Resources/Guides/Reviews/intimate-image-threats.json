@@ -1,5 +1,5 @@
 {
-  "content": "add7592e570a5ef7",
+  "content": "f9ecca1f2e57f038",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -499,6 +499,114 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "add7592e570a5ef7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "add7592e570a5ef7",
+      "findings": [
+        {
+          "text": "Step 4 | severity: medium | Problem: the card never says not to delete existing evidence. The NCA passage explicitly warns against deleting messages, images, offender profile details and bank account details. A frightened person may delete the chat or account before reporting. | Correction: add 'Do not delete the chat, your account, the sender's profile details or payment records before reporting.' Keep the existing ban on copying or forwarding sexual images of anyone under 18.",
+          "resolution": "The NCA advises preserving existing messages and payment details. The step now separates preservation from downloading or copying images of minors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c82326f21df7a44b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c82326f21df7a44b",
+      "findings": [
+        {
+          "text": "Step 7, low severity (English and Russian, text and speech): the card says to keep the StopNCII case number and PIN private, but never says to record them. The source tells users to note both down because they cannot be recovered. Without them the user cannot check or withdraw the case. Correction: \"Write down the case number and PIN and keep them somewhere private. They cannot be recovered.\" / \"Запишите номер обращения и ПИН-код и храните их в недоступном другим месте. Восстановить их нельзя.\"",
+          "resolution": "The text and speech now say to write down the case number and PIN, protect them and expect no recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ce810e987d8f829",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ce810e987d8f829",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "96ad956938039d40",
+      "findings": [
+        {
+          "text": "Step 3 — High — The card prohibits payment and further images but omits other demands, including access to a bank account. Explicitly instruct users not to comply with any other demands.",
+          "resolution": "The first step now rejects all other demands in addition to payment and further images."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "96ad956938039d40",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0353b154e3747a7e",
+      "findings": [
+        {
+          "text": "Step 3 — Medium — Contacting the payment provider without requesting recovery omits a time-sensitive opportunity to recover money. Immediately report the payment and request a reversal or refund.",
+          "resolution": "Step 3 now requests reversal or refund immediately through the official provider."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0353b154e3747a7e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f9ecca1f2e57f038",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f9ecca1f2e57f038",
       "findings": []
     }
   ],

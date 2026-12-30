@@ -8,7 +8,7 @@
   "digitalSection": "accounts",
   "symbol": "envelope.badge",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nnedvplan": {
       "title": "Technology Safety Plan",
@@ -61,6 +61,15 @@
       "url": "https://support.apple.com/en-us/102560",
       "region": "001",
       "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloud": {
+      "title": "Cloud Storage and Safety",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/survivorscloud",
+      "region": "US",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -121,8 +130,8 @@
     },
     {
       "text": {
-        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
-        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected password on this account and on every other account that uses it. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
+        "ru": "Когда это безопасно, используйте другое надёжное устройство для всех этих действий. Сохраните способ входа, который контролируете только вы. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
       },
       "support": [
         {
@@ -141,8 +150,8 @@
     },
     {
       "text": {
-        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
-        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. If safe, privately note unfamiliar devices and forwarding rules first. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
       },
       "support": [
         {
@@ -152,6 +161,10 @@
         {
           "source": "appleid",
           "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "cloud",
+          "passage": "Document devices before changing access"
         }
       ]
     },

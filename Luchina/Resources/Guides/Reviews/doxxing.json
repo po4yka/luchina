@@ -1,5 +1,5 @@
 {
-  "content": "aa5155bbbee36f16",
+  "content": "9975240c700b214b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -76,6 +76,97 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "aa5155bbbee36f16",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aa5155bbbee36f16",
+      "findings": [
+        {
+          "text": "Step 9 (medium): Unknown devices and forwarding are removed with no instruction to record them first, so evidence of access can be lost. The card's own cloud source says to document the device list before making changes. Correction: before the removal sentence, add 'If safe, first privately record unknown devices and forwarding settings.' in both languages.",
+          "resolution": "The cloud guidance supports recording device and forwarding details privately before changing access if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca06325f51b049d5",
+      "findings": [
+        {
+          "text": "Steps 8–9 | High | Signing out all sessions before documenting unknown devices can erase evidence of unauthorized access. Privately record suspicious device and session details first, if safe.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca06325f51b049d5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4483e665909e8e33",
+      "findings": [
+        {
+          "text": "Step 7 — High — Delaying the bank call until after evidence collection, reporting and privacy changes can allow fraudulent payments. Move the instruction to contact the bank immediately after reaching safety and obtaining a safer device.",
+          "resolution": "Step 2 now directs the reader to the bank immediately after the safety instructions."
+        },
+        {
+          "text": "Step 8 — High — Password replacement assumes continued account access. If locked out, start the provider’s official account recovery process from a safer device.",
+          "resolution": "Step 7 now provides official recovery from a safer device."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4483e665909e8e33",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce62ec2f8dcb516f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce62ec2f8dcb516f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9975240c700b214b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9975240c700b214b",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "80f1e512c3781dc4",
+  "content": "48e7c8566ddbd076",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,6 +46,106 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "80f1e512c3781dc4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80f1e512c3781dc4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9347079089a171e3",
+      "findings": [
+        {
+          "text": "Step 4 — High — The Russian warning says captures may be noticed but omits that the sender may receive an automatic notification. Explicitly warn that the app may notify the sender.",
+          "resolution": "The Russian text now explicitly warns that the app can notify the sender of a screenshot."
+        },
+        {
+          "text": "Step 4 — High — The age restriction does not specify age when the image was taken and omits partial nudity. Apply the restriction to nude, partially nude or sexual material depicting someone who was under 18 when recorded.",
+          "resolution": "Step 4 now states age at capture and includes partial and full nudity."
+        },
+        {
+          "text": "Step 8 — High — The tracker instructions omit that disabling Bluetooth, location services or Find My on the phone does not stop an Apple tracker from reporting its location. Explain that the tracker itself must be disabled according to its instructions when safe.",
+          "resolution": "Step 8 distinguishes phone settings from disabling the AirTag itself when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9347079089a171e3",
+      "findings": [
+        {
+          "text": "Step 8 (EN and RU), medium: 'Before disabling anything' presents disabling the tracker as the normal next action, with no warning that this can alert the person and escalate danger. The cited NNEDV passage says to plan for the abuser's response and document evidence before removing a tracker. The supplied eSafety passage says it may be best to photograph the tracker, leave it in place and report it to police when safe. Step 7 does not mention trackers. Correction: 'Disabling or moving a tracker may alert the person. If safe, photograph it in place and note the location, time and identifying details. Plan with police or a support service before you disable or move it. If you are in danger, go to a safe public place and call emergency services.'",
+          "resolution": "Step 8 now warns about detection, avoids private addresses and calls for planning with police before handling the tracker. Step 1 covers immediate danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16c6b9687aec9a8c",
+      "findings": [
+        {
+          "text": "Step 6 — High — Recording details before a factory reset does not preserve original evidence stored only on the phone. When safe, preserve permitted originals separately in secure storage and consult police about preserving the device before resetting it.",
+          "resolution": "Step 6 now protects permitted originals separately and asks police about the device before reset."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16c6b9687aec9a8c",
+      "findings": [
+        {
+          "text": "Step 6, low: The English warns that \"Erasing a phone can destroy evidence\", but the Russian says only \"Сброс может уничтожить доказательства\", without saying what is reset. Directly after a sentence about a post, and especially when read aloud, the warning against wiping the phone can be missed. Correction: \"Сброс телефона до заводских настроек может уничтожить доказательства.\"",
+          "resolution": "The Russian warning now names a phone factory reset."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8796c3ca618a829e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8796c3ca618a829e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48e7c8566ddbd076",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48e7c8566ddbd076",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "6ead4a49f7698335",
+  "content": "e817a2afb72e3d77",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -41,6 +41,167 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "6ead4a49f7698335",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6ead4a49f7698335",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU), medium: The step says to change only the password of the accessed account. If that password is reused, other accounts stay open to the intruder. The supplied FTC fraud passage says to change it on other accounts too. Correction: 'Change the password here and on every account where you used it' / 'Смените пароль здесь и везде, где он повторяется.'",
+          "resolution": "The FTC recommends changing the password wherever the person reused it. Step 5 now covers each affected account."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26460d711e0c6983",
+      "findings": [
+        {
+          "text": "Step 1 — High — Contacting a bank or payment service alone omits the time-sensitive recovery request. Tell anyone who paid to report the fraud immediately to the provider used and request reversal or refund where possible.",
+          "resolution": "Step 1 asks people who paid to request reversal or refund now."
+        },
+        {
+          "text": "Step 5 — High — The recovery instructions omit the warning against signing back in on a monitored device, which can expose new credentials. Keep recovered accounts off suspected monitored devices.",
+          "resolution": "Step 5 now keeps recovered accounts off suspect devices."
+        },
+        {
+          "text": "Step 5 — High — Checking only sent messages can miss deleted password-reset emails and further account takeovers. Check deleted messages and secure any other affected accounts.",
+          "resolution": "Step 3 adds deleted reset messages and other affected accounts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26460d711e0c6983",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU), medium: The step ends all sessions and removes forwarding without first recording the unauthorized access. Step 4 only covers recording the fake profile and conversation. These changes can erase evidence of unknown devices, sign-ins and mail rules, and the supplied cloud and location passages advise documenting before changes. Correction: before 'End all sessions', add 'If safe, first privately record unknown devices, sign-ins, changed recovery contacts and forwarding rules.'",
+          "resolution": "Step 4 now covers safe recording of sign-ins, devices, recovery details and forwarding before changes."
+        },
+        {
+          "text": "Step 5 (EN and RU), low: The cited FTC passage says to update security software, scan the device and delete suspicious software before account recovery. The cited NNEDV passage says not to access updated accounts from a device that may be monitored. The step omits both, so signing in again on an infected or monitored device can expose the new password. Correction: add 'Do this on the safer device. Do not sign back in on a device that may be infected or monitored.'",
+          "resolution": "Step 5 now requires a safer device and warns against use of suspect devices. The card addresses impersonation, which does not in itself show a device infection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b605200f1fcb862",
+      "findings": [
+        {
+          "text": "Step 5 — High — Both languages instruct users to replace reused passwords without explicitly changing the compromised account’s own password. Change that password even if it was unique, then replace any reused copies.",
+          "resolution": "Step 5 now explicitly changes the compromised password as well as any reused copies."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b605200f1fcb862",
+      "findings": [
+        {
+          "text": "Step 5, medium: Both languages say to replace the password only \"everywhere you reused it\" (\"везде, где он повторялся\"). Someone who can still sign in and never reused the password is not told to change it on the compromised account. The intruder could then sign back in after sessions are ended. The FTC passage lists changing that account's password first. Correction: \"Change this account's password and any reused copies to different, unique passwords\" / \"Смените пароль этого аккаунта и все его повторы на разные уникальные пароли\".",
+          "resolution": "The recovery step now explicitly replaces the account password even if it was unique."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e1ec3f53a9e0c87e",
+      "findings": [
+        {
+          "text": "Step 3 — High: Securing other affected accounts before step 4 can erase evidence of unauthorized access. When safe, document suspicious access and settings before changing those accounts.",
+          "resolution": "Step 5 now secures the other accounts after recording access and checking the risk of retaliation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e1ec3f53a9e0c87e",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU), medium: \"Secure other affected accounts too\" / \"Защитите и другие затронутые аккаунты\" comes before step 4 says to record unknown sign-ins, devices, recovery contacts and forwarding rules, and before the step 5 retaliation warning. Followed in order, it can erase evidence and alert an abuser. The cloud and nnedvplan passages say to document and plan for safety before changing access. Correction: move this sentence to the end of step 5 in both languages, so it follows the evidence record and the safety plan.",
+          "resolution": "Securing other accounts now follows the evidence instructions and safety plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1144b66b33b5c44b",
+      "findings": [
+        {
+          "text": "Step 5 — High. The Russian question «В аккаунт вошли?» can mean that the user successfully signed in, leading locked-out victims to skip recovery. Make suspected unauthorized access or account takeover the condition for this step.",
+          "resolution": "The Russian question now explicitly asks about suspected access by someone else."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1144b66b33b5c44b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "33427802308d82c1",
+      "findings": [
+        {
+          "text": "Step 5 — High — Ending all sessions before confirming a recovery method under the user's control can lock them out if the attacker changed recovery details. Verify a private recovery method before ending all sessions.",
+          "resolution": "Step 5 now verifies a private recovery method before changing passwords and ending sessions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "33427802308d82c1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e817a2afb72e3d77",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e817a2afb72e3d77",
       "findings": []
     }
   ],

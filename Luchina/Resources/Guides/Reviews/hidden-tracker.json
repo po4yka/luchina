@@ -1,5 +1,5 @@
 {
-  "content": "e508a2dfe8c4baaf",
+  "content": "7bd79578e7447af5",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1489,6 +1489,77 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "e508a2dfe8c4baaf",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e508a2dfe8c4baaf",
+      "findings": [
+        {
+          "text": "Step 9 | severity: medium | Problem: the step allows disabling the item without first documenting it where it was found. The eSafety passage says it may be best to photograph a tracker, leave it in place and report it to police when safe. NNEDV says to make a safety plan and document evidence before removing a device. Step 8 mentions a serial number only for AirTag. | Correction: add before the disabling instruction: 'If safe, first photograph the item where you found it, note the place, time and any serial number, and leave it in place until you have asked police.'",
+          "resolution": "Step 7 now covers recording the item where found if safe and asking police before moving or disabling it. This follows eSafety and NNEDV."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "86d44a97d92b078f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "86d44a97d92b078f",
+      "findings": [
+        {
+          "text": "Step 10 (EN and RU), medium: The step says to turn on Location Services and Find My iPhone and turn off Airplane Mode, with only a generic 'when safe'. It does not say that this can expose the phone's own location to anyone with access to the user's account or existing location sharing (the gps passage says anyone with account access can see the phone's location). Correction: before the settings, tell the user to first make sure the person has no access to their Apple Account or shared location, because these settings can reveal the phone's location.",
+          "resolution": "The settings step now warns that people with account or shared location access may see the location. It makes the changes conditional on safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d406a7e735e10780",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d406a7e735e10780",
+      "findings": [
+        {
+          "text": "Step 10, EN and RU (medium): \"These changes may reveal where you are\" follows a sentence about turning Bluetooth or Location Services off, so it reads as if switching them off exposes the user. The risk comes from switching Location Services and Find My iPhone on while others have account access or location sharing. The misreading could lead someone to keep location on or enable it unsafely. Correction: \"If others can access your account or you share your location, turning Location Services or Find My iPhone on may reveal where you are.\" In RU, replace \"эти изменения\" with \"включение геолокации или функции «Найти iPhone»\".",
+          "resolution": "The warning identifies turning on Location Services or Find My iPhone as the possible location disclosure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7bd79578e7447af5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7bd79578e7447af5",
       "findings": []
     }
   ],

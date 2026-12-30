@@ -8,7 +8,7 @@
   "digitalSection": "threats",
   "symbol": "house.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nistalking": {
       "title": "Stalking",
@@ -160,8 +160,8 @@
     },
     {
       "text": {
-        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
-        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history. Payment details exposed? Call your bank on its official number now.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории. Раскрыты платёжные данные? Сразу звоните в банк по официальному номеру."
       },
       "support": [
         {
@@ -171,6 +171,10 @@
         {
           "source": "nnedvplan",
           "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
         }
       ]
     },
@@ -252,8 +256,8 @@
     },
     {
       "text": {
-        "en": "When safe, restrict profiles, check photo location data and ask friends to remove identifying details. If passwords were exposed, secure affected accounts. For exposed payment details, call the bank now using its official number.",
-        "ru": "Когда безопасно, ограничьте доступ к профилям, проверьте геоданные фото и попросите друзей убрать сведения о вас. При утечке паролей защитите затронутые аккаунты. При утечке платёжных данных сразу звоните в банк по официальному номеру."
+        "en": "When safe, restrict profiles, check photo location data and ask friends to remove identifying details. If passwords were exposed, secure affected accounts. Locked out? Use the provider’s official recovery from a safer device.",
+        "ru": "Когда безопасно, ограничьте доступ к профилям, проверьте геоданные фото и попросите друзей убрать сведения о вас. При утечке паролей защитите затронутые аккаунты. Доступ закрыт? С надёжного устройства начните официальное восстановление у поставщика услуги."
       },
       "support": [
         {
@@ -267,17 +271,13 @@
         {
           "source": "mail",
           "passage": "Account recovery, sign out, forwarding and contacts"
-        },
-        {
-          "source": "fraud",
-          "passage": "Payments, personal information and remote access"
         }
       ]
     },
     {
       "text": {
-        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
-        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+        "en": "When safe, use a safer device. Keep a recovery method only you control. If safe, privately record unknown devices, sessions and forwarding rules first. Change passwords for compromised accounts and anywhere you reused them. Use unique passwords. Sign out all sessions. Set up two-factor authentication you control. Avoid signing in on a monitored device.",
+        "ru": "Когда безопасно, работайте с надёжного устройства. Сохраните личный способ восстановления. Если безопасно, сначала запишите чужие устройства, сеансы и пересылки в недоступном другим месте. Смените пароли затронутых аккаунтов и везде, где они повторялись. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите с устройства под наблюдением."
       },
       "support": [
         {
@@ -291,13 +291,17 @@
         {
           "source": "mail",
           "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "cloud",
+          "passage": "Record devices before revoking access"
         }
       ]
     },
     {
       "text": {
-        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
-        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
       },
       "support": [
         {
@@ -307,6 +311,10 @@
         {
           "source": "appleid",
           "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "cloud",
+          "passage": "Document devices before removing access"
         }
       ]
     }

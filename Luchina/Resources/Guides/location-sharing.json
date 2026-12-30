@@ -8,7 +8,7 @@
   "digitalSection": "tracking",
   "symbol": "location.circle",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nistalking": {
       "title": "Stalking",
@@ -192,8 +192,8 @@
     },
     {
       "text": {
-        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
-        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
       },
       "support": [
         {
@@ -208,8 +208,8 @@
     },
     {
       "text": {
-        "en": "Only if safe, record dates, times and events somewhere private. Shared photos or cloud accounts can expose notes. Some apps announce screenshots. If unsure, write down details on paper you can keep safe.",
-        "ru": "Только если безопасно, запишите даты, время и события в недоступном для обидчика месте. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимке экрана. Если сомневаетесь, записывайте на бумаге и храните её в безопасном месте."
+        "en": "Only if safe, privately note dates, times, events and who has access before making changes. Include devices, numbers, sharing and forwarding rules. Shared photos or cloud storage may expose notes. Some apps announce screenshots. Consider paper you can keep safe.",
+        "ru": "Только если безопасно, до изменений запишите даты, время, события и у кого есть доступ. Отметьте устройства, номера, общий доступ и правила пересылки. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимках экрана. Можно записать на бумаге и спрятать её."
       },
       "support": [
         {
@@ -223,13 +223,17 @@
         {
           "source": "record",
           "passage": "Incident logs and original evidence"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Document incidents before changing access"
         }
       ]
     },
     {
       "text": {
-        "en": "When safe, review Find My, family services, maps and locations in chats. On iOS {ios} or later check Settings → Privacy & Security → Safety Check if available. Review other services separately.",
-        "ru": "Когда безопасно, проверьте «Локатор», семейные сервисы, карты и геопозицию в чатах. На iOS {ios} или новее, если доступно, откройте «Настройки» → «Конфиденциальность и безопасность» → «Проверка безопасности». Остальные сервисы проверьте отдельно."
+        "en": "When safe, review Find My, family services, maps and chat locations. On iOS {ios} or later use Settings → Privacy & Security → Safety Check → Manage Sharing & Access if available. Review other services separately. Only if safe, stop unwanted sharing and verify it stopped.",
+        "ru": "Когда безопасно, проверьте «Локатор», семейные сервисы, карты и геопозицию в чатах. На iOS {ios} или новее, если доступно, откройте «Настройки» → «Конфиденциальность и безопасность» → «Проверка безопасности» → «Управление доступом». Остальные сервисы проверьте отдельно. Только если безопасно, закройте ненужный доступ и проверьте результат."
       },
       "support": [
         {
@@ -248,8 +252,8 @@
     },
     {
       "text": {
-        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
-        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected password on this account and on every other account that uses it. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
+        "ru": "Когда это безопасно, используйте другое надёжное устройство для всех этих действий. Сохраните способ входа, который контролируете только вы. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
       },
       "support": [
         {
@@ -268,8 +272,8 @@
     },
     {
       "text": {
-        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
-        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. If safe, privately note unfamiliar devices and forwarding rules first. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
       },
       "support": [
         {
@@ -279,13 +283,17 @@
         {
           "source": "appleid",
           "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "cloud",
+          "passage": "Document devices before changing access"
         }
       ]
     },
     {
       "text": {
-        "en": "Consider car services, physical trackers in the car or your belongings, watches, children’s devices and a family mobile plan. A phone check alone cannot exclude these sources. Avoid taking a possible tracker to a private address.",
-        "ru": "Учитывайте сервисы автомобиля, метки в машине и вещах, часы, устройства детей и семейный тариф. Проверка телефона не исключает эти источники. Не направляйтесь с возможным трекером по частному адресу."
+        "en": "Cars, family phone plans, watches, children’s devices and trackers can reveal your location. Avoid taking a tracker to a private address. Before moving or disabling it, plan with police. Only if safe, first note where and when you found it and photograph it in place.",
+        "ru": "Машина, семейный тариф, часы, устройство ребёнка или трекер могут выдать маршрут. Не везите трекер по частному адресу. До перемещения или отключения обсудите действия с полицией. Только если безопасно, до этих действий запишите место и время находки и сфотографируйте её на месте."
       },
       "support": [
         {
@@ -299,13 +307,17 @@
         {
           "source": "nnedvplan",
           "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "evidence",
+          "passage": "Record the tracker where it was found if safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Before sharing photos or videos, check location details and visible landmarks. Ask friends not to tag you or publish your route. Offline, delay sharing until you can check.",
-        "ru": "Перед отправкой фото или видео проверьте геоданные и заметные ориентиры. Попросите друзей не отмечать вас и не публиковать маршрут. Без сети отложите отправку до проверки."
+        "en": "Do not share photos or videos that show your location. In Photos, turn off Location in sharing options and verify that the location is not included. Check visible landmarks too. If unsure, wait. Ask friends not to tag you or post your route.",
+        "ru": "Не отправляйте фото и видео, которые выдают ваше местоположение. В «Фото» выключите геопозицию в параметрах отправки и убедитесь, что она не включена в файл для отправки. Проверьте и видимые ориентиры. Если сомневаетесь, отложите отправку. Попросите друзей не отмечать вас и не публиковать маршрут."
       },
       "support": [
         {

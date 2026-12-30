@@ -1,5 +1,5 @@
 {
-  "content": "479d1fa85f3a7f8c",
+  "content": "9480e1a299c12b82",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -20,6 +20,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "479d1fa85f3a7f8c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "479d1fa85f3a7f8c",
+      "findings": [
+        {
+          "text": "Steps 2 and 3 (medium): Step 2 tells the user to plan with a support service, but the warning to use a device the person has never accessed comes only in step 3. A user following the order may contact the service on a monitored phone and reveal the plan. Correction: move step 3 before step 2, or say in step 2 to contact the service from a safer device.",
+          "resolution": "The safer device and microphone precautions now precede contact with a support service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9480e1a299c12b82",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9480e1a299c12b82",
       "findings": []
     }
   ],

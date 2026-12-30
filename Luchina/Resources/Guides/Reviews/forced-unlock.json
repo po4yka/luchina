@@ -1,5 +1,5 @@
 {
-  "content": "c32fe9fb36c9226b",
+  "content": "11cd9d4a0c85617c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -37,6 +37,132 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "c32fe9fb36c9226b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c32fe9fb36c9226b",
+      "findings": [
+        {
+          "text": "Step 6 (EN), medium: 'Set a private iPhone passcode' does not clearly say to replace the exposed passcode, while the Russian says to change it ('смените код‑пароль'). A user who already has a passcode may leave the known one active. Correction: 'When safe, change your iPhone passcode to a new one that only you know.'",
+          "resolution": "Step 6 now explicitly replaces the old code in both languages before the Apple instructions for expiring it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f02666b33ca3507",
+      "findings": [
+        {
+          "text": "Steps 5–9 | High | The guide checks connected devices but does not instruct users to preserve suspicious access records before signing out sessions or removing devices. Document those records privately before changes, if safe.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f02666b33ca3507",
+      "findings": [
+        {
+          "text": "Step 9, medium: EN and RU tell the user to remove unknown devices and mail/SMS forwarding without first recording them. This can destroy evidence of who had access. The cloud passage describes capturing the device list before making changes, and the nnedvplan passage says to document evidence before cutting off access. Correction: before the removal sentence add 'If safe, first privately record unknown devices and forwarding rules.' / 'Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте.' Cite the cloud source.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbf2d493d53b984a",
+      "findings": [
+        {
+          "text": "Step 5 — High — Checking location sharing without stopping unauthorized sharing can leave the attacker able to track the victim. After safety planning and documentation, stop unwanted location sharing when safe.",
+          "resolution": "Step 5 now stops unwanted sharing after safety planning and documentation, only when safe."
+        },
+        {
+          "text": "Step 8 — High — Changing only an exposed password misses accounts compromised through the unlocked phone without password disclosure. Change the passwords of compromised accounts and replace any reused passwords.",
+          "resolution": "Step 8 now covers compromised accounts even if their passwords were not disclosed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbf2d493d53b984a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "85eec2a2d70f4d17",
+      "findings": [
+        {
+          "text": "Steps 4–5 — High — Evidence collection precedes the urgent bank call, which can delay action against unauthorized payments. Once physically safe, contact the bank immediately if money is at risk, before documenting the incident.",
+          "resolution": "Step 2 now puts the immediate bank call before recording evidence and after physical safety."
+        },
+        {
+          "text": "Step 6 — High — Reviewing biometrics alone does not revoke access through an unauthorized face or fingerprint. When safe, reset Face ID and enroll only your own face, or remove untrusted fingerprints.",
+          "resolution": "Step 6 adds Face ID reset and Touch ID fingerprint removal when safe, with the Apple instructions for both."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "85eec2a2d70f4d17",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d36200fcf492384",
+      "findings": [
+        {
+          "text": "Step 9 — High. Removing only unknown devices can leave a recognized device controlled by the threatening person trusted. When safe, remove all devices they control after preserving evidence and securing recovery access.",
+          "resolution": "The device review now removes familiar devices controlled by an untrusted person as well as unknown ones, after documentation and recovery checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d36200fcf492384",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "11cd9d4a0c85617c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "11cd9d4a0c85617c",
       "findings": []
     }
   ],

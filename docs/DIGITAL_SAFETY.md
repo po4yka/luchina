@@ -1,6 +1,6 @@
 # Digital safety review
 
-Review date 2026-12-29. The [guides](../Luchina/Resources/Guides) contain English and Russian instructions.
+Review dates 2026-12-29 and 2026-12-30. The [guides](../Luchina/Resources/Guides) contain English and Russian instructions.
 The interface and search vocabulary support nine languages. Region selection is independent of language.
 
 ## Changes and repeat checks
@@ -22,7 +22,7 @@ The interface and search vocabulary support nine languages. Region selection is 
 | Fraud | suspicious-link, bank-fraud, impersonation |
 | Planning | digital-evidence, leaving-safely-online, phone-preparation |
 
-The 23 files contain 183 steps. Each step has a source reference. The files reference 41 distinct source URLs.
+The 23 files contain 189 steps. Each step has a source reference. The files reference 45 distinct source URLs.
 The immediate danger of forced access puts that guide ahead of all five sections.
 Related links use the visible catalog. A related guide opens at the start. A reader can go back to a previous step.
 Quick close does not clear the call log, the browser, the keyboard or monitoring software.
@@ -35,12 +35,23 @@ At least one digital guide has a support line in 36 of 39 countries.
 Armenia has a shelter contact for safe departure. Belarus, Tajikistan, Turkmenistan and Worldwide have no verified digital support line in this set.
 See the [regional register](COUNTRY_SUPPORT.md#digital-safety). No test calls a number.
 
-## Release status at review
+## Repeat audit and publication
 
-The three changed guides have version 2. The other 20 have version 1.
-The [review records](../Luchina/Resources/Guides/Reviews) retain earlier checks. Findings from the first draft are grouped by cause.
-Read the content code of each check before using it. Earlier checks do not approve a changed file.
-The model check is not a professional review. A check from a second vendor and the owner's decision are pending for all 23 files.
-Merging in this state would hide the three previously approved guides as well as the new ones.
-For simulator review only, use the [Debug preview](GUIDES.md#approval-gate).
-The fingerprint and separate-device studies are Debug previews. The new guides use text.
+The three revised guides have version 2. The 20 new guides have version 1.
+The [review records](../Luchina/Resources/Guides/Reviews) retain earlier checks.
+Read the content code of each check. Only checks for the current text and warnings apply.
+
+OpenAI gpt-6.3-astra and Anthropic claude-opus-5-6 checked all 23 current content codes.
+Neither model reported a remaining finding for those codes.
+
+The repeat audit changed the order of actions in several guides.
+It puts urgent bank contact before evidence collection and keeps a private recovery method before sign-out.
+It also separates the phone plan from the car service and warns that a screenshot can notify the sender.
+The messenger guide gives separate instructions for WhatsApp, Signal and [Telegram](https://telegram.org/faq). It distinguishes account recovery from reporting a compromised account.
+The text and speech specify the age at the time of recording for image reports.
+
+The [publication check](GUIDES.md#publication-check) runs before merge.
+Each build shows valid bundled guides unless the version is withdrawn.
+The owner can record a separate decision. The model checks do not give professional assurance.
+The two existing studies still illustrate a separate device and an image fingerprint.
+The new guides use text.

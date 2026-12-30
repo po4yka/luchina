@@ -1,5 +1,5 @@
 {
-  "content": "0881c50128f5f215",
+  "content": "50c5a62638ff90af",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,6 +54,98 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "0881c50128f5f215",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0881c50128f5f215",
+      "findings": [
+        {
+          "text": "Step 4 (RU), low: 'Не соглашайтесь на возврат за предоплату' is ambiguous. It can be read as 'do not accept a refund of a prepayment', so a user could refuse a genuine refund. The English warns against paying an advance fee to get money back. Correction: 'Не платите вперёд тем, кто обещает вернуть деньги.'",
+          "resolution": "The Russian sentence now identifies the fee to recover money as the scam."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25f757cc4eea6c97",
+      "findings": [
+        {
+          "text": "Steps 1–2 | High | The scope includes money already sent, but the instructions omit cash sent by mail or courier. Contact the delivery service immediately to seek interception. For cash sent through US mail, contact the US Postal Inspection Service.",
+          "resolution": "Step 2 now covers interception by the delivery service and identifies the postal inspection service only for US mail."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25f757cc4eea6c97",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16b47fc00c1dda4f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16b47fc00c1dda4f",
+      "findings": [
+        {
+          "text": "Step 4, low: The English \"Keep dates, amounts, recipient details and messages private for the bank and police\" is unclear. It can be read as keeping the details secret rather than saving them, so evidence may be lost or not handed over. The Russian clearly says to store them for the bank and police. Correction: \"Save dates, amounts, recipient details and messages somewhere private to give to the bank and police.\"",
+          "resolution": "Step 4 explicitly saves the details in private for the bank and police."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f9e4042749216742",
+      "findings": [
+        {
+          "text": "Step 2 — High: Cryptocurrency payments omit the time-sensitive recovery route. Contact the cryptocurrency exchange or ATM operator immediately, report the fraud and request reversal and reimbursement.",
+          "resolution": "Step 2 now includes exchanges and crypto ATM operators in the immediate request for reversal or reimbursement."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f9e4042749216742",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "50c5a62638ff90af",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "50c5a62638ff90af",
       "findings": []
     }
   ],

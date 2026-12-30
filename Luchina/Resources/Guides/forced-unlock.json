@@ -8,7 +8,7 @@
   "digitalSection": "threats",
   "symbol": "lock.open",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "toronto": {
       "title": "Street Robbery Safety",
@@ -117,6 +117,33 @@
       "published": "2023-08-01",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "check": {
+      "title": "Safety Check for an iPhone with iOS 16 or later",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-euro/guide/personal-safety/-ips2aad835e1/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "faceid": {
+      "title": "About Face ID advanced technology",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102381",
+      "region": "001",
+      "published": "2026-09-18",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "touchid": {
+      "title": "Manage Touch ID fingerprints",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/guide/personal-safety/ipseededc3a8/web",
+      "region": "001",
+      "published": "2025-10-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -158,8 +185,8 @@
     },
     {
       "text": {
-        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
-        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history. Once safe, if money is at risk, call the bank immediately.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории. Как только будете в безопасности, при угрозе деньгам немедленно звоните в банк."
       },
       "support": [
         {
@@ -169,13 +196,17 @@
         {
           "source": "nnedvplan",
           "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "check",
+          "passage": "Manage sharing and access"
         }
       ]
     },
     {
       "text": {
-        "en": "Searching for spyware, blocking someone or changing access may alert them and increase danger. If this is possible, make a safety plan with a violence support service or police before making changes.",
-        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Если это усилит опасность, сначала обсудите план безопасности со службой помощи пострадавшим от насилия или полицией."
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
       },
       "support": [
         {
@@ -210,8 +241,8 @@
     },
     {
       "text": {
-        "en": "Once safe, consider what was visible or changed. If money is at risk, call the bank immediately. From a safe device check account recovery details, connected devices and location sharing.",
-        "ru": "В безопасности вспомните, что могли увидеть или изменить. При угрозе деньгам немедленно звоните в банк. С безопасного устройства проверьте способы восстановления аккаунта, подключённые устройства и передачу геопозиции."
+        "en": "Once safe, consider what was visible or changed. From a safe device check account recovery details, connected devices and location sharing. After safety planning and documenting access, stop unwanted location sharing only if safe.",
+        "ru": "В безопасности вспомните, что могли увидеть или изменить. С безопасного устройства проверьте способы восстановления аккаунта, подключённые устройства и передачу геопозиции. После оценки рисков и фиксации доступа отключите ненужную передачу геопозиции, только если безопасно."
       },
       "support": [
         {
@@ -230,8 +261,8 @@
     },
     {
       "text": {
-        "en": "When safe, set a private iPhone passcode. For up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. Review biometrics too.",
-        "ru": "Когда это безопасно, смените код‑пароль iPhone. Ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Проверьте биометрию."
+        "en": "When safe, change the iPhone passcode to a new one that only you know. For up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. If someone else may have added biometrics, reset Face ID or delete untrusted Touch ID fingerprints when safe.",
+        "ru": "Когда это безопасно, смените код‑пароль iPhone на новый, известный только вам. Ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Если могли добавить чужую биометрию, когда безопасно, сбросьте Face ID или удалите чужие отпечатки Touch ID."
       },
       "support": [
         {
@@ -241,6 +272,14 @@
         {
           "source": "applecheck",
           "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "faceid",
+          "passage": "Reset Face ID"
+        },
+        {
+          "source": "touchid",
+          "passage": "Delete a fingerprint"
         }
       ]
     },
@@ -266,8 +305,8 @@
     },
     {
       "text": {
-        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected account password and any copies elsewhere. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
-        "ru": "Когда это безопасно, с другого надёжного устройства сохраните независимый способ входа. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+        "en": "When safe, use a safer device. Keep a recovery method only you control. If safe, privately record unknown devices, sessions and forwarding rules first. Change passwords for compromised accounts and anywhere you reused them. Use unique passwords. Sign out all sessions. Set up two-factor authentication you control. Avoid signing in on a monitored device.",
+        "ru": "Когда безопасно, работайте с надёжного устройства. Сохраните личный способ восстановления. Если безопасно, сначала запишите чужие устройства, сеансы и пересылки в недоступном другим месте. Смените пароли затронутых аккаунтов и везде, где они повторялись. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите с устройства под наблюдением."
       },
       "support": [
         {
@@ -281,13 +320,17 @@
         {
           "source": "mail",
           "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "cloud",
+          "passage": "Record devices before revoking access"
         }
       ]
     },
     {
       "text": {
-        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the providers. When safe, remove unknown devices, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
-        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у провайдеров, что адреса и номера под вашим контролем. Когда безопасно, удалите чужие устройства, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
       },
       "support": [
         {
