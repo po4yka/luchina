@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "light-and-heat-without-power",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "lightbulb.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
     "candle": {
       "title": "Candle Fire Safety",
@@ -17,6 +17,42 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "cuts": {
       "title": "Power cuts",
       "publisher": "Scottish Fire and Rescue Service",
@@ -25,15 +61,6 @@
       "published": "2026-10-28",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "powercut": {
-      "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -53,13 +80,13 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "cohome": {
-      "title": "Carbon monoxide: Preventing exposure",
-      "publisher": "Health Canada",
-      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
-      "region": "CA",
-      "published": "2024-11-12",
-      "checked": "2026-12-26",
+    "heaters": {
+      "title": "Heating safety",
+      "publisher": "Gloucestershire Fire and Rescue Service",
+      "url": "https://www.gloucestershire.gov.uk/glosfire/your-safety/safety-in-the-home/heating-safety/",
+      "region": "GB",
+      "published": "2025-11-05",
+      "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "outage": {
@@ -71,23 +98,59 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "co": {
-      "title": "Carbon monoxide poisoning",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
       "region": "GB",
-      "published": "2025-12-16",
+      "published": "2026-10-21",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "heaters": {
-      "title": "Heating safety",
-      "publisher": "Gloucestershire Fire and Rescue Service",
-      "url": "https://www.gloucestershire.gov.uk/glosfire/your-safety/safety-in-the-home/heating-safety/",
-      "region": "GB",
-      "published": "2025-11-05",
-      "checked": "2026-12-27",
+    "socket": {
+      "title": "Appliance and Electrical Fire Safety",
+      "publisher": "US Fire Administration",
+      "region": "US",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "candlegap": {
+      "title": "GSS-003 Candles and Open Flame",
+      "publisher": "Presidio Trust Fire Marshal",
+      "url": "https://wp.presidio.gov/wp-content/uploads/2024/12/GSS-003-Candles-and-Open-Flame-9.11.2023-accessible.pdf",
+      "region": "US",
+      "published": "2023-09-11",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -106,14 +169,20 @@
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     },
     "clear-metre": {
       "amount": 1,
       "unit": "metre",
       "source": "heaters",
       "quote": "Keep heaters away from curtains and furniture and fixings by 1m (3')"
+    },
+    "candle-gap": {
+      "amount": 1,
+      "unit": "foot",
+      "source": "candlegap",
+      "quote": "Keep candles at least one foot away from anything that can burn"
     }
   },
   "title": {
@@ -129,6 +198,29 @@
     "ru": "свеча лампа керосинка обогреватель холод освещение отопление нет света греться генератор датчик угарного газа холодно"
   },
   "steps": [
+    {
+      "text": {
+        "en": "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
+      },
+      "support": [
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
     {
       "text": {
         "en": "Use battery or wind-up lights, not candles. Where medical oxygen is in use, only battery lights: no flame.",
@@ -155,8 +247,24 @@
     },
     {
       "text": {
-        "en": "If you must use a candle, put it in a stable holder on a heat-resistant surface, away from anything that can burn or knock it over. No candles in bedrooms, bathrooms or sleeping places. Do not carry it.",
-        "ru": "Если без свечи не обойтись, ставьте её в устойчивый подсвечник на жаропрочной поверхности, подальше от всего, что может загореться, и там, где не опрокинут. Не зажигайте свечи в спальне, ванной и там, где спят. Не ходите со свечой."
+        "en": "Keep heaters and large appliances off during an outage. Once safe power returns, use a suitable wall socket directly, without adapters, extensions or power strips.",
+        "ru": "При отключении оставьте обогреватели и крупную технику выключенными. Когда питание безопасно восстановится, подключайте их прямо в подходящую настенную розетку без переходников, удлинителей и сетевых фильтров."
+      },
+      "support": [
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Prefer a battery light. With medical oxygen never use candles. Elsewhere, if a candle is unavoidable, use a stable holder on a heat-resistant surface where it cannot be knocked over. Keep at least {candle-gap} foot from anything that burns. Avoid bedrooms, bathrooms and sleeping places. Never carry a lit candle.",
+        "ru": "Выберите фонарь. При использовании медицинского кислорода свечи запрещены. В других местах, если без свечи нельзя, выберите устойчивый подсвечник на жаростойкой поверхности, где его не опрокинут. До горючих вещей оставьте минимум {candle-gap} фут. Не ставьте в спальне, ванной и там, где спят. Не переносите зажжённую свечу."
       },
       "support": [
         {
@@ -166,6 +274,14 @@
         {
           "source": "cuts",
           "passage": "Lighting your home"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "candlegap",
+          "passage": "Candle clearance"
         }
       ]
     },
@@ -203,8 +319,8 @@
     },
     {
       "text": {
-        "en": "Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.",
-        "ru": "Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит."
+        "en": "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas. Use only indoor-rated heaters and lamps inside. Ventilate as instructed. Check flues for obstructions, especially after snow. Never move them while lit. Use working smoke alarms too. Keep heaters stable, at least {clear-metre} metre and more than {clear} feet from combustibles. Switch off before sleep or leaving the room. No portable gas cylinder heaters in high-rise flats. Keep fuel lamps clear of fabrics. Never cover them. Change gas cylinders outdoors only.",
+        "ru": "На каждом этаже нужны исправные датчики угарного газа с резервным питанием. Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит. В помещении используйте только предназначенные для него обогреватели и лампы. Проветривайте по инструкции. Проверяйте, свободны ли дымоходы, особенно после снегопада. Не переносите горящие приборы. Проверьте и дымовые извещатели. Ставьте обогреватели устойчиво, не менее чем в {clear-metre} метре и более чем в {clear} футах от горючего. Выключайте перед сном и выходом из комнаты. В квартирах высотных домов не используйте переносные обогреватели с газовым баллоном. Уберите топливные лампы подальше от тканей. Не накрывайте их. Газовые баллоны меняйте только на улице."
       },
       "support": [
         {
@@ -226,13 +342,25 @@
         {
           "source": "outage",
           "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting and heating"
+        },
+        {
+          "source": "heaters",
+          "passage": "Heating safety"
+        },
+        {
+          "source": "fires",
+          "passage": "Portable heating devices"
         }
       ]
     },
     {
       "text": {
-        "en": "Use only an indoor heater or lamp, in a well-ventilated room. Stand it firmly, {clear-metre} metre ({clear} feet) or more from anything that can burn. No cloth on lamps or laundry on heaters. Turn the heater off when you leave the room and before you sleep.",
-        "ru": "Берите только комнатные обогреватели и лампы, комната должна хорошо проветриваться. Ставьте устойчиво, не ближе {clear-metre} метра ({clear} футов) от всего, что может загореться. Не накрывайте лампу и не сушите вещи на обогревателе. Выключайте его, когда выходите из комнаты, и перед сном."
+        "en": "Once safe power returns, put the indoor electric heater on a stable surface. Keep it at least {clear-metre} metre from combustibles and always more than {clear} feet away. Never cover the grille. Switch off before leaving the room or sleeping.",
+        "ru": "После безопасного восстановления питания устойчиво поставьте комнатный электрообогреватель. До горючих предметов оставьте не менее {clear-metre} метра и обязательно больше {clear} футов. Не закрывайте решётку. Перед выходом из комнаты или сном выключите обогреватель."
       },
       "support": [
         {
@@ -263,8 +391,8 @@
     },
     {
       "text": {
-        "en": "Do not move a lit gas or oil heater. Change gas cylinders outdoors. No portable cylinder heaters in high-rise flats. If you smell gas, use the card “Gas cylinder leak or fire” or, for mains gas, “Smell of gas”.",
-        "ru": "Не двигайте работающий обогреватель на газе или жидком топливе. Баллон меняйте на улице. В высотном доме не пользуйтесь обогревателем с газовым баллоном. Если пахнет газом, действуйте по карточке «Утечка или пожар у газового баллона», а если газ из сети, по карточке «Пахнет газом»."
+        "en": "For suspected gas, leave immediately. Warn others as you leave. Do not move equipment or use phones, switches, flames or lifts inside. Call the gas emergency service from outside. Stay out. Never block gas appliance vents. Keep people away. Do not use a suspect appliance until professionally checked.",
+        "ru": "При подозрении на утечку газа сразу выйдите. При выходе предупредите других. Внутри не перемещайте приборы, не пользуйтесь телефоном, выключателями, огнём и лифтом. Снаружи вызовите аварийную газовую службу. Не возвращайтесь. Не закрывайте вентиляцию газовых приборов. Никого не подпускайте. Не используйте подозрительный прибор до проверки специалистом."
       },
       "support": [
         {
@@ -274,58 +402,62 @@
         {
           "source": "cuts",
           "passage": "During a power cut"
+        },
+        {
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
+        },
+        {
+          "source": "heaters",
+          "passage": "Heating safety"
+        },
+        {
+          "source": "gas",
+          "passage": "Gas safety checks"
         }
+      ],
+      "links": [
+        "gas-smell",
+        "gas-cylinder"
       ]
     },
     {
       "text": {
-        "en": "Never heat with a cooker or oven. No grill, camping stove or generator indoors, in a garage, shed, vehicle, camper or tent, even with doors open. Outdoors, {away} metres ({away-feet} feet) or more from windows and doors, a generator also from vents, buildings and garages. Refuel it only when cool. See the card “Use a generator safely”.",
-        "ru": "Не грейтесь плитой или духовкой. Мангал, гриль, туристическую горелку и генератор не используйте в доме, гараже, сарае, машине, кемпере и палатке, даже с открытыми дверями. На улице — не ближе {away} метров ({away-feet} футов) от окон и дверей, генератор — и от отдушин, зданий и гаражей. Генератор заправляйте, только когда он остыл. См. карточку «Как безопасно пользоваться генератором»."
+        "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.",
+        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже даже с открытыми воротами."
       },
       "support": [
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
-        },
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        },
-        {
-          "source": "co",
-          "passage": "How to prevent carbon monoxide poisoning"
-        },
-        {
           "source": "cohome",
-          "passage": "Generator safety"
+          "passage": "Keep carbon monoxide out"
         },
         {
-          "source": "devices",
-          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
+          "source": "outage",
+          "passage": "During a power outage"
         }
+      ],
+      "links": [
+        "generator-safety",
+        "cook-without-power"
       ]
     },
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds, or anyone has headache, dizziness, nausea or vomiting, weakness or great tiredness, confusion, hard breathing, chest or muscle pain or fainting, get everyone out at once. Do not look for the source. Call the emergency number, do not go back, use the card “Carbon monoxide”.",
-        "ru": "Если сработал датчик угарного газа или у кого-то головная боль, головокружение, тошнота или рвота, слабость, сильная усталость, спутанность сознания, одышка, боль в груди или мышцах, обморок, сразу выведите всех на улицу. Не ищите источник. Звоните в экстренную службу, не возвращайтесь и действуйте по карточке «Угарный газ»."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до гаражей, окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
       },
       "support": [
         {
-          "source": "co",
-          "passage": "Symptoms of carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "Immediate action required"
+          "source": "cobasics",
+          "passage": "Portable generators"
         },
         {
           "source": "cohome",
-          "passage": "If your carbon monoxide alarm sounds"
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     },

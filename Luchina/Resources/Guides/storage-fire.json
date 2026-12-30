@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "storage-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "flame.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pv": {
+      "title": "Solar power and battery storage safety",
+      "publisher": "Energex",
+      "region": "AU",
+      "url": "https://www.energex.com.au/outages/be-prepared-for-outages/solar-power-and-battery-storage-safety",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "bess",
+      "quote": "cool with water for 20 minutes"
+    }
+  },
+  "title": {
+    "en": "Home battery fire or damage",
+    "ru": "Пожар или повреждение домашнего накопителя"
+  },
+  "scope": {
+    "en": "For a home battery storage system, including after flooding.",
+    "ru": "Для стационарного домашнего накопителя энергии, в том числе после затопления."
+  },
+  "terms": {
+    "en": "battery energy storage BESS solar smoke flood garage vapour",
+    "ru": "накопитель энергии домашняя батарея станция гараж дым пожар затопление солнечная"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke, flames, fumes, odour, hissing, popping, swelling, leaks or extreme heat, get everyone out immediately. Avoid fumes. Call emergency services from outside. Report a home battery storage system and its location. If trapped by fire, close the door, call now and signal at a window. Close doors as you leave. Stay out.",
+        "ru": "При дыме, огне, испарениях, необычном запахе, шипении, хлопках, вздутии, течи или чрезмерном нагреве сразу выведите всех. Избегайте паров. Снаружи вызовите экстренную службу. Укажите, где стоит домашний накопитель. Если выход отрезан огнём, закройте дверь, сразу звоните и подайте сигнал из окна. Закрывайте за собой двери. Не возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "lithium",
+          "passage": "Signs of a damaged battery and what to do in a fire"
+        }
+      ],
+      "links": [
+        "home-fire",
+        "trapped-by-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay clear. Do not open, disconnect or move the system or fight the fire. There is an explosion risk. Get medical help after smoke or chemical exposure. In a safe place, cool a thermal burn with water for {cooling} minutes and call emergency services.",
+        "ru": "Не приближайтесь. Не вскрывайте, не отключайте и не перемещайте систему. Не тушите пожар сами. Возможен взрыв. После воздействия дыма или химикатов обратитесь за медицинской помощью. В безопасном месте охлаждайте термический ожог водой {cooling} минут и вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "In Case of Emergency, including smoke, chemical exposure and burns"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        }
+      ],
+      "links": [
+        "burns"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay clear of damaged or flooded systems. Never enter water. Solar panels can stay live. If water threatens cables or an inverter, arrange shutdown by a licensed electrician or accredited installer. Never restart damaged equipment. Call the manufacturer or a qualified technician. For damage without fire or flooding, follow the prescribed shutdown procedure only if safe.",
+        "ru": "Не подходите к повреждённой или затопленной системе. Не входите в воду. Солнечные панели могут оставаться под напряжением. Если вода угрожает проводам или инвертору, отключение поручите электрику с допуском или аккредитованному установщику. Не запускайте повреждённую систему. Свяжитесь с производителем или специалистом. При повреждении без пожара и затопления выполняйте предписанное отключение только при отсутствии опасности."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "If your battery is damaged"
+        },
+        {
+          "source": "pv",
+          "passage": "Damaged solar panels and battery systems after severe weather"
+        }
+      ],
+      "links": [
+        "solar-outage"
+      ]
+    },
+    {
+      "text": {
+        "en": "After an emergency, stay out until responders allow you back. Ask the manufacturer or a qualified technician to inspect the system and arrange safe disposal if needed.",
+        "ru": "После аварии не возвращайтесь без разрешения спасателей. Обратитесь к производителю или квалифицированному специалисту для осмотра и при необходимости безопасной утилизации."
+      },
+      "support": [
+        {
+          "source": "bess",
+          "passage": "Signs of damage and emergency response"
+        }
+      ]
+    }
+  ]
+}

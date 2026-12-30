@@ -180,3 +180,20 @@ The [register](../../Luchina/Resources/StudySources.json) uses the new content c
    Record the viewer check and current guide and step in [revisions.json](revisions.json). If a model moved and the design still refers to an earlier revision, put its old step in `designStep`. Remove that field when the full design matches the guide. If the separate design row no longer exists, use `companion` to name the primary study on the same step. Each model still needs its own source record.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
+
+
+## Power outage
+
+In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.
+
+| Step | Model | Check |
+| --- | --- | --- |
+| `generator-safety/3` | `exhaustPath` | Trace the markers away from the windows. Check the clearance in the text. The view has no scale. |
+| `fridge-without-power/1` | `coolerSeal` | Rotate to the hinge side and check the door seals against the cabinet without passing through it. |
+| `power-line-down/1` | `groundGradient` | Compare the two column heights at equal and unequal radii. The contours have no distance scale. |
+| `electricity-water/3` | `wetPanel` | Raise the water across the approach. All controls must remain still. |
+| `battery-warning/3` | `swollenCell` | View the widening gap from the side. Check that no hand approaches the device. |
+| `backfeed/2` | `reverseSupply` | Follow the markers from the building to the pole. No connector or wiring procedure appears. |
+| `extension-cords/2` | `cableHeating` | Watch the markers grow above the windings. The display gives no thermal limit. |
+| `power-budget/4` | `usableCharge` | Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge. |
+| `solar-outage/1` | `daylightArray` | Follow the light across the array. No part of the animation indicates a safe touch point. |

@@ -79,8 +79,8 @@ class GuideSceneTests(unittest.TestCase):
                               "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 61), ("body", 88), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 429)
-        self.assertEqual(len(boards["objects"]), 235)
+        self.assertEqual(len(studies), 438)
+        self.assertEqual(len(boards["objects"]), 244)
 
     def test_water_studies_match_the_current_instructions(self):
         boards, studies = verifier["read_people"]()
