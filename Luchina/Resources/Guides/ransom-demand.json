@@ -1,20 +1,30 @@
 {
   "format": 1,
   "id": "ransom-demand",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
+  "discreet": true,
   "symbol": "phone.badge.waveform.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "bka": {
-      "title": "Prevention and Coping Strategies: Kidnapping, Hostage Taking, Extortion, Attacks",
-      "publisher": "German Federal Criminal Police Office (BKA) and EuNAT, published by the UK National Crime Agency",
+      "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
+      "publisher": "German Federal Criminal Police Office, published by the UK National Crime Agency",
       "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
       "region": "DE",
       "published": "2017-06-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "virtual": {
+      "title": "Virtual Kidnapping",
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/news/stories/virtual-kidnapping",
+      "region": "US",
+      "published": "2017-10-16",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "ic3": {
@@ -23,16 +33,7 @@
       "url": "https://www.ic3.gov/PSA/2025/PSA251205",
       "region": "US",
       "published": "2025-12-05",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "fbi": {
-      "title": "FBI El Paso Warns Public of an Increase of Kidnapping/Virtual Kidnapping Extortion Crimes in the Borderland",
-      "publisher": "US FBI, El Paso Field Office",
-      "url": "https://www.fbi.gov/contact-us/field-offices/albuquerque/news/fbi-el-paso-warns-public-of-an-increase-of-kidnappingvirtual-kidnapping-extortion-crimes-in-the-borderland",
-      "region": "US",
-      "published": "2022-02-04",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "rcmp": {
@@ -41,7 +42,25 @@
       "url": "https://rcmp.ca/en/bc/richmond/news/2026/05/4353455",
       "region": "CA",
       "published": "2026-05-25",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ai": {
+      "title": "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "region": "US",
+      "published": "2024-12-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ftc": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "US Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "apple": {
@@ -50,7 +69,7 @@
       "url": "https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios",
       "region": "001",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "canabroad": {
@@ -58,34 +77,38 @@
       "publisher": "Government of Canada",
       "url": "https://travel.gc.ca/assistance/if-things-go-wrong/hijacking-kidnappings",
       "region": "CA",
-      "published": "2026-10-02",
-      "checked": "2026-12-28",
+      "published": "2026-08-04",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Ransom demand",
-    "ru": "Требуют выкуп"
+    "en": "Someone demands a ransom",
+    "ru": "Требуют выкуп за близкого"
   },
   "scope": {
-    "en": "For a call or a message that demands money for a person close to you. The kidnapping can be real or a scam.",
-    "ru": "Если вам звонят или пишут и требуют деньги за близкого человека. Похищение может быть настоящим или выдуманным."
+    "en": "For a call or message claiming someone is held. The threat may be real.",
+    "ru": "Если по телефону или в сообщении говорят, что удерживают человека. Угроза может быть реальной."
   },
   "terms": {
-    "en": "ransom extortion blackmail kidnapped relative scam fake kidnapping proof of life",
-    "ru": "выкуп вымогательство шантаж похитили родственника мошенники ложное похищение требуют деньги"
+    "en": "ransom extortion they kidnapped demand payment fake kidnap call",
+    "ru": "выкуп звонят похитили сына дочь вымогают деньги фальшивое похищение"
   },
   "steps": [
     {
       "text": {
-        "en": "Take the threat seriously, but do not hurry. For now, do not agree to any demand and do not promise anything, even if you hear threats. Do not send money or gift cards, and do not give cash to anyone.",
-        "ru": "Отнеситесь к угрозе серьёзно, но не торопитесь. Пока не соглашайтесь ни на какие требования и ничего не обещайте, даже если слышите угрозы. Не переводите деньги, не отправляйте подарочные карты и никому не передавайте наличные."
+        "en": "Alert police discreetly now, even if forbidden. In immediate danger, call emergency services. Keep the caller from hearing you. Use another phone or ask someone to call. If alone on your only line, try to agree a callback time, then end the call and alert police without waiting for proof. Give the caller no names or family details. Do not agree to demands or pay.",
+        "ru": "Незаметно сообщите полиции прямо сейчас, даже если запрещают. При непосредственной опасности вызывайте экстренные службы. Не дайте звонящему услышать вас. Используйте другой телефон или попросите кого-то позвонить. Если вы одни и линия одна, постарайтесь согласовать время следующего звонка, затем завершите разговор и сразу вызовите полицию, не дожидаясь доказательств. Не сообщайте вымогателю имён и сведений о семье. Ничего не обещайте и не платите."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "You are blackmailed (page 37); Contact by the offender (page 38)"
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
+        },
+        {
+          "source": "virtual",
+          "passage": "If you receive a phone call demanding a ransom"
         },
         {
           "source": "ic3",
@@ -93,19 +116,19 @@
         },
         {
           "source": "rcmp",
-          "passage": "What you should do"
+          "passage": "How to protect yourself and report a scam"
         }
       ]
     },
     {
       "text": {
-        "en": "Check where the person is and if they are safe. Call the person from another phone during the call, send a message, or ask people who may be with them. If you cannot check during the call, say that you need time, agree on the time of the next call, end the call and check immediately. If the person is safe, stop all contact with the caller and report the scam to the police.",
-        "ru": "Проверьте, где близкий человек и всё ли с ним в порядке. Во время разговора позвоните ему с другого телефона, напишите или спросите тех, кто может быть рядом с ним. Если во время разговора проверить нельзя, скажите, что вам нужно время, договоритесь, когда вам перезвонят, закончите разговор и сразу проверьте. Если близкий человек в безопасности, прекратите общение со звонящим и сообщите об обмане в полицию."
+        "en": "If safe, save disappearing images immediately with screenshots. Coordinate with police to check the person’s safety independently and promptly. Use a trusted contact or a known number if safe. Do not use contacts the caller provides. Treat uncertain threats as real. Tell police about any payment.",
+        "ru": "Если безопасно, сразу сделайте снимки экрана с исчезающими изображениями. Согласуйте с полицией, как срочно и независимо проверить, в безопасности ли близкий. Если безопасно, действуйте через надёжного человека или по знакомому номеру. Не используйте контакты от звонящего. При сомнениях считайте угрозу реальной. Сообщите полиции о любом платеже."
       },
       "support": [
         {
-          "source": "fbi",
-          "passage": "If you receive a phone call from someone who demands payment"
+          "source": "virtual",
+          "passage": "If you receive a phone call demanding a ransom"
         },
         {
           "source": "ic3",
@@ -113,43 +136,43 @@
         },
         {
           "source": "rcmp",
-          "passage": "What you should do"
+          "passage": "How to protect yourself and report a scam"
         },
         {
           "source": "bka",
-          "passage": "Contact by the offender (page 38)"
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number or the police immediately from another phone. If you cannot, call as soon as the conversation ends. Do not wait until you reach the person. Do this even if the caller forbids it and even if you are not sure that the kidnapping is real. The police can help you without the knowledge of the kidnappers.",
-        "ru": "Немедленно позвоните по экстренному номеру или в полицию с другого телефона. Если это невозможно, позвоните сразу после разговора. Не ждите, пока свяжетесь с близким человеком. Сделайте это, даже если вам это запрещают и даже если вы не уверены, что похищение настоящее. Полиция может помогать вам незаметно для похитителей."
+        "en": "If still talking, stay calm. Do not argue or reveal names or family details. Ask to speak to the person. Repeat the demand, ask for time to write it down and try to agree on the next call. Do not transfer money, send gift cards or hand over cash.",
+        "ru": "Если разговор продолжается, сохраняйте спокойствие. Не спорьте, не называйте имён и сведений о семье. Попросите дать трубку близкому. Повторите требование, попросите время, чтобы записать его на бумаге, и попробуйте договориться о следующем звонке. Не переводите деньги, не отправляйте подарочные карты и не передавайте наличные."
       },
       "support": [
         {
+          "source": "virtual",
+          "passage": "If you receive a phone call demanding a ransom"
+        },
+        {
           "source": "bka",
-          "passage": "You are blackmailed (page 37); Contact by the offender (page 38)"
-        },
-        {
-          "source": "fbi",
-          "passage": "If you have any question about whether the call is virtual or legitimate"
-        },
-        {
-          "source": "rcmp",
-          "passage": "Report Fraud"
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
         }
       ]
     },
     {
       "text": {
-        "en": "During a call or in messages, ask to speak to the person close to you, or ask for a call from that person’s own phone. Listen carefully to the voice. It can be a recording, so ask a question that only this person can answer or, in a call, ask for your family code word. Do not say the word yourself. Do not tell the caller names or other facts about you and your family.",
-        "ru": "По телефону или в сообщениях попросите соединить вас с близким человеком или попросите, чтобы он перезвонил со своего телефона. Внимательно слушайте голос. Он может быть записью, поэтому задайте вопрос, на который может ответить только этот человек, или во время разговора спросите семейное кодовое слово. Сами его не произносите. Не называйте звонящему имён и не рассказывайте о себе и семье."
+        "en": "Voices can be cloned and images or videos altered. Only if still connected, ask a question only the person could answer or ask for the agreed family word without saying it. A correct answer can help identify someone but cannot prove safety. Captors can force someone to lie.",
+        "ru": "Голос можно подделать, фото и видео изменить. Только если разговор продолжается, задайте вопрос, ответ на который знает только близкий, или попросите назвать семейный пароль, сами его не произносите. Верный ответ помогает узнать человека, но не доказывает, что он в безопасности. Похитители могут заставить его солгать."
       },
       "support": [
         {
-          "source": "fbi",
-          "passage": "If you receive a phone call from someone who demands payment"
+          "source": "ai",
+          "passage": "AI-generated audio and tips to protect yourself"
+        },
+        {
+          "source": "virtual",
+          "passage": "If you receive a phone call demanding a ransom"
         },
         {
           "source": "ic3",
@@ -157,107 +180,99 @@
         },
         {
           "source": "bka",
-          "passage": "Contact by the offender (page 38)"
+          "passage": "The negotiations, p. 30"
         }
       ]
     },
     {
       "text": {
-        "en": "Speak calmly. Do not argue with the caller and do not accuse them of lying. To get more time, repeat the demand and say that you are writing it down. Ask questions if something is not clear.",
-        "ru": "Говорите спокойно. Не спорьте со звонящим и не обвиняйте его во лжи. Чтобы выиграть время, повторите требование и скажите, что записываете его. Если что-то неясно, переспросите."
+        "en": "If you independently confirm the person is safe and it is a scam, stop contact with the caller. Tell police about the fraud.",
+        "ru": "Если вы независимо убедились, что близкий в безопасности и это обман, прекратите общение со звонящим. Сообщите полиции о мошенничестве."
       },
       "support": [
-        {
-          "source": "bka",
-          "passage": "Contact by the offender (page 38)"
-        },
-        {
-          "source": "fbi",
-          "passage": "If you receive a phone call from someone who demands payment"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Write down the phone number, the time, what was said, the exact demand, the payment details, the length of the call, how the voice sounds and the background sounds. Save all messages. Do not forward an email with the demand, because it can contain malware. Take a screenshot of it. Take screenshots of photos immediately, because the photos can disappear.",
-        "ru": "Запишите номер, время и длительность звонка, содержание разговора, точное требование, данные для оплаты, особенности голоса и звуки на фоне. Сохраните все сообщения. Не пересылайте электронное письмо с требованием: в нём может быть вредоносная программа. Сделайте снимок экрана с письмом. Сразу сделайте снимки экрана с фотографиями, потому что фотографии могут исчезнуть."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "Contact by the offender (page 38)"
-        },
         {
           "source": "ic3",
-          "passage": "The scam; Tips to protect yourself; Report it"
+          "passage": "Tips to protect yourself"
+        },
+        {
+          "source": "rcmp",
+          "passage": "How to protect yourself and report a scam"
+        },
+        {
+          "source": "virtual",
+          "passage": "If you receive a phone call demanding a ransom"
+        },
+        {
+          "source": "ftc",
+          "passage": "How to get your money back if you paid a scammer"
         }
       ]
     },
     {
       "text": {
-        "en": "Record the next calls if you can. Use a second device, such as a voice recorder. If you use the call recording of the iPhone, the caller hears a notice that the call is recorded. This function is not available in some countries.",
-        "ru": "По возможности записывайте следующие звонки. Используйте второе устройство, например диктофон. Если включить запись звонка на iPhone, звонящий услышит уведомление о записи. Эта функция есть не во всех странах."
+        "en": "For a confirmed scam, ask the payment provider at once to stop or reverse the payment. Give police the payment details. Recovery is not guaranteed.",
+        "ru": "Если обман подтвердился, немедленно попросите платёжную службу остановить или отменить перевод. Передайте полиции сведения о платеже. Возврат не гарантирован."
       },
       "support": [
         {
-          "source": "bka",
-          "passage": "Contact by the offender (page 38)"
+          "source": "ftc",
+          "passage": "How to get your money back if you paid a scammer"
         },
+        {
+          "source": "bka",
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, save disappearing images immediately with screenshots. Keep messages. Do not forward suspicious email. Write down the number, time, duration, words, demands, voice and background sounds. Give this to police.",
+        "ru": "Если безопасно, сразу сделайте снимки экрана с исчезающими изображениями. Сохраните сообщения. Не пересылайте подозрительные письма. Запишите номер, время, длительность звонка, слова, требования, особенности голоса и звуки на фоне. Передайте сведения полиции."
+      },
+      "support": [
+        {
+          "source": "ic3",
+          "passage": "Tips to protect yourself"
+        },
+        {
+          "source": "bka",
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
+        },
+        {
+          "source": "rcmp",
+          "passage": "How to protect yourself and report a scam"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not start recording without checking safety and local rules with police. Where available, iPhone call recording notifies both people aloud and saves the recording in Notes. Written notes may be safer.",
+        "ru": "Не включайте запись, пока не обсудите безопасность и местные правила с полицией. Там, где встроенная запись звонка на iPhone доступна, оба собеседника слышат уведомление, а запись сохраняется в «Заметках». Записать сведения от руки может быть безопаснее."
+      },
+      "support": [
         {
           "source": "apple",
-          "passage": "Record a call; countries where the function is not available"
+          "passage": "Record a call"
+        },
+        {
+          "source": "bka",
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
         }
       ]
     },
     {
       "text": {
-        "en": "Possible signs of a scam: the caller hurries you, demands secrecy, says that your phone is hacked or monitored, or does not let you end the call or contact the person. The phone number, crying in the background, photos and videos can be fake. Check photos for missing scars or tattoos and for wrong body proportions. Real kidnappers can also demand secrecy, so let the police check if the kidnapping is real.",
-        "ru": "Возможные признаки обмана: вас торопят, требуют никому не говорить, уверяют, что ваш телефон взломан или за ним следят, не дают закончить разговор или связаться с близким человеком. Номер, плач на фоне, фотографии и видео могут быть поддельными. Проверьте фотографии: все ли шрамы и татуировки на месте, правильные ли пропорции тела. Настоящие похитители тоже могут требовать молчания, поэтому пусть полиция проверит, настоящее ли похищение."
+        "en": "Limit who knows about the demand. Consult police before talking to journalists or posting online. Publicity can increase danger to the person held.",
+        "ru": "Сведите к минимуму круг людей, знающих о требовании. До разговора с журналистами или публикаций в интернете посоветуйтесь с полицией. Огласка может усилить опасность для заложника."
       },
       "support": [
-        {
-          "source": "rcmp",
-          "passage": "How the scam works; Key Reminders"
-        },
-        {
-          "source": "fbi",
-          "passage": "Possible indicators"
-        },
-        {
-          "source": "ic3",
-          "passage": "The scam"
-        },
-        {
-          "source": "bka",
-          "passage": "You are blackmailed (page 37)"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Except for the police and the people who help you to check where the person is, tell as few people as possible about the demand. Ask the police for advice before you write about it on social media or speak to journalists, because publicity can make the release more difficult. Agree on the next steps with the police.",
-        "ru": "Кроме полиции и тех, кто помогает вам проверить, где близкий человек, рассказывайте о требовании как можно меньшему числу людей. Прежде чем писать о нём в соцсетях или говорить с журналистами, посоветуйтесь с полицией: огласка может затруднить освобождение. Дальнейшие шаги согласуйте с полицией."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "You are blackmailed (page 37); Contact by the offender (page 38)"
-        },
         {
           "source": "canabroad",
-          "passage": "Engaging with media"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For the future, agree on a code word that only your family knows. Say it aloud to each other. Do not write it in this app or in messages.",
-        "ru": "На будущее договоритесь о кодовом слове, которое знает только ваша семья. Скажите его друг другу вслух. Не записывайте его в этом приложении и не отправляйте в сообщениях."
-      },
-      "support": [
+          "passage": "If someone you know has been kidnapped abroad and Engaging with media"
+        },
         {
-          "source": "ic3",
-          "passage": "Tips to protect yourself: a code word that only you and your loved ones know"
+          "source": "bka",
+          "passage": "Extortion and Contact by the offender, pp. 37–38"
         }
       ]
     }

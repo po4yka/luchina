@@ -1,0 +1,49 @@
+{
+  "content": "f0d711a177a620a5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c346eda654d70d86",
+      "findings": [
+        {
+          "text": "The model requested an explicit emergency call for an abduction in progress.",
+          "resolution": "Step 1 now names an ongoing abduction as an emergency, including after the person making the report reaches safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f0d711a177a620a5",
+      "findings": [
+        {
+          "text": "The model requested hostage count, witness location and a callback number in the initial report.",
+          "resolution": "Stanford addresses a witness at the scene. This guide also covers a relative reporting from another country. Steps 1 and 2 ask for the incident location, a description and known details. The separate witness instructions include both locations, numbers of people and safe callback details."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f0d711a177a620a5",
+      "findings": [
+        {
+          "text": "The model questioned the instruction against payment in a real abduction.",
+          "resolution": "The FBI advises against agreeing to pay on the caller’s demand. BKA directs families to contact police and coordinate further action. Step 4 directs the relative to police immediately. It gives no instruction to negotiate, confront the caller or refuse a police direction."
+        },
+        {
+          "text": "The model requested care after the crisis.",
+          "resolution": "This is the immediate response to a threat. The steps for medical and psychological care after release are in after-captivity. The medical flag is required on all safety guides by docs/GUIDES.md."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
