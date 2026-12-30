@@ -428,6 +428,32 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(!GuideSearch(app(.english, "001"), library: complete).find("heart attack").contains { $0.id == "emergency-call" })
     }
 
+    /// "Emergency call" found the guide for an emergency in an aircraft first. A region without numbers has no call, and no guide is better than a similar one.
+    @Test(arguments: AppLanguage.allCases)
+    func theNameOfTheCallFindsTheCall(_ language: AppLanguage) throws {
+        let name = switch language {
+        case .english: "emergency call"
+        case .russian: "экстренный вызов"
+        case .german: "Notruf"
+        case .french: "appel d’urgence"
+        case .spanish: "llamada de emergencia"
+        case .italian: "chiamata di emergenza"
+        case .polish: "telefon alarmowy"
+        case .ukrainian: "екстрений виклик"
+        case .georgian: "გადაუდებელი ზარი"
+        }
+        let fire = try #require(Queries.load(language).urgent.first { $0[1] == "home-fire" })[0]
+        for region in ["RU", "GE", "001"] {
+            let search = GuideSearch(app(language, region), library: complete)
+            for query in [name, name.uppercased(), "emergency call"] {
+                let found = search.find(query).map(\.id)
+                #expect(region == "001" ? found.isEmpty : found.first == SearchTerms.call, "\(region) \(query) -> \(found.prefix(3))")
+                #expect(!search.subjects(query).contains { $0.guide.id == SearchTerms.call }, "\(region) \(query)")
+            }
+            #expect(search.find(fire).first?.id == "home-fire", "\(region) \(fire)")
+        }
+    }
+
     /// Without a number to call, no guide is better than a guide for another person or another injury.
     @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
         for query in try Queries.load(.english).urgent {

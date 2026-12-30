@@ -221,8 +221,14 @@ struct GuideSearch: Sendable {
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
+        // The name of the call, without the region: "fi" is the start of "fire" and of "Finland".
+        let noRegion = ""
+        let callTitle = languages.map { AppLocale(language: $0, region: app.region) }
+            .map { $0.text("Emergency call · \(noRegion)") + " " + $0.text("Emergency call", table: "Visualizations") }.joined(separator: " ")
+        // Without a number to call, only the name of the call finds this entry, and `find` then shows no similar guide.
+        let missing = shown.contains(SearchTerms.call) ? [] : [SearchEntry(id: SearchTerms.call, title: callTitle, names: "", terms: "", text: "", urgent: false, general: true)]
         // The first of two equal results wins.
-        index = SearchIndex(entries: subjects + calls + guides.map { guide in
+        index = SearchIndex(entries: subjects + calls + missing + guides.map { guide in
             let isCall = guide.id == SearchTerms.call
             let names = SearchTerms.join(guide.id, languages, \.names)
             if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) {
@@ -232,7 +238,7 @@ struct GuideSearch: Sendable {
             // Names identify the fire scenario. Full instructions also mention unrelated dangers
             // (for example, abnormal breathing), so keep them in the lower-weight text.
             let fire = SearchTerms.fireSubjects.contains(guide.id)
-            return SearchEntry(id: guide.id, title: fire ? "" : guide.title,
+            return SearchEntry(id: guide.id, title: isCall ? callTitle : (fire ? "" : guide.title),
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? callTerms
                                    : (fire ? "" : guide.keywords) + " " + SearchTerms.join(guide.id, languages, \.terms),
