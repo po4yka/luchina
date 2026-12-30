@@ -151,21 +151,21 @@
     ]
   },
   "cpr-adult": {
-    "version": 1,
-    "content": "dea0d6b0d60e7ab1",
+    "version": 2,
+    "content": "541371e7e8d9a996",
     "steps": [
-      ["pair", "The camera checks the surroundings before it moves to the adult's response check.", "Replay the opening from above and identify the surroundings check before the helper reaches the adult."],
-      ["decision", "No response starts a speakerphone call with a breathing check. A lone helper without service calls out. If nobody is expected, a trip to call ends with a fresh check of response and breathing.", "Remove phone service for a lone helper and compare the help and return paths before CPR."],
-      ["decision", "The response and breathing checks lead to CPR or to the guide for normal breathing. A brief seizure leads back to the check.", "Trace the path for gasping and doubt. Only clearly normal breathing leads to the other card."],
-      ["pair", "The lower hand meets the chest marker before the other hand settles on top. The fingers then interlock.", "Inspect the palm heels from the side. Check that the fingers wait for contact. The model isolates the hands."],
-      ["body", "One movement of the insert ends at its original level. Both hands follow the insert.", "Pause at the lowest point and at full return. Read the limits and rhythm in the guide. Playback has no clinical scale."],
-      ["decision", "The trained branch alternates compressions and breaths with initial chest rise. The untrained branch shows continuous compressions.", "Compare the trained and untrained sequences and find where compressions remain continuous."],
-      ["decision", "No chest rise after the attempts specified in the guide returns to CPR. A blind search stays blocked.", "Follow the branch from the second attempt. Check that a hand never enters the mouth."],
-      ["equipment", "A second person brings the AED. Only the device issues prompts.", "Identify the helper who brings the unit, then the power control."],
-      ["equipment", "An opened AED reveals its own pad diagrams. With a helper, pad placement on the mannequin overlaps compressions.", "Freeze the helper's pad placement and check that chest movement continues through the same interval on replay."],
-      ["equipment", "All hands clear the person for analysis and shock. Only a manual prompt shows a button press.", "Compare automatic and manual devices. Check that contact has stopped before either shock."],
-      ["decision", "The shock and no-shock branches both return to compressions.", "Switch outcomes and compare the first action after each prompt."],
-      ["decision", "The sequence continues until one of the guide’s stop conditions occurs.", "Distinguish a handover, a stop instruction, signs of life and exhaustion from an ordinary AED prompt."]
+      ["pair", "The helper kneels beside the adult, touches both shoulders and watches for a reply.", "Pause at the touch and find both hands on the shoulders. The adult does not move by themselves."],
+      ["pair", "The helper calls, turns on the speaker, puts the phone down and checks the breathing.", "Find the phone beside the head while both hands of the helper hold the head."],
+      ["pair", "The helper sees no normal breathing and puts both hands on the chest.", "Replay the change from the breathing check to the first compression and check that there is no other action between them."],
+      ["pair", "The heel of one hand goes on the lower half of the breastbone. The other hand goes on top and the fingers interlock.", "Look at the hands from the side. Only the heel of the lower hand presses on the chest."],
+      ["body", "The chest goes down under straight arms and rises completely before the next compression.", "Pause at the lowest point and at full return. The scene does not show the depth or the rate of real CPR."],
+      ["pair", "After a set of compressions the helper gives two breaths and returns to the chest.", "Count two movements of the chest between the compressions. The scene shows a shorter set and a longer pause than the guide."],
+      ["pair", "The chest does not rise after two breaths. The helper looks at the mouth and continues CPR.", "Check that no finger goes into the mouth and that the hands return to the chest."],
+      ["pair", "A second person brings the AED, puts it beside the head and turns it on.", "Follow the hands of the first helper. The compressions do not stop while the device arrives."],
+      ["pair", "The second helper puts one pad below the right collarbone and the other on the left side.", "Find the right shoulder of the adult first. Compare the places of both pads with the pictures of a real AED."],
+      ["pair", "Both helpers take their hands away, look along the body and only then give the shock.", "Pause before the button and find all four hands away from the adult."],
+      ["pair", "The hands return to the chest directly after the message of the device.", "Replay the first movement. Nothing comes before the compressions."],
+      ["pair", "The compressions continue until the adult moves by themselves. The helper then takes the hands away.", "Find the movement of the adult and check that the hands leave the chest after it."]
     ]
   },
   "cpr-child": {
