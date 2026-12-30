@@ -19,13 +19,13 @@
     "version": 2,
     "content": "70c512672b13f5bb",
     "steps": [
-      ["body", "The adult and child views compare possible face, throat and skin signs. The child view also shows a change in response. Suspicion opens the next step without requiring a rash.", "Compare the adult and child views and find the child response change without requiring a rash."],
+      ["body", "The adult and child views compare possible face, throat, breathing and skin colour signs. The child view also shows limpness. Suspicion opens the injection in the outer thigh and the call in this step, without requiring a rash.", "Compare the adult and child views and find the limp child without requiring a rash. Check that the injection and the call do not wait for the next step."],
       ["equipment", "If present, the person's adrenaline injector aligns with the outer thigh. Its own instructions remain in focus.", "Rotate from the front to the side to identify the outer thigh relative to the knee."],
       ["communication", "The phone shows the same report of suspected anaphylaxis with or without an injector.", "Remove the injector from the scenario and verify that the emergency call still appears."],
       ["decision", "A lying figure branches to optional leg elevation, slow sitting with legs out for difficult breathing, or left side for pregnancy. Standing stays blocked.", "Compare the breathing and pregnancy branches from the foot of the bed. Check leg position and the person's left side."],
       ["hand", "The camera isolates a retained sting and shows separation only when removal is possible.", "Magnify the contact point and compare a removable sting with a cause that cannot be removed."],
       ["decision", "If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "With a poor response, normal breathing and no injury, turn the person onto the side. Without response and normal breathing, continue CPR as the dispatcher directs.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "At the guide interval, no improvement and a spare injector reveal the other thigh as the preferred site.", "Replay with no spare and then with a spare. Check the preferred side against the first site."],
       ["decision", "Hospital care stays in the sequence after improvement. Without a response, normal breathing opens the recovery guide. Abnormal breathing opens age-specific CPR.", "Switch to reported improvement and verify that the hospital path remains available."]
     ]
@@ -704,11 +704,11 @@
     "content": "8f7be76c5c556b80",
     "steps": [
       ["terrain", "The observer and the bitten person move away from the snake’s location. A wider view shows the increasing separation without a capture route.", "Track the gap over time. The camera never follows the observer closer for identification or intervention."],
-      ["decision", "Suspected bite alone opens urgent care. An ambulance leaves the hospital after the call. A journey to the hospital with another driver is only for the case when no ambulance can come.", "Hide symptoms. The call stays immediate. Check that the ambulance leaves the hospital only after the call and that no part of the scene sends the bitten person to the hospital."],
-      ["body", "The UK example shows a person who can lie on their side with the limb still.", "Keep the support fixed. Other locations do not inherit this position."],
+      ["decision", "Suspected bite alone opens urgent care. The person keeps still and waits for the ambulance, which leaves the hospital after the call. The UK option also shows another person at the wheel. The bitten person never drives.", "Hide symptoms. The call stays immediate. Check that the transport by another person is marked as the UK option and that the bitten person is never the driver."],
+      ["body", "The person rests still with the bitten limb supported. A helper stays beside them and watches response and breathing.", "The person and the limb do not move. No view turns a responsive person onto the side."],
       ["hand", "A helper releases a loose fastener and removes free jewellery beside a stationary limb. A separate outline explains possible loss of clearance.", "Change the outline size without changing the limb position. Never pull a stuck item or represent swelling as certain."],
       ["decision", "Compare local guidance for the UK and Australia.", "Text first. Keep compression instructions inside the Australian case."],
-      ["decision", "Keep the two named medicines and the reason for the restriction together in the guide text.", "Text first. No dose, substitute, tablet identification by appearance or treatment choice is inferred."],
+      ["decision", "Separate three cases: no response and no normal breathing, poor response with normal breathing, and suspected anaphylaxis.", "Text first. Keep the conditions and exceptions in the reviewed step. CPR does not stop for an injection."],
       ["decision", "A distant observer can recall a colour or pattern. A photo remains conditional on distance and safety.", "Disable the photo branch. No approach, species identification or risk estimate should replace the observations."]
     ]
   },

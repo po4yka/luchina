@@ -593,7 +593,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseTransport: "Ambulance"
         case .noseInterval: "Later stop"
         case .noseReview: "Anticoagulant use"
-        case .snakeSupport: "On the side if possible"
         case .snakeRecall: "Safe distant view"
         case .tickAllergy: "Limp child"
         case .tickClean: "Soap and water"
@@ -1699,7 +1698,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .infantTurn: app.text("If back blows did not help the conscious infant. The model shows support and hand placement only.", table: "Visualizations")
         case .infantHold: app.text("The infant is unresponsive but breathing normally. The adult watches the chest while supporting the head.", table: "Visualizations")
         case .bleedContact: app.text("The palm covers the marker on the forearm. The model does not show whether bleeding stops.", table: "Visualizations")
-        case .clothContact: app.text("The hand presses through the dressing. In this example no bone is exposed and no fracture is suspected under the wound.", table: "Visualizations")
+        case .clothContact: app.text("A clean dressing covers the wound. The hand presses beside the wound, not on the bone.", table: "Visualizations")
         case .clearWrist: app.text("The strap opens and the ring slides clear. The wrist stays on the support.", table: "Visualizations")
         case .legSupport: app.text("Rolled blankets move in from both sides. The knee and ankle stay still.", table: "Visualizations")
         case .coughExchange: app.text("The helper turns to the coughing adult and keeps both hands free.", table: "Visualizations")
@@ -1776,7 +1775,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .eyewearAside: app.text("The glasses stay aside while both hands turn under the tap.", table: "Visualizations")
         case .eyeFlow: app.text("The stream reaches the eye before the guide symbol appears.", table: "Visualizations")
         case .openEye: app.text("The lids stay apart while water passes over the eye.", table: "Visualizations")
-        case .dustRinse: app.text("Dust only. The hand stays clear of the eye during the rinse.", table: "Visualizations")
+        case .dustRinse: app.text("Dust only. Clean fingers hold the lids open during the rinse. Nothing rubs the eye.", table: "Visualizations")
         case .coolPatch: app.text("After the fire is out, water crosses the marked area. The mark remains visible.", table: "Visualizations")
         case .looseCuff: app.text("Water keeps flowing as the loose cuff moves away from the marked area.", table: "Visualizations")
         case .heatSkin: app.text("The two examples show dry and damp skin in heatstroke.", table: "Visualizations")
@@ -1806,7 +1805,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .visibleAtLip: app.text("No chest rise in a child. Only a visible, easily reached object moves out. No blind search.", table: "Visualizations")
         case .protectEye: app.text("The object stays in place. The hand withdraws without touching the eye. The phone represents urgent help.", table: "Visualizations")
         case .freeFinger: app.text("Indoors in warmth, the hand rests on a support. A loose ring or mitten slides off without pulling the arm.", table: "Visualizations")
-        case .waterCheck: app.text("Help is distant and refreezing is unlikely. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
+        case .waterCheck: app.text("Help is distant and there is no risk of refreezing. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
         case .careWash: app.text("The hands return to the basin after care. The drinking water stays separate.", table: "Visualizations")
         case .soapBetweenFingers: app.text("The hands rub the backs, finger gaps and nail edges before rinsing. Playback does not measure the wash time.", table: "Visualizations")
         case .gelCoverage: app.text("Without water, hand sanitizer spreads from the palm to the fingers. The wet sheen fades as the hands rub.", table: "Visualizations")
@@ -1825,7 +1824,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ripEscape: app.text("The bottom is out of reach. The marker moves parallel to the beach until the pull stops, then turns diagonally toward shore and away from the current.", table: "Visualizations")
         case .snowBed: app.text("The cutaway shows a layer of evergreen branches or leaves between the closed coat and the snow. It gives no temperature or thickness limit.", table: "Visualizations")
         case .waveSeries: app.text("In this example the second wave reaches farther inland. The return barrier stays closed until officials permit return. The model gives no forecast.", table: "Visualizations")
-        case .tickLift: app.text("The tips close near the skin. The tick rises with them. Its body keeps the same width.", table: "Visualizations")
+        case .tickLift: app.text("US and UK method. The tips close near the skin. The tick rises with them. Its body keeps the same width.", table: "Visualizations")
         case .forwardSeat: app.text("The seated person leans forward with the head inclined and mouth open. Both feet stay on the floor.", table: "Visualizations")
         case .roomSurvey: app.text("After the call to the police, the lines show two examples only. Look under the bed and inside the cupboard. The belongings stay in place.", table: "Visualizations")
         case .insideLatch: app.text("A room prepared in advance. The door closes before the bolt slides into the frame. A phone, torch, first aid kit and water stay inside.", table: "Visualizations")
@@ -2035,8 +2034,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseInterval: app.text("The restriction starts when bleeding stops. The strip has no time scale.", table: "Visualizations")
         case .noseReview: app.text("Repeated bleeding and medicines that prevent clots are separate reasons to see a doctor.", table: "Visualizations")
         case .snakeDistance: app.text("The gap between the person and the snake grows with each step.", table: "Visualizations")
-        case .snakeUrgency: app.text("A suspected bite needs an emergency call at once, even without symptoms. Only if no ambulance can come, somebody else drives the person to hospital. The model makes no call.", table: "Visualizations")
-        case .snakeSupport: app.text("Keep the bitten limb still. A person who is able lies on one side in the recovery position.", table: "Visualizations")
+        case .snakeUrgency: app.text("A suspected bite needs an emergency call at once, even without symptoms. Wait for the ambulance. In the UK, somebody else can also drive the person to the emergency department. The model makes no call.", table: "Visualizations")
+        case .snakeSupport: app.text("Keep the person and the bitten limb still.", table: "Visualizations")
         case .snakeClasp: app.text("The clasp opens freely. The cuff loosens while the arm stays on the pad.", table: "Visualizations")
         case .snakeRecall: app.text("Colour and pattern can be recalled without a photo. A photo requires distance and safety.", table: "Visualizations")
         case .tickAllergy: app.text("Difficulty breathing or a child going limp each require an emergency call. See the Severe allergic reaction card.", table: "Visualizations")
@@ -2510,7 +2509,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseReview: drawing.noseReview(t, alternate: alternate)
         case .snakeDistance: drawing.snakeDistance(t)
         case .snakeUrgency: drawing.snakeUrgency(t)
-        case .snakeSupport: drawing.snakeSupport(t, alternate: alternate)
+        case .snakeSupport: drawing.snakeSupport(t)
         case .snakeClasp: drawing.snakeClasp(t)
         case .snakeRecall: drawing.snakeRecall(t, alternate: alternate)
         case .tickAllergy: drawing.tickAllergy(t, alternate: alternate)

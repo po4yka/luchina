@@ -11,8 +11,8 @@
     "content": "70c512672b13f5bb",
     "view": "Front and profile of the lips, tongue and throat, with a separate child model.",
     "start": "Pin a reference outline beside the face. Keep the skin and response examples independent.",
-    "motion": "Switch between swelling sites, breathing and swallowing changes. Show the child losing usual posture or response. Use the guide text for sensations and other signs.",
-    "check": "Hide the rash and all but one sign. Suspicion still points to the next step immediately.",
+    "motion": "Switch between swelling sites, breathing and swallowing changes. Show the child going limp. Use the guide text for sensations, other signs, the injection and the call.",
+    "check": "Hide the rash and all but one sign. Suspicion still reveals the injection and the call in this step.",
     "scene": "lipContour"
   },
   "chemical-release/2": {
@@ -289,10 +289,10 @@
   },
   "broken-bone/4": {
     "content": "f3e0e58296723139",
-    "view": "Oblique view from the fallen person's hip toward the chest and face.",
+    "view": "Oblique view of the hip, groin and upper leg.",
     "start": "Leave the legs where they lie. Outline the hip and groin separately.",
-    "motion": "Select severe pain after a fall or reported inability to walk or bear weight. Shift focus to each skin or breathing warning independently.",
-    "check": "The emergency option appears even with the leg hidden. No view prompts the person to try to stand.",
+    "motion": "Select pain of any severity after a fall, numbness or tingling, or reported inability to walk or bear weight.",
+    "check": "Mild pain also reveals urgent help. No view raises the legs or prompts the person to try to stand.",
     "scene": "hipLandmarks"
   },
   "broken-bone/9": {
@@ -385,10 +385,10 @@
   },
   "eye-injury/5": {
     "content": "1e543dc6baeadb3c",
-    "view": "Front close-up of the eye with the hand at the edge of the frame.",
+    "view": "Front close-up of the eye with washed fingers on the lids.",
     "start": "Select dust or shampoo alone. Keep the separate chemical branch out of this example.",
-    "motion": "Show clean water crossing the eye without a rubbing motion. Move to the follow-up point in the guide if discomfort persists.",
-    "check": "The hand stays away from the eye. The wait for improvement never applies to chemical exposure.",
+    "motion": "Clean fingers hold the lids apart while clean water crosses the eye. After the rinse, move to the follow-up point in the guide for redness or pain.",
+    "check": "The fingers touch only the lids and nothing rubs the eye. The time of the dust rinse never applies to chemical exposure.",
     "scene": "dustRinse"
   },
   "frostbite/6": {
@@ -650,9 +650,9 @@
   "snake-bite/3": {
     "content": "8f7be76c5c556b80",
     "view": "Oblique whole-body view with the affected limb visible.",
-    "start": "Show the UK example only. The person can safely lie on their side. Keep the bitten limb supported.",
-    "motion": "Switch to a separate supported side pose only when feasible. Do not animate a compulsory roll.",
-    "check": "Check shoulder, pelvis and limb supports. The affected segment does not move repeatedly.",
+    "start": "The person lies still. Keep the bitten limb supported.",
+    "motion": "The helper stays near and watches response and breathing. There is no second pose.",
+    "check": "Check shoulder, pelvis and limb supports. Neither the person nor the affected limb changes position.",
     "scene": "snakeSupport"
   },
   "tick-bite/7": {
