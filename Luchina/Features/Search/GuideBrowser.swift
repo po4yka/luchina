@@ -36,7 +36,13 @@ struct GuideBrowser: View {
             case .collection(.outdoors):
                 outdoorIndex(catalog)
             case let .outdoors(topic):
-                guides(topic.guides(in: catalog), label: topic.label(app))
+                // The same guide can also open from search or urgent access. Only this route uses a sheet.
+                let outdoors = topic.guides(in: catalog).map { original in
+                    var guide = original
+                    guide.openedFromOutdoors = true
+                    return guide
+                }
+                guides(outdoors, label: topic.label(app))
             case let .collection(group):
                 guides(index[group], label: group.label(app))
             }

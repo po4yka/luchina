@@ -51,6 +51,8 @@ struct Guide: Identifiable {
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
+    var openedFromOutdoors = false
+    var showsOutdoorSheet: Bool { openedFromOutdoors && !discreet && OutdoorTopic.allIDs.contains(id) }
     // Crisis guides also use Quick close and the speech prompt.
     var showsViolenceNotice: Bool {
         discreet && !["suicidal-thoughts", "suicide-concern", "self-harm-risk"].contains(id)
@@ -799,9 +801,6 @@ struct GuideView: View {
                     StepTimer(length: length, message: guide.steps[step].timerEnd,
                               end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
-                ForEach(VisualScene.outdoorStudies(for: guide, step: step, in: .bundled)) { scene in
-                    OutdoorStudyLink(scene: scene, stopReading: stopReading)
-                }
                 if !guide.discreet && !guide.steps[step].entries.isEmpty {
                     entryLinks
                 }
@@ -838,8 +837,13 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.related.\(other.id)")
                 }
-                if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
-                    VisualizationDisclosure(scene: scene, guideLanguage: true)
+                let models = VisualScene.guideScenes(for: guide, step: step, in: .bundled)
+                if guide.showsOutdoorSheet {
+                    ForEach(models) { scene in
+                        OutdoorStudyLink(scene: scene, stopReading: stopReading)
+                    }
+                } else if !models.isEmpty {
+                    VisualizationDisclosure(guideScenes: models)
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
