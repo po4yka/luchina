@@ -43,6 +43,15 @@
       "published": "2026-09-18",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sja-survey": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-09-18",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -158,8 +167,8 @@
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number at once, or ask somebody near to call. Turn on the speaker. Without waiting for the operator to answer, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. If you are alone with no phone or signal and you think that nobody will come, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
-        "ru": "Если человек не реагирует, сразу звоните в экстренную службу или попросите позвонить того, кто рядом. Включите громкую связь. Не дожидаясь ответа оператора, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Если вы одни, нет телефона или связи и вы думаете, что никто не придёт, как можно быстрее сходите вызвать экстренную службу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
+        "en": "If the person does not respond, call the emergency number at once, or ask somebody near to call. Turn on the speaker. If a lot of blood pours or spurts from a wound, press on it firmly or ask somebody near to do this. Without waiting for the operator to answer, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. If you are alone with no phone or signal and you think that nobody will come, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
+        "ru": "Если человек не реагирует, сразу звоните в экстренную службу или попросите позвонить того, кто рядом. Включите громкую связь. Если из раны льётся или бьёт струёй много крови, крепко прижмите рану или попросите об этом того, кто рядом. Не дожидаясь ответа оператора, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Если вы одни, нет телефона или связи и вы думаете, что никто не придёт, как можно быстрее сходите вызвать экстренную службу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
       },
       "support": [
         {
@@ -173,7 +182,22 @@
         {
           "source": "abls",
           "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "aid",
+          "passage": "Structured first aid assessment of a person appearing ill, injured or in shock (ABCDE)"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "sja-survey",
+          "passage": "Response"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
@@ -227,7 +251,15 @@
           "source": "abls",
           "passage": "High-quality chest compressions"
         }
-      ]
+      ],
+      "illustration": {
+        "name": "FirstAidSternum",
+        "label": {
+          "en": "Front view. Place the heel of the hand on the lower half of the breastbone.",
+          "ru": "Вид спереди. Основание ладони на нижней половине грудины."
+        },
+        "sha256": "110c2957e5d31997a1049e7710c623de8a8508666ae7555a3669069c55000de2"
+      }
     },
     {
       "text": {
@@ -244,7 +276,16 @@
           "passage": "CPR first aid, step 4"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "shortcuts": [
+        {
+          "step": 8,
+          "label": {
+            "en": "AED has arrived",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -261,7 +302,16 @@
           "passage": "CPR first aid, step 4"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "shortcuts": [
+        {
+          "step": 8,
+          "label": {
+            "en": "AED has arrived",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -282,12 +332,21 @@
           "passage": "CPR first aid, step 4"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "shortcuts": [
+        {
+          "step": 8,
+          "label": {
+            "en": "AED has arrived",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
-        "en": "If there is no defibrillator (AED) here yet, ask somebody to bring one. The operator can say where the nearest one is. If you are alone, do not leave the person to look for one. Continue CPR. If you cannot get an AED, go to the final step and come back here if one arrives. Use the AED as soon as you have it: you do not need training. If you have a helper, one of you continues CPR. Open the case, if there is one. If the AED does not start by itself, turn it on. Do what the AED says and shows.",
-        "ru": "Если дефибриллятора (АНД) здесь ещё нет, попросите кого-нибудь его принести. Оператор может подсказать, где ближайший. Если вы одни, не оставляйте человека, чтобы искать прибор. Продолжайте СЛР. Если прибор достать нельзя, переходите к последнему шагу, а если его принесут, вернитесь сюда. Используйте прибор сразу, как только он появится: обучение не нужно. Если есть помощник, один из вас продолжает СЛР. Откройте футляр, если он есть. Если прибор не включился сам, включите его. Делайте то, что прибор говорит и показывает."
+        "en": "If the defibrillator (AED) is already here, use it at once: you do not need training. If you have a helper, one of you continues CPR. Open the case, if there is one. If the AED does not start by itself, turn it on. Do what the AED says and shows. If there is no AED here yet, continue CPR and ask somebody to bring one. The operator can say where the nearest one is. If you are alone, do not leave the person to look for one. If you cannot get an AED, go to the final step and come back here if one arrives.",
+        "ru": "Если дефибриллятор (АНД) уже здесь, сразу используйте его: обучение не нужно. Если есть помощник, один из вас продолжает СЛР. Откройте футляр, если он есть. Если прибор не включился сам, включите его. Делайте то, что прибор говорит и показывает. Если прибора здесь ещё нет, продолжайте СЛР и попросите кого-нибудь его принести. Оператор может подсказать, где ближайший. Если вы одни, не оставляйте человека, чтобы искать прибор. Если прибор достать нельзя, переходите к последнему шагу, а если его принесут, вернитесь сюда."
       },
       "support": [
         {
@@ -362,8 +421,8 @@
     },
     {
       "text": {
-        "en": "After a shock, or if the AED says that no shock is needed, start compressions again immediately. Leave the pads on. Continue CPR until the AED tells you to pause for the next check. During each check and each shock, make sure that nobody touches the person.",
-        "ru": "После разряда сразу снова начинайте нажатия. Если прибор говорит, что разряд не нужен, тоже сразу снова начинайте нажатия. Не снимайте электроды. Продолжайте СЛР, пока прибор не скажет остановиться для новой проверки. При каждой проверке и каждом разряде следите, чтобы никто не касался человека."
+        "en": "After a shock, or if the AED says that no shock is needed, start compressions again immediately: the heel of one hand in the centre of the chest, on the lower half of the breastbone, the heel of the other on top, fingers interlocked, arms straight. Each time, press the chest itself down {depth-min} to {depth-max} cm and let it rise completely. Give {rate-min} to {rate-max} compressions per minute. Leave the pads on. Continue CPR until the AED tells you to pause for the next check. During each check and each shock, make sure that nobody touches the person.",
+        "ru": "После разряда или если прибор говорит, что разряд не нужен, сразу снова начинайте нажатия: основание одной ладони на середине груди, на нижней половине грудины, основание другой сверху, пальцы сцеплены, руки прямые. Каждый раз опускайте саму грудь на {depth-min}–{depth-max} см и давайте ей полностью подняться. Делайте {rate-min}–{rate-max} нажатий в минуту. Не снимайте электроды. Продолжайте СЛР, пока прибор не скажет остановиться для новой проверки. При каждой проверке и каждом разряде следите, чтобы никто не касался человека."
       },
       "support": [
         {
@@ -377,6 +436,10 @@
         {
           "source": "sja-aed",
           "passage": "What to do, step 5"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
         }
       ],
       "rhythm": "rhythm"

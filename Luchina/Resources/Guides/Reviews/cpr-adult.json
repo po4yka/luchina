@@ -1,5 +1,5 @@
 {
-  "content": "796d2edd83f43a45",
+  "content": "541371e7e8d9a996",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1434,6 +1434,161 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "796d2edd83f43a45",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f3c6c69149cc1a69",
+      "findings": [
+        {
+          "text": "Steps 4 to 7, button, English, 1 low (uncertain): \"AED is here\" also fits a device that was there from the start. In step 4 it leads past the depth and the rate before the first compression.",
+          "resolution": "Corrected. The label is now \"AED has arrived\", and step 4 has no such button. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f3c6c69149cc1a69",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium (uncertain): The pressure on the wound comes before the call, and the sentence does not say that the bleeding is heavy.",
+          "resolution": "Corrected. The sentence is now in step 2, after the call and before the airway, and it names a lot of blood. Sources: Control of life-threatening bleeding; St John Ambulance, primary survey, Response."
+        },
+        {
+          "text": "Steps 2 and 3, both, 1 high (uncertain): The advice about a seizure comes after the first check of the breathing.",
+          "resolution": "No change, resolved in an earlier check of version 2. It is the first sentence of step 3 and asks for the check again as soon as the seizure stops. Step 2 has no room for it."
+        },
+        {
+          "text": "Captions of steps 2 and 8, both, 2 low: No passage says where to put the phone and the device.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture."
+        },
+        {
+          "text": "Step 4, both, 1 low (uncertain): No passage says to put the person on the back.",
+          "resolution": "No change, resolved in an earlier check of version 2. The head tilt in step 2 and compressions on the breastbone from above need this position."
+        },
+        {
+          "text": "Steps 3, 4, 8 and 11, both, 1 high (uncertain): The buttons to the defibrillator can lead past the depth and the rate of the compressions.",
+          "resolution": "Corrected. Step 4 has no such button, and step 11 now gives the depth and the rate. Step 3 says which steps show how to press. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Steps 4 to 7, button, Russian, 1 low (uncertain): The Russian label says that somebody brought the device, and the English label says that it is here.",
+          "resolution": "Corrected. The English label now also says that the device has arrived. Step 3 has the button for a device that is already here."
+        },
+        {
+          "text": "Step 11, both, 1 medium (uncertain): The next check by the device is the only reason to stop on this screen.",
+          "resolution": "No change, resolved in an earlier check of version 2. The last step has the reasons to stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "07fce6cc05f8a889",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 medium (uncertain): The new sentence gives the depth and the rate but not the place, and a reader who came directly from step 3 did not see it.",
+          "resolution": "Corrected. The step now names both hands, the lower half of the breastbone and the complete rise of the chest. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "07fce6cc05f8a889",
+      "findings": [
+        {
+          "text": "Step 2, Russian, 1 low (uncertain): Any blood that spurts can meet the condition, also a small amount.",
+          "resolution": "Corrected. The Russian text now says a lot of blood for both, as the English text does. Source: St John Ambulance, primary survey, Response."
+        },
+        {
+          "text": "Caption of step 3, English, 1 medium (uncertain): The list gives slow breathing alone as a sign.",
+          "resolution": "Corrected. The caption now says slow, laboured breathing together. Seven other languages had the same list and are corrected too. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 8, both, 1 medium (uncertain): The buttons for a device that is here open a step that starts with a missing device.",
+          "resolution": "Corrected. The step now starts with a device that is already here. A missing device comes after it, next to the button to the last step. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 11, both, 1 high: A reader who came directly from step 3 does not get the place, the hands or the rise of the chest.",
+          "resolution": "Corrected. The step now names both hands, the lower half of the breastbone and the complete rise of the chest. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e810735b4c86cc40",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 low (uncertain): \"With both hands\" does not say the heel of the hand or one hand on top of the other.",
+          "resolution": "Corrected. The step now says the heel of one hand, the heel of the other on top, fingers interlocked and arms straight. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e810735b4c86cc40",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 high: \"With both hands\" permits hands side by side or flat hands on the ribs.",
+          "resolution": "Corrected. The step now says the heel of one hand, the heel of the other on top, fingers interlocked and arms straight. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 11, both, 1 medium (uncertain): On a soft surface the reader can count the movement of the surface as depth.",
+          "resolution": "Corrected. The step now says to press the chest itself down. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d54fb4eb64c4f8ba",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 low (uncertain): The everyday words for the place, the centre of the chest, are missing. In Russian the words for the breastbone and the chest sound alike.",
+          "resolution": "Corrected. The step now says the centre of the chest and the lower half of the breastbone, as step 4 does. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d54fb4eb64c4f8ba",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "541371e7e8d9a996",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "541371e7e8d9a996",
       "findings": []
     }
   ],
