@@ -239,7 +239,8 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "swept-away", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
+        "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
+        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
         "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
         "fell-through-ice", "cold-water", "rip-current",
         "avalanche-caught", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
@@ -255,6 +256,7 @@ struct GuideLibrary {
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "botulism", "poisoning", "wild-food", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
     ]

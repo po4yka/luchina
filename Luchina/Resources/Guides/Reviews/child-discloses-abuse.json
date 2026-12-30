@@ -1,0 +1,85 @@
+{
+  "content": "36b3ff7d7ef23ae9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2e3f3805f06a24c9",
+      "findings": [
+        {
+          "text": "High — Step 1 (RU). «Не выясняйте отношения» can mean avoiding an argument while still confronting the suspected abuser. Explicitly tell the adult not to approach that person about the disclosure or demand an explanation.",
+          "resolution": "Step 1 in both languages explicitly prohibits confronting the person about the disclosure or demanding an explanation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9473fb79f34bf017",
+      "findings": [
+        {
+          "text": "High — Steps 1–5 (EN/RU): Immediate reporting first appears on the fifth screen, after medical arrangements and disclosure guidance. Add an early instruction to report suspected abuse promptly without waiting for an examination or a complete account.",
+          "resolution": "Step 1 now requires a prompt report of suspected abuse without waiting for an examination or a full account."
+        },
+        {
+          "text": "Moderate — Steps 3–4 (EN/RU): The warning against promising secrecy appears after encouraging the child to continue. Explain confidentiality limits before inviting further disclosure so the child understands who may need to be told.",
+          "resolution": "Step 3 explains the limits of confidentiality before further disclosure. Step 4 leaves the pace to the child."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9473fb79f34bf017",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09010d5e82fc2627",
+      "findings": [
+        {
+          "text": "Medium — Step 1 (RU): The translation prohibits discussing the disclosure and demanding explanations but omits the broader warning against confronting the suspected abuser. Explicitly advise against confrontation.",
+          "resolution": "The Russian text prohibits confrontation as well as discussing the disclosure with the suspected abuser."
+        },
+        {
+          "text": "Medium — Steps 4–5 (EN/RU): The Indiana guidance advises recording the child's exact words to preserve the accuracy of the disclosure. Add this instruction without asking the child to repeat details or delaying the report.",
+          "resolution": "Step 4 adds an optional record in the exact words of the child, without delaying a report or questioning again."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09010d5e82fc2627",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36b3ff7d7ef23ae9",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36b3ff7d7ef23ae9",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

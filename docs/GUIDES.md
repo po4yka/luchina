@@ -31,6 +31,19 @@ The water and food collection has five [food sections](FOOD.md). It uses the int
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
 - Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the list with a withdrawn guide too.
 
+### Psychological support and crises
+
+The following guides cover psychological support and crises. For help with abuse, see `help-someone-abused` in Domestic and sexual violence. Each guide has its own review and withdrawal record.
+
+| Situation | Guides |
+| --- | --- |
+| Immediate danger | `suicidal-thoughts`, `suicide-concern`, `self-harm-risk`, `frozen-or-unresponsive` |
+| Fear and distress | `panic-attack`, `crisis-anxiety`, `acute-distress` |
+| Children | `frightened-child`, `explain-crisis-to-child` |
+| Recovery and continuing support | `after-disaster-support`, `bereavement`, `living-with-uncertainty`, `caregiver-exhaustion` |
+
+Before the merge, check the references from `frozen-or-unresponsive` to `cpr-adult` and `recovery-position`. Test the call with and without a verified regional number. Do not place a real call. Check the first step, Quick close and the prompt before speech in both guide languages. The [scene register](guide-scenes/) keeps these instructions in text. The app does not play a scene for these steps.
+
 ## Publication check
 
 The app shows each bundled guide in each build type. The list, search and speech get guides only from `GuideLibrary`, which leaves out an invalid file and a version on the withdrawal list. There is no approval flag and no launch argument for hidden guides.
@@ -59,7 +72,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides and discreet guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -113,7 +126,9 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - The app asks before it reads a step aloud.
 - Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
-- The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
+- The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line, except for `suicidal-thoughts`, `suicide-concern` and `self-harm-risk`. These three guides use the same privacy controls and keep the medical notice.
+
+The violence collection and a nonempty search also offer Quick close. A related link uses the visible catalog and keeps the next guide discreet, even for first aid. The warning before online links covers call, message and browser history. The [country register](COUNTRY_SUPPORT.md#help-without-speaking) separates emergency text services from support.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 

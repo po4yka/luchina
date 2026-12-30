@@ -1,0 +1,110 @@
+{
+  "content": "839cbaad65c2e0f6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa97bc48a9f71e79",
+      "findings": [
+        {
+          "text": "High | Step 1, Russian | ‘Не вставай между теми, кто дерётся’ prohibits only physically getting between people. A child could still try to intervene in other dangerous ways. Replace it with ‘Не пытайся остановить насилие или вмешиваться в драку.’",
+          "resolution": "Step 1 in both languages tells the child not to try to stop violence or intervene in a fight."
+        },
+        {
+          "text": "High | Step 2 | Both languages ask for the child's location without distinguishing it from the emergency location. After going to a neighbour, the child could direct responders away from someone still being attacked. Ask where the violence is happening and where the child is now.",
+          "resolution": "Steps 2 and 3 distinguish the scene from the current location of the child."
+        },
+        {
+          "text": "Medium | Step 2, Russian | ‘Дома нас бьют’ specifically reports multiple people being beaten, although the card also covers threats and harm to another person. Use a neutral example such as ‘Мне нужна помощь. Дома опасно’ and ask the child to describe what is happening.",
+          "resolution": "Step 2 uses a neutral example that fits threats and witnessed violence as well as a direct assault."
+        },
+        {
+          "text": "High | Steps 2–3 | The instruction to speak precedes the alternative for children who could be overheard. Put the safety condition and a brief trusted-adult texting option before the spoken script, with the monitoring warning before sending.",
+          "resolution": "Step 1 warns about monitoring before offering a text option. Step 2 makes speaking conditional on safety."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa97bc48a9f71e79",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a501ddb1bdbabb1c",
+      "findings": [
+        {
+          "text": "High — Step 1 (RU): «Если можешь» makes ability to leave the condition, even if leaving would expose the child to violence. Replace it with «Если это безопасно», matching the English safety condition.",
+          "resolution": "Step 1 now makes safety, not just the ability to leave, the explicit condition in Russian."
+        },
+        {
+          "text": "High — Step 3 (EN/RU): The instruction to disclose the child's current location comes before the safer-phone advice. A monitored message could reveal a hiding place. Put the safer-device warning first and explicitly condition location disclosure on safe messaging.",
+          "resolution": "Step 3 starts with safer-device advice. Both languages make disclosure of both locations conditional on safe messaging."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5cac702b0f132d5d",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU): The blanket instruction not to try to stop violence also covers a child being attacked directly. NSW distinguishes witnessing adults fighting from being hurt yourself. Limit the non-intervention instruction to fights between others and tell children being hurt they can say 'Stop' or 'No' if safe and move away.",
+          "resolution": "Step 1 limits non-intervention to fights between other people. When hurt directly, a child can move away and say Stop if safe, per NSW."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5cac702b0f132d5d",
+      "findings": [
+        {
+          "text": "high Step 1. English says 'Someone may see calls and texts' and Russian says 'Звонки и сообщения могут увидеть'; no source passage supports this claim. Replace with 'Calls may stay in the call history of the phone.' in both languages.",
+          "resolution": "No change needed. NNEDV explicitly covers calls and messages visible through monitoring."
+        },
+        {
+          "text": "high Step 1. English says 'If talking is risky but texting is safe, text that adult for help' and Russian says 'Если говорить опасно, но писать безопасно, напиши этому взрослому'; no source passage supports texting a safe adult for help. Remove the texting instruction.",
+          "resolution": "No change needed. Queensland Emergency contacts describes texting a trusted person to call on your behalf. NSW specifies a safe adult."
+        },
+        {
+          "text": "high Step 3. English says 'Only if it is safe to text, tell a trusted adult where help is needed and where you are now' and Russian says 'Только если писать безопасно, сообщи взрослому, которому доверяешь, где нужна помощь и где ты сейчас'; no source passage supports texting location to a trusted adult. Remove the texting-location instruction.",
+          "resolution": "Step 3 now also cites CRESA for identifying the emergency location. Queensland supports requests by text. The message is conditional on safety."
+        },
+        {
+          "text": "high Step 4. English says 'Even if it happened a long time ago, tell an adult who is not involved and who feels safe, like a teacher, a doctor or a relative' and Russian says 'Даже если это случилось давно, расскажи взрослому, который в этом не участвует и которому ты доверяешь. Это может быть учитель, врач или родственник'; no source passage supports telling any safe adult long after the event. Remove or limit to current safety concerns supported by sources.",
+          "resolution": "No change needed. NSW says help is available however long ago the violence happened. Childline lists an uninvolved relative, teacher or GP."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "839cbaad65c2e0f6",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "839cbaad65c2e0f6",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,99 @@
+{
+  "content": "c08edc8c79447c67",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41815345373ad9cb",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41815345373ad9cb",
+      "findings": [
+        {
+          "text": "Step 3 differs slightly between EN («Do not ask them to relive the event») and RU («Не настаивайте на пересказе событий», meaning do not insist on retelling the events), with RU matching WHO pfa 3.1 («do not pressure anyone to tell you what they have been through») more closely.",
+          "resolution": "Both languages now say not to press the person to retell the event, as in WHO Good communication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ab9e9b3762f58731",
+      "findings": [
+        {
+          "text": "Steps 1–3, both languages omit checking for serious distress and trying to ensure a severely distressed person is not left alone, as specified in WHO Psychological first aid, section 3.3, Look and Listen.",
+          "resolution": "The first step now checks for severe distress and the need for company, as in WHO Look and Listen."
+        },
+        {
+          "text": "Step 4, both languages omit the urgent support pathway for someone who feels unable to cope and cannot wait for a doctor, as specified in NHS Helping others with mental health problems, Urgent advice.",
+          "resolution": "The referral step now includes urgent support when the person cannot cope or wait, with escalation for danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e541643a3caf168c",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) omits inability to keep oneself safe as an independent reason for urgent support when the person cannot wait, as specified in NHS Helping others with mental health problems, Get urgent support now.",
+          "resolution": "The call now explicitly covers inability to keep oneself safe. For distress that cannot wait, the NHS urgent support option remains."
+        },
+        {
+          "text": "Step 4 (EN/RU) makes the helper's inability to keep the person safe the sole emergency trigger, omitting an existing threat to life such as serious self-injury or overdose, which independently requires immediate emergency help under NHS Where to get urgent help for mental health, Immediate action required.",
+          "resolution": "The call step now includes a risk to life such as overdose or serious injury, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b78b4aa418be195",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) delays emergency escalation until after three screens of practical and emotional support, although WHO PFA 3.3 Look prioritises identifying urgent needs and serious distress before assistance, and NHS urgent mental health guidance requires immediate action when safety is at risk.",
+          "resolution": "Moved the emergency call and safety check ahead of practical support, in line with WHO Look and NHS Immediate action required."
+        },
+        {
+          "text": "Step 4 (EN/RU) omits the emergency trigger of feeling unable to keep someone else safe, including a third person, which NHS Where to get urgent help for mental health explicitly includes under Immediate action required.",
+          "resolution": "The immediate call condition now applies to the safety of any person, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c08edc8c79447c67",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c08edc8c79447c67",
+      "findings": [
+        {
+          "text": "Scope says the immediate danger has passed, but step 1 tells the user to check for danger and call emergency services if a life is at risk, which conflicts with that scope.",
+          "resolution": "The scope refers to the original hazard. WHO Psychological first aid, section 3.3, Look, explains that conditions can change rapidly. A new hazard or a medical emergency can occur after the event. Check again before approaching."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

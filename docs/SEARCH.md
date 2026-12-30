@@ -16,6 +16,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+For domestic and sexual violence, the full Russian or English phrase can identify an event that the title omits. Compare complete words after case folding, punctuation removal and the Russian ё to е conversion. A whole example from `GuidePhrases.json` moves its visible guide to the front. An extra symptom prevents this shortcut. The ordinary search then ranks the full query. A hidden exact target gives only the regional emergency call, or no result where the app has no number. The shortcut does not open a guide, make a call or save a query.
+
 The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong.
@@ -24,7 +26,9 @@ In a region with verified numbers, the terms of all urgent subjects also belong 
 
 For [food topics](FOOD.md), a complete name, an alternative in `exact` or a complete example phrase selects the guide. The match ignores case, punctuation, repeated spaces and the Russian distinction between е and ё. Ambiguous and longer queries go through the regular index. Use names, titles and keywords for food searches. The precautions in a step can describe a different emergency. For botulism, wild food and meal planning, match individual words only in the subject names. An unavailable non-urgent topic gives no substitute. An unavailable urgent topic gives only the regional call if one exists. The same rules apply to nearby matches for questions.
 
-The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
+The prefix `call.` identifies a subject without a guide. For example, `call.birth` gives the regional call first, or no result without a verified number. Such keys have no review record or list entry. When a guide covers the subject, move the search words and example phrases to its key.
+
+The previous `call.suicide` queries now test two routes. A person who needs help can find `suicidal-thoughts`. A person who is worried about someone else can find `suicide-concern`. A separate guide covers `self-harm-risk`. The original queries still test the call when the guides are unavailable.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
 

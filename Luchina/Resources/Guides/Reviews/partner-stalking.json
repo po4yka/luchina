@@ -1,0 +1,77 @@
+{
+  "content": "6889902260f20666",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6fe5ea1217cb0a49",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (RU): The translation omits the requirement that an intermediary be trusted. Specify a trusted intermediary to reduce the risk of disclosing information to the stalker.",
+          "resolution": "Step 4 in Russian now explicitly limits the suggested intermediary to someone the reader trusts."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6fe5ea1217cb0a49",
+      "findings": [
+        {
+          "text": "Step 4: Unsupported claim - text states 'Repeated calls, messages, unwanted gifts, spying, property damage or attempts to reach you through friends or family can be stalking' but source passage 'nistalking' defines stalking as 'a pattern of unwanted or repeated behaviour' without listing these specific examples.",
+          "resolution": "No change needed. In step 3 the cited nidirect list under What is stalking includes calls, texts, gifts, spying, damage and contact through family or friends."
+        },
+        {
+          "text": "Step 6: Unsupported claim - text states 'A phone, car or shared account can reveal your location' but no source passage explicitly states this for partner stalking context; sources discuss location tracking generally.",
+          "resolution": "No change needed. NNEDV addresses both stalkers and abusers. Under Protect your location it lists phones, vehicles and account-based location sharing. Step 7 states a possibility."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6889902260f20666",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6889902260f20666",
+      "findings": [
+        {
+          "text": "Step 1 English: 'Ask for help and tell police where you are and what is happening' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "EN. No change needed. ProtectUK advises asking for help and describing the circumstances to police. The National 911 Program FAQ also asks for location and emergency details."
+        },
+        {
+          "text": "Step 1 Russian: 'Попросите о помощи. Скажите полиции, где вы и что происходит' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "RU. No change needed. ProtectUK advises asking for help and describing the circumstances to police. The National 911 Program FAQ also asks for location and emergency details."
+        },
+        {
+          "text": "Step 2 English: 'Calls from home or shared phones can leave traces' broadens the source beyond home phone or shared cellphone; qualify to 'home or shared cellphone'.",
+          "resolution": "EN. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        },
+        {
+          "text": "Step 2 Russian: 'Звонки с домашнего или общего телефона могут отследить' broadens the source; qualify to 'домашнего или общего мобильного телефона'.",
+          "resolution": "RU. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        },
+        {
+          "text": "Step 4 English: 'If contact is necessary and permitted, consider a trusted intermediary' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "EN. No change needed. Oregon recommends third-party communication if necessary. The word “consider” already marks this as an option subject to permission and trust."
+        },
+        {
+          "text": "Step 4 Russian: 'Если общение необходимо и разрешено, можно обратиться к посреднику, которому вы доверяете' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "RU. No change needed. Oregon allows a third party if contact is necessary. The word “можно” already frames a trusted intermediary as an option when contact is permitted."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
