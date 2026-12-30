@@ -134,7 +134,7 @@ final class AnswerFinder {
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
-            // The steps of all guides have almost each word, so only the guides near the question can give a passage.
+            // The steps of all guides have almost each word, so only the guides near the question can give a passage. The index has no guide that only a package has.
             let ranked = search.best(question)
             let nearIDs = ranked.map { Set($0.filter { $0.score >= Self.nearStep }.map(\.guide.id)) }
             // An urgent guide is not an answer to an ordinary question: "How much is a ferry ticket?" is not about an accident. It is in `danger`.
@@ -142,7 +142,7 @@ final class AnswerFinder {
             // Two guides leave the third place for a book.
             let answers = ranked.map { isUrgent || $0.first?.isAnswer != true ? [] : $0.filter { $0.isAnswer && $0.guide.urgency != .immediate }.prefix(2).map(\.guide.id) }
             let guides = Guide.catalog(app, library: library).filter {
-                relevant($0) && nearIDs?.contains($0.id) != false && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
+                relevant($0) && (nearIDs?.contains($0.id) != false || GuideLibrary.bundledFiles[$0.id] == nil) && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
             }
             return (result, Self.steps(guides, app), certain, best, answers)
         }.value
@@ -190,7 +190,7 @@ final class AnswerFinder {
         if let answers = found.4 {
             // The words of a step alone do not make its guide an answer.
             for index in next.passages.indices {
-                if case let .step(guide, _) = next.passages[index].target, !answers.contains(guide.id) { next.passages[index].isEnough = false }
+                if case let .step(guide, _) = next.passages[index].target, !answers.contains(guide.id), GuideLibrary.bundledFiles[guide.id] != nil { next.passages[index].isEnough = false }
             }
             next.passages = steps + next.passages
             next.hasGuide = !steps.isEmpty

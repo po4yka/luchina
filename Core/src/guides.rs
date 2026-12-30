@@ -1,6 +1,6 @@
 //! Finds the guides for a question among all guides. It compares the question with the nearest example phrase of a guide and with a profile of all its phrases, names and terms.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use crate::answers::is_question_word;
 use crate::phrases::{ExamplePhrase, groups};
@@ -221,7 +221,7 @@ impl GuideIndex {
 impl GuideIndex {
     /// The part of the words of the text that the guide has, also in another form. A rare word has a larger weight.
     fn coverage(&self, text: &str, guide: usize) -> f32 {
-        let asked: HashSet<String> = split(text)
+        let asked: BTreeSet<String> = split(text)
             .filter(|word| {
                 word.chars().nth(1).is_some() && !keys(word).iter().any(|key| is_question_word(key))
             })

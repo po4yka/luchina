@@ -81,6 +81,33 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(baby.urgent?.id == "choking-infant")
     }
 
+    /// The call or nothing takes the place of a withdrawn guide. The method for another person can be wrong.
+    @Test(arguments: [("GE", SearchTerms.call), ("US", nil)])
+    func aSimilarGuideDoesNotReplaceAWithdrawnGuide(_ region: String, _ expected: String?) async throws {
+        let version = try #require(everyGuide.guides.first { $0.id == "choking-infant" }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"choking-infant","versions":[\#(version)]}]}"#.utf8)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        for question in ["my baby is choking on a grape", "my infant is turning blue with a piece of food stuck"] {
+            let result = try await ask(question, AppLocale(language: .english, region: region), books: [], library: library)
+            #expect(result.isUrgent && result.urgent?.id == expected, "\(question): \(result.urgent?.id ?? "")")
+        }
+    }
+
+    /// Whether a question is urgent does not depend on a number for the region.
+    @Test(arguments: ["GE", "US"])
+    func aBirthInLatinLettersIsUrgent(_ region: String) async throws {
+        let result = try await ask("otoshli vody i skhvatki kazhdye tri minuty", AppLocale(language: .russian, region: region), books: [], library: everyGuide)
+        #expect(result.isUrgent && result.evidence.isEmpty)
+    }
+
+    /// The search also accepts English words in the Russian interface.
+    @Test func anEnglishEmergencyIsUrgentInTheRussianInterface() async throws {
+        for (question, id) in [("a snake bit my leg", "snake-bite"), ("gas leak on the ferry", "gas-smell")] {
+            let result = try await ask(question, russian, books: [book("ru")], library: everyGuide)
+            #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty, "\(question): \(result.urgent?.id ?? "")")
+        }
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
