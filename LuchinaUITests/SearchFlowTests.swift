@@ -18,19 +18,6 @@ final class SearchFlowTests: XCTestCase {
         element.tap()
     }
 
-    // A full swipe can move a tall row behind the search field on a small screen.
-    private func open(_ id: String, above bottom: CGFloat) {
-        let row = any(id)
-        for _ in 0 ..< 20 {
-            if row.exists && row.isHittable && row.frame.midY < bottom {
-                row.tap()
-                return
-            }
-            app.dragUp()
-        }
-        XCTFail("Could not reach \(id)")
-    }
-
     /// Replaces the text of the field.
     private func search(_ text: String) {
         let field = app.searchFields.firstMatch
