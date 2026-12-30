@@ -1,13 +1,31 @@
 {
   "format": 1,
   "id": "tick-bite",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "ant.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
+    "autick": {
+      "title": "Tick bites",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/tick-bites",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cdctbe": {
+      "title": "Symptoms of Tick-borne Encephalitis",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2026-06-23",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
     "nhsinsect": {
       "title": "Insect bites and stings",
       "publisher": "NHS",
@@ -26,15 +44,6 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "rptick": {
-      "title": "О рекомендациях, что делать в случае присасывания клещей",
-      "publisher": "Роспотребнадзор, Управление по городу Москве",
-      "url": "https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11889-o-rekomendatsiyakh-chto-delat-v-sluchae-prisasyvaniya-kleshchej-23-06-2023",
-      "region": "RU",
-      "published": "2023-06-23",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "nhstbe": {
       "title": "Tick-borne encephalitis (TBE)",
       "publisher": "NHS",
@@ -44,23 +53,23 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "cdctbe": {
-      "title": "Symptoms of Tick-borne Encephalitis",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
+    "tick": {
+      "title": "What to Do After a Tick Bite",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ticks/after-a-tick-bite/index.html",
       "region": "US",
-      "published": "2026-06-23",
-      "checked": "2026-12-27",
-      "license": "US public domain"
+      "published": "2026-06-09",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     },
-    "cdctickp": {
-      "title": "Preventing Tick Bites",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/ticks/prevention/index.html",
-      "region": "US",
-      "published": "2026-12-10",
+    "rptick": {
+      "title": "О рекомендациях, что делать в случае присасывания клещей",
+      "publisher": "Роспотребнадзор, Управление по городу Москве",
+      "url": "https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11889-o-rekomendatsiyakh-chto-delat-v-sluchae-prisasyvaniya-kleshchej-23-06-2023",
+      "region": "RU",
+      "published": "2023-06-23",
       "checked": "2026-12-27",
-      "license": "US public domain"
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -104,49 +113,72 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the lips, mouth, throat or tongue suddenly swell, the person breathes very fast or struggles to breathe or swallow, the skin, lips or tongue turn blue, grey or pale, the person is very confused, sleepy or dizzy, faints and does not wake up, or a child is limp or does not respond as usual. Use the card “Severe allergic reaction”.",
-        "ru": "Звоните в экстренную службу, если внезапно отекли губы, рот, горло или язык, человек очень часто дышит, ему трудно дышать или глотать, кожа, губы или язык посинели, посерели или побледнели, он плохо понимает, что происходит, очень сонный или у него сильно кружится голова, он потерял сознание и не приходит в себя либо ребёнок обмяк или реагирует не как обычно. Действуйте по карточке «Тяжёлая аллергическая реакция»."
+        "en": "Call the emergency number if the lips, mouth, throat or tongue suddenly swell, the person breathes very fast or struggles to breathe or swallow, the skin, lips or tongue turn blue, grey or pale, the person is very confused, sleepy or dizzy, faints and does not wake up, or a child is limp or does not respond as usual. Use the card “Severe allergic reaction”. Call immediately for collapse. For suspected anaphylaxis use an available adrenaline auto-injector now.",
+        "ru": "Звоните в экстренную службу, если внезапно отекли губы, рот, горло или язык, человек очень часто дышит, ему трудно дышать или глотать, кожа, губы или язык посинели, посерели или побледнели, он плохо понимает, что происходит, очень сонный или у него сильно кружится голова, он потерял сознание и не приходит в себя либо ребёнок обмяк или реагирует не как обычно. Действуйте по карточке «Тяжёлая аллергическая реакция». При потере сознания сразу вызовите скорую. При подозрении на анафилаксию немедленно примените имеющийся автоинъектор адреналина."
       },
       "support": [
         {
           "source": "nhsinsect",
           "passage": "Immediate action required: Call 999 if:"
+        },
+        {
+          "source": "autick",
+          "passage": "Tick anaphylaxis"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Live tick and local guidance",
+            "ru": "Живой клещ и местные рекомендации"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "After removal",
+            "ru": "После удаления"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Danger signs",
+            "ru": "Опасные признаки"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Remove the tick as soon as possible. Hold it with fine-tipped tweezers or a tick tool as close to the skin as you can.",
-        "ru": "Удалите клеща как можно скорее. Захватите его пинцетом с тонкими кончиками или приспособлением для удаления клещей как можно ближе к коже."
+        "en": "In Australia do not pull out a live tick. For tick or mammalian meat allergy seek urgent medical help without trying removal. Otherwise follow local advice to freeze with ether spray and wait for detachment. Elsewhere follow local guidance. In the US and UK promptly grasp the tick with clean fine-tipped tweezers close to the skin.",
+        "ru": "В Австралии не вытаскивайте живого клеща. При аллергии на клещей или мясо млекопитающих срочно обратитесь к врачу, не удаляйте сами. Иначе по местным указаниям заморозьте клеща эфирным спреем и дождитесь, пока он отпадёт. В других странах следуйте местным рекомендациям. В США и Великобритании сразу захватите клеща чистым тонким пинцетом у самой кожи."
       },
       "support": [
         {
-          "source": "nhslyme",
-          "passage": "How to spot and remove ticks"
+          "source": "autick",
+          "passage": "How to kill ticks and tick allergy"
+        },
+        {
+          "source": "tick",
+          "passage": "How to remove a tick"
         },
         {
           "source": "nhslyme",
-          "passage": "The chance of getting Lyme disease"
+          "passage": "Tick removal"
         }
       ]
     },
     {
       "text": {
-        "en": "Pull upwards slowly. Do not squeeze or crush the tick, and try not to leave its mouth in the skin.",
-        "ru": "Медленно тяните вверх. Не сдавливайте и не раздавливайте клеща и старайтесь не оставить его хоботок в коже."
+        "en": "For the tweezers method only, pull straight up steadily. Do not twist, jerk or squeeze. Leave mouthparts that do not come out easily. Do not rely on a tick test to decide on treatment.",
+        "ru": "Только при удалении пинцетом плавно тяните вверх. Не крутите, не дёргайте и не сдавливайте. Если части ротового аппарата не выходят легко, оставьте их. Не принимайте решение о лечении по анализу клеща."
       },
       "support": [
         {
-          "source": "nhslyme",
-          "passage": "How to spot and remove ticks"
-        },
-        {
-          "source": "nhsinsect",
-          "passage": "Slowly pull upwards"
-        },
-        {
-          "source": "nhslyme",
-          "passage": "taking care not to squeeze or crush the tick"
+          "source": "tick",
+          "passage": "Removal and tick testing"
         }
       ]
     },
@@ -240,17 +272,13 @@
     },
     {
       "text": {
-        "en": "In a forest or tall grass, cover your skin and put your trousers into your socks. Wear clothes of a light colour, so that you can see ticks, and use a tick repellent as its label says: some are only for clothes. Stay on clear paths.",
-        "ru": "В лесу и высокой траве закрывайте кожу и заправляйте брюки в носки. Надевайте светлую одежду: на ней легче заметить клеща. Наносите средство от клещей по инструкции: некоторые предназначены только для одежды. Держитесь расчищенных дорожек."
+        "en": "Cover exposed skin. Tuck trousers into socks. Wear light clothes to see ticks. Use tick repellent according to its label and stay on clear paths.",
+        "ru": "Закрывайте кожу. Заправляйте брюки в носки. На светлой одежде легче увидеть клеща. Используйте средство от клещей по инструкции и держитесь расчищенных дорожек."
       },
       "support": [
         {
           "source": "nhslyme",
           "passage": "How to avoid tick bites"
-        },
-        {
-          "source": "cdctickp",
-          "passage": "Permethrin can be used to treat boots, clothing and camping gear"
         }
       ]
     }

@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "id": "panic-attack",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "wind",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "chest": {
+      "title": "Chest pain",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/chest-pain/",
+      "region": "GB",
+      "published": "2023-08-08",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "panic": {
+      "title": "Panic disorder",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/mental-health/conditions/panic-disorder/",
+      "region": "GB",
+      "published": "2023-08-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "A familiar panic attack",
+    "ru": "Знакомая паническая атака"
+  },
+  "scope": {
+    "en": "For adults who recognise a previous attack. Other conditions can feel similar.",
+    "ru": "Для взрослых, которым знакомы такие приступы. У других состояний бывают похожие симптомы."
+  },
+  "terms": {
+    "en": "panic attack panicking intense fear",
+    "ru": "паническая атака приступ паники паникую сильный страх"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency service now for severe breathing difficulty, a tight or heavy chest, sudden confusion, lips or skin turning very pale, blue or grey, or signs of a heart attack. Do not drive yourself. On brown or black skin, check the palms for colour changes.",
+        "ru": "Сразу звоните в экстренную службу, если очень трудно дышать, грудь сдавило, появилась тяжесть в груди, внезапно спуталось сознание, кожа или губы стали очень бледными, посинели или посерели либо есть признаки инфаркта. Не садитесь за руль. На смуглой или тёмной коже изменение цвета легче заметить на ладонях."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required, adults"
+        },
+        {
+          "source": "chest",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency service now for sudden chest pain or discomfort that persists, pain spreading to an arm, neck, jaw, stomach or back, or chest pain with sweating, nausea, light-headedness or breathlessness. Do not drive yourself.",
+        "ru": "Сразу звоните в экстренную службу, если внезапная боль или дискомфорт в груди не проходят, боль отдаёт в руку, шею, челюсть, живот или спину либо вместе с болью в груди появились пот, тошнота, головокружение или одышка. Не садитесь за руль."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required, adults"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek urgent medical advice for other breathing difficulty, increased breathlessness, nausea, vomiting, coughing up blood, pain or swelling in a leg, or a racing, slow or irregular heartbeat. Do not assume panic.",
+        "ru": "При других затруднениях дыхания, усилении одышки, тошноте, рвоте, крови при кашле, боли или отёке одной ноги, частом, замедленном или нерегулярном сердцебиении срочно обратитесь за медицинской помощью. Не списывайте это на панику."
+      },
+      "support": [
+        {
+          "source": "panic",
+          "passage": "When to get help"
+        },
+        {
+          "source": "breath",
+          "passage": "Urgent advice and Causes of shortness of breath"
+        },
+        {
+          "source": "chest",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Consult a doctor about new, different or unexplained symptoms. See a doctor if chest pain comes and goes. Also seek advice if the pain passes quickly but still worries you.",
+        "ru": "Обратитесь к врачу при новых, непривычных или необъяснимых симптомах. Если боль в груди то появляется, то проходит, обратитесь к врачу. Если боль быстро прошла, но вы всё ещё беспокоитесь, тоже обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "Non-urgent advice"
+        },
+        {
+          "source": "panic",
+          "passage": "When to get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this feels like a familiar panic attack and there are no danger signs, stay where you are if safe. Breathe slowly and deeply.",
+        "ru": "Если это похоже на знакомый приступ паники и опасных признаков нет, по возможности оставайтесь в безопасном месте. Дышите медленно и глубоко."
+      },
+      "support": [
+        {
+          "source": "panic",
+          "passage": "What to do during a panic attack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Picture a place where you feel calm. Remind yourself that the panic attack will pass.",
+        "ru": "Представьте место, где вам спокойно. Напомните себе, что приступ паники пройдёт."
+      },
+      "support": [
+        {
+          "source": "panic",
+          "passage": "What to do during a panic attack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Talk to a doctor about the attacks and what treatment could help you.",
+        "ru": "Обсудите с врачом приступы и возможное лечение."
+      },
+      "support": [
+        {
+          "source": "panic",
+          "passage": "When to get help and Treating panic disorder"
+        }
+      ]
+    }
+  ]
+}

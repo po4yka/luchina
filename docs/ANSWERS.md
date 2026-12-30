@@ -42,7 +42,7 @@ Names of urgent guides also have ordinary words: water, house, car, kitchen, bat
 
 The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
-A missed emergency is worse than a false one, and the passages are below the urgent part. So the rule accepts some false marks: "Two adults and one child, please", "She breathes well" and "May I make a fire in the camp?" show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
+A missed emergency is worse than a false one, and the passages are below the urgent part. The rule accepts some false marks. For example, "She breathes well" can show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
 
 [urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has urgent and ordinary sentences for each language. The author of the rule and two reviews wrote them, and all of them were used for corrections. A review of an earlier version had 33 new urgent sentences and 17 quiet ones in English and Russian: that version missed 32 of the 33 and marked 12 of the 17. The test has no error now, so its result is not a measurement for new sentences.
 

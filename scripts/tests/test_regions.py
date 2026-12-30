@@ -48,6 +48,18 @@ class RegionalDataTests(unittest.TestCase):
         self.catalog["profiles"]["GE"]["helplines"][0]["guides"] = ["danger-at-hom"]
         self.reject("unknown guide")
 
+    def test_a_text_channel_is_country_specific(self):
+        self.catalog["nonVoice"]["001"] = self.catalog["nonVoice"]["FR"]
+        self.reject("text services")
+
+    def test_support_chat_cannot_become_emergency_dispatch(self):
+        self.catalog["nonVoice"]["ES"]["kind"] = "emergency"
+        self.reject("text service changed")
+
+    def test_a_text_instruction_cannot_change_its_number(self):
+        self.catalog["nonVoice"]["FR"]["text"]["ru"] = "112"
+        self.reject("reviewed numbers")
+
     def test_duplicate_identifier(self):
         with self.assertRaisesRegex(ValueError, "Duplicate key"):
             verifier["unique"]([("DE", "eu"), ("DE", "world")])
