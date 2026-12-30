@@ -31,49 +31,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Separate engine cutaways. Both shafts coast to rest. Compare which engine was switched off first.
-    mutating func crashIgnition(_ t: Float, alternate: Bool) {
-        box([0, -0.055, 0], [3.45, 0.11, 2.135], .sand, radius: 0.046)
-        contact([0, -0.11, 0], width: 3.72, depth: 2.4)
-        for side: Float in [-1, 1] {
-            let stop: Float = (side < 0) != alternate ? 0.36 : 0.68
-            let u = min(1, t / stop)
-            let spindle = V3(side * 0.807, 0.364, -0.16)
-            box(spindle - front * 0.297, [1.202, 0.728, 0.58], .slate, radius: 0.058)
-            for y: Float in [0.123, 0.255, 0.387, 0.519] {
-                box([spindle.x, y, -0.452], [1.284, 0.053, 0.587], .aluminum, radius: 0.015)
-            }
-            for i in 0 ..< 3 {
-                let a = Float(i) * .pi * 2 / 3 + 6.281 * (2 * u - u * u)
-                let q = simd_quatf(angle: a, axis: front)
-                box(spindle + q.act(up * 0.17), [0.111, 0.294, 0.053], i == 0 ? .gold : .silver,
-                    radius: 0.026, rotation: q)
-            }
-            cylinder(spindle, radius: 0.084, height: 0.159, .graphite, rotation: simd_quatf(angle: .pi / 2, axis: across))
-            let switchPoint = spindle + V3(0.439, 0.078, 0)
-            box(switchPoint, [0.189, 0.371, 0.082], .ink, radius: 0.04)
-            let off = phase(t, stop - 0.235, stop - 0.095)
-            ball(switchPoint + [0, 0.092 - 0.184 * off, 0.067], [0.146, 0.153, 0.1], .amber)
-            contact([spindle.x, 0, -0.443], width: 1.39, depth: 0.94)
-        }
-        // A fixed no-smoking symbol remains visible in both examples.
-        let p = V3(-0.997, 0.033, 0.643)
-        cylinder(p, radius: 0.363, height: 0.064, .porcelain)
-        box(p + [0, 0.046, 0.046], [0.406, 0.029, 0.063], .graphite, radius: 0.012)
-        box(p + [0.164, 0.048, 0.046], [0.088, 0.036, 0.065], .wood, radius: 0.013)
-        rod(p + [-0.185, 0.042, 0], p + [-0.143, 0.042, -0.147], radius: 0.018, .slate)
-        rod(p + [-0.212, 0.09, -0.202], p + [0.212, 0.09, 0.202], radius: 0.036, .clay)
-        // Both lamps come on together. They are independent of the engine switches.
-        for x: Float in [0.33, 1.04] {
-            let center = V3(x, 0.052, 0.644)
-            cylinder(center, radius: 0.172, height: 0.104, .graphite)
-            cylinder(center + up * 0.061, radius: 0.134, height: 0.022, .clay)
-            group(visible: cos(4 * .pi * t) >= 0) {
-                $0.cylinder(center + up * 0.081, radius: 0.127, height: 0.019, .amber)
-            }
-        }
-    }
-
     /// A model report uses the same horizontal direction and vehicle count as the road.
     mutating func crashReport(_ t: Float, alternate: Bool) {
         incidentRoad()

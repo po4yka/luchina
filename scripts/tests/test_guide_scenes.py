@@ -73,11 +73,11 @@ class GuideSceneTests(unittest.TestCase):
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
         withdrawn = [name for (group, _, name), (_, state) in statuses.items()
                      if group == "Study" and state == "withdrawn"]
-        # The road crash guide no longer tells the reader to switch off the engines.
-        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
+        self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
+                              "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 429)
+        self.assertEqual(len(studies), 428)
         self.assertEqual(len(boards["objects"]), 241)
 
     def test_water_studies_match_the_current_instructions(self):
@@ -119,9 +119,8 @@ class GuideSceneTests(unittest.TestCase):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        # The guide has no step for crashIgnition any more. The app hides it.
-        actual = [(row["guide"], row["step"]) for name, row in studies.items()
-                  if row["guide"] in guides and name != "crashIgnition"]
+        actual = [(row["guide"], row["step"]) for row in studies.values()
+                  if row["guide"] in guides]
         self.assertEqual(len(expected), count)
         self.assertCountEqual(actual, expected)
 

@@ -25,9 +25,10 @@ import Testing
 
 @Test func `card search is local and does not invent instructions`() {
     let app = AppLocale(language: .russian, region: "GE")
-    #expect(Guide.matching("ПОЖАР!", in: app).first?.sources.first?.url.host == "112.gov.ge")
-    #expect(Guide.matching("семья связь", in: app).first?.id == "meeting-point")
-    #expect(Guide.matching("дозировка", in: app).isEmpty)
+    #expect(Guide.matching("ПОЖАР!", in: app).first?.id == "home-fire")
+    #expect(Guide.matching("семья связь", in: app).first?.id == "contact-plan")
+    // Only the dose of the bleach for water. No guide gives the dose of a medicine for this word.
+    #expect(Guide.matching("дозировка", in: app).map(\.id) == ["safer-water"])
     #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)
 }
 
