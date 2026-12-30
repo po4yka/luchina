@@ -17,9 +17,9 @@ The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. There are 94 entries in this group, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 94 entries. The bundled gallery can show 93, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
 
-Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
+Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. Use the references below to check what each study shows and what it omits.
 
 | Guide and new steps | What to inspect | Source for review |
 | --- | --- | --- |
@@ -37,9 +37,9 @@ Use the same camera position and time when you change a condition. The compariso
 
 ### Fire and smoke
 
-The 18 fire guides have 23 models for 20 of 86 steps. The other steps keep the text first. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
+The 18 fire guides have 88 steps. The release gallery shows 23 models for 20 steps in 12 of these guides. The other 68 steps keep the text first. The fire guides themselves show the instructions without a 3D player. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
 
-Open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. For close views of individual movements, see [Human movement studies](people/README.md).
+Open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The eight [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. The gallery uses the base text of the source step in the selected language. Check regional instructions in the guide. For close views of individual movements, see [Human movement studies](people/README.md).
 
 | Guide and step | What to check |
 | --- | --- |
@@ -47,8 +47,8 @@ Open **Home, camp and roadside → Fire and smoke** for the [new models](../../L
 | `trapped-by-fire/2–3` | The door shuts before the towel covers the gap. Look at the window from outside. The light moves behind the glass. There is no climb or jump. |
 | `clothes-on-fire/1, 3` | Follow the last stride, descent and both turns in one playback. Pause on each side and check both hands. Cooling appears in a separate study after the flames go out. |
 | `cooking-fire/1`, `oven-fire/1`, `battery-fire/1` | Follow the person through the opening. The crossed-out drop stays away from the pan. The oven stays shut. The battery stays in place. |
-| `vehicle-fire/1` | Start after the occupants get out. Both move away from traffic and the stationary car. Read the distance in the guide. The diagram has no scale. |
-| `wildfire-near-home/1–2` | Compare departure with and without the bag. Remove the shelter opening notice and check that the marks disappear. The example cannot confirm a real opening. The Debug gallery uses the base text. In Georgia, check the regional instructions for both steps separately. They have no model. |
+| `vehicle-fire/2` | Start after the occupants get out. The model does not show the exit with a fallen power line in step 1. Both move away from traffic and the stationary car. Read the distance in the guide. The diagram has no scale. |
+| `wildfire-near-home/1–2` | Compare departure with and without the bag. Remove the shelter opening notice and check that the marks disappear. The example cannot confirm a real opening. Check both Georgian regional instructions separately. The models cover only the base steps. |
 | `wildfire-trapped/2` | Match the house on the phone to the windows that light up. Neither the phone nor the lights confirm rescue. |
 | `wildfire-smoke/2–4` | Compare the room with the purifier and the order to leave. The exit stays clear. Trace the pain marker in **Body movements**. Inspect the closed outside intake and the indoor air path in **Fire and smoke**. |
 | `wildfire-preparation/1–2` | Check two routes to one destination with the pet. Count ten intervals from the house wall. Check the inner strip, the plants farther out and the reach of the hose. The distances are a Canadian example. |
@@ -74,7 +74,7 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
-Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. The references below are for review. No study has approval for public use.
+Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. Check the source and conditions in the full guide before you use a model.
 
 | Guide and new steps | What to inspect | Reference for review |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ The 10 guides are `armed-attack`, `intruder-at-home`, `kidnapped`, `missing-chil
 
 ## Personal safety
 
-The 10 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
+The 10 guides with studies are `abuse-warning-signs`, `after-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/PersonalSafetyStudies.swift) | Reference |
 | --- | --- | --- |
@@ -117,13 +117,13 @@ The 10 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`
 
 ## Care, search and personal safety
 
-Open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. The 21 guides have 166 steps. They now have 90 models and 76 text steps. All 91 text steps in the 45 guides stay outside the scene list.
+Open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. Together these 90 studies refer to 20 guides. A separate guide, `after-sexual-assault`, uses text for all steps.
 
 A model can show one part of a step. Read the scope and the full source below it. Compare the 52 pairs at the same playback position. For the other 31, rotate the model and inspect the same contact or path from another angle. The start, middle and end positions remain available with Reduce Motion. The markings show sequence or attention. They do not give a duration, a distance, a dose or a prediction. A source change or withdrawal disables a study until review.
 
 For a list with discreet examples, check **Quick close** on the list and in the example. Both must return to the locked start screen. Check the same return when the app goes to the background. Keep the specialist review notice visible above the player.
 
-The references below support the design checks of 2026-12-28. They do not approve a scene. Use the sources and conditions for the selected region in each guide. A service, address, contact or signal in a model is fictional. No study uses the microphone, opens private content, records a location, sends a message or calls for help.
+The references below support the design checks of 2026-12-28. Use the sources and conditions for the selected region in each guide. A service, address, contact or signal in a model is fictional. No study uses the microphone, opens private content, records a location, sends a message or calls for help.
 
 | Guide and new steps | Viewer check | Reference for review |
 | --- | --- | --- |

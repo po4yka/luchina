@@ -125,7 +125,7 @@ def compare(before, after):
     if transfers:
         print("\n### Wildfire guide split\n")
         for old, new in transfers.items():
-            print(f"- Debug `{old[1]}/{before[old][0]}` → `{new[1]}/{after[new][0]}` · `{old[2]}` (available)")
+            print(f"- {old[0]} `{old[1]}/{before[old][0]}` → `{new[1]}/{after[new][0]}` · `{old[2]}` (available)")
         print()
 
     withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}

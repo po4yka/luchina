@@ -821,9 +821,11 @@
   },
   "vehicle-fire": {
     "version": 1,
-    "content": "e0634033ff4e1374",
+    "content": "d5566c886ef0d21c",
     "steps": [
-      ["terrain", "Two people are already outside a stopped burning car. Both move away from the traffic lane.", "Check that neither person approaches the hood or trunk. Use the step for the minimum distance."]
+      ["decision", "A vehicle burns with or without a power line on it.", "Text first. Check which exit instructions apply before anyone moves. The roadside model starts after the exit."],
+      ["terrain", "Two people are already outside a stopped burning car. Both move away from the traffic lane.", "Check that neither person approaches the hood or trunk. Use the step for the minimum distance and the call."],
+      ["decision", "Responders need to know if the car is electric or hybrid.", "Text first. Check the warning about exposed wires and the conditions for keeping the hood and trunk closed."]
     ]
   },
   "wildfire-trapped": {

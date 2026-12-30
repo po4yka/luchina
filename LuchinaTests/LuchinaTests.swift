@@ -25,10 +25,13 @@ import Testing
 
 @Test func `card search is local and does not invent instructions`() {
     let app = AppLocale(language: .russian, region: "GE")
-    #expect(Guide.matching("ПОЖАР!", in: app).first?.sources.first?.url.host == "112.gov.ge")
-    #expect(Guide.matching("семья связь", in: app).first?.id == "meeting-point")
-    #expect(Guide.matching("дозировка", in: app).isEmpty)
-    #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)
+    let library = GuideLibrary.appInstructionsOnly
+    let fire = Guide.matching("ПОЖАР!", in: app, library: library)
+    #expect(fire.first?.id == SearchTerms.call)
+    #expect(fire.first?.sources.first?.url.host == "112.gov.ge")
+    #expect(Guide.matching("семья связь", in: app, library: library).first?.id == "meeting-point")
+    #expect(Guide.matching("дозировка", in: app, library: library).isEmpty)
+    #expect(Guide.matching("", in: app, library: library).map(\.id) == Guide.catalog(app, library: library).map(\.id))
 }
 
 @Test func `localized numbers`() {

@@ -37,9 +37,10 @@ a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
 Keep the trail guide under Natural disasters. Use trail and hiking terms to
 distinguish it from a wildfire near a home.
 Use the complete example phrases in both guide languages before ranking single
-words. Index the scenario names separately from low-weight words in the full
+words. Match the full title of a visible fire guide before ranking its words.
+Index the scenario names separately from low-weight words in the full
 instructions. For example, a breathing check by itself does not imply smoke.
-When a hidden urgent fire guide wins, show only the regional call if available.
+When a withdrawn urgent fire guide wins, show only the regional call if available.
 For a multiword search that selects an immediate fire guide, keep that guide and
 any call result. A second set of instructions can contradict the first one.
 Test both the list and the example phrases in `GuideSearchTests`.

@@ -83,15 +83,15 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
 
-Before approval, check every guide title in the instructions, speech, labels and regional text.
+Before merge, check every guide title in the instructions, speech, labels and regional text.
 The verifier checks each named guide, including the second title in a pair.
 A guide that the text names must be available even if the button for it is optional.
 
 ### Links and choices
 
 Use format 1 for linear guides and groups of alternatives, including water, hygiene and sanitation.
-Do not use `choices` or `end` in format 1. Before approval, verify that each link
-from the guide goes to an approved guide that has not been withdrawn.
+Do not use `choices` or `end` in format 1. Before merge, verify that each link
+from the guide goes to a valid guide that has not been withdrawn.
 
 Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or discreet, or if the step is missing. Back returns to the source guide.
 
@@ -114,7 +114,7 @@ Do not use `choice`, `anchor`, `timerEnd`, `shortcuts` or links to named steps i
 - `links` and external choices use plain guide IDs. Each target must exist
   and must not be discreet. Do not repeat a target on the same step. The app
   omits a button when the target is unavailable. Keep each path complete
-  without buttons for hidden or withdrawn guides.
+  without buttons for withdrawn guides.
   Keep an urgent action in the text even if the next guide explains it in detail.
 - Read the scope with the first instruction. Open a conditional guide at the
   first step when the reader comes from an answer. A later step can apply only

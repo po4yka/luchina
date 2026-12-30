@@ -18,7 +18,7 @@ struct SearchTerms {
     static let bundled: [String: [String: Words]] = Bundle.main.url(forResource: "SearchTerms", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: Words]].self, from: Data(contentsOf: $0)) } ?? [:]
 
-    /// The urgent subjects, also of the guides that wait for a review.
+    /// The urgent subjects, including those with a withdrawn guide.
     static let urgent = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { $0.urgency == .immediate }
 
     static func join(_ id: String, _ languages: [AppLanguage], _ words: KeyPath<Words, String?>) -> String {
@@ -52,7 +52,7 @@ struct GuidePhrases: Decodable {
 
     fileprivate static func fireGuide(for text: String) -> String? { firePhrases[key(text)] }
 
-    /// Also has the guides that wait for a review, so that a similar guide does not take their place.
+    /// Also has withdrawn guides, so that a similar guide does not take their place.
     fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
         // As in the index of `GuideSearch`, a key with "call." is a subject without a guide.
@@ -102,6 +102,10 @@ struct GuideSearch: Sendable {
                 }
             }
         }
+        // Do not let a lower weight for the words of a title hide an exact title match.
+        for guide in guides where SearchTerms.fireSubjects.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
+            aliases[Self.key(guide.title)] = guide.id
+        }
         exact = aliases
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
@@ -148,7 +152,8 @@ struct GuideSearch: Sendable {
         })
     }
 
-    private func matches(_ text: String) -> [String] {
+    /// Ranked candidates before the list removes conflicting instructions.
+    func matches(_ text: String) -> [String] {
         if let id = GuidePhrases.fireGuide(for: text) {
             if guides[id] != nil { return [id] }
             return hidden.contains(id) ? [SearchTerms.call] : []
@@ -232,7 +237,7 @@ struct GuideSearch: Sendable {
         // shelter in a car during an external wildfire, but leave a burning car.
         if let first = results.first, first.urgency == .immediate, SearchTerms.fireSubjects.contains(first.id),
            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
-            return results.filter { $0.id == first.id || !SearchTerms.fireSubjects.contains($0.id) }
+            return results.filter { $0.id == first.id || $0.id == SearchTerms.call }
         }
         return results
     }

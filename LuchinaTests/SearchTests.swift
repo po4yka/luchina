@@ -86,6 +86,13 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     @Test(arguments: AppLanguage.guideLanguages)
+    func aVehicleFireWithoutARegionalNumberShowsOnlyTheFireGuide(_ language: AppLanguage) {
+        let search = GuideSearch(app(language, "001"), library: complete)
+        let text = language == .russian ? "у меня горит машина" : "my car is on fire"
+        #expect(search.find(text).map(\.id) == ["vehicle-fire"])
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
     func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
         for id in SearchTerms.fireSubjects {
