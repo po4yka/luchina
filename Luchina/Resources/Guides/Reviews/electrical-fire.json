@@ -1,5 +1,5 @@
 {
-  "content": "b64343b03de9e358",
+  "content": "72a69ec4c2d16462",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -656,6 +656,84 @@
         {
           "text": "Шаг 1, RU. «Виден дым» может исключить пригодный выход при дыме внутри комнаты. Источник указывает дым вокруг двери (fires).",
           "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b64343b03de9e358",
+      "findings": [
+        {
+          "text": "Step 1: The long opening puts crawling under smoke and avoiding unsafe doors after instructions for people already outside. Move these escape precautions alongside the immediate evacuation instruction and shorten the opening (escape, fires).",
+          "resolution": "Step 1 now puts stairs, crawling under smoke and avoiding warm or smoke-leaking doors together before the outside call. The closed-door check and trapped-room details remain on steps 2 and 4 (Fire Kills and Ready.gov)."
+        },
+        {
+          "text": "Steps 1 and 7: An indoor electrical fault with a shock but no fire has no explicit shock route. Step 7 ends without casualty assessment. Add a route to step 5 once electrical contact has safely ended (hd).",
+          "resolution": "The first choice now leads directly to step 5 for a shock or live contact, even indoors without a fire. Step 7 is explicitly for a fault without immediate danger or shock. Step 5 requires hands off, an emergency call, then an immediate response and breathing check when reachable safely (Healthdirect)."
+        },
+        {
+          "text": "Steps 1 and 7: Persistent burning smells or immediate danger can lead readers through mains isolation and electrician instructions before evacuation. Put the evacuation condition first and exclude it from the isolation procedure (escape, electrical, wet).",
+          "resolution": "Step 7 starts with escape for danger, persistent heat or burning smells, smoke, fire or suspected gas. Only a fault without those dangers leads to the dry-panel checks and isolation (CDC, Electrical Safety First and Fire Kills)."
+        },
+        {
+          "text": "Step 3 to 6: The outside, no-shock path requires gathering and counting everyone before assessing an unresponsive casualty. Prioritize immediate assessment, ambulance contact and CPR over accounting for people (abls, pls).",
+          "resolution": "Step 3 now puts checks for response and breathing, an ambulance call and CPR before accounting for people. Reporting and counting must not delay care (RCUK adult and paediatric basic life support)."
+        },
+        {
+          "text": "Steps 5 and 6: Smoke exposure with hoarseness, persistent coughing fits or confusion receives only general medical-assessment advice. Add these ambulance triggers, including when symptoms develop later (eci).",
+          "resolution": "Steps 5 and 6 now call for an ambulance if hoarseness, breathing difficulty, prolonged coughing spells or confusion follow smoke exposure, including delayed onset (NSW Emergency Care Institute, What to expect)."
+        },
+        {
+          "text": "Step 5: The shock branch ends without burn cooling instructions. Add prompt, safe cooling for 20 minutes without interrupting CPR or approaching live electricity (nhs, hd).",
+          "resolution": "Healthdirect lines 103–104 and NHS line 26 support cooling after electrical contact ends. Step 5 now gives 20 minutes under cool running water once clear of danger, without interrupting CPR or leaving shelter, and links to the burns guide."
+        },
+        {
+          "text": "Step 6: The direct outside path omits airway maintenance and breathing monitoring for an unresponsive person breathing normally. Add these actions and appropriate positioning guidance with the trauma exception (rcuk, sja, pls).",
+          "resolution": "Step 6 now covers an open airway, continued breathing checks and dispatcher guidance. Possible trauma excludes routine turning, with airway protection taking priority (RCUK, St John Ambulance). A recovery-position link supplements the instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b64343b03de9e358",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU): the electric-shock branch ends without any burn cooling and has no burns link. It only sends electrical burns to the emergency department. Add cooling with cool running water once the person is clear of the current and it is safe, without interrupting CPR (nhs, What to do if you have a burn or scald).",
+          "resolution": "Healthdirect lines 103–104 and NHS line 26 support cooling after electrical contact ends. Step 5 now gives 20 minutes under cool running water once clear of danger, without interrupting CPR or leaving shelter, and links to the burns guide."
+        },
+        {
+          "text": "Step 5 (EN and RU): very large or deep burns and burns to the face, genitals or buttocks do not trigger an ambulance request, although step 6 has this for people without a shock. Add it (nhs, Immediate action required).",
+          "resolution": "Step 5 now requests an ambulance for very large or deep burns and burns on the face, genitals or buttocks, matching the NHS immediate-action criteria on step 6."
+        },
+        {
+          "text": "Step 6 (EN and RU): there is no instruction for someone who is unresponsive but breathing normally, and this end step has no recovery-position link. Such a casualty could be left with a blocked airway. Add keeping the airway open, monitoring breathing and following the operator on positioning, as in steps 4 and 5 (sja, What to do; rcuk, Recovery position; pls, monitoring breathing).",
+          "resolution": "Step 6 now covers an open airway, continued breathing checks and dispatcher guidance. Possible trauma excludes routine turning, with airway protection taking priority (RCUK, St John Ambulance). A recovery-position link supplements the instruction."
+        },
+        {
+          "text": "Steps 5 and 6 (EN and RU): after smoke exposure they ask only for medical assessment or help, apart from struggling to breathe and the shock criteria. Add an immediate ambulance call for hoarseness, difficulty breathing, persistent coughing fits or confusion, which can signal airway injury (eci, What to expect).",
+          "resolution": "Steps 5 and 6 now call for an ambulance if hoarseness, breathing difficulty, prolonged coughing spells or confusion follow smoke exposure, including delayed onset (NSW Emergency Care Institute, What to expect)."
+        },
+        {
+          "text": "Step 1 choice to step 7 (EN and RU): a fault without smoke or fire can still have a person who was shocked or is still in contact. Step 7 ends with no call for them, no response or breathing check and no CPR, and its electric-shock link is optional. Add a choice to step 5 or put the call and safe first-aid actions in step 7 (hd, When should I call an ambulance and First aid for an electric shock or burn).",
+          "resolution": "The first choice now leads directly to step 5 for a shock or live contact, even indoors without a fire. Step 7 is explicitly for a fault without immediate danger or shock. Step 5 requires hands off, an emergency call, then an immediate response and breathing check when reachable safely (Healthdirect)."
+        },
+        {
+          "text": "Steps 4, 5 and 6 (EN and RU): 'Once safe, check response' can be read as waiting until rescue or the end of the fire. A trapped, unresponsive person in the same room could then get no CPR, which also conflicts with step 4's 'Without delaying first aid'. Say to check at once if the person can be reached without fire or electrical danger (hd, First aid; escapeplan, If you can’t get out).",
+          "resolution": "Steps 3 to 6 require an immediate response check if the person can be reached without fire or electrical danger. This applies in shelter as well as outside (Healthdirect first aid, RCUK and escapeplan)."
+        },
+        {
+          "text": "Step 7 (EN and RU): the instruction to switch off the mains comes before the instruction to leave for immediate danger, persistent burning smell, smoke or fire. A reader may go to the panel first while the hazard is escalating. Put the leave-and-call conditions first (escape, If you discover a fire).",
+          "resolution": "Step 7 starts with escape for danger, persistent heat or burning smells, smoke, fire or suspected gas. Only a fault without those dangers leads to the dry-panel checks and isolation (CDC, Electrical Safety First and Fire Kills)."
+        },
+        {
+          "text": "Step 1 (EN and RU): the opening action is very long and mixes escape, gas, trapped, electrocution, door and smoke rules. This delays the spoken warning and buries the sparks-only branch at the end. Shorten it to leave, gas, stairs, call and no water or touching, and leave door and trapped detail to steps 2 and 4.",
+          "resolution": "Step 1 now puts stairs, crawling under smoke and avoiding warm or smoke-leaking doors together before the outside call. The closed-door check and trapped-room details remain on steps 2 and 4 (Fire Kills and Ready.gov)."
         }
       ]
     }

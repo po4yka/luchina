@@ -1,5 +1,5 @@
 {
-  "content": "882cfe10bf29c2b6",
+  "content": "9f5bdea19560b13a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -609,6 +609,31 @@
           "resolution": "The visible and spoken versions now give the NIOSH heart and lung caution immediately before the general respirator advice and explicitly rule out delaying evacuation."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "882cfe10bf29c2b6",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long opening places routine indoor precautions before readers can select the illness branch and hear the full emergency warning signs. NHS L16–33 calls for immediate action. Keep evacuation and emergency triage prominent and move routine smoke-control details to the indoor branch.",
+          "resolution": "The opening keeps evacuation, emergency signs and alerts. Indoor precautions and the alternative shelter are in step 2. See NHS and EPA."
+        },
+        {
+          "text": "Step 2 (EN/RU): The DIY filter instructions omit replacing filters that emit a smoke odour even when they do not look dirty. EPA Clean L97–99 specifies both replacement triggers. Add the odour criterion.",
+          "resolution": "The homemade unit now has both replacement conditions from EPA Clean Room."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "882cfe10bf29c2b6",
+      "findings": []
     }
   ],
   "decision": null

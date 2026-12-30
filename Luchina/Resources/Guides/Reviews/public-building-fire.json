@@ -1,5 +1,5 @@
 {
-  "content": "7c3524aff0a813a7",
+  "content": "c4e97b62f16c9b64",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -325,6 +325,44 @@
         {
           "text": "Step 5, floor-change paragraph, EN and RU: it says to take the stairs but gives nothing for someone who cannot use them, and 'Trapped?' does not clearly cover that case. Add that they should call now, say they cannot use the stairs, and shelter while awaiting help (high, Additional considerations).",
           "resolution": "Step 4 gives the shelter and call instruction first for a person who cannot use stairs. See high."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7c3524aff0a813a7",
+      "findings": [
+        {
+          "text": "Steps 3 and 7 (both languages): If shelter becomes unsafe, readers can evacuate without reaching step 2 or receiving instructions to crawl under smoke, close doors behind them and try another exit if blocked. Add a safe-exit choice leading to step 2, consistent with high L162–165, escape L61–67 and fires.",
+          "resolution": "The shelter and wait steps now include the escape precautions from high and escape. The initial step covers the door and stairs."
+        },
+        {
+          "text": "Step 7 (both languages): This terminal step permits evacuation or renewed entrapment but provides no route to the outside or trapped instructions. Readers can miss smoke protection, the prohibition on re-entry and medical help after smoke exposure. Replace End with choices leading to steps 5 and 6 as applicable, following room and escape L69–86.",
+          "resolution": "The wait step now precedes both terminal steps and offers routes to rescue and assembly. The route can change without a backward jump."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7c3524aff0a813a7",
+      "findings": [
+        {
+          "text": "Steps 1 and 2 (EN and RU), omission on the main path: a reader who cannot use stairs is told to leave and use stairs. The shelter-and-call action appears only in steps 4 and 5, and the step 1 button to step 5 says only 'No safe exit'. State in step 1: if you cannot use stairs, shelter behind a closed door and call. Also extend the button label to 'No safe exit or cannot use stairs' (high, Additional considerations).",
+          "resolution": "The high-rise guidance for people who cannot use stairs now appears on the first step and both exit choices."
+        },
+        {
+          "text": "Step 5 (EN and RU), omission: it says to use a room with a window but not to choose one away from the fire. A trapped reader could move towards the fire to reach a window. Say to use a safer room away from the fire, preferably with a window (the Leicestershire 'If you cannot get out' text in the supplied excerpts; it is listed as 'safe' in step support).",
+          "resolution": "The room must be away from the fire. The window is a preference, as in the Leicestershire guidance."
+        },
+        {
+          "text": "Step 6, omission and missing source: an evacuee who is unresponsive or struggling to breathe gets only general 'medical help'. Add an immediate ambulance request, and CPR if not breathing normally, with a supplied source. The smoke-inhalation link is optional.",
+          "resolution": "The ambulance call and CPR instructions now appear on the step. See ECI smoke inhalation and Resuscitation Council UK adult and child basic life support."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "d58bc2455c49117e",
+  "content": "3f1876007850f8e5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1042,6 +1042,56 @@
         {
           "text": "Step 5 (EN/RU): lying face down in the open is given before the preferred building and last-resort car. A reader on foot may act on the first instruction while safer shelter is reachable (cfa: open ground carries very high risk). Reorder to reachable building, then car in a clearing, then open ground.",
           "resolution": "Moved the on-foot fallback after the safely reachable building and car. Lying down outside applies only when neither shelter can be reached without danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d58bc2455c49117e",
+      "findings": [
+        {
+          "text": "Step 1 (default and GE, EN/RU): The long opening delays actionable shelter guidance for people already trapped, especially in the GE version. CAL FIRE L275–297 and UC L20–27 give immediate protective actions. Shorten the opening and make the trapped choices accessible sooner.",
+          "resolution": "Both openings put shelter and the call directly after the evacuation decision, before vehicle and building details. See CAL FIRE."
+        },
+        {
+          "text": "Steps 1–2 (default and GE, EN/RU): A burning car has no dedicated choice. After leaving it, readers can select a safe route or the on-foot branch without receiving the prohibition on returning, fighting the fire or opening the hood or trunk. USFA L138–140 requires these precautions. Include them in the initial vehicle-fire instruction or provide a dedicated branch.",
+          "resolution": "The opening in both regions includes the USFA prohibitions, independent of the next choice."
+        },
+        {
+          "text": "Steps 1–2 (default and GE, EN/RU): Readers escaping a burning building can select the safe-route branch and miss the instructions to stay out and report missing people immediately. Escape L77 requires both. Include them in the initial building-fire instruction or ensure that path reaches step 3.",
+          "resolution": "The first step now covers staying out and immediately reporting missing people as in Fire Kills."
+        },
+        {
+          "text": "Step 3 (EN/RU): 'No safe exit?' also describes people trapped by the wildfire inside an intact building. They may follow the window-signalling instructions instead of sheltering away from windows. Escape L69–74 concerns a burning building, while CAL FIRE L296–297 covers an intact shelter. Explicitly restrict the window-rescue instructions to a burning building.",
+          "resolution": "The window signal applies only in a burning building. The intact shelter instructions keep people away from windows. See CAL FIRE and Fire Kills."
+        },
+        {
+          "text": "Steps 4–5 (EN/RU): The last-resort car may be in a clearing that still contains vegetation, especially when reached on foot. CAL FIRE L278 and UC L25 require a vegetation-free or minimal-fuel location. State this condition for any car used as shelter.",
+          "resolution": "Both last-resort car options require ground clear of vegetation, including on foot. See CAL FIRE."
+        },
+        {
+          "text": "Steps 4–5 (EN/RU): The building-shelter paths omit watching for indoor embers and new fires during the fire front. UC L36 and SA L201–202 require active monitoring. Add this before instructing readers to remain sheltered.",
+          "resolution": "Both shelter paths now include checks inside during the fire, per UC and SA."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d58bc2455c49117e",
+      "findings": [
+        {
+          "text": "Step 1 regional.GE (EN and RU): 'move opposite the fire's spread' (RU 'против направления распространения огня') can be read as heading toward an approaching fire, which conflicts with 'Never approach flames'. The wording follows gedis, but should be made unambiguous: move away from the flames by a safe route, never toward the fire front.",
+          "resolution": "The Georgian step prioritizes a safe route away from danger and explicitly prohibits approaching flames. It retains the immediate call in the Georgian 112 instructions."
+        },
+        {
+          "text": "Step 2 regional.GE (EN and RU): replacing the default step removes the cal/go-supported advice to take the kit and pets only without delaying escape, and to wear covering clothes, sturdy shoes and head, face and eye protection if time permits. Georgian readers lose ember and heat protection. Restore it with the same no-delay condition.",
+          "resolution": "The Georgian route includes the same conditional supplies and clothing instructions and CAL FIRE references as the general step."
         }
       ]
     }

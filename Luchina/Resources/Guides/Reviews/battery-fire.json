@@ -1,5 +1,5 @@
 {
-  "content": "0d711c85cd6006c2",
+  "content": "125bdc1ac95461d0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -630,6 +630,52 @@
       "date": "2026-12-30",
       "content": "d11fbf4d304afae0",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0d711c85cd6006c2",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The lengthy opening delays smoke and door precautions and access to the trapped branch. Escape L63–72 and fires require immediate protective action. Shorten the opening, bring smoke and blocked-exit instructions forward, and remove the out-of-scope home storage system detour.",
+          "resolution": "Step 1 moves the trapped action and smoke precautions forward. The separate storage-fire link retains access to NSW residential system advice outside the portable battery scope. See Fire Kills, Escape, and Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 1, Russian: The prohibition on approaching or moving the battery refers specifically to a burning battery, leaving smoke-only incidents ambiguous. Lithium L75 and NSW L16–17 treat smoke as a fire. Explicitly cover smoking devices as well.",
+          "resolution": "Step 1 in both languages now explicitly prohibits approaching or moving a smoking or burning battery or device. See Scottish Fire and Rescue, What to do if a battery or device catches fire, and NSW, If on fire."
+        },
+        {
+          "text": "Step 3, both languages: The trapped branch ends without instructions for an unresponsive person breathing normally or recognition of gasping as abnormal breathing. RCUK L82–83 and ABLS L93–95 support side positioning unless trauma is suspected and CPR for abnormal breathing. Add both distinctions and continued breathing observation.",
+          "resolution": "Step 3 now identifies gasps as abnormal and covers the recovery position, trauma exception and continued breathing checks. See RCUK Adult basic life support, Recognising cardiac arrest, and First aid, Recovery position."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0d711c85cd6006c2",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU), reached directly from step 1: a casualty with reduced or no response who is breathing normally gets no instruction. The recovery position, the trauma exception and continued breathing checks appear only in step 2, which this reader never sees (source rcuk, 'Recovery position'). Add them to step 3.",
+          "resolution": "Step 3 now gives the side position for reduced or absent response with normal breathing, except for suspected injury, and directs continuous observation. See RCUK First aid, Recovery position."
+        },
+        {
+          "text": "Step 3 (EN and RU): the breathing check omits that gasping is abnormal. Step 2 says so, but trapped readers do not pass through it, so agonal gasps may be taken as breathing and CPR delayed (sources abls, 'Recognising cardiac arrest', and rcuk). Add 'Gasps are abnormal'.",
+          "resolution": "The trapped branch now explicitly classifies gasps as abnormal with the CPR instruction. See RCUK Adult basic life support, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 2 (EN and RU): the breathing check, CPR and recovery position have no 'only if safe to approach' condition, unlike step 3. A rescuer outside could go to a casualty lying in smoke or beside the burning or reigniting battery (source abls, 'Is it safe to approach?'). Add the condition before the casualty actions.",
+          "resolution": "Step 2 now requires a safe approach before checking the person. See RCUK Adult basic life support, Check."
+        },
+        {
+          "text": "Step 1 (EN and RU): the home battery storage sentence is outside the stated scope (portable devices, e-bikes, scooters). It sits in an already long first step ahead of the smoke, stairs and door-check actions, delaying escape guidance. Remove it here or move it to the storage-fire guide.",
+          "resolution": "Step 1 keeps the storage-fire link but removes the separate residential system instruction. This gives the portable battery escape route priority. See Scottish Fire and Rescue, What to do if a battery or device catches fire, and NSW Residential Battery Energy Storage Systems, In Case of Emergency."
+        }
+      ]
     }
   ],
   "decision": null

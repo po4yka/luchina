@@ -1,5 +1,5 @@
 {
-  "content": "f560c29824ad3f89",
+  "content": "f7c50f8ee8cd4796",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -300,6 +300,36 @@
         {
           "text": "Step 6, EN and RU: after calling, the person is not told to follow the operator's instructions or to report worsening conditions, so survival guidance may be missed. Add it (cheshire says to follow their advice; escapeplan says Fire Control will issue Fire Survival Guidance).",
           "resolution": "Step 6 now requires following instructions and reporting changes. See cheshire and escapeplan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f560c29824ad3f89",
+      "findings": [
+        {
+          "text": "Step 1 (both languages): The long opening directs immediate evacuation before explaining how to check doors and delays the emergency call for people staying inside. High L101–110 and fires require prompt calling and checks before opening. Shorten the opening and put these safeguards before the corresponding actions.",
+          "resolution": "The first step puts the smoke and door checks before movement. It gives the call for those staying inside before the route out. See high and fires."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f560c29824ad3f89",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU), order: the door and handle check is the last paragraph, after 'leave by a safe route now' and the calling details. A reader may open a warm door onto fire or smoke before reaching it. Move the check next to the leave instruction, before any door is opened (high, If a fire is not in your flat; fires and escape door-check passages).",
+          "resolution": "The first step puts the smoke and door checks before movement. It gives the call for those staying inside before the route out. See high and fires."
+        },
+        {
+          "text": "Step 5 (also step 6), omission and missing source: after smoke exposure there is only general 'medical help', or nothing for a casualty while trapped. Nothing says to request an ambulance at once for breathing difficulty or unresponsiveness, or to start CPR if the person is not breathing normally. The smoke-inhalation link is optional. Add this action and supply a supporting source; the excerpts for this guide do not cover it.",
+          "resolution": "The ambulance call and CPR instructions now appear on the step. See ECI smoke inhalation and Resuscitation Council UK adult and child basic life support."
         }
       ]
     }

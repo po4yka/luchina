@@ -1,5 +1,5 @@
 {
-  "content": "7deeb9a00a1db1d2",
+  "content": "470fb83a85e7d026",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -460,6 +460,56 @@
       "date": "2026-12-30",
       "content": "e599bf71551ee32e",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7deeb9a00a1db1d2",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The long opening delays instructions for swelling, hissing and overheating behind fire and entrapment advice. FDNY L680–682 requires immediate action. Lead with a short stop-use, evacuation and emergency-call instruction for active warning signs, then separate the scenarios.",
+          "resolution": "The first lines now give the immediate action for swelling, hissing, unusual heat, smoke and fire. See New York DHSES, Warning Signs, and Raleigh Fire Department, How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "text": "Steps 1 and 3, both languages: Unplugging instructions follow evacuation and could prompt a return toward the hazard. NSW L34–38 and signs L94–98 place safe disconnection before leaving. Give the conditional instruction before evacuation and explicitly prohibit going back to unplug.",
+          "resolution": "Step 1 prohibits returning to unplug. Step 3 places the narrow NSW exception for a small device just starting to overheat before departure. It rules out approaching, delay and return. See NSW, If overheating, and DHSES, Warning Signs."
+        },
+        {
+          "text": "Step 2, both languages: The escape branch omits how to avoid smoke and unsafe doors. Escape L53 and L63–67 advises crawling low, avoiding lifts and keeping warm doors closed. Add these precautions before directing readers through an exit.",
+          "resolution": "Step 2 now directs readers to crawl low, take stairs, check doors with the back of the hand and avoid warm doors. See Fire Kills, Escape, sections on flats and escaping through smoke."
+        },
+        {
+          "text": "Step 2, both languages: The outside branch ends without checking who escaped or reporting missing people. Escape L77–85 requires an immediate report to firefighters. Add this after evacuation.",
+          "resolution": "Step 2 adds a head count and immediate reporting of anyone missing. See Fire Kills, After you’ve escaped."
+        },
+        {
+          "text": "Step 3, both languages: Contacting the manufacturer precedes urgent medical assistance and immediate burn cooling. NSW L19 requires immediate treatment. Move medical instructions ahead of manufacturer contact.",
+          "resolution": "Step 3 now places urgent medical care and immediate cooling before contact with the manufacturer. See NSW, If on fire, and Cheshire Fire and Rescue, Warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7deeb9a00a1db1d2",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU), reached from step 1 by 'Smoke or flames': this end step tells people to get out through a possibly smoky building but never says to stay low under smoke, or to check a door before opening it and use another way out if it is warm (source escape, 'If you’re escaping through smoke'). The battery-fire link is optional. Add both actions to step 2.",
+          "resolution": "Step 2 now covers low movement under smoke, stairs and checking for warm doors before opening them. See Fire Kills, If you’re escaping through smoke."
+        },
+        {
+          "text": "Step 2 (EN and RU), trapped branch: it says to signal from a window but omits 'do not jump' (source escape, 'If you can’t escape'; high is not among this guide's excerpts). Step 1 does not cover this and the trapped-by-fire link is optional. Add it.",
+          "resolution": "Step 2 explicitly tells trapped readers not to jump. See Fire Kills, If you can’t escape."
+        },
+        {
+          "text": "Step 4 (EN and RU): 'Do not store it on escape routes or near heat or flammable items' conflicts in practice with 'ask the waste service before moving it' when the suspect battery is already in a hallway or beside combustibles. The reader cannot tell whether to move it now or leave it. The signs and raleigh excerpts support moving it away from flammables only if safe; nsw covers removal only for small overheating devices. State what to do meanwhile: whether and when it may be moved, and otherwise keep people away and the exit clear by using another route.",
+          "resolution": "Step 4 keeps others away, redirects them around a blocked exit and requires disposal advice before movement. Only safe handling under that advice is allowed. Preventive storage advice is now in step 5. See Scottish Fire and Rescue, Storing a lithium-ion battery and How and where to recycle batteries, and Raleigh Fire Department on safe handling."
+        }
+      ]
     }
   ],
   "decision": null

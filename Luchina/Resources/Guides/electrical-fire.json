@@ -221,8 +221,8 @@
   "steps": [
     {
       "text": {
-        "en": "Smoke or fire? Shout “Fire!” Leave now. Suspect gas? Leave without using switches or phones inside. Use stairs, never lifts. Call emergency services outside. Stay out. Trapped by fire? Close the door and call now. No water. Do not touch anyone who may still be in contact with electricity. Do not fight the fire. Crawl under smoke. Keep warm or smoke-leaking doors shut. Try another exit. Close doors behind you.\nOnly sparks, buzzing, heat or a burning smell? Stop using the circuit. Keep everyone away.",
-        "ru": "Дым или огонь? Крикните «Пожар!» Сразу выходите. Подозреваете утечку газа? Выходите, не трогайте выключатели и не пользуйтесь телефоном внутри. Идите по лестнице, не на лифте. С улицы вызовите экстренную службу. Не возвращайтесь. Огонь отрезал выход? Закройте дверь и звоните сразу. Не лейте воду. Не касайтесь тех, кто может быть под напряжением. Не тушите сами. В дыму ползите низко. Тёплую дверь или дверь с дымом из щелей не открывайте. Ищите другой выход. Закрывайте двери за собой.\nТолько искры, треск, нагрев или запах гари? Не пользуйтесь этой цепью. Никого не подпускайте."
+        "en": "Smoke, fire, persistent heat or burning smell? Warn everyone. Leave now by stairs, never lifts. Crawl under smoke. Avoid warm or smoke-leaking doors. Close doors behind you. No firefighting or water.\nSuspect gas? Leave without using switches or phones inside. Call emergency services outside. Stay out. Trapped by fire? Close the door and call now.\nNever touch anyone who may still be in contact with electricity. Only a fault? Stop using the circuit. Keep everyone away.",
+        "ru": "Дым, огонь, сохраняется нагрев или запах гари? Предупредите всех. Сразу выходите по лестнице, без лифта. В дыму ползите низко. Тёплую дверь или дверь с дымом из щелей не открывайте. Закрывайте двери за собой. Не тушите сами. Не лейте воду.\nПодозреваете утечку газа? Выходите, не трогайте выключатели и не пользуйтесь телефоном внутри. С улицы вызовите экстренную службу. Не возвращайтесь. Огонь отрезал выход? Закройте дверь и звоните сразу.\nНе касайтесь тех, кто может быть под напряжением. Только неисправность? Не пользуйтесь этой цепью. Никого не подпускайте."
       },
       "support": [
         {
@@ -281,8 +281,8 @@
       "choices": [
         {
           "label": {
-            "en": "Outside after an electric shock",
-            "ru": "Уже снаружи после удара током"
+            "en": "Electric shock or still in contact",
+            "ru": "Ударило током или человек под напряжением"
           },
           "step": 5
         },
@@ -309,8 +309,8 @@
         },
         {
           "label": {
-            "en": "Electrical fault, no smoke, fire or gas",
-            "ru": "Неисправность без дыма, огня и газа"
+            "en": "Fault only, no danger or shock",
+            "ru": "Только неисправность, нет угрозы или удара током"
           },
           "step": 7
         }
@@ -319,7 +319,8 @@
         "battery-fire",
         "home-fire",
         "gas-smell",
-        "electricity-water"
+        "electricity-water",
+        "electric-shock"
       ]
     },
     {
@@ -367,8 +368,8 @@
     },
     {
       "text": {
-        "en": "Once outside, stay out. Call the emergency number if you have not called. Report anyone still in contact with electricity, trapped or missing and their possible location. Meet away from the building. Count everyone. Tell firefighters at once who is missing and if pets are inside.",
-        "ru": "Выйдя наружу, не возвращайтесь. Если ещё не звонили, вызовите экстренную службу. Сообщите, кто остался под напряжением, не смог выйти или пропал и где эти люди могут быть. Соберитесь подальше от здания. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает и остались ли внутри животные."
+        "en": "Stay out. Call emergency services now if you have not called. Check response now if you can reach the person without fire or electrical danger. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing.\nWithout delaying first aid, report anyone trapped, missing or still in contact with electricity and their location. Meet away from the building. Count everyone. Tell firefighters at once who is missing and if pets are inside.",
+        "ru": "Не возвращайтесь. Если ещё не звонили, сразу вызовите экстренную службу. Сразу проверьте реакцию, если можете подойти без риска ожога или удара током. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием.\nНе задерживая помощь, сообщите, кто остался под напряжением, не смог выйти или пропал и где эти люди могут быть. Соберитесь подальше от здания. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает и остались ли внутри животные."
       },
       "support": [
         {
@@ -386,6 +387,22 @@
         {
           "source": "fires",
           "passage": "During a Fire"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect"
         }
       ],
       "links": [
@@ -411,8 +428,8 @@
     },
     {
       "text": {
-        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, preferably with a window. Shut the door. Call emergency services now. Report your location and anyone still in contact with electricity or out of reach and where. Without delaying first aid, block gaps and vents with cloth and signal at the window. Never jump. Once safe, check response. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing.",
-        "ru": "Если выход отрезан, соберите всех, до кого можно добраться без риска, в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Назовите своё место. Скажите, кто остался под напряжением, до кого не добраться и где эти люди могут быть. Не задерживая первую помощь, закройте щели и вентиляцию тканью и подайте сигнал из окна. Не прыгайте. Как только станет безопасно, проверьте реакцию. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, следите за ним и держите дыхательные пути открытыми."
+        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, preferably with a window. Shut the door. Call emergency services now. Report your location and anyone still in contact with electricity or out of reach and where. Without delaying first aid, block gaps and vents with cloth and signal at the window. Never jump. Check response now if you can reach the person without fire or electrical danger. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing.",
+        "ru": "Если выход отрезан, соберите всех, до кого можно добраться без риска, в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Назовите своё место. Скажите, кто остался под напряжением, до кого не добраться и где эти люди могут быть. Не задерживая первую помощь, закройте щели и вентиляцию тканью и подайте сигнал из окна. Не прыгайте. Сразу проверьте реакцию, если можете подойти без риска ожога или удара током. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, следите за ним и держите дыхательные пути открытыми."
       },
       "support": [
         {
@@ -483,8 +500,8 @@
     },
     {
       "text": {
-        "en": "If outside, stay out. If trapped, keep the door shut. Call emergency services now if the fire is unreported. Do not touch anyone still in contact with electricity. Report their location. Once safe, check response. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open, monitor breathing and follow the operator on positioning. Also request an ambulance for any blackout, very fast or very slow breathing, fast, slow or irregular heartbeat or a fall from height. Without interrupting first aid, account for everyone. Report missing people, their possible locations and any pets inside. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
-        "ru": "Если вышли, не возвращайтесь. Если выход отрезан, держите дверь закрытой. Если о пожаре ещё не сообщили, сразу вызовите экстренную службу. Не касайтесь человека под напряжением. Скажите диспетчеру, где он. Как только станет безопасно, проверьте реакцию. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, следите за ним и держите дыхательные пути открытыми. Уточните у диспетчера, как уложить человека. Скорая нужна и при любой потере сознания, даже на мгновение, очень частом или очень редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Не прерывая помощь, пересчитайте всех. Сообщите, кто пропал, где эти люди могут быть и остались ли внутри животные. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
+        "en": "Stay out if outside. If trapped, keep the door shut. Report any fire immediately. Do not touch anyone who may still be in contact with electricity. Call emergency services and give their location. Check response now if you can reach the person without fire or electrical danger. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing.\nIf unresponsive but breathing normally, keep the airway open and monitor breathing. Follow the operator on positioning. With possible trauma, avoid turning them unless needed to keep the airway open. Also request an ambulance for any blackout, very fast or very slow breathing, fast, slow or irregular heartbeat or a fall from height. Call an ambulance for very large or deep burns or burns on the face, genitals or buttocks.\nOnly when clear of electrical danger, cool burns promptly under cool running water for {cooling} minutes. Do not interrupt CPR or leave shelter for water. Electrical burns need emergency department care. Even mild shocks need medical assessment. After breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nWithout interrupting care, account for everyone. Report missing people, their possible locations and any pets inside.",
+        "ru": "Если вышли, не возвращайтесь. Если выход отрезан, держите дверь закрытой. Сразу сообщите о пожаре, если он есть. Не касайтесь тех, кто может быть под напряжением. Вызовите экстренную службу и сообщите, где они. Сразу проверьте реакцию, если можете подойти без риска ожога или удара током. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием.\nЕсли реакции нет, но дыхание нормальное, следите за ним и держите дыхательные пути открытыми. Уточните у диспетчера, как уложить человека. Если возможна травма, поворачивайте человека только для защиты дыхательных путей. Скорая нужна и при потере сознания даже на миг, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Вызовите её также при очень обширном или глубоком ожоге, ожогах лица, половых органов или ягодиц.\nТолько когда угрозы удара током нет, сразу охлаждайте ожог прохладной проточной водой {cooling} минут. Не прерывайте реанимацию и не выходите из укрытия за водой. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током нужен осмотр врача. После вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе прерывая помощь, пересчитайте всех. Сообщите, кто пропал, где эти люди могут быть и остались ли внутри животные."
       },
       "support": [
         {
@@ -546,20 +563,29 @@
         {
           "source": "hd",
           "passage": "Warning before Key facts, when to call an ambulance"
+        },
+        {
+          "source": "nhs",
+          "passage": "What to do if you have a burn or scald"
+        },
+        {
+          "source": "nhs",
+          "passage": "Immediate action required"
         }
       ],
       "links": [
         "electric-shock",
         "cpr-adult",
         "cpr-child",
-        "recovery-position"
+        "recovery-position",
+        "burns"
       ],
       "end": true
     },
     {
       "text": {
-        "en": "If outside, stay out. If trapped, keep the door shut. Stay clear of electrical danger.\nOnce safe, check response. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing.\nAsk for an ambulance now for very large or deep burns or burns on the face, genitals or buttocks.\nDo not leave shelter for water.\nWhen safe, cool burns under cool running water for {cooling} minutes. If unavailable, use cool bottled water or a wet towel. Do not interrupt CPR.\nBurns larger than the person’s hand, white or charred skin or blisters on hands, arms, feet or legs also need emergency department care. Get medical help after breathing smoke or fumes. Symptoms may appear later.",
-        "ru": "Если вышли, не возвращайтесь. Если путь отрезан, держите дверь закрытой. Не приближайтесь к источнику тока.\nКак только станет безопасно, проверьте реакцию. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием.\nСразу попросите скорую при очень обширном или глубоком ожоге, ожогах лица, половых органов или ягодиц.\nНе выходите из укрытия за водой.\nКак только это безопасно, охлаждайте обожжённую кожу прохладной проточной водой {cooling} минут. Если её нет, используйте прохладную воду из бутылки или мокрое полотенце. Не прерывайте реанимацию.\nПри ожоге больше кисти пострадавшего, белой или обугленной коже, волдырях на руках или ногах тоже нужна помощь в приёмном отделении больницы. После вдыхания дыма или паров нужен осмотр врача. Симптомы могут появиться позже."
+        "en": "If outside, stay out. If trapped, keep the door shut. Stay clear of electrical danger.\nCheck response now if you can reach the person without fire or electrical danger. If unresponsive or struggling to breathe, request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing. Follow the operator on positioning. With possible trauma, avoid turning them unless needed to keep the airway open.\nAsk for an ambulance now for very large or deep burns or burns on the face, genitals or buttocks.\nDo not leave shelter for water.\nWhen safe, cool burns under cool running water for {cooling} minutes. If unavailable, use cool bottled water or a wet towel. Do not interrupt CPR.\nBurns larger than the person’s hand, white or charred skin or blisters on hands, arms, feet or legs also need emergency department care. After breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.",
+        "ru": "Если вышли, не возвращайтесь. Если путь отрезан, держите дверь закрытой. Не приближайтесь к источнику тока.\nСразу проверьте реакцию, если можете подойти без риска ожога или удара током. Нет реакции или трудно дышать — сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, следите за ним и держите дыхательные пути открытыми. Уточните у диспетчера, как уложить человека. Если возможна травма, поворачивайте человека только для защиты дыхательных путей.\nСразу попросите скорую при очень обширном или глубоком ожоге, ожогах лица, половых органов или ягодиц.\nНе выходите из укрытия за водой.\nКак только это безопасно, охлаждайте обожжённую кожу прохладной проточной водой {cooling} минут. Если её нет, используйте прохладную воду из бутылки или мокрое полотенце. Не прерывайте реанимацию.\nПри ожоге больше кисти пострадавшего, белой или обугленной коже, волдырях на руках или ногах тоже нужна помощь в приёмном отделении больницы. После вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже."
       },
       "support": [
         {
@@ -601,6 +627,14 @@
         {
           "source": "nidirect",
           "passage": "When to get medical attention, large, deep, white, charred or blistering burns"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position and spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ],
       "end": true,
@@ -608,13 +642,14 @@
         "smoke-inhalation",
         "burns",
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "Only an electrical fault, without smoke, fire or suspected gas? Stop using the circuit. Do not touch hot plugs or damaged outlets. Keep others away. Stay back during storms or if the panel is hot, wet, buzzing or sparking. For sparks, frayed wires or a burning smell, switch off mains immediately only at a safe dry panel with dry hands on dry ground. If unsafe, have an electrician isolate the supply. Keep power off. Do not reset the breaker. Have an electrician check before reuse.\nFor immediate danger, persistent heat or burning smells, smoke, fire or suspected gas, leave by stairs. Avoid switches and phones indoors for gas. Call emergency services outside and stay out.",
-        "ru": "Только неисправность, без дыма, огня и подозрения на газ? Не пользуйтесь этой цепью. Не трогайте горячие вилки и повреждённые розетки. Никого не подпускайте. В грозу или если щиток горячий, мокрый, гудит или искрит, не подходите. При искрах, повреждении изоляции или запахе гари сразу отключите главный выключатель, только если это безопасно, руки, пол и щиток сухие. Если отключать опасно, вызовите электрика. Не включайте питание или автомат до проверки электриком.\nПри опасности, длительном нагреве, стойком запахе гари, дыме, огне или подозрении на газ выходите по лестнице. При подозрении на газ не трогайте выключатели и не пользуйтесь телефоном внутри. С улицы вызовите экстренную службу и не возвращайтесь."
+        "en": "For immediate danger, persistent heat or burning smells, smoke, fire or suspected gas, leave by stairs. For gas avoid switches and phones indoors. Call emergency services outside and stay out.\nIf none of these dangers apply, stop using the faulty circuit. Keep everyone away. Do not touch hot plugs or damaged outlets. Stay back during storms or if the panel is hot, wet, buzzing or sparking. For sparks, frayed wires or a burning smell, switch off mains immediately only at a safe dry panel with dry hands on dry ground. If unsafe, have an electrician isolate the supply. Keep power off. Do not reset the breaker. Have an electrician check before reuse.",
+        "ru": "При опасности, длительном нагреве, стойком запахе гари, дыме, огне или подозрении на газ выходите по лестнице. При подозрении на газ не трогайте выключатели и не пользуйтесь телефоном внутри. С улицы вызовите экстренную службу и не возвращайтесь.\nЕсли этих угроз нет, не пользуйтесь неисправной цепью. Никого не подпускайте. Не трогайте горячие вилки и повреждённые розетки. В грозу или если щиток горячий, мокрый, гудит или искрит, не подходите. При искрах, повреждении изоляции или запахе гари сразу отключите главный выключатель, только если это безопасно, руки, пол и щиток сухие. Если отключать опасно, вызовите электрика. Не включайте питание или автомат до проверки электриком."
       },
       "support": [
         {

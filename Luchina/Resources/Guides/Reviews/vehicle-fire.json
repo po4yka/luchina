@@ -1,5 +1,5 @@
 {
-  "content": "4ca517f5485406a3",
+  "content": "a16546e9329439d8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -193,6 +193,31 @@
           "resolution": "Both paths now prohibit returning, opening covers and trying to put out the fire. Step 2 repeats the return and firefighting warnings. See vehicle."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ca517f5485406a3",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy electrical-hazard instructions bury the decision to stay inside and call for help after the entire escape procedure. This can delay the call or prompt an unnecessary exit from an energized vehicle. BC Hydro and FirstEnergy support staying inside when safe. Present that decision immediately after the electrical check, with separate instructions for forced escape.",
+          "resolution": "While checking for a line, readers without an electrical hazard still see the immediate USFA exit. The electrical branch now puts the safe stay and call before forced escape, per BC Hydro."
+        },
+        {
+          "text": "Step 1: The 10-metre bystander exclusion explicitly covers the line but not the potentially energized vehicle, especially when occupants remain inside. BC Hydro requires bystanders to stay at least 10 metres away. Specify both the vehicle and the line, and warn others back immediately.",
+          "resolution": "The first electrical warning now keeps bystanders away from both the line and the vehicle per BC Hydro."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ca517f5485406a3",
+      "findings": []
     }
   ],
   "decision": null

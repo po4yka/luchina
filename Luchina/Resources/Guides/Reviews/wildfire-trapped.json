@@ -1,5 +1,5 @@
 {
-  "content": "7d6a57c47140a9e5",
+  "content": "83fa42cba874aaba",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -432,6 +432,52 @@
         {
           "text": "Step 4 (EN/RU): this end step says to lie down and cover up, then jumps to 'After the fire', but never says to stay down and covered until the fire front has passed. Getting up early risks exposure to flames and radiant heat (uc: the active flame will pass; stay sheltered until then, as in steps 5 and 6). Add this explicitly.",
           "resolution": "The exposed-ground step now says to stay face down and covered through the fire front. The emergency call remains part of this action, before the separate post-fire precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7d6a57c47140a9e5",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The lengthy opening delays shelter instructions and the emergency call for people already cut off. CAL FIRE L272–297 prioritizes immediate protection and calling. Shorten the opening and move scenario-specific details to the existing branches.",
+          "resolution": "The opening now puts shelter and the call directly after the safe evacuation check. The same step must still cover an actual vehicle or structure fire."
+        },
+        {
+          "text": "Steps 1, 3, 5 and 6 (EN/RU): A clearing can still contain combustible vegetation. UC L25–27 and CAL FIRE L278 require minimal fuel or ground clear of vegetation. Apply that condition explicitly to cars reached on foot and open-ground shelter.",
+          "resolution": "Both last-resort car options require a safe route and ground clear of vegetation. See UC and CAL FIRE."
+        },
+        {
+          "text": "Steps 5 and 6 (EN/RU): After escaping a burning vehicle or building, people may relocate to another shelter without reporting their new location. Call L132–139 requires accurate location information for dispatch. Tell readers to update rescuers after moving.",
+          "resolution": "The two shelter changes now require an update to rescuers. See call."
+        },
+        {
+          "text": "Steps 6 and 7 (EN/RU): Building-fire escape instructions omit getting everyone out immediately. Escape L58–59 requires evacuating everyone without stopping for belongings or investigation. Include this instruction on both escape paths.",
+          "resolution": "Both routes now say to take everyone out immediately and leave belongings, per Fire Kills."
+        },
+        {
+          "text": "Step 6 (EN/RU): The replacement-building instructions omit keeping doors and windows unlocked and staying away from exterior walls. CAL FIRE L296–297 specifies both precautions. Restore them to reduce entrapment and heat exposure.",
+          "resolution": "The second shelter now has the same CAL FIRE precautions as the first one."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7d6a57c47140a9e5",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU): 'Use another nonburning car in a clearing only as a last resort' drops the condition that the car must be safely reachable, which step 1 has and uc/cfa support only as a last-resort shelter. A reader could cross flames to reach it. Add 'only if safely reachable' to the car option.",
+          "resolution": "Both last-resort car options require a safe route and ground clear of vegetation. See UC and CAL FIRE."
+        },
+        {
+          "text": "Step 6 (EN and RU), outside and still cut off: 'A nonburning car in a clearing is a last resort' likewise omits that it must be safely reachable, unlike the building option just before it and step 1. Add the reachability condition.",
+          "resolution": "Both last-resort car options require a safe route and ground clear of vegetation. See UC and CAL FIRE."
         }
       ]
     }

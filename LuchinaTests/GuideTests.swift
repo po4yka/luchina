@@ -279,7 +279,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2, "metres": 30, "distance": 100]),
     ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
     ("after-fire", ["mask": 95]),
-    ("clothes-on-fire", ["cooling": 20, "breaths": 5, "check": 10]),
+    ("clothes-on-fire", ["cooling": 20, "breaths": 5, "check": 10, "standard": 30, "trained": 15, "pair": 2]),
     ("cooking-fire", ["cooling": 20]),
     ("electrical-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
@@ -764,10 +764,19 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             var place = OpenGuide(guide: guide)
             place.advance(to: instruction)
             try #require(place.step == instruction)
-            for destination in [4, 5, 6] { // Rescue, assembly point or a safe place inside.
+            for destination in [4, 5, 6] { // Wait inside, request rescue or report to the assembly point.
                 place.advance(to: destination)
                 #expect(place.step == destination)
                 #expect(!place.canAdvance)
+                if destination == 4 {
+                    for next in [5, 6] {
+                        place.advance(to: next)
+                        #expect(place.step == next)
+                        #expect(guide.steps[next].end)
+                        place.goBack()
+                        #expect(place.step == destination)
+                    }
+                }
                 place.goBack()
                 #expect(place.step == instruction)
             }
@@ -778,7 +787,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     func cookingEndsOnTheSelectedEmergencyPath(_ language: AppLanguage) throws {
         let guide = Guide(try load("cook-without-power"), language)
         // Follow displayed step numbers. Neither an alarm nor a fire can lead back to cooking.
-        for route in [[1, 10], [1, 9, 10], [1, 2, 3, 10], [1, 2, 3, 9, 10], [1, 2, 3, 4, 11],
+        for route in [[1, 11], [1, 10], [1, 9, 10], [1, 2, 3, 10], [1, 2, 3, 9, 10], [1, 2, 3, 4, 11],
                       [1, 2, 3, 4, 5, 6, 11], [1, 2, 3, 4, 5, 6, 7, 8]] {
             var place = OpenGuide(guide: guide)
             for number in route.dropFirst() {

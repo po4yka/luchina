@@ -44,7 +44,7 @@
   },
   "battery-fire": {
     "version": 3,
-    "content": "0d711c85cd6006c2",
+    "content": "125bdc1ac95461d0",
     "steps": [
       ["equipment", "The person moves away from a burning battery. The device stays in place.", "Follow the person through the opening. No hand or tool approaches the battery."],
       ["decision", "Fire may return after the visible flames stop.", "Text first. Find the call from outside even when there is no more smoke."],
@@ -121,7 +121,7 @@
   },
   "clothes-on-fire": {
     "version": 1,
-    "content": "90404440c8776cd4",
+    "content": "31475d0903ae7f66",
     "steps": [
       ["body", "A single motion stops the stride, lowers the body with the face covered and rolls from side to side.", "Pause during both turns. Check both hands and the flame marker. No second step starts the roll."],
       ["decision", "Another person cannot roll.", "Text first. Check the condition for helping safely and the emergency call. Do not show a second person approaching an active fire."],
@@ -132,7 +132,7 @@
   },
   "cooking-fire": {
     "version": 1,
-    "content": "4644fc0b4b294349",
+    "content": "e2b79183dd60b995",
     "steps": [
       ["equipment", "A crossed-out drop stays away from the burning pan as the person leaves.", "Check that no water reaches the pan and that its handle never moves."],
       ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
@@ -752,7 +752,7 @@
   },
   "wildfire-near-home": {
     "version": 1,
-    "content": "d58bc2455c49117e",
+    "content": "3f1876007850f8e5",
     "steps": [
       ["terrain", "The household and pet start to leave as soon as the route is available.", "Move the bag out of reach. Check that the start time does not change."],
       ["communication", "An official notice identifies an open shelter while a phone charges.", "Withdraw the notice. The shelter loses its check mark. The example cannot confirm a real opening."],
@@ -765,7 +765,7 @@
   },
   "battery-warning": {
     "version": 2,
-    "content": "7deeb9a00a1db1d2",
+    "content": "470fb83a85e7d026",
     "steps": [
       ["decision", "A device emits smoke or shows another sign of battery failure.", "Text first. Find the immediate exit and emergency call for fire or dangerous warning signs."],
       ["decision", "A battery begins to smoke or burn.", "Text first. Find the immediate exit and blocked route instructions."],
@@ -776,7 +776,7 @@
   },
   "electrical-fire": {
     "version": 2,
-    "content": "b64343b03de9e358",
+    "content": "72a69ec4c2d16462",
     "steps": [
       ["decision", "Electrical equipment smokes or burns.", "Text first. Check that the instruction rules out water and does not require approaching the equipment."],
       ["decision", "An exit door is warm or smoke comes around it.", "Text first. Find the alternative route before opening a door. Check when to close it again."],
@@ -799,20 +799,20 @@
   },
   "public-building-fire": {
     "version": 1,
-    "content": "7c3524aff0a813a7",
+    "content": "c4e97b62f16c9b64",
     "steps": [
       ["decision", "A public building sounds its alarm.", "Text first. Find the building plan, announcements and the safe exit signs."],
       ["decision", "The route to an exit may change.", "Text first. Check when to take a different route and what to leave behind."],
       ["decision", "The building plan calls for shelter.", "Text first. Check the building plan and the branch for people who cannot reach safety."],
       ["decision", "The plan calls for a change of floor.", "Text first. Compare a safe staircase with a route the person cannot use."],
+      ["decision", "A person waits where directed.", "Text first. Confirm the new location and check when staying becomes unsafe."],
       ["decision", "An exit or stairs are inaccessible.", "Text first. Find the call and exact location report without showing a jump or improvised descent."],
-      ["decision", "The group reaches the assembly point.", "Text first. Check who receives information about a missing person. No one goes back."],
-      ["decision", "A person waits where directed.", "Text first. Confirm the new location and check when staying becomes unsafe."]
+      ["decision", "The group reaches the assembly point.", "Text first. Check who receives information about a missing person. No one goes back."]
     ]
   },
   "smoke-inhalation": {
     "version": 1,
-    "content": "d9a26c56a9862b92",
+    "content": "680b6edcd2206dac",
     "steps": [
       ["decision", "A person has breathed fire smoke.", "Text first. Locate safe fresh air and the criteria for an immediate call. Do not send a rescuer into smoke."],
       ["decision", "A person does not respond.", "Text first. Find the call and breathing check. No diagram can confirm normal breathing."],
@@ -822,7 +822,7 @@
   },
   "stairwell-smoke": {
     "version": 1,
-    "content": "f560c29824ad3f89",
+    "content": "f7c50f8ee8cd4796",
     "steps": [
       ["decision", "Smoke or a fire is outside the flat.", "Text first. Check that the first decision keeps people out of smoke."],
       ["decision", "The building has a plan to stay in place.", "Text first. Find both the plan requirement and the condition that the flat is safe."],
@@ -834,7 +834,7 @@
   },
   "vehicle-fire": {
     "version": 1,
-    "content": "4ca517f5485406a3",
+    "content": "a16546e9329439d8",
     "steps": [
       ["decision", "A vehicle burns with or without a power line on it.", "Text first. Check which exit instructions apply before anyone moves. The roadside model starts after the exit."],
       ["terrain", "Two people are already outside a stopped burning car. Both move away from the traffic lane.", "Check that neither person approaches the hood or trunk. Use the step for the minimum distance and the call."],
@@ -843,7 +843,7 @@
   },
   "wildfire-trapped": {
     "version": 1,
-    "content": "7d6a57c47140a9e5",
+    "content": "83fa42cba874aaba",
     "steps": [
       ["decision", "A wildfire cuts off evacuation.", "Text first. Check the options in order of safe access. Do not show a route through flames."],
       ["home", "The windows of one closed house light up as its occupants report their location.", "Identify the house without opening a window. The light does not confirm rescue."],

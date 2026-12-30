@@ -1,5 +1,5 @@
 {
-  "content": "0fef4d189012cb70",
+  "content": "e520447e8110b96c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -217,6 +217,27 @@
           "resolution": "Step 4 now requires immediate rinsing with clean water without a separate confirmation step. See after, Protect yourself from ash."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0fef4d189012cb70",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Urgent assessment for less severe breathing difficulty appears only after cleanup instructions and is limited to new or worsening symptoms. NHS breath L35–37 advises urgent contact for difficulty breathing. Put this advice alongside the initial emergency signs without that restriction.",
+          "resolution": "Both steps now call for urgent advice for any other difficulty breathing, as in NHS Shortness of breath."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0fef4d189012cb70",
+      "findings": []
     }
   ],
   "decision": null

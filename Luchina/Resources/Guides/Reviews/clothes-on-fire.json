@@ -1,5 +1,5 @@
 {
-  "content": "90404440c8776cd4",
+  "content": "31475d0903ae7f66",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -484,6 +484,84 @@
         {
           "text": "Steps 1 and 2 (EN and RU): in a building fire, everyone is told to leave only once the clothing flames are out, which holds back people not needed to help. Say that others must get out immediately while one person helps only if safe (Home Office: get everyone out as soon as possible).",
           "resolution": "Corrected. Both steps tell others to evacuate immediately by a safe exit. Helping is conditional on safety. See GOV.UK, Fire safety in the home, and Fire Kills, Escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "90404440c8776cd4",
+      "findings": [
+        {
+          "text": "Step 1: A helper unable to reach someone who can still roll has no matching choice and may miss the instructions to leave, stay out and report their location. Per fires and escape L77, provide a direct route to step 5 for someone left inside.",
+          "resolution": "Added a direct opening choice to step 5 regardless of whether the person inside can roll. The opening and step 5 both give safe exit, no return, immediate call and location report."
+        },
+        {
+          "text": "Step 2: The blocked-exit choice can lead to step 4 while clothing is still burning, putting relocation before extinguishing the flames. Per roll L171–175 and cool L201–206, require flames to be out before that transition and keep immediate smothering instructions available otherwise.",
+          "resolution": "Both blocked-exit buttons now require the clothing flames to be out. Step 2 still starts with immediate safe smothering and now conditions the move to a room on extinguishing the clothing."
+        },
+        {
+          "text": "Steps 3–4: Cooling and clothing removal precede the airway assessment for an unresponsive casualty. A weakly responsive person also meets the cooling condition. Per abls L76–85, pls L340–346 and rcuk L82–83, prioritize breathing assessment and airway protection before cooling.",
+          "resolution": "Moved the airway and breathing check, recovery position and CPR branches before burn care. Only a fully responsive person breathing normally enters the cooling instruction. RCUK distinguishes reduced responsiveness from normal responsiveness."
+        },
+        {
+          "text": "Steps 3–4: Rescuers able to give breaths receive no instructions for continuing ventilation after initial compressions. Per abls L133 and pls L344–346, specify 30:2 for rescue-breath-trained adults and standard child CPR, or 15:2 for paediatric-trained rescuers.",
+          "resolution": "Added the standard compression and breath counts for trained adults and standard child CPR, with the child BLS training exception, to all three first-aid routes. Kept the continuous-compression fallback. The values come from the RCUK BLS tables."
+        },
+        {
+          "text": "Step 5: The unconditional 20-minute cooling instruction immediately follows CPR and could interrupt resuscitation. Per pls L350 and rcuk L69–71, explicitly prioritize uninterrupted CPR and restrict cooling to when it will not interfere.",
+          "resolution": "The later-exit route now explicitly rules out interrupting CPR for cooling. It limits cooling to a fully responsive person with normal breathing."
+        },
+        {
+          "text": "Step 5: The only route for a casualty who emerges later omits airway opening, recognition of gasping or uncertain breathing, and initial paediatric breaths. Per abls L93–97 and pls L340–346, supply these instructions and actionable compression guidance or route to step 3 once safe.",
+          "resolution": "Added the same immediate airway check, abnormal breathing signs, uncertainty rule, initial paediatric breaths, compression method, ventilation and device guidance when the person emerges. Steps 3 and 5 no longer give different first responses."
+        },
+        {
+          "text": "Step 5: For reduced or absent response with normal breathing, airway monitoring alone omits the recovery position. Per rcuk L82–83, advise side positioning unless trauma is suspected.",
+          "resolution": "Added side positioning for reduced or absent response with normal breathing unless injury is suspected, with continuous monitoring, per RCUK first aid."
+        },
+        {
+          "text": "Step 5: Cooling omits keeping the rest of the casualty warm, risking excessive cooling during the 20-minute treatment. Per cool L206, add this precaution.",
+          "resolution": "Added the Bucks Fire instruction to keep the rest of the person warm during burn cooling on this path."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "90404440c8776cd4",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN/RU), critical CPR omission: rescuers who can give breaths get no compression-to-breath ratio after the start of CPR. Add 30 compressions to 2 breaths, and 15 to 2 for children and infants if trained in pediatric CPR (abls L133, pls L346).",
+          "resolution": "Added the standard compression and breath counts for trained adults and standard child CPR, with the child BLS training exception, to all three first-aid routes. Kept the continuous-compression fallback. The values come from the RCUK BLS tables."
+        },
+        {
+          "text": "Step 5 (EN/RU), critical omission: it says to start CPR but gives no compression position or method, breaths, child or infant sequence, ratio or AED use. A reader sent here has no usable CPR instructions, and the links are optional. Include the full essential CPR sequence or route to a step that has it (abls, pls L340-350).",
+          "resolution": "The later-exit path now gives the immediate response and airway checks, breathing decision, supported position, initial child breaths, hand technique, ratios, continuous-compression fallback and AED prompts before burn care. The detailed age-specific guides remain available."
+        },
+        {
+          "text": "Steps 3 and 4 (EN/RU), omission: rescue breaths are requested without any method (head position, seal, nose pinch or infant mouth-and-nose seal, chest rise). Add it. This is a missing source: the enclosed clothes-on-fire excerpts give no breath technique.",
+          "resolution": "Added the mouth seal and nose pinch, the infant mouth-and-nose seal, slight chest rise, head and chin adjustment and prompt return to compressions. The full RCUK paediatric rescue-breath section and St John Ambulance CPR instructions confirm the technique."
+        },
+        {
+          "text": "Steps 3 and 4 (EN/RU), omission: there is no compression rate or depth and no hand technique for adults or older children. Add them. Rate and depth are a missing source in the clothes-on-fire excerpts; adult heel-of-hand placement is supported by abls L120.",
+          "resolution": "The age-specific linked procedures give rate, depth, and the rhythm cue in cpr-adult steps 4 and 5 and cpr-child steps 7 and 8. Kept those measured targets together there. Each immediate path now includes the compression site, hands, full release and dispatcher guidance. RCUK adult and paediatric BLS are the sources for both procedures."
+        },
+        {
+          "text": "Step 3 (EN/RU), order and length: the no-response and CPR branch comes after 20-minute cooling, jewelry removal and warming text, which can delay CPR. Put the response and breathing decision and CPR first, then burn care for those breathing normally (abls L89-95, pls L343-345).",
+          "resolution": "The response and airway decision and the immediate CPR branch now come before clothing removal and cooling. Normal response and normal breathing are both required before cooling."
+        },
+        {
+          "text": "Step 5 (EN/RU), recognition omission: CPR is triggered by no response and no normal breathing, without saying that uncertainty counts as abnormal, that gasping or slow laboured breathing is abnormal, or how to open the airway to check. Add these (abls L93, pls L343, L354-356).",
+          "resolution": "Added the head tilt and chin lift, infant head position, breathing check and the abnormal or uncertain breathing rule. Gasping and slow laboured breaths are specifically identified."
+        },
+        {
+          "text": "Step 5 (EN/RU), order risk: immediate 20-minute cooling is not limited to a person who responds and breathes normally, so cooling may delay or interrupt CPR. Limit it to that case and say not to interrupt CPR for cooling (pls L350; steps 3 and 4 already say this).",
+          "resolution": "Restricted cooling to normal responsiveness with normal breathing and explicitly prohibited interrupting CPR for cooling. The rest of the body stays warm."
         }
       ]
     }

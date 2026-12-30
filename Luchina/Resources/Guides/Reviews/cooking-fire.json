@@ -1,5 +1,5 @@
 {
-  "content": "4644fc0b4b294349",
+  "content": "e2b79183dd60b995",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -499,6 +499,44 @@
         {
           "text": "Steps 3 and 4 (both end the guide): there is no instruction for a casualty who is unresponsive, not breathing normally or struggling to breathe after smoke or burns. 'Get medical help' and the burn-only ambulance criteria could delay an emergency call and CPR. Add an immediate ambulance request, a response and breathing check and CPR following the operator, placed before burn cooling. These excerpts lack a source for this, so one must be added.",
           "resolution": "Both outcomes now give an ambulance call for trouble breathing or absent response, breathing assessment during the call and dispatcher-guided CPR for absent response plus abnormal breathing. They precede cooling. The emergency care and resuscitation sources are now included."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4644fc0b4b294349",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (both languages): The cited abls, pls and rcuk excerpts are missing. The CPR indications, treatment of gasping and applicability to children cannot be verified. Supply the relevant passages and verify the instructions against them.",
+          "resolution": "Checked the Resuscitation Council UK adult and paediatric basic life support passages on calling for no response, abnormal breathing, gasps and dispatcher assistance, and First Aid on cardiac arrest. These are the same sources as in smoke-inhalation."
+        },
+        {
+          "text": "Steps 3 and 4 (both languages): The cited eci excerpt is missing. Nidirect L197–202 identifies breathing difficulty after smoke exposure but does not establish the stated ambulance threshold. Supply the emergency triage passage to verify this advice.",
+          "resolution": "The NSW Emergency Care Institute smoke inhalation sheet lists difficulty breathing among the immediate ambulance criteria. The first review packet omitted this passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4644fc0b4b294349",
+      "findings": [
+        {
+          "text": "Steps 3 and 4, missing source (not a contradiction): the response check, breathing check, gasping warning and CPR instruction cite abls, pls and rcuk, and eci is also cited. None of those passages is supplied. Provide the excerpts so this life-critical advice can be verified.",
+          "resolution": "Checked the Resuscitation Council UK adult and paediatric basic life support passages on calling for no response, abnormal breathing, gasps and dispatcher assistance, and First Aid on cardiac arrest. These are the same sources as in smoke-inhalation. The NSW Emergency Care Institute smoke inhalation sheet lists difficulty breathing among the immediate ambulance criteria. The first review packet omitted this passage."
+        },
+        {
+          "text": "Step 4 (EN and RU), condition: 'Once safe, check response' is undefined for someone who is trapped. The reader may postpone the breathing check, ambulance request and CPR until rescue. Say to check as soon as the door is shut and the room can be stayed in, without waiting for rescue. Apply the same clear condition to cooling burns.",
+          "resolution": "Help begins as soon as the room is safe enough. There is no wait for rescue or trip outside for water."
+        },
+        {
+          "text": "Step 4 (EN and RU), order: 'Without delaying first aid, seal door gaps and vents' puts the smoke barrier behind first aid, so smoke may keep entering while the casualty and rescuer are in the room. Say to shut and seal against smoke immediately, then give first aid (high, If you are trapped; fires, During a Fire).",
+          "resolution": "The trapped route calls for immediate sealing after the call. A helper can do it while the other person starts first aid. See high and fires."
         }
       ]
     }

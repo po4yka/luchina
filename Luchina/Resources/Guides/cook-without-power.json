@@ -353,8 +353,8 @@
   "steps": [
     {
       "text": {
-        "en": "Carbon monoxide alarm or suspected poisoning? Get into fresh air away from exhaust now. Help others out only if safe. Headache, dizziness, weakness or nausea can occur even without an alarm. Call emergency services from outside. Check who is missing and report their location. Do not look for the source. Stay out until responders say it is safe.",
-        "ru": "Сработал датчик угарного газа или есть подозрение на отравление? Сразу выходите на свежий воздух подальше от выхлопа. Помогайте другим выйти только без риска. Голова может болеть или кружиться, возможны слабость или тошнота даже без сигнала. С улицы вызовите экстренную службу. Проверьте, все ли вышли. Скажите, кто остался внутри и где. Не ищите источник. Не возвращайтесь без разрешения спасателей."
+        "en": "Carbon monoxide alarm, suspected poisoning or gas leak? Get into fresh air away from exhaust now. Help others out only if safe. Near a leak, no flames, switches or phones. Call emergency services from safety outside. Report who is missing and where. Do not look for the source. Stay out until responders allow return. Do not reuse faulty equipment before professional servicing.\nHeadache, dizziness, weakness or nausea can signal poisoning even without an alarm.",
+        "ru": "Сработал датчик угарного газа, подозреваете отравление или утечку газа? Сразу выходите на свежий воздух подальше от выхлопа. Выведите тех, кому можете помочь без риска. Рядом с утечкой избегайте огня, не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места на улице вызовите экстренную службу. Скажите, кто остался внутри и где. Не ищите источник. Не возвращайтесь без разрешения спасателей. Не пользуйтесь неисправным оборудованием до ремонта специалистом.\nГоловная боль, головокружение, слабость или тошнота могут указывать на отравление даже без сигнала."
       },
       "support": [
         {
@@ -372,10 +372,23 @@
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "portable",
+          "passage": "If There Are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "No flames or sparks, leave the area immediately"
+        },
+        {
+          "source": "carbon",
+          "passage": "What to do after a CO alarm, malfunctioning appliances"
         }
       ],
       "links": [
-        "carbon-monoxide"
+        "carbon-monoxide",
+        "gas-smell"
       ],
       "choices": [
         {
@@ -394,8 +407,15 @@
         },
         {
           "label": {
-            "en": "No alarm and no symptoms. Check food",
-            "ru": "Нет сигнала и признаков отравления. Проверить еду"
+            "en": "Possible gas leak, no poisoning signs or alarm",
+            "ru": "Возможна утечка, нет признаков отравления и сигнала"
+          },
+          "step": 11
+        },
+        {
+          "label": {
+            "en": "No alarm, suspected poisoning or leak. Check food",
+            "ru": "Нет сигнала и подозрений на отравление или утечку. Проверить еду"
           },
           "step": 2
         }
@@ -460,8 +480,8 @@
     },
     {
       "text": {
-        "en": "Do not use a barbecue in a power cut. If one is hot, leave it outdoors until completely cold. Never heat a room with a cooker or oven. Use a camping stove only where allowed outdoors, more than {away} metres and at least {away-feet} feet from windows, doors, garages and other openings. Never use it on a balcony or in a home, vehicle, camper, garage, shed or tent.\nCarbon monoxide has no colour or smell. Headache, dizziness, nausea, vomiting, weakness, confusion, breathlessness, chest or muscle pain and fainting can be signs. For an alarm or suspected poisoning, get everyone you can help safely into fresh air. Call emergency services outside. Report anyone left inside and stay out.",
-        "ru": "При отключении света не используйте гриль или мангал. Если он горячий, оставьте его на улице до полного остывания. Не обогревайте помещение плитой или духовкой. Туристическую горелку используйте только в разрешённом месте на улице, дальше {away} метров и не ближе {away-feet} футов от окон, дверей, гаражей и других проёмов. Никогда не пользуйтесь ею на балконе, в доме, машине, автодоме, гараже, сарае или палатке.\nУгарный газ не имеет цвета и запаха. Возможны головная боль, головокружение, тошнота, рвота, слабость, спутанность сознания, одышка, боль в груди или мышцах, потеря сознания. При сигнале датчика или подозрении на отравление сразу выходите на свежий воздух. Выведите тех, кому можете помочь без риска. С улицы вызовите экстренную службу. Скажите, кто остался внутри. Не возвращайтесь."
+        "en": "Do not use a barbecue in a power cut. Do not move a hot barbecue. Leave it outdoors until completely cold. Never heat a room with a cooker or oven. Use a camping stove only where allowed outdoors, more than {away} metres and at least {away-feet} feet from windows, doors, garages and other openings. Never use it on a balcony or in a home, vehicle, camper, garage, shed or tent.\nCarbon monoxide has no colour or smell. Headache, dizziness, nausea, vomiting, weakness, confusion, breathlessness, chest or muscle pain and fainting can be signs. For an alarm or suspected poisoning, get everyone you can help safely into fresh air. Call emergency services outside. Report anyone left inside and stay out. Do not restart faulty equipment before professional servicing.",
+        "ru": "При отключении света не используйте гриль или мангал. Не передвигайте горячий гриль или мангал. Оставьте его на улице до полного остывания. Не обогревайте помещение плитой или духовкой. Туристическую горелку используйте только в разрешённом месте на улице, дальше {away} метров и не ближе {away-feet} футов от окон, дверей, гаражей и других проёмов. Никогда не пользуйтесь ею на балконе, в доме, машине, автодоме, гараже, сарае или палатке.\nУгарный газ не имеет цвета и запаха. Возможны головная боль, головокружение, тошнота, рвота, слабость, спутанность сознания, одышка, боль в груди или мышцах, потеря сознания. При сигнале датчика или подозрении на отравление сразу выходите на свежий воздух. Выведите тех, кому можете помочь без риска. С улицы вызовите экстренную службу. Скажите, кто остался внутри. Не возвращайтесь. Не пользуйтесь неисправным оборудованием до ремонта специалистом."
       },
       "support": [
         {
@@ -511,6 +531,10 @@
         {
           "source": "outagesheet",
           "passage": "Power Outage, Survive During, avoid carbon monoxide poisoning"
+        },
+        {
+          "source": "carbon",
+          "passage": "What to do after a CO alarm, malfunctioning appliances"
         }
       ],
       "links": [
@@ -601,8 +625,8 @@
     },
     {
       "text": {
-        "en": "Pan on fire? Never use water or move the pan. Do not fight the fire. Turn off the heat only if safe without delay or reaching over the pan. Warn others. Get everyone away. Close doors behind you. Call emergency services from safety. Report missing people and stay out. If trapped, close the door, call now, give your location, block gaps and signal at a window.",
-        "ru": "Загорелась посуда? Не лейте воду и не двигайте посуду. Не тушите сами. Выключите нагрев только без риска и задержки. Не тянитесь над посудой. Предупредите других. Уведите всех. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Скажите, кого не хватает. Не возвращайтесь. Если выход отрезан, закройте дверь, сразу позвоните в экстренную службу, назовите своё место, закройте щели и подайте сигнал из окна."
+        "en": "Pan on fire? Never use water or move the pan. Do not fight the fire. Turn off the heat only if safe without delay or reaching over the pan. Warn others. Move everyone away from the fire. If indoors, get everyone out now. Close doors behind you. Call emergency services from safety. Report missing people and stay out. If trapped, close the door, call now, give your location, block gaps and signal at a window.",
+        "ru": "Загорелась посуда? Не лейте воду и не двигайте посуду. Не тушите сами. Выключите нагрев только без риска и задержки. Не тянитесь над посудой. Предупредите других. Уведите всех от огня. Если вы в здании, сразу выведите всех наружу. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Скажите, кого не хватает. Не возвращайтесь. Если выход отрезан, закройте дверь, сразу позвоните в экстренную службу, назовите своё место, закройте щели и подайте сигнал из окна."
       },
       "support": [
         {
@@ -680,8 +704,8 @@
     },
     {
       "text": {
-        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
-        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
+        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",
+        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. Сразу уберите остатки в холодильник, если он сохраняет холод. Для свежих блюд отсчитывайте время с момента приготовления, для охлаждённых — с момента, когда их достали из холода. Не ждите, пока еда согреется."
       },
       "support": [
         {
@@ -721,8 +745,8 @@
         "food-after-power-cut"
       ],
       "speech": {
-        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
-        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
+        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",
+        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. Сразу уберите остатки в холодильник, если он сохраняет холод. Для свежих блюд отсчитывайте время с момента приготовления, для охлаждённых — с момента, когда их достали из холода. Не ждите, пока еда согреется."
       },
       "end": true
     },

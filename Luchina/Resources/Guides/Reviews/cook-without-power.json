@@ -1,5 +1,5 @@
 {
-  "content": "c1d8f141553c3a9d",
+  "content": "c0ad81b21192b0d7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1291,6 +1291,44 @@
         {
           "text": "Step 2, EN/RU: Handwashing follows opening and transferring food, risking contamination. Wash hands before handling food (foodfsis).",
           "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c1d8f141553c3a9d",
+      "findings": [
+        {
+          "text": "Steps 1–4: A suspected fuel-gas leak without CO symptoms can lead through food preparation and stove instructions before evacuation advice. Add an immediate leak route before food handling or equipment use, with no electrical switching or phone use near the leak (propane, portable).",
+          "resolution": "Step 1 now requires immediate evacuation for suspected fuel gas, prohibits flames, switches and phone use near the leak and requires a call from safety. The leak-only choice goes to step 11 without food handling. Step 2 keeps the no-switch condition (Propane Education and Research Council)."
+        },
+        {
+          "text": "Steps 1, 3 and 9–10: The CO branches omit the prohibition on reusing faulty equipment before professional servicing. Add it to a compulsory step so permission to re-enter is not mistaken for permission to restart the appliance (carbon).",
+          "resolution": "Steps 1 and 3 require professional servicing before faulty equipment is used again. Entry clearance and appliance safety are separate conditions under the CPSC CO alarm procedure. Both steps precede their direct first-aid routes."
+        },
+        {
+          "text": "Step 8: The room-temperature clock starts only at removal from refrigeration, leaving freshly cooked leftovers without a clear starting point. Specify prompt refrigeration or disposal within two hours of preparation or eating, reduced to one hour above 32 °C (90 °F), in both text and speech (foodhot, time).",
+          "resolution": "Step 8 text and speech in both languages now start the clock at preparation for fresh dishes or removal from refrigeration for chilled food. Prompt refrigeration and the existing two-hour and one-hour discard limits apply (FDA and FoodSafety.gov)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c1d8f141553c3a9d",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): a suspected gas leak is mentioned only as a condition for not switching off the cooker. No action is given, and the reader may carry on preparing food until step 4. Add: leave now, use no flames, switches or phones near the leak, and call from safety (propane, No flames or sparks and Leave the area immediately).",
+          "resolution": "Step 1 now requires immediate evacuation for suspected fuel gas, prohibits flames, switches and phone use near the leak and requires a call from safety. The leak-only choice goes to step 11 without food handling. Step 2 keeps the no-switch condition (Propane Education and Research Council)."
+        },
+        {
+          "text": "Step 6 (EN and RU): 'Get everyone away' and 'Уведите всех' can be read as moving only away from the pan, while indoor fire and smoke spread. Say to get everyone out of the building, using the trapped instruction only if there is no safe exit (escape, If you discover a fire; homefire, What to do if there is a fire).",
+          "resolution": "Step 6 now explicitly gets everyone outdoors for an indoor pan fire. Anyone unable to leave still closes the door, calls immediately, gives their location and signals (Home Office and Fire Kills)."
         }
       ]
     }

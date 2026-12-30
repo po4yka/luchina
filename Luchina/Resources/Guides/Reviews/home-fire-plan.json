@@ -1,5 +1,5 @@
 {
-  "content": "4c37e45f6e77ac6a",
+  "content": "4554cff12c1d2a4d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -176,6 +176,27 @@
           "resolution": "Step 5 includes the shout and getting everyone out in the drill. It distinguishes a real fire from a drill for use of the building alarm. See escape and usplan."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c37e45f6e77ac6a",
+      "findings": [
+        {
+          "text": "Step 5: The real-fire instructions omit medical attention for anyone affected by smoke after escape. Fire Kills escape L80–86 explicitly calls for this. Include it in the meeting-point instructions.",
+          "resolution": "The real-fire meeting point instruction now includes medical attention after smoke exposure, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c37e45f6e77ac6a",
+      "findings": []
     }
   ],
   "decision": null
