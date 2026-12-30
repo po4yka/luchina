@@ -1,6 +1,455 @@
 {
-  "content": "1d9a18370ae9252d",
+  "content": "6232f09d259663ab",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5d44e96c7ac03a58",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The title suggests that the card covers all forms of online blackmail. The passages concern sexual extortion and intimate images.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, ru, low: «Вам угрожают показать» is awkward and can make it sound as though someone threatens to show the images to you. «Кто-то угрожает показать другим ваши интимные фото или видео» makes the threat clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, both, medium: The warning against sending more material mentions only photos, although the card also covers videos. The source warns that meeting the offender’s demands does not guarantee that the threats will stop.",
+          "resolution": "Corrected. The step now names photos and videos."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the explicit warning that the offender may still share the images even if the victim pays.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, both, low: The prediction that the offender will probably ask for more comes from a passage about financially motivated extortion. The card does not limit this prediction to offenders who want money or specify that they are likely to ask for more money.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits severe distress as a separate reason to seek mental health support. A reader may think that this advice applies only to people who have thoughts of self-harm.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, medium: The passages do not explicitly recommend calling the emergency number or a crisis line for every instance of thoughts of self-harm. They mention mental health support for these thoughts and emergency calls for immediate risk of harm.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 2, ru, low: «Линия психологической помощи» can mean a general psychological support line. The English version specifies a crisis line.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The source recommends contacting the bank for additional information. Asking the bank for help is broader and leaves the expected assistance unclear.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, medium: The evidence checklist omits posts and the images themselves. The passages specifically identify these as material to save or preserve.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to delete nothing is absolute. The source limits this advice to material that could serve as evidence, which matters when another person can inspect the device.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The passages do not explicitly require screenshots of phone numbers or profile addresses. The wording also leaves unclear whether the reader should record a profile link or some other address.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, en, low: “Make screenshots” is less idiomatic than “take screenshots” and may be less immediately clear to readers.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, medium: The sequence can make readers think they must finish collecting evidence before they stop communicating. The NCA recommends stopping all communication, and the passages do not require continued contact while evidence is collected.",
+          "resolution": "No change of the order. The sources say to keep the evidence and to stop contact. Step 5 now says to stop contact at once."
+        },
+        {
+          "text": "Step 5, both, high: The safety exception comes after the instruction to stop contact and block the person. A reader may block an abusive partner before reading the exception, despite the source warning that violence can increase when a victim leaves.",
+          "resolution": "Corrected. The case of a partner or a person who can come is now first in the step, and the step names a helpline for victims of violence."
+        },
+        {
+          "text": "Step 5, both, medium: The passage supports seeking help and making a safety plan when leaving an abusive relationship. It does not specifically prescribe consulting a support service before blocking every partner or anyone who can visit the victim.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 5, ru, medium: «Служба поддержки» can easily mean the app’s technical support team. The source discusses help with abuse and personal safety, so the type of service needs to be clear.",
+          "resolution": "Corrected. The case of a partner or a person who can come is now first in the step, and the step names a helpline for victims of violence."
+        },
+        {
+          "text": "Step 5, both, low: Blocking the person in every app is broader than the source instruction to block them on accounts where they contacted the victim.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, high: The emergency instruction appears after evidence collection, blocking and reporting. A person at immediate risk of harm could delay calling for emergency help while completing these steps.",
+          "resolution": "Corrected. The emergency call in danger is now in step 2."
+        },
+        {
+          "text": "Step 6, both, medium: The card changes the emergency call condition from immediate risk of harm to danger in general. It loses the distinction between an emergency and a routine report.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, medium: The card makes the username sound mandatory. The source accepts the sender’s name or username if known, so a reader who lacks a username could mistakenly delay reporting.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, low: The reporting checklist omits what the offender said and when material was posted. Asking only what was sent can exclude verbal threats and public posts.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: The card does not distinguish between reporting to the platform where the offender made contact and reporting to the platform where the material was shared. These can be different platforms.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, ru, low: «Пожалуйтесь на этого человека в приложение или на сайт» is awkward Russian and makes the reporting channel unclear. «Отправьте жалобу на этого человека через приложение или сайт» is clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: “Adults” and «Взрослые» do not preserve the explicit “over 18” condition in the Scottish passage. The NCA uses the broader heading “Adult Victims”, so the supplied passages leave eligibility at exactly 18 unclear.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The claims that StopNCII.org creates a digital fingerprint and that the image stays on the device have no support in the supplied passages. The StopNCII.org excerpt contains only a heading and popup text, so the privacy assurance cannot be verified.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to write down a case number and PIN is unsupported by the supplied passages. It also gives no warning about keeping these details away from a person who can inspect the victim’s belongings or device.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        },
+        {
+          "text": "Step 7, both, low: The card does not clearly explain that StopNCII.org can help prevent sharing on participating platforms. Its placement after the removal request can suggest that the service is useful only after publication.",
+          "resolution": "Corrected. The step now says that the service can be used even if the images are not published yet."
+        },
+        {
+          "text": "Step 8, both, medium: “Child or teenager” and «ребёнок или подросток» replace the source’s explicit under-18 condition. Teenagers can be 18 or 19, so the instructions overlap with the adult route and may direct readers to the wrong service.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, medium: The card describes Take It Down only as helping to remove images. The source also covers videos and prevention of online sharing, which matters when the offender has only threatened publication.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The passages recommend telling someone trusted but do not explicitly specify a trusted adult for a child or teenager.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 9, both, high: The device safety warning comes after instructions to seek help, collect evidence, report the offender and visit an online service. Someone with device access could discover this activity before the reader reaches the warning.",
+          "resolution": "Corrected. Step 2 now sends a person whose phone is not private to the last step first."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the warning that anyone with access to a phone or computer can check visited websites and that browsing history cannot be cleared completely. It also limits the warning to the offender and the phone, leaving out other people with access and monitored computers.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, medium: A different phone may also be accessible to the abuser. The source suggests a friend’s phone or a public computer as potentially safer options, while the card gives an unconditional instruction to use another phone and omits the computer option.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, ru, low: «Заглянуть в ваш телефон» can suggest a quick physical glance at the screen. The source describes access that allows someone to check browsing history, which is broader.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a6a8e9f05568c23b",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: 'If the person can look at your phone' / 'Если этот человек может заглянуть в ваш телефон' follows 'a person whom you trust', the only person named in this step. A reader can think that it means the trusted person and miss the warning about the blackmailer.",
+          "resolution": "Corrected. The step now names the person who threatens."
+        },
+        {
+          "text": "Step 4, both, medium: The step tells the reader to save screenshots and delete nothing, with no reminder that an abuser with access to the phone can find them. The warning in step 9 is only about looking for help, and the partner case comes only in step 5.",
+          "resolution": "No change. Step 2 sends a person whose phone is not private to the last step first, before the evidence."
+        },
+        {
+          "text": "Step 7, both, medium: The digital fingerprint, the image that stays on the device, the case number and the PIN have no support in the supplied passages: the stopncii section contains only its heading and 'Close popup boxes'. The text may be correct but cannot be checked here.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        },
+        {
+          "text": "Step 9, both, low: The warning about phone access is the last step, after steps that make the reader contact helplines, services and the police. The pointer in step 2 also comes only after the instruction to call.",
+          "resolution": "No change. Step 2 sends a person whose phone is not private to the last step first, before the evidence."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask a helpline before contact with a partner is stopped is a deduction. The sextortion sources say to stop contact and block without an exception, and the cited section speaks about violence after leaving, not about blocking.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 8, both, low: Take It Down is described only as help to remove images. The source says that it can also stop sharing, so a child who has only been threatened can think that it is not for them.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: 'Give the user name' / 'назовите имя пользователя' does not say whose name; a stressed reader can give their own.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, ru, low: In 'с перепиской, профилем и его адресом' the word 'адрес' can be read as the home address of the person. 'Ссылкой на профиль' is clearer.",
+          "resolution": "Corrected. The Russian step now speaks about the link to the profile."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6485d12a6f0f247c",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: The step presents StopNCII.org only as a way to remove images. The source says that it also prevents sharing on partner platforms, so a reader who has only been threatened can think that it is too early to use it.",
+          "resolution": "Corrected. The step now says that the service can be used even if the images are not published yet."
+        },
+        {
+          "text": "Step 4, both, medium: The step tells the reader to save screenshots and delete nothing, but gives no warning that a partner with access to the phone can find them. Step 9 speaks only about looking for help on a different phone.",
+          "resolution": "No change. Step 2 sends a person whose phone is not private to the last step first, before the evidence."
+        },
+        {
+          "text": "Step 9, both, low: The advice about a phone that the person can check is the last step, after steps that already need the phone. Step 2 points to it, but a reader who is watched should see it first.",
+          "resolution": "No change. Step 2 sends a person whose phone is not private to the last step first, before the evidence."
+        },
+        {
+          "text": "Step 9, both, low: The step names only the phone. The source also names the computer and says that the internet history cannot be cleared completely.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: Take It Down is described only as a service that helps to remove images. The source says 'remove or stop the online sharing', so it can also help before or during sharing.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The step does not tell a child or teenager how to find or use Take It Down, while the step for adults gives a web address and explains the process.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card says to write down the case number and the PIN, but not why. The source warns that they cannot be recovered if they are lost.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say that a participating platform removes a matching image only if the image violates its policy. The limit in the card covers only which platforms take part.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask a helpline before contact with a partner is stopped is not stated in the passages, which say to stop contact and block. It is a reasonable inference from the warning that abusers can get more violent after the victim leaves.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, low: The step asks the reader to say what was sent, but leaves out what was said, that is, the text of the threats. The source asks for both.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, ru, low: 'Пожалуйтесь на этого человека в приложение или на сайт' is awkward, because 'на' is used for the person and then for the site. 'Отправьте жалобу на этого человека администрации приложения или сайта' is clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "76a562025b68fb60",
+      "findings": [
+        {
+          "text": "Step 9, both, low: The step says to use a different phone but does not give the reason: browsing history cannot be fully cleared and shows which sites were visited. A reader may think that deleting the history is enough. It also names only the phone, while the source warns about a computer too.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: Screenshots saved on a phone that an abusive partner can open can show the partner that evidence is being collected. The step has no reminder of this; only the pointer in step 2 to the last step covers it, and the last step speaks only about looking for help.",
+          "resolution": "No change. Step 2 sends a person whose phone is not private to the last step first, before the evidence."
+        },
+        {
+          "text": "Step 6, both, low: Step 5 tells a person threatened by a partner to ask a helpline before stopping contact, but step 6 tells everyone to report to the app and the police without a similar caution. A partner who learns of the report could react with violence. This is an inference; the passages do not warn about reporting itself.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 7, both, low: The card says to write down the case number and the PIN but omits that they cannot be recovered if lost, so the reader does not see why this matters.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: Take It Down is described only as a help to remove images. The source says it can also stop the online sharing, so a teenager who is only threatened may think that the service is not yet of use, especially because step 7 says this explicitly only for the adult service.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, ru, low: 'Пожалуйтесь на этого человека в приложение или на сайт' is awkward: 'пожалуйтесь ... на сайт' can be read as a complaint about the site. 'Отправьте жалобу на этого человека в поддержку приложения или сайта' is clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76a562025b68fb60",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The title suggests that the card covers all forms of online blackmail. The passages concern sexual extortion and threats involving intimate images.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, both, low: The scope includes images that someone has already shown, even if there was no threat or demand. Some instructions and predictions about payment assume financial extortion and may not apply to every case in this broader scope.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 1, both, low: The passages support refusing demands, but do not explicitly instruct victims to send no more photos or videos. The card also omits the broader warning that meeting other demands does not guarantee that the threats will stop.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 1, both, medium: The card warns that threats can continue after payment but omits the explicit warning that the person might still share the images after receiving payment.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 1, both, low: The prediction that the person will probably ask for more omits the source's condition that the motive is financial and does not specify more money. The broader scope includes cases where that motive is unknown.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, ru, low: «Новые фото и видео» can mean newly created photos and videos. The English instruction covers any additional photos or videos, including existing ones.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to tell a trusted person comes before the instruction to get immediate emergency help. A reader who follows the steps in order could delay an emergency call when there is an immediate risk of harm.",
+          "resolution": "No change. The step says to get help at once in danger."
+        },
+        {
+          "text": "Step 2, both, high: The card presents a crisis line as an alternative to the emergency number even when someone is in immediate danger. The passages direct people at immediate risk of harm to the police or emergency services and discuss mental health support separately.",
+          "resolution": "No change. The step names the emergency number first. The crisis line is for thoughts of self-harm."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not distinguish immediate risk of harm from other danger or thoughts of self-harm. The passages use immediate risk as the condition for emergency reporting and do not specifically prescribe an emergency call or a crisis line for all thoughts of self-harm.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits severe distress without thoughts of self-harm as a reason to seek mental health support.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, high: The device safety warning comes after instructions to tell someone and call for help. A person whose device is monitored could act before seeing the warning, and the instruction to read the last step first does not explain how to prioritize immediate danger.",
+          "resolution": "No change. Step 2 already sends a person with a checked phone to the last step first."
+        },
+        {
+          "text": "Step 2, ru, low: «Линия психологической помощи» is a broader term than the English “crisis line” and does not make clear that the suggested service provides urgent crisis support.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the advice to stay calm if a payment has already been made.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The card makes saving evidence a prerequisite for blocking. The passages recommend stopping communication and blocking without making either action conditional on completing evidence collection.",
+          "resolution": "No change of the order. The sources say to keep the evidence and to stop contact. Step 5 says to stop contact at once."
+        },
+        {
+          "text": "Step 4, both, medium: The evidence checklist omits published posts and does not explicitly identify existing images or videos as evidence to preserve. This matters when the content has already been shared.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: “Do not delete anything” is an absolute instruction. The source limits the advice to material that could serve as evidence.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The passages do not explicitly require screenshots of phone numbers or profile addresses. They mention preserving offender profile details and bank account details, and saving or capturing posts and messages.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, en, low: “Make screenshots” is less idiomatic than “take screenshots,” and “the profile and its address” could be mistaken for a physical address. The Russian text specifically asks for a link to the profile.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, high: The card tells readers to create screenshots without addressing whether the threatening person can access the stored evidence. The last step discusses using another phone only to seek help, leaving this potential exposure unresolved.",
+          "resolution": "No change. Step 2 already sends a person with a checked phone to the last step first."
+        },
+        {
+          "text": "Step 5, both, medium: The passages do not establish a rule that a partner or anyone who can visit the victim must be treated differently from all other offenders, or that a helpline must be consulted before stopping contact. This could leave readers unsure whether to continue communicating while they wait for advice.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the warning that an abusive partner may become more violent after the victim leaves. It also omits the advice to agree on a safety plan with others and consider the safety of children in the household.",
+          "resolution": "No change. Step 5 says to ask a helpline first how to stop contact with a partner safely."
+        },
+        {
+          "text": "Step 5, both, medium: The immediate blocking instruction applies to everyone outside the partner or visitor categories. The source recommends hotline support for anyone who has been abused or is afraid of someone, including people who may fall outside those categories.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 5, both, low: The card says to block the person in each app, while the source specifies all accounts on which the person has made contact. Readers could miss contact through a website or another account in the same app.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, low: The separate instruction not to negotiate is consistent with stopping communication, but the passages do not explicitly give this instruction or explain how it applies while a victim seeks advice about safe contact.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, medium: The reporting checklist omits what was said and when material was posted. Asking only what was sent and when can cause readers to leave out verbal threats or public posts.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, medium: The card makes providing a username sound compulsory. The source accepts the sender's name or username if known and describes these details as helpful, so a missing username should not prevent a report.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, low: The card does not clearly distinguish reporting the incident on the platform where contact occurred from reporting the content wherever it was shared. These can be different platforms.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, ru, low: «Пожалуйтесь на этого человека в приложение или на сайт» is awkward Russian and makes the reporting channel unclear. «Сообщите о нарушении через приложение или сайт» would express the action more clearly.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: “Adults” does not preserve the explicit “over 18” condition in the Scottish passage. The NCA passage uses the broader category of adult victims, so the supplied sources leave eligibility at exactly 18 unclear.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the first operational step of selecting the intimate images or videos from the user's device. Readers may not understand that the described process requires access to the files on that device.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The explanation says that the image remains on the device but omits that the digital fingerprint is sent from the device. Readers are not told what information leaves their device.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The StopNCII instructions refer only to images, although the service also accepts videos. The card's scope explicitly includes videos.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the conditions for removal. Participating platforms must find a matching fingerprint and determine that the content violates their intimate image abuse policy, so participation alone does not ensure removal.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The card says to write down the case number and PIN but omits the warning to keep them safe because lost access details cannot be recovered. This is particularly important when another person may have access to the device.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card does not explain that the case number is issued after successful case creation or that the case details allow the user to check progress or withdraw the case.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card omits that StopNCII periodically continues to look for matches on participating platforms. This helps explain why the service can be used before publication.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, medium: “Child or teenager” does not preserve the source's under-18 limit. It can include 18- and 19-year-olds and overlap with the adult instructions in step 7.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, medium: The description of Take It Down omits its use to stop online sharing before it happens and its coverage of videos. A young person facing a threat could think they must wait until an image is published.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The specific instruction to tell a trusted adult is more restrictive than the supplied advice to tell someone trusted. The passages do not make finding an adult a condition for seeking help or reporting to police.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 9, both, high: The warning covers only access to the phone by the threatening person. The source warns that anyone with access to a phone or computer can check visited websites and that browsing history cannot be completely cleared.",
+          "resolution": "No change. The step already gives the safe action: use a different phone."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to use a different phone does not specify that it should be outside the threatening person's access. The source suggests a friend's phone or a public computer as potentially safer options, which also gives readers an alternative if another phone is unavailable.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -230,6 +679,118 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "f92cb7e3a8aef415",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1d9a18370ae9252d",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (EN/RU): The screenshot warning covers minors only. eSafety also warns against capturing other illegal or restricted content. Explicitly exclude such content from evidence screenshots and record links or account details instead.",
+          "resolution": "Step 4 now excludes other illegal or restricted content and gives a way to record details without those images."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1d9a18370ae9252d",
+      "findings": [
+        {
+          "text": "High — Step 1. English step says 'call local emergency services' but UI shows country-specific number when available; Russian step omits the country-specific number and says 'local emergency service'. Show the country-specific emergency number in step 1 for both languages when available.",
+          "resolution": "The regional emergency button supplies the verified number in both languages. A fixed number in this international guide could be wrong."
+        },
+        {
+          "text": "High — Step 4. Russian says 'do not save, copy or forward intimate images even in chat screenshots' while English says 'do not save, copy or forward intimate images, even in chat screenshots' but then says 'keep threats, user names and payment details'; Russian says 'do not delete threats...' which conflicts with the under-18 prohibition and source guidance not to save illegal content. Clarify in both languages that under-18 intimate images must not be saved, copied, forwarded, or screenshot, and that only non-illegal threat metadata should be kept.",
+          "resolution": "Step 4 now limits retained messages and payment records to those without the prohibited material. Record details without copying images."
+        },
+        {
+          "text": "Medium — Step 4. English says 'Reports may remove content' without specifying that documentation should happen before reporting; source says content may be removed completely and should be documented prior to reports. Add that evidence should be documented before reporting because reports may remove content.",
+          "resolution": "Step 4 already puts documentation before reporting or blocking. The updated wording keeps that order and explains why."
+        },
+        {
+          "text": "Medium — Step 7. English says 'If you are over {minor} years old' which could be read as strictly older than 18; source says 18 or older at the time the image was taken. Change to '18 or older' in both languages to match eligibility.",
+          "resolution": "The two dates have different conditions. The StopNCII homepage asks whether the user is over 18 now and was at least 18 when recorded. Take It Down also refers images taken at age 18 to StopNCII. Keep both conditions."
+        },
+        {
+          "text": "Medium — Step 7. English says 'The service collects minimal data' and Russian says 'Сервис собирает минимум данных'; source says StopNCII.org collects minimum data to run the service, but the card does not state what data is collected, which could be a missing disclosure. Specify that only the hash and case/PIN are retained, no email or personal details are required.",
+          "resolution": "The FAQ explains minimal collection and that an email address is unnecessary. It does not establish that the listed data are the only data retained. Keep the narrower claim."
+        },
+        {
+          "text": "Low — Step 8. English says 'Take It Down can help even now as an adult' but source says if the image is of someone under 18 – even if now over 18 – submit to Take It Down; wording is acceptable but could be clearer that current age does not disqualify. Clarify that being an adult now does not prevent using Take It Down for images taken under 18.",
+          "resolution": "Step 8 already says the service can help an adult with an image made before age 18. The Russian text gives the same condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "01e6aacb8769ae91",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (EN/RU): Written notes may omit evidence needed for an investigation. Add a brief instruction to preserve existing messages, account details and payment records when safe, without saving or copying prohibited images.",
+          "resolution": "Step 4 now tells the reader to retain existing text messages and payment records without prohibited material when safe, in addition to noting account details."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "01e6aacb8769ae91",
+      "findings": [
+        {
+          "text": "High — Step 1. Step 1 says call local emergency services but omits the country-specific number that the call button shows when available. Add the country-specific emergency number to step 1.",
+          "resolution": "The region controls which emergency number appears next to the steps. Both versions use the same call button."
+        },
+        {
+          "text": "High — Step 4. Step 4 says do not save intimate images if anyone shown was under 18, but the source passage only says do not save nudes or sexual images of anyone under 18; it does not extend this prohibition to adults who were under 18 at the time of recording. Limit the prohibition to images of people currently under 18, or cite a source that covers adults who were minors when recorded.",
+          "resolution": "Keep the prohibition. Take It Down and the StopNCII FAQ use age at the time of recording and explicitly cover people who are adults now."
+        },
+        {
+          "text": "High — Step 4. Step 4 says reports may remove content, but the source passage says reporting content may remove it completely and should be documented prior to reports. State that reporting may remove content completely and that evidence should be documented before reporting.",
+          "resolution": "Step 4 gives the order and risk in both languages. The new wording puts the timing and action in the same sentence."
+        },
+        {
+          "text": "High — Step 5. Step 5 says report images to the platform and ask for removal, but omits the source warning that reporting may remove content completely and should be documented first. Add that reporting may remove content completely and evidence should be documented before reporting.",
+          "resolution": "Step 4 precedes this report and explains that material may disappear. The reader must not delay help for unsafe evidence collection."
+        },
+        {
+          "text": "High — Step 6. Step 6 says report threats to police and app/site, but omits the source warning that reporting may remove content completely and evidence should be documented first. Add that reporting may remove content completely and evidence should be documented before reporting.",
+          "resolution": "Step 4 already puts safe documentation before the reports in steps 5 and 6. The revision keeps that order."
+        },
+        {
+          "text": "High — Step 7. Step 7 says StopNCII.org can be used if over 18 and everyone shown was at least 18 at recording, but the source says victims of intimate image abuse are adults and images of under-18s should go to Take It Down; the card does not clarify that StopNCII is for adults only and under-18 content goes to Take It Down. Clarify StopNCII.org is for adults and under-18 content should use Take It Down.",
+          "resolution": "Step 7 already specifies both age conditions. Step 8 gives the separate Take It Down route for an image made before age 18."
+        },
+        {
+          "text": "High — Step 8. Step 8 says Take It Down can help even now as an adult if the image was taken under 18, but the source says Take It Down is for images taken when under 18 and the person may now be any age; the wording is acceptable but the support passage 'Who are victims of intimate image abuse?' says if the image is of someone under 18 – even if now over 18 – submit to Take It Down, which supports the step. No error found. No correction needed.",
+          "resolution": "The check confirms the wording. The service considers age when the image was made."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6232f09d259663ab",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6232f09d259663ab",
       "findings": []
     }
   ],
