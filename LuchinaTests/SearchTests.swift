@@ -80,6 +80,19 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian), library: withdrawn).find("хочу покончить с собой").first?.id == SearchTerms.call)
     }
 
+    @Test func burnsAndStingsKeepTheirSpecificRoutes() {
+        let search = GuideSearch(app(.ukrainian), library: complete)
+        for (text, id) in [("Термічний опік!", "burns"), ("опік парою", "burns"),
+                           ("Опік від медузи", "marine-sting"), ("опік медузи", "marine-sting")] {
+            #expect(search.find(text).first?.id == id)
+            #expect(search.near(text).first?.guide.id == id)
+        }
+        let sting = "Пчела ужалила!"
+        #expect(GuideSearch(app(.russian), library: complete).near(sting).first?.guide.id == "allergic-reaction")
+        #expect(GuideSearch(app(.russian), library: withdrawn).find(sting).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(sting).isEmpty)
+    }
+
     @Test(arguments: ["001", "GE"])
     func specificInjuryDoesNotOpenASimilarGuide(_ region: String) {
         let locale = app(.russian, region)
