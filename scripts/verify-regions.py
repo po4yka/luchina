@@ -43,7 +43,7 @@ HELPLINES = {
     "SI": {"080 11 55": ["women"]},
     "ES": {"016": ["women"], "017": ["cybersecurity"]},
     "SE": {"116 016": ["women"]},
-    "GE": {"116 006": ["domesticViolence", "women"]},
+    "GE": {"116 006": ["domesticViolence", "women", "trafficking"]},
     "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
     "AM": {"099 887808": ["shelter"]},
     "AZ": {"152": ["trafficking"], "116 111": ["women"]},
@@ -56,13 +56,14 @@ HELPLINES = {
 HELPLINE_GUIDES = {
     "abuse-warning-signs", "account-access", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
     "after-violence-support", "assault-medical-follow-up", "bank-fraud", "cannot-call-safely", "car-tracking",
-    "caregiver-abuse", "child-blackmail", "child-discloses-abuse", "danger-at-home", "digital-evidence",
-    "doxxing", "email-access", "financial-abuse", "forced-labour", "forced-marriage",
-    "forced-unlock", "help-someone-abused", "hidden-camera", "hidden-tracker", "impersonation",
-    "intimate-image-threats", "intimate-images-shared", "known-passcode", "leaving-safely-online", "location-sharing",
-    "messenger-access", "missing-child", "partner-stalking", "phone-preparation", "phone-surveillance",
-    "reproductive-coercion", "sexual-coercion", "sim-takeover", "smart-home-access", "spiked-drink",
-    "staying-safe-at-home", "suspicious-link", "unsafe-at-home-child", "violence-at-home-now",
+    "caregiver-abuse", "child-abducted", "child-blackmail", "child-discloses-abuse", "danger-at-home",
+    "digital-evidence", "doxxing", "email-access", "family-abduction", "financial-abuse",
+    "forced-crime", "forced-labour", "forced-marriage", "forced-unlock", "help-someone-abused",
+    "hidden-camera", "hidden-tracker", "impersonation", "intimate-image-threats", "intimate-images-shared",
+    "known-passcode", "leaving-safely-online", "location-sharing", "messenger-access", "missing-child",
+    "partner-stalking", "phone-preparation", "phone-surveillance", "reproductive-coercion", "sexual-coercion",
+    "sexual-exploitation", "sim-takeover", "smart-home-access", "spiked-drink", "staying-safe-at-home",
+    "suspicious-link", "unsafe-at-home-child", "violence-at-home-now",
 }
 
 
@@ -111,6 +112,14 @@ def check_regions(catalog):
     for code, profile in profiles.items():
         if code == "world":
             continue
+        if code == "GE":
+            help_text = profile["silentHelp"]
+            require(set(help_text["text"]) == GUIDES and all(t.strip() for t in help_text["text"].values()),
+                    "GE needs both translations of the emergency app instructions")
+            require(urlsplit(help_text["source"]).hostname == "112.gov.ge", "Check the emergency app source")
+            date.fromisoformat(help_text["checked"])
+        else:
+            require("silentHelp" not in profile, "Check local emergency app instructions before adding a region")
         # Each check sends one request to each site, so keep the number small.
         probes = profile["probes"]
         require(1 <= len(set(probes)) == len(probes) <= 2, f"{code} needs one or two different sites")

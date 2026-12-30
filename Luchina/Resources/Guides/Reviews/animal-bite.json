@@ -1,5 +1,5 @@
 {
-  "content": "5bf3ad6105c2d8de",
+  "content": "22e7ad21dd23054d",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -388,39 +388,39 @@
       "findings": [
         {
           "text": "Steps 1 and 11 | High | The normal Next sequence places urgent tourniquet instructions after nine intervening screens, including routine wound care and prevention advice, despite the shortcut (RCUK 187–192).",
-          "resolution": null
+          "resolution": "Step 2 gives the full RCUK tourniquet procedure on Next. Step 11 remains the direct shortcut."
         },
         {
           "text": "Step 3 | Moderate | Both languages omit labelling the detached part with the patient’s name and storage time before transport (RCUK 208–209).",
-          "resolution": null
+          "resolution": "Step 3 labels name and storage time before transfer per RCUK Traumatic amputation."
         },
         {
           "text": "Steps 4–6 | High | Both languages restrict rabies wound washing to minor injuries, excluding deeper exposures once bleeding is controlled and washing can proceed without delaying emergency care (WHO 506–517).",
-          "resolution": null
+          "resolution": "WHO washing includes deep exposures once bleeding is controlled. Step 4 preserves emergency care and bleeding control."
         },
         {
           "text": "Steps 4–6 | High | Both languages place immediate rabies assessment after a timed wash and dressing, so repeat that users should seek help without waiting for the timer (WHO 506–517, NHS Rabies 39–51).",
-          "resolution": null
+          "resolution": "Steps 1, 4 and 6 require immediate assessment without waiting for washing or the timer, per WHO and NHS Rabies."
         },
         {
           "text": "Step 4 | Moderate | The supplied WHO excerpt supports the 15-minute minimum for rabies exposure but does not establish that duration for ordinary human bites in either language (WHO 506–517, NHS Bites 25–31).",
-          "resolution": null
+          "resolution": "The WHO minimum and timer apply only to possible rabies. Ordinary human bites follow NHS bite washing."
         },
         {
           "text": "Step 6 | Moderate | Both languages extend immediate rabies-related assessment to every animal exposure without distinguishing mammals or potential rabies exposure (NHS Rabies 26–44, WHO 513–517).",
-          "resolution": null
+          "resolution": "Step 6 uses WHO mammalian exposure categories and direct bat contact, including after vaccination."
         },
         {
           "text": "Step 8 | Moderate | Russian replaces suspected retained material with general contamination, obscuring the need for urgent assessment of embedded teeth or hair (NHS Bites 37).",
-          "resolution": null
+          "resolution": "Step 8 names teeth, hair and dirt in Russian and English as in NHS urgent referral criteria."
         },
         {
           "text": "Step 8 | Moderate | Both languages omit the NHS urgent referral trigger of no tetanus vaccination within 10 years, which is distinct from CDC vaccination thresholds for dirty wounds (NHS Bites 44, CDC 66–68, 95–108).",
-          "resolution": null
+          "resolution": "Step 8 adds the NHS ten-year referral criterion. CDC dirty-wound assessment is separate and a more recent shot does not rule it out."
         },
         {
           "text": "Step 11 | High | Both languages omit continued pressure if no tourniquet is available and a second tourniquet if bleeding persists (Red Cross Bleeding 158–161, RCUK 192).",
-          "resolution": null
+          "resolution": "Steps 2 and 11 cover sustained pressure per Red Cross and a higher second tourniquet if required under RCUK."
         }
       ]
     },
@@ -430,6 +430,502 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "5bf3ad6105c2d8de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "64489ca65adaf4d5",
+      "findings": [
+        {
+          "text": "Steps 1, 2 and 11 — High: Tourniquet instructions omit the training requirement or emergency-service direction for an untrained rescuer. Source: RCUK L55–58 and Red Cross Bleeding L132.",
+          "resolution": "All three tourniquet steps require training or dispatcher direction per RCUK."
+        },
+        {
+          "text": "Steps 1–2 and 11 — High: The card does not prohibit removing embedded objects. The bleeding shortcut also omits pressure around an object or suspected fracture instead of directly over it. Source: NHS Cuts and grazes L25, Red Cross Bleeding L173–177 and St John Ambulance L160.",
+          "resolution": "Steps 1, 2 and 11 protect embedded objects and fractures under NHS and St John guidance."
+        },
+        {
+          "text": "Steps 1–2 and 11 — High: After severe bleeding stops, the card omits securing a pressure dressing and checking for renewed bleeding. A clean covering after washing does not provide equivalent bleeding control. Source: RCUK L185–186 and Red Cross Bleeding L146–153.",
+          "resolution": "Steps 2 and 11 secure the dressing and check for renewed bleeding per RCUK and Red Cross."
+        },
+        {
+          "text": "Steps 1–2 and 8 — High: Emergency referral criteria omit loss of sensation, impaired movement, a serious cut to the face or palm, an embedded object and an open fracture. Ordinary urgent advice for facial or hand bites and retained debris can understate these emergencies. Source: NHS Cuts and grazes L55–62 and St John Ambulance L154.",
+          "resolution": "Step 2 explicitly routes the additional NHS and St John emergencies before routine care."
+        },
+        {
+          "text": "Step 3 shortcut — Critical: Direct entry for a torn-off part skips the immediate emergency call, practical bleeding-control instructions and warning against driving oneself. The Russian text also omits the hospital destination. Source: NHS Animal and human bites L46–59 and RCUK L183–187, L203–209.",
+          "resolution": "The torn-part shortcut calls an ambulance, gives pressure and transport precautions and specifies the same hospital in both languages per RCUK."
+        },
+        {
+          "text": "Step 4 — High: Washing is specified only for possible rabies and ordinary human bites. Animal wounds without suspected rabies still need cleaning with soap and warm water. Source: NHS Animal and human bites L23–31.",
+          "resolution": "Step 4 includes NHS washing for other animal and human bites."
+        },
+        {
+          "text": "Steps 4–5 — Critical: General instructions to wash even deep wounds and cover the washed wound do not exempt open chest wounds. Following them sequentially can reverse step 1's instruction to leave the opening clear. Source: RCUK L195–199.",
+          "resolution": "Steps 4 and 5 explicitly exclude open chest wounds under RCUK."
+        },
+        {
+          "text": "Step 6 shortcut — High: Direct entry instructs users to wash wounds but omits soap, plenty of water and the minimum 15-minute duration, with no reference back to step 4. Source: WHO Rabies L506–507.",
+          "resolution": "The rabies shortcut now repeats WHO soap, water and the minimum wash time."
+        },
+        {
+          "text": "Steps 6–7 — High: Immediate assessment depends on recognizing possible exposure to a rabid mammal. Explicitly include animal bites, scratches and relevant licks abroad regardless of apparent animal health, and urgent assessment after wild or stray animal bites. Source: NHS Rabies L39–46, L62–65 and NHS Cuts and grazes L46–49.",
+          "resolution": "Step 6 includes the NHS travel exposures regardless of judging the animal’s health."
+        },
+        {
+          "text": "Step 8 — High: The 10-year threshold and vague dirty-wound exception can miss tetanus protection after bites. Saliva-contaminated bites are dirty wounds, with vaccination indicated at five years or more after a complete primary series, or for an incomplete or unknown series. Source: CDC Tetanus L66–68, L97–108.",
+          "resolution": "Step 8 identifies saliva contamination and distinguishes CDC dirty-wound vaccination after a full series from the NHS urgent referral threshold."
+        },
+        {
+          "text": "Step 8 shortcut — High: Direct entry for a human bite gives urgent-care advice without distinguishing large or deep wounds, uncontrolled bleeding or a torn-off part requiring emergency treatment. Source: NHS Animal and human bites L46–59.",
+          "resolution": "Step 8 repeats the emergency referral and describes NHS washing for minor human bites."
+        },
+        {
+          "text": "Step 11 — High: Russian 'до прибытия помощи' permits stopping pressure when help arrives, before another rescuer takes over. Maintain pressure until bleeding stops or someone relieves the rescuer. Source: Red Cross Bleeding L158–164.",
+          "resolution": "The Russian text now requires actual relief before stopping pressure per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "64489ca65adaf4d5",
+      "findings": [
+        {
+          "text": "Step 3 (shortcut \"Part torn off\") | moderate | Starting here, the user is not told to call an ambulance or not to drive. \"Control severe bleeding first\" gives no method such as firm pressure. These instructions are in steps 1-2, which the shortcut skips. | Source: NHS Bites L48-59; RCUK L183-184, L203",
+          "resolution": "The torn-part shortcut calls an ambulance, gives pressure and transport precautions and specifies the same hospital in both languages per RCUK."
+        },
+        {
+          "text": "Step 3 | moderate | RU omits the destination. EN says \"Take it to hospital with the person\"; RU says only \"Везите её вместе с пострадавшим\" (transport it with the injured person). | Source: NHS Bites L53; RCUK L209",
+          "resolution": "The torn-part shortcut calls an ambulance, gives pressure and transport precautions and specifies the same hospital in both languages per RCUK."
+        },
+        {
+          "text": "Step 6 (shortcut \"Animal saliva or contact with a bat\") | moderate | The step says \"Start washing wounds at once\" but omits soap and the minimum of 15 minutes. The shortcut skips step 4, and no later step gives these details. | Source: WHO Rabies L507",
+          "resolution": "The rabies shortcut now repeats WHO soap, water and the minimum wash time."
+        },
+        {
+          "text": "Step 6 | moderate | The trigger is \"possible exposure to a rabid mammal\", which a layperson cannot judge. The card omits the concrete NHS triggers: any animal bite or scratch abroad, any animal lick to the eyes, nose, mouth or a wound abroad, and any bat bite or scratch in the UK. It also does not say here that a rabid animal may look healthy, so a user may wrongly dismiss an exposure. | Source: NHS Rabies L42-44, L65",
+          "resolution": "Step 6 includes the NHS travel exposures regardless of judging the animal’s health."
+        },
+        {
+          "text": "Step 8 (shortcut \"Human bite\") | low | The step refers to \"the washing step\", which the shortcut skips, and does not say to use soap and warm water. | Source: NHS Bites L25",
+          "resolution": "Step 8 repeats the emergency referral and describes NHS washing for minor human bites."
+        },
+        {
+          "text": "Step 4 | low | Washing is specified only for possible rabies exposure and for ordinary human bites. An animal bite without rabies risk has no washing instruction, although step 8 refers back to this step. The NHS advises soap and warm water for all these bites. | Source: NHS Bites L25",
+          "resolution": "Step 4 includes NHS washing for other animal and human bites."
+        },
+        {
+          "text": "Step 8 | low | The card gives a 10-year tetanus limit and says only that a more recent shot \"may need review for a dirty wound\". It does not say that bites count as dirty wounds because of saliva, or that the more cautious limit for them is 5 years. A user vaccinated 5-10 years ago may think no advice is needed. | Source: CDC Tetanus L66-68, L106-108",
+          "resolution": "Step 8 identifies saliva contamination and distinguishes CDC dirty-wound vaccination after a full series from the NHS urgent referral threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "bd7db01e4368edd8",
+      "findings": [
+        {
+          "text": "Step 1 | High | Both languages tell the reader to use a tourniquet before stating the training or dispatcher requirement, with unrelated rabies advice intervening. Give the qualification before the first instruction to apply it. Source: RCUK lines 55–58 and Red Cross Bleeding line 132.",
+          "resolution": "Steps 1 and 2 now put training or dispatcher direction in the tourniquet condition per RCUK."
+        },
+        {
+          "text": "Step 3 | High | In normal sequential reading, the unconditional ambulance call applies even to minor bites. Only the subsequent wrapping instruction identifies the torn-off-part scenario. Explicitly condition the step on a detached body part. Source: NHS Animal and human bites lines 14, 46–59 and RCUK lines 203–209.",
+          "resolution": "Steps 3 and 11 now start with their specific injury condition so the ambulance instruction does not extend to routine bites."
+        },
+        {
+          "text": "Steps 6, 8 and 10 | Moderate | Neither language directs urgent assessment for every wild or stray animal bite when rabies is not suspected. The prevention warning does not cover an existing bite. Source: NHS Cuts and grazes lines 46–49.",
+          "resolution": "Step 8 adds wild or stray bites even without suspected rabies per NHS."
+        },
+        {
+          "text": "Step 8 | High | The US tetanus advice omits urgent assessment for people with HIV or severe immunodeficiency, who may require tetanus immune globulin for saliva-contaminated wounds even with a complete, recent vaccination series. Source: CDC lines 66–68, 120–126.",
+          "resolution": "Step 8 now explicitly refers people with HIV or severe immune deficiency per CDC."
+        },
+        {
+          "text": "Step 11 | High | In normal sequential reading, the instruction to call an ambulance if not already called comes before the qualifying condition for uncontrolled life-threatening limb bleeding. This directs even minor-bite readers to call an ambulance. Gate the entire step on that bleeding condition. Source: NHS Animal and human bites lines 34–51 and RCUK lines 180–187.",
+          "resolution": "Steps 3 and 11 now start with their specific injury condition so the ambulance instruction does not extend to routine bites."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "bd7db01e4368edd8",
+      "findings": [
+        {
+          "text": "Steps 4 and 6 | medium | \"Do not wait for the timer\" and \"Do not wait for washing to finish\" conflict with washing for at least 15 minutes. A lone layperson may cut washing short to travel for care. Say to start washing at once, call or arrange medical help while washing, and complete the 15 minutes unless emergency care is needed. | Source: WHO Rabies L507; NHS Rabies L39, L62.",
+          "resolution": "Steps 4 and 6 request help during a full WHO wash without postponing emergency care."
+        },
+        {
+          "text": "Step 4 (criteria only in step 6) | medium | The 15-minute wash depends on \"if rabies is possible\", but step 4 does not say when that applies. The exposure list comes two steps later, and neither step says that an infected animal may look healthy; only step 10 hints at this. A user may choose the ordinary wash after a bite from a healthy-looking animal. Put the criteria before the choice. | Source: NHS Rabies L42-44, L65; WHO Rabies L516-517.",
+          "resolution": "Step 1 now gives example rabies exposures before washing per NHS and WHO."
+        },
+        {
+          "text": "Step 1 shortcuts and step 8 | medium | The \"Minor skin wound\" and \"Human bite\" shortcuts bypass step 2, the only place that lists numbness, trouble moving, and serious face or palm wounds as reasons to call an ambulance. Step 8 repeats other emergency signs but omits these, so a hand bite with lost feeling or movement is directed only to \"urgent help\". Add these signs to step 1 or step 8. | Source: NHS Cuts and grazes L57-62.",
+          "resolution": "Step 2 gives emergency exceptions before the routine actions. The shortcuts follow the full emergency screen and are labelled by situation. They do not replace that screen."
+        },
+        {
+          "text": "Step 6 | low | Unclear wording: EN \"those licks abroad\" refers to licks not mentioned earlier in the step, and RU \"такому ослюнению\" is not plain language. State directly: an animal licked a wound, the eyes, nose or mouth while you were abroad. | Source: NHS Rabies L42-43.",
+          "resolution": "Step 6 names the exposed sites before the overseas lick warning per NHS."
+        },
+        {
+          "text": "Step 8 | low | The US booster interval has no reference point in either language (\"due at 5 years or more\", \"если прошло 5 лет или больше\"). It should say 5 or more years since the last tetanus vaccine; otherwise it can be read as time since the original series. | Source: CDC Tetanus L92, L108.",
+          "resolution": "Step 8 measures the CDC booster interval from the last vaccination in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "425d4abe30c8cd1e",
+      "findings": [
+        {
+          "text": "Step 2 — High — Both languages place the instruction to continue pressure until bleeding stops between tourniquet placement and tightening. This can delay tightening despite failed pressure. Tighten immediately after placement, as correctly described in step 11. Source: RCUK L187–189, American Red Cross Bleeding L145.",
+          "resolution": "Step 2 explicitly tightens immediately while pressure continues per RCUK and Red Cross."
+        },
+        {
+          "text": "Step 6 — High — Both languages include saliva exposure to the eyes, nose or mouth but restrict washing to skin wounds. They give no immediate rinsing instruction for exposed mucous membranes. Specify flushing with clean water, without soap in the eyes. Source: WHO Rabies L506–507, L517.",
+          "resolution": "NSW Health mucous membrane care now distinguishes immediate water flushing from WHO washing of skin wounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "425d4abe30c8cd1e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2d30b4de0d750530",
+      "findings": [
+        {
+          "text": "Steps 1, 4–6 (high, EN/RU): Immediate flushing of saliva from the eyes, nose or mouth first appears after skin washing and dressing. With simultaneous skin and mucosal exposure, following the sequence can delay flushing by at least 15 minutes. Source: NSW Health, mucous membrane exposure passage.",
+          "resolution": "The first step now gives NSW immediate water flushing before any other wash or dressing."
+        },
+        {
+          "text": "Steps 4–6 (moderate, EN/RU): Step 6 instructs users to wash skin wounds again after step 5 has covered them, without specifying that this applies only to wounds not already washed. This can prompt unnecessary dressing removal and repeated washing. Sources: NHS Animal and human bites L25–31, WHO Rabies L506–509.",
+          "resolution": "Step 6 applies WHO washing only if still needed. Do not disturb bleeding control or repeat a completed wash."
+        },
+        {
+          "text": "Steps 1 and 8 (high, EN/RU): The human-bite shortcut bypasses step 2. Step 8 directs users with impaired movement or loss of sensation but no listed severe wound features toward generic urgent care instead of immediate emergency assessment. Source: NHS Cuts and grazes L55–62.",
+          "resolution": "Step 8 includes the NHS movement and sensation emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2d30b4de0d750530",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "46dd224d22072555",
+      "findings": [
+        {
+          "text": "Steps 1, 2 and 11 — High — Both languages omit continued firm pressure until bleeding stops or help takes over for severe bleeding outside a limb. Step 11 limits this instruction to limb bleeding. Source: American Red Cross, bleed L141–145, L156–164.",
+          "resolution": "Step 1 keeps pressure until control or handover at all bleeding sites, with the chest exception."
+        },
+        {
+          "text": "Steps 1–11 — High — Neither language instructs rescuers to monitor breathing and responsiveness while awaiting help after life-threatening bleeding. Watching for rebleeding alone misses deterioration. Source: American Red Cross, bleed L134–140.",
+          "resolution": "Step 1 adds Red Cross monitoring while help is coming."
+        },
+        {
+          "text": "Steps 2 and 11 — Moderate — Both languages instruct users to secure the dressing without checking circulation beyond an ordinary pressure bandage before and after securing it. This can leave excessive compression undetected. Source: American Red Cross, bleed L145–149, L168–170.",
+          "resolution": "The ordinary bandage now includes distal checks on steps 2 and 11. They do not apply to tourniquets."
+        },
+        {
+          "text": "Step 8, human-bite shortcut — High — Both languages bypass step 2 and omit emergency assessment for a serious facial or palm cut unless another listed emergency criterion applies. Urgent advice for a human bite alone is insufficient. Source: NHS, cuts-and-grazes L55–62.",
+          "resolution": "The human bite shortcut also lists serious face and palm cuts per NHS."
+        },
+        {
+          "text": "Steps 4–5 and 8 — Moderate — Neither language explicitly directs users to clean scratches that break the skin when rabies is unlikely. The general washing instruction covers only other bites, leaving these scratches without wound-cleaning instructions. Source: NHS, cuts-and-grazes L16–18, L30–38.",
+          "resolution": "Step 4 covers cleaning scratches outside the rabies branch per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "46dd224d22072555",
+      "findings": [
+        {
+          "text": "Step 8 | Severity: low | Issue: 'Also seek urgent advice after a wild or stray bite, with HIV or severe immune deficiency' joins two independent triggers in a way that can be read as one combined condition (a stray bite AND immune deficiency). The Russian has the same ambiguity ('после укуса дикого или бездомного животного, при ВИЧ или тяжёлом иммунодефиците'). Someone with HIV or severe immunodeficiency who is bitten by a known pet, or a healthy person bitten by a stray, could conclude the advice does not apply. State them as separate alternatives, e.g. 'after any wild or stray animal bite. Also after any bite if you have HIV or severe immune deficiency'. | Source: NHS Cuts and grazes L46-L49 (wild or stray animal bite is a trigger by itself); CDC Tetanus L68 and L120-L126 (bites are dirty wounds, and HIV or severe immunodeficiency is a separate indication for TIG).",
+          "resolution": "The wild animal and immunodeficiency indications are now independent."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "10f6a3b3419396f2",
+      "findings": [
+        {
+          "text": "Step 1 (high) — Both languages omit an immediate ambulance call for an unresponsive person who is breathing normally or someone showing signs of shock without obvious heavy bleeding. Red Cross Shock L105–119.",
+          "resolution": "Step 1 now calls for absent response or shock regardless of bleeding per Red Cross."
+        },
+        {
+          "text": "Steps 1–2 and 8 (high) — An open fracture requires an ambulance even when bone is not visible. Step 2 gives only general emergency-care advice, and the human-bite shortcut bypasses it without including this indication. St John Ambulance Fractures L133, L148–154.",
+          "resolution": "Step 1 now calls for a wound near a possible fracture or uncontrolled bleeding before any shortcut per St John and NHS."
+        },
+        {
+          "text": "Steps 1 and 8 (high) — The human-bite shortcut bypasses the emergency-care instruction for bleeding that cannot be stopped. Step 8 specifies severe bleeding only, which can leave persistent lesser bleeding on the urgent-advice pathway. NHS Animal and human bites L46–51.",
+          "resolution": "Step 1 now calls for a wound near a possible fracture or uncontrolled bleeding before any shortcut per St John and NHS."
+        },
+        {
+          "text": "Steps 1, 2 and 11 (moderate) — Both languages instruct users to check circulation under an ordinary limb dressing but omit loosening the ordinary bandage if circulation deteriorates. NHS Cuts and grazes L28–29.",
+          "resolution": "Both steps restrict slight loosening to an ordinary bandage if circulation worsens per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "10f6a3b3419396f2",
+      "findings": [
+        {
+          "text": "Step 8 | Severity: low (Russian grammar only, no medical error) | Issue: the last sentence has a broken case ending: «если у вас ВИЧ или тяжёлом иммунодефиците». It should read «если у вас ВИЧ или тяжёлый иммунодефицит». The meaning can still be recovered and matches the English. | Source: CDC tetanus clinical guidance, TIG prophylaxis indications for dirty or major wounds, L125-L126 (people with HIV, people with a severe immunodeficiency).",
+          "resolution": "Corrected the Russian noun case for the independent immune deficiency indication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "89897d4f19de62ed",
+      "findings": [
+        {
+          "text": "Steps 1–2 and 11, high, EN/RU: After severe bleeding stops, the card describes circulation checks but never instructs the rescuer to secure a pressure dressing. This risks renewed bleeding. RCUK L184–186, Red Cross bleeding L146–153.",
+          "resolution": "Both paths explicitly secure a pressure dressing after control per RCUK. Chest openings stay clear."
+        },
+        {
+          "text": "Step 1, high, EN/RU: The card identifies shock but omits essential care while awaiting help, including maintaining body temperature, protecting the airway if alertness decreases or vomiting occurs, and giving nothing by mouth. Red Cross shock L131–137.",
+          "resolution": "The first step covers temperature, oral intake and the trauma exception for airway protection per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 1–2, high, EN/RU: For a suspected open fracture, the card omits keeping the injured part still and supported and avoiding movement until secured unless there is immediate danger. St John Ambulance fractures L160–166, L183.",
+          "resolution": "Step 1 supports the possible fracture without movement per St John."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "89897d4f19de62ed",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2656946858a8eaad",
+      "findings": [
+        {
+          "text": "Steps 2 and 11 — Moderate — Both languages instruct users to watch for renewed bleeding but omit what to do if it recurs. Remove the securing bandage, leave the original wound dressing in place and resume direct pressure. American Red Cross, Bleeding L150–153.",
+          "resolution": "Steps 2 and 11 now distinguish the securing bandage from the original dressing when pressure resumes per Red Cross."
+        },
+        {
+          "text": "Steps 2 and 11 — Moderate — Both languages specify circulation checks before and after bandaging but omit continued checks every 10 minutes, risking missed circulation impairment as swelling develops. NHS, Cuts and grazes L28–29.",
+          "resolution": "The NHS interval applies to the circulation checks for an ordinary bandage only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2656946858a8eaad",
+      "findings": [
+        {
+          "text": "Steps 2 and 11 (EN and RU) | Severity: moderate | Issue: Both steps cover wounds with a stuck object or fracture, then say 'Once bleeding stops secure a pressure dressing' / 'закрепите давящую повязку' with chest openings as the only exception. The card tells the reader to press around objects and fractures, but never says how to dress them. A layperson could bind a pressure dressing over the object or protruding bone, pushing it in. Fix: for a stuck object or open fracture, place dressings around it and secure them without pressing on the object or bone. | Source: American Red Cross, Bleeding, 'What do I do if the wound is from an embedded object?' L173-L176 (dressings placed and bandaged around the object); NHS Cuts and grazes L25 (do not press down on the object); St John Ambulance, Broken bones and fractures L160 (pressure not over the protruding bone or suspected fracture site).",
+          "resolution": "Both steps now limit the pressure dressing to a simple wound and specify padding beside an object or break per Red Cross and St John."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5632f5a813d8b681",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU), moderate: Shock care omits having the person lie flat on their back when tolerated and safe, allowing another position for breathing or comfort. Source: American Red Cross, Shock, L131–135.",
+          "resolution": "The Red Cross shock position now excludes suspected head or spine injury and allows for comfort and breathing."
+        },
+        {
+          "text": "Steps 2 and 4 (EN/RU), high: Applying a pressure dressing after any bleeding stops, then prohibiting disturbance of that dressing, can prevent prompt washing of an otherwise minor bite with possible rabies exposure. Restrict this dressing-first sequence to wounds requiring continued bleeding control. Sources: WHO, Rabies, L506–509; NHS, Animal and human bites, L25–31; RCUK, L180–187.",
+          "resolution": "Pressure dressings before washing apply only to maintaining control of severe bleeding. Minor bites go to immediate washing per WHO and NHS."
+        },
+        {
+          "text": "Step 8 shortcut (EN/RU), moderate: The human-bite shortcut bypasses step 5. It instructs users to wash minor human bites but omits drying and covering the cleaned wound, with no subsequent dressing instruction for this route. Source: NHS, Animal and human bites, L25–31.",
+          "resolution": "The human bite route now includes drying and covering after washing per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5632f5a813d8b681",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d41f54c151e06f0b",
+      "findings": [
+        {
+          "text": "Steps 2 and 11 — Moderate — Both languages make a pressure dressing optional after severe bleeding stops and restrict it to simple wounds. This can leave a controlled wound unsecured and vulnerable to rebleeding. RCUK L185–186 and American Red Cross Bleeding L146–150 recommend securing the dressing once bleeding is controlled, subject to injury-specific precautions.",
+          "resolution": "After severe bleeding stops the dressing is now mandatory on both paths. Keep pressure off fractures, objects and chest openings per RCUK, St John and Red Cross. This does not delay washing a minor bite."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d41f54c151e06f0b",
+      "findings": [
+        {
+          "text": "Step 1 (Russian) | Severity: moderate | Issue: The Russian weakens two English instructions. (a) 'Press firmly on bleeding points' becomes 'Прижимайте кровоточащие участки', with no word for firmly. The only Russian step that asks for strong pressure is step 3, which is limited to torn-off parts, so a reader with another severely bleeding bite is never told to press hard. (b) For shock, 'lie flat' becomes the optional 'можно лечь ровно' (may lie flat). Use 'Сильно прижимайте' and a direct instruction to lie flat, keeping the existing conditions. | Source: RCUK First Aid Guidelines 2025, Control of life-threatening bleeding, L184-185 ('firm, direct manual pressure'); American Red Cross Bleeding, L144 ('steady, firm pressure'); American Red Cross Shock, L132 ('Have the person lie flat on their back').",
+          "resolution": "The Russian verbs now make pressure firm and shock positioning imperative under the same conditions as the English text."
+        },
+        {
+          "text": "Steps 2 and 11 (both languages) | Severity: moderate | Issue: After severe bleeding stops, the English allows a pressure dressing on a simple wound 'only if needed to keep bleeding under control'. The cited sources make securing a dressing the routine next step once bleeding is controlled, with no such condition. A layperson could stop pressing and leave the wound unsecured, risking rebleeding. The Russian 'только для поддержания остановки крови' also differs, as it states a purpose and not an 'if needed' condition. Remove the restriction for simple wounds and keep the separate rule for objects and fractures. | Source: RCUK First Aid Guidelines 2025, Control of life-threatening bleeding, L186 ('Once bleeding is under control, apply a pressure dressing'); American Red Cross Bleeding, L146-149; NHS Cuts and grazes, L28.",
+          "resolution": "After severe bleeding stops the dressing is now mandatory on both paths. Keep pressure off fractures, objects and chest openings per RCUK, St John and Red Cross. This does not delay washing a minor bite."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e03935cf4defee37",
+      "findings": [
+        {
+          "text": "Step 1 — High — Russian «лягте ровно» tells the rescuer to lie down rather than to position the injured person. This can misdirect shock care. American Red Cross, Shock, L131–135.",
+          "resolution": "Both texts now explicitly direct the helper to position the injured person per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e03935cf4defee37",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8409cba9a578451d",
+      "findings": [
+        {
+          "text": "Steps 4 and 6 — High — Both languages direct washing even deep wounds without excluding suspected open fractures. The bleeding-control exception does not protect a nonbleeding open fracture. Cover and immobilize such injuries pending emergency care. Source: St John Ambulance, Broken bones and fractures, L154–164, L183.",
+          "resolution": "Both washing routes now explicitly separate an open fracture. Keep it covered and supported for emergency care per St John."
+        },
+        {
+          "text": "Step 6 — Moderate — Both languages condition the 15-minute rabies wash on the wound not having been washed yet. A person who already performed a brief wash may skip the required duration. Source: WHO, Rabies, L506–509.",
+          "resolution": "The WHO minimum now applies to total washing time even after a short initial wash."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8409cba9a578451d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6887afbdc04df638",
+      "findings": [
+        {
+          "text": "Step 6 (high, EN/RU): The saliva/bat shortcut bypasses steps 4–5. After washing a skin wound, this route omits drying and covering it with a clean dressing. NHS Animal and human bites L25–31.",
+          "resolution": "Step 6 now gives NHS aftercare for a washed skin wound, including arrivals via the exposure shortcut."
+        },
+        {
+          "text": "Step 9 (moderate, EN/RU): Pain alone is presented as an urgent infection warning, even immediately after a bite. NHS lists heat or swelling, with pain and colour changes as possible accompanying features. NHS Animal and human bites L33–41.",
+          "resolution": "Step 9 now distinguishes accompanying pain and colour changes from independent urgent signs per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6887afbdc04df638",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "22e7ad21dd23054d",
+      "findings": [
+        {
+          "text": "Step 8 — Moderate (EN/RU): The US five-year tetanus booster instruction does not explicitly require a dirty or major wound. It can be misapplied to intact-skin bites or clean minor scratches within the card’s scope. CDC tetanus guidance L62–68, L102–108 distinguishes saliva-contaminated wounds from clean minor wounds, which have a ten-year threshold.",
+          "resolution": "The preceding sentence explicitly identifies the saliva-contaminated bite wound as dirty in both languages. CDC lists these animal and human bite wounds in that category. The shorter US interval follows that condition and completion of the series. It is not a general recommendation for intact skin or a clean scratch."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "22e7ad21dd23054d",
       "findings": []
     }
   ],

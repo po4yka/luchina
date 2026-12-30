@@ -1,5 +1,5 @@
 {
-  "content": "d9c10b84f2dad25f",
+  "content": "cabe9b932928a5ec",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2549,13 +2549,62 @@
           "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0ebcd4e14598802f",
+      "findings": [
+        {
+          "text": "The helper step omitted a clear warning against approaching either person and continuing an unsafe conversation. Some languages referred only to an incoming caller.",
+          "resolution": "The last step now covers both people and stopping unsafe contact. The alert now covers either party on the phone. Its title still warns about nearby listeners."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0ebcd4e14598802f",
+      "findings": [
+        {
+          "text": "The model proposed classifying all labour exploitation as an immediate emergency.",
+          "resolution": "ILO indicators include withheld wages and debt without an immediate attack. The general guide remains under soon. Step 1 addresses immediate danger. The search marks phrases about violence and inability to leave as dangerous and prioritizes emergency help in urgent answers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "04ef338c1ef451a0",
+      "findings": [
+        {
+          "text": "After departure, the advice did not address continued contact with the trafficker or the risk of signing in again on a monitored device.",
+          "resolution": "The Canadian safety plan and NNEDV guidance now support explicit advice to limit contact when safe and avoid a new sign-in on a monitored device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "cabe9b932928a5ec",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "cabe9b932928a5ec",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "d9c10b84f2dad25f"
-  }
+  "decision": null
 }

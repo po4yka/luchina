@@ -123,9 +123,12 @@ final class AnswerFinder {
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(relevant.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = relevant.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
-            // A word in a surveillance warning is not a reason to show that warning for an unrelated question.
-            let candidates = Guide.catalog(app, library: library).filter { $0.digitalSection == nil || $0.id == best }
-            return (result, Self.steps(candidates, app), certain, best)
+            // A shared word can match a different danger. Keep the emergency routes independent.
+            let guides = Guide.catalog(app, library: library).filter { guide in
+                (guide.digitalSection == nil || guide.id == best)
+                    && (isUrgent || !CoercionTopics.ids.contains(guide.id) || certain.contains(guide.id))
+            }
+            return (result, Self.steps(guides, app), certain, best)
         }.value
         guard number == self.number else { return }
         var next = found.0

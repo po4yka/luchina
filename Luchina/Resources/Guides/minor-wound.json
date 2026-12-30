@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "minor-wound",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cuts-and-grazes": {
       "title": "Cuts and grazes",
@@ -14,11 +14,18 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "length": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "cuts-and-grazes",
+      "quote": "a cut is larger than around 5cm"
+    }
+  },
   "title": {
     "en": "Cuts and grazes",
     "ru": "Порезы и ссадины"
@@ -34,8 +41,8 @@
   "steps": [
     {
       "text": {
-        "en": "If nothing is stuck in the cut, press a clean cloth on it to stop the bleeding. If an object is stuck, press beside it instead. Do not remove stuck objects. Get emergency help for spurting or uncontrolled bleeding, a deep or large wound, serious face or palm cuts, numbness or difficulty moving.",
-        "ru": "Если в порезе ничего не застряло, прижмите его чистой тканью, чтобы остановить кровь. Если застрял предмет, давите по бокам от него. Не удаляйте застрявшие предметы. Срочно вызовите помощь, если кровь бьёт струёй или не останавливается, рана глубокая или большая, сильно порезаны лицо или ладонь, есть онемение или трудно двигаться."
+        "en": "Wash and dry hands and use disposable gloves if available without delaying urgent care. If nothing is stuck in the cut, press a clean folded cloth on it to stop the bleeding. If blood soaks through, add another cloth on top. If an object is stuck, do not remove it or press on it. Press firmly on both sides of it instead. Get emergency help for a stuck object, spurting or uncontrolled bleeding, a deep or very large wound, a bad cut on the face or palm, numbness or difficulty moving. Do not drive yourself to emergency care. This includes numbness or trouble moving the injured area.",
+        "ru": "Вымойте и высушите руки, по возможности наденьте одноразовые перчатки, не задерживая экстренную помощь. Если в порезе ничего не застряло, прижмите его чистой сложенной тканью, чтобы остановить кровь. Если ткань пропиталась кровью, положите сверху ещё одну. Если застрял предмет, не вынимайте его и не давите на него. Сильно прижимайте рану с обеих сторон от него. Срочно вызовите помощь, если в ране застрял предмет, кровь бьёт струёй или не останавливается, рана глубокая или очень большая, сильно порезаны лицо или ладонь, есть онемение или трудно двигаться. Не садитесь за руль по пути за экстренной помощью. Это включает онемение или трудность движения в области травмы."
       },
       "support": [
         {
@@ -45,13 +52,17 @@
         {
           "source": "cuts-and-grazes",
           "passage": "Immediate action"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do for heavy bleeding"
         }
       ]
     },
     {
       "text": {
-        "en": "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object. Do not pull it out.",
-        "ru": "Срочно вызывайте помощь, если кровь не останавливается, порез глубокий или очень большой, пропала чувствительность или подвижность, в ране застрял предмет. Не вынимайте его."
+        "en": "Seek urgent medical advice for a cut longer than about {length} cm, contamination with soil or body fluids or a bite from a person, wild or stray animal. For a very large or deep cut get emergency help now. Do not drive yourself to emergency care.",
+        "ru": "Срочно обратитесь к врачу, если порез длиннее примерно {length} см, в рану попали земля или биологические жидкости либо вас укусил человек, дикое или бездомное животное. При очень большом или глубоком порезе нужна экстренная помощь. Не садитесь за руль по пути за экстренной помощью."
       },
       "support": [
         {
@@ -78,8 +89,8 @@
     },
     {
       "text": {
-        "en": "Wash the surrounding skin with soap and water, wiping away from the wound. Apply a sterile dressing or plaster. Keep it dry and replace it if wet or dirty.",
-        "ru": "Вымойте кожу вокруг раны водой с мылом движениями от раны. Наложите стерильную повязку или пластырь. Держите повязку сухой, меняйте при намокании или загрязнении."
+        "en": "Protect the cleaned wound with sterile gauze. Wash surrounding skin with soap and water. Wipe away from the wound with a fresh clean swab each time. Replace gauze with a sterile dressing or plaster. Keep it dry and change it if wet or dirty.",
+        "ru": "Прикройте очищенную рану стерильной салфеткой. Вымойте кожу вокруг водой с мылом. Протирайте от раны, каждый раз новой чистой салфеткой. Смените салфетку на стерильную повязку или пластырь. Сохраняйте повязку сухой и меняйте, если намокла или загрязнилась."
       },
       "support": [
         {
@@ -90,8 +101,8 @@
     },
     {
       "text": {
-        "en": "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.",
-        "ru": "Срочно обратитесь к врачу, если боль усиливается, появилась краснота, отёк, гной, жар или ухудшилось самочувствие."
+        "en": "Get urgent advice for a cut larger than about {length} cm, soil, pus or body fluids in the wound, dirt after washing, a red swollen cut with increasing pain, fever or feeling ill. Also seek urgent advice after a human, wild or stray animal bite.",
+        "ru": "Срочно обратитесь к врачу при порезе длиннее примерно {length} см, попадании земли или биологических жидкостей, гное, грязи после промывания, отёке и покраснении с усилением боли, повышенной температуре или недомогании. Также срочно обратитесь за помощью после укуса человека, дикого или бездомного животного."
       },
       "support": [
         {

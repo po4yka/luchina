@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "broken-bone",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "figure.walk",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "arm": {
       "title": "Broken arm or wrist",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
       "region": "GB",
       "published": "2026-10-02",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "fracture": {
@@ -23,7 +23,7 @@
       "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
       "region": "AU",
       "published": "2024-10-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "hip": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/broken-hip/",
       "region": "GB",
       "published": "2026-07-29",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "leg": {
@@ -41,7 +41,7 @@
       "url": "https://www.nhs.uk/conditions/broken-leg/",
       "region": "GB",
       "published": "2025-06-11",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "sjabone": {
@@ -50,7 +50,16 @@
       "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -95,8 +104,8 @@
   "steps": [
     {
       "text": {
-        "en": "Keep still. Call an ambulance for any wound over a suspected break, possible long bone, hip, pelvis, head or spinal injury, major accident, severe bleeding or loss of consciousness. Press around the wound, never over the break. Do not push bone back.",
-        "ru": "Не двигайтесь. Вызовите скорую при любой ране над возможным переломом, травме длинной кости, бедра, таза, головы или позвоночника, тяжёлой аварии, сильном кровотечении или потере сознания. Давите вокруг раны, не на перелом. Кость не вправляйте."
+        "en": "Check safety, response and breathing. If unresponsive and not breathing normally call an ambulance and start CPR. Follow the dispatcher. Keep the injured person still unless safety, airway or CPR requires movement. Call an ambulance for breathing difficulty, cold sweaty or blotchy skin, any loss of consciousness or possible head, neck or back injury, heavy bleeding, a major accident, a wound on or near a break or possible fracture of an arm, leg, hip, pelvis, head or spine. Cover a wound on or near the break with sterile dressing or clean cloth. Press around the wound, never on the break. For life-threatening limb bleeding despite pressure use the tourniquet guide now. Do not push bone back. Do not stand on or raise an injured leg. Remove rings, watches and bracelets early without moving the injury.",
+        "ru": "Проверьте безопасность, реакцию и дыхание. Если нет реакции и нормального дыхания, вызовите скорую и начните СЛР. Слушайте диспетчера. Не перемещайте пострадавшего, кроме случаев опасности, необходимости открыть дыхательные пути или провести СЛР. Вызовите скорую при затруднённом дыхании, холодной потной или пятнистой коже, любой потере сознания или возможной травме головы, шеи или спины, сильном кровотечении, серьёзной аварии, ране над переломом или рядом или возможном переломе руки, ноги, шейки бедра, таза, черепа или позвоночника. Прикройте рану на месте перелома или рядом стерильной салфеткой или чистой тканью. Давите вокруг раны, минуя перелом. Если давление не остановило опасное для жизни кровотечение из конечности, сразу следуйте карточке о жгуте. Не вправляйте кость. Не поднимайте повреждённую ногу и не наступайте на неё. Снимите кольца, часы и браслеты до отёка, не двигая повреждённую часть тела."
       },
       "support": [
         {
@@ -114,6 +123,22 @@
         {
           "source": "sjabone",
           "passage": "Long bones and pelvis"
+        },
+        {
+          "source": "leg",
+          "passage": "Emergency advice and care while waiting"
+        },
+        {
+          "source": "arm",
+          "passage": "What to do before you get help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
         }
       ],
       "shortcuts": [
@@ -121,7 +146,7 @@
           "step": 4,
           "label": {
             "en": "Hip pain",
-            "ru": "Болит бедро"
+            "ru": "Боль в тазобедренном суставе"
           }
         },
         {
@@ -131,12 +156,15 @@
             "ru": "Открытый перелом"
           }
         }
+      ],
+      "links": [
+        "tourniquet"
       ]
     },
     {
       "text": {
-        "en": "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut. Leave the person still until the injury is supported unless in immediate danger. Do not move a suspected spinal injury.",
-        "ru": "При сильной боли, деформации, изменении цвета, онемении, покалывании или серьёзном порезе вызовите скорую. Не перемещайте человека до фиксации травмы, если нет непосредственной опасности. При подозрении на травму позвоночника не двигайте человека."
+        "en": "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut. Unless in immediate danger or needing airway care or CPR, do not move until the injury is secured. With possible spinal injury do not move them except for immediate danger, airway or CPR.",
+        "ru": "Вызовите скорую при сильной боли, деформации, изменении цвета, онемении, покалывании или серьёзной ране. Не перемещайте до фиксации травмы, кроме случаев опасности, необходимости открыть дыхательные пути или провести СЛР. При возможной травме позвоночника перемещайте только при непосредственной опасности, для обеспечения проходимости дыхательных путей или СЛР."
       },
       "support": [
         {
@@ -162,13 +190,17 @@
         {
           "source": "sjabone",
           "passage": "Securing the injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "Call for an ambulance if a bone comes through the skin, or after a fall or injury the hip hurts severely or the person cannot walk or put weight on the leg. Also call if the skin is cold and sweaty; the skin, lips or tongue are pale, blue, grey or blotchy; the pulse is fast or weak; or breathing is difficult, or fast and shallow.",
-        "ru": "Вызывайте скорую, если кость вышла через кожу или после падения или травмы сильно болит тазобедренный сустав либо человек не может ходить или опираться на ногу. Вызывайте также, если кожа холодная и потная; кожа, губы или язык бледные, синие, серые или в пятнах; пульс частый или слабый; дыхание затруднённое либо частое и поверхностное."
+        "en": "Call for an ambulance if a bone comes through the skin, or after a fall or injury the hip hurts severely or the person cannot walk or put weight on the leg. Also call if the skin is cold and sweaty, the skin, lips or tongue are pale, blue, grey or blotchy, the pulse is fast or weak or breathing is difficult, or fast and shallow. Do not raise the legs if a leg may be broken or the hip or pelvis injured. Keep checking response and breathing until help takes over. Keep them warm. Do not move a possible fracture for positioning.",
+        "ru": "Вызывайте скорую, если кость вышла через кожу или после падения или травмы сильно болит тазобедренный сустав либо человек не может ходить или опираться на ногу. Вызывайте также, если кожа холодная и потная, кожа, губы или язык бледные, синие, серые или в пятнах, пульс частый или слабый или дыхание затруднённое либо частое и поверхностное. Не поднимайте ноги, если возможен перелом ноги или травма тазобедренного сустава или таза. До передачи помощи медикам следите за реакцией и дыханием. Укройте пострадавшего. Не перемещайте ради смены позы при возможном переломе."
       },
       "support": [
         {
@@ -182,13 +214,25 @@
         {
           "source": "leg",
           "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Shock with a leg, hip or pelvic fracture"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Care for shock"
         }
       ]
     },
     {
       "text": {
-        "en": "If the hip may be broken, call an ambulance and do not go by car. Hip pain after a fall needs urgent medical help, even if it is not severe. Pain in the groin or upper leg can also mean a broken hip. With other breaks, the injured person must not drive.",
-        "ru": "Если возможен перелом бедра у тазобедренного сустава, вызывайте скорую, не везите человека на обычной машине. Боль в этом суставе после падения требует срочной помощи, даже несильная. Боль в паху или вверху ноги тоже может означать такой перелом. При других переломах пострадавшему нельзя садиться за руль."
+        "en": "For severe hip pain or inability to walk or bear weight after injury call an ambulance now. Call an ambulance for tingling or loss of feeling after a hip injury. If the hip may be broken, call an ambulance, do not go by car and do not raise the legs. Hip pain after a fall needs urgent medical help, even if it is not severe. Pain in the groin or upper leg can also mean a broken hip. With other breaks, the injured person must not drive.",
+        "ru": "При сильной боли в тазобедренном суставе или невозможности ходить или опираться после травмы сразу вызовите скорую. При покалывании или потере чувствительности после травмы бедра вызовите скорую. Если возможен перелом бедра у тазобедренного сустава, вызывайте скорую, не везите человека на обычной машине и не поднимайте ему ноги. Боль в этом суставе после падения требует срочной помощи, даже несильная. Боль в паху или вверху ноги тоже может означать такой перелом. При других переломах пострадавшему нельзя садиться за руль."
       },
       "support": [
         {
@@ -210,6 +254,10 @@
         {
           "source": "hip",
           "passage": "Symptoms of a broken hip"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Leg position after a possible hip fracture"
         }
       ]
     },
@@ -239,8 +287,8 @@
     },
     {
       "text": {
-        "en": "Cover with sterile dressing or clean cloth. Press around the wound, never on the break. Support above and below the injury. Check colour, warmth and feeling every {check} minutes. Report any change to emergency services.",
-        "ru": "Прикройте рану стерильной салфеткой или чистой тканью. Давите вокруг раны, не на перелом. Поддерживайте конечность выше и ниже травмы. Каждые {check} минут проверяйте цвет, тепло и чувствительность. При изменениях сообщите в экстренную службу."
+        "en": "Keep the injured person still unless safety, airway or CPR requires movement. Do not push bone back. No food or drink. If there is a wound on or near the break, call an ambulance now. Cover it with a sterile dressing or clean cloth. Press around the wound, never on the break. For life-threatening limb bleeding despite pressure use the tourniquet guide now. Support the joints above and below the injury. Secure the dressing with a bandage. Check circulation immediately and every {check} minutes, check the hand or foot for colour, warmth and feeling, and check that any bandage is not too tight. Report any change to emergency services. Keep checking response and breathing until help takes over.",
+        "ru": "Не перемещайте пострадавшего, кроме случаев опасности, необходимости открыть дыхательные пути или провести СЛР. Не вправляйте кость. Не давайте пострадавшему есть и пить. Если над переломом или рядом есть рана, сразу вызовите скорую. Прикройте её стерильной салфеткой или чистой тканью. Давите вокруг раны, не на перелом. Если давление не остановило опасное для жизни кровотечение из конечности, сразу следуйте карточке о жгуте. Поддерживайте суставы выше и ниже травмы. Закрепите салфетку бинтом. Сразу и каждые {check} минут проверяйте цвет, тепло и чувствительность кисти или стопы, а также не слишком ли тугая повязка. При изменениях сообщите в экстренную службу. До передачи помощи медикам следите за реакцией и дыханием."
       },
       "support": [
         {
@@ -262,7 +310,22 @@
         {
           "source": "sjabone",
           "passage": "Support and check sensation"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Care while waiting"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "tourniquet"
       ]
     },
     {
@@ -279,8 +342,8 @@
     },
     {
       "text": {
-        "en": "On an injured arm or wrist, gently hold something cold wrapped in a cloth for up to {cold} minutes at a time, every {gap-min} to {gap-max} hours.",
-        "ru": "К повреждённой руке или запястью осторожно прикладывайте что-нибудь холодное, завёрнутое в ткань, не дольше {cold} минут за раз, каждые {gap-min}–{gap-max} часа."
+        "en": "On an injured arm or wrist, gently hold something cold wrapped in a cloth for up to {cold} minutes at a time, every {gap-min} to {gap-max} hours. The timer is silent. Stop by {cold} minutes.",
+        "ru": "К повреждённой руке или запястью осторожно прикладывайте что-нибудь холодное, завёрнутое в ткань, не дольше {cold} минут за раз, каждые {gap-min}–{gap-max} часа. Таймер без звука. Прекратите охлаждение не позднее чем через {cold} минут."
       },
       "support": [
         {
@@ -288,7 +351,11 @@
           "passage": "Things to do while you're waiting to see a doctor"
         }
       ],
-      "timer": "cold"
+      "timer": "cold",
+      "timerEnd": {
+        "en": "Stop cooling now.",
+        "ru": "Прекратите охлаждение."
+      }
     },
     {
       "text": {

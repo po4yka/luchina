@@ -1,5 +1,5 @@
 {
-  "content": "ed328da6abc14e12",
+  "content": "a6913c4a9c9d5d67",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1880,13 +1880,85 @@
           "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fd7633fb529307c9",
+      "findings": [
+        {
+          "text": "Blanket police reporting from abroad could expose a victim. Helpers lacked safe information to share.",
+          "resolution": "Reserve emergency services for immediate danger. Request confidential specialist support and share trip and contact details only when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fc6957d2321b62ae",
+      "findings": [
+        {
+          "text": "The direct helper entry did not cover community involvement and early protection of a child or a person unable to consent.",
+          "resolution": "The helper step now requests prompt confidential specialist assistance in those cases and warns against alerting family and community members, as in the UK multi-agency guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "127cf46c93ffef4d",
+      "findings": [
+        {
+          "text": "A person may consent to a trip without knowing the purpose of the trip.",
+          "resolution": "Step 7 now covers concealed plans for forced marriage. Steps 8 to 11 cover unavoidable travel, the airport and consular help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f42c0ed88eef9400",
+      "findings": [
+        {
+          "text": "Visa sponsorship advice did not address withdrawal. Helper advice could lead to disclosure without consent.",
+          "resolution": "Step 12 asks about withdrawal without promising it. Step 13 asks for consent before sharing details except when urgent protection requires action. The guidance applies across jurisdictions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a6913c4a9c9d5d67",
+      "findings": [
+        {
+          "text": "The model asked for a distinction between requesting consent and respecting refusal.",
+          "resolution": "The instruction to ask for consent before disclosing details is a requirement for permission. Urgent protection is the exception. The UK guidance also allows protective action where consent cannot be obtained. The helper must seek confidential advice and must not inform family or community members."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a6913c4a9c9d5d67",
+      "findings": [
+        {
+          "text": "The model recommended the consulate of the intended destination for dual citizens.",
+          "resolution": "The Canadian and UK guidance limits consular help for dual nationals. Both texts refer to a consulate of citizenship and warn that assistance may be limited in the other country of citizenship. Neither promises protection or requires going to local authorities instead of a consulate. An intended destination alone does not establish eligibility for consular help."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "ed328da6abc14e12"
-  }
+  "decision": null
 }

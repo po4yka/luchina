@@ -3592,25 +3592,38 @@
  },
  "forced-marriage": {
   "de": {
-   "terms": "Zwangsheirat Zwangsehe gegen meinen Willen verheiraten Hochzeit Ausland Reisepass Botschaft"
+   "terms": "Zwangsheirat Zwangsehe gegen meinen Willen verheiraten Hochzeit Ausland Reisepass Botschaft",
+   "names": "Zwangsheirat"
   },
   "es": {
-   "terms": "matrimonio forzado boda contra mi voluntad obligada a casarse extranjero pasaporte embajada"
+   "terms": "matrimonio forzado boda contra mi voluntad obligada a casarse extranjero pasaporte embajada",
+   "names": "matrimonio forzado"
   },
   "fr": {
-   "terms": "mariage forcé contre ma volonté obligée de se marier étranger passeport ambassade"
+   "terms": "mariage forcé contre ma volonté obligée de se marier étranger passeport ambassade",
+   "names": "mariage forcé"
   },
   "it": {
-   "terms": "matrimonio forzato nozze contro la mia volontà costretta a sposarsi estero passaporto ambasciata"
+   "terms": "matrimonio forzato nozze contro la mia volontà costretta a sposarsi estero passaporto ambasciata",
+   "names": "matrimonio forzato"
   },
   "ka": {
-   "terms": "იძულებითი ქორწინება ქორწილი ნების საწინააღმდეგოდ საზღვარგარეთ პასპორტი საელჩო"
+   "terms": "იძულებითი ქორწინება ქორწილი ნების საწინააღმდეგოდ საზღვარგარეთ პასპორტი საელჩო",
+   "names": "იძულებითი ქორწინება"
   },
   "pl": {
-   "terms": "przymusowe małżeństwo ślub wbrew woli zmuszają do ślubu zagranica paszport ambasada"
+   "terms": "przymusowe małżeństwo ślub wbrew woli zmuszają do ślubu zagranica paszport ambasada",
+   "names": "przymusowe małżeństwo"
   },
   "uk": {
-   "terms": "примусовий шлюб весілля проти волі змушують вийти заміж одружитися за кордон паспорт посольство"
+   "terms": "примусовий шлюб весілля проти волі змушують вийти заміж одружитися за кордон паспорт посольство",
+   "names": "примусовий шлюб"
+  },
+  "en": {
+   "names": "forced marriage"
+  },
+  "ru": {
+   "names": "принудительный брак"
   }
  },
  "fridge-without-power": {
@@ -4210,7 +4223,7 @@
  "help-someone-abused": {
   "de": {
    "names": "Opfer von Gewalt unterstützen",
-   "terms": "misshandelt geschlagen Gewalt helfen"
+   "terms": "wird misshandelt geschlagen Gewalt helfen"
   },
   "en": {
    "names": "support abused victim friend",
@@ -4701,42 +4714,46 @@
  },
  "kidnap-prevention": {
   "de": {
-   "terms": "Entführung vorbeugen Kind abholen Schule Codewort Fremder Reise"
+   "terms": "Entführung vorbeugen Kind abholen Schule Codewort Fremder"
   },
   "es": {
-   "terms": "prevenir secuestro recoger al niño escuela palabra clave desconocido viaje"
+   "terms": "prevenir secuestro recoger al niño escuela palabra clave desconocido"
   },
   "fr": {
-   "terms": "prévenir un enlèvement récupérer l'enfant école mot de code inconnu voyage"
+   "terms": "prévenir un enlèvement récupérer l'enfant école mot de code inconnu"
   },
   "it": {
-   "terms": "prevenire rapimento prendere il bambino scuola parola in codice sconosciuto viaggio"
+   "terms": "prevenire rapimento prendere il bambino scuola parola in codice sconosciuto"
   },
   "ka": {
-   "terms": "გატაცების პრევენცია ბავშვის წაყვანა სკოლა კოდური სიტყვა უცნობი მოგზაურობა"
+   "terms": "გატაცების პრევენცია ბავშვის წაყვანა სკოლა კოდური სიტყვა უცნობი"
   },
   "pl": {
-   "terms": "zapobieganie porwaniu odbiór dziecka szkoła hasło nieznajomy podróż"
+   "terms": "zapobieganie porwaniu odbiór dziecka szkoła hasło nieznajomy"
   },
   "uk": {
-   "terms": "запобігти викраденню забрати дитину школа кодове слово незнайомець поїздка"
+   "terms": "запобігти викраденню забрати дитину школа кодове слово незнайомець"
   }
  },
  "kidnapped": {
   "de": {
    "names": "entführt Geisel Geiselnahme",
-   "terms": "entführt Entführung Geisel Geiselnahme gefangen gehalten"
+   "terms": "entführt Entführung Geisel Geiselnahme gefangen gehalten",
+   "phrase": "ich wurde entführt"
   },
   "en": {
-   "names": "kidnapped abducted hostage"
+   "names": "kidnapped abducted hostage",
+   "phrase": "i was kidnapped"
   },
   "es": {
    "names": "secuestrado secuestro rehén",
-   "terms": "secuestrado secuestro rehén cautiverio retenido"
+   "terms": "secuestrado secuestro rehén cautiverio retenido",
+   "phrase": "me han secuestrado"
   },
   "fr": {
    "names": "enlevé kidnappé otage",
-   "terms": "enlèvement kidnapping prise d’otage otage captivité"
+   "terms": "enlèvement kidnapping prise d’otage otage captivité",
+   "phrase": "prise d’otage"
   },
   "it": {
    "exact": [
@@ -4744,22 +4761,27 @@
     "mi hanno rapita"
    ],
    "names": "rapito sequestrato ostaggio",
-   "terms": "rapimento sequestro ostaggio prigionia"
+   "terms": "rapimento sequestro ostaggio prigionia",
+   "phrase": "mi hanno rapito"
   },
   "ka": {
    "names": "გატაცება მძევალი",
-   "terms": "გამიტაცეს გატაცება მძევალი ტყვეობა"
+   "terms": "გამიტაცეს გატაცება მძევალი ტყვეობა",
+   "phrase": "გამიტაცეს"
   },
   "pl": {
    "names": "porwany uprowadzony zakładnik",
-   "terms": "porwanie uprowadzenie zakładnik niewola"
+   "terms": "porwanie uprowadzenie zakładnik niewola",
+   "phrase": "zakładnik"
   },
   "ru": {
-   "names": "похитили похищение заложник"
+   "names": "похитили похищение заложник",
+   "phrase": "меня похитили"
   },
   "uk": {
    "names": "викрали викрадення заручник",
-   "terms": "викрадення заручник полон утримують"
+   "terms": "викрадення заручник полон утримують",
+   "phrase": "мене викрали"
   }
  },
  "landslide": {
@@ -10237,6 +10259,544 @@
   "uk": {
    "names": "хочепокінчити",
    "terms": "хоче покінчити прощальне"
+  }
+ },
+ "abduction-attempt": {
+  "de": {
+   "names": "Entführungsversuch",
+   "phrase": "Entführungsversuch"
+  },
+  "en": {
+   "names": "grab drag snatch",
+   "phrase": "abduction attempt"
+  },
+  "es": {
+   "names": "rapto",
+   "phrase": "intento de secuestro"
+  },
+  "fr": {
+   "names": "enlèvement",
+   "phrase": "tentative d’enlèvement"
+  },
+  "it": {
+   "names": "rapimento",
+   "phrase": "tentato rapimento"
+  },
+  "ka": {
+   "names": "გატაცება",
+   "phrase": "გატაცების მცდელობა"
+  },
+  "pl": {
+   "names": "porwanie",
+   "phrase": "próba porwania"
+  },
+  "ru": {
+   "names": "тащат заталкивают схватили",
+   "phrase": "пытаются похитить"
+  },
+  "uk": {
+   "names": "викрасти",
+   "phrase": "спроба викрадення"
+  }
+ },
+ "after-captivity": {
+  "de": {
+   "names": "Freilassung",
+   "phrase": "nach der Geiselhaft"
+  },
+  "en": {
+   "names": "released escaped",
+   "phrase": "after captivity"
+  },
+  "es": {
+   "names": "cautiverio",
+   "phrase": "tras el cautiverio"
+  },
+  "fr": {
+   "names": "captivité",
+   "phrase": "après la captivité"
+  },
+  "it": {
+   "names": "prigionia",
+   "phrase": "dopo la prigionia"
+  },
+  "ka": {
+   "names": "ტყვეობა",
+   "phrase": "ტყვეობიდან გათავისუფლების შემდეგ"
+  },
+  "pl": {
+   "names": "niewola",
+   "phrase": "po uwolnieniu z niewoli"
+  },
+  "ru": {
+   "names": "освободили отпустили",
+   "phrase": "после плена"
+  },
+  "uk": {
+   "names": "звільнення визволення",
+   "phrase": "після полону",
+   "exact": [
+    "полон"
+   ]
+  }
+ },
+ "child-abducted": {
+  "de": {
+   "names": "Kindesentführung",
+   "phrase": "Kind entführt"
+  },
+  "en": {
+   "names": "abducted",
+   "phrase": "child abducted"
+  },
+  "es": {
+   "names": "secuestrado",
+   "phrase": "niño secuestrado"
+  },
+  "fr": {
+   "names": "enlevé",
+   "phrase": "enfant enlevé"
+  },
+  "it": {
+   "names": "rapito",
+   "phrase": "bambino rapito"
+  },
+  "ka": {
+   "names": "გაიტაცეს",
+   "phrase": "ბავშვი გაიტაცეს"
+  },
+  "pl": {
+   "names": "uprowadzenie",
+   "phrase": "porwano dziecko"
+  },
+  "ru": {
+   "names": "похитили",
+   "phrase": "похитили ребёнка"
+  },
+  "uk": {
+   "names": "викрали",
+   "phrase": "викрали дитину"
+  }
+ },
+ "family-abduction": {
+  "de": {
+   "names": "Kindesentziehung",
+   "phrase": "Kindesentziehung"
+  },
+  "en": {
+   "names": "custody",
+   "phrase": "parental abduction"
+  },
+  "es": {
+   "names": "parental",
+   "phrase": "sustracción parental"
+  },
+  "fr": {
+   "names": "parental",
+   "phrase": "enlèvement parental"
+  },
+  "it": {
+   "names": "genitore",
+   "phrase": "sottrazione di minore"
+  },
+  "ka": {
+   "names": "მეურვეობა",
+   "phrase": "მშობელმა ბავშვი წაიყვანა"
+  },
+  "pl": {
+   "names": "rodzicielskie",
+   "phrase": "porwanie rodzicielskie"
+  },
+  "ru": {
+   "names": "опека",
+   "phrase": "похищение родителем"
+  },
+  "uk": {
+   "names": "опіка",
+   "phrase": "викрадення одним із батьків"
+  }
+ },
+ "forced-crime": {
+  "de": {
+   "names": "Zwangskriminalität",
+   "phrase": "erzwungene Kriminalität"
+  },
+  "en": {
+   "names": "compound exploitation",
+   "phrase": "criminal exploitation"
+  },
+  "es": {
+   "names": "delinquir",
+   "phrase": "explotación delictiva"
+  },
+  "fr": {
+   "names": "criminalité",
+   "phrase": "criminalité forcée"
+  },
+  "it": {
+   "names": "delinquere",
+   "phrase": "sfruttamento criminale"
+  },
+  "ka": {
+   "names": "დანაშაული",
+   "phrase": "დანაშაულის იძულება"
+  },
+  "pl": {
+   "names": "przestępstwa",
+   "phrase": "zmuszanie do przestępstw"
+  },
+  "ru": {
+   "names": "мошенничать закладки",
+   "phrase": "криминальная эксплуатация"
+  },
+  "uk": {
+   "names": "злочин",
+   "phrase": "примус до злочину"
+  }
+ },
+ "forced-travel": {
+  "de": {
+   "names": "Zwangsreise",
+   "phrase": "Zwangsreise"
+  },
+  "en": {
+   "names": "forcedtravel takenabroad",
+   "phrase": "forced travel"
+  },
+  "es": {
+   "names": "viajeforzado",
+   "phrase": "viaje forzado"
+  },
+  "fr": {
+   "names": "voyageforcé",
+   "phrase": "voyage forcé"
+  },
+  "it": {
+   "names": "miportanovia",
+   "phrase": "viaggio forzato"
+  },
+  "ka": {
+   "names": "ძალითმიჰყავთ",
+   "phrase": "იძულებითი მგზავრობა"
+  },
+  "pl": {
+   "names": "wywożąmnie",
+   "phrase": "przymusowy wyjazd"
+  },
+  "ru": {
+   "names": "увозятзаграницу",
+   "phrase": "увозят против воли",
+   "exact": [
+    "аэропорт увозят"
+   ]
+  },
+  "uk": {
+   "names": "вивозятьзакордон",
+   "phrase": "примусова поїздка"
+  }
+ },
+ "hostage-rescue": {
+  "de": {
+   "names": "Geiselbefreiung",
+   "phrase": "Geiselbefreiung"
+  },
+  "en": {
+   "names": "storming raid",
+   "phrase": "hostage rescue"
+  },
+  "es": {
+   "names": "liberación",
+   "phrase": "liberación de rehenes"
+  },
+  "fr": {
+   "names": "libération",
+   "phrase": "libération des otages"
+  },
+  "it": {
+   "names": "liberazione",
+   "phrase": "liberazione degli ostaggi"
+  },
+  "ka": {
+   "names": "გათავისუფლება",
+   "phrase": "მძევლების გათავისუფლება"
+  },
+  "pl": {
+   "names": "odbicie",
+   "phrase": "odbicie zakładników"
+  },
+  "ru": {
+   "names": "штурм спецназ",
+   "phrase": "штурм освобождение заложников"
+  },
+  "uk": {
+   "names": "штурм",
+   "phrase": "звільнення заручників"
+  }
+ },
+ "hostage-witness": {
+  "de": {
+   "names": "Geiselnahme",
+   "phrase": "Entführung beobachtet"
+  },
+  "en": {
+   "names": "witness abducting",
+   "phrase": "witness to abduction"
+  },
+  "es": {
+   "names": "testigo",
+   "phrase": "testigo de secuestro"
+  },
+  "fr": {
+   "names": "témoin",
+   "phrase": "témoin d’enlèvement"
+  },
+  "it": {
+   "names": "testimone",
+   "phrase": "testimone di rapimento"
+  },
+  "ka": {
+   "names": "მოწმე",
+   "phrase": "გატაცების მოწმე"
+  },
+  "pl": {
+   "names": "świadek",
+   "phrase": "świadek porwania"
+  },
+  "ru": {
+   "names": "очевидец свидетель вижу",
+   "phrase": "свидетель похищения"
+  },
+  "uk": {
+   "names": "свідок",
+   "phrase": "свідок викрадення"
+  }
+ },
+ "kidnap-travel": {
+  "de": {
+   "names": "Entführungsrisiko",
+   "phrase": "Entführungsrisiko im Ausland"
+  },
+  "en": {
+   "names": "kidnapping abroad",
+   "phrase": "kidnapping risk abroad"
+  },
+  "es": {
+   "names": "secuestro",
+   "phrase": "riesgo de secuestro en viaje"
+  },
+  "fr": {
+   "names": "enlèvement",
+   "phrase": "risque d’enlèvement à l’étranger"
+  },
+  "it": {
+   "names": "rapimento",
+   "phrase": "rischio rapimento in viaggio"
+  },
+  "ka": {
+   "names": "გატაცება",
+   "phrase": "გატაცების რისკი საზღვარგარეთ"
+  },
+  "pl": {
+   "names": "porwanie",
+   "phrase": "ryzyko porwania za granicą"
+  },
+  "ru": {
+   "names": "похищение поездка",
+   "phrase": "риск похищения в поездке"
+  },
+  "uk": {
+   "names": "викрадення",
+   "phrase": "ризик викрадення за кордоном"
+  }
+ },
+ "relative-abducted": {
+  "de": {
+   "names": "entführt",
+   "phrase": "Angehöriger entführt"
+  },
+  "en": {
+   "names": "relative kidnapped",
+   "phrase": "relative kidnapped"
+  },
+  "es": {
+   "names": "secuestrado",
+   "phrase": "familiar secuestrado"
+  },
+  "fr": {
+   "names": "enlevé",
+   "phrase": "proche enlevé"
+  },
+  "it": {
+   "names": "rapito",
+   "phrase": "familiare rapito"
+  },
+  "ka": {
+   "names": "გაიტაცეს",
+   "phrase": "ახლობელი გაიტაცეს"
+  },
+  "pl": {
+   "names": "porwany",
+   "phrase": "porwano bliskiego"
+  },
+  "ru": {
+   "names": "похитили близкого",
+   "phrase": "похитили близкого"
+  },
+  "uk": {
+   "names": "викрали",
+   "phrase": "викрали рідну людину"
+  }
+ },
+ "sexual-exploitation": {
+  "de": {
+   "names": "Prostitution",
+   "phrase": "sexuelle Ausbeutung"
+  },
+  "en": {
+   "names": "exploitation prostitution",
+   "phrase": "sexual exploitation"
+  },
+  "es": {
+   "names": "prostitución",
+   "phrase": "explotación sexual"
+  },
+  "fr": {
+   "names": "prostitution",
+   "phrase": "exploitation sexuelle"
+  },
+  "it": {
+   "names": "prostituzione",
+   "phrase": "sfruttamento sessuale"
+  },
+  "ka": {
+   "names": "პროსტიტუცია",
+   "phrase": "სექსუალური ექსპლუატაცია"
+  },
+  "pl": {
+   "names": "prostytucja",
+   "phrase": "wykorzystywanie seksualne"
+  },
+  "ru": {
+   "names": "эксплуатация проституция",
+   "phrase": "сексуальная эксплуатация"
+  },
+  "uk": {
+   "names": "проституція",
+   "phrase": "сексуальна експлуатація"
+  }
+ },
+ "silent-help": {
+  "de": {
+   "names": "gehörlos",
+   "phrase": "kann nicht sprechen"
+  },
+  "en": {
+   "names": "silent deaf",
+   "phrase": "cannot speak"
+  },
+  "es": {
+   "names": "sordo",
+   "phrase": "no puedo hablar"
+  },
+  "fr": {
+   "names": "muet",
+   "phrase": "je ne peux pas parler"
+  },
+  "it": {
+   "names": "sordo",
+   "phrase": "non posso parlare"
+  },
+  "ka": {
+   "names": "უხმოდ",
+   "phrase": "ვერ ვლაპარაკობ"
+  },
+  "pl": {
+   "names": "niesłyszący",
+   "phrase": "nie mogę mówić"
+  },
+  "ru": {
+   "names": "молча глухой",
+   "phrase": "не могу говорить"
+  },
+  "uk": {
+   "names": "мовчки",
+   "phrase": "не можу говорити"
+  }
+ },
+ "unlawful-confinement": {
+  "de": {
+   "names": "eingesperrt",
+   "phrase": "eingesperrt"
+  },
+  "en": {
+   "names": "confined imprisonment",
+   "phrase": "locked in"
+  },
+  "es": {
+   "names": "encerrado",
+   "phrase": "me tienen encerrado"
+  },
+  "fr": {
+   "names": "séquestration",
+   "phrase": "séquestration"
+  },
+  "it": {
+   "names": "rinchiuso",
+   "phrase": "rinchiuso a chiave"
+  },
+  "ka": {
+   "names": "ჩამკეტეს",
+   "phrase": "ჩამკეტეს"
+  },
+  "pl": {
+   "names": "uwięziony",
+   "phrase": "przetrzymywanie siłą"
+  },
+  "ru": {
+   "names": "заперли взаперти выпускают",
+   "phrase": "заперли взаперти"
+  },
+  "uk": {
+   "names": "замкнули",
+   "phrase": "мене замкнули"
+  }
+ },
+ "virtual-kidnapping": {
+  "de": {
+   "names": "vorgetäuscht",
+   "phrase": "virtuelle Entführung"
+  },
+  "en": {
+   "names": "isolate staged",
+   "phrase": "virtual kidnapping"
+  },
+  "es": {
+   "names": "virtual",
+   "phrase": "secuestro virtual"
+  },
+  "fr": {
+   "names": "virtuel",
+   "phrase": "enlèvement virtuel"
+  },
+  "it": {
+   "names": "virtuale",
+   "phrase": "rapimento virtuale"
+  },
+  "ka": {
+   "names": "ინსცენირება",
+   "phrase": "ვირტუალური გატაცება"
+  },
+  "pl": {
+   "names": "wirtualne",
+   "phrase": "wirtualne porwanie"
+  },
+  "ru": {
+   "names": "инсценировать изолироваться",
+   "phrase": "виртуальное похищение"
+  },
+  "uk": {
+   "names": "інсценувати",
+   "phrase": "віртуальне викрадення"
   }
  },
  "account-access": {

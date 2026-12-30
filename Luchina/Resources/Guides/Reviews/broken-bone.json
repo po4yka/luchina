@@ -1,5 +1,5 @@
 {
-  "content": "f3e0e58296723139",
+  "content": "51c844c4aff542c1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -393,35 +393,35 @@
       "findings": [
         {
           "text": "Step 1 — High — Both languages use an unexplained anatomical term for long bones, making the ambulance criterion difficult to apply to suspected arm or leg fractures (St John Ambulance L154–157).",
-          "resolution": null
+          "resolution": "Step 1 names the arm and leg in plain language to identify the long bones in St John guidance."
         },
         {
           "text": "Steps 1–3 — High — Both languages defer breathing difficulty and signs of shock until the third screen despite requiring immediate emergency action (NHS Broken leg L47–56).",
-          "resolution": null
+          "resolution": "NHS Broken leg emergency signs now start on screen 1 before the full list on screen 3."
         },
         {
           "text": "Step 2 — High — Both languages give an unconditional prohibition on moving someone with a suspected spinal injury, obscuring the immediate-danger exception (Healthdirect Fractures L96).",
-          "resolution": null
+          "resolution": "Step 2 keeps the Healthdirect danger exception and protects airway and CPR per RCUK."
         },
         {
           "text": "Step 4 — High — The hip shortcut bypasses the warning about tingling or loss of sensation after injury in both languages (NHS Broken hip L30–39).",
-          "resolution": null
+          "resolution": "Step 4 repeats the NHS Broken hip sensory warning at the shortcut."
         },
         {
           "text": "Step 6 — Moderate — Both languages omit checking the hand or foot beyond the injury and whether bandages are too tight during the 15-minute checks (Healthdirect Fractures L114–116).",
-          "resolution": null
+          "resolution": "Step 6 checks the hand or foot and bandage tightness at each Healthdirect circulation check."
         },
         {
           "text": "Step 7 — Moderate — Both languages delay removal of constricting jewellery until screen seven despite the need to remove it promptly before swelling (St John Ambulance L159).",
-          "resolution": null
+          "resolution": "Step 1 moves prompt jewellery removal ahead of swelling per St John, without moving a possible fracture."
         },
         {
           "text": "Step 8 — Moderate — The silent timer needs a visible warning to stop cooling by 20 minutes because this duration is a maximum in both languages (NHS Broken arm or wrist L64).",
-          "resolution": null
+          "resolution": "Step 8 warns that timing is silent and stops cooling at the NHS maximum. A visible end message repeats the stop."
         },
         {
           "text": "Step 9 — High — Both languages defer the prohibition on bearing weight or raising an injured leg until the final screen (NHS Broken leg L63–65).",
-          "resolution": null
+          "resolution": "Step 1 repeats the NHS Broken leg restrictions on weight and elevation."
         }
       ]
     },
@@ -431,6 +431,186 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "f3e0e58296723139",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e3f2f8fb671f1dce",
+      "findings": [
+        {
+          "text": "Step 1 — Critical: Neither language instructs checking responsiveness and breathing or starting CPR if unresponsive and not breathing normally. Fracture care could take priority over cardiac arrest. Source: RCUK lines 41, 66–76.",
+          "resolution": "Step 1 now checks for arrest per RCUK."
+        },
+        {
+          "text": "Step 1 — High: The ambulance criteria narrow possible head, neck or back injury to suspected fractures and describe fainting rather than explicitly including unconsciousness. Source: Healthdirect Fractures lines 40, 106.",
+          "resolution": "Step 1 includes any loss of consciousness or possible head, neck or back injury per St John."
+        },
+        {
+          "text": "Step 1 — High: The instruction to press around a wound precedes the instruction to cover it with a sterile dressing or clean cloth by five steps. Give both instructions together. Source: St John Ambulance Fractures line 160.",
+          "resolution": "Step 1 gives sterile or clean coverage before pressure around the wound per St John."
+        },
+        {
+          "text": "Steps 1 and 6 — High: Restricting open-fracture recognition to a wound over the break can miss a nearby skin wound without visible bone. Source: St John Ambulance Fractures lines 133, 148, 154.",
+          "resolution": "Steps 1 and 6 include nearby wounds even without visible bone."
+        },
+        {
+          "text": "Step 2 — High: Supporting the injury before moving the person is insufficient. Do not move them until the injury is secured unless immediate danger or lifesaving care requires movement. Source: St John Ambulance Fractures line 183, RCUK lines 177–178.",
+          "resolution": "Step 2 requires fixation before movement, subject to safety and resuscitation needs per Healthdirect and RCUK."
+        },
+        {
+          "text": "Step 4, Hip pain shortcut — High: This entry bypasses the explicit ambulance triggers for severe hip pain after injury and inability to walk or bear weight. It also omits the immediate prohibition on standing or bearing weight. Source: NHS Broken hip lines 22, 30–39, NHS Broken leg lines 63–64.",
+          "resolution": "The hip shortcut now repeats NHS severe pain and inability to walk or bear weight."
+        },
+        {
+          "text": "Step 6, Open fracture shortcut — High: This entry bypasses the warnings to keep still, never push the bone back and avoid food or drink before possible surgery. Source: Healthdirect Fractures lines 112–118, NHS Broken arm or wrist line 73, NHS Broken leg line 68.",
+          "resolution": "Step 6 repeats no movement, no reduction and no oral intake per St John."
+        },
+        {
+          "text": "Step 6 — Moderate: The card checks bandage tightness but never instructs securing the wound dressing with a bandage or checking circulation immediately after securing it. Source: St John Ambulance Fractures lines 160–179, Healthdirect Fractures lines 114–116.",
+          "resolution": "Step 6 secures the dressing and checks circulation immediately and at the Healthdirect interval."
+        },
+        {
+          "text": "Steps 3–9 — High: Shock signs trigger an ambulance call, but neither language instructs continuous monitoring of the person's condition until help arrives. The 15-minute limb checks do not cover this. Source: St John Ambulance Fractures line 186.",
+          "resolution": "Steps 3 and 6 now maintain monitoring while waiting per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e3f2f8fb671f1dce",
+      "findings": [
+        {
+          "text": "Step 4 (shortcut 'Hip pain') | Severity: moderate | Issue: A user starting here misses step 3, which holds the main hip ambulance triggers: severe hip pain after a fall or injury, being unable to walk or put weight on the leg, and shock signs. Step 4 names only tingling or loss of feeling, or 'if the hip may be broken', which a layperson may not be able to judge. EN and RU are both affected. | Source: NHS Broken hip L30-34, L39; NHS Broken leg L53-56",
+          "resolution": "The hip shortcut now repeats NHS severe pain and inability to walk or bear weight."
+        },
+        {
+          "text": "Step 6 (shortcut 'Open fracture') | Severity: moderate | Issue: A user starting here skips step 5, and steps 6-9 never say not to eat or drink, although an open fracture may need surgery. Step 6 also does not repeat 'keep still' or 'never push the bone back'. EN and RU are both affected. | Source: NHS Broken leg L68; NHS Broken arm or wrist L73; Healthdirect Fractures L112, L118",
+          "resolution": "Step 6 repeats no movement, no reduction and no oral intake per St John."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cf9446c22a0e98bb",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages initially limit the ambulance trigger to a wound over the break. A nearby wound can also indicate an open fracture, even without visible bone. Step 6 corrects this only later. Source: St John Ambulance, Broken bones and fractures, L133, L148–154.",
+          "resolution": "The ambulance rule includes wounds near a suspected fracture as well as over it per St John."
+        },
+        {
+          "text": "Steps 1–2 and 6 — High: Both shortcuts bypass the instruction against moving someone with a suspected spinal injury. 'Keep still' does not clearly tell a rescuer to avoid moving the casualty while providing support. Source: Healthdirect, Fractures, L96, and RCUK, L174–178.",
+          "resolution": "The person to protect is now explicit. Step 1 before all shortcuts and step 6 preserve emergency exceptions per RCUK."
+        },
+        {
+          "text": "Step 6 — Moderate: 'Support above and below the injury' omits that the rescuer should support the joints above and below the fracture to prevent movement. Neither language specifies this elsewhere. Source: St John Ambulance, Broken bones and fractures, L164, and Healthdirect, Fractures, L114–115.",
+          "resolution": "Step 6 specifies support at the joints on either side per St John."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cf9446c22a0e98bb",
+      "findings": [
+        {
+          "text": "Step 1 (also step 4) | Severity: moderate | Issue: The English ambulance trigger 'a wound over a break or possible fracture of an arm, leg, hip, pelvis, head or spine' can be read as applying only when there is a wound. A reader with a closed arm or leg break may therefore not call. Russian grammar makes the possible fracture a separate trigger, so the languages differ. Step 4 adds to the doubt in both languages: 'With other breaks, the injured person must not drive' implies that a long-bone break can go by car, although step 1 is meant to require an ambulance. State the closed long-bone trigger separately and limit the car wording to smaller breaks such as the wrist. | Source: SJA fractures L154-L157 (open fractures and long bones: call 999 or 112; smaller bones may travel with someone); NHS broken arm L54.",
+          "resolution": "The ambulance rule includes wounds near a suspected fracture as well as over it per St John."
+        },
+        {
+          "text": "Steps 1 and 6 | Severity: low | Issue: 'Keep still' / 'Не двигайтесь' has no addressee. In step 1 it directly follows 'start CPR. Follow the dispatcher', which is addressed to the helper, so it can be heard as telling the helper not to move. In step 6 it is mixed with helper actions such as pressing around the wound and supporting the limb. Say that the injured person must keep still. | Source: Healthdirect fractures L112 ('Keep the injured person as still as possible'); SJA fractures L164.",
+          "resolution": "The person to protect is now explicit. Step 1 before all shortcuts and step 6 preserve emergency exceptions per RCUK."
+        },
+        {
+          "text": "Step 3 | Severity: low | Issue: The step lists signs of shock (cold sweaty skin, pale or grey lips, fast weak pulse, fast shallow breathing), but beyond the ambulance call and monitoring it gives only a prohibition, 'Do not raise the legs'. The source says to treat for shock with that restriction. No positive care, such as lying still and keeping warm, appears anywhere in the card. | Source: SJA fractures L186.",
+          "resolution": "Step 3 now protects warmth without moving a fracture for optional positioning per St John."
+        },
+        {
+          "text": "Step 4 and the step 1 shortcut label (Russian) | Severity: low | Issue: English 'hip' is rendered as 'бедро' ('Болит бедро', 'боли в бедре', 'травмы бедра'), which lay readers commonly understand as the thigh. The scope and step 3 use 'тазобедренный сустав'. Someone with hip-joint pain after a fall may not recognise the shortcut or the first ambulance triggers in step 4. Use 'тазобедренный сустав' in the label and in those sentences. | Source: NHS broken hip L21, L28, L32-L34.",
+          "resolution": "The Russian shortcut and hip warning now name the hip joint explicitly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77cb086315e64b2c",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 — High — Both languages address heavy bleeding from an open fracture but give no escalation if pressure fails to control life-threatening limb bleeding. Include prompt tourniquet use by a trained or dispatcher-directed rescuer. Source: RCUK L57–58, L184–189, St John Ambulance L160.",
+          "resolution": "The open fracture step now links the RCUK escalation for uncontrolled limb bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77cb086315e64b2c",
+      "findings": [
+        {
+          "text": "Step 6 (also step 1) | Severity: moderate | Issue: The open fracture path has no escalation in either language if pressure around the wound fails to control life-threatening limb bleeding. The card names heavy bleeding and open fracture but never mentions a tourniquet, even for trained or dispatcher-directed users. Calling an ambulance and following the dispatcher (step 1) only partly covers this. | Source: RCUK First Aid Guidelines 2025, Control of life-threatening bleeding, L187-192, and Expectations of a first aid provider, L57-58; Red Cross Bleeding, L132.",
+          "resolution": "The open fracture step now links the RCUK escalation for uncontrolled limb bleeding."
+        },
+        {
+          "text": "Step 6 | Severity: low | Issue: Russian translation error. 'Не ешьте и не пейте' tells the reader not to eat or drink, while the surrounding commands address the helper. The restriction applies to the injured person. Step 5 states it correctly, but the 'Open fracture' shortcut from step 1 skips step 5. Use 'Не давайте пострадавшему есть и пить'. The English 'No food or drink' is acceptable. | Source: NHS Broken leg, While you're waiting to get medical help, L68; NHS Broken arm or wrist, Don't, L73.",
+          "resolution": "The Russian instruction explicitly addresses the helper and excludes food and drink for the patient."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0c452f16f33a2e90",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (high, EN/RU): Escalation for life-threatening limb bleeding that persists despite pressure comes only after joint support, bandaging and circulation monitoring. Direct users to the tourniquet guide as soon as pressure fails, before these actions. Source: RCUK L184–189.",
+          "resolution": "Both steps put immediate RCUK escalation after pressure and before splinting or securing the bandage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0c452f16f33a2e90",
+      "findings": [
+        {
+          "text": "Step: 1 and 6 (EN and RU). Severity: moderate. Issue: escalation for life-threatening limb bleeding comes too late in the sequence. Step 1 covers heavy bleeding and open fractures but only says to call an ambulance and press around the wound. It does not say what to do if pressure fails, and no shortcut names uncontrolled bleeding. The tourniquet instruction and link first appear in the last sentence of step 6. Even through the 'Open fracture' shortcut, the user first hears about supporting joints, securing the dressing, 15-minute circulation checks and ongoing monitoring. The content is present and correct, but its position can delay a time-critical action. The tourniquet escalation should come directly after the pressure instruction in step 1, or at least directly after it in step 6. Source: RCUK First Aid Guidelines 2025, 'Control of life-threatening bleeding', L187 ('Apply a tourniquet as soon as possible for life-threatening extremity bleeding that is not controlled by direct manual pressure'), and 'Structured first aid assessment', L76 (immediate attention to life-threatening bleeding).",
+          "resolution": "Both steps put immediate RCUK escalation after pressure and before splinting or securing the bandage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51c844c4aff542c1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51c844c4aff542c1",
       "findings": []
     }
   ],
