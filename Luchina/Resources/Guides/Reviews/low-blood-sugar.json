@@ -1,5 +1,5 @@
 {
-  "content": "77089fdace8ea29a",
+  "content": "7f90984f70445a47",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -415,11 +415,11 @@
         },
         {
           "text": "Step 6, both, high: NHS checks again after the second dose; the Council calls without improvement The step follows the NHS and calls if there is no improvement.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 now says to call at once if the person is no better after the first 15 minutes, as Resuscitation Council UK says. It also keeps the NHS second dose and the check after 10 minutes."
         },
         {
           "text": "Step 3, both, high: NHS treats the signs; the Council treats a low reading The step asks for the call if the person is still unwell.",
-          "resolution": null
+          "resolution": "No change. Step 3 gives no sugar only when a measured value is not low: the NHS says to treat if the reading is below the limit, and Resuscitation Council UK says to treat if low. The step says to call if the person is still unwell, and without a measurement it goes straight to sugar."
         },
         {
           "text": "Step 4, both, high: Dose of a medicine is not in the card",
@@ -456,11 +456,11 @@
         },
         {
           "text": "Step 5, both, high: The immediate call instruction for an abnormally responsive person who has been drinking alcohol or cannot receive glucagon comes after measurement and oral treatment. A rescuer may delay the emergency call while completing those steps. The step follows the NHS: sugar comes first for a person who can swallow; step 1 calls at once when the person does not respond.",
-          "resolution": null
+          "resolution": "Corrected. Step 1 now ends with the NHS 999 condition: a person who responds but not as usual, and has been drinking alcohol or cannot be given glucagon, gets a call at once, and then the sugar steps follow. So the call no longer waits for measurement and treatment."
         },
         {
           "text": "Step 6, both, high: The sequence can make the rescuer wait 15 minutes, give more sugar and wait another 10 minutes before calling despite no improvement. RCUK says to call if the condition does not improve and does not require waiting through a second treatment cycle. The NHS repeats the sugar and names no call here; the Council calls without improvement. The step repeats the sugar and then calls. The owner has the question.",
-          "resolution": null
+          "resolution": "Corrected. Step 6 now calls at once if the person is no better after 15 minutes, before the second dose of sugar, as Resuscitation Council UK says. The rescuer does not wait through a second cycle."
         },
         {
           "text": "Step 6, both, high: The repeat-dose instruction requires safe swallowing but does not explicitly require wakefulness. The instruction to return to step 1 if the person stops responding comes after the repeat dose and further check, which could delay recognition that nothing must go in the mouth.",
@@ -1140,6 +1140,71 @@
         {
           "text": "Card, both, low: The title limits the card to diabetes, but the scope also includes long-term malnutrition. A reader who helps a malnourished person can skip the card.",
           "resolution": "No change, left out on purpose. The title names the usual case, and the first line names the other group."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ba98722ca64b21dd",
+      "findings": [
+        {
+          "text": "Step 1, high: A person who answers abnormally, has not drunk alcohol and has glucagon nearby gets no call.",
+          "resolution": "No change. NHS asks for 999 in this state when glucagon is not available, fails after 10 minutes or alcohol is involved. The person gets sugar in step 4 and step 6 calls if there is no improvement."
+        },
+        {
+          "text": "Step 1, medium: No direct recovery position for an unresponsive person.",
+          "resolution": "No change. Step 1 names the card Unconscious but breathing, which has the position and the injury rule."
+        },
+        {
+          "text": "Step 2, medium: No long-acting food or second check after glucagon.",
+          "resolution": "No change. The next steps of the card give the measurement, the repeat sugar and the food."
+        },
+        {
+          "text": "Step 3, high: Give no sugar if not low is an absolute rule that the sources do not give.",
+          "resolution": "No change. Both sources treat a reading below the limit; the step says to call if the person is still unwell."
+        },
+        {
+          "text": "Step 3, medium: Seizures are listed with mild signs; some signs are missing.",
+          "resolution": "No change. Step 1 comes first: a person who does not respond gets nothing in the mouth and a call."
+        },
+        {
+          "text": "Step 4, high: No amount in grams or millilitres.",
+          "resolution": "No change. The step gives practical amounts from the sources: tablets, a handful of sweets or a small glass of juice; step 6 repeats sugar."
+        },
+        {
+          "text": "Step 4, medium: All sugars are shown as equal; no special option for a child who refuses.",
+          "resolution": "No change. Tablets are named first, and every listed sugar is in the source."
+        },
+        {
+          "text": "Step 6, high: The repeat sugar does not require consciousness and safe swallowing.",
+          "resolution": "Corrected. Step 6 now repeats sugar only if the person is awake and can swallow safely."
+        },
+        {
+          "text": "Step 6, high: No action if the person is better but the second reading is still low.",
+          "resolution": "No change. Open point: neither NHS nor RCUK states an act after the second reading, so none was added. Step 7 gives food only when the reading is above the limit."
+        },
+        {
+          "text": "Step 6, medium: No named service for call; NHS allows an earlier check.",
+          "resolution": "No change. The emergency number is named in step 1; a check after 15 minutes is inside the NHS range of 10 to 15."
+        },
+        {
+          "text": "Step 7, medium: Exactly 4 mmol/L or 70 mg/dL is in neither rule.",
+          "resolution": "No change. The card follows the NHS wording, above 4; an exact boundary reading does not lead to a dangerous act."
+        },
+        {
+          "text": "Step 7, low: No time for food without a meter.",
+          "resolution": "No change. Step 7 gives food when the person is better, which does not wait for the timer."
+        },
+        {
+          "text": "Step 8, medium: See a doctor is only for people without diabetes.",
+          "resolution": "No change. This is non-urgent follow-up advice; it does not change the first aid."
+        },
+        {
+          "text": "Step 8, medium: No sugar check before driving and every two hours.",
+          "resolution": "No change. This is long-term driving advice; the step forbids driving for at least 45 minutes after normal sugar."
         }
       ]
     },

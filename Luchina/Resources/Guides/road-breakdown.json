@@ -1,0 +1,72 @@
+{
+  "format": 2,
+  "id": "road-breakdown",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "roadcode": {
+      "title": "The Highway Code. Breakdowns and incidents",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Breakdown on a fast road",
+    "ru": "Машина остановилась на трассе"
+  },
+  "scope": {
+    "en": "A breakdown on a high-speed road, including at night.",
+    "ru": "Поломка на скоростной дороге, в том числе ночью."
+  },
+  "terms": {
+    "en": "stalled breakdown motorway highway traffic lane shoulder warning triangle",
+    "ru": "машина заглохла трасса шоссе поломка полоса обочина аварийный знак треугольник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If possible, leave the traffic lanes and stop well away from moving vehicles. Turn on hazard lights. Use sidelights in poor visibility or darkness. If stuck in traffic with no safe exit, stay belted and call emergency services now.",
+        "ru": "Если можете, съезжайте с полос движения и остановитесь подальше от потока. Включите аварийную сигнализацию. В темноте или при плохой видимости включите габариты. Если застряли на полосе и выход опасен, оставайтесь пристёгнутыми и немедленно вызовите экстренные службы."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, get everyone out on the side away from traffic. Wait well away, behind a barrier if safe. Never stand between the car and approaching vehicles. Do not try repairs on a motorway.",
+        "ru": "Если безопасно, выведите всех со стороны, противоположной потоку. Ждите поодаль, по возможности за ограждением. Не стойте между машиной и приближающимся транспортом. Не ремонтируйте машину на автомагистрали."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From safety, contact roadside assistance. Give the road, direction and nearest location marker. Follow local rules for warning triangles. In Great Britain never use one on a motorway. Do not enter traffic to set one out.",
+        "ru": "Из безопасного места вызовите дорожную помощь. Назовите дорогу, направление и ближайший указатель местоположения. Правила установки аварийного знака зависят от страны. В Великобритании его не ставят на автомагистралях. Не выходите в поток машин ради установки знака."
+      },
+      "support": [
+        {
+          "source": "roadcode",
+          "passage": "Rules 275 to 277 and 283 to 286"
+        }
+      ]
+    }
+  ]
+}

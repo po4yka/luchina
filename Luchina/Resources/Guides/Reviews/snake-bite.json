@@ -1,5 +1,5 @@
 {
-  "content": "b59405ca4050b916",
+  "content": "aff67578f454b9df",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -160,11 +160,11 @@
       "findings": [
         {
           "text": "Step 5, both, 1 medium: The card never says that a pressure immobilisation bandage is standard first aid where the snakes of Healthdirect apply. It bans anything tight and leaves the bandage to the emergency service, so a reader there who gets no instruction or has no connection does not do it.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now tells the reader in Australia to put on a pressure immobilisation bandage with a splint, as Healthdirect says for that country. Elsewhere it keeps the NHS rule not to tie anything tightly, with a bandage only on instruction from the emergency service."
         },
         {
           "text": "Step 5, both, 1 medium: The warning not to wash the bite area is missing; venom left on the skin helps to identify the snake.",
-          "resolution": null
+          "resolution": "Corrected. Step 5 now says not to wash the bite, because venom left on the skin helps to identify the snake (Healthdirect)."
         },
         {
           "text": "Step 6, both, 1 low: Breathing difficulty is also listed as a sign that venom is spreading, but the card sends it only to the allergy card and does not say to tell the emergency service again.",
@@ -189,6 +189,59 @@
         {
           "text": "Step 6, both, 1 low: The card bans aspirin and ibuprofen but does not say that paracetamol can be taken for pain, as the NHS does.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "778e174c5ac17d19",
+      "findings": [
+        {
+          "text": "Step 1, medium: The Russian text suggests walking; movement must be minimal.",
+          "resolution": "No change. The person must leave the danger; step 3 says to move as little as possible."
+        },
+        {
+          "text": "Step 2, medium: Drive only if no ambulance can come is not in NHS.",
+          "resolution": "No change. NHS allows another driver and Healthdirect says to call an ambulance; the card prefers the ambulance and uses a driver only when none can come."
+        },
+        {
+          "text": "Step 2, low: Taking medicines along is missing.",
+          "resolution": "No change. This does not change the first aid."
+        },
+        {
+          "text": "Step 3, high: The breathing check comes late, after the position and the bandage.",
+          "resolution": "Corrected. Step 3 now says to check the breathing at once if the person does not respond and points to the step about breathing (Healthdirect: start CPR if unresponsive or not breathing normally)."
+        },
+        {
+          "text": "Step 5, high: The first bandage width is missing; the second bandage starts just above the fingers or toes, not from them.",
+          "resolution": "Corrected. Step 5 now starts the second bandage just above the fingers or toes (Healthdirect). The width is left out; a roller bandage is named."
+        },
+        {
+          "text": "Step 5, medium: Note the time does not say which time; marking the bite is missing.",
+          "resolution": "No change. The step is at the moment of bandaging after the bite, and the ambulance staff can ask for both times."
+        },
+        {
+          "text": "Step 5, medium: No washing is applied worldwide although CDC advises washing.",
+          "resolution": "No change. Healthdirect says not to wash; leaving the bite unwashed does not delay care, and NHS says the bite is cleaned in hospital. I did not read a CDC page."
+        },
+        {
+          "text": "Step 5, medium: No ban on ice and heat outside Australia.",
+          "resolution": "No change. The sources of this card do not give it, and the card gives no act with ice or heat."
+        },
+        {
+          "text": "Step 6, high: Few signs of anaphylaxis and no adrenaline injector.",
+          "resolution": "No change. The card Severe allergic reaction, which the step names, holds the signs and the injector."
+        },
+        {
+          "text": "Step 6, medium: Difficult breathing can also be from venom.",
+          "resolution": "No change. Step 2 already calls the emergency number at once for every possible bite."
+        },
+        {
+          "text": "Step 6, low: Paracetamol for pain is missing.",
+          "resolution": "No change. It is a medicine for comfort only; the card does not need it."
         }
       ]
     },

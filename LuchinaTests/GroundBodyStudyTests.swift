@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -22,7 +21,7 @@ import Testing
     func theUpperAndLowerLinksKeepTheirLengths(_ scene: VisualScene) throws {
         for i in 0 ... 64 {
             let parts = scene.drawing(at: Float(i) / 64).parts
-            for (width, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411), (0.269, 0.721), (0.207, 0.634)] {
+            for (width, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041), (0.269, 0.721), (0.207, 0.634)] {
                 let links = parts.filter { $0.size.x == width && $0.size.z == width }
                 try #require(links.count == (scene == .householdDrill ? 4 : 2))
                 #expect(links.allSatisfy { abs($0.size.y - length) < tolerance })
@@ -120,7 +119,16 @@ import Testing
 
     @Test func bothFeetClearTheSillBeforeEitherLands() throws {
         for i in 0 ... 100 {
-            let feet = centers(VisualScene.sillJump.drawing(at: Float(i) / 100).parts, sole)
+            let pose = VisualScene.sillJump.drawing(at: Float(i) / 100).parts
+            let pelvis = try #require(pose.first { $0.size == hip })
+            let hands = centers(pose, palm)
+            try #require(hands.count == 2)
+            for hand in hands {
+                let local = pelvis.rotation.inverse.act(hand - pelvis.center)
+                #expect(abs(local.x) < 0.18 && local.y > 0.46 && local.y < 0.64)
+                #expect(local.z > 0.21 && local.z < 0.30)
+            }
+            let feet = centers(pose, sole)
             try #require(feet.count == 2)
             #expect(feet[0].y == feet[1].y && feet[0].z == feet[1].z)
             if i == 50 { #expect(feet[0].y > 0.441) }
@@ -155,4 +163,3 @@ import Testing
         #expect(abs(end.x - seat.center.x) < 0.1)
     }
 }
-#endif

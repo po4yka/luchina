@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -47,7 +46,8 @@ private extension SceneProfile {
 
 extension SceneDrawing {
     mutating func childBreathing(_ t: Float) {
-        let rise = 0.033 * (1 - cos(3 * .pi * t))
+        // Contrast the fixed rail with repeated short excursions. Playback is not a rate scale.
+        let rise = 0.033 * (1 - cos(9 * .pi * t))
         let pose = ChildPose(tilt: 0)
         childOnSupport(pose, full: false, rise: rise)
         let mark = pose.body([-0.274, 0.526, 0.158])
@@ -288,4 +288,3 @@ extension SceneDrawing {
         limb(joint, point([-0.085, -0.245, 0.227]), width: 0.044, overlap: 0.034, profile: .knuckle, tint: .skin)
     }
 }
-#endif

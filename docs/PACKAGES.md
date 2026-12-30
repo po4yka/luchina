@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates, a language model or a model for speech recognition. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**Eight packages are available, version 1 of each: the map of Georgia, the satellite images of Georgia and the six [models](MODELS.md).** [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
+**Thirty packages are available: the maps and the satellite images of Armenia, Azerbaijan, Belgium, Cyprus, France, Georgia, Luxembourg, Malta, Moldova, the Netherlands, Slovakia and Slovenia, and the six [models](MODELS.md).** The images of Armenia, Cyprus, France and Georgia have version 2, which corrects the [colors](MAPS.md#colors-of-neighboring-mosaics). All other packages have version 1. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
@@ -107,7 +107,7 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 
 ## Guide updates and withdrawal
 
-A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest version of a guide that passes the same approval rules as a bundled guide. In a package, `meeting-point` and `share-status` also need a review record. A guide can use only illustrations that are in the app.
+A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest valid version of a guide that is not withdrawn. The signature of the package is the permission to show it. The app does not read the review records, so run the verifier on the guides before you sign the package. A guide can use only illustrations that are in the app.
 
 `withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the entries of both files. The app only adds entries to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
 

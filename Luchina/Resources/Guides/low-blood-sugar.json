@@ -80,8 +80,8 @@
   "steps": [
     {
       "text": {
-        "en": "If responses are abnormal call emergency services now. Do not wait for a reading. If the person does not respond or cannot swallow safely, put nothing in the mouth, not even sugar, and call the emergency number. If they do not respond and do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally: card “Unconscious but breathing”, then the next step.",
-        "ru": "При нарушенной реакции сразу вызывайте экстренную службу. Не ждите измерения. Если человек не реагирует или не может безопасно глотать, ничего не давайте в рот, даже сахар, и звоните в экстренную службу. Нет реакции и нормального дыхания — начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Не реагирует, но дышит нормально: карточка «Без сознания, но дышит», затем следующий шаг."
+        "en": "If the person does not respond or cannot swallow safely, put nothing in the mouth, not even sugar, and call the emergency number. If they do not respond and do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally: card “Unconscious but breathing”, then the next step. If they respond but not as usual, and have been drinking alcohol or you cannot give glucagon, call at once, then continue with the steps.",
+        "ru": "Если человек не реагирует или не может безопасно глотать, ничего не давайте в рот, даже сахар, и звоните в экстренную службу. Нет реакции и нормального дыхания — начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Не реагирует, но дышит нормально: карточка «Без сознания, но дышит», затем следующий шаг. Реагирует не как обычно и пил алкоголь или вы не можете ввести глюкагон — сразу звоните, затем продолжайте по шагам."
       },
       "support": [
         {
@@ -99,6 +99,10 @@
         {
           "source": "rcuk",
           "passage": "Key points: Expectations of a first aid provider"
+        },
+        {
+          "source": "hypo",
+          "passage": "Call 999 if"
         }
       ]
     },
@@ -188,12 +192,12 @@
     },
     {
       "text": {
-        "en": "Only give sugar when fully awake and swallowing safely. After {again} minutes, measure again. If they are no better, call emergency services at once. If the sugar is still below {low} mmol/L ({lowmg} mg/dL), give sugar again if they can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
-        "ru": "Давайте сахар только в ясном сознании при безопасном глотании. Через {again} минут измерьте снова. Нет улучшения — сразу вызывайте скорую. Если сахар меньше {low} ммоль/л ({lowmg} мг/дл), снова дайте сладкое, если человек может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
+        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} mmol/L ({lowmg} mg/dL), give sugar again if they are awake and can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
+        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} ммоль/л ({lowmg} мг/дл), снова дайте сладкое, если человек в сознании и может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
       },
       "speech": {
-        "en": "Only give sugar when fully awake and swallowing safely. After {again} minutes, measure again. If they are no better, call emergency services at once. If the sugar is still below {low} mmol/L ({lowmg} mg/dL), give sugar again if they can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
-        "ru": "Давайте сахар только в ясном сознании при безопасном глотании. Через {again} минут измерьте снова. Нет улучшения — сразу вызывайте скорую. Если сахар меньше {low} ммоль/л ({lowmg} мг/дл), снова дайте сладкое, если человек может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
+        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} millimoles per litre, or {lowmg} milligrams per decilitre, give sugar again if they are awake and can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
+        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр, снова дайте сладкое, если человек в сознании и может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
       },
       "support": [
         {

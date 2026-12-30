@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -46,14 +45,14 @@ private extension SceneDrawing {
 
         // The near forearm passes through the vertical plane. Its palm ends facing up.
         let shoulder = hip - longitudinal * 0.634 + front * 0.01
-        let near = shoulder + side * 0.293
+        let near = shoulder + side * AdultFigure.shoulder
         let sweep = 0.185 + (Float.pi / 2 - 0.185) * open
         let drop = 0.082 - near.y
-        let reach = sqrt(0.415 * 0.415 - drop * drop)
+        let reach = sqrt(AdultFigure.upperArm * AdultFigure.upperArm - drop * drop)
         let elbow = near + V3(reach * cos(sweep), drop, -reach * sin(sweep))
         let fold = Float.pi * open
         let forearm = V3(cos(fold), sin(fold), 0)
-        let wrist = elbow + forearm * 0.37
+        let wrist = elbow + forearm * AdultFigure.forearm
         let palm = simd_quatf(angle: (open - 1) * 1.17, axis: forearm)
             .act(V3(sin(fold), -cos(fold), 0))
         recoveryArmLinks(near, elbow, wrist, .teal)
@@ -69,9 +68,9 @@ private extension SceneDrawing {
         let spread = 0.79 * (1 - cross)
         let fingerAxis = simd_normalize(V3(-0.74 - 0.26 * cross, -spread * sin(turn), -spread * cos(turn)))
         let farWrist = hand - fingerAxis * 0.049
-        let far = shoulder - side * 0.293
+        let far = shoulder - side * AdultFigure.shoulder
         let pole = tilt.act([1, -0.93 + 1.81 * cross, 0.51 - 0.68 * cross])
-        recoveryArmLinks(far, recoveryElbow(far, farWrist, pole), farWrist, .teal)
+        recoveryArm(far, farWrist, pole: pole, .teal)
         fingers(wrist: farWrist, forward: fingerAxis, palm: outward, side: -1, flex: 0.113)
 
         let lowerHip = hip + side * 0.146
@@ -132,9 +131,9 @@ extension SceneDrawing {
     func recoveryElbow(_ shoulder: V3, _ wrist: V3, _ pole: V3) -> V3 {
         let axis = simd_normalize(wrist - shoulder)
         let distance = simd_distance(wrist, shoulder)
-        let along = (0.415 * 0.415 - 0.37 * 0.37 + distance * distance) / (2 * distance)
+        let along = (AdultFigure.upperArm * AdultFigure.upperArm - AdultFigure.forearm * AdultFigure.forearm + distance * distance) / (2 * distance)
         let perpendicular = simd_normalize(pole - axis * simd_dot(pole, axis))
-        return shoulder + axis * along + perpendicular * sqrt(max(0, 0.415 * 0.415 - along * along))
+        return shoulder + axis * along + perpendicular * sqrt(max(0, AdultFigure.upperArm * AdultFigure.upperArm - along * along))
     }
 
     mutating func recoveryHands(_ wrist: V3, _ direction: V3, _ normal: V3, _ side: Float) {
@@ -142,13 +141,25 @@ extension SceneDrawing {
         fingers(wrist: wrist, forward: direction, palm: palm, side: side, flex: 0.23)
     }
 
+    /// Move the shoulder towards a hand that the straight arm cannot reach.
+    func reachingShoulder(_ shoulder: V3, _ wrist: V3) -> V3 {
+        let travel = wrist - shoulder
+        let distance = simd_length(travel)
+        return shoulder + travel / distance * min(AdultFigure.girdle, max(0, distance - AdultFigure.reach))
+    }
+
+    mutating func recoveryArm(_ shoulder: V3, _ wrist: V3, pole: V3, _ tint: SceneTint) {
+        let joint = reachingShoulder(shoulder, wrist)
+        recoveryArmLinks(joint, recoveryElbow(joint, wrist, pole), wrist, tint)
+    }
+
     mutating func recoveryArmLinks(_ shoulder: V3, _ elbow: V3, _ wrist: V3, _ tint: SceneTint) {
-        ball(shoulder, V3(repeating: 0.198), tint)
-        limb(shoulder, elbow, width: 0.202, overlap: 0.123, profile: .sleeve, tint: tint)
+        ball(shoulder, V3(repeating: 0.182), tint)
+        limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.123, profile: .sleeve, tint: tint)
         let axis = simd_normalize(shoulder - elbow)
-        rod(elbow + axis * 0.027, elbow + axis * 0.081, radius: 0.083, .fabric)
-        ball(elbow, V3(repeating: 0.152), .skin)
-        limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
+        rod(elbow + axis * 0.027, elbow + axis * 0.081, radius: 0.075, .fabric)
+        ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
+        limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.041, profile: .forearm, tint: .skin)
         let cuff: SceneTint = tint == .blue ? .amber : .sky
         rod(wrist + simd_normalize(elbow - wrist) * 0.033, wrist, radius: 0.055, cuff)
         ball(wrist, V3(repeating: 0.085), .skin)
@@ -162,7 +173,7 @@ extension SceneDrawing {
         turned(point(0.036), [0.517, 0.085, 0.366], .knuckle, .ink, rotation: frame)
         // Keep the back against its support as the front of the jacket moves with the ribs.
         let rise = 0.054 * breath
-        turned(point(0.364, rise / 2), [0.631, 0.773, 0.419 + rise], .jacket, tint, rotation: frame)
+        turned(point(0.364, rise / 2), [AdultFigure.jacket, 0.773, 0.419 + rise], .jacket, tint, rotation: frame)
         turned(point(0.729), [0.274, 0.061, 0.261], .knuckle, .fabric, rotation: frame)
         rod(point(0.04, 0.18 + 0.91 * rise), point(0.35, 0.174 + 0.92 * rise), radius: 0.01, .slate)
         rod(point(0.35, 0.174 + 0.92 * rise), point(0.65, 0.209 + rise), radius: 0.01, .slate)
@@ -190,7 +201,8 @@ extension SceneDrawing {
         let clearArm = phase(t, 0.13, 0.43) - phase(t, 0.57, 0.87)
         let reachOver = phase(t, 0.9, 1.055) - phase(t, 1.33, 1.57)
         let drawKnee = phase(t, 1.76, 2) - phase(t, 2.17, 2.48)
-        let lean = 1.465 - 0.23 * clearArm - 0.31 * reachOver - 0.25 * drawKnee
+        let toKnee = phase(t, 1.42, 1.56) - phase(t, 1.64, 1.86)
+        let lean = 1.465 - 0.23 * clearArm - 0.31 * reachOver + 0.06 * toKnee - 0.25 * drawKnee
         let frame = simd_quatf(angle: lean, axis: longitudinal)
         let retreat = 0.082 + 0.113 * shift
         let height = sqrt(0.57 * 0.57 - 0.081 * 0.081 - retreat * retreat)
@@ -204,10 +216,10 @@ extension SceneDrawing {
         rod(center, head, radius: 0.083, .skin)
         face(at: head, look: gaze * simd_quatf(angle: lean - 0.24, axis: longitudinal), tiedHair: true)
         for sign: Float in [-1, 1] {
-            let shoulder = center + longitudinal * (0.293 * sign)
+            let shoulder = center + longitudinal * (AdultFigure.shoulder * sign)
             let wrist = sign < 0 ? left : right
             let pole = sign < 0 ? V3(0.78, -0.14, -1) : V3(0.36, 0.6, -0.625)
-            recoveryArmLinks(shoulder, recoveryElbow(shoulder, wrist, pole), wrist, .blue)
+            recoveryArm(shoulder, wrist, pole: pole, .blue)
             let hip = pelvis + longitudinal * (0.146 * sign)
             let knee = V3(hip.x + 0.081 * sign, 0.126, -0.9)
             let ankle = knee + V3(0, 0, -0.553)
@@ -219,4 +231,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif

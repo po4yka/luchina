@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -468,8 +467,7 @@ extension SceneDrawing {
         }
         group(visible: alternate) { d in
             d.eyeDetail()
-            d.tapFlow(t, flow: phase(t, 0.119, 0.187), eye: true)
+            d.tapFlow(t, flow: 1, eye: true)
         }
     }
 }
-#endif

@@ -1,5 +1,5 @@
 {
-  "content": "8b1ce5f4d79b24ce",
+  "content": "93bb752060dcf4ec",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 3, both, medium: The instruction to operate the cooker does not address the conflicting Connecticut warning against adjusting appliance controls in the affected area. Readers cannot tell which controls they may safely touch. Card keeps Queensland (\"turn off the gas appliance\") and HSE (\"Turn the appliance off\"). Connecticut PURA says \"Don't adjust thermostats or appliance controls\". The card limits it to closing the gas at the appliance when the smell is weak.",
-          "resolution": null
+          "resolution": "Steps 1 to 3 use the Connecticut no-controls rule. Local advice about shutting off appliances is not a safe prerequisite to leaving an unknown installation."
         },
         {
           "text": "Step 3, 4, both, 1 high, 1 medium, 1 low: The exit and the time of the call were not clear, and a neighbour's home was excluded.",
@@ -344,6 +344,14 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "8b1ce5f4d79b24ce",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "93bb752060dcf4ec",
       "findings": []
     }
   ],

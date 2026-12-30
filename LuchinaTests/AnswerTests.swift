@@ -1,4 +1,5 @@
 import Foundation
+import MLXLibrary
 import FoundationModels
 @testable import Luchina
 import Synchronization
@@ -29,12 +30,11 @@ private func model(_ text: String = "STAND-IN", id: String = "model.test") throw
 
 private let english = AppLocale(language: .english, region: "US")
 private let russian = AppLocale(language: .russian, region: "RU")
-/// The guides that a release shows.
-private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews, withdrawals: GuideLibrary.bundledWithdrawals)
-/// Also the guides that wait for a review.
-private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+/// A library where all other guides are withdrawn.
+private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
-@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = reviewed) async throws -> AnswerFinder.Result {
+@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide) async throws -> AnswerFinder.Result {
     let finder = AnswerFinder()
     await finder.ask(question, app: app, library: library, packages: books)
     return try #require(finder.result)
@@ -57,14 +57,13 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let result = try await ask("How much is a ferry ticket?", books: [])
         #expect(!result.isEnough && result.evidence.isEmpty)
         let finder = AnswerFinder()
-        await finder.ask("  ", app: english, library: reviewed, packages: [])
+        await finder.ask("  ", app: english, library: everyGuide, packages: [])
         #expect(finder.result == nil && !finder.isSearching)
     }
 
     /// The control of subjects reads all guides. Its text must not reach the screen or the model.
-    @Test func aHiddenGuideIsNeverAPassage() async throws {
-        // Without a review record, a release shows only these guides.
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    @Test func aWithdrawnGuideIsNeverAPassage() async throws {
+        let library = appGuides
         let visible: Set = ["meeting-point", "share-status", "emergency-call"]
         #expect(Set(Guide.catalog(english, library: library).map(\.id)).isSubset(of: visible))
         for question in ["How do I treat a burn?", "How do I clean a wound?", "How do I store water?", "What do I pack for an evacuation?", "Is boiled water safe?"] {
@@ -73,7 +72,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
                 let steps = result.passages.compactMap { if case let .step(guide, _) = $0.target { guide.id } else { nil } }
                 return Set(steps + result.guides.map(\.id) + result.danger.map(\.id) + [result.urgent?.id].compactMap(\.self))
             }
-            // The question has a hidden guide, and only the complete library shows it.
+            // The question has a withdrawn guide, and only the complete library shows it.
             #expect(try await !guides(everyGuide).subtracting(visible).isEmpty, "\(question)")
             #expect(try await guides(library).isSubset(of: visible), "\(question)")
         }
@@ -130,8 +129,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
         #expect(try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide).urgent == nil)
         // A withdrawn guide is not on the screen, but the subject is still urgent.
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8)
-        let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list, showHidden: true))
+        let version = try #require(everyGuide.guides.first { $0.id == id }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(version)]}]}"#.utf8)
+        let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })
     }
@@ -152,20 +152,20 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     @Test func allBooksHaveAnAnswerInTheirLanguage() async throws {
         let books = try (1 ... 7).map { try book($0 == 7 ? "ru" : "en", id: "book.valley\($0)") }
         let finder = AnswerFinder()
-        await finder.ask("Паром", app: russian, library: reviewed, packages: books)
+        await finder.ask("Паром", app: russian, library: everyGuide, packages: books)
         #expect(finder.result?.passages.first?.language == "ru" && finder.result?.passages.first?.spoken.languageIdentifier == "ru")
         let slow = AnswerFinder(timeout: .zero)
-        await slow.ask("ferry", app: english, library: reviewed, packages: books)
+        await slow.ask("ferry", app: english, library: everyGuide, packages: books)
         #expect(slow.result?.slow.count == 7)
     }
     @Test func aNewQuestionStopsTheEarlierOne() async throws {
         let finder = AnswerFinder(), books = try [book("en")]
-        let first = Task { await finder.ask("How much is a ferry ticket?", app: english, library: reviewed, packages: books) }
+        let first = Task { await finder.ask("How much is a ferry ticket?", app: english, library: everyGuide, packages: books) }
         while !finder.isSearching { await Task.yield() }
-        await finder.ask("Where is the public well?", app: english, library: reviewed, packages: books)
+        await finder.ask("Where is the public well?", app: english, library: everyGuide, packages: books)
         await first.value
         #expect(finder.result?.question == "Where is the public well?" && !finder.isSearching)
-        let second = Task { await finder.ask("How much is a ferry ticket?", app: english, library: reviewed, packages: books) }
+        let second = Task { await finder.ask("How much is a ferry ticket?", app: english, library: everyGuide, packages: books) }
         while !finder.isSearching { await Task.yield() }
         finder.clear()
         await second.value
@@ -200,20 +200,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let subjects = SubjectCheck(english)
         for text in ["Two adults and one child, please", "She breathes well"] { #expect(subjects.isUrgent(text) && !subjects.namesDanger(text), "\(text)") }
         #expect(subjects.namesDanger("My son is drowning"))
-    }
-
-    @Test func aReleaseShowsOnlyMeasuredLanguages() {
-        for language in AppLanguage.allCases {
-            #expect(AnswerRelease.isAvailable(language, isDebug: true))
-            #expect(AnswerRelease.isAvailable(language, isDebug: false) == AnswerRelease.languages.contains(language))
-        }
-        // No language has reached the targets. `docs/ANSWERS.md` has the numbers.
-        #expect(AnswerRelease.languages.isEmpty)
-    }
-    @Test func theLinkIsOnlyInAnOpenAppWithoutDanger() {
-        #expect(AnswerRelease.hasLink(.english, isUrgent: false, isDebug: true))
-        for isUrgent in [true, nil] { #expect(!AnswerRelease.hasLink(.english, isUrgent: isUrgent, isDebug: true)) }
-        for language in AppLanguage.allCases { #expect(!AnswerRelease.hasLink(language, isUrgent: false, isDebug: false)) }
+        let russian = SubjectCheck(russian)
+        for text in ["Дверь ночью запирается, возьмите ключ с собой.", "Можете сделать кофе с собой?"] { #expect(!russian.namesDanger(text), "\(text)") }
+        for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
@@ -236,9 +225,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let foreign = try await ask("Who won the chess championship?", books: [book("en")], library: everyGuide)
         #expect(!foreign.isEnough && foreign.guides.isEmpty, "\(foreign.guides.map(\.id))")
         // A guide that the user cannot open is not a link.
-        let visible = Set(Guide.catalog(english, library: reviewed).map(\.id))
+        let visible = Set(Guide.catalog(english, library: everyGuide).map(\.id))
         for phrases in try #require(GuidePhrases.bundled["en"]).values {
-            #expect(GuideSearch(english, library: reviewed).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
+            #expect(GuideSearch(english, library: everyGuide).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
         }
     }
     @Test(arguments: [("en", "the lake looks like green paint", "algae-water"), ("ru", "озеро стало похоже на зелёную краску", "algae-water"),
@@ -277,8 +266,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let question = "Our house is flooding"
         let full = try await ask(question, app, books: [], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "flood-at-home")
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == (region == "GE" ? SearchTerms.call : nil))
         #expect(limited.danger.isEmpty)
     }
@@ -288,8 +276,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = AppLocale(language: language == "en" ? .english : .russian, region: "GE")
         let full = try await ask(question, app, books: [book(language)], library: everyGuide)
         #expect(full.isUrgent && full.urgent?.id == "tornado" && full.evidence.isEmpty)
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        let limited = try await ask(question, app, books: [], library: hidden)
+        let limited = try await ask(question, app, books: [], library: appGuides)
         #expect(limited.isUrgent && limited.urgent?.id == "emergency-call" && limited.danger.isEmpty)
     }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
@@ -368,8 +355,7 @@ func independentQuestions(_ language: String) async throws {
     let all = everyGuide
     let subjects = GuideSearch(app, library: all)
     let urgentGuides = Set(Guide.catalog(app, library: all).filter { $0.urgency == .immediate }.map { "guide:" + $0.id })
-    // A release hides the guides without an approval, so it can find fewer sources.
-    for (name, library) in [("all guides", all), ("release", reviewed)] {
+    for (name, library) in [("all guides", all)] {
         let known = Set(Guide.catalog(app, library: library).map { "guide:" + $0.id })
         var counts: [String: Int] = [:]
         for item in items {
@@ -507,7 +493,7 @@ func independentQuestions(_ language: String) async throws {
 private final class SlowModel: AnswerModel {
     private let started: AsyncStream<Void>.Continuation
     init(_ started: AsyncStream<Void>.Continuation) { self.started = started }
-    func write(_: any ModelPrompt) async throws -> String {
+    func write(_: AnswerPrompt) async throws -> String {
         started.yield()
         try await Task.sleep(for: .seconds(60))
         return ""
@@ -584,7 +570,7 @@ private final class SlowModel: AnswerModel {
         final class Counted: AnswerModel {
             let end: @Sendable () -> Void
             init(_ end: @escaping @Sendable () -> Void) { self.end = end }
-            func write(_: any ModelPrompt) async throws -> String { "text" }
+            func write(_: AnswerPrompt) async throws -> String { "text" }
             func close() async { end() }
         }
         let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { _ in
@@ -617,6 +603,25 @@ private final class SlowModel: AnswerModel {
         #expect(try FileManager.default.contentsOfDirectory(atPath: real.folder.appending(path: "Files").path) == [GemmaModel.file])
     }
 
+    /// MLX stops the app in the simulator, so the app must refuse the model there. `Packages/MLXLibrary` tests real models on a Mac.
+    @Test func aModelForMLXGivesAnErrorInTheSimulator() async throws {
+        let model = try package("model.mlx", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        await #expect(throws: MLXModel.Failure.unsupportedDevice) { try await host().write(prompt, with: model) }
+    }
+
+    @Test func theUserSelectsTheModel() throws {
+        let gemma = try package("model.gemma", type: "model", files: [GemmaModel.file: Data("a".utf8)], changes: ["memory": 1])
+        let other = try package("model.bonsai", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        let large = try package("model.large", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 64])
+        let all = [large, other, gemma]
+        // A second model does not replace Gemma without a selection.
+        #expect(AnswerModels.installed(all, selected: nil)?.id == gemma.id)
+        #expect(AnswerModels.installed(all, selected: other.id)?.id == other.id)
+        #expect(AnswerModels.installed(all, selected: large.id)?.id == gemma.id)
+        #expect(AnswerModels.installed([other], selected: gemma.id)?.id == other.id)
+        #expect(AnswerModels.installed([large], selected: nil)?.id == large.id)
+    }
+
     /// Runs a real file. Set `TEST_RUNNER_LANGUAGE_MODEL` to its path. It checks the library, not the quality of a text.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["LANGUAGE_MODEL"] != nil)) func theLibraryRunsAFile() async throws {
         let path = try #require(ProcessInfo.processInfo.environment["LANGUAGE_MODEL"])
@@ -624,7 +629,7 @@ private final class SlowModel: AnswerModel {
         defer { try? FileManager.default.removeItem(at: cache) }
         let model = try await GemmaModel(URL(filePath: path), cache: cache)
         // The test files of the library accept only short inputs. They have random weights, so their text ends only at the limit.
-        let prompt = TranslationPrompt(original: "Boil the water.", source: "en", target: "ka")
+        let prompt = AnswerPrompt(question: "What do I do with the water?", passages: ["Boil the water."])
         func run() async throws {
             do { print("LANGUAGE_MODEL text:", try await model.write(prompt)) } catch AnswerModelError.incomplete { print("LANGUAGE_MODEL incomplete") }
         }
@@ -656,7 +661,7 @@ private final class SlowModel: AnswerModel {
 private struct SystemModel: AnswerModel {
     func close() {}
 
-    func write(_ prompt: any ModelPrompt) async throws -> String {
+    func write(_ prompt: AnswerPrompt) async throws -> String {
         try await LanguageModelSession(instructions: prompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
     }
 }

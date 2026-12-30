@@ -161,9 +161,9 @@ Status on 27 December 2026: the code is complete and passes the simulator checks
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
 
-Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. On 29 December 2026 the owner removed the approval gate: the release shows all guides that are not withdrawn. Many current texts still have a check by one vendor only.
 
-On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review and approval rules](GUIDES.md#approval-gate) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
+On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review rules](GUIDES.md#publication-check) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
 
 | Topics | Target |
 | --- | ---: |
@@ -187,7 +187,7 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-062 | P0 | Play a CPR rhythm of 110 beats per minute with sound and a visible beat. Include the rate in the medical content review of LUC-061. Measure the rate for two minutes. Check silent mode and an audio interruption. |
 | LUC-063 | P0 | Explain how to make water safer by boiling, disinfection and filtration. State when a method does not work, such as with chemical contamination. Show the source for each time and quantity. Complete the medical content review. |
 | LUC-064 | P2 | Add a timer for sheltering after a nuclear explosion. Use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
-| LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require checks by models from two vendors and the approval of the owner for urgent phrases. Track these languages separately from the interface. |
+| LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require checks by models from two vendors for urgent phrases. Track these languages separately from the interface. |
 
 Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Models from two vendors checked all languages, and the owner approved them, so the app shows the 24 urgent phrases. No native speaker checked them.
 
@@ -227,7 +227,7 @@ P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](S
 
 Test widgets, Shortcuts, App Intents, the Action button, timers, notifications and Live Activities without private lock screen data. Confirm the user can always decline suggested modes.
 
-Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. Open: the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. The evacuation guide stays hidden until the owner approves it. No Live Activity exists. See [Preparedness experience](EXPERIENCE.md).
+Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. Open: the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. No Live Activity exists. See [Preparedness experience](EXPERIENCE.md).
 
 ## 1.0 — Release decision
 
@@ -279,7 +279,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 29 December 2026
 
-The public gallery has three tools and six steps in two app guides. Debug adds six internal examples. A separate review session with `-showHiddenGuides` can display **300 of the 412 studies**. All 112 studies without a matching source stay hidden. This work does not publish a safety model or change any guide approval.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **416 of the 417 studies on 411 steps in 105 guides**. `crashIgnition` stays hidden, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -288,51 +288,63 @@ The public gallery has three tools and six steps in two app guides. Debug adds s
 | Restore five [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) | Two models are in the sets above. Three more show the door and handle, observation of a seated person and head cover on a chair. A missing control now fails the test. Check the guide and step below the model. |
 | Prevent coverage loss in [CI](TESTING.md) | Compare available models by gallery, guide and model ID. Report moves, restored models, withdrawals and blocked sources. A new model cannot replace a lost one in this check. |
 
-The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. The first 145 studies have 63 current sources. The other 267 have 237. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
+The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
+
+We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. Then new transport, industrial and weather text changed the source of 13 models. Twelve match the new steps. The instruction for `crashIgnition` is no longer in its guide, so 111 models on 107 steps in 46 guides keep a comparison. The comparison with `9d1d0c5` shows 92 more available models (324 to 416). Count each model once. Five steps have two models each.
+
+| Shared step | What to compare |
+| --- | --- |
+| `choking-infant/3` | Support of the head and forearm, then hand contact on the back |
+| `eye-injury/1` | Water flow during a call and the position of the eyelids |
+| `home-fire/3` | Movement below smoke and a separate check of the door and handle |
+| `clothes-on-fire/2` | Cover of the face during the drop and the roll on the ground |
+| `older-fall/7` | Transfer to a support and the rise to a seat |
+
+The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to see both models with the current text. The report omits obsolete design instructions when the full guide needs review.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
-In Debug, compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique or give approval for any of the 188 steps that involve people.
+Compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique for any of the 188 steps that involve people.
 
 We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. The app includes no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
 
 We inspected all ten models in Debug on the iPhone 17e simulator with iOS 27.3. We checked the overview, front, side and top views at the start, middle and end. The last three views used Reduce Motion. Use the overview or top view to check both grips. In the side view, one person hides the other. Checks of distribution builds, VoiceOver and performance on a physical iPhone remain open.
 
-Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-gate) and the [medical content review](SPECIFICATION.md#medical-content-review) where applicable. Record a separate decision for the exact scene and guide content. A failed scene must leave approved text available. A withdrawn guide must also hide its scene.
+Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publication-check) and the [medical content review](SPECIFICATION.md#medical-content-review) where applicable. A failed scene must leave the text available. A withdrawn guide must also hide its scene.
 
 ### Phase 4. Guide coverage
 
-The bundle contains **133 guides and 1,180 steps**. The design register contains 125 records with 1,025 rows. Only **49 complete records with 399 steps** match the current guides. Another 76 records with 685 current steps need a new comparison. Eight guides with 96 steps need a first design. These are `break-free`, `fight-back`, `forced-labour`, `forced-marriage`, `hidden-tracker`, `kidnap-prevention`, `phone-surveillance` and `self-defence-law`.
+The bundle at `6ec9a7b` contains **193 guides and 1,534 steps**. The design register contains 147 records with 1,186 rows. **76 complete records with 608 steps** match the current guides. Another 71 records with 632 current steps need a new comparison. The other 46 guides with 294 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Public steps | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 55 | 445 | 0 | 403 | 42 |
-| [Soon](guide-scenes/soon.json) | 46 | 388 | 0 | 353 | 35 |
-| [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
-| Total | 125 | 1,025 | 6 | 920 | 99 |
+| [Immediate](guide-scenes/immediate.json) | 55 | 443 | 0 | 401 | 42 |
+| [Soon](guide-scenes/soon.json) | 67 | 548 | 0 | 318 | 230 |
+| [Plan](guide-scenes/plan.json) | 25 | 195 | 6 | 152 | 37 |
+| Total | 147 | 1,186 | 6 | 871 | 309 |
 
 #### The next 45 cards
 
-The 45 additional guides now contain 357 steps. The table counts linked designs and the models that the Debug gallery can load. Thirteen of these guide records still need a full comparison. The call from the shore (`fell-through-ice/2`) needs a new model.
+The 45 additional guides now contain 357 steps. The table counts linked designs and the models that the gallery can load. Eighteen of these guide records still need a full comparison. The call from the shore now has a model on `fell-through-ice/2`.
 
-| Group | Cards | Steps | Linked models | Available in Debug | Open visual proposals | Text first |
+| Group | Cards | Steps | Linked models | Available in the gallery | Open visual proposals | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| At home and at camp | 11 | 91 | 84 | 84 | 0 | 7 |
-| Snow, water and other outdoor hazards | 13 | 100 | 91 | 91 | 1 | 8 |
-| Care, search, protection and personal safety | 21 | 166 | 90 | 62 | 0 | 76 |
-| Total | 45 | 357 | 265 | 237 | 1 | 91 |
+| At home and at camp | 11 | 91 | 85 | 85 | 0 | 7 |
+| Snow, water and other outdoor hazards | 13 | 100 | 92 | 92 | 0 | 8 |
+| Care, search, protection and personal safety | 21 | 166 | 90 | 90 | 0 | 76 |
+| Total | 45 | 357 | 267 | 267 | 0 | 91 |
 
-For the 11 home and camp guides, 84 steps now have a model for design review. Keep the call and the next cards (camping carbon monoxide, step 2), shelter timing (radiation emergency, step 3), burns referral (road crash, step 7), reporting conditions (suspected explosive object, step 5) and shelter during a wildfire (wildfire near home, steps 3–5) as text. Inspect the 35 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
+For the 11 home and camp guides, 84 steps now have 85 models for design review. Keep the call and the next cards (camping carbon monoxide, step 2), shelter timing (radiation emergency, step 3), burns referral (road crash, step 7), reporting conditions (suspected explosive object, step 5) and shelter during a wildfire (wildfire near home, steps 3–5) as text. Inspect the 36 comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
 The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers the eight steps with a model after the linked smoke guide changed its Russian title. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
-The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 87 models, including 24 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 51 pairs of conditions at the same position in the player. Eight steps keep the text first.
+The 13 outdoor guides have 92 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 88 models, including 25 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 52 pairs of conditions at the same position in the player. Eight steps keep the text first.
 
 The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) defines 83 models. Seven earlier designs use **Safety examples**. For the 52 pairs of conditions, compare the available models at the same time and camera position. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
 
-Next, compare the 112 hidden studies with their current sources. Three have no separate step link (`smokeCrawl`, `iceVoice` and `crashIgnition`). Decide which need a new design. Then check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 91 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
+Next, check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 91 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 
@@ -347,7 +359,7 @@ The 99 entries marked **Text first** need information that a model cannot establ
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
-Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. Use `python3 scripts/verify-guide-scenes.py --compare origin/main` before a pull request. The [register tests](../scripts/tests/test_guide_scenes.py) and [coverage tests](../scripts/tests/test_scene_coverage.py) run in CI. They reject missing rows, activation of a hidden guide and an old or missing design of an active guide. For other guides, a stale content code or a missing design gives a warning. A Debug study of a changed guide stays hidden until a new review renews its content code. The tests cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
+Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. Use `python3 scripts/verify-guide-scenes.py --compare origin/main` before a pull request. The [register tests](../scripts/tests/test_guide_scenes.py) and [coverage tests](../scripts/tests/test_scene_coverage.py) run in CI. They reject missing rows, activation of a hidden guide and an old or missing design of an active guide. For other guides, a stale content code or a missing design gives a warning. A study of a changed guide stays hidden until a new review renews its content code. The tests cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
 
 ## Language rollout
 

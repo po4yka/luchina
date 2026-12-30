@@ -1,47 +1,20 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "poisoning",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "pills.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-29",
   "sources": {
-    "acid": {
-      "title": "Acid and chemical burns",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
-      "region": "GB",
-      "published": "2024-06-05",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "poison": {
       "title": "Poisoning",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/poisoning/",
       "region": "GB",
       "published": "2025-06-12",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "battery": {
-      "title": "Button batteries campaign: how to stay safe",
-      "publisher": "UK Office for Product Safety and Standards",
-      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
-      "region": "GB",
-      "published": "2019-06-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "eye": {
@@ -50,8 +23,17 @@
       "url": "https://www.nhs.uk/conditions/eye-injuries/",
       "region": "GB",
       "published": "2026-03-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcact": {
+      "title": "What to Do in a Chemical Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+      "region": "US",
+      "published": "2026-07-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -59,17 +41,44 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "adult": {
-      "title": "Adult basic life support Guidelines 2025",
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Button batteries campaign: how to stay safe",
+      "publisher": "UK Office for Product Safety and Standards",
+      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
+      "region": "GB",
+      "published": "2019-06-27",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -101,115 +110,43 @@
   "steps": [
     {
       "text": {
-        "en": "Get to safety first. For gas or fumes get everyone outside and stay out. Call emergency services immediately even without symptoms. No response? Call on speaker and check breathing now. No response and no normal breathing? If safe, start CPR immediately and follow the dispatcher. For chemicals, protect yourself, remove contaminated clothing and brush dry powder off skin only. Never rub the eyes. Immediately rinse exposed skin or eyes with plenty of water.",
-        "ru": "Сначала обеспечьте безопасность. При газе или испарениях выведите всех наружу и не возвращайтесь. Сразу звоните в экстренную службу даже без симптомов. Нет реакции? Звоните по громкой связи и сразу проверяйте дыхание. Нет реакции и нормального дыхания? Если безопасно, сразу начинайте СЛР и слушайте оператора. При химическом загрязнении защитите себя, снимите загрязнённую одежду и смахните сухой порошок только с кожи. Глаза не трите. Кожу или глаза сразу обильно промывайте водой."
+        "en": "Stay safe. For indoor fumes leave for clean air by a safe route. For a release outside, avoid the cloud and follow shelter or evacuation orders. Rinse splashed eyes immediately. For suspected poisoning, get emergency medical help now, even without symptoms.",
+        "ru": "Берегите себя. Если источник паров внутри, выйдите на чистый воздух безопасным путём. При выбросе снаружи избегайте облака и следуйте указаниям об укрытии или эвакуации. Если вещество попало в глаза, сразу промывайте их. При подозрении на отравление срочно обратитесь за экстренной медицинской помощью даже без симптомов."
       },
       "support": [
         {
-          "source": "rcuk",
-          "passage": "Expectations of a first aid provider"
+          "source": "poison",
+          "passage": "If you think someone has been poisoned"
+        },
+        {
+          "source": "eye",
+          "passage": "Chemicals in the eye"
+        },
+        {
+          "source": "cdcact",
+          "passage": "Get away, get the chemical off your body, get help"
         },
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
-          "source": "poison",
-          "passage": "Call 999 or go to A&E if"
-        },
-        {
-          "source": "poison",
-          "passage": "Symptoms of poisoning"
-        },
-        {
-          "source": "poison",
-          "passage": "Urgent advice: Call NHS 111 if"
-        },
-        {
-          "source": "acid",
-          "passage": "First aid for an acid or chemical burn"
-        },
-        {
-          "source": "eye",
-          "passage": "Go to A&E or call 999 if"
-        },
-        {
-          "source": "eye",
-          "passage": "How to wash your eye"
-        },
-        {
-          "source": "eye",
-          "passage": "How to treat an eye injury at home: Don't"
-        },
-        {
-          "source": "acid",
-          "passage": "Call 999 if"
-        },
-        {
-          "source": "acid",
-          "passage": "Important"
-        },
-        {
-          "source": "adult",
-          "passage": "Response and breathing"
-        },
-        {
-          "source": "adult",
-          "passage": "Recognising cardiac arrest"
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
         }
       ],
       "links": [
-        {
-          "guide": "opioid-overdose",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Possible opioid overdose",
-            "ru": "Возможная передозировка опиоидов"
-          }
-        },
-        {
-          "guide": "swallowed-battery-magnet",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Swallowed a button battery or magnet",
-            "ru": "Ребёнок проглотил батарейку-таблетку или магнит"
-          }
-        },
-        {
-          "guide": "eye-injury",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Eye injury or chemical in the eye",
-            "ru": "Травма глаза или химия в глазу"
-          }
-        },
-        {
-          "guide": "chemical-burn",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Chemical on the skin",
-            "ru": "Химический ожог кожи"
-          }
-        },
-        {
-          "guide": "carbon-monoxide",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Carbon monoxide",
-            "ru": "Угарный газ"
-          }
-        }
+        "chemical-release",
+        "chemical-decontamination",
+        "gas-smell",
+        "carbon-monoxide",
+        "eye-injury"
       ]
     },
     {
       "text": {
-        "en": "Watch the breathing. If the person does not respond and does not breathe normally (gasping is not normal), call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they breathe normally but respond poorly or not at all, turn them onto their side unless injured. Monitor breathing. Use the card “Unconscious but breathing”.",
-        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально (судорожные вздохи не норма), звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он дышит нормально, но реагирует плохо или никак, при отсутствии травмы поверните человека на бок. Следите за дыханием. Карточка «Без сознания, но дышит»."
+        "en": "Watch the breathing. If the person does not respond and does not breathe normally (gasping is not normal), call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they breathe normally but respond poorly or not at all, use the card “Unconscious but breathing”, then come back here.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально (судорожные вздохи не норма), звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он дышит нормально, но реагирует плохо или никак, действуйте по карточке «Без сознания, но дышит», затем вернитесь сюда."
       },
       "support": [
         {
@@ -219,11 +156,12 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
@@ -292,8 +230,8 @@
     },
     {
       "text": {
-        "en": "Slow or irregular breathing, severe drowsiness and tiny pupils may mean opioid overdose. Call an ambulance. No response and no normal breathing? Begin CPR immediately. If trained and naloxone is available, give it as instructed on the pack, including repeat use. Keep checking breathing and response.",
-        "ru": "Медленное или неровное дыхание, сильная сонливость и очень узкие зрачки могут указывать на передозировку опиоидов. Вызывайте скорую. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Если есть налоксон и вы обучены, применяйте по инструкции на упаковке, в том числе повторно. Следите за дыханием и реакцией."
+        "en": "No breathing, slow or irregular breathing, strong sleepiness, no response or very small pupils can mean an opioid overdose: call. If you have naloxone and are trained to use it, use it, and repeat as the packaging says.",
+        "ru": "Если человек не дышит, дышит медленно или неровно, очень сонный, не реагирует или у него очень маленькие зрачки, возможна передозировка опиоидов: звоните. Если у вас есть налоксон и вас учили им пользоваться, применяйте его, в том числе повторно, как сказано на упаковке."
       },
       "support": [
         {
@@ -304,28 +242,28 @@
     },
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once with clean water that is not hot and call the emergency number. Rinse for at least {eye} minutes and until medical help takes over. Use the card “Eye injury or chemical in the eye”. Keep the eye open and use plenty of water at low pressure.",
-        "ru": "Если вещество попало в глаз, сразу начинайте промывать его чистой негорячей водой и звоните в экстренную службу. Промывайте не меньше {eye} минут и пока вас не сменят медики. Действуйте по карточке «Травма глаза или химия в глазу». Держите глаз открытым, используйте много воды без сильного напора."
+        "en": "Start rinsing a chemical splash in the eye immediately with clean, cool or lukewarm water. Call emergency services while rinsing. Rinse for at least {eye} minutes. This is a minimum, not a stop time. Continue until medical help takes over. Follow emergency instructions for a chemical burn.",
+        "ru": "Если химикат попал в глаз, сразу промывайте его чистой прохладной или чуть тёплой водой. Одновременно вызовите экстренные службы. Промывайте не менее {eye} минут. Это минимум. Не прекращайте промывание, пока вас не сменят медики. При химическом ожоге выполняйте указания экстренной службы."
       },
       "support": [
         {
           "source": "eye",
-          "passage": "Go to A&E or call 999 if"
+          "passage": "Chemicals in the eye"
         },
         {
-          "source": "eye",
-          "passage": "How to wash your eye"
-        },
-        {
-          "source": "eye",
-          "passage": "How to treat an eye injury at home: Don't"
+          "source": "acid",
+          "passage": "First aid for chemical burns"
         }
+      ],
+      "links": [
+        "eye-injury",
+        "chemical-decontamination"
       ]
     },
     {
       "text": {
-        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it. Use plenty of running or poured water. Do not try to neutralise the chemical.",
-        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства. Используйте много проточной воды или лейте воду из ёмкости. Не пытайтесь нейтрализовать вещество."
+        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it.",
+        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства."
       },
       "support": [
         {
@@ -340,6 +278,9 @@
           "source": "acid",
           "passage": "Important"
         }
+      ],
+      "links": [
+        "chemical-decontamination"
       ]
     },
     {
@@ -378,5 +319,9 @@
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, do not use a phone nearby.",
+    "ru": "Если возможна утечка газа, не пользуйтесь телефоном рядом с ней."
+  }
 }

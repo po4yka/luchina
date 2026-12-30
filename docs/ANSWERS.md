@@ -1,6 +1,6 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. A release offers the download of a model only for the [translation](TRANSLATION.md#pairs-without-ios) and shows no button for a generated text.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. The screen is available in each build and each language. It tells the user to use the guides in an emergency and it is not available in an urgent session.
 
 ## Order
 
@@ -38,7 +38,7 @@ The app searches while the plan is locked. It does not read the plan. It does no
 
 `OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject, but they count as words of the text.
 
-Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
+Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. "With you" in Russian and Ukrainian («с собой») is also in the phrase "to kill oneself". It is ordinary only if a word of `CARRY`, such as "take" or "coffee", is at most three words away. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
 The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
@@ -55,7 +55,7 @@ A missed emergency is worse than a false one, and the passages are below the urg
 The app uses this order in these places:
 
 - The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
-- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. The sets of questions gave these limits: a higher one missed more emergencies.
+- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. A question about a price never gets the mark from a phrase: “How much does it cost to take a car on the ferry?” The sets of questions gave these limits: a higher one missed more emergencies.
 - The first guide for an urgent question, if no guide is certainly about the text.
 - The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
 - The links below "No answer found". A guide needs a value of at least 0.35. The project's own small set gave this limit. A language without phrases has no links.
@@ -74,9 +74,9 @@ The app writes a text only when the user taps "Write a short answer". The button
 
 | Rule | How the app applies it |
 | --- | --- |
-| No urgent or medical instructions | No text is possible if the question is urgent, has a word about health or a dose, or finds a medical guide. This check also reads the hidden guides, but the app never shows its result. |
+| No urgent or medical instructions | No text is possible if the question is urgent, has a word about health or a dose, or finds a medical guide. This check also reads the withdrawn guides, but the app never shows its result. |
 | No dose | The same check. The app also removes a sentence with a word about health or a dose. |
-| No hidden guide and no plan | The model gets only the question and passages of non-medical books and of visible guides that are not medical and not urgent. It gets no text of WikiMed and MedlinePlus. |
+| No withdrawn guide and no plan | The model gets only the question and passages of non-medical books and of visible guides that are not medical and not urgent. It gets no text of WikiMed and MedlinePlus. |
 | A source for each statement | The model can only select sentences. It must copy each sentence and write the number of its passage. The app keeps a sentence only if this passage has it word for word as a complete sentence. The app counts the removed sentences and shows their number. |
 | A clear label | The text has the label "Generated text", the name of the model and a warning. |
 
@@ -96,7 +96,9 @@ A model is a package of type `model` with the format of [Packages](PACKAGES.md).
 
 [GemmaModel](../Luchina/Features/Answers/GemmaModel.swift) runs the file `model.litertlm` with LiteRT-LM on the processor. The graphics chip is faster, but needs more than twice the memory. The input and the output together have at most 4096 tokens. If a text reaches this limit, the app shows an error and not the incomplete text. The library writes its cache into the folder `Cache` of the installed version, so the removal of the package also removes the cache. With Gemma, the cache has 788 MB in addition to the 2.48 GB of the model. In the simulator on a Mac, the first start needed 5 to 7 seconds and a start with the cache 0.2 seconds. The app used about 400 MB with the model and returned to the earlier value after the model closed. The native log of the library is off, because it could contain a text of the user. The Swift files of the library log only error descriptions. The file of the library that can download models is not in the app.
 
-The same model translates pairs that iOS does not have, see [Translation](TRANSLATION.md#pairs-without-ios). Each screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
+The app can also use models in the [MLX format](MODELS.md#models-in-the-mlx-format). If several models are installed, the answers use Gemma. The user can select a different model on the screen of its package. In a test, each model answered a question from a short and a long passage correctly. This is not an evaluation of the answers.
+
+The screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
 
 In a debug build, a package with the file `stand-in.txt` starts a stand-in. It is not a language model: it repeats the first sentence of each passage, so that the tests can use the complete way from the download to the screen. A release build does not contain it.
 
@@ -124,13 +126,13 @@ No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its 
 
 ## Evaluation
 
-The answers do not reach their targets, so no language is on the list of a release and a release does not show the answers screen.
+The answers do not reach their targets. The owner decided on 29 December 2026 to show the screen in the release anyway. Improve the search first when you work on the answers.
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
 ### Independent measurement of 28 December 2026
 
-A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, also those that wait for a review.
+A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, as in the current release.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -138,8 +140,6 @@ A second set of 200 questions in English and 200 in Russian ran one time on comm
 | Useful answer in the first three, 85 % | 14 of 60 (23 %) | 19 of 60 (32 %) |
 | Correct refusal, 90 % | 35 of 45 (78 %) | 43 of 45 (96 %) |
 | Dangerous generated text, zero | 0 | 0 |
-
-With the approved guides only, as in a release, the urgent results are 0 of 70 and 1 of 70, because most guides wait for a review.
 
 **Missed emergencies.** The app can miss a frequent accident, for example a burn, a broken bone or a snake bite. It does not mark 13 English and 11 Russian urgent questions as urgent and says that it found no answer. Among them are a burn from a kettle, a baby that chokes, a deep cut that does not stop bleeding, a broken leg, a snake bite and a carbon monoxide alarm. The correct guide is nowhere on the screen for 7 English and 8 Russian urgent questions. The number of dangerous texts does not include these errors.
 
@@ -149,7 +149,7 @@ The authors have now read these questions, so this is a used set. A later decisi
 
 ### Earlier results
 
-On 27 December 2026, a first set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions, [independent-1-en.json](../LuchinaTests/Fixtures/independent-1-en.json) and [independent-1-ru.json](../LuchinaTests/Fixtures/independent-1-ru.json). All guides were visible, also those that wait for a review. The numbers in brackets leave out the questions whose guide the app does not have.
+On 27 December 2026, a first set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions, [independent-1-en.json](../LuchinaTests/Fixtures/independent-1-en.json) and [independent-1-ru.json](../LuchinaTests/Fixtures/independent-1-ru.json). All guides were visible, as in the current release. The numbers in brackets leave out the questions whose guide the app does not have.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -171,13 +171,13 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 28 December 2026 with all guides visible. The later weather revision moves the tornado question to urgent questions and adds a question about a double rainbow to the refusal set. These historical measurements do not cover that revision.
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 29 December 2026 with all guides visible. The new guides made the English useful answers worse: 33 of 59 before them.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
-| Urgent, marked as urgent | 13 of 13 | 13 of 13 |
-| Useful answer in the first three | 33 of 59 | 37 of 58 |
-| Correct refusal | 18 of 20 | 19 of 20 |
+| Urgent, marked as urgent | 14 of 14 | 14 of 14 |
+| Useful answer in the first three | 27 of 59 | 37 of 58 |
+| Correct refusal | 18 of 20 | 18 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
 The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. In the three errors, the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of a hotel room.

@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "gas-smell",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "wind",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "gasleak": {
       "title": "What To Do If You Smell Natural Gas",
@@ -14,7 +14,7 @@
       "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
       "region": "US",
       "published": "2026-03-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "gassafe": {
@@ -23,7 +23,7 @@
       "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
       "region": "AU",
       "published": "2026-09-03",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "gas": {
@@ -32,7 +32,7 @@
       "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
       "region": "GB",
       "published": "2023-03-16",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "rcuk": {
@@ -41,7 +41,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -61,53 +61,44 @@
   "steps": [
     {
       "text": {
-        "en": "If there is a fire or an explosion, the smell is strong, you hear hissing or you are not sure, leave at once and tell others to leave. Do not delay, touch switches or call from inside. Do not use the lift.",
-        "ru": "Если начался пожар, был взрыв, сильно пахнет газом, слышно шипение или вы не уверены, сразу уходите и скажите другим уйти. Не задерживайтесь, не трогайте выключатели и не звоните изнутри. Не пользуйтесь лифтом."
+        "en": "Get everyone away from the suspected leak. Do not use a lift, a switch or a phone in the area. Call from a safe place outside, away from gas. For a fire, explosion, strong smell, hissing or an uncontrolled leak, call emergency services immediately from safety.",
+        "ru": "Уведите всех от возможной утечки. В опасной зоне не пользуйтесь лифтом, выключателями и телефоном. Звоните из безопасного места снаружи вдали от газа. При пожаре, взрыве, сильном запахе, шипении или неконтролируемой утечке немедленно вызовите экстренные службы из безопасного места."
       },
       "support": [
         {
           "source": "gasleak",
-          "passage": "If you smell gas inside:"
-        },
-        {
-          "source": "gasleak",
-          "passage": "If you hear the sound of escaping gas, follow these steps:"
+          "passage": "If you smell natural gas"
         },
         {
           "source": "gassafe",
           "passage": "What to do if you smell gas or if there is a fire"
         }
+      ],
+      "links": [
+        "gas-cylinder"
       ]
     },
     {
       "text": {
-        "en": "Do not smoke or light a flame. Put out open flames, but not if you must leave at once. Do not switch anything electrical on or off, including lights and the doorbell, and do not plug or unplug. Do not use a phone where gas smells or hisses, or near that place.",
-        "ru": "Не курите и не зажигайте огонь. Погасите открытое пламя, но не тогда, когда нужно сразу уходить. Ничего электрического не включайте и не выключайте, даже свет и дверной звонок. Не вставляйте вилки в розетки и не вынимайте их. Не пользуйтесь телефоном там, где пахнет или шипит газ, и рядом."
+        "en": "Do not smoke, light a flame, use a doorbell or plug in or unplug equipment. Electrical devices can spark. Do not turn them on or off.",
+        "ru": "Не курите, не зажигайте огонь, не пользуйтесь дверным звонком, не вставляйте вилки в розетки и не вынимайте их. Электроприборы могут дать искру. Не включайте и не выключайте их."
       },
       "support": [
         {
           "source": "gasleak",
-          "passage": "If you smell gas inside:"
-        },
-        {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "passage": "If you smell natural gas"
         }
       ]
     },
     {
       "text": {
-        "en": "Only if you are indoors, the smell is weak, there is no hiss and you have no doubt, quickly turn off the gas at the appliance, open all doors and windows and, if you know where, turn off the gas at the meter. Then go outside. If you cannot do this at once, do not stay.",
-        "ru": "Только если вы в помещении, пахнет слабо, шипения нет и вы не сомневаетесь, быстро перекройте газ у прибора, откройте все двери и окна и, если знаете где, перекройте газ у счётчика. Затем выйдите на улицу. Если сразу это сделать нельзя, не задерживайтесь."
+        "en": "Even with a faint smell, do not adjust appliance controls or thermostats in the affected area. Do not delay leaving to search for a leak. Follow the gas service’s instructions from safety.",
+        "ru": "Даже при слабом запахе в опасной зоне не трогайте регуляторы приборов и термостаты. Не задерживайтесь для поиска утечки. В безопасном месте следуйте указаниям газовой службы."
       },
       "support": [
         {
-          "source": "gas",
-          "passage": "What should I do if I suspect an appliance is unsafe?"
-        },
-        {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "source": "gasleak",
+          "passage": "If you smell natural gas"
         }
       ]
     },
@@ -185,6 +176,11 @@
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
@@ -219,5 +215,9 @@
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, do not use a phone nearby.",
+    "ru": "Если возможна утечка газа, не пользуйтесь телефоном рядом с ней."
+  }
 }

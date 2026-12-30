@@ -74,10 +74,8 @@ def check_review(code, record, content, ids):
     if decision is None:
         return False
     require(set(decision) == {"result", "by", "date", "content"} and decision["by"] == "owner"
-            and decision["result"] in {"approved", "rejected"}, f"{code} has an invalid decision")
+            and decision["result"] == "approved", f"{code} has an invalid decision")
     date.fromisoformat(decision["date"])
-    if decision["result"] == "rejected":
-        return False
     require(decision["content"] == content, f"{code} decision describes other content")
     require(len({check["vendor"] for check in record["checks"] if check["content"] == content}) >= 2,
             f"{code} needs checks of this content by models from two vendors")

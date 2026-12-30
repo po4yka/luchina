@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -49,13 +48,14 @@ import Testing
     }
 
     @Test func theChildsBackAndHeadStayOnTheMat() throws {
-        for i in 0 ... 60 {
-            let parts = VisualScene.childBreathing.drawing(at: Float(i) / 60).parts
+        for i in 0 ... 90 {
+            let parts = VisualScene.childBreathing.drawing(at: Float(i) / 90).parts
             let torso = try #require(parts.first { $0.size.x == 0.47 && $0.size.y == 0.76 })
             let skull = try #require(parts.first { $0.size == ChildPose.occiput })
             #expect(abs(torso.center.y - torso.size.z / 2 - ChildPose.support) < 0.0001)
             #expect(abs(skull.center.y - skull.size.z / 2 - ChildPose.support) < 0.0001)
-            if i == 20 { #expect(torso.size.z > 0.37) }
+            if i.isMultiple(of: 20) { #expect(torso.size.z < 0.32) }
+            if i % 20 == 10 { #expect(torso.size.z > 0.37) }
         }
     }
 
@@ -97,11 +97,11 @@ import Testing
             #expect(centers(scene, at: t, size: sole) == feet)
             #expect(centers(scene, at: t, size: pelvis) == hips)
             let parts = scene.drawing(at: t).parts
-            let arms = parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == 0.202 }
-            let forearms = parts.filter { $0.shape == .turned(.forearm) && $0.size.x == 0.145 }
+            let arms = parts.filter { $0.shape == .turned(.sleeve) && $0.size.x == AdultFigure.sleeve }
+            let forearms = parts.filter { $0.shape == .turned(.forearm) && $0.size.x == AdultFigure.forearmWidth }
             try #require(arms.count == 2 && forearms.count == 2)
-            #expect(arms.allSatisfy { abs($0.size.y - 0.538) < 0.0001 })
-            #expect(forearms.allSatisfy { abs($0.size.y - 0.411) < 0.0001 })
+            #expect(arms.allSatisfy { abs($0.size.y - AdultFigure.upperArm - 0.123) < 0.0001 })
+            #expect(forearms.allSatisfy { abs($0.size.y - AdultFigure.forearm - 0.041) < 0.0001 })
         }
     }
 
@@ -118,4 +118,3 @@ import Testing
         #expect(end[1].y + 0.36 < end[0].y)
     }
 }
-#endif
