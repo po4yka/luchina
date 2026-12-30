@@ -9,11 +9,11 @@
       "findings": [
         {
           "text": "Step 3 | Moderate | Both languages mention worsening breathing but omit reporting breathing difficulty already present at first assessment (Red Cross Chest Injury 111–121).",
-          "resolution": null
+          "resolution": "American Red Cross Chest Injury, lines 111–121. Step 3 now includes any breathing difficulty, including a problem present at the first check."
         },
         {
           "text": "Steps 3–4 | Moderate | Both languages omit positioning for shock when spinal injury is unlikely, including allowing a position that eases breathing (Red Cross Chest Injury 138–139).",
-          "resolution": null
+          "resolution": "American Red Cross Chest Injury, lines 138–139, and Shock, line 132. Step 3 now gives a position that eases breathing and limits lying flat to comfort. The current check of the movement exceptions stays open."
         }
       ]
     },
@@ -24,8 +24,79 @@
       "date": "2026-12-29",
       "content": "beed19d88f2b0339",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d495e9a2246623c1",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 — High: Neither language says to continue CPR until professionals take over or advise stopping, the person responds or breathes normally, or the rescuer is exhausted. The subsequent wound-care instructions could interrupt CPR. Source: RCUK L69–71.",
+          "resolution": "The monitoring step now gives full RCUK CPR endpoints. The opening step prioritises immediate action and dispatcher guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d495e9a2246623c1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2b5e41a3c85c9b18",
+      "findings": [
+        {
+          "text": "Step 3 — High: In both languages, the separate instruction to lie flat for shock can override the preceding restriction on moving someone with a suspected head, neck or back injury. Explicitly limit shock repositioning to cases without suspected spinal injury. Source: American Red Cross Chest Injury, lines 138–139 and 155–156.",
+          "resolution": "Step 3 separates trauma airway care and spinal precautions from alert shock positioning and protects breathing comfort per RCUK and Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2b5e41a3c85c9b18",
+      "findings": [
+        {
+          "text": "Step 3 | medium | There is no instruction for a person who is unresponsive but breathing normally. The positioning advice suits only a responsive person. 'Keeping the airway open takes priority' names no action, and the English does not say over what (the Russian says over keeping still). A layperson may leave the airway blocked or roll the person. The sources conflict, so the cautious UK rule should apply: do not use the recovery position in trauma, minimise neck movement and open the airway if needed, for example with a jaw thrust. | Source: RCUK Recovery position L82-83 and Cervical spinal motion restriction L175-178; compare Red Cross Chest Injury L157.",
+          "resolution": "Step 3 separates trauma airway care and spinal precautions from alert shock positioning and protects breathing comfort per RCUK and Red Cross."
+        },
+        {
+          "text": "Step 3 | low | The shock sentence makes lying flat depend only on comfort ('if comfortable'), but the source also exempts a person who prefers another position for breathing. It directly follows 'allow a position that helps breathing', so the two instructions compete for a breathless person in shock. The Russian 'если удобно' can also be read as 'if convenient' for the rescuer. State in both languages: lie flat unless another position is easier for the person's breathing or comfort. | Source: Red Cross Chest Injury L139; Red Cross Shock L132.",
+          "resolution": "Step 3 separates trauma airway care and spinal precautions from alert shock positioning and protects breathing comfort per RCUK and Red Cross."
+        },
+        {
+          "text": "Step 5 | low | 'Follow the dispatcher' appears twice in a row, which delays the instruction to continue CPR when read aloud. The Russian uses two different words ('Слушайте оператора. Слушайте диспетчера.'), which can sound like two different people to obey. Keep one sentence and one term. | Source: RCUK Cardiac arrest L69-71, which has a single call handler.",
+          "resolution": "The final step gives the dispatcher instruction once before the RCUK endpoints."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "52b26148e39154b0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "52b26148e39154b0",
+      "findings": []
     }
   ],
-  "content": "beed19d88f2b0339",
+  "content": "52b26148e39154b0",
   "decision": null
 }

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "electric-shock",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bhc": {
       "title": "Electric shock",
@@ -14,7 +14,7 @@
       "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
       "region": "AU",
       "published": "2021-12-17",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "burns": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
       "region": "GB",
       "published": "2026-03-31",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "hd": {
@@ -32,7 +32,7 @@
       "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
       "region": "AU",
       "published": "2025-09-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
@@ -41,7 +41,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not touch the person. For a fallen line or high voltage stay away, call emergency services and wait for clearance. For household current switch off at the mains if safe. Stay out of water. Once safe check response and breathing. Call an ambulance for loss of consciousness, abnormal breathing or heartbeat, burns or a fall from height. If unresponsive and not breathing normally start CPR now.",
-        "ru": "Не трогайте человека. При обрыве провода или высоком напряжении не приближайтесь, вызовите экстренную службу и ждите разрешения подойти. При бытовой травме отключите ток на щитке, если безопасно. Не входите в воду. Когда безопасно, проверьте реакцию и дыхание. При потере сознания, нарушении дыхания или сердцебиения, ожоге или падении с высоты вызовите скорую. Нет реакции и нормального дыхания — сразу начните СЛР."
+        "en": "For a fallen line stay in a vehicle touching it unless immediate danger forces escape. If outside, stay away. Stay more than {line} metres from fallen lines and anything they touch. Do not touch the person. For a fallen line or high voltage stay away, call emergency services and wait for clearance. For household current switch off at the mains if safe. Stay out of water. Once safe check response, airway and breathing. Call an ambulance for loss of consciousness, abnormal breathing or heartbeat, burns or a fall from height. If unresponsive and not breathing normally start CPR now. Even after a mild shock, seek medical assessment as soon as possible.",
+        "ru": "Если на машину упал провод, оставайтесь внутри, кроме случаев непосредственной опасности. Если вы снаружи, не приближайтесь. Держитесь дальше {line} метров от упавших проводов и всего, чего они касаются. Не трогайте человека. При обрыве провода или высоком напряжении не приближайтесь, вызовите экстренную службу и ждите разрешения подойти. При поражении бытовым электрическим током отключите ток на щитке, если безопасно. Не входите в воду. Когда безопасно, проверьте реакцию, проходимость дыхательных путей и дыхание. При потере сознания, нарушении дыхания или сердцебиения, ожоге или падении с высоты вызовите скорую. Нет реакции и нормального дыхания — сразу начните СЛР. Даже после слабого удара током как можно скорее обратитесь к врачу."
       },
       "support": [
         {
@@ -105,6 +105,18 @@
         {
           "source": "bhc",
           "passage": "Fallen powerlines"
+        },
+        {
+          "source": "bhc",
+          "passage": "Safe distance from fallen power lines"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I see my doctor?"
+        },
+        {
+          "source": "bhc",
+          "passage": "Fallen power lines"
         }
       ],
       "shortcuts": [
@@ -134,7 +146,7 @@
     {
       "text": {
         "en": "Never approach fallen lines or high voltage, even with a tool. For household electricity only, if you cannot switch off the power, call emergency services. Only if safe and dry, separate the person from the live part with a dry wooden broom handle. Do not touch the person.",
-        "ru": "Не приближайтесь к оборванным проводам и высокому напряжению даже с инструментом. Только при бытовой травме, если не удаётся отключить ток, звоните в экстренную службу. Лишь в сухом безопасном месте отделите человека от источника тока сухой деревянной ручкой метлы. Не касайтесь человека."
+        "ru": "Не приближайтесь к оборванным проводам и высокому напряжению даже с инструментом. Только при поражении бытовым электрическим током, если не удаётся отключить ток, звоните в экстренную службу. Лишь в сухом безопасном месте отделите человека от источника тока сухой деревянной ручкой метлы. Не касайтесь человека."
       },
       "support": [
         {
@@ -157,8 +169,8 @@
     },
     {
       "text": {
-        "en": "Treat fallen lines as live. Stay more than {line} metres from them and anything they touch. Never move a cable. Keep others away. Call emergency services and wait for authorised personnel to declare the area safe. Tell the person to keep still. If a line touches the vehicle, stay inside unless immediate danger forces an exit. Only if you must escape immediate danger, jump clear with feet close together. Do not walk out.",
-        "ru": "Считайте упавшие провода под напряжением. Держитесь дальше {line} метров от них и всего, чего они касаются. Не двигайте провод. Не подпускайте людей. Вызовите экстренные службы и дождитесь, пока специалисты подтвердят безопасность. Попросите человека не двигаться. Если провод касается машины, оставайтесь внутри, кроме случаев непосредственной угрозы. Только если нужно спастись от непосредственной опасности, выпрыгните, держа стопы вместе. Не выходите шагом."
+        "en": "Fallen lines only. For a fallen line stay in a vehicle touching it unless immediate danger forces escape. If outside, stay away. Stay over {line} metres from fallen lines and anything they touch. Keep others back. Call emergency services. Tell the person to keep still. In a vehicle touching a line stay inside unless in immediate danger. If forced to escape, jump clear with feet together. Do not walk out. Never move a cable. Wait for authorised clearance.",
+        "ru": "Только при обрыве провода. Если на машину упал провод, оставайтесь внутри, кроме случаев непосредственной опасности. Если вы снаружи, не приближайтесь. Держитесь дальше {line} метров от упавших проводов и всего, чего они касаются. Не подпускайте других. Вызовите экстренные службы. Попросите человека не двигаться. Если провод касается машины, оставайтесь внутри, кроме случаев непосредственной опасности. При вынужденном выходе выпрыгните, держа ступни вместе. Не выходите шагом. Не двигайте провод. Дождитесь разрешения специалистов."
       },
       "support": [
         {
@@ -180,13 +192,17 @@
         {
           "source": "bhc",
           "passage": "Powerlines and vehicle accidents"
+        },
+        {
+          "source": "bhc",
+          "passage": "Fallen power lines"
         }
       ]
     },
     {
       "text": {
-        "en": "When it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond, call the emergency number. If they also do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
-        "ru": "Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если человек не реагирует, звоните в экстренную службу. Если при этом нет нормального дыхания, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
+        "en": "Only when safe check response, airway and breathing. If unresponsive call emergency services. If also not breathing normally start CPR immediately and follow the dispatcher. For heavy bleeding follow the severe bleeding guide now.",
+        "ru": "Только когда безопасно, проверьте реакцию, проходимость дыхательных путей и дыхание. При отсутствии реакции вызовите экстренную помощь. Если при этом дыхание ненормальное или его нет, сразу начните СЛР и слушайте диспетчера. При сильном кровотечении сразу следуйте карточке о нём."
       },
       "support": [
         {
@@ -204,6 +220,10 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
@@ -253,8 +273,8 @@
     },
     {
       "text": {
-        "en": "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least {cooling} minutes. Then use the card “Burns and scalds”. Call an ambulance for an electrical burn.",
-        "ru": "Охлаждайте ожог, только когда ток отключён, а человек реагирует и ровно дышит. Как можно скорее держите ожог под прохладной проточной водой не меньше {cooling} минут. Затем действуйте по карточке «Ожоги». При электрическом ожоге вызовите скорую."
+        "en": "Electrical burns only. Call an ambulance. Never approach high voltage. Stay over {line} metres from fallen lines and anything they touch. Switch off household power if safe. Do not touch until power is isolated and the area safe. Check response and breathing. If unresponsive and not breathing normally start CPR. Do not move after a fall except for danger, airway or CPR. If alert with normal breathing, cool the burn with cool running water for at least {cooling} minutes. Remove nearby clothing and jewellery unless stuck. No oils or creams. Cover loosely with a non-stick dressing after cooling.",
+        "ru": "Только при электрических ожогах. Вызовите скорую. Не приближайтесь к высокому напряжению. Держитесь дальше {line} метров от оборванных проводов и всего, чего они касаются. Отключите бытовой ток, если безопасно. Не касайтесь человека, пока ток не отключён и опасность не устранена. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР. После падения не перемещайте, кроме случаев опасности, необходимости открыть дыхательные пути или провести СЛР. При ясном сознании и нормальном дыхании охлаждайте ожог прохладной проточной водой не менее {cooling} минут. Снимите рядом одежду и украшения, кроме прилипших. Без масел и кремов. После охлаждения свободно прикройте неприлипающей повязкой."
       },
       "support": [
         {
@@ -272,6 +292,14 @@
         {
           "source": "burns",
           "passage": "Immediate action"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "burns",
+          "passage": "First aid for burns"
         }
       ],
       "timer": "cooling"

@@ -1039,5 +1039,45 @@
       ["decision", "The side position requires normal breathing and no suspected injury.", "Text first. Check the return to CPR when breathing changes."],
       ["communication", "Calm support applies to an alert person.", "Text first. Avoid suggesting that posture identifies a psychological cause."]
     ]
+  },
+  "dislocation": {
+    "version": 2,
+    "content": "af1bc853a5e36675",
+    "steps": [
+      ["decision", "Assess breathing and bleeding before attending to the joint.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Protect broken skin and immobilise the joint.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check colour and sensation. Report a change to the dispatcher.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "insect-sting": {
+    "version": 2,
+    "content": "4c9f401133292d5d",
+    "steps": [
+      ["decision", "Check for anaphylaxis and give emergency care.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Distinguish other urgent signs and the infant referral.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Scrape a visible stinger sideways.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Limit cold contact and check for worsening symptoms.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "marine-sting": {
+    "version": 2,
+    "content": "eeec8c15e5f77f5d",
+    "steps": [
+      ["decision", "Get out safely and call for tropical Australian stings or emergency signs.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check breathing and protect embedded spines.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Seek care for persistent pain or delayed symptoms.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Keep the UK soak separate from Australian treatment.", "Text first. Check the time against the value table and keep the stop condition visible."],
+      ["decision", "Check the Australian location and species before choosing care.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "spider-scorpion": {
+    "version": 2,
+    "content": "f15484892ae6f162",
+    "steps": [
+      ["decision", "Recognise emergency signs after either injury.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Wash the sting and seek poison advice. Get care for a spider bite.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Separate US spider care from local advice and scorpion care.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Monitor response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
   }
 }

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "embedded-object",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abdomen": {
       "title": "Abdominal Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "bleed": {
@@ -23,7 +23,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "eye-injuries": {
@@ -41,7 +41,7 @@
       "url": "https://www.nhs.uk/conditions/eye-injuries/",
       "region": "GB",
       "published": "2026-03-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "eyepro": {
@@ -50,7 +50,7 @@
       "url": "https://medlineplus.gov/ency/article/000054.htm",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -59,7 +59,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -68,7 +68,16 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -101,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Do not pull it out or push it in. Do not press on an eye or open abdomen. Leave a chest wound uncovered.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Не вынимайте предмет и не вдавливайте его. Не давите на глаз или открытую рану живота. Рану груди не закрывайте."
+        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Do not pull it out or push it in. Do not press on an eye or open abdomen. Leave a chest wound uncovered. Use gloves if available. For severe external bleeding elsewhere press firmly on both sides of the object now. Do not push organs back. Loosely cover an open abdominal wound with clean dressings moistened with warm water or saline.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Не вынимайте предмет и не вдавливайте его. Не давите на глаз или открытую рану живота. Рану груди не закрывайте. По возможности наденьте перчатки. При другом сильном наружном кровотечении сразу сильно прижмите ткани с обеих сторон от предмета. Не вправляйте органы. Открытую рану живота свободно прикройте чистыми салфетками, смоченными тёплой водой или физраствором."
       },
       "support": [
         {
@@ -136,6 +145,18 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
+        },
+        {
+          "source": "bleed",
+          "passage": "Personal protective equipment"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects"
         }
       ],
       "shortcuts": [
@@ -150,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Do not press on the eye or an open abdomen. Leave a chest opening clear. Where safe press firmly beside the object. Never press on or remove it. If pressure fails to stop life-threatening limb bleeding, use a tourniquet above it. Otherwise maintain pressure until bleeding stops.",
-        "ru": "Не давите на глаз или открытую рану живота. Не закрывайте отверстие в груди. Если безопасно, сильно прижмите ткани по бокам от предмета. Не давите на него и не вынимайте. Если давление не останавливает опасное для жизни кровотечение из конечности, наложите жгут выше предмета. Без жгута продолжайте прижимать до остановки крови."
+        "en": "Do not press on an eye or open abdomen or block the chest opening. For chest bleeding press only on bleeding points beside the object without blocking the opening. For an embedded eye object loosely cover both eyes without pressure. For a large object in the eye tape a clean paper cup over it without touching it. For bleeding elsewhere press firmly beside the object, never on it. Do not remove it. If pressure fails for life-threatening limb bleeding keep pressing and use the tourniquet instructions in the next step now. Otherwise maintain pressure until bleeding stops. Away from eye, chest or open abdomen, check circulation and secure padding around the object with a bandage. Recheck warmth, colour and feeling beyond it. Loosen only the ordinary bandage if circulation worsens.",
+        "ru": "Не давите на глаз или открытую рану живота, не закрывайте отверстие в груди. При кровотечении из груди прижимайте только кровоточащие участки рядом с предметом, не закрывая отверстие. При застрявшем предмете в глазу свободно прикройте оба глаза без давления. Над крупным предметом в глазу закрепите пластырем чистый бумажный стаканчик без касания. При другом кровотечении сильно прижимайте ткани рядом с предметом, не сам предмет. Не вынимайте его. При продолжающемся вопреки давлению опасном для жизни кровотечении из конечности продолжайте давить и сразу следуйте указаниям о жгуте на следующем шаге. Иначе давите до остановки крови. Кроме случаев травмы глаза, груди или открытой раны живота, проверьте кровообращение и закрепите бинтом салфетки вокруг предмета. Снова проверьте тепло, цвет и чувствительность ниже. При ухудшении ослабьте только обычную повязку."
       },
       "support": [
         {
@@ -177,13 +198,37 @@
         {
           "source": "eyepro",
           "passage": "Embedded objects"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Foreign object embedded in the eye"
+        },
+        {
+          "source": "rcuk",
+          "passage": "First aid equipment and training"
+        },
+        {
+          "source": "bleed",
+          "passage": "Tourniquet use"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Circulation check"
+        },
+        {
+          "source": "bleed",
+          "passage": "Check for circulation"
+        },
+        {
+          "source": "bleed",
+          "passage": "Check circulation"
         }
       ]
     },
     {
       "text": {
-        "en": "Only if direct pressure fails to stop life-threatening limb bleeding. Place the tourniquet around the limb {above-min}–{above-max} cm above the injury, above any stuck object and off joints. Tighten until bleeding stops. Note the application time. Never loosen it. If bleeding persists a second tourniquet above the first may be necessary.",
-        "ru": "Только если прямое давление не остановило опасное для жизни кровотечение из конечности. Наложите жгут вокруг конечности на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время наложения. Не ослабляйте. Если кровь продолжает идти, может понадобиться второй жгут выше первого."
+        "en": "Only for life-threatening limb bleeding such as continuous or spurting blood despite pressure. Call an ambulance. Never remove or press on the object. Keep pressing beside it until bleeding stops, including without a tourniquet. If trained or dispatcher-directed apply a tourniquet now {above-min}–{above-max} cm above the wound, above the object and off joints. Tighten until bleeding stops. Record time. Never loosen it. If needed use a second above it.",
+        "ru": "Только при угрожающем жизни кровотечении из конечности, например если кровь продолжает течь непрерывно или бить струёй несмотря на давление. Вызовите скорую. Не вынимайте предмет и не давите на него. Прижимайте рядом до остановки крови, в том числе если жгута нет. Если обучены или по указанию диспетчера сразу наложите жгут на {above-min}–{above-max} см выше раны, выше предмета, вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте. Если нужно, наложите второй выше первого."
       },
       "support": [
         {
@@ -197,13 +242,21 @@
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "bleed",
+          "passage": "Signs of life-threatening bleeding and training"
         }
       ]
     },
     {
       "text": {
-        "en": "Get emergency department care even if the bleeding stops. Do not drive yourself.",
-        "ru": "Даже если кровь остановилась, немедленно обратитесь в приёмное отделение больницы. Не садитесь за руль сами."
+        "en": "Get emergency department care immediately, even if the bleeding stops. Do not drive yourself. Wait for the ambulance if one is coming.",
+        "ru": "Даже если кровь остановилась, немедленно обратитесь в приёмное отделение больницы. Не садитесь за руль сами. Если скорая уже едет, дождитесь её."
       },
       "support": [
         {
@@ -214,13 +267,45 @@
     },
     {
       "text": {
-        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
-        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+        "en": "After injury do not routinely turn the person. If less responsive or vomiting with normal breathing, turn onto the side only if needed to protect the airway, keeping the spine aligned. For suspected head, neck or back injury move only for safety, airway, CPR or bleeding control. Otherwise if alert lie flat if safe. Choose another position if it helps breathing or comfort. Do not raise legs. Avoid heat and cold. Give nothing by mouth. Watch response and breathing. If unresponsive and not breathing normally call emergency services and start CPR. Avoid pressure on the object. For abdominal injury without suspected head, neck or back injury bend knees if safe and painless. Check circulation. If an ordinary wound bleeds again remove the outer bandage and press on the original dressing beside the object.",
+        "ru": "После травмы не поворачивайте человека без необходимости. При снижении реакции или рвоте и нормальном дыхании поверните на бок только для защиты дыхательных путей, удерживая позвоночник ровно. При возможной травме головы, шеи или спины перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Иначе в ясном сознании можно лечь ровно, если безопасно. Выберите другую позу, если так удобнее или легче дышать. Не поднимайте ноги. Берегите от жары и холода. Не давайте есть или пить. Следите за реакцией и дыханием. При отсутствии реакции и нормального дыхания вызовите экстренную помощь и начните СЛР. Не давите на предмет. При травме живота без подозрения на травму головы, шеи или спины согните колени, если безопасно и не больно. Следите за кровообращением. Если обычная рана снова кровоточит, снимите наружный бинт и давите на первую салфетку рядом с предметом."
       },
       "support": [
         {
           "source": "shock",
           "passage": "Giving First Aid Care"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Avoid movement and pressure on an abdominal injury"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Avoid pressure on the object"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Suspected neck injury and monitoring response"
+        },
+        {
+          "source": "abdomen",
+          "passage": "General care"
+        },
+        {
+          "source": "bleed",
+          "passage": "Monitor for renewed bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Protect the airway"
+        },
+        {
+          "source": "chest",
+          "passage": "General care for suspected head, neck or back injury"
         }
       ]
     }

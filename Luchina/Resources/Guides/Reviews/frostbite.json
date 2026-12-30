@@ -1,5 +1,5 @@
 {
-  "content": "04a2857f04290752",
+  "content": "f128d2ad579f8d04",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -733,7 +733,7 @@
         },
         {
           "text": "Step 9 · Moderate · Both languages omit the explicit warning against hot baths, and Russian narrows the blister warning to puncturing alone (nhsfrost L72–78, nlmfrost L95–96).",
-          "resolution": null
+          "resolution": "NHS Frostbite and MedlinePlus Frostbite. Step 9 excludes hot baths and damage to blisters in both languages. The Russian text now includes damage other than puncture."
         }
       ]
     },
@@ -767,9 +767,92 @@
       "findings": [
         {
           "text": "Step 4 (low): Russian lists hair dryer, fire, and heater as examples of direct heat while English omits them; align both languages with nlmfrost DO NOT.",
-          "resolution": null
+          "resolution": "MedlinePlus Frostbite, direct heat precautions. Step 4 now gives the same examples of direct heat in both languages."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9572ec383758f0c3",
+      "findings": [
+        {
+          "text": "Step 1 — High — The hypothermia check omits infant-specific signs, including cold skin, floppiness, unusually low energy and refusal to feed. These can require emergency care even without shivering. Sources: nhshypo L26–33, cdcfrost L86–90.",
+          "resolution": "Step 1 uses NHS infant hypothermia signs."
+        },
+        {
+          "text": "Step 1 — Moderate — When wrapping someone with suspected hypothermia, the instructions omit covering the head. Source: nhshypo L48–50.",
+          "resolution": "Step 1 covers the head per NHS."
+        },
+        {
+          "text": "Step 6 — Moderate — Armpit warming is instructed before water warming regardless of access to medical care or warm water. The more cautious guidance reserves body heat for when immediate care and warm water are unavailable, and recommends protective dressings and transport when care is nearby. Sources: cdcfrost L121–126, nlmfrost L83–84.",
+          "resolution": "Step 6 reserves armpit warming for lack of warm water and safe delayed care per CDC."
+        },
+        {
+          "text": "Steps 9–11 — Moderate — The warnings omit avoiding smoking during recovery. Smoking can impair circulation in frostbitten tissue. Source: nlmfrost L95–97.",
+          "resolution": "Step 9 includes the MedlinePlus smoking precaution."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9572ec383758f0c3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0650b45886b3c49",
+      "findings": [
+        {
+          "text": "Step 7 — High. Both languages instruct immersion before checking the water with unaffected skin. Check that the water feels comfortably warm before immersion to prevent burns to numb tissue. Source: CDC Preventing Frostbite, lines 125–127.",
+          "resolution": "Step 7 now tests the water before immersion per CDC."
+        },
+        {
+          "text": "Steps 9–11 — Moderate. The card specifies a non-alcoholic drink but omits the prohibition on drinking alcohol throughout recovery. Alcohol can impair circulation. Source: MedlinePlus Frostbite, line 97; NHS Frostbite, line 78.",
+          "resolution": "Step 9 excludes alcohol through recovery per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0650b45886b3c49",
+      "findings": [
+        {
+          "text": "Step 6 (with step 7) | Severity: moderate | Issue: When care is far away and warm water is unavailable, the only fallback is warming the hands in the armpits. The card's scope also covers toes, cheeks, chin, nose and ears. The cloth method in step 7 needs warm water too, so these parts have no rewarming option. The source allows body heat for any affected area and gives fingers in the armpit only as an example. EN and RU share this gap. | Source: CDC Preventing Frostbite L126 ('warm the affected area using body heat. For example...'); NHS Frostbite L62 (warm the affected part gently with your hands).",
+          "resolution": "Step 6 extends body warmth to other areas under the same CDC restrictions."
+        },
+        {
+          "text": "Steps 9 and 11 | Severity: low | Issue: No step says not to drink alcohol. Step 9 carries over the source's smoking warning but drops alcohol from the same sentence. Step 11 only describes the drink to offer as non-alcoholic, which does not tell the person to avoid alcohol while waiting or during recovery. EN and RU share this gap. | Source: NHS Frostbite L78 ('do not drink alcohol'); MedlinePlus L97 (do not smoke or drink alcoholic beverages during recovery); NHS Hypothermia L65.",
+          "resolution": "Step 9 excludes alcohol through recovery per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f128d2ad579f8d04",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f128d2ad579f8d04",
+      "findings": []
     }
   ],
   "decision": null
