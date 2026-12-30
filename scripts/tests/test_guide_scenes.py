@@ -212,7 +212,7 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_report_shows_both_actions_on_the_same_step(self):
         for guide, number, pair in [
-            ("older-fall", 7, ("rollToSupport", "riseToSeat")),
+            ("choking-infant", 3, ("infantSupport", "infantBack")),
             ("road-crash", 1, ("crashPerimeter", "crashWarningLights")),
         ]:
             output = io.StringIO()

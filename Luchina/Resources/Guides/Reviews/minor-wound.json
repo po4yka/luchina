@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8483eeeb50011c12",
+      "findings": [
+        {
+          "text": "Steps 1–2, High, EN/RU: Move emergency escalation for embedded objects to the first screen alongside the pressure instructions (NHS Cuts and grazes L55–62).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2, Moderate, EN/RU: Distinguish cuts over approximately 5 cm needing urgent assessment from very large cuts needing emergency care (NHS Cuts and grazes L51–61).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, High, EN/RU: Add urgent assessment for soil, body fluids, persistent contamination and human, wild or stray animal bites (NHS Cuts and grazes L46–49).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8483eeeb50011c12",
+      "findings": [
+        {
+          "text": "Step 2 (low): Repeats emergency red flags and the stuck-object warning already covered in Step 1 (source cuts-and-grazes).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 (medium): Omits urgent advice for cuts larger than 5 cm or wounds that remain dirty after cleaning (source cuts-and-grazes).",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "content": "8483eeeb50011c12",
+  "decision": null
+}

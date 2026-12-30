@@ -165,6 +165,17 @@ Status on 26 December 2026: the guide format, the approval rule and the withdraw
 
 On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review rules](GUIDES.md#publication-check) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
 
+### Injury guides, 30 December 2026
+
+The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. It includes 22 new guides, 11 revised guides and the frostbite guide from the weather update. The related guide for a severe allergic reaction stays in Health and first aid. The new guides extend the original targets below.
+
+- Immediate danger covers internal bleeding, open chest wounds, abdominal injuries, embedded objects, amputation, tourniquets, spinal injuries and crush injuries.
+- Other injuries cover small wounds, punctures, wound infections, sprains, dislocations, rib injuries, finger injuries, splinters, face injuries, tooth injuries and sunburn. Separate guides cover insect stings, spiders and scorpions, and marine stings.
+- The topic, [search](SEARCH.md#guides-and-urgent-terms), links and step shortcuts use the local catalog. All nine interface languages have topic labels and search terms. The new [scene plans](guide-scenes/step-comparisons.md#injury-guides) do not enable public scenes.
+- **Before merge** — Resolve each open finding in the [review records](../Luchina/Resources/Guides/Reviews) and run the [publication check](GUIDES.md#publication-check). The release shows each merged guide. The owner requested a separate decision on `severe-bleeding` version 2 before the merge. Four guides refer to it, including `recovery-position`.
+
+### Original targets
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |
@@ -311,7 +322,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 425 studies on 418 steps in 113 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 425 studies on 420 steps in 113 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -322,7 +333,7 @@ The public gallery has three tools, six examples of objects and people, and six 
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-The [revised viewer checks](guide-scenes/revisions.json) now cover 113 models on 108 steps in 48 guides. The new `crashWarningLights` model shows the switch within safe reach in step 1. Some model sources changed again after that comparison. Use the [source register](../Luchina/Resources/StudySources.json) for the current step numbers. In the full gallery, five steps have more than one study. Count each step once.
+The [revised viewer checks](guide-scenes/revisions.json) now cover 113 models on 110 steps in 48 guides. The new `crashWarningLights` model shows the switch within safe reach in step 1. Some model sources changed again after that comparison. Use the [source register](../Luchina/Resources/StudySources.json) for the current step numbers. In the full gallery, three steps have more than one study. Count each step once.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -346,16 +357,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **259 guides and 1,850 steps**. The design register contains 171 records with 1,292 rows. **100 complete records with 721 steps** match the current guides. Another 71 records with 629 current steps need a new comparison. The other 88 guides with 500 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **281 guides and 1,949 steps**. The design register contains 193 records with 1,409 rows. **130 complete records with 898 steps** match the current guides. Another 63 records with 551 current steps need a new comparison. The other 88 guides with 500 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Steps with a player in the guide | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 67 | 489 | 0 | 369 | 120 |
-| [Soon](guide-scenes/soon.json) | 74 | 580 | 0 | 313 | 267 |
+| [Immediate](guide-scenes/immediate.json) | 75 | 539 | 0 | 375 | 164 |
+| [Soon](guide-scenes/soon.json) | 88 | 647 | 0 | 313 | 334 |
 | [Plan](guide-scenes/plan.json) | 30 | 223 | 6 | 149 | 68 |
-| Total | 171 | 1,292 | 6 | 831 | 455 |
+| Total | 193 | 1,409 | 6 | 837 | 566 |
 
 #### Additional gallery studies
 
