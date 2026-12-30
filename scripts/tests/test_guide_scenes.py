@@ -67,7 +67,7 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (194, 192))
+        self.assertEqual((total, linked), (203, 201))
         self.assertEqual(boards["pair"]["fell-through-ice/2"]["scene"], "iceVoice")
         self.assertNotIn("iceVoice", hidden)
         self.assertIsNone(boards["body"]["home-fire/8"]["scene"])
@@ -77,9 +77,9 @@ class GuideSceneTests(unittest.TestCase):
                      if group == "Study" and state == "withdrawn"]
         self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
                               "renew its code in StudySources.json, or delete the study")
-        for group, count in (("pair", 61), ("body", 88), ("hand", 43)):
+        for group, count in (("pair", 70), ("body", 88), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 438)
+        self.assertEqual(len(studies), 447)
         self.assertEqual(len(boards["objects"]), 244)
 
     def test_water_studies_match_the_current_instructions(self):
