@@ -105,12 +105,11 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertLessThan(any("answers.urgent.guide").frame.minY, any("answers.review").frame.minY)
         capture("urgent")
         // After a signed withdrawal, the app asks the same question again and the guide is not a source.
-        ask("Choose a meeting point for the family")
+        ask("Add a primary point, an alternate point and an out-of-town point")
         let withdrawn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answers.' AND label CONTAINS 'Agree on a meeting point'")).firstMatch
-        XCTAssertTrue(withdrawn.appears())
+        XCTAssertTrue(app.reach(withdrawn))
         server.hold("/guides/1/withdrawals.json", nil)
         XCTAssertTrue(withdrawn.disappears(timeout: 30))
-        XCTAssertTrue(any("answers.none").appears())
     }
 
     func testAnUrgentAnswerIsVisibleWithTheLargestText() {

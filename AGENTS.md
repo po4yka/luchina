@@ -92,6 +92,7 @@ Keep the selected skills and their references on the same revision.
   release list. If something is not good enough for users, finish it before the merge or do not merge it. Tell the
   user about a known limit in the interface. Use `#if DEBUG` only for test helpers, such as stand-ins and isolated
   storage. The withdrawal list and the check that the iPhone has the hardware stay, because they protect the user.
+  `scripts/tests/test_release_visibility.py` and `test_guide_scenes.py` check this in CI.
 - Keep startup, action cards, and local calculations available offline. A locked
   session must still allow access to emergency cards and the manual network check.
 - The project has no external specialists, such as a doctor, lawyer, instructor or native speaker.

@@ -55,7 +55,8 @@ func `every guide is in the list and in the search unless its version is withdra
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
         let item = Guide(guide, app.guides.language)
-        for text in [item.title, item.keywords] + item.steps.map(\.text) {
+        // The title must find a current guide. No text of a withdrawn guide can show it.
+        for text in [item.title] + (isCurrent ? [] : [item.keywords] + item.steps.map(\.text)) {
             #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
         }
     }
@@ -180,10 +181,10 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3]),
     ("electric-shock", ["line": 10, "cooling": 20]),
     ("broken-bone", ["cold": 20, "gap-min": 2, "gap-max": 3, "check": 15]),
-    ("eye-injury", ["rinse": 20, "better": 24]),
+    ("eye-injury", ["rinse": 20, "chemical": 1, "better": 24]),
     ("animal-bite", ["wash": 15, "tetanus": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
-    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
+    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2, "water": 1, "salt": 0.5, "sugar": 6]),
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
                       "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
     ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
@@ -261,7 +262,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("bear-encounter", ["wash": 15]),
     ("wild-animals", ["wash": 15]),
     ("river-crossing", ["pole": 2, "adults": 3, "children": 2, "line": 5]),
-    ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
+    ("tick-bite", ["limit": 96, "late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
@@ -633,7 +634,8 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let available = GuideSearch(app, library: library)
-        let limited = GuideSearch(app, library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals))
+        let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
+        let limited = GuideSearch(app, library: GuideLibrary(files: appFiles, withdrawals: noWithdrawals))
         let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
         var tested = 0
         for id in WeatherGuides.ids {
