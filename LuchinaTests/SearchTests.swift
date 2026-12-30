@@ -78,6 +78,14 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian), library: complete).find(query).first?.id == "forced-unlock")
     }
 
+    @Test func italianChatAndFrenchCatKeepDifferentDestinations() {
+        let italian = GuideSearch(app(.italian), library: complete)
+        #expect(italian.find("Chat violata!").first?.id == "messenger-access")
+        #expect(italian.near("Chat violate").first?.guide.id == "messenger-access")
+        #expect(GuideSearch(app(.italian), library: withdrawn).find("Chat violata").isEmpty)
+        #expect(GuideSearch.animalQuery("mon chat ne respire plus"))
+    }
+
     @Test func digitalAliasesDoNotOverrideEmergencyQueries() {
         let search = GuideSearch(app(.russian), library: complete)
         #expect(search.find("ЭЙРТАГ!").first?.id == "hidden-tracker")
@@ -86,6 +94,16 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(search.find("меня преследуют").first?.id == "being-followed")
         #expect(search.find("хочу покончить с собой").first?.id == "suicidal-thoughts")
         #expect(GuideSearch(app(.russian), library: withdrawn).find("хочу покончить с собой").first?.id == SearchTerms.call)
+    }
+
+    @Test func animalBitesLeadToHumanCareAndRespectWithdrawal() {
+        for (language, query) in [(AppLanguage.english, "My dog bit me!"), (.russian, "Меня укусила кошка")] {
+            let full = GuideSearch(app(language), library: complete)
+            #expect(full.find(query).first?.id == "animal-bite")
+            #expect(full.near(query).first?.guide.id == "animal-bite")
+            let hidden = GuideSearch(app(language), library: withdrawn)
+            #expect(!hidden.find(query).contains { $0.id == "animal-bite" || $0.isAnimal })
+        }
     }
 
     @Test func burnsAndStingsKeepTheirSpecificRoutes() {
