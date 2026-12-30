@@ -341,6 +341,36 @@ import XCTest
     }
     #endif
 
+    func testOutdoorExampleOpensPausedAndReturnsToTheSameStep() {
+        launch("en-001")
+        app.openTab(4)
+        tap("guides.outdoors")
+        tap("outdoors.preparation")
+        tap("guide.hiking-kit")
+        let instruction = app.staticTexts["guide.instruction"].firstMatch
+        XCTAssertTrue(instruction.appears())
+        let first = instruction.label
+        let entry = app.buttons["guide.study.navigationKit"]
+        XCTAssertTrue(app.reach(entry))
+        XCTAssertEqual(app.buttons.matching(identifier: "guide.study.navigationKit").count, 1)
+        XCTAssertFalse(app.buttons["scene.disclosure.navigationKit"].exists)
+        entry.tap()
+        XCTAssertTrue(app.staticTexts["scene.previewNotice"].firstMatch.appears())
+        let play = app.buttons["scene.play"].firstMatch
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        capture("Outdoor kit in 3D")
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.hasPrefix("What to pack for a hike · 1/5"))
+        tap("scene.returnToStep")
+        XCTAssertTrue(play.disappears())
+        XCTAssertTrue(instruction.appears())
+        XCTAssertEqual(instruction.label, first)
+        tap("guide.next")
+        XCTAssertTrue(app.buttons["guide.study.navigationKit"].disappears())
+    }
+
     func testTwoModelsShareOneGuideStep() {
         launch("en-GE")
         app.openTab(4)
@@ -381,6 +411,7 @@ import XCTest
         tap("guide.cpr-adult")
         let button = app.buttons["scene.disclosure.adultResponse"].firstMatch
         XCTAssertTrue(app.reach(button))
+        XCTAssertFalse(app.buttons["guide.study.adultResponse"].exists)
         button.tap()
         XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
         XCTAssertTrue(app.reach(app.buttons["scene.play"]))

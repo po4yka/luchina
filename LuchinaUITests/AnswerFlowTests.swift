@@ -129,6 +129,44 @@ final class AnswerFlowTests: XCTestCase {
         }
     }
 
+    /// No person speaks and no language is translated: both come from stand-ins.
+    func testTwoPeopleTalk() throws {
+        let server = try PackageServer()
+        defer { server.stop() }
+        server.publish(TestPackage(id: "speech.test", type: "speech", files: ["model.tzf": Data(count: 10), "vad.onnx": Data(count: 10)], changes: ["languages": ["en", "de"]]))
+        launch("en-001", ["-translationSource", "en", "-translationTarget", "de", "-translationStandIn", "-speechStandIn",
+                          "-packageTest", "ui-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        tap(any("translation.conversation"))
+        // One package has both languages, so one download is sufficient.
+        tap(app.buttons["speech.download"].firstMatch)
+        XCTAssertTrue(app.buttons["speech.start"].firstMatch.appears(timeout: 20))
+        let buttons = app.buttons.matching(identifier: "speech.start")
+        XCTAssertEqual(buttons.allElementsBoundByIndex.map(\.label), ["Speak, English", "Sprechen, Deutsch"])
+        buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["speech.stop"].appears())
+        XCTAssertFalse(app.buttons["speech.start"].firstMatch.isEnabled)
+        capture("conversation recording")
+        app.buttons["speech.stop"].tap()
+        XCTAssertTrue(app.staticTexts["[de] Where is the station?"].appears())
+        XCTAssertTrue(any("conversation.label").label.contains("Machine translation"))
+        // The app reads the first sentence too, although it finds the voices only now.
+        let isSpoken = expectation(for: NSPredicate(format: "exists == true AND label == 'Stop'"), evaluatedWith: app.buttons["conversation.speak"].firstMatch)
+        wait(for: [isSpoken], timeout: 60)
+        capture("conversation first")
+        buttons.element(boundBy: 1).tap()
+        tap(app.buttons["speech.stop"])
+        XCTAssertTrue(app.staticTexts["[en] Er kommt um 15:30 Uhr."].appears())
+        capture("conversation second")
+        XCTAssertTrue(app.reach(app.staticTexts["[de] Where is the station?"]))
+        // The screen says that it deletes the conversation.
+        app.openTab(4)
+        app.openTab(0)
+        XCTAssertTrue(app.buttons["speech.start"].firstMatch.appears())
+        XCTAssertFalse(any("conversation.translation").exists)
+    }
+
     func testTranslationExplainsWhatIsNotPossible() {
         // The simulator supports no pair at all, so this checks only the screen and its message, not the support for Georgian.
         launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])

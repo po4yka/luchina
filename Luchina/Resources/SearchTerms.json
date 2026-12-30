@@ -653,7 +653,8 @@
    "names": "Lawinemitgerissen",
    "exact": [
     "Lawine reißt mich mit"
-   ]
+   ],
+   "terms": "von Lawine erfasst"
   },
   "en": {
    "names": "caughtinavalanche",
@@ -667,7 +668,8 @@
    "names": "arrastraavalancha",
    "exact": [
     "me arrastra una avalancha"
-   ]
+   ],
+   "terms": "atrapado en avalancha"
   },
   "fr": {
    "names": "emportéavalanche",
@@ -686,7 +688,8 @@
    "names": "ზვავიმიმათრევს",
    "exact": [
     "ზვავი მიმათრევს"
-   ]
+   ],
+   "terms": "ზვავში მოვყევი"
   },
   "pl": {
    "names": "porwałalawina",
@@ -701,13 +704,15 @@
     "попал в лавину",
     "я попал в лавину",
     "меня захватила лавина"
-   ]
+   ],
+   "terms": "попал в лавину несёт лавиной"
   },
   "uk": {
    "names": "неселавина",
    "exact": [
     "мене несе лавина"
-   ]
+   ],
+   "terms": "потрапив під лавину"
   }
  },
  "battery-fire": {
@@ -1435,7 +1440,10 @@
   },
   "es": {
    "names": "monóxido carbono",
-   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases"
+   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases",
+   "exact": [
+    "monoxido de carvono"
+   ]
   },
   "fr": {
    "names": "monoxyde carbone",
@@ -1454,7 +1462,11 @@
    "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny"
   },
   "ru": {
-   "names": "угарный угорел"
+   "names": "угарный угорел",
+   "exact": [
+    "угарный газ",
+    "ugarny gaz"
+   ]
   },
   "uk": {
    "names": "чадний чадом",
@@ -5785,7 +5797,10 @@
    "terms": "tonie topi woda koło ratunkowe rzeka jezioro morze lina"
   },
   "ru": {
-   "names": "тонет тонущий"
+   "names": "тонет тонущий",
+   "exact": [
+    "человек тонет"
+   ]
   },
   "uk": {
    "names": "тоне потопає",
@@ -6526,7 +6541,10 @@
   },
   "es": {
    "names": "resaca",
-   "terms": "resaca arrastra mar adentro mar playa"
+   "terms": "resaca arrastra mar adentro mar playa",
+   "exact": [
+    "corriente de resaca"
+   ]
   },
   "fr": {
    "names": "courant d’arrachement baïne",
@@ -6545,7 +6563,10 @@
    "terms": "prąd wsteczny rozrywający morze plaża znosi"
   },
   "ru": {
-   "names": "отбойное течение уносит в море"
+   "names": "отбойное течение уносит в море",
+   "exact": [
+    "уносит в море течение"
+   ]
   },
   "uk": {
    "names": "відбійна течія",
@@ -6750,7 +6771,8 @@
    "names": "skały",
    "exact": [
     "spadające skały"
-   ]
+   ],
+   "terms": "spadające kamienie"
   },
   "ru": {
    "names": "камнепад камни",
@@ -7070,6 +7092,7 @@
    "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
    "terms": "удар ударили ножом",
    "exact": [
+    "упал сильное кровотечение",
     "сильно идет кровь",
     "ножевое ранение"
    ]
@@ -7926,7 +7949,10 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал выход заблокирован не могу выйти горит"
+   "names": "пожар отрезал выход заблокирован не могу выйти горит",
+   "exact": [
+    "дом горит не выйти"
+   ]
   },
   "uk": {
    "names": "пожежа відрізала",
@@ -8629,46 +8655,50 @@
    "names": "Wanderwaldbrand",
    "exact": [
     "Waldbrand beim Wandern"
-   ]
+   ],
+   "terms": "Waldbrand Wanderweg"
   },
   "en": {
    "names": "outdoors hiking trail campsite",
-   "terms": "wildfire forest fire camp flames trapped outside"
+   "terms": "wildfire forest fire camp flames trapped outside on trail"
   },
   "es": {
    "names": "senderismoincendio",
    "exact": [
     "incendio forestal senderismo"
-   ]
+   ],
+   "terms": "incendio forestal sendero"
   },
   "fr": {
    "names": "randonnéefeu",
    "exact": [
     "feu de forêt randonnée",
     "feu de forêt en randonnée"
-   ]
+   ],
+   "terms": "feu de forêt en randonnée"
   },
   "it": {
    "names": "escursioneincendio",
    "exact": [
     "incendio boschivo escursione"
-   ]
+   ],
+   "terms": "incendio bosco sentiero"
   },
   "ka": {
    "names": "ტყეში ლაშქრობა",
-   "terms": "ხანძარი"
+   "terms": "ხანძარი ტყის ბილიკზე"
   },
   "pl": {
    "names": "lesie szlaku",
-   "terms": "pożar w"
+   "terms": "pożar w lasu na szlaku"
   },
   "ru": {
    "names": "походе тропа палатка поход",
-   "terms": "пожар в лесу огонь горит лес лагерь трава склон"
+   "terms": "пожар в лесу огонь горит лес лагерь трава склон лесной походе"
   },
   "uk": {
    "names": "лісі поході",
-   "terms": "пожежа в"
+   "terms": "пожежа в лісова поході"
   }
  },
  "wildfire-smoke": {
@@ -13947,6 +13977,810 @@
   },
   "ka": {
    "names": "არ რეაგირებს"
+  }
+ },
+ "avalanche-self": {
+  "de": {
+   "names": "Lawinentraining Selbstrettung üben"
+  },
+  "en": {
+   "names": "avalanche self rescue practice training"
+  },
+  "es": {
+   "names": "práctica de autorrescate en avalanchas"
+  },
+  "fr": {
+   "names": "entraînement au sauvetage en avalanche"
+  },
+  "it": {
+   "names": "esercitazione di autosoccorso in valanga"
+  },
+  "ka": {
+   "names": "ზვავში თვითგადარჩენის ვარჯიში"
+  },
+  "pl": {
+   "names": "ćwiczenia samoratowania w lawinie"
+  },
+  "ru": {
+   "names": "тренировка самоспасения в лавине подготовка"
+  },
+  "uk": {
+   "names": "тренування самопорятунку в лавині"
+  }
+ },
+ "await-rescue": {
+  "de": {
+   "names": "auf Rettung warten"
+  },
+  "en": {
+   "names": "waiting for rescuers"
+  },
+  "es": {
+   "names": "esperar rescate"
+  },
+  "fr": {
+   "names": "attendre les secours"
+  },
+  "it": {
+   "names": "attesa soccorsi"
+  },
+  "ka": {
+   "names": "მაშველების მოლოდინი"
+  },
+  "pl": {
+   "names": "czekam na ratowników"
+  },
+  "ru": {
+   "names": "жду спасателей"
+  },
+  "uk": {
+   "names": "чекаю на рятувальників"
+  }
+ },
+ "bear-encounter": {
+  "de": {
+   "names": "Bär Begegnung"
+  },
+  "en": {
+   "names": "bear encounter"
+  },
+  "es": {
+   "names": "encuentro oso"
+  },
+  "fr": {
+   "names": "rencontre ours"
+  },
+  "it": {
+   "names": "incontro orso"
+  },
+  "ka": {
+   "names": "დათვთან შეხვედრა"
+  },
+  "pl": {
+   "names": "spotkanie z niedźwiedziem"
+  },
+  "ru": {
+   "names": "встреча с медведем медведь"
+  },
+  "uk": {
+   "names": "зустріч з ведмедем"
+  }
+ },
+ "camp-hygiene": {
+  "de": {
+   "names": "Lagerhygiene Abfälle"
+  },
+  "en": {
+   "names": "camp hygiene waste food"
+  },
+  "es": {
+   "names": "higiene campamento residuos"
+  },
+  "fr": {
+   "names": "hygiène camping déchets"
+  },
+  "it": {
+   "names": "igiene campeggio rifiuti"
+  },
+  "ka": {
+   "names": "ბანაკის ჰიგიენა ნარჩენები"
+  },
+  "pl": {
+   "names": "higiena obozu odpady"
+  },
+  "ru": {
+   "names": "гигиена лагеря отходы еда"
+  },
+  "uk": {
+   "names": "гігієна табору відходи"
+  }
+ },
+ "canyon-flood": {
+  "de": {
+   "names": "Sturzflut Schlucht"
+  },
+  "en": {
+   "names": "flash flood canyon"
+  },
+  "es": {
+   "names": "riada cañón"
+  },
+  "fr": {
+   "names": "crue soudaine canyon"
+  },
+  "it": {
+   "names": "piena improvvisa gola"
+  },
+  "ka": {
+   "names": "უეცარი წყალდიდობა ხეობაში"
+  },
+  "pl": {
+   "names": "powódź błyskawiczna wąwóz"
+  },
+  "ru": {
+   "names": "паводок ущелье затопило каньон"
+  },
+  "uk": {
+   "names": "раптовий паводок ущелина"
+  }
+ },
+ "exposed-heat": {
+  "de": {
+   "names": "Hitze ohne Schatten"
+  },
+  "en": {
+   "names": "heat no shade steppe"
+  },
+  "es": {
+   "names": "calor sin sombra"
+  },
+  "fr": {
+   "names": "chaleur sans ombre"
+  },
+  "it": {
+   "names": "caldo senza ombra"
+  },
+  "ka": {
+   "names": "სიცხე ჩრდილის გარეშე"
+  },
+  "pl": {
+   "names": "upał bez cienia"
+  },
+  "ru": {
+   "names": "жара степь без тени"
+  },
+  "uk": {
+   "names": "спека без тіні"
+  }
+ },
+ "find-water": {
+  "de": {
+   "names": "Trinkwasser finden"
+  },
+  "en": {
+   "names": "find drinking water trail"
+  },
+  "es": {
+   "names": "buscar agua potable"
+  },
+  "fr": {
+   "names": "trouver eau potable"
+  },
+  "it": {
+   "names": "trovare acqua potabile"
+  },
+  "ka": {
+   "names": "სასმელი წყლის პოვნა"
+  },
+  "pl": {
+   "names": "szukanie wody pitnej"
+  },
+  "ru": {
+   "names": "источник где найти воду"
+  },
+  "uk": {
+   "names": "знайти питну воду"
+  }
+ },
+ "forest-night": {
+  "de": {
+   "names": "Übernachtung Wald"
+  },
+  "en": {
+   "names": "night in forest"
+  },
+  "es": {
+   "names": "noche en bosque"
+  },
+  "fr": {
+   "names": "nuit en forêt"
+  },
+  "it": {
+   "names": "notte nel bosco"
+  },
+  "ka": {
+   "names": "ტყეში ღამისთევა"
+  },
+  "pl": {
+   "names": "nocleg w lesie"
+  },
+  "ru": {
+   "names": "ночёвка в лесу"
+  },
+  "uk": {
+   "names": "ночівля в лісі"
+  }
+ },
+ "hiking-kit": {
+  "de": {
+   "names": "Wanderausrüstung"
+  },
+  "en": {
+   "names": "hiking gear pack"
+  },
+  "es": {
+   "names": "equipo senderismo"
+  },
+  "fr": {
+   "names": "équipement randonnée"
+  },
+  "it": {
+   "names": "attrezzatura escursione"
+  },
+  "ka": {
+   "names": "სალაშქრო აღჭურვილობა"
+  },
+  "pl": {
+   "names": "ekwipunek turystyczny"
+  },
+  "ru": {
+   "names": "собрать рюкзак в поход"
+  },
+  "uk": {
+   "names": "спорядження в похід"
+  }
+ },
+ "lost-child-outdoors": {
+  "de": {
+   "names": "imWaldverirrt",
+   "exact": [
+    "Kind im Wald verirrt"
+   ],
+   "terms": "Kind Wald verirrt"
+  },
+  "en": {
+   "names": "lostinwoods",
+   "exact": [
+    "child lost in woods",
+    "I got separated from adults",
+    "I got separated from the adults"
+   ]
+  },
+  "es": {
+   "names": "niñoperdidobosque",
+   "exact": [
+    "niño perdido bosque"
+   ],
+   "terms": "niño perdido bosque"
+  },
+  "fr": {
+   "names": "enfantperduforêt",
+   "exact": [
+    "enfant perdu forêt"
+   ],
+   "terms": "enfant perdu forêt"
+  },
+  "it": {
+   "names": "bambinopersobosco",
+   "exact": [
+    "bambino perso bosco"
+   ],
+   "terms": "bambino perso bosco"
+  },
+  "ka": {
+   "names": "ბავშვიტყეშიდაიკარგა",
+   "exact": [
+    "ბავშვი ტყეში დაიკარგა"
+   ],
+   "terms": "ბავშვი ტყეში დაიკარგა"
+  },
+  "pl": {
+   "names": "lesiezgubiłem",
+   "exact": [
+    "dziecko zgubiło się w lesie"
+   ],
+   "terms": "dziecko zgubiło lesie"
+  },
+  "ru": {
+   "names": "лесупотерялся",
+   "exact": [
+    "отстал от взрослых ребёнок потерялся в лесу"
+   ]
+  },
+  "uk": {
+   "names": "лісізагубився",
+   "exact": [
+    "дитина загубилася в лісі"
+   ],
+   "terms": "дитина загубилася лісі"
+  }
+ },
+ "map-compass": {
+  "de": {
+   "names": "Karte Kompass Orientierung"
+  },
+  "en": {
+   "names": "map compass navigation"
+  },
+  "es": {
+   "names": "mapa brújula orientación"
+  },
+  "fr": {
+   "names": "carte boussole orientation"
+  },
+  "it": {
+   "names": "mappa bussola orientamento"
+  },
+  "ka": {
+   "names": "რუკა კომპასი ორიენტაცია"
+  },
+  "pl": {
+   "names": "mapa kompas orientacja"
+  },
+  "ru": {
+   "names": "карта компас ориентирование"
+  },
+  "uk": {
+   "names": "карта компас орієнтування"
+  }
+ },
+ "out-of-water": {
+  "de": {
+   "names": "Wasseraufgebraucht",
+   "exact": [
+    "Wasser aufgebraucht"
+   ],
+   "terms": "Wasser aufgebraucht"
+  },
+  "en": {
+   "names": "outofwater",
+   "exact": [
+    "ran out of water"
+   ]
+  },
+  "es": {
+   "names": "cantimploravacía",
+   "exact": [
+    "sin agua en ruta"
+   ],
+   "terms": "sin agua ruta"
+  },
+  "fr": {
+   "names": "gourdevide",
+   "exact": [
+    "plus d’eau en randonnée"
+   ],
+   "terms": "plus d’eau randonnée"
+  },
+  "it": {
+   "names": "finitaacquaescursione",
+   "exact": [
+    "finita acqua escursione"
+   ],
+   "terms": "finita acqua escursione"
+  },
+  "ka": {
+   "names": "წყალიგამითავდა",
+   "exact": [
+    "წყალი გამითავდა"
+   ],
+   "terms": "წყალი გამითავდა"
+  },
+  "pl": {
+   "names": "zabrakłowody",
+   "exact": [
+    "zabrakło wody"
+   ],
+   "terms": "zabrakło wody"
+  },
+  "ru": {
+   "names": "закончиласьвода",
+   "exact": [
+    "закончилась вода в походе"
+   ]
+  },
+  "uk": {
+   "names": "закінчиласявода",
+   "exact": [
+    "закінчилася вода"
+   ],
+   "terms": "закінчилася вода"
+  }
+ },
+ "report-coordinates": {
+  "de": {
+   "names": "Koordinaten Breitengrad Längengrad"
+  },
+  "en": {
+   "names": "coordinates latitude longitude"
+  },
+  "es": {
+   "names": "coordenadas latitud longitud"
+  },
+  "fr": {
+   "names": "coordonnées latitude longitude"
+  },
+  "it": {
+   "names": "coordinate latitudine longitudine"
+  },
+  "ka": {
+   "names": "კოორდინატები განედი გრძედი"
+  },
+  "pl": {
+   "names": "współrzędne geograficzne"
+  },
+  "ru": {
+   "names": "координаты широта долгота"
+  },
+  "uk": {
+   "names": "координати широта довгота"
+  }
+ },
+ "river-rescue": {
+  "de": {
+   "names": "Flussrettung Person mitgerissen"
+  },
+  "en": {
+   "names": "river rescue person swept away"
+  },
+  "es": {
+   "names": "persona arrastrada rescate río"
+  },
+  "fr": {
+   "names": "secourir personne emportée rivière"
+  },
+  "it": {
+   "names": "persona trascinata soccorso fiume"
+  },
+  "ka": {
+   "names": "მდინარემწაიღო",
+   "exact": [
+    "ადამიანი მდინარემ წაიღო"
+   ],
+   "terms": "ადამიანი მდინარემ წაიღო"
+  },
+  "pl": {
+   "names": "ratowanie porwanego przez rzekę"
+  },
+  "ru": {
+   "names": "спасениенареке",
+   "exact": [
+    "человека уносит рекой спасение на реке"
+   ]
+  },
+  "uk": {
+   "names": "людину несе річкою"
+  }
+ },
+ "separated-hiker": {
+  "de": {
+   "names": "Wanderer vermisst Gruppe getrennt"
+  },
+  "en": {
+   "names": "missing hiker separated group"
+  },
+  "es": {
+   "names": "excursionista desaparecido grupo"
+  },
+  "fr": {
+   "names": "randonneur disparu groupe séparé"
+  },
+  "it": {
+   "names": "escursionista disperso gruppo"
+  },
+  "ka": {
+   "names": "დაკარგული მოლაშქრე ჯგუფი"
+  },
+  "pl": {
+   "names": "zaginiony turysta grupa"
+  },
+  "ru": {
+   "names": "отсталотгруппы пропалтурист",
+   "exact": [
+    "отстал пропал участник похода"
+   ]
+  },
+  "uk": {
+   "names": "зник учасник походу"
+  }
+ },
+ "stranded-injury": {
+  "de": {
+   "names": "Wanderer verletzt gehunfähig"
+  },
+  "en": {
+   "names": "injured hiker cannot walk"
+  },
+  "es": {
+   "names": "senderista herido no camina"
+  },
+  "fr": {
+   "names": "randonneur blessé ne marche plus"
+  },
+  "it": {
+   "names": "escursionista ferito non cammina"
+  },
+  "ka": {
+   "names": "დაშავებული მოლაშქრე ვერ დადის"
+  },
+  "pl": {
+   "names": "ranny turysta nie chodzi"
+  },
+  "ru": {
+   "names": "неможетидти",
+   "exact": [
+    "травма поход не может идти"
+   ]
+  },
+  "uk": {
+   "names": "травма в поході не може йти"
+  }
+ },
+ "swept-downstream": {
+  "de": {
+   "names": "Flussreißtmich",
+   "exact": [
+    "Fluss reißt mich mit"
+   ],
+   "terms": "Fluss reißt"
+  },
+  "en": {
+   "names": "sweptdownstreamrapids",
+   "exact": [
+    "swept downstream",
+    "swept away by a river",
+    "swept away by the river current",
+    "swept away in a river",
+    "swept away at a river crossing",
+    "river current sweeping me away",
+    "i fell into rapids",
+    "fast river dragging me",
+    "lost my footing fording a river",
+    "how to float down a fast river",
+    "swept downstream rapids"
+   ]
+  },
+  "es": {
+   "names": "mearrastra",
+   "exact": [
+    "me arrastra el río"
+   ],
+   "terms": "arrastra río"
+  },
+  "fr": {
+   "names": "larivièreemporte",
+   "exact": [
+    "emporté par la rivière"
+   ],
+   "terms": "emporté rivière"
+  },
+  "it": {
+   "names": "mitrascina",
+   "exact": [
+    "mi trascina il fiume"
+   ],
+   "terms": "trascina fiume"
+  },
+  "ka": {
+   "names": "მდინარემწამიღო",
+   "exact": [
+    "მდინარემ წამიღო"
+   ],
+   "terms": "მდინარემ წამიღო"
+  },
+  "pl": {
+   "names": "porwałmnienurt",
+   "exact": [
+    "porwał mnie nurt rzeki"
+   ],
+   "terms": "porwał nurt rzeki"
+  },
+  "ru": {
+   "names": "уноситрекой уноситрека сноситтечением",
+   "exact": [
+    "меня уносит река",
+    "меня унесло течением реки",
+    "меня уносит течением реки",
+    "снесло на переправе",
+    "унесло течением в реке",
+    "уносит речным течением",
+    "я упал в пороги",
+    "сильное течение реки тащит меня",
+    "сбило с ног на переправе",
+    "как держаться на воде в бурной реке",
+    "меня уносит река поток"
+   ]
+  },
+  "uk": {
+   "names": "мененесерічкою",
+   "exact": [
+    "мене несе річкою"
+   ],
+   "terms": "несе річкою"
+  }
+ },
+ "trail-wildfire": {
+  "de": {
+   "names": "Waldbrandgefahr vor der Wanderung Fluchtwege planen"
+  },
+  "en": {
+   "names": "hike preparation wildfire risk escape plan"
+  },
+  "es": {
+   "names": "plan de evacuación por incendio antes de la excursión"
+  },
+  "fr": {
+   "names": "préparer une randonnée risque incendie itinéraire de secours"
+  },
+  "it": {
+   "names": "preparazione escursione rischio incendi vie di fuga"
+  },
+  "ka": {
+   "names": "ლაშქრობის დაგეგმვა ტყის ხანძრის საფრთხე"
+  },
+  "pl": {
+   "names": "planowanie wycieczki zagrożenie pożarowe drogi ewakuacji"
+  },
+  "ru": {
+   "names": "подготовка к походу пожарная опасность пути отхода"
+  },
+  "uk": {
+   "names": "підготовка до походу пожежна небезпека шляхи відходу"
+  }
+ },
+ "trip-plan": {
+  "de": {
+   "names": "Tourenplan Rückkehrzeit"
+  },
+  "en": {
+   "names": "trip plan return time"
+  },
+  "es": {
+   "names": "itinerario hora regreso"
+  },
+  "fr": {
+   "names": "itinéraire heure de retour"
+  },
+  "it": {
+   "names": "itinerario ora rientro"
+  },
+  "ka": {
+   "names": "მარშრუტი დაბრუნების დრო"
+  },
+  "pl": {
+   "names": "plan trasy godzina powrotu"
+  },
+  "ru": {
+   "names": "маршрут контрольное время возвращения"
+  },
+  "uk": {
+   "names": "маршрут час повернення"
+  }
+ },
+ "wet-clothes": {
+  "de": {
+   "names": "nasse Kleidung"
+  },
+  "en": {
+   "names": "wet clothes soaked"
+  },
+  "es": {
+   "names": "ropa mojada"
+  },
+  "fr": {
+   "names": "vêtements trempés"
+  },
+  "it": {
+   "names": "vestiti bagnati"
+  },
+  "ka": {
+   "names": "სველი ტანსაცმელი"
+  },
+  "pl": {
+   "names": "przemoczona odzież"
+  },
+  "ru": {
+   "names": "промокла одежда насквозь"
+  },
+  "uk": {
+   "names": "мокрий одяг"
+  }
+ },
+ "whiteout": {
+  "de": {
+   "names": "Schneesturm keine Sicht"
+  },
+  "en": {
+   "names": "whiteout blizzard visibility"
+  },
+  "es": {
+   "names": "ventisca sin visibilidad"
+  },
+  "fr": {
+   "names": "blizzard visibilité nulle"
+  },
+  "it": {
+   "names": "bufera di neve visibilità"
+  },
+  "ka": {
+   "names": "ქარბუქი ხილვადობა"
+  },
+  "pl": {
+   "names": "zamieć śnieżna widoczność"
+  },
+  "ru": {
+   "names": "метель пурга белая мгла"
+  },
+  "uk": {
+   "names": "хуртовина видимість"
+  }
+ },
+ "wild-animals": {
+  "de": {
+   "names": "aggressives Wildtier Wildschwein"
+  },
+  "en": {
+   "names": "aggressive wild animal boar"
+  },
+  "es": {
+   "names": "animal salvaje jabalí"
+  },
+  "fr": {
+   "names": "animal sauvage sanglier"
+  },
+  "it": {
+   "names": "animale selvatico cinghiale"
+  },
+  "ka": {
+   "names": "გარეული ცხოველი გარეული ღორი"
+  },
+  "pl": {
+   "names": "dzikie zwierzę dzik"
+  },
+  "ru": {
+   "names": "дикий зверь кабан волк"
+  },
+  "uk": {
+   "names": "дика тварина кабан"
+  }
+ },
+ "wilderness-no-signal": {
+  "de": {
+   "names": "kein Empfang Wandern"
+  },
+  "en": {
+   "names": "no signal hiking"
+  },
+  "es": {
+   "names": "sin cobertura senderismo"
+  },
+  "fr": {
+   "names": "aucun réseau randonnée"
+  },
+  "it": {
+   "names": "senza segnale escursione"
+  },
+  "ka": {
+   "names": "ლაშქრობაში კავშირი არ არის"
+  },
+  "pl": {
+   "names": "brak zasięgu szlak"
+  },
+  "ru": {
+   "names": "нет связи в походе"
+  },
+  "uk": {
+   "names": "немає зв’язку в поході"
   }
  }
 }

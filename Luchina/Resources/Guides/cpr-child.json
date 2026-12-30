@@ -357,8 +357,8 @@
     },
     {
       "text": {
-        "en": "Unable to give breaths? Start compressions now. After {first-breaths} attempts at rescue breaths, start compressions at once, even if the chest did not rise. If a firm surface is right there, use it. Press on the lower half of the breastbone. For an infant, put your hands around the chest and press with both thumbs. For a child aged {infant} year or older, or if your thumbs are too weak, use the heel of one or both hands, fingers off the ribs, arms straight.",
-        "ru": "Не можете делать вдохи? Сразу начинайте нажатия. После {first-breaths} попыток вдохов сразу начинайте нажатия, даже если грудь не поднялась. Рядом твёрдая поверхность — используйте её. Нажимайте на нижнюю половину грудины. Младенцу обхватите грудь и давите двумя большими пальцами. Ребёнку от {infant} года или если пальцы слабы, давите основанием одной или двух ладоней, пальцы не на рёбрах, руки прямые."
+        "en": "Clear signs of life but no normal breathing? Continue breaths alone. If signs stop, start compressions.\nNo clear signs of life? Unable to give breaths? Start compressions now. After {first-breaths} attempts at rescue breaths, start compressions at once, even if the chest did not rise. If a firm surface is right there, use it. Press on the lower half of the breastbone. For an infant, put your hands around the chest and press with both thumbs. For a child aged {infant} year or older, or if your thumbs are too weak, use the heel of one or both hands, fingers off the ribs, arms straight.",
+        "ru": "Есть явные признаки жизни, но нет нормального дыхания? Продолжайте только вдохи. Если признаки исчезли, начинайте нажатия.\nНет явных признаков жизни? Не можете делать вдохи? Сразу начинайте нажатия. После {first-breaths} попыток вдохов сразу начинайте нажатия, даже если грудь не поднялась. Рядом твёрдая поверхность — используйте её. Нажимайте на нижнюю половину грудины. Младенцу обхватите грудь и давите двумя большими пальцами. Ребёнку от {infant} года или если пальцы слабы, давите основанием одной или двух ладоней, пальцы не на рёбрах, руки прямые."
       },
       "support": [
         {
@@ -380,9 +380,22 @@
         {
           "source": "nhs",
           "passage": "Chest compressions: general guidance"
+        },
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation. Signs of life without normal breathing"
         }
       ],
       "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 15,
+          "label": {
+            "en": "Signs of life without normal breathing",
+            "ru": "Признаки жизни без нормального дыхания"
+          }
+        },
         {
           "guide": "cpr-child",
           "version": 2,

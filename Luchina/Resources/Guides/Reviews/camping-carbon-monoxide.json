@@ -1,5 +1,5 @@
 {
-  "content": "1951ab49cb7a924c",
+  "content": "06acb7537b9443a6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,7 +54,7 @@
         },
         {
           "text": "Step 4, both, 1 medium: Sources differ about exceptions for indoor heaters and lamps.",
-          "resolution": "No change. Step 4 forbids every portable fuel appliance inside a tent, awning, caravan or cabin, and the scope separates built-in, correctly installed appliances. This is the stricter reading where the sources differ about indoor heaters and lamps."
+          "resolution": "Changed. NI Direct gives an exception for a correctly installed and maintained permanent fixture. The step now separates those appliances in vehicles and boats from portable equipment and barbecues. Cheshire Fire and Rescue excludes fuel-burning devices from tents."
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: Manufacturer instructions and checks of gas equipment and hoses are omitted.",
@@ -293,6 +293,122 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b51aec9f045f798d",
+      "findings": [
+        {
+          "text": "Step 1: Evacuation without an alarm depends on recognising a listed combustion source. NHS advises going outside whenever poisoning is suspected. Health Canada warns against trying to locate the source after an alarm.",
+          "resolution": "Changed. Step 1 covers any suspicion and any alarm, without a search for the source (NHS and Health Canada)."
+        },
+        {
+          "text": "Steps 2–3: Step 2 directs every suspected case to emergency services, while step 3 gives specific emergency criteria. Health Canada supports automatic emergency calls after an alarm. NHS distinguishes suspected symptoms requiring urgent advice from severe symptoms requiring emergency care.",
+          "resolution": "Changed. Step 2 distinguishes an alarm or severe symptoms from the need for urgent medical advice in every suspected case. Step 3 covers recognition and transport (Health Canada and NHS)."
+        },
+        {
+          "text": "Step 4: The outdoor-only equipment list omits generators, despite identifying them as a poisoning source in step 1. Health Canada explicitly prohibits indoor generator use.",
+          "resolution": "Changed. Step 4 includes portable fuel-burning generators in the outdoor-only list (Health Canada)."
+        },
+        {
+          "text": "Step 6: A level surface alone omits the fire-resistant support requirement. Cheshire Fire specifies bricks or paving slabs and warns against using packaging or public benches.",
+          "resolution": "Changed. Step 6 specifies level bricks or paving slabs. It excludes packaging and locations by benches (Cheshire Fire)."
+        },
+        {
+          "text": "Step 7: Outdoor gas-cylinder storage omits protection from direct sunlight and freezing temperatures, both explicitly required by Cheshire Fire.",
+          "resolution": "Changed. Step 7 adds protection from direct sunlight and freezing temperatures (Cheshire Fire)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "de5c114c31b693c1",
+      "findings": [
+        {
+          "text": "Steps 4 and 6 omit generator separation from occupied buildings. Health Canada requires fuel-burning generators to operate at least 6 metres from any home or building. The card's 6-metre rule concerns only spacing between tents and caravans.",
+          "resolution": "Changed. Step 4 uses a separate value for the Health Canada minimum distance from homes and buildings. The distance between tents and caravans in step 6 remains independent."
+        },
+        {
+          "text": "Step 4 omits checking gas equipment and hoses before use. nidirect requires undamaged appliances and securely attached, undamaged hoses, with replacement or non-use if uncertain.",
+          "resolution": "Changed. Step 4 requires checking the appliance, hoses and their connections and prohibits use in case of doubt (nidirect)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6b08e739a8e06b65",
+      "findings": [
+        {
+          "text": "Step 4. The generator instructions omit exhaust direction and protection of nearby or downwind openings. The six-metre distance alone does not address exhaust entering occupied spaces. Health Canada requires directing exhaust away from open windows and doors and closing openings nearest to or downwind from the generator. Step 6 gives only a general warning about fumes.",
+          "resolution": "Changed. The generator step now directs exhaust away from openings and calls for closing nearby and downwind doors and windows. The Health Canada quote was aligned to the current page without changing the distance."
+        },
+        {
+          "text": "Step 5. The warning about residual fumes covers only barbecues, leaving users without the same warning for other recently used fuel-burning camping equipment. Cheshire Fire and Rescue warns that fuel-burning devices, including camping stoves, heaters and lanterns, can release dangerous fumes for hours after use.",
+          "resolution": "Changed. The post-use warning covers stoves, heaters, fuel-burning lamps and barbecues. Cheshire Fire and Rescue describes prolonged fumes from the full group."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26544ba3218f8e1d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26544ba3218f8e1d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f92442319ab6aa90",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f92442319ab6aa90",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU): The 6 metre generator distance is given only \"from buildings\" / \"от зданий\", but the card covers tents, awnings, caravans and boat cabins. A camper could read this as no minimum distance from an occupied tent or caravan. The advice to direct exhaust away from openings gives no distance, and the RU text names only windows and doors. Evidence: the card scope lists tent, awning, caravan and boat cabin; Health Canada says at least 6 metres from \"any home or building\"; Cheshire Fire says exhaust from fuel-burning devices used outdoors \"should not vent into enclosed shelters\". The supplied sources give no separate figure for tents, so applying the 6 metres to occupied shelters would be a cautious extension.",
+          "resolution": "Changed. Step 4 now names homes and buildings as in Health Canada guidance. It explicitly directs exhaust away from shelter openings and prevents fumes entering tents, awnings, caravans and cabins as required by Cheshire Fire. The source does not establish a separate measured distance for tents, so the card does not assign one."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06acb7537b9443a6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06acb7537b9443a6",
+      "findings": []
     }
   ],
   "decision": null

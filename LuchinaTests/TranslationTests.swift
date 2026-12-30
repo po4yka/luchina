@@ -23,6 +23,38 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(translator.output == .none)
     }
 
+    @Test func aConversationKeepsTheSentencesOfBothPeople() async {
+        let conversation = Conversation(translator: translator())
+        let first = await conversation.add("Where is the station?", from: "en", to: "de", app: app)
+        #expect(first?.translation == "<Where is the station?>" && conversation.heard == nil)
+        _ = await conversation.add("Um 15:30 Uhr.", from: "de", to: "en", app: app)
+        #expect(conversation.turns.map(\.source) == ["de", "en"] && Set(conversation.turns.map(\.id)).count == 2)
+        // The speaker sees the text that has no translation. iOS does not get it.
+        #expect(await conversation.add("He is not breathing", from: "en", to: "de", app: app) == nil)
+        #expect(conversation.translator.output == .urgent && conversation.heard?.text == "He is not breathing")
+        #expect(conversation.turns.count == 2 && calls.texts.count == 2)
+        // The emergency call must stay on the screen after the call, which moves the app to the background.
+        conversation.stop()
+        #expect(conversation.translator.output == .urgent && conversation.heard != nil && conversation.turns.count == 2)
+        conversation.delete()
+        #expect(conversation.translator.output == .none && conversation.heard == nil && conversation.turns.isEmpty)
+    }
+
+    @Test func aStoppedSentenceIsNotInTheConversation() async {
+        let conversation = Conversation(translator: translator())
+        let work = Task { await conversation.add("Where is the station?", from: "en", to: "de", app: app) }
+        work.cancel()
+        #expect(await work.value == nil && conversation.turns.isEmpty && conversation.heard == nil && calls.texts.isEmpty)
+    }
+
+    /// The app translates only the first part of a long text, but the danger can be in the rest.
+    @Test func theEndOfALongTextCanBeUrgent() async {
+        let translator = translator()
+        await translator.check("en", "de")
+        await translator.translate(String(repeating: "We are at the station. ", count: 50) + "He is not breathing", from: "en", to: "de", app: app)
+        #expect(translator.output == .urgent && calls.texts.isEmpty)
+    }
+
     /// An error in an urgent text is dangerous, so iOS never gets it.
     @Test func anUrgentTextIsNotTranslated() async {
         let translator = translator()

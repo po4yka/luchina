@@ -78,6 +78,16 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test func animalBitesLeadToHumanCareAndRespectWithdrawal() {
+        for (language, query) in [(AppLanguage.english, "My dog bit me!"), (.russian, "Меня укусила кошка")] {
+            let full = GuideSearch(app(language), library: complete)
+            #expect(full.find(query).first?.id == "animal-bite")
+            #expect(full.near(query).first?.guide.id == "animal-bite")
+            let hidden = GuideSearch(app(language), library: withdrawn)
+            #expect(!hidden.find(query).contains { $0.id == "animal-bite" || $0.isAnimal })
+        }
+    }
+
     @Test func burnsAndStingsKeepTheirSpecificRoutes() {
         let search = GuideSearch(app(.ukrainian), library: complete)
         for (text, id) in [("Термічний опік!", "burns"), ("опік парою", "burns"),

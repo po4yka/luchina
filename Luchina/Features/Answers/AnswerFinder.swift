@@ -155,10 +155,11 @@ final class AnswerFinder {
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
         if case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
-        // A passage about one word in the question can outrank the complete guide name.
-        // Keep the emergency route and the evidence rules independent of guide order.
-        if let best = found.3, !next.isEnough || (best.isExact && !next.isUrgent && !next.hasGuide) {
-            let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best.guide.id } else { false } }
+        // A passage about the same words can rank above a complete guide query.
+        // Keep explicit destinations first without changing emergency or evidence checks.
+        if let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
+            let best = match.guide.id
+            let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
             if let step = Self.rank(question, steps).first ?? steps.first {
                 next.passages = Array(([step] + next.passages.filter { $0 != step }).prefix(Self.limit))
                 next.hasGuide = true

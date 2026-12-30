@@ -22,6 +22,12 @@ A step can link to a guide by its exact title in the language of the steps. Some
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
 
+### Outdoor survival
+
+Open **Guides → Outdoor survival** or **Browse guides → By topic → Outdoor survival**. The section is also available from urgent access before setup and with a locked plan. These routes use the same catalog. The ten subjects include related guides from first aid, supplies and disasters. **Immediate action** lists each urgent guide once. The top-level count is the number of distinct guides. If the catalog has no matching guides, the entry is absent. A blank search restores the entry. The emergency list still opens directly.
+
+A step can offer a choice such as self-rescue or help from the bank. **Previous step** follows the choices that the reader made. A link to another guide opens it on the navigation stack. Use the navigation bar to return to the original step. Speech includes the scope at the start. The guide language applies to all choices. For the studies see [Outdoor survival studies](guide-scenes/README.md#outdoor-survival-studies).
+
 ### Extreme weather
 
 [WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
@@ -89,6 +95,8 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
+| `next` | Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
+| `entries` | To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
 | `links` | Use one link format per step. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. For a link to a specific version, use labelled shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a withdrawn guide available. |
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |

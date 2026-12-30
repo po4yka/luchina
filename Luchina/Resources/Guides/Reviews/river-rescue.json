@@ -1,0 +1,242 @@
+{
+  "content": "d64b2c77285ec320",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41b71f1231cc262a",
+      "findings": [
+        {
+          "text": "Step 1: The 'Already out of the water' shortcut leads directly to a breathing assessment without confirming that emergency services have been called. RCUK requires an immediate call for any unresponsive person before assessing breathing.",
+          "resolution": "The shortcut still opens the shore assessment. That step now confirms help or calls immediately before the breathing check. The first screen also asks others to call if an attempt fails."
+        },
+        {
+          "text": "Step 5: After identifying an unresponsive person with abnormal breathing, the screen directs the rescuer to repeat the breathing check on another card without stating the immediate intervention. RCUK specifies five immediate rescue breaths followed by CPR. The extra assessment can delay treatment.",
+          "resolution": "The final step now gives the complete initial intervention, including the emergency call, airway, breathing check, five initial rescue breaths when possible and immediate compressions. Both age links go directly to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc0841cf33acde83",
+      "findings": [
+        {
+          "text": "Step 5: No care instructions are given for an unresponsive person breathing normally. RCUK recommends the recovery position unless trauma or agonal breathing is present, and identifies hypothermia prevention as part of drowning care.",
+          "resolution": "Added the normal breathing branch, the trauma exception, observation and protection against cold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5 omits medical assessment after apparent recovery from near-drowning. St John Ambulance says to seek medical advice even if the rescued person appears well.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5: Missing condition for a rescued person who is awake. The step covers only an unresponsive person, and the card ends without telling a responsive survivor to seek medical advice. Evidence: the St John Ambulance extract says medical advice should be sought after near-drowning 'even if they appear well in the immediate aftermath'. The card 'person-in-water' step 7 includes this advice, but this card does not.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90cfef162a3b5b7e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90cfef162a3b5b7e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f4df035d3c74c5a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f4df035d3c74c5a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5330e8b380d5bc3",
+      "findings": [
+        {
+          "text": "Step 5 (also reached from swept-downstream step 5): A lone rescuer with no phone or signal is never told to go for help, because the adult entry opens cpr-adult step 4 and skips the only such instruction in step 2; evidence: RCUK ABLS, Alerting the ambulance service, \"If you think no one will come to help, then you will have to leave the person and call 999\".",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5330e8b380d5bc3",
+      "findings": [
+        {
+          "text": "Step 5: The adult CPR link skips adult step 2, which requires a lone rescuer without a connection or expected help to leave briefly to summon assistance.",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "54005bf2c07a786a",
+      "findings": [
+        {
+          "text": "Step 5: \"Turn only if needed\" is not limited to suspected injury, so an uninjured, unresponsive, normally breathing person may be left on their back at risk of aspiration; RCUK First Aid, Recovery position: place those who do \"NOT meet the criteria for CPR into a lateral (side-lying) recovery position\", except in trauma or agonal breathing.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "54005bf2c07a786a",
+      "findings": [
+        {
+          "text": "Step 5: Specify 30 compressions followed by 2 breaths at 100–120 compressions per minute for lay rescuers, as the optional CPR cards may be unavailable (RCUK Adult BLS and PBLS).",
+          "resolution": "Included the compression technique, rates, depth and breaths for each age on the same step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "845dd627d6c48ca4",
+      "findings": [
+        {
+          "text": "Step 1 and 3 (missing instruction, EN/RU): a lone witness with no signal is told only to shout or ask others to call, so help may never be summoned while the person is in the river; evidence, RCUK Adult BLS: \"If you think no one will come to help, then you will have to leave the person and call 999.\"",
+          "resolution": "Added the fallback for a lone witness without a connection at the call and throw steps."
+        },
+        {
+          "text": "Step 5 (missing instruction, EN/RU): the CPR text gives no action if vomit or visible debris blocks the airway, so breaths may force it deeper; evidence, SJA: \"many casualties that drown may bring up stomach contents, so be prepared to roll them onto their side to clear their airway\"; RCUK Paediatric: \"Remove any visible obstruction in the mouth if it is easy to do so. Do not perform a blind finger sweep.\"",
+          "resolution": "Added instructions to clear vomit and easily accessible visible obstructions, then resume care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "845dd627d6c48ca4",
+      "findings": [
+        {
+          "text": "Step 3: If alone without a connection, seek help as soon as safely possible instead of waiting indefinitely (person-in-water, step 5).",
+          "resolution": "Added the fallback for a lone witness without a connection at the call and throw steps."
+        },
+        {
+          "text": "Step 5: If a child shows signs of life but still lacks normal breathing, continue rescue breaths and resume compressions if signs cease (cpr-child, step 15).",
+          "resolution": "If a child shows definite signs of life without normal breathing, continue breaths. Restart compressions if signs stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcccd1efcc6c129c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcccd1efcc6c129c",
+      "findings": [
+        {
+          "text": "Step 5: Limit the one-minute CPR instruction to casualties needing CPR, as RCUK excludes those breathing normally.",
+          "resolution": "The isolated rescuer instruction is now explicitly limited to a person who still needs CPR."
+        },
+        {
+          "text": "Step 5: Check for airflow as well as chest movement, because RCUK warns that chest movement without airflow means the airway is closed.",
+          "resolution": "Look for chest movement, listen and feel for airflow. Reopen the airway if needed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "256819856a311f29",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "256819856a311f29",
+      "findings": [
+        {
+          "text": "Step 5: If a child's chest does not rise, also remove any visible, easily removable obstruction before retrying, as RCUK PBLS specifies.",
+          "resolution": "Check for a visible obstruction before the next attempt. Remove it only if easy to reach."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d8f9b7ca73be1dd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d8f9b7ca73be1dd",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

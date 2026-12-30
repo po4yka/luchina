@@ -341,9 +341,9 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-Readers can open **443 studies on 438 steps in 121 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **449 models on 444 distinct steps in 123 guides** for the base instructions. The count includes the original 417 studies, eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift) and nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift). The three tools and six examples of objects and people are separate.
+Readers can open **467 studies on 461 steps in 145 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **473 models on 467 distinct steps in 147 guides** for the base instructions. The count includes the original 417 studies, eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift) and nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift). The three tools and six examples of objects and people are separate.
 
-The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. Only one player opens and it starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
+The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. The outdoor collection opens a sheet. The other routes show the player in the step. Each model has one button and starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -354,12 +354,13 @@ The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, 
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers the infant studies that moved to new steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-The [revised viewer checks](guide-scenes/revisions.json) now cover 113 models on 110 steps in 48 guides. The new `crashWarningLights` model shows the switch within safe reach in step 1. Some model sources changed again after that comparison. Use the [source register](../Luchina/Resources/StudySources.json) for the current step numbers. In the full gallery, three steps have more than one study. Count each step once.
+The [114 viewer checks](guide-scenes/revisions.json) cover 111 steps in 49 guides. In the revised injury guides, the open eye and the call appear on steps 1 and 2. The reach for an alarm, the transfer to a support and the rise to a seat appear on steps 6, 8 and 9 of `older-fall`. The road crash example shows the hazard switch within reach in a stopped car. The lamps flash together. Four steps have more than one model. Count each step once.
 
 | Shared step | What to compare |
 | --- | --- |
 | `choking-infant/3` | Support of the head and forearm, then hand contact on the back |
 | `clothes-on-fire/1` | One continuous sequence and three close views of the stop, drop and roll |
+| `tick-bite/3` | Position of the tips near the skin and the straight lift |
 | `road-crash/1` | Approaching traffic and a close view of the hazard switch and lamps |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to compare the door check on step 2 with movement below smoke on step 3. The report omits obsolete design instructions when the full guide needs review.
@@ -376,16 +377,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **362 guides and 2,267 steps**. The [design register](guide-scenes/README.md) has 249 records with 1,665 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire and outdoor updates, the bundle contains **385 guides and 2,379 steps**. The [design register](guide-scenes/README.md) has 273 records with 1,780 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 197 | 1,250 | 261 | 989 |
-| Compare again | 52 | 443 | 183 | 260 |
-| First design needed | 113 | 574 | 0 | 574 |
-| Total | 362 | 2,267 | 444 | 1,823 |
+| Current | 203 | 1,275 | 314 | 961 |
+| Compare again | 70 | 533 | 153 | 380 |
+| First design needed | 112 | 571 | 0 | 571 |
+| Total | 385 | 2,379 | 467 | 1,912 |
 
-Of the 989 current steps without a model, 767 use text first. The other **222 proposals** cover 34 decisions, 43 equipment tasks, 56 communication tasks, 40 supply tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 961 current steps without a model, 774 use text first. The other **187 proposals** cover 21 decisions, 52 communication tasks, 34 supply tasks, 32 equipment tasks, 27 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 #### Additional gallery studies
 
