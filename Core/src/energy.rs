@@ -314,3 +314,210 @@ mod tests {
         assert_eq!(daily_budget(101, 0, 3, None), None);
     }
 }
+
+#[derive(Clone, Copy, Debug, uniffi::Record)]
+pub struct OutageLoad {
+    pub watts: f64,
+    /// Total at startup, including the running watts.
+    pub start_watts: f64,
+    pub hours_per_day: f64,
+}
+
+#[derive(Debug, uniffi::Record)]
+pub struct OutageEstimate {
+    pub running_watts: f64,
+    pub peak_watts: f64,
+    pub wh_per_day: f64,
+    pub overloaded: bool,
+    pub shortest_hours: Option<f64>,
+    pub longest_hours: Option<f64>,
+}
+
+/// Nameplate capacity, charge and the range of delivered energy from the manual.
+/// The reserve is a fraction of full capacity, not of the remaining charge.
+#[derive(Clone, Copy, Debug, uniffi::Record)]
+pub struct OutageSource {
+    pub capacity_wh: f64,
+    pub charge_percent: u8,
+    pub reserve_percent: u8,
+    pub rated_watts: f64,
+    pub surge_watts: f64,
+    pub efficiency_low: u8,
+    pub efficiency_high: u8,
+}
+
+/// Assume all selected loads can start at the same time. Hours are an average
+/// over a repeated day. They cannot predict the time of a particular shutdown.
+#[uniffi::export]
+pub fn outage_estimate(source: OutageSource, loads: Vec<OutageLoad>) -> Option<OutageEstimate> {
+    let valid = |x: f64| x.is_finite() && x > 0.;
+    if !valid(source.capacity_wh)
+        || !valid(source.rated_watts)
+        || !valid(source.surge_watts)
+        || source.surge_watts < source.rated_watts
+        || source.charge_percent > 100
+        || source.reserve_percent > 100
+        || source.efficiency_low == 0
+        || source.efficiency_low > source.efficiency_high
+        || source.efficiency_high > 100
+        || loads.is_empty()
+    {
+        return None;
+    }
+    let (mut running, mut peak, mut daily) = (0., 0., 0.);
+    for load in loads {
+        if !valid(load.watts)
+            || !valid(load.start_watts)
+            || load.start_watts < load.watts
+            || !valid(load.hours_per_day)
+            || load.hours_per_day > 24.
+        {
+            return None;
+        }
+        running += load.watts;
+        peak += load.start_watts;
+        daily += load.watts * load.hours_per_day;
+    }
+    let available = source.charge_percent.saturating_sub(source.reserve_percent);
+    let hours = |efficiency: u8| {
+        source.capacity_wh * (f64::from(available) / 100.) * (f64::from(efficiency) / 100.) / daily
+            * 24.
+    };
+    let (low, high) = (hours(source.efficiency_low), hours(source.efficiency_high));
+    if !valid(daily)
+        || !running.is_finite()
+        || !peak.is_finite()
+        || !low.is_finite()
+        || !high.is_finite()
+    {
+        return None;
+    }
+    let overloaded = running > source.rated_watts || peak > source.surge_watts;
+    Some(OutageEstimate {
+        running_watts: running,
+        peak_watts: peak,
+        wh_per_day: daily,
+        overloaded,
+        shortest_hours: (!overloaded).then_some(low),
+        longest_hours: (!overloaded).then_some(high),
+    })
+}
+
+/// The range of fuel use must come from the manual for the selected load.
+#[uniffi::export]
+pub fn fuel_hours(litres: f64, litres_per_hour: f64) -> Option<f64> {
+    let hours = litres / litres_per_hour;
+    (litres.is_finite()
+        && litres >= 0.
+        && litres_per_hour.is_finite()
+        && litres_per_hour > 0.
+        && hours.is_finite())
+    .then_some(hours)
+}
+
+#[cfg(test)]
+mod outage_tests {
+    use super::*;
+
+    fn load() -> OutageLoad {
+        OutageLoad {
+            watts: 50.,
+            start_watts: 150.,
+            hours_per_day: 12.,
+        }
+    }
+
+    fn source() -> OutageSource {
+        OutageSource {
+            capacity_wh: 1000.,
+            charge_percent: 80,
+            reserve_percent: 30,
+            rated_watts: 100.,
+            surge_watts: 300.,
+            efficiency_low: 70,
+            efficiency_high: 90,
+        }
+    }
+
+    #[test]
+    fn outage_reserve_and_duty_cycle() {
+        let estimate = outage_estimate(source(), vec![load(), load()]).unwrap();
+        assert_eq!(estimate.wh_per_day, 1200.);
+        assert_eq!(estimate.shortest_hours, Some(7.));
+        assert_eq!(estimate.longest_hours, Some(9.));
+        let depleted = outage_estimate(
+            OutageSource {
+                charge_percent: 20,
+                ..source()
+            },
+            vec![load()],
+        )
+        .unwrap();
+        assert_eq!(depleted.longest_hours, Some(0.));
+    }
+
+    #[test]
+    fn overload_suppresses_runtime() {
+        for supply in [
+            OutageSource {
+                rated_watts: 99.,
+                ..source()
+            },
+            OutageSource {
+                surge_watts: 299.,
+                ..source()
+            },
+        ] {
+            let estimate = outage_estimate(supply, vec![load(), load()]).unwrap();
+            assert!(estimate.overloaded);
+            assert_eq!(
+                (estimate.shortest_hours, estimate.longest_hours),
+                (None, None)
+            );
+        }
+    }
+
+    #[test]
+    fn incomplete_or_invalid_inputs_are_unknown() {
+        assert!(outage_estimate(source(), vec![]).is_none());
+        for hours in [0., -1., 25., f64::NAN, f64::INFINITY] {
+            assert!(
+                outage_estimate(
+                    source(),
+                    vec![OutageLoad {
+                        hours_per_day: hours,
+                        ..load()
+                    }]
+                )
+                .is_none()
+            );
+        }
+        assert!(
+            outage_estimate(
+                OutageSource {
+                    efficiency_low: 91,
+                    ..source()
+                },
+                vec![load()]
+            )
+            .is_none()
+        );
+        assert!(
+            outage_estimate(
+                OutageSource {
+                    capacity_wh: f64::MAX,
+                    ..source()
+                },
+                vec![OutageLoad {
+                    watts: 0.01,
+                    ..load()
+                }]
+            )
+            .is_none()
+        );
+        assert_eq!(fuel_hours(0., 1.), Some(0.));
+        assert_eq!(fuel_hours(4., 0.5), Some(8.));
+        assert_eq!(fuel_hours(4., 0.), None);
+        assert_eq!(fuel_hours(4., f64::INFINITY), None);
+    }
+}

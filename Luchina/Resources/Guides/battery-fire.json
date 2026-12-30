@@ -1,22 +1,13 @@
 {
   "format": 1,
   "id": "battery-fire",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "minus.plus.batteryblock.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
-    "lithium": {
-      "title": "Lithium-ion batteries",
-      "publisher": "Scottish Fire and Rescue Service",
-      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
-      "region": "GB",
-      "published": "2026-10-28",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "escape": {
       "title": "Escape",
       "publisher": "Fire Kills, UK Government",
@@ -25,15 +16,6 @@
       "published": "2026-03-25",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
     },
     "fires": {
       "title": "Home Fires",
@@ -44,6 +26,24 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "signs": {
       "title": "Lithium-Ion Battery Fire Warning Signs",
       "publisher": "New York State Division of Homeland Security and Emergency Services",
@@ -52,6 +52,15 @@
       "published": "2026-12-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you see smoke or flames from the battery or device, a fire has started. Get everyone out at once. Do not try to put it out or collect things. Close the doors behind you.",
-        "ru": "Если аккумулятор или устройство дымит или горит, это пожар. Сразу выводите всех. Не тушите огонь и не берите вещи. Закрывайте за собой двери."
+        "en": "For battery smoke, flames, extreme heat, swelling, leaks, unusual smell, hissing, cracking or popping, stop use. Warn others. Get out now. Close doors as you leave. Call emergency services outside and stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.",
+        "ru": "При дыме, огне, чрезмерном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках батареи прекратите использование. Предупредите других и сразу выйдите. Закрывайте за собой двери. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не подходите к горящей батарее, не переносите и не тушите её."
       },
       "support": [
         {
@@ -81,13 +90,25 @@
         {
           "source": "escape",
           "passage": "If you discover a fire:"
+        },
+        {
+          "source": "fires",
+          "passage": "Home Fires"
+        },
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
         }
+      ],
+      "links": [
+        "battery-warning",
+        "storage-fire"
       ]
     },
     {
       "text": {
-        "en": "In smoke, crawl low, below it. Touch a door and its handle with the back of your hand. Do not open it if it is warm or smoke comes around it. Use the stairs, never the lift.",
-        "ru": "В дыму ползите ниже дыма. Коснитесь двери и ручки тыльной стороной ладони. Не открывайте, если дверь или ручка тёплые или из-за двери идёт дым. Идите по лестнице, а не на лифте."
+        "en": "In smoke, crawl low. Check the door and handle with the back of your hand. If either is warm or smoke comes around the door, use another exit. Otherwise open slowly, ready to close it again. Use stairs, never a lift.",
+        "ru": "В дыму ползите низко. Тыльной стороной кисти проверьте дверь и ручку. Если дверь или ручка тёплая либо из щелей идёт дым, ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Идите по лестнице, не на лифте."
       },
       "support": [
         {
@@ -106,8 +127,8 @@
     },
     {
       "text": {
-        "en": "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help.",
-        "ru": "Выйдя, сами позвоните в экстренную службу. Отойдите от здания и не возвращайтесь. Если кого-то не хватает, сразу скажите пожарным. Всем, кто пострадал от дыма, нужна медицинская помощь."
+        "en": "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help. Meet outside, count everyone and report the last known location of missing people.",
+        "ru": "Выйдя, сами позвоните в экстренную службу. Отойдите от здания и не возвращайтесь. Если кого-то не хватает, сразу скажите пожарным. Всем, кто пострадал от дыма, нужна медицинская помощь. Соберитесь снаружи, пересчитайте людей и сообщите, где в последний раз видели пропавших."
       },
       "support": [
         {
@@ -138,8 +159,8 @@
     },
     {
       "text": {
-        "en": "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump. Then use the card “Trapped by a fire”.",
-        "ru": "Если выйти нельзя, закройтесь в комнате с окном и заткните щель под дверью. Позвоните в экстренную службу, скажите, где вы, откройте окно и зовите на помощь. Не прыгайте. Дальше действуйте по карточке «Пожар отрезал выход»."
+        "en": "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump from a height. Then use the card “Trapped by a fire”.",
+        "ru": "Если выйти нельзя, закройтесь в комнате с окном и заткните щель под дверью. Позвоните в экстренную службу, скажите, где вы, откройте окно и зовите на помощь. Не прыгайте с высоты. Дальше действуйте по карточке «Пожар отрезал выход»."
       },
       "support": [
         {
@@ -150,12 +171,15 @@
           "source": "fires",
           "passage": "During a Fire"
         }
+      ],
+      "links": [
+        "trapped-by-fire"
       ]
     },
     {
       "text": {
-        "en": "Give first aid only in a safe place. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, call the emergency number and start CPR with the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Оказывайте помощь только в безопасном месте. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР по карточке «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "From safety call emergency services and follow the dispatcher. If the affected person is unresponsive and not breathing normally, including gasping, start CPR. If responsiveness is reduced but breathing is normal and trauma is unlikely, turn onto the side. Watch breathing.",
+        "ru": "Из безопасного места вызовите экстренную службу и следуйте указаниям диспетчера. Если у пострадавшего нет реакции и нормального дыхания, в том числе при редких судорожных вдохах, начните реанимацию. При сниженной реакции, нормальном дыхании и отсутствии подозрения на травму уложите на бок. Контролируйте дыхание."
       },
       "support": [
         {
@@ -170,44 +194,56 @@
           "source": "escape",
           "passage": "After you’ve escaped"
         }
+      ],
+      "links": [
+        "cpr-child",
+        "cpr-adult",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "If there is no smoke or fire but the battery is hot, swollen, hissing, crackling, popping or smells odd, stop using it at once, switch the device off, unplug it and go away from it. Do not use or charge a battery that leaks, charges badly, fell or was in a crash. It can burn or explode without warning.",
-        "ru": "Если дыма и огня нет, но аккумулятор горячий, вздулся, шипит, трещит, хлопает или странно пахнет, сразу перестаньте им пользоваться, выключите устройство, отключите от сети и отойдите подальше. Не используйте и не заряжайте аккумулятор, который течёт, плохо заряжается, падал или был в аварии. Он может загореться или взорваться без предупреждения."
+        "en": "For damage, unusual heat, slow or incomplete charging stop use. Switch off and unplug only if safe, without approaching danger or delaying escape. Never open, repair, reuse or charge a suspect battery. Contact the manufacturer from safety.",
+        "ru": "При повреждении, необычном нагреве, медленной или неполной зарядке прекратите использование. Выключите прибор и выньте вилку, только если это безопасно, без приближения к опасности и задержки выхода. Не вскрывайте, не чините, не используйте и не заряжайте подозрительную батарею. Из безопасного места свяжитесь с производителем."
       },
       "support": [
         {
-          "source": "lithium",
-          "passage": "Spot the signs of a damaged battery"
-        },
-        {
-          "source": "lithium",
-          "passage": "How can you tell when a lithium-ion battery is damaged?"
-        },
-        {
           "source": "signs",
           "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs, charging and safe disconnection"
         }
+      ],
+      "links": [
+        "battery-warning"
       ]
     },
     {
       "text": {
-        "en": "Do not take a battery with these danger signs to a recycling centre: first ask the centre or the local authority what to do. Never put any lithium-ion battery in the household waste.",
-        "ru": "Не везите в пункт приёма аккумулятор с такими опасными признаками: сначала спросите там или у местных властей, что делать. Никакой литий-ионный аккумулятор не выбрасывайте с мусором."
+        "en": "Only after the danger is over, ask the waste service how to dispose of a damaged battery before moving it. Never put it in household waste or ordinary recycling. After a fire wait for responders to confirm safety before returning.",
+        "ru": "Когда опасность миновала, до перемещения повреждённой батареи уточните в службе утилизации, как её сдать. Не кладите в бытовой мусор или обычный контейнер для вторсырья. После пожара возвращайтесь только с разрешения спасателей."
       },
       "support": [
         {
           "source": "lithium",
           "passage": "How and where to recycle batteries"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.",
-        "ru": "Не заряжайте аккумулятор, пока спите или вас нет дома, на пути к выходу и рядом с горючими вещами. Не накрывайте то, что заряжается. Берите только исправное зарядное устройство, одобренное производителем."
+        "en": "Unplug when fully charged. Follow the maker’s charging time. Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.",
+        "ru": "Соблюдайте указанное производителем время зарядки. После полной зарядки отсоедините зарядное устройство. Не заряжайте аккумулятор, пока спите или вас нет дома, на пути к выходу и рядом с горючими вещами. Не накрывайте то, что заряжается. Берите только исправное зарядное устройство, одобренное производителем."
       },
       "support": [
         {

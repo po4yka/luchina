@@ -1,0 +1,329 @@
+{
+  "content": "74cca36536d8f20f",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2626323862d62c64",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. Вызов помощи обусловлен очевидной опасностью. electric требует экстренной медицинской помощи при подозрении на поражение током.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаги 1–2 — критично. Не указан переход к проверке сознания и дыхания после устранения опасности. hd требует СЛР при ненормальном дыхании.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаги 1–2 — высокая. Пропущено медицинское обследование даже после лёгкого удара током. hd предупреждает о скрытых повреждениях и нарушениях сердечного ритма.",
+          "resolution": "The emergency call is for suspected shock. Safe main-switch conditions precede rescue. The electric shock link gives medical follow-up even if symptoms resolve."
+        },
+        {
+          "text": "Шаг 2 — высокая. Отдельно открытый шаг с человеком в ванне не требует немедленного вызова помощи и безопасного отключения питания, предусмотренных electric.",
+          "resolution": "The bath procedure forbids contact until every supply is safely isolated. RCUK drowning guidance requires safe removal from water before resuscitation. An outage alone is insufficient."
+        },
+        {
+          "text": "Шаг 2 — средняя. Прямой запрет извлекать человека предметом из ванны отсутствует в выдержках. hd описывает отделение от источника и особую осторожность.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Шаг 3 — критично. Английское «Only use» не уточняет направление переключения. Русский текст и electric требуют именно отключения питания.",
+          "resolution": "Steps one to three now include emergency help for any suspected shock, checks after isolation, dispatcher CPR and switching off only from safety. See hd, rcuk and electric."
+        },
+        {
+          "text": "Шаг 3 — высокая. Сухого выключателя недостаточно при воде внутри щитка, треске или перегреве. wet требует профессиональной оценки.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Шаг 3 — высокая. Не исключены мокрые руки и влажный пол. canada прямо запрещает касаться щитка в этих условиях.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущено требование pv вызвать квалифицированного установщика для полного отключения солнечной системы при угрозе затопления инвертора или кабелей.",
+          "resolution": "The bath procedure forbids contact until every supply is safely isolated. RCUK drowning guidance requires safe removal from water before resuscitation. An outage alone is insufficient."
+        },
+        {
+          "text": "Шаг 4 — средняя. Выдержка pv подтверждает сохранение напряжения солнечных панелей, но не описывает остаточную опасность аккумуляторных систем.",
+          "resolution": "Energex covers the solar hazard. Fire and Rescue NSW covers battery systems. A mains failure does not establish isolation of either source."
+        },
+        {
+          "text": "Шаг 4 — высокая. Для упавших проводов не указана дистанция. hd требует минимум 6 метров, line рекомендует 10 метров.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Шаг 5 — высокая. Не указан запрет восстанавливать питание всей установки до разрешения специалиста. electric и wet требуют этого после затопления.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "adf69d6de2d2b9fc",
+      "findings": [
+        {
+          "text": "Steps 2–3 (electric, hd): The bath branch describes assessment and CPR before explaining safe mains disconnection, delaying the action needed to permit rescue.",
+          "resolution": "The bath instruction now includes safe disconnection before the assessment. The restriction on objects is limited to possible live current, as in hd and electric."
+        },
+        {
+          "text": "Steps 2–3 (hd, electric): The supplied extracts do not establish an absolute prohibition on using an object for bath rescue after confirmed electrical isolation.",
+          "resolution": "The bath instruction now includes safe disconnection before the assessment. The restriction on objects is limited to possible live current, as in hd and electric."
+        },
+        {
+          "text": "Step 4 (pv): The supplied Energex extract establishes continuing solar generation but does not specifically establish the battery hazard claimed.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 4 (line): Fallen lines require a 10-metre exclusion distance and utility clearance. Generic specialist confirmation is insufficiently specific.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3bacef284aeb0cc0",
+      "findings": [
+        {
+          "text": "Steps 1–3 (hd, rcuk): Breathing assessment and CPR appear confined to the bath scenario, leaving other water-related shock victims without explicit resuscitation instructions.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Steps 2–4 (pv): Solar equipment can remain live after mains isolation. This warning follows instructions to approach victims after isolation.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 4 (pv): The supplied extract establishes continuing solar generation but does not independently establish the battery-specific claim.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8409246bf832b223",
+      "findings": [
+        {
+          "text": "S1–S2: omit removing an unresponsive person from water after isolation, before CPR; rcuk's drowning passage says remove.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "S1: requires isolation but defers safe switch-off instructions to S3, after CPR; hd puts switching off before approaching.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "S2–S3: isolation conditions omit thunderstorm, gas, heat and sparking exclusions given in power-cut S6 (nwslightin, gasleak, wet).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "S4 Russian: «панели» omits 'solar'; could mean electrical panels, especially spoken. English is explicit.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Evidence, S2: bans objects, but cited electric and hd permit dry non-conducting ones; no source supports the water-specific ban.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Evidence, S4: supplied Energex excerpt supports live solar panels, not batteries remaining live.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Evidence, S2–S3: dry-hands condition isn't in cited passages; canada states it but isn't listed.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8409246bf832b223",
+      "findings": [
+        {
+          "text": "Step 2: After safe isolation, remove the casualty from the bath before CPR. This essential transition is missing (rcuk L37).",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Steps 1–2: Dispatcher-dependent wording risks delaying CPR when calls fail. Electric and hd require immediate CPR once indicated.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Steps 2–4: Solar and battery isolation limitations appear after casualty assessment instructions. Switching off mains alone may be insufficient (pv).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 4: Supplied pv excerpt establishes continuing solar generation but does not explicitly establish battery hazards during outages.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bbd510b7585a279a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bbd510b7585a279a",
+      "findings": [
+        {
+          "text": "Steps 1–3 (gasleak): Suspected gas requires reporting from safety even without suspected shock. Neither language instructs this.",
+          "resolution": "For suspected gas, leave and report the leak from outside before any call or attempt to switch equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "949b0753e5b47c12",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "949b0753e5b47c12",
+      "findings": [
+        {
+          "text": "Шаги 1–2 (rcuk, L82–83). При нормальном дыхании без травмы боковое положение показано и при сниженной реакции, не только отсутствующей.",
+          "resolution": "RCUK includes reduced as well as absent responsiveness. Both steps now cover both with normal breathing and no suspected trauma."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "74cca36536d8f20f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "74cca36536d8f20f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "773557b3974b3fdc",
+      "findings": [
+        {
+          "text": "Steps 1–2 mention switching off “as described below”; conditions come only in step 3, unclear in speech.",
+          "resolution": "The emergency call is for suspected shock. Safe main-switch conditions precede rescue. The electric shock link gives medical follow-up even if symptoms resolve."
+        },
+        {
+          "text": "Step 1 presumes a casualty; no condition separates someone shocked from water merely near equipment.",
+          "resolution": "The emergency call is for suspected shock. Safe main-switch conditions precede rescue. The electric shock link gives medical follow-up even if symptoms resolve."
+        },
+        {
+          "text": "Steps 1–2 say start CPR without technique or a CPR link; step 1 has no links.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Steps 1–2 omit the recovery position for an unresponsive person breathing normally (rcuk).",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Step 3 RU: “отключайте ввод” is technical jargon; it does not clearly name the main switch.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Missing evidence, step 2: electric and hd allow dry non-conducting objects; no supplied passage supports the bath-specific ban.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Missing evidence, steps 1, 2 and 4: the pv excerpt supports live solar panels, not live batteries.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "773557b3974b3fdc",
+      "findings": [
+        {
+          "text": "Шаги 1–2: безусловный экстренный вызов охватывает даже воду рядом с отключённым прибором без пострадавших. Источники этого не подтверждают (electric, hd).",
+          "resolution": "The emergency call is for suspected shock. Safe main-switch conditions precede rescue. The electric shock link gives medical follow-up even if symptoms resolve."
+        },
+        {
+          "text": "Шаги 1–3: при подозрении на газ указание звонить немедленно предшествует предупреждению. Не указано выйти перед звонком (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаги 1–3: при озвучивании условия безопасного отключения прозвучат только после двух инструкций по извлечению человека и реанимации (electric, hd).",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Шаги 1–2: отсутствуют действия при отсутствии реакции и сохранённом нормальном дыхании, включая исключение для травмы (rcuk, L78–83).",
+          "resolution": "RCUK includes reduced as well as absent responsiveness. Both steps now cover both with normal breathing and no suspected trauma."
+        },
+        {
+          "text": "Шаги 1–2, 4: приведённый фрагмент pv подтверждает остаточную опасность солнечных панелей, но не содержит отдельного подтверждения для аккумуляторов.",
+          "resolution": "Energex covers the solar hazard. Fire and Rescue NSW covers battery systems. A mains failure does not establish isolation of either source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7497df0cc96041bb",
+      "findings": [
+        {
+          "text": "Steps 1–2 RU: «нет риска травмы» reads as future risk, not suspected existing trauma; rcuk L83 forbids turning.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7497df0cc96041bb",
+      "findings": [
+        {
+          "text": "Шаги 1–3. Запрет трогать щиток при грозе, искрении или перегреве следует после двух указаний использовать выключатель (nwslightin, wet).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаги 1–2. Вызов помощи предшествует указанию выйти при утечке газа. При озвучивании возможен звонок внутри (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаг 4. При аварии затопленной домашней аккумуляторной системы отсутствуют эвакуация и вызов спасателей с предупреждением об аккумуляторах (bess).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
