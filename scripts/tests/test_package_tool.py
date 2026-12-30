@@ -48,7 +48,11 @@ class PackageToolTests(unittest.TestCase):
         self.assertIn("Git worktree", self.run_tool("create-key", ROOT / "docs" / "test.key", ok=False))
         self.assertFalse((ROOT / "docs" / "test.key").exists())
 
+        # macOS adds these files, for example on an exFAT disk.
+        (self.files / "tiles" / "._a.bin").write_bytes(b"service data")
+        (self.files / ".DS_Store").write_bytes(b"service data")
         self.sign()
+        self.assertEqual([file.name for file in (self.output / "map.test" / "1").rglob("*") if file.is_file()], ["a.bin"])
         self.assertIn("map.test version 1 is correct", self.run_tool("verify", public, self.output))
         catalog = (self.output / "catalog.json").read_bytes()
         self.sign(ok=False)
