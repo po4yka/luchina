@@ -113,8 +113,8 @@
   "steps": [
     {
       "text": {
-        "en": "Warn others and get everyone out now by a safe exit. Avoid fumes and flying fragments. Do not approach or move a smoking or burning battery or device. Do not fight the fire.\nNo safe exit? Shut a door between you and the fire. Call the emergency number now.\nCrawl low under smoke. Use stairs, never lifts. Check doors and handles with the back of your hand. If either is warm or smoke comes through, use another exit. Otherwise open slowly, ready to close the door. Close doors behind you if safe.\nCall the emergency number outside even if smoke and flames have stopped. The battery can reignite.",
-        "ru": "Предупредите остальных и сразу уводите всех безопасным путём. Избегайте паров и осколков. Не подходите к прибору или аккумулятору, если он дымит или горит. Не переносите его и не тушите сами.\nВыход отрезан? Закройте дверь между вами и огнём. Сразу звоните в экстренную службу.\nПод дымом ползите низко. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна тёплая или идёт дым, ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Закройте двери за собой, если безопасно.\nС улицы звоните в экстренную службу, даже если дыма и огня уже нет. Аккумулятор может вспыхнуть снова."
+        "en": "If the battery is smoking or burning in your home or you are in direct danger from heat, smoke or fire, warn others and get everyone out now by a safe exit.\nAvoid fumes and flying fragments. Do not approach or move a smoking or burning battery or device. Do not fight the fire.\nNo safe exit? Shut a door between you and the fire. Call the emergency number now.\nFire elsewhere and your flat is unaffected? Keep the front door closed. Call the emergency number now from inside. Follow the building plan and emergency services’ instructions.\nWhen leaving, crawl low under smoke. Use stairs, never lifts. Check doors and handles with the back of your hand. If either is warm or smoke comes through, use another exit. Otherwise open slowly, ready to close the door. Close doors behind you if safe.\nOnce outside, call the emergency number even if smoke and flames have stopped. The battery can reignite.",
+        "ru": "Аккумулятор дымит или горит у вас дома либо вам угрожают жар, дым или огонь? Предупредите остальных и сразу уводите всех безопасным путём.\nИзбегайте паров и осколков. Не подходите к прибору или аккумулятору, если он дымит или горит. Не переносите его и не тушите сами.\nВыход отрезан? Закройте дверь между вами и огнём. Сразу звоните в экстренную службу.\nПожар вне квартиры, прямой угрозы нет? Держите входную дверь закрытой. Сразу вызовите спасателей из квартиры. Следуйте плану эвакуации здания и указаниям спасателей.\nПри выходе ползите низко под дымом. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна тёплая или идёт дым, ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Закройте двери за собой, если безопасно.\nВыйдя на улицу, звоните в экстренную службу, даже если дыма и огня уже нет. Аккумулятор может вспыхнуть снова."
       },
       "support": [
         {
@@ -152,6 +152,14 @@
         {
           "source": "escape",
           "passage": "If you live in a flat or maisonette"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
         }
       ],
       "choices": [
@@ -177,8 +185,8 @@
     },
     {
       "text": {
-        "en": "Stay well away and call the emergency number, even if the fire appears out. The battery can reignite. Stay out until responders say it is safe.\nCount everyone at the meeting point. Tell firefighters who is missing and where they were last seen. Report any burns. Get urgent medical help for exposure to smoke, vapours, leaking liquid, flames or flying debris.\nApproach only if safe. No response? Check breathing as you call. If breathing is absent, abnormal or uncertain, start CPR. Gasps are abnormal. Follow the operator. With reduced or no response but normal breathing, turn the person on their side unless you suspect injury. Watch breathing continuously.\nWhen safe, cool burns immediately under cool running water for {cooling} minutes. Do not interrupt CPR.",
-        "ru": "Отойдите подальше и звоните в экстренную службу, даже если огонь погас. Аккумулятор может вспыхнуть снова. Не возвращайтесь без разрешения спасателей.\nПересчитайте всех в месте сбора. Скажите пожарным, кого не хватает и где этих людей видели в последний раз. Сообщите об ожогах. Срочная медицинская помощь нужна при воздействии дыма, паров, вытекшей жидкости, огня или осколков.\nПодходите к человеку, только если безопасно. Нет реакции? Пока звоните, проверьте дыхание. Если дыхание отсутствует, ненормальное или вызывает сомнения, начните реанимацию. Судорожные вздохи ненормальны. Слушайте диспетчера. Если реакция слабая или её нет, но дыхание нормальное, поверните на бок, если не подозреваете травму. Непрерывно следите за дыханием.\nКак только безопасно, сразу охлаждайте ожоги прохладной проточной водой {cooling} минут. Не прерывайте ради этого реанимацию."
+        "en": "Stay well away and call the emergency number, even if the fire appears out. The battery can reignite. Stay out until responders say it is safe.\nCount everyone at the meeting point. Tell firefighters immediately who is missing and where they are or were last seen. Report any burns. Get urgent medical help for exposure to smoke, vapours, leaking liquid, flames or flying debris.\nNever go back inside for anyone. Help an injured or unresponsive person outside only if safe. No response? Check breathing as you call. If breathing is absent, abnormal or uncertain, start CPR. Gasps are abnormal. Follow the operator. With reduced or no response but normal breathing, turn the person on their side unless you suspect injury. Watch breathing continuously.\nWhen safe, cool burns immediately under cool running water for {cooling} minutes. Do not interrupt CPR.",
+        "ru": "Отойдите подальше и звоните в экстренную службу, даже если огонь погас. Аккумулятор может вспыхнуть снова. Не возвращайтесь без разрешения спасателей.\nПересчитайте всех в месте сбора. Сразу скажите пожарным, кого не хватает и где эти люди сейчас или где их видели в последний раз. Сообщите об ожогах. Срочная медицинская помощь нужна при воздействии дыма, паров, вытекшей жидкости, огня или осколков.\nНи за кем не возвращайтесь в здание. Помогайте пострадавшему на улице, только если это безопасно. Нет реакции? Пока звоните, проверьте дыхание. Если дыхание отсутствует, ненормальное или вызывает сомнения, начните реанимацию. Судорожные вздохи ненормальны. Слушайте диспетчера. Если реакция слабая или её нет, но дыхание нормальное, поверните на бок, если не подозреваете травму. Непрерывно следите за дыханием.\nКак только безопасно, сразу охлаждайте ожоги прохладной проточной водой {cooling} минут. Не прерывайте ради этого реанимацию."
       },
       "support": [
         {
@@ -224,6 +232,10 @@
         {
           "source": "abls",
           "passage": "Check"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
         }
       ],
       "end": true,

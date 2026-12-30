@@ -1,5 +1,5 @@
 {
-  "content": "83fa42cba874aaba",
+  "content": "0a741749ff5cfd1d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -480,6 +480,56 @@
           "resolution": "Both last-resort car options require a safe route and ground clear of vegetation. See UC and CAL FIRE."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "83fa42cba874aaba",
+      "findings": [
+        {
+          "text": "Step 1 → 3, 5 or 6, both languages. The long opening gives general shelter instructions before addressing an already burning car or building. This can delay escape or suggest sheltering in a burning building. Put immediate fire exceptions first and shorten the opening (uscar L124, L134–144; escape L58–62).",
+          "resolution": "The opening separates escape from a burning structure or vehicle from shelter in a place free of fire, per Fire Kills and USFA."
+        },
+        {
+          "text": "Step 1 → 3, both languages. A driver outside a clearing could interpret 'Neither reachable?' as an instruction to abandon the car before hearing the parking instructions. Distinguish trapped drivers from pedestrians before recommending open-ground shelter (cfa L134–139, L148; uc L27, L43–46).",
+          "resolution": "The driver parks away from vegetation. Only people on foot with no safe shelter get the open ground instruction. See CFA and UC."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "83fa42cba874aaba",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "284ec3463c2c2011",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The lengthy building and vehicle fire instructions delay shelter guidance for people directly exposed to approaching flames. CAL FIRE L272–289 and CFA L148 call for quick protective action. Shorten the opening and move scenario-specific details to the existing branches.",
+          "resolution": "The first two brief exceptions prevent readers from sheltering in an actual fire. The opening keeps the immediate actions and the sourced vehicle distance. Steps 2 to 6 give the full CAL FIRE, CFA and USFA procedures."
+        },
+        {
+          "text": "Step 1 (EN): “Trapped? Shut the door and call now” can apply to everyone within the stated scope, including occupants of a nonburning building. Fire Kills L69–74 applies this instruction to people unable to escape a burning building. Make that condition explicit.",
+          "resolution": "The opening now expressly limits the shut-door and rescue instruction to a burning building per Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "284ec3463c2c2011",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "72a69ec4c2d16462",
+  "content": "c7c6bc91161045eb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -734,6 +734,78 @@
         {
           "text": "Step 1 (EN and RU): the opening action is very long and mixes escape, gas, trapped, electrocution, door and smoke rules. This delays the spoken warning and buries the sparks-only branch at the end. Shorten it to leave, gas, stairs, call and no water or touching, and leave door and trapped detail to steps 2 and 4.",
           "resolution": "Step 1 now puts stairs, crawling under smoke and avoiding warm or smoke-leaking doors together before the outside call. The closed-door check and trapped-room details remain on steps 2 and 4 (Fire Kills and Ready.gov)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "72a69ec4c2d16462",
+      "findings": [
+        {
+          "text": "Step 1 → 5, ongoing electrical contact. The no-touch warning comes after lengthy fire and gas instructions, and neither step tells rescuers to disconnect power when safe. This can prolong exposure. Move the warning forward and give safe isolation instructions for situations without fire or suspected gas (hd L93–97, electric L43–46, gasleak L45–64).",
+          "resolution": "The no-touch warning is now first. For ongoing contact, step 5 permits isolation only from a safe dry panel with dry hands and footing, without smoke, fire, suspected gas or a storm. If unsafe, stay clear, report live power and never go back in (Healthdirect, CDC, NWS, Canada and PURA)."
+        },
+        {
+          "text": "Step 1 → 5, outside after a shock. Reporting missing people and trapped pets comes after burn cooling for 20 minutes. This can delay rescue. Tell the operator immediately about missing people, their likely locations and trapped pets without interrupting lifesaving care (escape L77, L85, fires, During a Fire).",
+          "resolution": "The emergency call at the start of step 5 now includes missing people, likely locations and pets inside without delaying lifesaving care. Reporting no longer follows burn cooling (Fire Kills, Never go back inside and After you have escaped)."
+        },
+        {
+          "text": "Step 1 → 7. The immediate mains shutoff instruction for sparks, frayed wiring or burning odour extends the CDC's power-restoration procedure to ordinary household faults. The supplied excerpts do not support that broader instruction. Restrict it to power restoration or supply evidence for general use (electric L43–46, wet L65–71, L88–92).",
+          "resolution": "Step 7 restricts immediate mains isolation for sparks or damaged insulation to power restoration and safe dry access. A burning smell requires evacuation. Other faults go to an electrician. The evacuation conditions still take priority (CDC, Protect yourself from electrical hazards)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "72a69ec4c2d16462",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU), reached directly from the step 1 choice 'Electric shock or still in contact': it says not to touch the person and to call, but gives no action to end the contact. With no fire or smoke, the person can stay energised while the reader waits, and the electric-shock link is optional. Sources: hd 'What should I do while waiting for an ambulance?' (switch off at the mains before approaching); wet and canada for the conditions for touching the panel. Add: switch off the power only if the switch or panel can be reached safely and dry, with no fire or gas; otherwise stay clear and tell the operator the power is still on.",
+          "resolution": "The no-touch warning is now first. For ongoing contact, step 5 permits isolation only from a safe dry panel with dry hands and footing, without smoke, fire, suspected gas or a storm. If unsafe, stay clear, report live power and never go back in (Healthdirect, CDC, NWS, Canada and PURA)."
+        },
+        {
+          "text": "Step 7 (EN and RU), path step 1 'Fault only' to step 7: paragraph 1 makes a burning smell a reason to leave (RU: a lingering smell). Paragraph 2, which applies when those dangers are absent, says to switch off the mains immediately for a burning smell. A reader could go to the panel instead of leaving. This is an internal contradiction; the electric (CDC) passage gives isolation for a burning odour in the context of restoring power. Remove 'burning smell' from the switch-off triggers, or state clearly that a burning smell means leave, and isolate only on the way out if safe.",
+          "resolution": "Any burning smell now means leave, both in the opening and at step 7. It is no longer a reason to approach the breaker. Only power restoration with sparks or frayed wiring remains within the safe-isolation clause (CDC, lines 43–46)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6d480fc4f80356f4",
+      "findings": [
+        {
+          "text": "Steps 1→5: A trapped reader selecting electric shock bypasses step 4 and ends without instructions to report their own location, block smoke entry or signal for rescue. Ready.gov (fires) and escapeplan require these actions. Route trapped readers through step 4 before step 5.",
+          "resolution": "The first choice now directs anyone with no safe exit, including after a shock, to step 4. Step 4 covers location, blocking gaps and signalling before the step 5 shock route. The direct shock choice is for readers who are not trapped (Ready.gov and escapeplan)."
+        },
+        {
+          "text": "Step 5: On the direct shock route, reporting pets and accounting for everyone precede safe power isolation and assessment of the casualty. Healthdirect (hd, lines 94–101) and RCUK (abls, lines 79–84) prioritize electrical safety and immediate assessment. Move nonurgent reporting and counting after these actions or delegate them.",
+          "resolution": "The emergency call includes the location and known missing people. Electrical safety and immediate assessment now precede the head count and pet report. Delegate these if possible and never interrupt first aid (Healthdirect, RCUK, Fire Kills)."
+        },
+        {
+          "text": "Steps 5 and 6: The ambulance triggers for hoarseness, prolonged coughing or confusion after smoke exposure appear after the 20-minute burn treatment. A responsive casualty with these symptoms could wait through cooling. NSW Health (eci) calls for ambulance help for these symptoms. Put them before cooling in both languages.",
+          "resolution": "Steps 5 and 6 now put the ambulance call for serious smoke symptoms, including delayed symptoms, before cooling in both languages (NSW Emergency Care Institute, What to expect)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6d480fc4f80356f4",
+      "findings": [
+        {
+          "text": "Step 1, smoke, fire, burning smell or persistent heat without gas (EN and RU): the branch says to leave but never to call emergency services. \"Call emergency services outside\" sits under \"Suspect gas?\", and the other call instruction is only for people trapped. A reader who escapes and stops there may not call. The escape source says to call once safely outside (also homefire). Add that call to the fire branch itself.",
+          "resolution": "Step 1 now explicitly calls emergency services from outside and prohibits re-entry in the fire paragraph, independently of the suspected gas instruction (Fire Kills, If you discover a fire)."
         }
       ]
     }

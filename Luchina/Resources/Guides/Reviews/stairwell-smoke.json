@@ -1,5 +1,5 @@
 {
-  "content": "f7c50f8ee8cd4796",
+  "content": "c99275432049aab7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -330,6 +330,74 @@
         {
           "text": "Step 5 (also step 6), omission and missing source: after smoke exposure there is only general 'medical help', or nothing for a casualty while trapped. Nothing says to request an ambulance at once for breathing difficulty or unresponsiveness, or to start CPR if the person is not breathing normally. The smoke-inhalation link is optional. Add this action and supply a supporting source; the excerpts for this guide do not cover it.",
           "resolution": "The ambulance call and CPR instructions now appear on the step. See ECI smoke inhalation and Resuscitation Council UK adult and child basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f7c50f8ee8cd4796",
+      "findings": [
+        {
+          "text": "Step 1 → 2 → 3: The unconditional door check precedes the immediate emergency call even for residents staying inside. high L101–107 requires calling straight away and keeping the door closed. Move the call ahead of the check and limit checking to doors that may need opening.",
+          "resolution": "The stay and call instruction now comes first. Only a person who needs to open a door checks it. See high and fires."
+        },
+        {
+          "text": "Step 4 → 5 and all paths to step 6: The ambulance criteria omit hoarseness, prolonged coughing and confusion after smoke inhalation. eci, What to expect, requires an ambulance for each. Add these triggers in both languages.",
+          "resolution": "Both languages now include the full set of immediate ambulance signs in the NSW Emergency Care Institute smoke inhalation sheet."
+        },
+        {
+          "text": "All paths to step 6: Trapped occupants who inhaled smoke but have no immediate breathing difficulty receive no instruction to obtain medical attention. nidirect L197–202 warns that symptoms can be delayed. Tell them to report exposure and seek medical assessment.",
+          "resolution": "The trapped route now requires reporting smoke exposure and medical assessment, including delayed symptoms per nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f7c50f8ee8cd4796",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU), order: after the call, the reader is told to meet away from the building, count everyone and report missing people before the unresponsive or breathing-difficulty check and CPR. Someone following in order could delay resuscitating a collapsed casualty (abls L89-95: call and assess without delay). Move the response, breathing and CPR instructions directly after the call, or state that the headcount and reporting must not delay first aid.",
+          "resolution": "The first aid check and emergency call now precede the assembly point and headcount. See Resuscitation Council UK basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0a6e93f4721776f9",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The immediate evacuation instruction comes after the stay-inside and door-check instructions. Someone directly threatened by fire may delay leaving. Scottish Fire and Rescue Service lines 92–94 and 107–110 support putting the safe-evacuation condition alongside the initial trapped/staying instruction.",
+          "resolution": "This is a fire outside the flat. SFRS high L101–110 prioritizes calling with the door closed. The next two sentences apply only to a possible exit, with the door check before movement. A fire in the flat has its own guide."
+        },
+        {
+          "text": "Step 6 (EN/RU): When someone is unresponsive in an already safe refuge, sealing vents and signalling precede ambulance escalation and CPR. RCUK adult lines 79–84 and paediatric lines 329–332 require immediate action. Move the medical emergency instructions directly after securing the room and calling.",
+          "resolution": "The trapped step includes the immediate ambulance and CPR instructions during the call. The helper can seal gaps without delaying first aid, as in the RCUK call and response sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0a6e93f4721776f9",
+      "findings": [
+        {
+          "text": "Step 5 (edited; en, ru), route 4→5: \"Stay out\" comes only after the whole ambulance and CPR block, and step 4 never says not to go back in. Someone who has just got out and finds a person missing may re-enter before reaching it. Escape (Never go back inside) supports moving \"Stay out, never go back for people or pets\" to the start of the step, next to the call.",
+          "resolution": "The first line now gives both the call and the prohibition on re-entry, as in Fire Kills."
+        },
+        {
+          "text": "Step 6 (edited; en, ru), routes 1, 2, 3 or 4→6: the response, breathing and CPR instructions come last, after the reporting details, gap sealing, window signalling and jumping warning. With a collapsed person in the refuge room, recognition and CPR could be delayed. Per ABLS (call, assess breathing while waiting, start CPR), move this block directly after the emergency call. Also say that sealing and signalling must not delay it.",
+          "resolution": "The trapped step includes the immediate ambulance and CPR instructions during the call. The helper can seal gaps without delaying first aid, as in the RCUK call and response sequence."
         }
       ]
     }

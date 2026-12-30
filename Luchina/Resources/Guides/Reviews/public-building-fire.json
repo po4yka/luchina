@@ -1,5 +1,5 @@
 {
-  "content": "c4e97b62f16c9b64",
+  "content": "5573cda443147216",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -363,6 +363,78 @@
         {
           "text": "Step 6, omission and missing source: an evacuee who is unresponsive or struggling to breathe gets only general 'medical help'. Add an immediate ambulance request, and CPR if not breathing normally, with a supplied source. The smoke-inhalation link is optional.",
           "resolution": "The ambulance call and CPR instructions now appear on the step. See ECI smoke inhalation and Resuscitation Council UK adult and child basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c4e97b62f16c9b64",
+      "findings": [
+        {
+          "text": "Step 1 → 6 and step 1 → 2 → 6: Inability to use stairs alone directs readers to shelter even when a safe accessible exit leads directly outside. hotel L58–64 and exit L39–41 support accessible exits. Limit sheltering to cases where stairs are necessary and no safe alternative exists.",
+          "resolution": "A safe accessible exit can lead directly outside. The first choices and rescue step now depend on a usable exit, not on the use of stairs alone. See hotel and exit."
+        },
+        {
+          "text": "Step 1 → 4 and step 1 → 3 → 4, Russian: «Если можете идти» permits someone who can walk but cannot climb stairs to proceed, contradicting the preceding shelter instruction. high L170 distinguishes inability to use stairs. Specify «Если можете пользоваться лестницей».",
+          "resolution": "The Russian relocation condition now specifies the stairs, as in high."
+        },
+        {
+          "text": "All paths to step 7: The ambulance criteria omit hoarseness, prolonged coughing and confusion after smoke inhalation. eci, What to expect, requires an ambulance for each. Add these triggers in both languages.",
+          "resolution": "Both languages now include the full set of immediate ambulance signs in the NSW Emergency Care Institute smoke inhalation sheet."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c4e97b62f16c9b64",
+      "findings": [
+        {
+          "text": "Step 7 (EN and RU), order: going to the assembly point, telling staff and reporting missing people all come before the unresponsive or breathing-difficulty check and CPR. A reader beside a collapsed casualty could move away or delay resuscitation (abls L89-95). Put the response, breathing and CPR instructions right after the call, or state that assembly and reporting must not delay first aid.",
+          "resolution": "The first aid check and emergency call now precede the assembly point and headcount. See Resuscitation Council UK basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c5585a0edf7e701c",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): The trapped branch ends with instructions to wait for rescue, without addressing an unresponsive person or breathing difficulty from smoke. Step 7 is unreachable from this branch. RCUK adult lines 79–84, paediatric lines 329–332 and NSW Health support requesting an ambulance immediately and starting dispatcher-guided CPR when safe if breathing is abnormal and the person is unresponsive.",
+          "resolution": "The rescue step now includes the same immediate checks and ambulance instructions as the outside step, with RCUK and NSW sources."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c5585a0edf7e701c",
+      "findings": [
+        {
+          "text": "Step 4 (edited; en, ru): someone who cannot use the stairs is told to shelter, but the only fitting onward choice is labelled \"No safe exit\". A safe stair may exist that this person cannot use, so they may not select it and would miss step 6 (gap sealing, window signal, do not jump). Label it \"No safe exit I can use\", as on steps 1 and 2 (USFA high, Additional considerations).",
+          "resolution": "Every button to the rescue route now asks whether the person can use the exit, consistent with USFA high-rise instructions."
+        },
+        {
+          "text": "Step 6 (edited; en, ru), end step for trapped people: it has no response or breathing check and no CPR instruction. Only step 7 has one, and it is for people already outside. If a companion collapses from smoke, no on-screen action is given, and the optional link cannot be relied on. Add the short check, ambulance and CPR instruction, using ABLS, which this guide already cites for step 7.",
+          "resolution": "The rescue step now includes the same immediate checks and ambulance instructions as the outside step, with RCUK and NSW sources."
+        },
+        {
+          "text": "Step 6 (edited; en, ru): \"Signal with a cloth at the window\" may lead the reader to open the window, with no condition and no instruction to close it if smoke comes in. \"Stay low if smoke enters\" does not stop the inflow. Add \"open only if safe; close at once if smoke enters\" (Leicestershire safe, If you cannot get out).",
+          "resolution": "The Leicestershire window conditions now accompany the window signal."
+        },
+        {
+          "text": "Step 7 (edited; en, ru), routes 1, 2, 3, 4 or 5→7: \"Do not go back inside\" is at the very end, after the CPR block and assembly instructions, and no earlier step says it. Someone who finds a person missing may re-enter before reading it. Move it to the start of the step (Escape, Never go back inside).",
+          "resolution": "The first line now gives both the call and the prohibition on re-entry, as in Fire Kills."
         }
       ]
     }

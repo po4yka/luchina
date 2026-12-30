@@ -79,6 +79,24 @@
       "published": "2026-03-25",
       "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -104,8 +122,8 @@
   "steps": [
     {
       "text": {
-        "en": "Swelling, hissing, unusual heat, smoke or fire? Stop use. Warn others and get everyone out by a safe exit. Call the emergency number outside. Trapped? Shut the door between you and the battery and call for rescue now.\nDo the same for changes in shape or colour, blisters, rupture, leaks, fumes, unusual smells, popping or crackling.\nAvoid fumes. Do not approach or move the device. Never go back to unplug it. Do not fight the fire. Close doors if safe. Stay out and call even if smoke and flames have stopped.",
-        "ru": "Вздутие, шипение, необычный нагрев, дым или огонь? Прекратите использование. Предупредите остальных и уводите всех безопасным путём. С улицы звоните в экстренную службу. Выход отрезан? Закройте дверь между вами и аккумулятором и сразу вызовите спасателей.\nТак же действуйте при изменении формы или цвета, пузырях, разрыве, течи, парах, необычном запахе, хлопках или треске.\nИзбегайте паров. Не подходите к прибору, не переносите и не тушите его. Не возвращайтесь, чтобы вынуть вилку из розетки. Закройте двери, если безопасно. Не возвращайтесь и звоните, даже если дыма и огня уже нет."
+        "en": "Is a battery near you swollen, hissing, overheating, smoking or burning? Do not approach, touch or move it. Warn others and get everyone out by a safe exit. Call the emergency number outside. Trapped? Shut the door between you and the battery and call for rescue now.\nDo the same for changes in shape or colour, blisters, rupture, leaks, fumes, unusual smells, popping or crackling.\nFire elsewhere and your flat is unaffected? Keep the front door closed. Call the emergency number now from inside. Follow the building plan and emergency services’ instructions.\nAvoid fumes. Do not use the device. Never go back to unplug it. Do not fight the fire. Never touch a swollen or ruptured battery or device with bare hands. Close doors if safe. Stay out and call even if smoke and flames have stopped.",
+        "ru": "Аккумулятор рядом с вами вздулся, шипит, перегрелся, дымит или горит? Не подходите, не трогайте и не переносите его. Предупредите остальных и уводите всех безопасным путём. С улицы звоните в экстренную службу. Выход отрезан? Закройте дверь между вами и аккумулятором и сразу вызовите спасателей.\nТак же действуйте при изменении формы или цвета, пузырях, разрыве, течи, парах, необычном запахе, хлопках или треске.\nПожар вне квартиры, прямой угрозы нет? Держите входную дверь закрытой. Сразу вызовите спасателей из квартиры. Следуйте плану эвакуации здания и указаниям спасателей.\nИзбегайте паров. Не используйте прибор. Не возвращайтесь, чтобы вынуть вилку из розетки. Не тушите сами. Не касайтесь голыми руками прибора или аккумулятора, если корпус вздулся или лопнул. Закройте двери, если безопасно. Не возвращайтесь и звоните, даже если дыма и огня уже нет."
       },
       "support": [
         {
@@ -151,6 +169,14 @@
         {
           "source": "escape",
           "passage": "If you discover a fire"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
         }
       ],
       "choices": [
@@ -189,8 +215,8 @@
     },
     {
       "text": {
-        "en": "Warn others and get everyone out by a safe exit. Avoid toxic fumes. Do not fight the fire. Crawl low under smoke. Use stairs, never lifts. Check doors with the back of your hand. If warm, keep them shut and use another exit. Close doors behind you if safe.\nTrapped? Gather in a room away from the fire. Shut the door, call for rescue now and block the gap below with cloth. Signal from a window. Do not jump.\nOutside, call the emergency number even if the smoke has stopped. The battery can reignite. Stay out until responders say it is safe. Count everyone. Tell firefighters immediately if anyone is missing.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
-        "ru": "Предупредите остальных и уводите всех безопасным путём. Избегайте ядовитых паров. Не тушите сами. Под дымом ползите низко. Идите по лестнице, не на лифте. Проверьте дверь тыльной стороной кисти. Если тёплая, не открывайте, ищите другой выход. Закройте за собой двери, если безопасно.\nВыход отрезан? Соберитесь в комнате подальше от огня. Закройте дверь, сразу вызовите спасателей и заложите щель снизу тканью. Подайте сигнал из окна. Не прыгайте.\nС улицы звоните в экстренную службу, даже если дыма уже нет. Аккумулятор может вспыхнуть снова. Не возвращайтесь без разрешения спасателей. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
+        "en": "Fire in your home or direct danger from heat, smoke or fire? Warn others and get everyone out by a safe exit. Avoid toxic fumes. Do not fight the fire. Crawl low under smoke. Use stairs, never lifts. Check the door and handle with the back of your hand. If either is warm or smoke comes around the door, keep it shut and use another exit. Otherwise open slowly, ready to shut the door again. Close doors behind you if safe.\nTrapped? Gather in a room away from the fire, with a window if possible. Shut the door, call for rescue now and block the gap below with cloth. Signal from a window. Do not jump.\nUnaffected by fire elsewhere? Call the emergency number from inside now. Follow the building plan and emergency services’ instructions.\nOnce outside, call the emergency number even if the smoke has stopped. The battery can reignite. Stay out until responders say it is safe. Count everyone. Tell firefighters immediately if anyone is missing.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
+        "ru": "Пожар у вас дома или вам угрожают жар, дым или огонь? Предупредите остальных и уводите всех безопасным путём. Избегайте ядовитых паров. Не тушите сами. Под дымом ползите низко. Идите по лестнице, не на лифте. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна тёплая или из-за двери идёт дым, не открывайте, ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Закройте за собой двери, если безопасно.\nВыход отрезан? Соберитесь в комнате подальше от огня, по возможности с окном. Закройте дверь, сразу вызовите спасателей и заложите щель снизу тканью. Подайте сигнал из окна. Не прыгайте.\nПожар вне квартиры, прямой угрозы нет? Сразу вызовите спасателей из квартиры и следуйте плану эвакуации здания и указаниям спасателей.\nВыйдя на улицу, звоните в экстренную службу, даже если дыма уже нет. Аккумулятор может вспыхнуть снова. Не возвращайтесь без разрешения спасателей. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
       },
       "support": [
         {
@@ -236,6 +262,18 @@
         {
           "source": "escape",
           "passage": "If you discover a fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is not in your flat"
         }
       ],
       "end": true,

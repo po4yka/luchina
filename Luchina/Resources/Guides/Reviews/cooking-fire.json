@@ -1,5 +1,5 @@
 {
-  "content": "e2b79183dd60b995",
+  "content": "51dcb9f24ccf423a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -537,6 +537,57 @@
         {
           "text": "Step 4 (EN and RU), order: 'Without delaying first aid, seal door gaps and vents' puts the smoke barrier behind first aid, so smoke may keep entering while the casualty and rescuer are in the room. Say to shut and seal against smoke immediately, then give first aid (high, If you are trapped; fires, During a Fire).",
           "resolution": "The trapped route calls for immediate sealing after the call. A helper can do it while the other person starts first aid. See high and fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2b79183dd60b995",
+      "findings": [
+        {
+          "text": "Steps 1 → 3 and 1 → 4, including paths through step 2: The ambulance criteria omit hoarseness, prolonged coughing and confusion after smoke inhalation. eci, What to expect, requires an ambulance for each. Add these triggers in both languages.",
+          "resolution": "Both languages now include the full set of immediate ambulance signs in the NSW Emergency Care Institute smoke inhalation sheet."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2b79183dd60b995",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff6dd744e68dbd80",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN): 'Struggling to breathe' can exclude less pronounced breathing difficulty after smoke inhalation. NSW Health specifies difficulty breathing without a severity threshold. Use 'difficulty breathing' to match the source and Russian text.",
+          "resolution": "The English threshold is now any breathing difficulty, matching NSW and the Russian text."
+        },
+        {
+          "text": "Step 4 (EN/RU): Sealing gaps and signalling precede the responsiveness check even when the room is already safe for first aid. RCUK adult lines 79–84 and paediatric lines 329–332 require immediate assessment and ambulance escalation. Prioritize these during the emergency call and delegate sealing and signalling when possible.",
+          "resolution": "The safe response check now follows the emergency call and precedes the detailed sealing and signalling instructions, in line with RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff6dd744e68dbd80",
+      "findings": [
+        {
+          "text": "Step 4 (edited; en, ru), routes 1 or 2→4: the reader is told to stay in a room and never jump, with no mention that a ground-floor or low window may be a way out. In a house where the kitchen fire blocks the door, people could stay inside despite a usable exit. The supplied UK Home Office text (homefire, escape blocked, L311-313) allows careful escape from a ground or first floor window by lowering yourself, not jumping. Step 4 does not cite that passage; add this conditional exception.",
+          "resolution": "Step 4 applies only without a safe exit. The route with a usable exit is step 2. The Home Office passage distinguishes lowering from jumping. The prohibition on jumping stands. Do not generalize a UK floor designation or a descent from height across regions."
         }
       ]
     }

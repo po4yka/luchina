@@ -1,5 +1,5 @@
 {
-  "content": "31475d0903ae7f66",
+  "content": "41cecb397ba37079",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -562,6 +562,90 @@
         {
           "text": "Step 5 (EN/RU), order risk: immediate 20-minute cooling is not limited to a person who responds and breathes normally, so cooling may delay or interrupt CPR. Limit it to that case and say not to interrupt CPR for cooling (pls L350; steps 3 and 4 already say this).",
           "resolution": "Restricted cooling to normal responsiveness with normal breathing and explicitly prohibited interrupting CPR for cooling. The rest of the body stays warm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "31475d0903ae7f66",
+      "findings": [
+        {
+          "text": "Steps 1→5, a rescuer who cannot reach someone and is also trapped. The choice does not require a safe exit, but step 5 directs the rescuer to leave and wait outside, with no trapped alternative. Restrict this route to rescuers who can escape safely and provide a trapped route regardless of whether the other person's flames are out. See homefire L303–309 and fires, During a Fire.",
+          "resolution": "Kept the same destinations and made the unreachable-person branch safe even when the helper cannot leave. Steps 1, 2 and 5 distinguish a safe exit from a blocked one. The trapped helper can shut the door and report both locations without waiting for someone else’s clothing flames to go out. Only an outside helper waits at the meeting point. See GOV.UK, What to do if your escape is blocked."
+        },
+        {
+          "text": "Steps 1→3/4/5 and 1→2→3/4/5, fully responsive casualty breathing normally. Both languages put cooling after the entire CPR and AED sequence, delaying time-critical burn treatment for readers following the spoken instructions. Put the conditional cooling instruction immediately after the initial response and breathing assessment. See cool L206 and nhs L25–27.",
+          "resolution": "The response and breathing check comes first. The normal-breathing branch now starts cooling after airway protection, before the detailed compression, ventilation and defibrillator instructions. The arrest branch starts CPR immediately and explicitly rules out interrupting it for cooling. This keeps Bucks Fire and NHS cooling advice consistent with RCUK basic life support."
+        },
+        {
+          "text": "Steps 3–5 on all incoming paths, adult CPR. Both languages say to give breaths unless untrained, without specifying rescue-breath training. Someone trained only in compressions could interrupt them to attempt breaths. Specify continuous compressions unless trained in rescue breathing. See abls L133–136.",
+          "resolution": "RCUK adult basic life support, Rescue breaths, distinguishes rescue-breath training from compression training. Each adult path now explicitly requires continuous compressions unless trained to provide rescue breaths. The separate child instructions remain unchanged."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "31475d0903ae7f66",
+      "findings": [
+        {
+          "text": "Steps 3–5, EN and RU: burn cooling for a responsive, normally breathing casualty is the final paragraph, after the whole airway, CPR and AED sequence. In the most likely case, a conscious burned person, this can delay cooling (cool L206; nhs L25–26). Put the short cooling branch right after the response and breathing check, before the CPR block.",
+          "resolution": "The response and breathing check comes first. The normal-breathing branch now starts cooling after airway protection, before the detailed compression, ventilation and defibrillator instructions. The arrest branch starts CPR immediately and explicitly rules out interrupting it for cooling. This keeps Bucks Fire and NHS cooling advice consistent with RCUK basic life support."
+        },
+        {
+          "text": "Steps 3–5, reduced or no response with normal breathing: cooling is given only under 'Fully responsive and breathing normally'. A drowsy or unresponsive casualty who does not need CPR gets no burn cooling. The supplied burn sources do not restrict cooling to fully responsive people (cool L206; nhs L25–26). Add cooling for these casualties while airway and breathing are watched, keeping the rest of the body warm.",
+          "resolution": "NHS and Bucks Fire advise prompt burn cooling once clothing flames are out. With normal breathing, cooling now also applies when response is reduced or absent, only if safe and without interfering with airway care and continuous breathing checks. The rest of the person stays warm."
+        },
+        {
+          "text": "Steps 3–5, EN 'unless injury is suspected' and RU 'если не подозреваете травму': every casualty here may have a burn injury, so a helper may leave a drowsy, breathing person on their back with an unprotected airway. The sources exclude the side position for trauma (rcuk L83; pls L351). Say which injuries are meant, such as a fall or a suspected neck or back injury, and that burns alone do not rule out the side position.",
+          "resolution": "Clarified the RCUK trauma exception with an example of a separate neck injury after a fall. The burn itself does not remove the instruction to protect the airway and turn a person with reduced response and normal breathing onto their side when no other trauma is suspected."
+        },
+        {
+          "text": "Steps 3–5, every CPR path, EN and RU: compressions have no rate or depth, so they may be ineffective, and the guide should not rely only on the operator or optional links. The clothes-on-fire excerpts do not supply these figures. The smoke-inhalation packet does (abls L119–129; pls L363–370): 100–120 per minute; adults 5–6 cm, children at least one third of chest depth, never over 6 cm. Add them with that source support.",
+          "resolution": "The compression targets are supported by RCUK adult basic life support, High-quality chest compressions, and paediatric life support, Chest compressions. Retained them with the age-specific technique and rhythm in the linked cpr-adult steps 4 and 5 and cpr-child steps 7 and 8. Each immediate branch already gives the compression site, age-specific hand placement, full release, ventilation sequence and dispatcher support. Repeating the full numeric procedure on each route would extend the spoken emergency response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1e3e83d5a7232948",
+      "findings": [
+        {
+          "text": "Steps 1–2, both languages: The route for someone unable to roll who is also trapped and cannot safely reach the burning person has no applicable choice at step 2. The step 5 button requires the helper to be outside, and step 4 requires extinguished flames. Broaden the step 5 choice to include trapped helpers so they receive the rescue and ambulance instructions supported by Ready.gov and Home Office L303–309.",
+          "resolution": "Step 2 now uses the same unreachable-person label as step 1, so the existing step 5 route also covers a trapped helper. The text already instructs that helper to close the door, call immediately and report both locations. The destinations are unchanged."
+        },
+        {
+          "text": "Steps 3–5, both languages: After directing immediate CPR, the guide presents recovery-position and 20-minute cooling instructions before explaining how to compress the chest or follow dispatcher coaching. This can delay compressions for an untrained rescuer. Put immediate dispatcher guidance and compression instructions directly after the arrest decision, as required by abls L76–85 and pls L329–346.",
+          "resolution": "Moved dispatcher coaching and the compression site and hand technique directly after the arrest decision and initial child breaths. Cooling remains conditional on normal breathing and must not interrupt CPR."
+        },
+        {
+          "text": "Steps 3–5, both languages: If breathing becomes uncertain while a child is on their side, the guide omits reopening the airway and reassessing breathing on the back. Add this action before deciding whether CPR is needed, as specified by pls L348–352.",
+          "resolution": "Added the immediate return to the back, airway reopening and reassessment when breathing is in doubt on the side. The earlier emergency rule still applies if normal breathing remains uncertain. RCUK Paediatric life support, lines 351–352."
+        },
+        {
+          "text": "Steps 3–5, both languages: The supplied clothes-on-fire evidence lacks the cited SJA rescue-breath passage and the detailed paediatric ventilation passage. The mouth seal, infant mouth-and-nose technique and failed-breath instructions therefore lack supporting excerpts for this guide. Supply those passages or direct readers to immediate dispatcher coaching.",
+          "resolution": "Verified the complete cited St John Ambulance CPR step 4, lines 175–179, for nose pinch, mouth seal and chest rise. RCUK Paediatric life support, Rescue breaths without equipment, lines 358–361, includes the infant mouth-and-nose seal and adjustment of head and chin after a failed breath. The supplied extract missed these passages. The existing technique matches the full sources."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1e3e83d5a7232948",
+      "findings": [
+        {
+          "text": "Steps 3, 4 and 5, every CPR route (EN and RU): compression rate and depth are missing. A rescuer could press too shallowly or too slowly, especially without dispatcher coaching. This guide's excerpts give hand position but no rate or depth figures, so this is also a source gap. Add, with supporting passages from the cited ABLS and PLS guidelines, 100–120 per minute, 5–6 cm for adults, and at least one third of chest depth for children and infants (never over 6 cm).",
+          "resolution": "The full RCUK Adult basic life support section High-quality chest compressions (lines 119–129) and Paediatric life support section Chest compressions (lines 363–370) confirm the targets. The linked cpr-adult steps 4–5 and cpr-child steps 7–8 already give rate, depth and the rhythm cue offline. Moved dispatcher coaching next to the start of CPR. Each emergency path also supplies hand placement and full release. Kept numeric technique with the age-specific procedures."
         }
       ]
     }

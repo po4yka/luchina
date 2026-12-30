@@ -1,5 +1,5 @@
 {
-  "content": "3f1876007850f8e5",
+  "content": "84917d762f63a1c6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1092,6 +1092,90 @@
         {
           "text": "Step 2 regional.GE (EN and RU): replacing the default step removes the cal/go-supported advice to take the kit and pets only without delaying escape, and to wear covering clothes, sturdy shoes and head, face and eye protection if time permits. Georgian readers lose ember and heat protection. Restore it with the same no-delay condition.",
           "resolution": "The Georgian route includes the same conditional supplies and clothing instructions and CAL FIRE references as the general step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3f1876007850f8e5",
+      "findings": [
+        {
+          "text": "Step 1 GE → 2 GE, both languages. Moving away from the fire does not necessarily mean moving opposite its spread. The current wording can send evacuees along the advancing fire's path. Restore the direction specified by gedis L94–96 while retaining the safe-route and official-direction conditions.",
+          "resolution": "The Georgia step now specifies the direction from the 112 source only when it leads safely away from flames. It includes following emergency instructions."
+        },
+        {
+          "text": "Step 1 → 3 or 4, including GE, both languages. The lengthy opening delays instructions for an already burning vehicle or building, particularly in spoken playback. Shorten the opening and prioritize immediate escape from burning vehicles and buildings (uscar L134–144; escape L58–62).",
+          "resolution": "The first step now separates an actual building or vehicle fire from the general evacuation instructions in both regions. See USFA and Fire Kills."
+        },
+        {
+          "text": "Step 1 → 3 and 1 → 2 → 3, both languages. After escaping a burning building, readers receive no instruction to seek medical attention for smoke exposure unless they cannot leave. Add the smoke-exposure instruction from escape L86, supplied with wildfire-trapped.",
+          "resolution": "The safe route and building routes now include medical attention for smoke exposure per Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3f1876007850f8e5",
+      "findings": [
+        {
+          "text": "Steps 1 and 2 choices: there is no clear route for people cut off while already in, or able to reach, a safe non-burning building. Path: step 1 'Cut off? Take cover' leads only to 'Building burning or trapped inside' (RU: the building is burning or its exit is cut off), 'Cut off in a car' or 'Cut off on foot'. The safe-building advice sits under the burning-building choice in step 3, or late in steps 4 and 5, so a resident with a blocked road may pick an on-foot or car branch or not find the shelter advice (cal Tips if trapped, At home; uc Near Your Home). Add a 'cut off, in or able to reach a safe building' choice to step 3, or widen the EN and RU label of the existing step 3 choice.",
+          "resolution": "Both buttons now include a reachable building for people cut off by a wildfire. Step 3 distinguishes an intact shelter from a building on fire. See CAL FIRE."
+        },
+        {
+          "text": "Step 1, RU default and regional.GE: 'If ordered, go now' is rendered as 'При эвакуации уходите сразу' ('when evacuating, leave at once'), which drops the trigger of an official order (cal L214-221). This matters for someone under an order who does not yet see a threat. Use wording such as 'Если приказано эвакуироваться, уходите сразу'.",
+          "resolution": "Both Russian openings now explicitly tell the reader to act on an evacuation order. See CAL FIRE."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0c23aa0118df3fc1",
+      "findings": [
+        {
+          "text": "Step 1 (default and GE, EN/RU): Detailed vehicle-fire precautions precede the main evacuation and shelter instructions, delaying urgent action and Georgia’s immediate notification. CAL FIRE L214–221 and Georgia 112 L94–96 require prompt action. Shorten the opening and move secondary vehicle precautions to the relevant branch.",
+          "resolution": "Early departure and shelter come first in both versions. Keep the USFA minimum distance and warnings on the first screen because a car fire can lead to several routes."
+        },
+        {
+          "text": "Step 1 (default and GE, EN/RU): A person trapped inside a burning building first hears instructions to call outside, with no immediate exception until after unrelated scenarios. Fire Kills L69–74 requires shelter behind a closed door when escape is impossible. Put the trapped-building exception and immediate call beside the escape instruction.",
+          "resolution": "Fire Kills instructions for a blocked exit now appear next to the escape instruction, including the immediate call."
+        },
+        {
+          "text": "Step 1 (GE, EN/RU): The replacement removes the explicit early evacuation trigger for a threatening grass fire without an evacuation order. Georgia 112 L94–96 addresses forest fires only. Restore the general early evacuation instruction from CAL FIRE L136 and L214–221 alongside the regional forest-fire advice.",
+          "resolution": "The regional step now keeps the early departure trigger for any threatening fire, plus the Georgian forest fire call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0c23aa0118df3fc1",
+      "findings": [
+        {
+          "text": "Step 1, default, EN and RU: for a fire already threatening people or their exit, \"Leave early\" / \"Уходите заранее\" reads as advance planning rather than immediate departure, and this sentence does not require a safe route. CAL FIRE (\"When to evacuate\") supports leaving without delay. Change to \"Leave now by a safe route\" / \"Сразу уходите безопасным путём\".",
+          "resolution": "Both versions now require immediate departure by a safe route when threatened. See CAL FIRE."
+        },
+        {
+          "text": "Step 1, regional GE, EN and RU: \"Move quickly opposite the spread\" conflicts in the common case with \"away from flames. Never move towards the fire\". Someone ahead of a spreading fire who moves against its spread heads toward it. The wording follows gedis (\"opposite direction of fire spread\"), but the combined instruction can send the reader the wrong way or cause hesitation. Make moving away from the fire and out of its path by a safe route the single clear action, supported for this case by an appropriate source.",
+          "resolution": "The Georgian version keeps the 112 instruction to leave the danger zone quickly. It tells people to get out of the path of the spreading fire and away from flames. A literal compass reversal could send them towards fire. Follow emergency directions on a safe route, as in the CAL FIRE evacuation guidance."
+        },
+        {
+          "text": "Step 1, regional GE, EN and RU: the call instruction is limited to \"near a forest fire\", and the paragraph has no general \"leave now\" for a grass or steppe fire threatening the home, although the scope includes it. The default \"Fire threatens you or your exit? Leave\" sentence is replaced, leaving only movement advice tied to the forest-fire sentence and an order-to-leave case. Add an explicit \"If fire threatens you or your exit, leave now by a safe route\" covering forest and grass fires.",
+          "resolution": "The first step now explicitly covers any threatening fire in Georgia. Only the immediate forest fire call is specific to the Georgian forest fire passage."
+        },
+        {
+          "text": "Step 2, default and regional GE, EN and RU: before-departure actions (take pets and kit, put on protective clothing) come after route, shelter, phone and return advice. In GE they even follow \"Once clear of the fire zone\". A reader acting in order may delay leaving for shelter checks, or reach the pets and kit advice only after getting out. Put the guarded before-departure actions first, then travel and after-leaving information.",
+          "resolution": "Conditional preparation now precedes route updates and the report after leaving. It is excluded when the building is on fire or departure would be delayed."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "9f5bdea19560b13a",
+  "content": "266ac45b0439ec37",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -633,6 +633,43 @@
       "date": "2026-12-30",
       "version": 1,
       "content": "882cfe10bf29c2b6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9f5bdea19560b13a",
+      "findings": [
+        {
+          "text": "Step 1 → 4, both languages. The direct air-conditioning route bypasses step 2 and never tells readers to close windows and doors during smoky conditions. Add this before the ventilation settings to prevent continued smoke entry (air L130–140; clean L76–77).",
+          "resolution": "The direct air conditioning path now starts with closing doors and windows, in line with the EPA smoke precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9f5bdea19560b13a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "266ac45b0439ec37",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "266ac45b0439ec37",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "c0ad81b21192b0d7",
+  "content": "283b1e1da48e5137",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1329,6 +1329,70 @@
         {
           "text": "Step 6 (EN and RU): 'Get everyone away' and 'Уведите всех' can be read as moving only away from the pan, while indoor fire and smoke spread. Say to get everyone out of the building, using the trapped instruction only if there is no safe exit (escape, If you discover a fire; homefire, What to do if there is a fire).",
           "resolution": "Step 6 now explicitly gets everyone outdoors for an indoor pan fire. Anyone unable to leave still closes the door, calls immediately, gives their location and signals (Home Office and Fire Kills)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c0ad81b21192b0d7",
+      "findings": [
+        {
+          "text": "Step 1 → 2, English choice. “No alarm, suspected poisoning or leak” can mean suspected poisoning or a leak without an alarm, sending readers to food preparation instead of evacuation and emergency care. Explicitly require no alarm, no suspected poisoning and no suspected leak, as in Russian (carbon L63–64, propane, Leave the Area Immediately).",
+          "resolution": "The English food choice requires all three negative conditions explicitly. An alarm, suspected poisoning or a possible gas leak takes the emergency route even without the other signs (CPSC, Propane Education and Research Council)."
+        },
+        {
+          "text": "Steps 1 → 2 → 3 → 4. Cartridge replacement is instructed before checking for a leak or cylinder fire. A reader who notices hissing or a gas cloud could handle the cylinder before hearing the evacuation warning. Put leak recognition and evacuation first, and permit cartridge changes only when no leak or fire is suspected (portable, Signs of a Cylinder Leak and If There Are Signs of a Leak, cuts L67–69).",
+          "resolution": "Step 4 now opens with signs of a leak or cylinder fire, immediate withdrawal and an emergency call from safety. Cartridge changes are conditional on no suspected leak or fire and an outdoor site clear of ignition sources (portable, cuts)."
+        },
+        {
+          "text": "Steps 1 → 2 → 3 → 4 → 5 → 6 → 11, pan fire. The branch ends without directing anyone affected by smoke to seek medical attention. Add that instruction after escape, with ambulance escalation for serious or delayed symptoms (escape L86, eci, What to expect).",
+          "resolution": "The fire and leak endpoint now directs smoke-exposed readers to medical help and an ambulance for serious symptoms even if delayed (Fire Kills, After you have escaped and NSW Emergency Care Institute, What to expect)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c0ad81b21192b0d7",
+      "findings": [
+        {
+          "text": "Step 1, fourth choice (EN), leading to step 2: 'No alarm, suspected poisoning or leak. Check food' can be read as 'there is no alarm, but poisoning or a leak is suspected'. That would send a person with a suspected leak or CO poisoning to food checks indoors. This contradicts the RU label and step 1 (sources carbon, co, propane). Change to 'No alarm, no signs of poisoning and no leak. Check food'.",
+          "resolution": "The English food choice requires all three negative conditions explicitly. An alarm, suspected poisoning or a possible gas leak takes the emergency route even without the other signs (CPSC, Propane Education and Research Council)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cefd301da1ea5ad1",
+      "findings": [
+        {
+          "text": "Steps 1→11: The direct gas-leak route bypasses step 4's explicit smoking and vaping prohibition. Step 1 prohibits flames but does not cover vaping, an ignition risk specifically identified by portable. Add no smoking or vaping to the initial leak warning in both languages.",
+          "resolution": "The initial leak warning on the direct route to step 11 now explicitly prohibits smoking and vaping as well as flames, switches and phones (portable, If There Are Signs of a Leak)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cefd301da1ea5ad1",
+      "findings": [
+        {
+          "text": "Step 1, gas leak (RU): \"избегайте огня\" means roughly \"avoid fire\" and can be read as staying away from a fire, not as a ban on lighting one. This weakens the English \"no flames\" (propane, portable sources) in a cooking context where a stove or match may be used. Say \"не зажигайте огонь и не курите\".",
+          "resolution": "The Russian leak warning explicitly prohibits lighting a flame, smoking and vaping. The warning also covers phones and switches near the leak (portable and propane)."
+        },
+        {
+          "text": "Step 11, reached from the leak choices in steps 1 and 4 and the pan-fire choice in step 6 (EN and RU): this end step gives ambulance triggers for hoarseness, coughing, breathing difficulty and confusion, but none for collapse or unresponsiveness. It also gives no breathing check or CPR route, so these readers cannot reach step 10. Add: if anyone is unresponsive, call an ambulance, check breathing and, if it is not normal, start CPR with operator guidance, only in a safe place (abls, rcuk).",
+          "resolution": "The last step now puts safe first aid before equipment instructions. An unresponsive person needs an immediate ambulance call and breathing check. Abnormal breathing requires CPR with dispatcher guidance. Normal breathing requires airway protection and monitoring (RCUK adult and paediatric basic life support)."
         }
       ]
     }

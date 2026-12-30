@@ -1,5 +1,5 @@
 {
-  "content": "a16546e9329439d8",
+  "content": "2171843529897223",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -218,6 +218,57 @@
       "version": 1,
       "content": "4ca517f5485406a3",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a16546e9329439d8",
+      "findings": [
+        {
+          "text": "Step 1, power-line path with fire or smoke making the vehicle unsafe: the jump-clear instruction comes after the ordinary exit procedure and the entire stay-inside, call and warn sequence. This delays escape from a vehicle that can quickly trap occupants (uscar L124; FirstEnergy L189–204). Put the immediate jump-and-shuffle instruction directly after identifying the electrical hazard, before the safe-to-wait instructions.",
+          "resolution": "The power line branch now states the exception and immediate jump together. The bystander warning no longer separates the condition from forced escape. BC Hydro and FirstEnergy require staying inside if safe. The ordinary exit only applies if there is no electrical hazard."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a16546e9329439d8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ef3c3eca0158fe3",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Occupants forced out by fire or smoke near a power line must read through the ordinary evacuation instructions before reaching the lifesaving jump technique. USFA emphasizes rapid escape, and FirstEnergy requires a special exit. Put the electrical hazard decision first and make the forced-exit instructions immediately accessible.",
+          "resolution": "The very first instruction already calls for the electrical check from inside. Keep the short ordinary exit explicitly conditional on no hazard. Otherwise the longer jump procedure would precede the USFA immediate exit for everyone. The electrical branch gives the jump next to the forced exit condition."
+        },
+        {
+          "text": "Step 1 (EN/RU): Telling bystanders to stay at least 10 metres from the vehicle can leave them dangerously close to a burning vehicle. BC Hydro's 10-metre electrical clearance does not replace USFA's 100-foot fire clearance. Tell others to stay at least 100 feet (about 30 metres) from the burning vehicle and at least 10 metres from the line.",
+          "resolution": "Both occupants and bystanders now have the full USFA fire clearance as well as the BC Hydro electrical clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4ef3c3eca0158fe3",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU, last paragraph, power-line route: 'Warn others to stay at least {line} metres from both the vehicle and the line' gives bystanders only 10 m from a burning vehicle. This applies both while occupants wait inside and after they get out. USFA (at least 100 feet) and Zorra (at least 30 m) require a larger fire distance. The BC Hydro 10 m figure covers the electrical hazard only. Change it to tell others to stay at least {distance} feet (about {metres} metres) from the burning vehicle and at least {line} metres from the line, without approaching either.",
+          "resolution": "Both occupants and bystanders now have the full USFA fire clearance as well as the BC Hydro electrical clearance."
+        }
+      ]
     }
   ],
   "decision": null

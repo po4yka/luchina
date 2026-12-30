@@ -1,5 +1,5 @@
 {
-  "content": "125bdc1ac95461d0",
+  "content": "9827b1e792b5c660",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -674,6 +674,62 @@
         {
           "text": "Step 1 (EN and RU): the home battery storage sentence is outside the stated scope (portable devices, e-bikes, scooters). It sits in an already long first step ahead of the smoke, stairs and door-check actions, delaying escape guidance. Remove it here or move it to the storage-fire guide.",
           "resolution": "Step 1 keeps the storage-fire link but removes the separate residential system instruction. This gives the portable battery escape route priority. See Scottish Fire and Rescue, What to do if a battery or device catches fire, and NSW Residential Battery Energy Storage Systems, In Case of Emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "125bdc1ac95461d0",
+      "findings": [
+        {
+          "text": "Step 1→2 or 3, both languages: The unconditional evacuation instruction precedes scope, which never limits the fire to the reader’s own premises or direct exposure. An unaffected high-rise resident could enter a hazardous communal route. High L63, L71–72 and L99–110 distinguish fires elsewhere from fires in the resident’s flat. Qualify the first evacuation instruction by direct danger and building-specific evacuation instructions.",
+          "resolution": "The opening now limits immediate evacuation to a fire or smoking battery in the home or direct danger from heat, smoke or fire. It also tells readers to follow the building plan and firefighters’ directions. See Scottish Fire and Rescue, High-rise, If a fire is in your flat and If a fire is not in your flat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "125bdc1ac95461d0",
+      "findings": [
+        {
+          "text": "Step 2 (path: step 1, then \"We are outside\"): EN \"Approach only if safe\" does not say whom to approach, while RU says \"the person\". Coming after the instructions about staying away from the fire, an EN reader could take it as permission to approach the battery or go back inside once it seems safe. In both languages, nothing in this sentence rules out going back in for an unresponsive person. The Fire Kills \"Never go back inside\" excerpt forbids re-entry, including for people. Say to help an unresponsive person only if they can be reached safely without going back inside, and to tell firefighters where anyone still inside is.",
+          "resolution": "Step 2 now limits assistance to a person who can be reached safely without re-entry. It specifies reporting the current or last known location of missing people immediately. See Fire Kills, Never go back inside, and Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "1ce6a462ae24f3b8",
+      "findings": [
+        {
+          "text": "Step 1, both languages. An unaffected resident of a high-rise with a battery fire in another flat has neither an applicable choice nor an explicit instruction to call immediately. The outside-call instruction could encourage unnecessary evacuation. High L99–110 says to call immediately, keep the front door closed and stay inside unless directly affected or instructed to leave, subject to the building’s plan. Provide this route explicitly.",
+          "resolution": "Step 1 now tells residents who face no direct danger from a fire elsewhere to keep the front door closed and call immediately from inside. The building plan and emergency instructions govern evacuation. See Scottish Fire and Rescue, High-rise, If a fire is not in your flat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "1ce6a462ae24f3b8",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU), fire elsewhere in the building, such as a neighbour's e-bike in a block of flats, with no direct heat or smoke: missing branch. The evacuation condition does not apply, and both choices ('We are outside', 'No safe exit') are wrong for this reader. The only remaining call instruction says to call from outside. SFRS high-rise 'If a fire is not in your flat' says to call now, stay inside with the front door closed, and leave if directly affected or told to, subject to building-specific evacuation plans. Add this instruction within step 1.",
+          "resolution": "The immediate action is in step 1 before the choices. It does not require going outside to call. The building plan and responders govern any instruction to leave. Scottish Fire and Rescue, High-rise, explains that a stay-put policy is not universal."
+        },
+        {
+          "text": "Step 2 (EN and RU), after counting who is missing: 'Help the person' has no clear referent and follows directly after the text about missing people, so it can be read as an instruction to go to a missing person. 'Without going back inside' only partly limits this. This is an ambiguity, not a source contradiction. Say 'Help an injured or unresponsive person who is outside only if it is safe', and keep the rule never to go back in for anyone (Fire Kills 'Never go back inside').",
+          "resolution": "Step 2 now limits safe assistance to a casualty already outside and explicitly prohibits going back for anyone. The location of anyone missing goes to firefighters. See Fire Kills, Never go back inside."
         }
       ]
     }
