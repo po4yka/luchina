@@ -1,21 +1,87 @@
 {
   "format": 1,
   "id": "silent-help",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
-  "symbol": "shield",
-  "title": {
-    "en": "Calling for help silently",
-    "ru": "Как вызвать помощь без голоса"
-  },
-  "scope": {
-    "en": "Someone could hear you. Silent emergency services vary by country.",
-    "ru": "Вас могут услышать. Способы вызова помощи без голоса зависят от страны."
-  },
+  "symbol": "ear.badge.waveform",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
+  "sources": {
+    "silent": {
+      "title": "I'm a victim of domestic abuse (adult)",
+      "publisher": "Middlesbrough Council",
+      "url": "https://www.middlesbrough.gov.uk/crime-and-safety/domestic-abuse/im-a-victim-of-domestic-abuse-adult/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hotlineplan": {
+      "title": "Safety Planning Information",
+      "publisher": "US National Human Trafficking Hotline",
+      "url": "https://humantraffickinghotline.org/en/safety-planning-information",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Mobile Application – 112Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=22696",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "govuk": {
+      "title": "Domestic abuse: how to get help",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+      "region": "GB",
+      "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "stanford": {
+      "title": "Hostage Situation",
+      "publisher": "Stanford University",
+      "url": "https://cardinalready.stanford.edu/emergency/hostage-situation",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "canhotline": {
+      "title": "Safety planning",
+      "publisher": "Canadian Human Trafficking Hotline",
+      "url": "https://canadianhumantraffickinghotline.ca/safety-planning/",
+      "region": "CA",
+      "published": "2025-12-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
   "values": {
     "prompt": {
       "amount": 55,
@@ -30,128 +96,63 @@
       "quote": "Dial 999"
     }
   },
-  "sources": {
-    "leaving": {
-      "title": "Leaving an abusive relationship",
-      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
-      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
-      "region": "US",
-      "published": "2026-12-07",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "met": {
-      "title": "Tips for dealing with a violent situation",
-      "publisher": "Metropolitan Police",
-      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "nnedvplan": {
-      "title": "Technology Safety Plan",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
-      "region": "US",
-      "published": "2018-07-05",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "run": {
-      "title": "Run Hide Tell",
-      "publisher": "ProtectUK",
-      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
-      "region": "GB",
-      "published": "2026-05-21",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "silent": {
-      "title": "Mobile application – 112Georgia",
-      "publisher": "Public Safety Command Center 112",
-      "url": "https://112.gov.ge/?lang=en&page_id=22696",
-      "region": "GE",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "ukcall": {
-      "title": "Silent Solution",
-      "publisher": "Independent Office for Police Conduct",
-      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "govuk": {
-      "title": "Domestic abuse: how to get help",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
-      "region": "GB",
-      "published": "2026-11-25",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    }
+  "title": {
+    "en": "I cannot speak to call for help",
+    "ru": "Не могу говорить и вызвать помощь"
+  },
+  "scope": {
+    "en": "When speaking is unsafe or impossible. Local services and procedures vary.",
+    "ru": "Если говорить опасно или невозможно. Способы связи зависят от места."
+  },
+  "terms": {
+    "en": "cannot speak silent call deaf hard hearing emergency chat mute",
+    "ru": "не могу говорить молча позвонить тихо без слов глухой не слышу чат"
   },
   "steps": [
     {
       "text": {
-        "en": "If hiding, stay out of sight. Silence your phone and turn off vibration. If monitored, use a device the person has never had access to and cannot access now, if possible. When safe, show or send your location to someone you trust and ask them to call for emergency help now.",
-        "ru": "Если прячетесь, оставайтесь вне поля зрения. Отключите звук и вибрацию. При слежке по возможности используйте устройство, к которому у этого человека нет и не было доступа. Если безопасно, покажите или отправьте надёжному человеку своё местоположение и попросите срочно вызвать помощь."
+        "en": "The operator’s voice could give you away. Messages may be monitored. In an emergency, if safe and you can hear prompts, call local emergency services now and follow the prompts. Otherwise use a verified emergency chat or ask someone you trust to call, if safe. Give your location and the danger only if safe. Silence alone may not bring help.",
+        "ru": "Голос оператора может вас выдать, а сообщения могут прочитать. В экстренной ситуации, если безопасно и вы слышите подсказки, сразу звоните в местную экстренную службу и следуйте подсказкам. Иначе, если безопасно, используйте проверенный экстренный чат или попросите надёжного человека позвонить. Укажите место и угрозу, только если безопасно. На молчаливый звонок помощь может не приехать."
       },
       "support": [
         {
-          "source": "run",
-          "passage": "Run, hide and tell the police"
+          "source": "silent",
+          "passage": "If you are in immediate danger"
         },
         {
-          "source": "leaving",
-          "passage": "Plan for your safety before and after leaving"
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "ge",
+          "passage": "Chat with the call-taker and Silent Alarm – SOS"
         },
         {
           "source": "nnedvplan",
-          "passage": "Consider using a safer device"
+          "passage": "Prioritize Safety and Steps to Increase Security"
         }
       ]
     },
     {
       "text": {
-        "en": "If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
-        "ru": "Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
+        "en": "On a safe emergency call, listen for prompts and stay connected while safe. Respond as directed if safe, for example by tapping when asked. A special key sequence in one country may not work elsewhere.",
+        "ru": "Если звонок в экстренную службу безопасен, слушайте подсказки и оставайтесь на линии, пока безопасно. Отвечайте по инструкции, если нет риска, например постучите по просьбе оператора. Комбинация клавиш одной страны может не работать в другой."
       },
       "support": [
         {
-          "source": "met",
-          "passage": "Respond to a violent situation and keep your distance"
+          "source": "silent",
+          "passage": "If you are in immediate danger"
         },
         {
-          "source": "leaving",
-          "passage": "Plan for your safety before and after leaving"
+          "source": "govuk",
+          "passage": "How to call the police when you can’t speak"
+        },
+        {
+          "source": "stanford",
+          "passage": "If you are taken hostage"
         }
       ],
       "regional": {
-        "GE": {
-          "text": {
-            "en": "In Georgia, if you already have the official emergency app, use chat to give your location. Silent SOS needs GPS and sends your location to the emergency centre for police dispatch. Use it only if safe. If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
-            "ru": "В Грузии, если у вас уже есть официальное приложение экстренной службы, сообщите место в чате. Тихий сигнал SOS требует GPS и отправляет местоположение в экстренную службу для вызова полиции. Используйте его, только если безопасно. Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
-          },
-          "support": [
-            {
-              "source": "silent",
-              "passage": "Chat and Silent Alarm – SOS"
-            },
-            {
-              "source": "met",
-              "passage": "Respond to a violent situation and keep your distance"
-            },
-            {
-              "source": "leaving",
-              "passage": "Plan for your safety before and after leaving"
-            }
-          ]
-        },
         "GB": {
           "text": {
             "en": "In the UK, if safe, dial {call} on a mobile. Listen to the operator. Whisper your location, cough or tap if you can. Only if prompted, press {prompt} to reach police. If you stay silent and do not press it when prompted, the call will end. The key presses do not tell police where you are.",
@@ -163,14 +164,6 @@
               "passage": "What to do on a mobile phone"
             },
             {
-              "source": "met",
-              "passage": "Respond to a violent situation and keep your distance"
-            },
-            {
-              "source": "leaving",
-              "passage": "Plan for your safety before and after leaving"
-            },
-            {
               "source": "govuk",
               "passage": "How to call the police when you can’t speak"
             }
@@ -180,26 +173,43 @@
     },
     {
       "text": {
-        "en": "A message can leave traces or fail to arrive. If help is still needed, try another safe way to reach people. Use another device if yours is monitored.",
-        "ru": "Сообщение может оставить следы или не дойти. Если помощь всё ещё нужна, попробуйте другой безопасный способ связаться с людьми. Если за вашим устройством следят, воспользуйтесь другим."
+        "en": "If you cannot hear or speak, use a verified local emergency text service if safe and available. Some emergency video services are for deaf and hard of hearing people only. Ordinary texts may not reach emergency services. If contact is uncertain, seek another safe way to get help.",
+        "ru": "Если не можете слышать или говорить, по возможности безопасно используйте проверенный местный сервис экстренной текстовой связи. Некоторые экстренные видеосервисы доступны только глухим и слабослышащим людям. Обычное сообщение может не дойти до службы. Если связь не подтверждена, ищите другой безопасный способ вызвать помощь."
       },
       "support": [
         {
-          "source": "leaving",
-          "passage": "Plan for your safety before and after leaving"
+          "source": "ge",
+          "passage": "Chat with the call-taker and Silent Alarm – SOS"
+        },
+        {
+          "source": "silent",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan ahead in private. If possible use a device and account the person cannot access. Agree on a distress signal and what a trusted person should do, such as call emergency services and give your location. Memorise important numbers.",
+        "ru": "Заранее, в безопасной обстановке, договоритесь с надёжным человеком о сигнале опасности и о том, что ему делать, например вызвать экстренные службы и сообщить, где вы. Для связи по возможности используйте устройство и учётную запись, недоступные преследователю. Выучите важные номера."
+      },
+      "support": [
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
         },
         {
           "source": "nnedvplan",
-          "passage": "Technology safety planning"
+          "passage": "Prioritize Safety and Steps to Increase Security"
         }
-      ],
-      "links": [
-        "phone-surveillance"
       ]
     }
-  ],
-  "terms": {
-    "en": "silent emergency whisper mute call",
-    "ru": "молча беззвучно шёпотом слышит вызвать"
-  }
+  ]
 }

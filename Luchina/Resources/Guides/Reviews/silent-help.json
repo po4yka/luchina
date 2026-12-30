@@ -1,5 +1,44 @@
 {
+  "content": "03e417012135c32a",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "55081d2956279de3",
+      "findings": [
+        {
+          "text": "The second step could cause a second call.",
+          "resolution": "It now addresses an existing call and directs the reader to follow prompts while safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76598f693cd41c7d",
+      "findings": [
+        {
+          "text": "The model requested an alternative to waiting for an unconfirmed silent call on the first screen.",
+          "resolution": "Step 1 already gives the two alternatives, a verified chat and a trusted person. It warns that silence does not ensure help. The local Georgia instruction is separate. Step 3 covers failed contact. The UK silent system cannot be assumed in other countries."
+        },
+        {
+          "text": "The model questioned whether every call leaves a history entry.",
+          "resolution": "The app warns the reader to assume that the phone can expose the call. This is the conservative privacy rule for all discreet guides in docs/GUIDES.md. Do not rely on a call being absent from history."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76598f693cd41c7d",
+      "findings": []
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -75,8 +114,23 @@
       "date": "2026-12-30",
       "content": "9417601f24069796",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03e417012135c32a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03e417012135c32a",
+      "findings": []
     }
   ],
-  "content": "9417601f24069796",
   "decision": null
 }

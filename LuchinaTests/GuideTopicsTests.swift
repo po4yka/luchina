@@ -359,7 +359,7 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
             #expect(!local.steps[0].isRegional)
             #expect(!local.steps[0].text.contains("999") && !local.steps[0].text.contains("55"))
         }
-        #expect(georgia.steps[1].text.contains("GPS"))
+        #expect(georgia.localHelp?.contains("GPS") == true)
         #expect(other.steps.count == uk.steps.count && !other.steps[1].isRegional)
         #expect(!other.steps.contains { $0.text.contains("55") || $0.text.contains("GPS") })
         #expect(!georgia.steps.contains { $0.text.contains("55") })

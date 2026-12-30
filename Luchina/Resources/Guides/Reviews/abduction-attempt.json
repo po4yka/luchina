@@ -1,5 +1,31 @@
 {
+  "content": "d2d8018aeb6acc51",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6f807677f916321d",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6f807677f916321d",
+      "findings": [
+        {
+          "text": "The model would separate escape from compliance at the first step in both languages.",
+          "resolution": "Alberta and Avon address the attempt. BKA and SSU address a captive. Step 1 must distinguish the two conditions before suggesting any noise or movement. Steps 2 and 3 then give the separate actions."
+        },
+        {
+          "text": "The model requested instructions on medical requests during captivity.",
+          "resolution": "The SSU advice applies to a person already held. This guide ends at the transition to captivity. The instructions to ask permission and request medical help are in kidnapped, step 3."
+        }
+      ]
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -65,8 +91,65 @@
       "date": "2026-12-30",
       "content": "670e7912830d7fdf",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "62e6d92b9280beac",
+      "findings": [
+        {
+          "text": "Step 3. The no-resistance, no-noise instruction (also in step 1) applies to children as well as adults once attackers 'already control you' / 'уже вас удерживают', and that threshold is undefined. A child who has just been grabbed or is being pushed into a car could reasonably choose 'Already held' / 'Меня уже удерживают' and go quiet and passive. This conflicts with [kids], which says 83% of children who escaped walked or ran away, yelled, kicked or pulled away, and that the best response to an attempted abduction is to act rather than be passive. It also conflicts with [alberta]: run and scream if someone tries to force you to go with them or push you into a car. Step 2 does not resolve this, because it covers only running and shouting 'if safe' and omits pulling away or kicking. In both languages, limit the no-resistance advice to captivity where escape is no longer possible, and state that a child being grabbed or dragged should yell, pull away and kick to get free. The [bka] excerpt cuts off mid-sentence at the resistance advice and the [ssu] excerpt is unavailable, so neither supports applying this advice to children during an attempt.",
+          "resolution": "Separate an attempt to take a child away from captivity with no safe way out. Give the child a direct route to the instructions to shout, pull away and run. Limit the advice to avoid resistance to the hostage situation. Check the complete passage on page 28."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "62e6d92b9280beac",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "15a7dbfec005536a",
+      "findings": [
+        {
+          "text": "Step 1. The shortcut label 'Someone is taking a child away' / 'Ребёнка уводят силой' is worded for a parent or witness, but it opens step 2, which speaks only to the child being grabbed ('If you are a child...' / 'Если ты ребёнок...') and does not mention calling police. A parent or bystander who taps it during an abduction gets no usable action and skips the police instruction in step 1, while a child victim may not recognise the label as meant for them. The supporting passages (alberta, kids) cover only what the child should do. Reword the label in both languages to address the child, e.g. 'I am a child and someone is grabbing me' / 'Я ребёнок, меня хватают или уводят'.",
+          "resolution": "Address the shortcut to the child in both languages. It opens the instructions for the child who is being grabbed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "15a7dbfec005536a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d2d8018aeb6acc51",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d2d8018aeb6acc51",
+      "findings": []
     }
   ],
-  "content": "670e7912830d7fdf",
   "decision": null
 }

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "forced-labour",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
@@ -15,26 +15,8 @@
       "url": "https://canadianhumantraffickinghotline.ca/safety-planning/",
       "region": "CA",
       "published": "2025-12-09",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "dhsblue": {
-      "title": "How to Identify and Report Human Trafficking",
-      "publisher": "US Department of Homeland Security",
-      "url": "https://www.dhs.gov/blue-campaign/indicators-human-trafficking",
-      "region": "US",
-      "published": "2025-11-18",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "find": {
-      "title": "Find My and location sharing",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/en-ie/guide/personal-safety/ips05ede4573/web",
-      "region": "001",
-      "published": "2026-09-01",
       "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "hotlineplan": {
       "title": "Safety Planning Information",
@@ -42,8 +24,26 @@
       "url": "https://humantraffickinghotline.org/en/safety-planning-information",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dot": {
+      "title": "Reporting Human Trafficking",
+      "publisher": "Federal Motor Carrier Safety Administration",
+      "url": "https://www.fmcsa.dot.gov/stophumantrafficking/reporting",
+      "region": "US",
+      "published": "2026-05-26",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nitraffic": {
+      "title": "Modern slavery and human trafficking",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/modern-slavery-and-human-trafficking",
+      "region": "GB",
+      "published": "2026-12-11",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "ilofaq": {
       "title": "Q&As on business and forced labour",
@@ -51,7 +51,7 @@
       "url": "https://www.ilo.org/resource/other/qas-business-and-forced-labour",
       "region": "001",
       "published": "2026-12-22",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nihistory": {
@@ -60,16 +60,7 @@
       "url": "https://www.nidirect.gov.uk/articles/how-hide-your-online-history",
       "region": "GB",
       "published": "2021-07-02",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "nitraffic": {
-      "title": "Modern slavery and human trafficking",
-      "publisher": "nidirect, Northern Ireland government",
-      "url": "https://www.nidirect.gov.uk/articles/modern-slavery-and-human-trafficking",
-      "region": "GB",
-      "published": "2026-12-11",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "nnedvplan": {
@@ -78,17 +69,8 @@
       "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
       "region": "US",
       "published": "2018-07-05",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "statevictim": {
-      "title": "Identify and Assist a Trafficking Victim",
-      "publisher": "US Department of State",
-      "url": "https://www.state.gov/identify-and-assist-a-trafficking-victim",
-      "region": "US",
-      "published": "2026-11-03",
-      "checked": "2026-12-27",
-      "license": "US public domain"
     },
     "ukdomestic": {
       "title": "Leaflet for persons coming to the UK as an overseas domestic worker",
@@ -96,54 +78,69 @@
       "url": "https://www.gov.uk/government/publications/overseas-domestic-workers-supporting-documents/leaflet-for-persons-coming-to-the-uk-as-an-overseas-domestic-worker",
       "region": "GB",
       "published": "2026-12-11",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "offline": {
-      "title": "Add your iPhone to Find My",
+    "canmarriage": {
+      "title": "Forced marriage",
+      "publisher": "Government of Canada",
+      "url": "https://travel.gc.ca/assistance/if-things-go-wrong/forced-marriage",
+      "region": "CA",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "findmy": {
+      "title": "Find My and location sharing",
       "publisher": "Apple",
-      "url": "https://support.apple.com/en-asia/guide/iphone/iph9a847efc7/ios",
+      "url": "https://support.apple.com/en-gb/guide/personal-safety/ips05ede4573/1.0/web/1.0",
       "region": "001",
-      "published": "2026-12-30",
-      "checked": "2026-12-30",
-      "license": "Facts only, in our own words."
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
   "title": {
-    "en": "Forced labour",
-    "ru": "Принуждают работать"
+    "en": "Forced labour and human trafficking",
+    "ru": "Принудительный труд и торговля людьми"
   },
   "scope": {
-    "en": "If someone uses threats, deception or debt to make you or another person work, or does not let you leave. Laws, helplines and the help of an embassy depend on the country.",
-    "ru": "Если вас или другого человека принуждают к работе угрозами, обманом или долгом либо не отпускают. Законы, линии помощи и возможности посольства зависят от страны."
+    "en": "If someone controls your work or stops you leaving, including in a private home. You can also help someone else.",
+    "ru": "Если вас принуждают к работе или не дают уйти, в том числе при работе в чужом доме. Можно помочь и другому человеку."
   },
   "terms": {
-    "en": "forced labour labor trafficking slavery passport taken employer debt cannot leave work threats exploitation not paid wages",
-    "ru": "принудительный труд рабство торговля людьми забрали паспорт работодатель долг не отпускают с работы угрозы эксплуатация не платят"
+    "en": "forced labour labor trafficking domestic servitude employer passport debt slavery",
+    "ru": "торговля людьми рабство работодатель забрал паспорт не отпускают с работы домашнее рабство долг"
   },
   "steps": [
     {
       "text": {
-        "en": "If you are in danger now, call the emergency number, even if you do not know the address. Only if it is safe, look for the address on a street sign, on the building or on an envelope, or remember landmarks near you. If you can, find it out before you need it.",
-        "ru": "Если опасность грозит сейчас, звоните в экстренную службу, даже если не знаете адреса. Только если это безопасно, поищите адрес на табличке с названием улицы, на здании или на конверте либо запомните приметные места рядом. Если можете, узнайте его заранее."
+        "en": "In immediate danger, contact emergency services as soon as safe, even without an exact address. Witnesses to suspected trafficking should not approach either person. Give any location clues you already know. If a call would expose you, use a safe way to alert someone you trust and ask them to call.",
+        "ru": "При непосредственной опасности вызовите экстренные службы, как только это безопасно, даже без точного адреса. При подозрении на торговлю людьми свидетелям не следует подходить к участникам. Назовите известные ориентиры. Если звонок вас выдаст, безопасным способом попросите того, кому доверяете, вызвать помощь."
       },
       "support": [
         {
-          "source": "nitraffic",
-          "passage": "call 999 in an emergency"
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
         },
         {
           "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
+          "passage": "Safety planning, safety words and online safety"
         },
         {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
+          "source": "dot",
+          "passage": "Reporting Human Trafficking"
         }
-      ],
-      "links": [
-        "silent-help"
       ],
       "shortcuts": [
         {
@@ -154,21 +151,21 @@
           }
         },
         {
-          "step": 7,
+          "step": 6,
           "label": {
             "en": "Documents",
             "ru": "Документы"
           }
         },
         {
-          "step": 10,
+          "step": 8,
           "label": {
             "en": "Plan your departure",
             "ru": "План ухода"
           }
         },
         {
-          "step": 13,
+          "step": 12,
           "label": {
             "en": "Help another person",
             "ru": "Помочь другому"
@@ -178,296 +175,201 @@
     },
     {
       "text": {
-        "en": "Trust your own judgment: you know the situation best. If the employer becomes violent, try to keep away from rooms without an exit and from places with weapons or sharp objects. If you are attacked, protect your head, neck and abdomen first.",
-        "ru": "Доверяйте своему суждению: вы лучше всех знаете обстановку. Если работодатель применяет насилие, избегайте комнат без выхода и мест, где есть оружие или острые предметы. Если на вас напали, прежде всего закрывайте голову, шею и живот."
+        "en": "If violence is likely, avoid rooms without exits and areas with weapons if you can safely move. If attacked, protect your head, neck and abdomen. Children should know where to hide and how to call for help. They do not have to protect you.",
+        "ru": "При угрозе насилия, если можете безопасно переместиться, избегайте комнат без выхода и мест с оружием. При нападении защищайте голову, шею и живот. Объясните детям, где спрятаться и как вызвать помощь. Они не обязаны вас защищать."
       },
       "support": [
         {
           "source": "canhotline",
-          "passage": "What are some things I can do to stay safer in a violent situation?"
+          "passage": "Planning for danger, leaving and staying safer afterwards"
         },
         {
           "source": "hotlineplan",
-          "passage": "Examples of Dangerous Rooms"
+          "passage": "Safety planning, safety words and online safety"
         }
       ]
     },
     {
       "text": {
-        "en": "Warning signs include threats to you or your family, withheld documents, debt, withheld pay or being unable to leave. You can seek help even if you are unsure what to call it.",
-        "ru": "Признаки принуждения включают угрозы вам или семье, отобранные документы, долг, невыплату денег или запрет уйти. Можно просить помощи, даже если вы не уверены, как назвать происходящее."
+        "en": "A partner, relative or employer may use debt, withheld pay, threats to family or control of documents to make you work. You can ask for help even if unsure or if you originally agreed to the job.",
+        "ru": "Партнёр, родственник или работодатель может принуждать к труду долгом, невыплатой зарплаты, угрозами семье или удержанием документов. Можно просить помощи и при сомнениях, даже если вы сами согласились на работу."
       },
       "support": [
         {
-          "source": "statevictim",
-          "passage": "Questions to Ask"
-        },
-        {
           "source": "nitraffic",
-          "passage": "General signs"
+          "passage": "Types of exploitation, signs and reporting"
         },
         {
-          "source": "nitraffic",
-          "passage": "Children"
-        },
-        {
-          "source": "dhsblue",
-          "passage": "the presence or absence of any of the indicators is not necessarily proof of human trafficking"
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
         },
         {
           "source": "ilofaq",
-          "passage": "Passport retention of workers"
+          "passage": "Access to personal documentation"
         }
       ]
     },
     {
       "text": {
-        "en": "Contact a trusted person or service in private. If possible, use a device the person controlling you cannot access and has never accessed, even remotely. Say how and when a reply is safe. Deleting history may leave traces.",
-        "ru": "Свяжитесь с надёжным человеком или службой так, чтобы об этом не узнали. По возможности используйте устройство, к которому у того, кто вас контролирует, нет и не было доступа, даже удалённого. Скажите, когда и как безопасно ответить. После удаления истории могут остаться следы."
+        "en": "Seek help in private using a device and account the person cannot access, if possible. Private browsing and clearing history cannot stop spyware. Deleting records or changing settings could alert the person. Plan changes with a support service.",
+        "ru": "По возможности просите помощи наедине. Если возможно, используйте устройство и учётную запись, к которым у преследователя нет доступа. Приватный режим и очистка истории не защищают от программ слежки. Удаление записей или смену настроек могут заметить. Обсудите изменения со службой помощи."
       },
       "support": [
         {
           "source": "nihistory",
-          "passage": "When you delete your online history"
-        },
-        {
-          "source": "nihistory",
-          "passage": "Using private browsing mode online"
-        },
-        {
-          "source": "nihistory",
-          "passage": "How an abuser can check your online history"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Use Public Computers"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Sent/Deleted Emails"
-        },
-        {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Password Safety"
-        },
-        {
-          "source": "nihistory",
-          "passage": "Online search history"
-        },
-        {
-          "source": "nihistory",
-          "passage": "It’s very difficult to completely hide your online history."
+          "passage": "Safer devices and private browsing"
         },
         {
           "source": "nnedvplan",
-          "passage": "Consider using a safer device"
+          "passage": "Prioritize Safety and Steps to Increase Security"
         }
       ]
     },
     {
       "text": {
-        "en": "If available, contact a local trafficking helpline. You may be able to get help even if you never crossed a border. Abroad, you can also ask your embassy or consulate about documents and available support.",
-        "ru": "Если есть местная линия помощи пострадавшим от торговли людьми, свяжитесь с ней. Помощь может быть доступна, даже если вы не пересекали границу. За рубежом можно спросить в своём посольстве или консульстве о документах и доступной поддержке."
+        "en": "When safe, contact police or a service for people affected by human trafficking. Describe the threats and how you are being controlled. Ask for a safe way and time to stay in touch.",
+        "ru": "Когда это безопасно, обратитесь в полицию или службу помощи пострадавшим от торговли людьми. Расскажите об угрозах и о том, как вас контролируют. Согласуйте безопасный способ и время связи."
       },
       "support": [
         {
-          "source": "ukdomestic",
-          "passage": "If you need more information, advice, or help if you are in difficulty"
+          "source": "nitraffic",
+          "passage": "Types of exploitation, signs and reporting"
+        },
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You should have access to your passport. Do not risk a confrontation to retrieve it. If it was taken, tell police or a support service when safe. Abroad, if safe, ask your consulate about replacement travel documents and help returning home.",
+        "ru": "У вас должен быть доступ к своему паспорту. Не вступайте в конфликт ради его возврата. Если его забрали, при первой безопасной возможности скажите об этом полиции или службе помощи. За границей, если безопасно, спросите в консульстве своей страны о замене проездных документов и помощи с возвращением."
+      },
+      "support": [
+        {
+          "source": "ilofaq",
+          "passage": "Access to personal documentation"
         },
         {
           "source": "ukdomestic",
-          "passage": "If you want to leave and go home"
+          "passage": "Your passport and How to get help"
+        },
+        {
+          "source": "canmarriage",
+          "passage": "If you are in Canada and If you are at the airport or already outside Canada"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe and in private, plan ahead. Agree on a distress signal with someone safe and what they should do, such as call emergency services and give your location. Memorise important numbers in case you lose your phone.",
+        "ru": "Заранее, когда будет безопасно и вас никто не слышит, договоритесь с надёжным человеком о сигнале опасности и о том, что ему делать, например вызвать экстренные службы и сообщить, где вы. Выучите важные номера на случай потери телефона."
+      },
+      "support": [
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leaving can increase danger. Trust your judgement. Rehearse your plan if safe. Teach children where to hide and how to call for help without intervening. If you have time, plan a safer time, route, transport and place to stay with a trusted person or a support service. Ask about shelter and any access or care needs.",
+        "ru": "При уходе опасность может усилиться. Доверяйте своей оценке. Если безопасно, отрепетируйте уход. Объясните детям, где спрятаться и как вызвать помощь, не вмешиваясь. Если есть время, с надёжным человеком или службой помощи выберите более безопасное время, путь, транспорт и место ночлега. Спросите об убежище, доступности и необходимом уходе."
+      },
+      "support": [
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, prepare documents or copies, money, medicines, clothes and contact details where they will not be found. Do not delay leaving danger to get them.",
+        "ru": "Если безопасно, приготовьте документы или копии, деньги, лекарства, одежду и контакты там, где их не найдут. Не задерживайтесь ради вещей, если надо уйти от опасности."
+      },
+      "support": [
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        },
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before leaving, plan for tracking. Keep a way to call for help. If safe, check who can see your location and look for trackers in belongings. Removing a tracker can alert the person. Some iPhones can still be located through the Find My network after power off. Before changing location sharing, consider whether someone might notice and become violent. If safe and you choose to shut down, the findability option under the power slider can temporarily disable this network. This limits finding a lost phone.",
+        "ru": "До ухода учтите риск слежки. Сохраните возможность вызвать помощь. Если безопасно, проверьте доступ к геопозиции и нет ли в вещах трекеров. Снятие трекера могут заметить. Некоторые iPhone можно найти через сеть «Локатора» даже после выключения. Прежде чем менять доступ к геопозиции, учтите, что это могут заметить и ответить насилием. Если безопасно и вы решили выключить телефон, под ползунком выключения можно временно отключить поиск через эту сеть. Это ограничит поиск при потере."
+      },
+      "support": [
+        {
+          "source": "findmy",
+          "passage": "Stop sharing your location and Find My network after power off"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety and Steps to Increase Security"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After leaving, limit contact with the trafficker and associates if safe. Share your location only with people you trust. Consider changing the locks if the person has a key. If safe, keep threats and messages for police. From a safer device, plan how to secure accounts the person can access. Do not sign back in on a monitored device.",
+        "ru": "После ухода по возможности безопасно ограничьте контакты с теми, кто вас эксплуатировал, и их сообщниками. Сообщайте своё местоположение только тем, кому доверяете. Если у преследователя есть ключ, подумайте о замене замков. Если безопасно, сохраните угрозы и сообщения для полиции. С безопасного устройства продумайте, как защитить учётные записи, к которым у преследователя есть доступ. Не входите в них снова с устройства под наблюдением."
+      },
+      "support": [
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety and Steps to Increase Security"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If witnessing suspected trafficking, do not approach either person or confront the suspect. From safety call emergency services for danger now. Report suspected child exploitation to police even without force. Otherwise ask a specialist service for advice. If already in contact, check if it is safe to talk. Use yes or no questions until you know. End contact if unsafe. Respect the adult’s choices.",
+        "ru": "Если вы свидетель возможной торговли людьми, не подходите ни к пострадавшему, ни к подозреваемому. Избегайте конфликта. При опасности вызовите экстренную помощь из безопасного места. При подозрении на эксплуатацию ребёнка сообщите полиции даже без признаков насилия. В остальных случаях обратитесь за советом в профильную службу. Если вы уже на связи, уточните, безопасно ли говорить. Пока не уверены, задавайте вопросы с ответом «да» или «нет». При опасности прекратите разговор. Уважайте выбор взрослого."
+      },
+      "support": [
+        {
+          "source": "dot",
+          "passage": "Reporting Human Trafficking"
         },
         {
           "source": "nitraffic",
-          "passage": "What is human trafficking and modern slavery"
-        },
-        {
-          "source": "dhsblue",
-          "passage": "Get Help from the National Human Trafficking Hotline (NHTH)"
+          "passage": "Types of exploitation, signs and reporting"
         },
         {
           "source": "hotlineplan",
-          "passage": "Safety Tips for Domestic and International Travel"
+          "passage": "Safety planning, safety words and online safety"
         },
         {
-          "source": "statevictim",
-          "passage": "Questions to Ask"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "You can also go to the police. If you are afraid to go to the police and are not in danger now, ask the helpline or the embassy for advice first.",
-        "ru": "Можно обратиться и в полицию. Если вы боитесь идти в полицию и прямо сейчас опасности нет, сначала попросите совета на линии помощи или в посольстве."
-      },
-      "support": [
-        {
-          "source": "ukdomestic",
-          "passage": "you can report this to the police"
-        },
-        {
-          "source": "statevictim",
-          "passage": "Where to Get Help"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If safe, keep your passport and documents with you. If they are withheld, tell a support service. Do not put yourself at risk to retrieve them.",
-        "ru": "Если безопасно, держите при себе паспорт и другие документы. Если их не возвращают, сообщите об этом службе помощи. Не рискуйте ради их возвращения."
-      },
-      "support": [
-        {
-          "source": "ukdomestic",
-          "passage": "You should keep your passport with you when you go to the UK."
-        },
-        {
-          "source": "ilofaq",
-          "passage": "Passport retention of workers"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "General Safety Tips"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If it is safe, make copies of your documents. Keep one copy and give another to a person you trust. Memorize important phone numbers. If it is safe, also write them on paper and keep it hidden on you: your phone can be taken.",
-        "ru": "Если это безопасно, сделайте копии документов: одну оставьте себе, другую отдайте тому, кому доверяете. Выучите важные номера телефонов. Если это безопасно, ещё и запишите их на листок и носите его с собой так, чтобы его не нашли: телефон могут отобрать."
-      },
-      "support": [
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips for Domestic and International Travel"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
-        },
-        {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Agree with a person you trust on a code word that means you are in danger. Tell this person what to do when they hear it.",
-        "ru": "Договоритесь с тем, кому доверяете, о кодовом слове, которое значит, что вы в опасности. Скажите этому человеку, что он должен сделать, когда услышит это слово."
-      },
-      "support": [
-        {
-          "source": "hotlineplan",
-          "passage": "General Safety Tips"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Leaving can increase danger. If time permits, plan when and how to leave, transport, a safe place and help. Plan how to get children to safety. Teach them where to go and how to call for help without intervening. Do not tell anyone who may alert the employer.",
-        "ru": "Уход может увеличить опасность. Если есть время, продумайте время и способ ухода, транспорт, безопасное место и помощь. Спланируйте, как вывести детей. Научите их, куда идти и как вызвать помощь, не вмешиваясь. Не говорите тем, кто может предупредить работодателя."
-      },
-      "support": [
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
-        },
-        {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If it is safe, prepare a bag so that you can leave quickly: money, medicines, clothes, phone numbers and copies of documents. If you cannot keep the original documents on you, put them in it too. Keep it where the employer will not find it.",
-        "ru": "Если это безопасно, соберите сумку, чтобы можно было быстро уйти: деньги, лекарства, одежда, номера телефонов и копии документов. Если не можете носить подлинники при себе, положите туда и их. Держите сумку там, где работодатель её не найдёт."
-      },
-      "support": [
-        {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "In immediate danger, use any available phone when safe. Plan your departure on a safer phone. Some iPhones can be located even when off. Changes can alert the person. Plan whether to leave the phone behind or change settings. Ask a support service if possible.",
-        "ru": "При непосредственной угрозе используйте любой доступный телефон, если безопасно. Планируйте уход с безопасного устройства. Некоторые iPhone можно найти даже выключенными. Изменения могут насторожить человека. Продумайте, стоит ли оставить телефон или изменить настройки. По возможности посоветуйтесь со службой помощи."
-      },
-      "support": [
-        {
-          "source": "canhotline",
-          "passage": "What can I do if I’m getting ready to leave a trafficker?"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Safety Tips when Leaving a Human Trafficking Situation"
-        },
-        {
-          "source": "canhotline",
-          "passage": "How the hotline can help"
-        },
-        {
-          "source": "nihistory",
-          "passage": "How an abuser can check your online history"
-        },
-        {
-          "source": "find",
-          "passage": "Turn off the Find My network at power off"
-        },
-        {
-          "source": "nnedvplan",
-          "passage": "Technology safety planning"
-        },
-        {
-          "source": "offline",
-          "passage": "Find My network on a supported iPhone after it is turned off"
-        }
-      ],
-      "links": [
-        "phone-surveillance"
-      ]
-    },
-    {
-      "text": {
-        "en": "If someone is in immediate danger, call emergency services from safety. Otherwise contact a trafficking helpline or police. Do not confront suspected traffickers, alert a potential victim to your suspicions, attempt a rescue or publicly reveal their location.",
-        "ru": "При непосредственной опасности вызовите экстренные службы из безопасного места. Иначе обратитесь в службу помощи пострадавшим от торговли людьми или полицию. Не обращайтесь напрямую к подозреваемым, не сообщайте возможной жертве о своих подозрениях, не пытайтесь сами освободить человека и не разглашайте его местонахождение."
-      },
-      "support": [
-        {
-          "source": "dhsblue",
-          "passage": "Do not at any time attempt to confront a suspected trafficker directly"
-        },
-        {
-          "source": "statevictim",
-          "passage": "It may be unsafe to attempt to rescue a trafficking victim."
-        },
-        {
-          "source": "statevictim",
-          "passage": "Where to Get Help"
-        },
-        {
-          "source": "hotlineplan",
-          "passage": "Tips for Communicating with Someone in a Trafficking or Dangerous Situation"
-        },
-        {
-          "source": "statevictim",
-          "passage": "Questions to Ask"
+          "source": "nhsassault",
+          "passage": "Where to get help and sexual assault referral centres"
         }
       ]
     }

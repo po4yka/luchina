@@ -116,6 +116,9 @@ struct GuideBrowser: View {
         }
         let cards = index[group]
         if group == .safety {
+            if CoercionGuides.hasGuides(in: cards) {
+                Section { CoercionLink() }
+            }
             ForEach(SafetySection.allCases) { section in
                 let guides = index.safetyGuides(in: section)
                 if !guides.isEmpty {
