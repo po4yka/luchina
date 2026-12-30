@@ -6,7 +6,7 @@ final class PackageFlowTests: XCTestCase {
     private let app = XCUIApplication()
     private let folder = "ui-" + UUID().uuidString.lowercased()
 
-    private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
+    private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false, packages: Bool = true) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
         // Without a server, the key is not usable, so the downloads are closed.
@@ -14,7 +14,7 @@ final class PackageFlowTests: XCTestCase {
                                 "-packageServer", "\"\(server?.address ?? "https://example.com")\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
-        openPackages()
+        if packages { openPackages() }
     }
 
     private func openPackages() {
@@ -143,6 +143,22 @@ final class PackageFlowTests: XCTestCase {
         tap(app.buttons["packages.check"])
         XCTAssertTrue(app.descendants(matching: .any)["packages.check.failed"].firstMatch.waitForExistence(timeout: 20))
         capture("list-not-available")
+    }
+
+    func testGuidesOfferTheSpeechPackage() throws {
+        let server = try PackageServer()
+        open(server, large: true, packages: false)
+        app.tabBars.buttons["Guides"].tap()
+        XCTAssertTrue(app.reach(app.buttons["speech.download"]))
+        capture("speech-offer")
+        XCTAssertTrue(server.requests.isEmpty)
+        app.buttons["speech.download"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["speech.download.failed"].firstMatch.waitForExistence(timeout: 20))
+        capture("speech-list-not-available")
+        server.publish(TestPackage(id: "speech.test", type: "speech", files: ["model.tzf": Data(count: 1000), "vad.onnx": Data(count: 1000)], changes: ["languages": ["en"]]))
+        tap(app.buttons["speech.download"])
+        XCTAssertTrue(app.buttons["speech.start"].waitForExistence(timeout: 20))
+        capture("speech-installed")
     }
 
     func testWithdrawalReplacesAnOpenGuide() throws {

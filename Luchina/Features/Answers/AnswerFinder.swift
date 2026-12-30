@@ -120,7 +120,12 @@ final class AnswerFinder {
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
-            return (result, Self.steps(Guide.catalog(app, library: library), app), certain, best)
+            // A place and a means of transport can match several steps without indicating coercion.
+            // Keep emergency routing independent of this filter for ordinary answers.
+            let guides = Guide.catalog(app, library: library).filter {
+                isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id)
+            }
+            return (result, Self.steps(guides, app), certain, best)
         }.value
         guard number == self.number else { return }
         var next = found.0

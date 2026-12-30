@@ -5,6 +5,7 @@ import Foundation
 struct SearchTerms {
     struct Words: Decodable {
         let names: String?
+        let phrase: String?
         let terms: String?
         /// Complete queries only. A word such as "ice" must not select "ice storm".
         let exact: [String]?
@@ -35,8 +36,35 @@ struct GuidePhrases: Decodable {
     static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
 
-    private static func key(_ text: String) -> String {
-        text.lowercased().split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    // Match whole phrases before the word index drops details such as who was taken.
+    // Do not match a fragment of a longer sentence. It can change the meaning.
+    fileprivate static func key(_ text: String) -> String {
+        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    fileprivate static let exact: [String: [String: String]] = {
+        var result = [String: [String: String]]()
+        for language in AppLanguage.allCases.map(\.rawValue) {
+            var matches = [String: Set<String>]()
+            for (id, words) in SearchTerms.bundled where !id.contains(".") {
+                if let name = words[language]?.phrase { matches[key(name), default: []].insert(id) }
+            }
+            for (id, phrases) in bundled[language] ?? [:] {
+                for phrase in phrases {
+                    matches[key(phrase.text), default: []].insert(id.hasPrefix("call.") ? SearchTerms.call : id)
+                }
+            }
+            result[language] = matches.compactMapValues {
+                guard $0.count == 1, let id = $0.first, CoercionTopics.ids.contains(id) else { return nil }
+                return id
+            }
+        }
+        return result
+    }()
+
+    fileprivate static let danger = bundled.mapValues { guides in
+        Set(guides.values.joined().filter(\.danger).map { key($0.text) })
     }
 
     // A complete phrase can distinguish opposite actions even when most words match both guides.
@@ -136,6 +164,12 @@ struct GuideSearch: Sendable {
     private let hidden: Set<String>
     private let language: String
 
+    // Role phrases can contain common words such as "husband" or "cannot speak".
+    // Only their specific names can compete with a medical or violence query.
+    private static func hasRolePhrase(_ id: String) -> Bool {
+        SearchTerms.bundled[id]?["en"]?.phrase != nil && id != "kidnapped"
+    }
+
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
@@ -155,8 +189,8 @@ struct GuideSearch: Sendable {
                 }
             }
         }
-        // Do not let a lower weight for the words of a title hide an exact title match.
-        for guide in guides where SearchTerms.fireSubjects.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
+        // A complete title must find its guide even when the word index uses only subject names.
+        for guide in guides where SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
             aliases[Self.key(guide.title)] = guide.id
         }
         let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
@@ -168,7 +202,7 @@ struct GuideSearch: Sendable {
         hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
         self.guides = Dictionary(guides.map { ($0.id, $0) }) { first, _ in first }
         func terms(_ guide: GuideDocument) -> String {
-            if Self.phraseSubjects.contains(guide.id) { return "" }
+            if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) { return "" }
             let extra = SearchTerms.join(guide.id, languages, \.terms)
             if SearchTerms.fireSubjects.contains(guide.id) { return extra }
             return (languages.compactMap { guide.terms[$0.rawValue] } + [extra]).joined(separator: " ")
@@ -191,7 +225,7 @@ struct GuideSearch: Sendable {
         index = SearchIndex(entries: subjects + calls + guides.map { guide in
             let isCall = guide.id == SearchTerms.call
             let names = SearchTerms.join(guide.id, languages, \.names)
-            if Self.phraseSubjects.contains(guide.id) {
+            if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) {
                 return SearchEntry(id: guide.id, title: "", names: names, terms: "", text: "",
                                    urgent: guide.urgency == .immediate, general: false)
             }
@@ -202,7 +236,7 @@ struct GuideSearch: Sendable {
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? callTerms
                                    : (fire ? "" : guide.keywords) + " " + SearchTerms.join(guide.id, languages, \.terms),
-                               text: ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
+                               text: CoercionTopics.ids.contains(guide.id) ? "" : ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
                                urgent: guide.urgency == .immediate, general: isCall)
         })
     }
@@ -218,9 +252,17 @@ struct GuideSearch: Sendable {
         return ids.map { $0 == Self.hiddenFire ? SearchTerms.call : $0 }
     }
 
+    private func rolePhrase(_ text: String) -> String? {
+        GuidePhrases.exact[language]?[GuidePhrases.key(text)]
+    }
+
+    private func danger(_ text: String) -> Bool {
+        GuidePhrases.danger[language]?.contains(GuidePhrases.key(text)) == true
+    }
+
     /// The subjects of a complete text. The emergency call is not a subject.
     func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
-        if let id = exact[Self.key(text)] {
+        if let id = exact[Self.key(text)] ?? rolePhrase(text) {
             guard let guide = guides[id] else { return [] }
             return [(guide, TextSubject(id: id, isCertain: true))]
         }
@@ -240,6 +282,14 @@ struct GuideSearch: Sendable {
             guard let guide = exactGuide(id, text: text) else { return [] }
             return [Near(guide: guide, isDanger: guide.urgency == .immediate || injuries[Self.key(text)]?.danger == true, score: 1)]
         }
+        if let match = rolePhrase(text) {
+            if let guide = guides[match] {
+                return [Near(guide: guide, isDanger: guide.urgency == .immediate || danger(text), score: 1)]
+            }
+            guard hidden.contains(match) || danger(text) else { return [] }
+            guard let call = guides[SearchTerms.call] else { return [] }
+            return [Near(guide: call, isDanger: true, score: 1)]
+        }
         let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
@@ -255,6 +305,7 @@ struct GuideSearch: Sendable {
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
     func isNearDanger(_ text: String) -> Bool {
         if let id = exact[Self.key(text)] { return hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
+        if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
         return phrases?.isDanger(text: text, ordinary: matches(text)) ?? false
     }
 
@@ -262,6 +313,12 @@ struct GuideSearch: Sendable {
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
         if let id = exact[Self.key(text)] {
             return guides[id]?.urgency == .immediate ? guides[id] : guides[SearchTerms.call]
+        }
+        if let id = rolePhrase(text) {
+            if hidden.contains(id) || (danger(text) && guides[id]?.urgency != .immediate) {
+                return guides[SearchTerms.call]
+            }
+            if let match = guides[id], match.urgency == .immediate { return match }
         }
         let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
@@ -274,6 +331,11 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = exact[Self.key(text)] { return [exactGuide(id, text: text)].compactMap(\.self) }
+        if let id = rolePhrase(text) {
+            if let guide = guides[id] { return [guide] }
+            if hidden.contains(id) || danger(text) { return [guides[SearchTerms.call]].compactMap { $0 } }
+            return []
+        }
         var found = matches(text)
         if let id = Self.violenceGuide(text) {
             // Never replace a hidden card with an unrelated emergency such as CPR.

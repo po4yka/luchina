@@ -6,17 +6,12 @@ struct PackagesView: View {
     @Environment(\.appLocale) private var app
     var store = PackageStore.shared
     @State private var removal: Removal?
-    @State private var path: NWPath?
     @State private var query = ""
 
     private struct Removal: Identifiable {
         let id: String
         let name: String
         var unreadable = false
-    }
-
-    private var reachable: Bool {
-        path.map { $0.status == .satisfied && (store.cellular || !($0.isExpensive || $0.isConstrained)) } ?? true
     }
 
     var body: some View {
@@ -39,7 +34,7 @@ struct PackagesView: View {
             if !store.transfers.isEmpty {
                 Section(app.text("Downloads", table: "Packages")) {
                     ForEach(sorted(store.transfers.values.map(\.manifest))) { manifest in
-                        if let transfer = store.transfers[manifest.id] { row(transfer) }
+                        if let transfer = store.transfers[manifest.id] { TransferRows(store: store, transfer: transfer) }
                     }
                 }
             }
@@ -70,10 +65,6 @@ struct PackagesView: View {
             }
         } message: { _ in
             Text(app.text("The files are deleted. You need a connection to download them again.", table: "Packages"))
-        }
-        .task {
-            // Only observes the state of the connection. It sends nothing.
-            for await next in NWPathMonitor() { path = next }
         }
     }
 
@@ -139,7 +130,33 @@ struct PackagesView: View {
         Button(app.text("Remove"), systemImage: "trash", role: .destructive) { removal = Removal(id: id, name: name) }
     }
 
-    @ViewBuilder private func row(_ transfer: PackageStore.Transfer) -> some View {
+    static func message(_ error: PackageError, _ app: AppLocale) -> String {
+        switch error {
+        case .untrusted: app.text("The signature is not from a trusted key. Nothing was installed.", table: "Packages")
+        case .invalid, .otherPackage: app.text("The package description is not correct. Nothing was installed.", table: "Packages")
+        case .needsNewerApp: app.text("This package needs a newer version of the app.", table: "Packages")
+        case .notNewer: app.text("The installed version is the same or newer.", table: "Packages")
+        case .damaged: app.text("A file is damaged or was changed on the server. Nothing was installed.", table: "Packages")
+        case .noSpace: app.text("There is not enough free space.", table: "Packages")
+        case .offline: app.text("There is no connection. Check Wi-Fi or allow mobile data.", table: "Packages")
+        case .server: app.text("The server does not respond correctly. Try again later.", table: "Packages")
+        case .storage: app.text("The files could not be saved on this iPhone.", table: "Packages")
+        }
+    }
+}
+
+/// The progress and the actions of one download.
+struct TransferRows: View {
+    @Environment(\.appLocale) private var app
+    let store: PackageStore
+    let transfer: PackageStore.Transfer
+    @State private var path: NWPath?
+
+    private var reachable: Bool {
+        path.map { $0.status == .satisfied && (store.cellular || !($0.isExpensive || $0.isConstrained)) } ?? true
+    }
+
+    var body: some View {
         let id = transfer.manifest.id
         VStack(alignment: .leading, spacing: 8) {
             Text(transfer.manifest.title(app)).font(.headline)
@@ -162,6 +179,10 @@ struct PackagesView: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("transfer.\(id)")
+        .task {
+            // Only observes the state of the connection. It sends nothing.
+            for await next in NWPathMonitor() { path = next }
+        }
         switch transfer.state {
         case .checking:
             EmptyView()
@@ -182,21 +203,7 @@ struct PackagesView: View {
         case .downloading: reachable ? app.text("Downloading", table: "Packages") : store.cellular ? app.text("Waiting for a connection", table: "Packages") : app.text("Waiting for Wi-Fi", table: "Packages")
         case .paused: app.text("Paused", table: "Packages")
         case .checking: app.text("Checking and installing…", table: "Packages")
-        case let .failed(error): Self.message(error, app)
-        }
-    }
-
-    static func message(_ error: PackageError, _ app: AppLocale) -> String {
-        switch error {
-        case .untrusted: app.text("The signature is not from a trusted key. Nothing was installed.", table: "Packages")
-        case .invalid, .otherPackage: app.text("The package description is not correct. Nothing was installed.", table: "Packages")
-        case .needsNewerApp: app.text("This package needs a newer version of the app.", table: "Packages")
-        case .notNewer: app.text("The installed version is the same or newer.", table: "Packages")
-        case .damaged: app.text("A file is damaged or was changed on the server. Nothing was installed.", table: "Packages")
-        case .noSpace: app.text("There is not enough free space.", table: "Packages")
-        case .offline: app.text("There is no connection. Check Wi-Fi or allow mobile data.", table: "Packages")
-        case .server: app.text("The server does not respond correctly. Try again later.", table: "Packages")
-        case .storage: app.text("The files could not be saved on this iPhone.", table: "Packages")
+        case let .failed(error): PackagesView.message(error, app)
         }
     }
 }
