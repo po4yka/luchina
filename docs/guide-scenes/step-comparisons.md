@@ -1,4 +1,17 @@
-# Review of 56 scenes with unchanged steps
+# Guide step comparisons
+
+## Injury guides
+
+The injury review covers 13 existing guides, including the related allergy guide. It retains the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. The comparison with `42bac4b7` keeps all six public scenes and 416 available studies. Three studies move to new steps. The eye rinse moves to step 2. The floor reach and the return to a seat in the older fall guide move to steps 9 and 8. The comparison checks the mapping only. It does not approve the medical text.
+
+- Check pressure on an unobstructed forearm only. Exclude an eye injury, a fracture, an embedded object and an open chest or abdominal wound. Keep the two tourniquet positions and the time record separate.
+- Check the eye rinse without penetration or glued lids. The loose fabric example applies to a heat burn only. Keep the fallen cable exclusion area separate from the household example.
+- Check the supported limb in the UK snake bite example. Keep the Australian pressure procedure separate. The tweezers example does not apply to an Australian live tick.
+- Check the step numbers after the new initial assessment in older falls, fractures and head injuries. Do not infer that someone can safely stand from a movement study.
+
+Ten new entries are plans only. The [immediate plans](immediate.json) cover `amputation/3`, `amputation/4`, `tourniquet/2`, `tourniquet/3`, `open-chest/2`, `embedded-object/2` and `abdominal-injury/2`. The [other plans](soon.json) cover `tooth-injury/2`, `sprain/4` and `finger-injury/2`.
+
+## Review of 56 scenes with unchanged steps
 
 At `939fb7f`, the [study register](../../Luchina/Resources/StudySources.json) still pointed to earlier copies of 28 [guides](../../Luchina/Resources/Guides). Each full guide had a different content code. The app hid these scenes even though the step numbers still matched. The old codes match the guide files at `c84ffc3` for 52 scenes and at `183fcb6` for the four scenes in `being-followed`.
 
