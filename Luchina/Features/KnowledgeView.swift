@@ -608,6 +608,9 @@ struct GuideView: View {
                     StepTimer(length: length, message: guide.steps[step].timerEnd,
                               end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
+                ForEach(VisualScene.outdoorStudies(for: guide, step: step, in: .bundled)) { scene in
+                    OutdoorStudyLink(scene: scene, stopReading: stopReading)
+                }
                 if !guide.steps[step].entries.isEmpty {
                     entryLinks
                 }

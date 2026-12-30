@@ -293,9 +293,9 @@ extension GuideTopicsTests {
         let app = AppLocale(language: language, region: "GE")
         let files = GuideLibrary.bundledFiles
         let withdrawals = GuideLibrary.bundledWithdrawals
-        let preview = GuideLibrary(files: files, withdrawals: withdrawals)
-        let catalog = Guide.catalog(app, library: preview)
-        let publicCatalog = Guide.catalog(app, library: GuideLibrary(files: files, withdrawals: withdrawals))
+        let catalog = Guide.catalog(app, library: GuideLibrary(files: files, withdrawals: withdrawals))
+        let limited = Guide.catalog(app, library: GuideLibrary(files: files.filter { !OutdoorTopic.allIDs.contains($0.key) }, withdrawals: withdrawals))
+        let installed = Guide.catalog(app)
         let all = OutdoorTopic.allIDs
         #expect(all.isSubset(of: Set(catalog.map(\.id))))
         #expect(Set(GuideTopics(catalog)[.outdoors].map(\.id)).isSubset(of: all))
@@ -305,7 +305,8 @@ extension GuideTopicsTests {
         #expect(urgent.contains("camping-carbon-monoxide"))
         for topic in OutdoorTopic.allCases {
             #expect(!topic.guides(in: catalog).isEmpty)
-            #expect(topic.guides(in: publicCatalog).isEmpty)
+            #expect(topic.guides(in: limited).isEmpty)
+            #expect(topic.guides(in: installed).map(\.id) == topic.guides(in: catalog).map(\.id))
             #expect(!topic.label(app).title.isEmpty)
             #expect(UIImage(systemName: topic.label(app).symbol) != nil)
         }
@@ -332,8 +333,11 @@ extension GuideTopicsTests {
             #expect(link.destination(in: library, language: .english)?.step == firstCompression - 1)
             let stale = GuideDocument.Link(guide: id, step: firstCompression, content: "obsolete", label: link.label)
             #expect(stale.destination(in: library, language: .english) == nil)
-            let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-            #expect(link.destination(in: hidden, language: .english) == nil)
+            let target = try #require(library.guides.first { $0.id == id })
+            let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(target.version)]}]}"#.utf8)
+            let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+            #expect(withdrawn.withdrawals.contains(id, target.version))
+            #expect(link.destination(in: withdrawn, language: .english) == nil)
         }
     }
 }

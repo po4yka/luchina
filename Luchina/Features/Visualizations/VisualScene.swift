@@ -693,6 +693,19 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
+    // More than one example can belong to a step. Keep partial demonstrations out of guideScene.
+    static func outdoorStudies(for guide: Guide, step: Int, in library: GuideLibrary) -> [Self] {
+        guard OutdoorTopic.allIDs.contains(guide.id), !guide.discreet,
+              guide.steps.indices.contains(step), !guide.steps[step].isRegional,
+              let content = guide.bundledContent, !library.withdrawals.contains(guide.id, guide.version),
+              let current = library.guides.first(where: { $0.id == guide.id }),
+              current.discreet != true, current.version == guide.version, current.bundledContent == content else { return [] }
+        return allCases.filter { scene in
+            guard let source = studySources[scene.id], source.step == step + 1 else { return false }
+            return source.matches(current)
+        }
+    }
+
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
         guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,

@@ -145,6 +145,38 @@ private struct VisualizationsView: View {
     }
 }
 
+/// A sheet keeps the guide session and its step timer active under the example.
+struct OutdoorStudyLink: View {
+    let scene: VisualScene
+    let stopReading: () -> Void
+    @Environment(\.appLocale) private var app
+    @State private var showing = false
+
+    var body: some View {
+        Button {
+            stopReading()
+            showing = true
+        } label: {
+            Label(app.text("Show in 3D", table: "Visualizations") + " · " + scene.title(app), systemImage: "cube")
+                .frame(minHeight: 44, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityIdentifier("guide.study.\(scene.id)")
+        .sheet(isPresented: $showing) {
+            NavigationStack {
+                VisualExample(scene: scene, preview: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Done")) { showing = false }
+                                .accessibilityIdentifier("scene.returnToStep")
+                        }
+                        ToolbarItem(placement: .topBarTrailing) { CallItem() }
+                    }
+            }
+        }
+    }
+}
+
 private struct VisualExample: View {
     let scene: VisualScene
     let preview: Bool
@@ -223,6 +255,7 @@ private struct PreviewNotice: View {
             } else {
                 Text(app.text("These examples show objects and movements. They give no safety instructions.", table: "Visualizations"))
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("scene.previewNotice")
             }
         }
         .font(.subheadline)

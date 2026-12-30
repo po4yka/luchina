@@ -286,6 +286,31 @@ import XCTest
     }
     #endif
 
+    func testOutdoorExampleOpensPausedAndReturnsToTheSameStep() {
+        launch("en-001")
+        app.openTab(4)
+        tap("guides.outdoors")
+        tap("outdoors.preparation")
+        tap("guide.hiking-kit")
+        let instruction = app.staticTexts["guide.instruction"].firstMatch
+        XCTAssertTrue(instruction.appears())
+        let first = instruction.label
+        tap("guide.study.navigationKit")
+        XCTAssertTrue(app.staticTexts["scene.previewNotice"].firstMatch.appears())
+        let play = app.buttons["scene.play"].firstMatch
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.hasPrefix("What to pack for a hike · 1/5"))
+        tap("scene.returnToStep")
+        XCTAssertTrue(play.disappears())
+        XCTAssertTrue(instruction.appears())
+        XCTAssertEqual(instruction.label, first)
+        tap("guide.next")
+        XCTAssertTrue(app.buttons["guide.study.navigationKit"].disappears())
+    }
+
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
         app.openTab(4)

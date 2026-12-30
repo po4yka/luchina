@@ -52,7 +52,7 @@ On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources
 
 ## Outdoor survival studies
 
-Open **Now → Tools → 3D examples** and select a study. Pause and rotate the scene. Compare the poses at the start, middle and end with the scope and the whole step. A withdrawn guide or a new edition cannot use a study of another edition.
+Open **Guides → Outdoor survival**. Select a topic, then a guide. On a step with a matching example, open the 3D view. It starts paused. Rotate the scene. Close the view to return to the same step. You can also use **Now → Tools → 3D examples**. Compare the poses at the start, middle and end with the scope and the whole step. A withdrawn guide or a new edition cannot use a study of another edition.
 
 Each of the 24 outdoor scenarios has a dedicated study. [The register](studies.json) and [the test](../../LuchinaTests/BackcountryStudyTests.swift) specify the steps.
 

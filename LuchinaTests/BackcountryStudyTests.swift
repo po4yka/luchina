@@ -4,7 +4,7 @@ import simd
 import Testing
 
 @Suite struct BackcountryStudyTests {
-    @Test func onlyTheIntendedStepOpensEachOutdoorReview() throws {
+    @Test func onlyTheIntendedStepOpensEachNewOutdoorExample() throws {
         let links: [(String, Int, VisualScene)] = [
             ("lost-child-outdoors", 0, .childLandmark),
             ("separated-hiker", 1, .lastKnownPoint),
@@ -40,9 +40,57 @@ import Testing
             #expect(guide.steps.indices.contains(selected))
             #expect(scene.reviewSource(in: review, language: .english) != nil)
             for step in guide.steps.indices {
+                let examples = VisualScene.outdoorStudies(for: guide, step: step, in: review)
+                #expect(examples == (step == selected ? [scene] : []))
                 #expect(VisualScene.guideScene(for: guide, step: step, in: review) == nil)
             }
         }
+    }
+
+    @Test func outdoorStepsKeepAllExamplesAndExcludeRegionalReplacements() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        func examples(_ id: String, _ step: Int, region: String = AppLocale.worldwide) throws -> [VisualScene] {
+            let document = try #require(library.guides.first { $0.id == id })
+            let guide = Guide(document, .english, region: region)
+            return VisualScene.outdoorStudies(for: guide, step: step - 1, in: library)
+        }
+        #expect(try examples("camp-site", 1) == [.campDaylight])
+        #expect(try examples("fell-through-ice", 2) == [.iceVoice])
+        #expect(try examples("avalanche", 3) == [.probeLine])
+        #expect(try examples("clothes-on-fire", 2) == [.faceCoverDrop, .coveredRoll])
+        #expect(try examples("tsunami", 6) == [.coastVessel])
+        #expect(try examples("tsunami", 6, region: "US").isEmpty)
+        #expect(try examples("water-supply", 2).isEmpty)
+    }
+
+    @Test func anOpenStepLosesItsExampleOnUpdateOrWithdrawal() throws {
+        let id = "map-compass"
+        let data = try #require(GuideLibrary.bundledFiles[id])
+        func library(_ bytes: Data, withdrawals: Data = GuideLibrary.bundledWithdrawals) -> GuideLibrary {
+            GuideLibrary(files: [id: bytes], withdrawals: withdrawals)
+        }
+        let original = library(data)
+        let snapshot = Guide(try #require(original.guides.first), .english)
+        #expect(VisualScene.outdoorStudies(for: snapshot, step: 1, in: original) == [.orientMap])
+        for step in [-1, snapshot.steps.count] {
+            #expect(VisualScene.outdoorStudies(for: snapshot, step: step, in: original).isEmpty)
+        }
+        let replacement = library(data + Data([32]))
+        let updated = Guide(try #require(replacement.guides.first), .english)
+        #expect(VisualScene.outdoorStudies(for: snapshot, step: 1, in: replacement).isEmpty)
+        #expect(VisualScene.outdoorStudies(for: updated, step: 1, in: replacement).isEmpty)
+        var changed = snapshot
+        changed.version += 1
+        #expect(VisualScene.outdoorStudies(for: changed, step: 1, in: original).isEmpty)
+        changed = snapshot
+        changed.bundledContent = nil
+        #expect(VisualScene.outdoorStudies(for: changed, step: 1, in: original).isEmpty)
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"map-compass","versions":[\#(snapshot.version)],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
+        let withdrawn = library(data, withdrawals: list)
+        #expect(withdrawn.withdrawals.contains(id, snapshot.version))
+        #expect(VisualScene.outdoorStudies(for: snapshot, step: 1, in: withdrawn).isEmpty)
+        #expect(VisualScene.orientMap.reviewSource(in: withdrawn, language: .english) == nil)
+        #expect(!VisualScene.studies(in: withdrawn).contains(.orientMap))
     }
 
     @Test(arguments: [false, true])
