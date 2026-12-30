@@ -1,100 +1,6 @@
 {
-  "content": "d20c08fc1f822dd8",
+  "content": "44c1e978f83eb124",
   "checks": [
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "8f7be76c5c556b80",
-      "findings": [
-        {
-          "text": "High — Steps 1 and 5, EN/RU: Explicitly restrict the entire pressure-bandaging procedure to Australia because the country qualifier currently attaches directly to washing and subsequent commands can sound universal (RCUK L260–262, Healthdirect L146–157).",
-          "resolution": null
-        },
-        {
-          "text": "High — Step 1, RU: Specify pressure immobilisation in the Australian instruction because the Russian wording only requests bandages and immobilisation (Healthdirect L141 and L153–156).",
-          "resolution": null
-        },
-        {
-          "text": "High — Steps 1 and 5, EN/RU: Add an immediate response and breathing check before the bandaging shortcut, which bypasses the CPR assessment in step 3 (RCUK L66–76, Healthdirect L142).",
-          "resolution": null
-        },
-        {
-          "text": "Moderate — Step 2, EN/RU: The restriction permitting assisted hospital transport only when an ambulance cannot come lacks support in the UK excerpt, which permits either route immediately (NHS Snake bites L20–27).",
-          "resolution": null
-        },
-        {
-          "text": "Moderate — Step 5, EN/RU: Specify that the second bandage covers the bitten arm or leg and include the supplied tightness check to make Australian pressure immobilisation actionable (Healthdirect L154–156).",
-          "resolution": null
-        },
-        {
-          "text": "High — Step 6, EN/RU: Explicitly require unresponsiveness before directing a normally breathing person to the unconscious-person guide (RCUK L80–83).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "8f7be76c5c556b80",
-      "findings": []
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-30",
-      "content": "1b92978b6dca4cfe",
-      "findings": [
-        {
-          "text": "Steps 1 and 6 | Critical | EN/RU defer breathing assessment and CPR instructions to a later screen while directing Australian users straight to bandaging (RCUK L68–77, Healthdirect AU L142).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 | High | EN/RU place the immediate bandaging command in a separate sentence without explicitly limiting it to Australia, and RU omits the pressure requirement (RCUK L261, Healthdirect AU L151–156).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 | High | EN/RU omit the explicit warning against approaching or killing the snake (NHS Snake L49, Healthdirect AU L150).",
-          "resolution": null
-        },
-        {
-          "text": "Step 2 | High | EN/RU restrict assisted hospital transport to ambulance unavailability despite NHS guidance allowing immediate assisted transport, and RU omits the emergency department destination (NHS Snake L20–27).",
-          "resolution": null
-        },
-        {
-          "text": "Step 3 | High | EN/RU recommend the recovery position before assessing an unresponsive person's breathing and omit the exclusion for agonal breathing or trauma (RCUK L74–83, NHS Snake L40).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5 | Medium | EN/RU request one unspecified time instead of recording both the bite time and bandage application time (Healthdirect AU L157).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5 | Medium | EN/RU extend the Australian no-washing instruction and venom-identification rationale worldwide without supporting evidence from the supplied UK excerpts (Healthdirect AU L146, NHS Snake L47–55, RCUK L260–262).",
-          "resolution": null
-        },
-        {
-          "text": "Step 6 | High | EN/RU leave the CPR trigger ambiguous for responsive people with abnormal breathing, and the supplied Healthdirect and RCUK excerpts differ on CPR for unresponsive people breathing normally (Healthdirect AU L142, RCUK L69–83).",
-          "resolution": null
-        },
-        {
-          "text": "Step 6 | Medium | EN/RU place the aspirin and ibuprofen warning on the breathing-emergency screen, where users with stable breathing can miss it (NHS Snake L55).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-30",
-      "content": "1b92978b6dca4cfe",
-      "findings": []
-    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -342,105 +248,228 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "26bcae536423133a",
+      "content": "8f7be76c5c556b80",
       "findings": [
         {
-          "text": "Steps 1 and 5: Explicitly immobilise the bitten limb. General stillness omits the limb immobilisation required by RCUK and Healthdirect.",
-          "resolution": "Added limb immobilisation."
+          "text": "High — Steps 1 and 5, EN/RU: Explicitly restrict the entire pressure-bandaging procedure to Australia because the country qualifier currently attaches directly to washing and subsequent commands can sound universal (RCUK L260–262, Healthdirect L146–157).",
+          "resolution": "Steps 1 and 5 explicitly restrict pressure immobilisation to Australian limb bites. RCUK advises against it for UK bites."
         },
         {
-          "text": "Step 5: Separate UK and Australian instructions. The blanket ban on tight wrapping and requirement to await dispatcher permission conflict with Healthdirect's immediate pressure immobilisation advice in Australia. RCUK advises against pressure dressings for UK adder bites.",
-          "resolution": "Separated the Australian pressure immobilisation procedure from UK adder advice."
+          "text": "High — Step 1, RU: Specify pressure immobilisation in the Australian instruction because the Russian wording only requests bandages and immobilisation (Healthdirect L141 and L153–156).",
+          "resolution": "The Russian first step now names pressure immobilisation per Healthdirect."
         },
         {
-          "text": "Step 5: Add the RCUK warning against applying ice or heat to an adder bite.",
-          "resolution": "Excluded ice and heat for UK adder bites."
+          "text": "High — Steps 1 and 5, EN/RU: Add an immediate response and breathing check before the bandaging shortcut, which bypasses the CPR assessment in step 3 (RCUK L66–76, Healthdirect L142).",
+          "resolution": "Step 5 and the opening screen check response and breathing before bandaging and start CPR when indicated."
+        },
+        {
+          "text": "Moderate — Step 2, EN/RU: The restriction permitting assisted hospital transport only when an ambulance cannot come lacks support in the UK excerpt, which permits either route immediately (NHS Snake bites L20–27).",
+          "resolution": "Step 2 allows immediate UK transport by another driver as NHS permits. Do not self-drive."
+        },
+        {
+          "text": "Moderate — Step 5, EN/RU: Specify that the second bandage covers the bitten arm or leg and include the supplied tightness check to make Australian pressure immobilisation actionable (Healthdirect L154–156).",
+          "resolution": "Step 5 specifies the whole bitten limb and Healthdirect finger tightness check."
+        },
+        {
+          "text": "High — Step 6, EN/RU: Explicitly require unresponsiveness before directing a normally breathing person to the unconscious-person guide (RCUK L80–83).",
+          "resolution": "Step 6 limits the unconscious-person route to unresponsive people breathing normally."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f7be76c5c556b80",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b92978b6dca4cfe",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 | Critical | EN/RU defer breathing assessment and CPR instructions to a later screen while directing Australian users straight to bandaging (RCUK L68–77, Healthdirect AU L142).",
+          "resolution": "Step 1 places response, breathing and indicated CPR before the Australian bandaging shortcut."
+        },
+        {
+          "text": "Step 1 | High | EN/RU place the immediate bandaging command in a separate sentence without explicitly limiting it to Australia, and RU omits the pressure requirement (RCUK L261, Healthdirect AU L151–156).",
+          "resolution": "Both languages tie the pressure bandage itself to Australian limb bites per Healthdirect."
+        },
+        {
+          "text": "Step 1 | High | EN/RU omit the explicit warning against approaching or killing the snake (NHS Snake L49, Healthdirect AU L150).",
+          "resolution": "Step 1 forbids approaching, catching or killing the snake per NHS and Healthdirect."
+        },
+        {
+          "text": "Step 2 | High | EN/RU restrict assisted hospital transport to ambulance unavailability despite NHS guidance allowing immediate assisted transport, and RU omits the emergency department destination (NHS Snake L20–27).",
+          "resolution": "Both languages now allow assisted UK transport to an emergency department per NHS."
+        },
+        {
+          "text": "Step 3 | High | EN/RU recommend the recovery position before assessing an unresponsive person's breathing and omit the exclusion for agonal breathing or trauma (RCUK L74–83, NHS Snake L40).",
+          "resolution": "Step 3 checks breathing first. Only normal breathing without trauma permits routine recovery positioning per RCUK."
+        },
+        {
+          "text": "Step 5 | Medium | EN/RU request one unspecified time instead of recording both the bite time and bandage application time (Healthdirect AU L157).",
+          "resolution": "Step 5 records both bite time and bandage time per Healthdirect."
+        },
+        {
+          "text": "Step 5 | Medium | EN/RU extend the Australian no-washing instruction and venom-identification rationale worldwide without supporting evidence from the supplied UK excerpts (Healthdirect AU L146, NHS Snake L47–55, RCUK L260–262).",
+          "resolution": "The Australian no-wash advice and identification reason are geographically limited. Follow local guidance elsewhere."
+        },
+        {
+          "text": "Step 6 | High | EN/RU leave the CPR trigger ambiguous for responsive people with abnormal breathing, and the supplied Healthdirect and RCUK excerpts differ on CPR for unresponsive people breathing normally (Healthdirect AU L142, RCUK L69–83).",
+          "resolution": "Use specific RCUK arrest criteria on step 6. Report breathing trouble immediately but start CPR only for unresponsiveness with absent or abnormal breathing. This protects someone breathing normally."
+        },
+        {
+          "text": "Step 6 | Medium | EN/RU place the aspirin and ibuprofen warning on the breathing-emergency screen, where users with stable breathing can miss it (NHS Snake L55).",
+          "resolution": "Step 2 now includes the NHS aspirin and ibuprofen warning before the emergency breathing screen."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b92978b6dca4cfe",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "69c9fcefb6d0a9a0",
+      "findings": [
+        {
+          "text": "Steps 1, 5 and 6 — Critical — The card omits recognition and immediate treatment of snake-bite anaphylaxis. Breathing difficulty, throat or tongue swelling and collapse can require prompt adrenaline autoinjector use and a second dose after five minutes if symptoms persist. Source: Healthdirect L87–100, RCUK L94–104.",
+          "resolution": "The breathing emergency route now recognises anaphylaxis and includes adrenaline action with the full guide per Healthdirect and RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 — High — The UK instructions say to keep still but omit immobilising the affected limb. Explicit splinting appears only in the Australian branch, although UK guidance also requires limb immobilisation without pressure. Source: RCUK L257–261.",
+          "resolution": "Steps 1 and 5 explicitly immobilise the bitten limb in all regions per RCUK."
+        },
+        {
+          "text": "Steps 1, 4 and 5 — High — The Australian instruction to bandage immediately can precede removal of constricting jewellery and clothing. Following the bandage shortcut skips removal entirely, potentially trapping constricting items under the wrap as swelling develops. Source: NHS snake bites L46, RCUK L259, Healthdirect L154–156.",
+          "resolution": "The bandage step starts with scene safety and removes tight items before the bandage per RCUK."
+        },
+        {
+          "text": "Step 5 shortcut — High — Direct entry omits getting away from the snake, keeping the person calm and still, and avoiding approach or capture. The subsequent photography instruction does not restore these immediate precautions. Source: Healthdirect L138–143, L150, NHS snake bites L38–49.",
+          "resolution": "The bandage step starts with scene safety and removes tight items before the bandage per RCUK."
+        },
+        {
+          "text": "Step 5 shortcut — High — The non-Australian warning against tying tightly does not convey the UK prohibition on pressure dressings, ice and heat. Users starting here miss the explicit UK restrictions in step 1. Source: RCUK L260–262.",
+          "resolution": "Step 5 explicitly excludes pressure bandages, ice and heat in the UK per RCUK."
+        },
+        {
+          "text": "Step 5 — Medium — The Australian pressure immobilisation instructions omit the specified 10–15 cm width of the first roller bandage, allowing a narrow bandage to be used for a tight wrap. Source: Healthdirect L153–155.",
+          "resolution": "The Australian roller bandage uses tested Healthdirect lower and upper width values."
+        },
+        {
+          "text": "Step 6 shortcut — High — Users starting with changed responsiveness receive recovery-position guidance only for complete unresponsiveness. Reduced responsiveness with normal breathing and no trauma also requires side positioning. Source: RCUK L80–83.",
+          "resolution": "Step 6 covers reduced response and normal breathing without trauma per RCUK."
+        },
+        {
+          "text": "Step 6 shortcut — High — After addressing breathing or response changes, the shortcut proceeds directly to snake identification without restoring stillness, limb immobilisation or Australian pressure immobilisation for a person who does not require CPR. Source: Healthdirect L140–143, RCUK L257–258.",
+          "resolution": "Step 6 returns to limb immobilisation and the Australian step when appropriate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "69c9fcefb6d0a9a0",
+      "findings": [
+        {
+          "text": "Step 6 (target of shortcut 'Breathing or response changes' / 'Изменение дыхания или реакции') | severity: medium | Issue: The step covers breathing problems and collapse but omits possible anaphylaxis and the immediate action the card's own source gives for it: use an adrenaline autoinjector if one is available, as well as calling an ambulance. The step cites 'difficult or noisy breathing', which the source lists as an anaphylaxis symptom. Both EN and RU are affected. | Source: Healthdirect Australia Snake bites, Severe allergic reaction (anaphylaxis), L89-100.",
+          "resolution": "The breathing emergency route now recognises anaphylaxis and includes adrenaline action with the full guide per Healthdirect and RCUK."
+        },
+        {
+          "text": "Step 5 (target of shortcut 'Bandages by country' / 'Повязки в разных странах') | severity: low | Issue: A UK user who starts here reads the Australian pressure bandage technique, then only 'Elsewhere do not tie tightly'. The explicit UK rule against any pressure dressing, ice or heat appears only in step 1, so the weaker wording could be read as allowing a looser pressure bandage. Repeat the UK prohibition in this step in EN and RU. | Source: Resuscitation Council UK First Aid Guidelines 2025, Snake bite, L260-261; NHS Snake bites, L53.",
+          "resolution": "Step 5 explicitly excludes pressure bandages, ice and heat in the UK per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "7f321ad88b431fbf",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d755b7b519de367e",
       "findings": [
         {
-          "text": "Step 5: Explicitly prohibit pressure dressings for UK adder bites; RCUK says “Do not apply a pressure dressing,” whereas the card prohibits only tight binding.",
-          "resolution": "Prohibited pressure dressings for a UK adder bite."
+          "text": "Steps 1 and 6 — High — Suspected anaphylaxis is addressed only after immobilisation and bandaging instructions, even on the breathing-change shortcut. This can delay adrenaline when breathing difficulty or collapse is already present. Prioritise anaphylaxis treatment before bandaging when indicated. Sources: Healthdirect L87–100, RCUK L95–103.",
+          "resolution": "Step 1 points to emergency allergy action before immobilisation. Step 6 now puts allergy care before bandaging."
         },
         {
-          "text": "Step 5: Restrict Australian pressure immobilisation bandaging to bitten limbs to prevent dangerous neck or chest compression; Healthdirect specifies the arm or leg.",
-          "resolution": "Restricted Australian bandaging to limbs."
+          "text": "Steps 5–6 — Moderate — Both steps unconditionally repeat the emergency call already made in step 1. This can interrupt dispatcher guidance and delay pressure immobilisation or CPR. Make repeat calls conditional on help not already being summoned or a change requiring notification. Sources: Healthdirect L138–143, RCUK L69.",
+          "resolution": "Steps 5 and 6 no longer request a second call while connected."
+        },
+        {
+          "text": "Step 6 — High — Both languages make immediate adrenaline use appear dependent on trained or dispatcher assistance, potentially delaying self-administration. English also fails to specify an autoinjector. Explicitly permit immediate self-administration with the available prescribed autoinjector. Sources: Healthdirect L89, RCUK L103.",
+          "resolution": "The affected person may use their own injector immediately per RCUK. Trained or guided help is an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d755b7b519de367e",
+      "findings": [
+        {
+          "text": "Step 5 | Severity: high | Issue: The English text does not clearly limit the pressure bandage to Australia. 'Australia only: do not wash.' ends with a full stop, and 'For a bitten limb put a pressure bandage...' then starts a new sentence that reads or sounds like a general instruction. Someone outside Australia could apply the bandage before hearing 'Elsewhere follow local advice', and it also appears to contradict the UK ban just before it. The Russian joins both actions under 'Только в Австралии', so the languages differ. The condition needs to be in the bandage sentence itself, e.g. 'In Australia only, for a bitten arm or leg, put...'. | Source: Healthdirect Australia, Pressure immobilisation bandage (L151-157); RCUK Snake bite, do not apply a pressure dressing (L260-261).",
+          "resolution": "The Australian condition is repeated directly on the pressure-bandage command in English and Russian."
+        },
+        {
+          "text": "Step 6 | Severity: low | Issue: 'use prescribed adrenaline immediately as directed, with trained or dispatcher help' (RU 'с помощью обученного человека или диспетчера') can be read as requiring a helper. This could delay a person who is able to use their own auto-injector. The sources allow self-administration as soon as possible, so help should be worded as support if needed, not as a condition. | Source: RCUK Anaphylaxis (L103), self-administered or given by trained individuals as soon as possible; Healthdirect Australia, Severe allergic reaction (L89), use the auto-injector if you have access to one.",
+          "resolution": "The affected person may use their own injector immediately per RCUK. Trained or guided help is an alternative."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "b59405ca4050b916",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8099d8815e69b002",
+      "findings": [
+        {
+          "text": "Step 6 — High — Both languages omit the second adrenaline dose if anaphylaxis symptoms persist five minutes after the first dose. RCUK First Aid Guidelines, Anaphylaxis, L103–104.",
+          "resolution": "Step 6 now includes the RCUK repeat interval and protects ongoing CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8099d8815e69b002",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "44c1e978f83eb124",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 3,
       "date": "2026-12-30",
-      "content": "aff67578f454b9df",
-      "findings": []
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "aff67578f454b9df",
-      "findings": [
-        {
-          "text": "Step 6: Explicitly start CPR immediately if the person is unresponsive and breathing abnormally, since directing rescuers only to another card can delay resuscitation required by Healthdirect.",
-          "resolution": "Added immediate CPR when breathing is abnormal or uncertain after loss of response."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "f40e8eb9c7b07225",
-      "findings": []
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "f40e8eb9c7b07225",
-      "findings": [
-        {
-          "text": "Step 1: \"Keep the person still and bring help to them\" (RU: the casualty must not move) omits first moving the casualty out of the snake's reach, risking another bite; Healthdirect's first step: \"Get the person away from the snake.\"",
-          "resolution": "Specified moving out of reach of the snake before keeping still."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "d367e951750c40f5",
-      "findings": []
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "d367e951750c40f5",
+      "content": "44c1e978f83eb124",
       "findings": []
     }
   ],

@@ -1,10 +1,10 @@
 {
   "format": 1,
   "id": "sprain",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
-  "symbol": "cross.case.fill",
+  "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
@@ -14,17 +14,8 @@
       "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
       "region": "GB",
       "published": "2024-04-23",
-      "checked": "2026-12-29",
-      "license": "Facts only. Original wording."
-    },
-    "dislocated-shoulder": {
-      "title": "Dislocated shoulder",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/dislocated-shoulder/",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. Original wording."
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -33,76 +24,85 @@
       "unit": "minute",
       "source": "sprains-and-strains",
       "quote": "up to 20 minutes"
+    },
+    "days-min": {
+      "amount": 2,
+      "unit": "day",
+      "source": "sprains-and-strains",
+      "quote": "first 2 to 3 days"
+    },
+    "gap-min": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "sprains-and-strains",
+      "quote": "every 2 to 3 hours"
+    },
+    "days-max": {
+      "amount": 3,
+      "unit": "day",
+      "source": "sprains-and-strains",
+      "quote": "first 2 to 3 days"
+    },
+    "gap-max": {
+      "amount": 3,
+      "unit": "hour",
+      "source": "sprains-and-strains",
+      "quote": "every 2 to 3 hours"
     }
   },
   "title": {
-    "en": "Sprain or possible dislocation",
-    "ru": "Растяжение или возможный вывих"
+    "en": "Sprain or muscle strain",
+    "ru": "Растяжение связок или мышц"
   },
   "scope": {
-    "en": "For a painful joint after injury, including a possible shoulder dislocation.",
-    "ru": "При боли в суставе после травмы, в том числе при возможном вывихе плеча."
+    "en": "For a twisted joint or a minor muscle injury.",
+    "ru": "Если подвернули сустав или слегка повредили мышцу."
   },
   "terms": {
-    "en": "sprain twisted ankle shoulder dislocation",
-    "ru": "подвернул ногу растяжение вывих плеча сустав"
+    "en": "ankle sprained twisted strain bruising ligament",
+    "ru": "подвернул растяжение ушиб синяк голеностоп связки щиколотка"
   },
   "steps": [
     {
       "text": {
-        "en": "Get emergency care for a joint out of shape, a crack at injury, numbness, tingling or cold or blue skin. Do not try to put a shoulder back in place. Do not drive yourself. Any change in skin colour counts, including grey.",
-        "ru": "Обратитесь за экстренной помощью, если сустав деформирован, при травме слышался хруст, есть онемение, покалывание, кожа холодная или посинела. Не пытайтесь вправить плечо. Не садитесь за руль сами. Опасно любое изменение цвета кожи, включая серый оттенок."
+        "en": "Get emergency care if you heard a crack, the injured part changed shape, is numb or tingling or skin nearby changed colour, for example to blue or grey, or feels cold. Suspect a fracture. Have someone drive you or call an ambulance. Never drive yourself.",
+        "ru": "При хрусте, изменении формы, онемении, покалывании, изменении цвета кожи рядом с травмой, например на синий или серый, или холодной коже нужна экстренная помощь. Возможен перелом. Пусть вас отвезут или вызовите скорую. Не садитесь за руль."
       },
       "support": [
         {
           "source": "sprains-and-strains",
-          "passage": "Emergency signs and suspected dislocation"
-        },
-        {
-          "source": "dislocated-shoulder",
-          "passage": "Emergency signs and suspected dislocation"
-        }
-      ],
-      "links": [
-        {
-          "guide": "broken-bone",
-          "version": 2,
-          "step": 1,
-          "label": {
-            "en": "Broken bone",
-            "ru": "Перелом"
-          }
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "If you suspect a dislocated shoulder, go to the emergency department now. Support the arm in a sling or towel. Do not move the upper arm. Seek emergency care for a misshapen shoulder or inability to move the arm. Pain, bruising or swelling after a shoulder injury also require emergency assessment.",
-        "ru": "При подозрении на вывих плеча сразу обратитесь в приёмное отделение. Поддерживайте руку косынкой или полотенцем. Не двигайте плечом. При деформации плеча или невозможности двигать рукой срочно обратитесь в приёмное отделение. При боли, синяках или отёке после травмы плеча тоже нужна экстренная оценка."
-      },
-      "support": [
-        {
-          "source": "dislocated-shoulder",
-          "passage": "What to do while waiting"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For a minor sprain, protect the joint, rest and elevate it. Seek urgent advice for severe or worsening pain, large swelling or inability to take weight. Avoid weight at first. Resume movement as pain allows. Get urgent advice for worsening swelling or bruising, difficulty walking or moving the joint, fever or chills.",
-        "ru": "При лёгком растяжении защитите сустав, обеспечьте покой и приподнимите конечность. При сильной или нарастающей боли, значительном отёке или невозможности наступить на ногу срочно обратитесь к врачу. Сначала избегайте нагрузки. Возобновляйте движения, когда боль позволит. Срочно обратитесь за помощью при нарастании отёка или синяков, трудностях с ходьбой или движением сустава, жаре или ознобе."
+        "en": "Seek urgent care for severe or worsening pain, large or increasing swelling or bruising, marked stiffness or difficulty moving, inability to bear weight or walk more than a few steps, a very high temperature or chills. This includes feeling hot or cold.",
+        "ru": "Срочно обратитесь к врачу при сильной или нарастающей боли, большом или растущем отёке или синяке, выраженной скованности, трудности движения, невозможности опереться или пройти больше нескольких шагов, очень высокой температуре или ознобе. Это касается и ощущения жара или холода."
       },
       "support": [
         {
           "source": "sprains-and-strains",
-          "passage": "Self-care and urgent advice"
+          "passage": "Urgent advice"
         }
       ]
     },
     {
       "text": {
-        "en": "Apply a cold pack wrapped in cloth for up to {cold} minutes at a time. Avoid heat and massage at first. Move gently when pain permits. Seek advice if it does not improve.",
-        "ru": "Прикладывайте холод через ткань не дольше {cold} минут за раз. Вначале избегайте тепла и массажа. Осторожно двигайте суставом, когда позволит боль. Если лучше не становится, обратитесь к врачу."
+        "en": "For the first {days-min} to {days-max} days of a minor sprain or muscle strain stop the activity. Protect and rest the injured area, avoid loading it and raise it on a pillow. Use a support bandage during the day.",
+        "ru": "В первые {days-min}–{days-max} дня при лёгком растяжении связок или мышцы прекратите нагрузку. Защитите место травмы, обеспечьте покой, не опирайтесь на него, приподнимите на подушке. Днём используйте поддерживающую повязку."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "How to treat sprains and strains yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In the first {days-min} to {days-max} days apply a cold pack wrapped in cloth for up to {cold} minutes every {gap-min} to {gap-max} hours. Watch the silent timer and stop by {cold} minutes. Avoid heat and massage at first. Move the injured area gently when pain permits. Avoid alcohol in the first few days. Get urgent help if self-care does not help.",
+        "ru": "В первые {days-min}–{days-max} дня прикладывайте холод через ткань максимум на {cold} минут каждые {gap-min}–{gap-max} часа. Следите за беззвучным таймером и прекратите охлаждение не позднее чем через {cold} минут. Вначале избегайте нагревания и массажа. Осторожно двигайте повреждённой частью тела, когда позволит боль. В первые дни избегайте алкоголя. Если лечение дома не помогает, срочно обратитесь к врачу."
       },
       "support": [
         {
@@ -114,7 +114,11 @@
           "passage": "Urgent advice"
         }
       ],
-      "timer": "cold"
+      "timer": "cold",
+      "timerEnd": {
+        "en": "Stop cooling now.",
+        "ru": "Прекратите охлаждение."
+      }
     }
   ]
 }

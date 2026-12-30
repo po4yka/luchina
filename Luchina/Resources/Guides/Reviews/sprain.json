@@ -1,5 +1,4 @@
 {
-  "content": "361c56fc60098218",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,27 +9,27 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Include any change in shape and cold skin around the injury, since neither an odd angle nor whole-limb coldness is required (NHS Sprains and strains L103–108).",
-          "resolution": null
+          "resolution": "Step 1 includes any shape change and cold skin around the injury per NHS."
         },
         {
           "text": "Step 2, Moderate, EN/RU: Restore the thresholds for substantial or worsening swelling or bruising, marked stiffness and inability to bear weight or walk more than a few steps (NHS Sprains and strains L67–70).",
-          "resolution": null
+          "resolution": "Step 2 restores NHS severity and mobility referral thresholds."
         },
         {
           "text": "Steps 3–4, Moderate, EN/RU: Specify the first 2–3 days of initial care and the 2–3-hour interval between cold applications (NHS Sprains and strains L32–38).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 use separate tested day and hour ranges per NHS PRICE care."
         },
         {
           "text": "Step 4 UI, Moderate, EN/RU: Clarify that the silent 20-minute timer marks the maximum exposure and requires visual monitoring (NHS Sprains and strains L35 and supplied timer warnings).",
-          "resolution": null
+          "resolution": "Step 4 identifies the silent maximum and adds an explicit stop message."
         },
         {
           "text": "Steps 3–4, Moderate, EN/RU: Extend self-care instructions to muscle strains, particularly the Russian movement instruction restricted to joints (NHS Sprains and strains L26–40).",
-          "resolution": null
+          "resolution": "Both languages now cover the injured part for sprains and strains, including return to movement."
         },
         {
           "text": "Title, Moderate, EN/RU: The supplied NHS excerpt does not establish these treatment instructions for isolated bruises (NHS Sprains and strains L15–29).",
-          "resolution": null
+          "resolution": "Title and scope now follow NHS sprains and strains. Bruising is a symptom, not an independent diagnosis."
         }
       ]
     },
@@ -45,40 +44,87 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "74d7bbd8ec94f99c",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "adfe77c8bdafb438",
       "findings": [
         {
-          "text": "Step 1: Emergency skin changes are narrowed to blue or cold skin. NHS includes any colour change, explicitly including grey.",
-          "resolution": "Expanded to any colour change."
+          "text": "Step 1 (EN/RU) — High: Emergency referral is limited to blue or grey discoloration or cold skin. The NHS treats any change in skin colour around the injury as a warning sign. Source: NHS Sprains and strains L103–108.",
+          "resolution": "Step 1 covers any colour change per NHS."
         },
         {
-          "text": "Step 2: Add emergency assessment for a painful, bruised or swollen injured shoulder even without obvious deformity or inability to move. NHS Dislocated shoulder L20–26 includes these independent triggers.",
-          "resolution": "Added pain, swelling and bruising after shoulder injury."
+          "text": "Step 1 (EN/RU) — High: The emergency instructions omit the warning against driving yourself to hospital. Arrange another driver or an ambulance. Source: NHS Sprains and strains L114.",
+          "resolution": "Step 1 includes the NHS alternative driver or ambulance and no self-driving."
         },
         {
-          "text": "Step 3: Urgent escalation omits worsening swelling or bruising, inability to walk more than a few steps, marked stiffness or restricted movement, and fever or chills. NHS lists these as urgent signs.",
-          "resolution": "Added restricted movement, walking difficulty, chills and worsening symptoms."
+          "text": "Step 2 (EN/RU) — Moderate: The infection warning omits feeling hot or cold without a very high measured temperature or chills. Source: NHS Sprains and strains L72.",
+          "resolution": "Step 2 includes feeling hot or cold per NHS."
+        },
+        {
+          "text": "Step 4 (EN/RU) — Moderate: Unspecified advice for failure to improve understates the more cautious NHS recommendation to seek urgent help after unsuccessful self-treatment. Source: NHS Sprains and strains L63–71, L76–78.",
+          "resolution": "Step 4 now calls for urgent help if self-care fails per NHS."
+        },
+        {
+          "text": "Step 4 (EN/RU) — Moderate: The early swelling precautions omit avoiding alcohol during the first couple of days. Source: NHS Sprains and strains L38.",
+          "resolution": "Step 4 adds the early NHS alcohol precaution."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "adfe77c8bdafb438",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | severity: low | Issue: The emergency step for a possible fracture, numbness or cold, discoloured skin omits the source's explicit safety instruction not to drive to A&E, and to have someone else drive or call an ambulance. A person with an injured limb may try to drive. | Source: NHS Sprains and strains, Immediate action required (L114).",
+          "resolution": "Step 1 includes the NHS alternative driver or ambulance and no self-driving."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "5189946216fb5c7f",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2765d0d844fa8daf",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "5189946216fb5c7f",
+      "content": "2765d0d844fa8daf",
+      "findings": [
+        {
+          "text": "Step 1 | low | 'Skin nearby changed colour' ('изменении цвета кожи') omits the source's blue or grey example. Ordinary bruising is also a colour change, so the emergency trigger overlaps with step 2, where only large or increasing bruising needs urgent care. | Source: NHS Sprains and strains, Immediate action required (L108) and Urgent advice (L68)",
+          "resolution": "Step 1 restores NHS examples of colour change without narrowing the criterion."
+        },
+        {
+          "text": "Step 4 | low | The same situation gets two different urgency levels: 'Seek advice if not improving' and later 'Get urgent help if self-care does not help' (Russian: 'обратитесь к врачу' and 'срочно обратитесь к врачу'). The user cannot tell which applies. The more cautious source advice is urgent help. | Source: NHS Sprains and strains, Urgent advice (L71) and Non-urgent advice (L78)",
+          "resolution": "Only the NHS urgent referral remains for failed self-care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "22ccb19bf424f1a6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "22ccb19bf424f1a6",
       "findings": []
     }
   ],
+  "content": "22ccb19bf424f1a6",
   "decision": null
 }

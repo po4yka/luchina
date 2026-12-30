@@ -1,5 +1,4 @@
 {
-  "content": "5d1f69a76f266406",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1 | High | Both languages introduce manual alignment before distinguishing alert patients, who should maintain their own comfortable and stable neck position (RCUK 175–177).",
-          "resolution": null
+          "resolution": "Step 1 asks alert people to maintain comfortable neck stability themselves before describing support for unresponsiveness, per RCUK."
         },
         {
           "text": "Step 1 | High | Both languages tell users to check for severe bleeding without giving an immediate action when it is found (RCUK 76, 183–187).",
-          "resolution": null
+          "resolution": "Step 1 orders immediate bleeding control with dispatcher guidance and the severe bleeding reference per RCUK."
         },
         {
           "text": "Step 2 | High | Both languages omit how to open the airway while limiting neck movement in an unresponsive person already lying on their back (RCUK 177).",
-          "resolution": null
+          "resolution": "Step 2 identifies a jaw thrust for an unresponsive person on their back, with the RCUK airway priority."
         },
         {
           "text": "Step 4 | Moderate | Both languages omit the helper’s role in stabilising the head and neck during an essential airway turn (St John Recovery Position 176–179).",
-          "resolution": null
+          "resolution": "Step 4 assigns a helper to steady the head and neck during an essential turn per St John."
         }
       ]
     },
@@ -37,62 +36,146 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "46449c0829ebbc4f",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "58b65cfe56619df7",
       "findings": [
         {
-          "text": "Steps 3–4: Add immediate airway assessment and head-and-neck stabilization for an unresponsive person, including when face down. RCUK requires checking airway patency and maintaining neck stability before deciding whether to roll.",
-          "resolution": "Added immediate airway assessment and neck support in the prone position."
+          "text": "Step 1 (RU) — Critical: Bleeding treatment precedes checking scene safety and calling the ambulance, despite relying on dispatcher instructions. Restore the safety check and emergency call first. Source: RCUK L55–56, L76, L183–184.",
+          "resolution": "Both languages now open with safety and an ambulance before bleeding control per RCUK."
         },
         {
-          "text": "Step 4: Do not delay necessary airway protection while awaiting dispatcher instructions. RCUK prioritizes opening the airway over immobilization, and St John requires side positioning when the airway cannot remain open.",
-          "resolution": "Moved emergency airway protection before further dispatcher guidance."
+          "text": "Step 1 (EN/RU) — High: Heavy bleeding control depends on dispatcher guidance or another card without stating the immediate action of applying firm direct pressure. Source: RCUK L180–185.",
+          "resolution": "Step 1 gives immediate direct pressure for an ordinary wound per RCUK."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU) — High: Instructions to stabilize the neck during the face-down airway check and maintain alignment during the roll come after the actions they must accompany. Give these precautions before checking or rolling. Source: RCUK L177–178.",
+          "resolution": "Step 2 specifies neck support throughout the check and turn per RCUK."
+        },
+        {
+          "text": "Steps 1–3 (EN/RU) — Critical: Repeated instructions to start CPR lead directly into other assessments and positioning without saying to continue CPR until professional takeover, recovery, an instruction to stop or exhaustion. Source: RCUK L69–71.",
+          "resolution": "Step 3 gives the RCUK CPR continuation and stop criteria."
+        },
+        {
+          "text": "Step 4 (EN/RU) — High: The helper instruction does not clarify that a lone rescuer must still perform an essential airway-preserving turn without waiting for help. Source: St John Ambulance L172–179.",
+          "resolution": "Step 4 makes help optional and preserves urgent airway protection per RCUK and St John."
         }
       ]
     },
     {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "3490536bca9cc5d3",
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "58b65cfe56619df7",
       "findings": [
         {
-          "text": "Step 1: The face-down shortcut skips step 2, so repeat the CPR trigger in step 3 to prevent delayed compressions (RCUK Adult BLS, Recognising cardiac arrest).",
-          "resolution": "Repeated the CPR trigger on the face-down branch."
+          "text": "Step 1 (RU) | severity: high | Issue: The Russian text and speech order differ from the English. It opens with stopping severe bleeding \"по указаниям диспетчера\" before the scene safety check and before the instruction to call an ambulance. A rescuer following it in sequence may approach an unsafe crash or crush scene, or wait for a dispatcher who has not been called. The English order is safety, response, breathing and bleeding check, then call, CPR and bleeding control. Move the Russian bleeding sentence after the safety check and call, next to the «Сильное кровотечение» reference. | Source: RCUK First Aid Guidelines 2025, Expectations of a first aid provider (L55-57), Structured assessment (L76), Control of life-threatening bleeding (L183-184).",
+          "resolution": "Both languages now open with safety and an ambulance before bleeding control per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "4d91fa976bf14eab",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "61937f3a7db80595",
       "findings": [
         {
-          "text": "Step 4: Give the solo rescuer the standard recovery technique when the airway cannot stay clear, as St John reserves the log roll for four or more people with a trained participant.",
-          "resolution": "Added the standard recovery position for a lone helper when the airway cannot stay open."
+          "text": "Step 1 — High: Both languages restrict firm pressure to an 'ordinary' bleeding wound, leaving life-threatening bleeding without an explicit treatment instruction. RCUK L76 and L183–185 require immediate attention and firm direct pressure for severe bleeding.",
+          "resolution": "Step 1 now links complex and life-threatening wounds to the complete pressure and escalation pathway. Ordinary direct pressure remains explicit."
+        },
+        {
+          "text": "Steps 1–2 — High: Both languages instruct the rescuer to assess breathing and potentially start CPR before explaining how to check and open the airway of an unresponsive person lying face down. Give the airway and necessary turning instructions before the breathing decision. RCUK L34 and L177–178.",
+          "resolution": "Step 1 now includes alignment and face-down airway care before breathing assessment per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "61937f3a7db80595",
+      "findings": [
+        {
+          "text": "Step 1 | medium | The step tells the user to check for severe bleeding, but then gives a pressure instruction only for 'an ordinary bleeding wound' ('Обычную кровоточащую рану'). A layperson may read this as excluding severe bleeding, which is left with no explicit action. The source says to apply firm, direct pressure to any bleeding injury site. | Source: RCUK, Control of life-threatening bleeding (L184)",
+          "resolution": "Step 1 now links complex and life-threatening wounds to the complete pressure and escalation pathway. Ordinary direct pressure remains explicit."
+        },
+        {
+          "text": "Step 2 | medium | The only way given to open the airway of an unresponsive person on their back is a jaw thrust 'if trained'. An untrained rescuer is told that the airway takes priority but gets no action if it is blocked, other than following the dispatcher. The method also comes after the CPR decision, and its wording is garbled in both languages ('If unresponsive on the back if trained use...'; 'для открытия дыхательных путей если обучены, можно...'). | Source: RCUK, Cervical spinal motion restriction (L177)",
+          "resolution": "Untrained helpers now get immediate dispatcher direction per RCUK."
+        },
+        {
+          "text": "Step 4 | low | 'Turn onto the side' gives no method anywhere in the card and does not say to confirm that the airway is open after the turn. The source refers to a specific recovery technique and requires an open airway to be maintained during and after the turn. | Source: St John Ambulance, Spinal recovery position (L172-L179) and What to do, step 7 (L164)",
+          "resolution": "Step 4 turns the head and body together and checks the airway again per St John."
+        },
+        {
+          "text": "Step 3 | low | 'Follow the dispatcher' appears twice in a row. In Russian the two sentences use different words ('Слушайте оператора. Слушайте диспетчера.'), which can sound like two different people to obey during CPR. | Source: RCUK, Cardiac arrest (L69), which names one call handler",
+          "resolution": "The duplicated dispatcher phrase has been removed."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "5d1f69a76f266406",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "603ff305f5d28d31",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages defer severe bleeding management until after the airway, breathing and CPR instructions, and explicitly direct firm pressure only for an ordinary wound. Life-threatening bleeding requires immediate attention and firm direct pressure without waiting to open another guide. RCUK First Aid Guidelines, L74–77, L180–185.",
+          "resolution": "Step 1 assesses and controls severe bleeding immediately after calling per RCUK with a direct link to the full exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "603ff305f5d28d31",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "600bcd0b70a446f6",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "5d1f69a76f266406",
+      "content": "600bcd0b70a446f6",
+      "findings": [
+        {
+          "text": "Step: 1, and absent from the whole card (EN and RU). Severity: high. Issue: The card never tells the helper not to move the person except for danger, airway, CPR or bleeding control. For an alert person it only asks them to keep the neck still. The only limit on moving is in step 4, and it covers only turning an unresponsive, normally breathing person onto the side. After a crash or fall, a layperson could sit the person up, lift them or pull them out without need. Add this instruction to step 1; the older-fall, rib-injury and severe-bleeding cards already include it. Source: RCUK First Aid Guidelines 2025, Cervical spinal motion restriction L175 (minimise movement of the neck); supported by supplied passages outside this card's source list: Healthdirect Fractures L96 (do not move a person with a possible spinal injury unless in danger) and American Red Cross Chest Injury L138 and L155 (leave in the position found unless you must move for safety, CPR or bleeding control).",
+          "resolution": "The first step now protects against unnecessary movement and lists the emergency exceptions per Red Cross and RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "40d8cfc527e20a2a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "40d8cfc527e20a2a",
       "findings": []
     }
   ],
+  "content": "40d8cfc527e20a2a",
   "decision": null
 }

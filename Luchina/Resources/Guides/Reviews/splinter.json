@@ -46,39 +46,39 @@
       "findings": [
         {
           "text": "Step 1 — High — Both languages omit emergency escalation for uncontrolled or spurting bleeding, loss of sensation or impaired movement near the wound (NHS cuts and grazes L55–59).",
-          "resolution": null
+          "resolution": "Step 1 includes NHS emergency bleeding, sensation and movement criteria."
         },
         {
           "text": "Step 1 — High — Both languages omit bleeding control around an embedded object, including firm pressure on either side without pressing the object (NHS cuts and grazes L23–25).",
-          "resolution": null
+          "resolution": "Step 1 gives firm pressure on either side of an embedded object in a skin wound per NHS."
         },
         {
           "text": "Step 1 — High — Both languages omit lying down with the head slightly raised for a fishhook in the eye (MedlinePlus fishhook removal L77).",
-          "resolution": null
+          "resolution": "The eye exception gives MedlinePlus head elevation and protection without pressure."
         },
         {
           "text": "Step 1 — High — Both languages direct people with embedded glass or a deep wound to immediate medical help without specifying emergency services or an emergency department and avoiding self-driving (NHS cuts and grazes L55–66).",
-          "resolution": null
+          "resolution": "Step 1 states emergency care and no self-driving for embedded glass and deep wounds per NHS."
         },
         {
           "text": "Steps 1–2 — Moderate — Both languages leave a superficial fishhook with an unembedded barb without a removal or referral pathway (MedlinePlus fishhook removal L62).",
-          "resolution": null
+          "resolution": "Step 2 routes even superficial hooks to clinical assessment. MedlinePlus distinguishes barb position and nearby structures. Conservative referral avoids unsafe self-removal when depth is unclear."
         },
         {
           "text": "Steps 1–2 — Moderate — Both languages provide no next action for a superficial splinter that cannot be grasped or removed with tweezers (MedlinePlus splinter removal L54–62).",
-          "resolution": null
+          "resolution": "Step 2 stops failed extraction and refers for help. The card stays within graspable splinters and avoids invasive needle techniques."
         },
         {
           "text": "Step 3 — High — Both languages fail to limit washing and drying to completed removal, leaving the standalone screen applicable to retained objects and eye injuries (MedlinePlus splinter removal L61, fishhook removal L76–77).",
-          "resolution": null
+          "resolution": "Step 3 limits washing to completed skin removal away from the eye per MedlinePlus."
         },
         {
           "text": "Step 3 — Moderate — Both languages apply conditional splinter dressing advice to fishhook wounds without specifying a loose sterile dressing and avoiding tape closure (MedlinePlus fishhook removal L69–75).",
-          "resolution": null
+          "resolution": "Step 3 gives loose sterile coverage without tape closure for hooks per MedlinePlus."
         },
         {
           "text": "Step 3 — Moderate — Both languages omit increasing pain or drainage after fishhook removal and urgent assessment for fever or general illness after a cut (MedlinePlus fishhook removal L84, NHS cuts and grazes L46–52).",
-          "resolution": null
+          "resolution": "Step 3 includes MedlinePlus worsening pain and drainage and NHS fever or illness referral."
         }
       ]
     },
@@ -91,11 +91,107 @@
       "findings": [
         {
           "text": "Step 1 (high, urgent omission): Omits how to control heavy bleeding around an embedded object by pressing on either side without pressing on the object and calling emergency services if bleeding cannot be stopped (cuts-and-grazes).",
-          "resolution": null
+          "resolution": "Step 1 now combines emergency escalation for uncontrolled bleeding with NHS pressure beside an object."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "276a52f41079e0c5",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) — High: Emergency referral for objects stuck in a cut is restricted to glass and selected injuries. Other retained objects in cuts can receive only routine assessment or no referral. Source: NHS Cuts and grazes L55–62.",
+          "resolution": "The first step includes all NHS emergency wound sites and an object stuck in a cut."
+        },
+        {
+          "text": "Step 1 (EN/RU) — High: The emergency criteria omit a serious cut on the face or palm and a very large wound, even when bleeding is controlled. Source: NHS Cuts and grazes L60–61.",
+          "resolution": "The first step includes all NHS emergency wound sites and an object stuck in a cut."
+        },
+        {
+          "text": "Step 1 (EN/RU) — High: Any splinter actually in the eye needs medical attention. The card explicitly covers shards and hooks in the eye but only mentions other splinters near it. Source: MedlinePlus Splinter removal L62.",
+          "resolution": "Separate sentences distinguish embedded glass anywhere from any hook, splinter or shard in an eye per MedlinePlus."
+        },
+        {
+          "text": "Steps 1–3 (EN/RU) — High: A bleeding wound after the object comes out has no direct-pressure instruction. Cleaning is conditioned on removal without first requiring bleeding to stop. Source: NHS Cuts and grazes L23–25, L32.",
+          "resolution": "Step 3 controls bleeding before cleaning a skin wound per NHS."
+        },
+        {
+          "text": "Step 3 (EN/RU) — Moderate: Urgent referral omits wounds contaminated with soil or body fluids, wounds still dirty after cleaning and cuts larger than about 5 cm. Source: NHS Cuts and grazes L46–52.",
+          "resolution": "Step 3 adds NHS contamination and persistent dirt criteria."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "276a52f41079e0c5",
+      "findings": [
+        {
+          "text": "Step 1 (RU) | severity: low | Issue: Translation ambiguity in the emergency list. In \"застрявшем стекле, крючке или осколке в глазу\", \"в глазу\" can be read as applying to all three items, so glass stuck in the skin may not be recognised as needing emergency care. The English separates \"embedded glass\" from \"a hook or shard in the eye\". Step 2 excludes glass from home removal but does not say where to go, so this line is the only emergency direction for it. State glass stuck in a wound separately from a hook or shard in the eye. | Source: NHS Cuts and grazes, Immediate action required (L62); MedlinePlus Fishhook removal (L77).",
+          "resolution": "Separate sentences distinguish embedded glass anywhere from any hook, splinter or shard in an eye per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "68cdad3096f6a73a",
+      "findings": [
+        {
+          "text": "Steps 1–2 — High: Neither language explicitly requires immediate medical help for a deeply embedded fishhook without a buried barb. The general recommendation for clinician assessment does not convey that urgency. MedlinePlus Fishhook removal L76.",
+          "resolution": "Step 1 explicitly refers any deep hook per MedlinePlus."
+        },
+        {
+          "text": "Step 3 — Moderate: The English wording can make urgent care for soil or body-fluid contamination conditional on contamination remaining after cleaning. The Russian wording correctly distinguishes these triggers from persistent dirt. NHS Cuts and grazes L48.",
+          "resolution": "Step 3 separates contamination from remaining dirt and adds the tested NHS length threshold."
+        },
+        {
+          "text": "Step 3 — Moderate: Both languages omit urgent assessment for a cut longer than about 5 cm. The emergency warning for a very large wound does not communicate this separate threshold. NHS Cuts and grazes L51 and L61.",
+          "resolution": "Step 3 separates contamination from remaining dirt and adds the tested NHS length threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "68cdad3096f6a73a",
+      "findings": [
+        {
+          "text": "Step 1 | medium | 'Press firmly beside the object' ('давите рядом с предметом') weakens the source instruction to press on either side of the object, pushing the wound edges together, and not to press down on the object. The explicit warning against pressing on the object is given only for the eye, not for skin wounds. | Source: NHS Cuts and grazes, What to do if the wound is bleeding a lot (L25)",
+          "resolution": "Step 1 now specifies pressure on both sides per NHS."
+        },
+        {
+          "text": "Step 3 | low | Two Russian phrases are ambiguous, especially when spoken. 'Промокните' for 'pat dry' omits 'dry' and can be heard as 'get soaked'. 'Прикройте ранку от занозы' can be understood as 'shield the wound from the splinter' instead of 'cover the wound left by the splinter'. | Source: MedlinePlus, Splinter removal (L61)",
+          "resolution": "Russian now identifies drying and body temperature explicitly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a39286cd640bab1e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a39286cd640bab1e",
+      "findings": []
     }
   ],
-  "content": "42d7fec6e38b1d2c",
+  "content": "a39286cd640bab1e",
   "decision": null
 }

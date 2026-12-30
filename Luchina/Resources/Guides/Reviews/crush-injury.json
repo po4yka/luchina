@@ -1,5 +1,4 @@
 {
-  "content": "54c3cc638b2eaed8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,19 +9,19 @@
       "findings": [
         {
           "text": "Steps 1–2 | High | Both languages direct immediate release before the next screen explains the option of applying a tourniquet before release for anticipated life-threatening limb bleeding (ANZCOR 84–85, 96).",
-          "resolution": null
+          "resolution": "Step 1 now gives the ANZCOR pre-release option without delaying safe release."
         },
         {
           "text": "Steps 2–3 | High | Both languages direct tourniquet application for anticipated bleeding but reserve placement instructions for active bleeding, leaving the pre-release procedure unclear (ANZCOR 96).",
-          "resolution": null
+          "resolution": "Steps 2 and 3 distinguish expected bleeding with dispatcher guidance from active bleeding. ANZCOR allows both indications. RCUK placement is given for active bleeding."
         },
         {
           "text": "Step 2 | High | Both languages recommend pressure on bleeding wounds without excluding embedded objects despite mentioning them on the next screen (Red Cross Bleeding 173–177).",
-          "resolution": null
+          "resolution": "Step 2 directs pressure around objects per Red Cross and around fractures per St John."
         },
         {
           "text": "Step 3 | High | Both languages omit the option of a second tourniquet above the first if life-threatening bleeding continues (RCUK 192).",
-          "resolution": null
+          "resolution": "Step 3 adds the RCUK second tourniquet above the first for continued life-threatening bleeding."
         }
       ]
     },
@@ -37,40 +36,149 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "6e93ed62914f10ff",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "30c0117b973b05b6",
       "findings": [
         {
-          "text": "Step 2: Asking the dispatcher before release omits the actual intervention and immediate post-release window. ANZCOR section 4 recommends tourniquet application for actual or anticipated life-threatening limb bleeding before or immediately after release, without delaying release.",
-          "resolution": "Specified the ANZCOR timing before or immediately after release without delay."
+          "text": "Step 2, bleeding shortcut — Critical: This entry bypasses scene safety, calling rescuers and an ambulance, and initial responsiveness and breathing checks. The later call instruction applies only to cardiac arrest. Source: ANZCOR lines 81–85, RCUK lines 55–58, 74–76.",
+          "resolution": "Step 2 repeats safety, rescue, ambulance and arrest checks per ANZCOR and RCUK."
+        },
+        {
+          "text": "Step 2, bleeding shortcut — High: This entry bypasses the requirement for immediate hospital assessment after every crush injury, even without symptoms. Source: ANZCOR lines 60, 73–76.",
+          "resolution": "Step 2 repeats the ANZCOR hospital rule for every crush."
+        },
+        {
+          "text": "Steps 2–3 — Critical: Telling readers to press until bleeding stops before explaining tourniquet use can delay treatment of uncontrolled life-threatening bleeding. Continue pressure while preparing the tourniquet and escalate promptly without delaying release. Source: American Red Cross Bleeding lines 144–145, RCUK lines 184–189, ANZCOR line 96.",
+          "resolution": "ANZCOR tourniquet timing now precedes sustained pressure on step 2."
+        },
+        {
+          "text": "Steps 2–3 — High: The shortcut gives active-bleeding tourniquet instructions without requiring training or emergency-service direction. Step 3 limits dispatcher guidance to anticipated bleeding. Source: RCUK lines 57–58, American Red Cross Bleeding line 132.",
+          "resolution": "Step 2 includes training or dispatcher direction for active and anticipated bleeding per RCUK."
+        },
+        {
+          "text": "Step 2 — High: The warning to avoid pressing on a suspected fracture comes after the instruction to press firmly until bleeding stops. Give the exception before pressure begins. Source: St John Ambulance Fractures line 160.",
+          "resolution": "Step 2 puts fractures and embedded objects into the pressure instruction and leaves objects in place per St John and Red Cross."
+        },
+        {
+          "text": "Step 2 — High: The card mentions embedded objects but never explicitly warns against removing them, which can worsen severe bleeding. Source: American Red Cross Bleeding lines 171–174.",
+          "resolution": "Step 2 puts fractures and embedded objects into the pressure instruction and leaves objects in place per St John and Red Cross."
+        },
+        {
+          "text": "Steps 1–4 — High: Neck protection is deferred until after release. Heavy-object crushing itself warrants suspected cervical injury and minimal neck movement during release, with airway care taking priority. Source: RCUK lines 174–178.",
+          "resolution": "Step 1 minimises neck movement before release per RCUK."
+        },
+        {
+          "text": "Steps 4–6 — High: After bleeding is controlled by pressure, the card omits securing a pressure dressing and monitoring for renewed bleeding. Source: RCUK line 186, American Red Cross Bleeding lines 146–153.",
+          "resolution": "Step 4 secures a pressure dressing and monitors for further bleeding per RCUK."
+        },
+        {
+          "text": "Steps 5–6 — Critical: There is no airway-management instruction for an unresponsive person who is breathing normally after crushing. Maintain an open airway while protecting the neck, and avoid routine recovery positioning after trauma. Source: ANZCOR line 89, RCUK lines 82–83, 177–178.",
+          "resolution": "Step 5 protects a threatened airway while avoiding routine trauma turning per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "30c0117b973b05b6",
+      "findings": [
+        {
+          "text": "Step 2 (shortcut 'Actual or expected life-threatening limb bleeding') | Severity: high | Issue: A user starting here is not told to call an ambulance or rescuers. Step 3 only assumes contact with emergency services, and step 5 says to call only if the person is unresponsive and not breathing normally. The user also misses the step 1 instruction to follow the dispatcher on tourniquet use and the need for hospital assessment. EN and RU are both affected. | Source: RCUK First Aid 2025 L56-58, L183; ANZCOR 9.1.7 L76, L83",
+          "resolution": "Step 2 repeats safety, rescue, ambulance and arrest checks per ANZCOR and RCUK."
+        },
+        {
+          "text": "Steps 5 and 6 | Severity: high | Issue: There is no instruction for a person who is unresponsive but breathing normally. Step 5 covers only absent or abnormal breathing, and step 6 says to minimise neck movement without saying that opening the airway takes priority. The card should say to keep the airway open while keeping the neck as still as possible, to keep checking breathing, and not to use the recovery position routinely after trauma. EN and RU are both affected. | Source: ANZCOR 9.1.7 L89; RCUK First Aid 2025 L83, L174-178",
+          "resolution": "Step 5 protects a threatened airway while avoiding routine trauma turning per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "a5209ca97c0a6f63",
-      "findings": []
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3529e24cf7f79172",
+      "findings": [
+        {
+          "text": "Steps 1–4 — Critical: Both languages omit immediate firm direct pressure for active bleeding without a fracture or embedded object. 'Control any bleeding' gives no usable method, especially if a tourniquet is unavailable. Explain direct pressure while preserving the crush-specific tourniquet timing and prompt release. Source: ANZCOR, L84–85, L96, RCUK, L183–187, and American Red Cross, Bleeding, L131–145.",
+          "resolution": "Step 2 now gives direct wound pressure, with exceptions for fractures and embedded objects per Red Cross."
+        },
+        {
+          "text": "Step 4 — Moderate: The card instructs users to secure the dressing without checking circulation beyond the injury before and after bandaging. This can leave impaired circulation undetected. Source: American Red Cross, Bleeding, L146–149, L168–170.",
+          "resolution": "Step 4 adds Red Cross circulation checks around bandaging."
+        },
+        {
+          "text": "Step 4 — High: Users are told to watch for renewed bleeding but receive no instructions for responding to it. Remove the securing bandage, leave the original dressing in place and resume manual pressure. Source: American Red Cross, Bleeding, L150–153.",
+          "resolution": "Step 4 gives the Red Cross renewed-pressure action and protects tourniquets."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3529e24cf7f79172",
+      "findings": [
+        {
+          "text": "Steps 1, 2 and 4 | Severity: high | Issue: The card never tells the helper to apply firm direct pressure to a bleeding wound. Step 1 mentions only a tourniquet. Step 2 says to 'press around any fracture or object', which gives no instruction when there is neither. Step 4 says 'control any bleeding' without saying how, then 'secure the dressing' although no dressing was ever applied. Bleeding from the trunk, or from a limb when no tourniquet or training is available, is left without usable care. Add firm direct pressure on the wound with a dressing or clean cloth, and keep pressing around the site only for an embedded object or suspected fracture. Same omission in Russian. | Source: RCUK L184-L187 (direct pressure first, tourniquet if not controlled); Red Cross bleeding L131-L132, L142-L145; ANZCOR 9.1.7 L85.",
+          "resolution": "Step 2 now gives direct wound pressure, with exceptions for fractures and embedded objects per Red Cross."
+        },
+        {
+          "text": "Step 2 (English) | Severity: moderate | Issue: 'Do not remove objects' does not say objects embedded in a wound. In a card about a person trapped under a heavy object, it can be read as forbidding removal of the crushing object, which contradicts the key action of early release. Russian 'не вынимайте' (do not pull out) is clearer, so the languages differ. Say 'Do not pull out anything stuck in the wound'. | Source: Red Cross bleeding L171-L174 (embedded object); ANZCOR 9.1.7 L57, L84 (remove crushing forces as soon as possible).",
+          "resolution": "Step 2 specifies an object embedded in a wound. Safe release from the crushing object remains urgent per ANZCOR."
+        },
+        {
+          "text": "Step 1 | Severity: moderate | Issue: The first spoken instruction is 'Avoid moving the neck', before 'Stay clear of hazards', and it does not say whose neck. Scene safety must come first because rubble, machinery or an unstable load can injure the helper. Start with safety and the emergency call, then say to keep the injured person's neck as still as possible. Same order in Russian. | Source: ANZCOR 9.1.7 L82-L83; RCUK L55-L56, L76, L175.",
+          "resolution": "Step 1 puts hazard avoidance first per ANZCOR."
+        },
+        {
+          "text": "Step 5 | Severity: moderate | Issue: 'Turn onto the side unless trauma is suspected' leaves a layperson to decide whether trauma applies, although being crushed by a heavy object is itself a reason to suspect neck injury. A helper who sees no obvious wound may turn the person routinely. State that anyone crushed by an object counts as suspected trauma, so turn only to protect the airway with head and spine aligned. Keep the routine side position for cases without trauma, such as prolonged pressure from body weight. Same in Russian. | Source: RCUK L83, L174-L178.",
+          "resolution": "Step 5 explicitly treats crushing as trauma and reserves turning for airway protection per RCUK."
+        }
+      ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "54c3cc638b2eaed8",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1a0cc7eaf58cf71d",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "54c3cc638b2eaed8",
+      "content": "1a0cc7eaf58cf71d",
+      "findings": [
+        {
+          "text": "Step 1 (RU) | severity: low | Translation omission. The English opens with the general instruction \"Minimise neck movement\" and repeats it for release. The Russian has only the release version (\"При освобождении сведите движения шеи к минимуму\"). Russian readers therefore get no neck instruction for the time the person is still trapped or already released until step 6. Add the general instruction after the first Russian sentence, e.g. \"Как можно меньше двигайте шею человека.\" | Source: RCUK First Aid Guidelines 2025, Cervical spinal motion restriction, L174-L175 (suspect cervical spine injury in a person crushed by a heavy object; minimise movement of the neck).",
+          "resolution": "Russian now repeats general neck protection before rescue as in English per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "51c228287da44bc6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "51c228287da44bc6",
       "findings": []
     }
   ],
+  "content": "51c228287da44bc6",
   "decision": null
 }

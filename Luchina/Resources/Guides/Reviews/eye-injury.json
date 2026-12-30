@@ -1,179 +1,6 @@
 {
-  "content": "aa421b03b0596f0c",
+  "content": "03793a596154881c",
   "checks": [
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "1aced318102341b1",
-      "findings": [
-        {
-          "text": "Steps 1, 3 and 5 — High — Both languages restrict object precautions to penetrating injuries and permit rinsing embedded objects that have not penetrated the eyeball (MedlinePlus L80, L112–117).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 — High — Russian narrows the object shortcut to confirmed penetration, making guidance harder to find for a stuck object (MedlinePlus L112–117).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 — High — Both languages omit continued flushing after removing remaining contact lenses and need a timer completion warning to continue rinsing while awaiting help (MedlinePlus L119–123, NHS Eye injuries L17).",
-          "resolution": "Steps 1 and 2 say to continue until help arrives and to continue after lens removal as in NHS Eye injuries and MedlinePlus Eye emergencies."
-        },
-        {
-          "text": "Steps 1–2 — Moderate — Both languages apply the general 20-minute minimum to superglue without distinguishing its specific 15-minute rinse and poison-centre guidance (Poison Control L68–70).",
-          "resolution": null
-        },
-        {
-          "text": "Step 2 — Moderate — Both languages omit protective gloves and avoiding chemical contamination before handling affected clothing (NHS Acid and chemical burns L38–41).",
-          "resolution": "Step 2 puts chemical protection and gloves before clothing removal, as in NHS chemical burn guidance."
-        },
-        {
-          "text": "Step 3 — High — Both languages omit protecting a protruding object from pressure with a rigid shield and loosely covering both eyes (MedlinePlus L114–117).",
-          "resolution": "Step 3 adds protection with a clean cup and loose coverage of both eyes, from MedlinePlus Eye emergencies."
-        },
-        {
-          "text": "Step 5 — High — The dust shortcut bypasses emergency warning signs in both languages and should exclude high-speed debris, vision changes and severe pain before recommending home rinsing (NHS Eye injuries L16–25).",
-          "resolution": "Step 5 now starts with the emergency exclusions from NHS Eye injuries and limits the rinse to loose dust or shampoo."
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "1aced318102341b1",
-      "findings": []
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "1e543dc6baeadb3c",
-      "findings": [
-        {
-          "text": "Steps 1 and 3 — High — Both languages restrict emergency object precautions to penetration and omit objects stuck in the cornea without penetrating the eyeball (MedlinePlus L80, L112–117).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 — High — The Russian object shortcut specifies penetration while the English shortcut covers any object, obscuring the route for embedded objects in Russian (MedlinePlus L112–117).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 — High — Both languages omit shower irrigation when both eyes or other body areas are contaminated (MedlinePlus L119–120).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 — High — Both languages leave the timing of contact lens removal and subsequent flushing unclear, omitting the specified minimum 15 minutes of continued irrigation after the initial flush (MedlinePlus L119–123).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 — High — Both languages apply the general 20-minute minimum to glued eyelids without distinguishing the specific 15-minute rinse and poison-center guidance for super glue (Poison Control L68–70).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 timer — High — The generic completion message in both languages can imply that chemical irrigation should stop, so repeat the instruction to continue until help arrives at timer expiry (NHS eye injuries L17).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1 and 3 — High — Neither language provides a clear first-screen route for a cut, scratch or blow requiring immediate medical attention, and the relevant instruction is under an object shortcut (MedlinePlus L124–128).",
-          "resolution": null
-        },
-        {
-          "text": "Step 3 — High — Both languages leave the instruction to cover both eyes unqualified after discussing cuts and blows, although the source specifies embedded objects or blood pooling inside the eye (MedlinePlus L116, L126–128).",
-          "resolution": null
-        },
-        {
-          "text": "Step 3 — Moderate — Both languages omit securing the protective cup in place to prevent pressure on a protruding object (MedlinePlus L116).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5 — Moderate — The prohibition on rinsing a pierced eye is not explicitly established by the supplied excerpts, which prohibit removal, contact and pressure (NHS eye injuries L43–45, MedlinePlus L114–117).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5 — Moderate — Both languages omit following product-specific packaging instructions for cosmetics and household products (NHS eye injuries L36–38).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "1e543dc6baeadb3c",
-      "findings": [
-        {
-          "text": "Step 5 (low, UI warning): Instructs rinsing for at least 20 minutes for loose dust or shampoo but does not attach the rinse timer to this step (eye).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-30",
-      "content": "a8744df939a15cab",
-      "findings": [
-        {
-          "text": "Steps 1–2 | Critical | EN/RU instruct users to hold the eye open before displaying the exception for glued eyelids, risking forced separation (Poison Control L68–69).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 | High | EN/RU apply the general chemical rinse duration to superglue without a separate 15-minute rinse and poison-centre guidance (Poison Control L68–70).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 | High | EN/RU use a silent 20-minute timer for an approximately one-hour chemical rinse, creating a premature stopping cue despite the completion warning (NHS Acid L42, NHS Eye L17).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 | High | EN/RU omit positioning the affected eye downward and sideways during chemical irrigation (MedlinePlus L119).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–2 | High | EN/RU defer contact-lens removal until after an ambiguously prolonged flush instead of specifying the initial 15-minute flush followed by continued irrigation (MedlinePlus L119–122).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1 and 5 | High | EN/RU allow direct navigation to home rinsing without displaying the emergency exclusions that step 5 requires users to have checked (NHS Eye L16–25).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 3 and 5 | Critical | EN/RU restrict the leave-in-place warning to penetrating objects and permit rinsing other stuck objects, while the RU shortcut further narrows access to penetration cases (MedlinePlus L110–117).",
-          "resolution": null
-        },
-        {
-          "text": "Step 3 | Medium | EN/RU leave the instruction to cover both eyes unqualified after discussing cuts, scratches and blows, although that advice depends on an embedded object or pooled blood (MedlinePlus L116–128).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5 | Medium | EN/RU omit the instruction to follow packaging advice for cosmetics and household products (NHS Eye L38).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-30",
-      "content": "a8744df939a15cab",
-      "findings": [
-        {
-          "text": "Step 1, low, language difference: the Step 3 shortcut label says Object in the eye in English but specifies that an object pierced the eye in Russian (source: eye).",
-          "resolution": null
-        },
-        {
-          "text": "Step 5, low, UI issue: the step instructs rinsing for at least 20 minutes but omits the 20-minute timer that is only attached to Step 1 (source: eye).",
-          "resolution": null
-        }
-      ]
-    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -546,25 +373,336 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "1eaf55392f620398",
-      "findings": []
+      "content": "1aced318102341b1",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 5 — High — Both languages restrict object precautions to penetrating injuries and permit rinsing embedded objects that have not penetrated the eyeball (MedlinePlus L80, L112–117).",
+          "resolution": "MedlinePlus Eye emergencies, lines 112–117. Step 3 now includes stuck objects without penetration. Step 5 is limited to loose dust or shampoo and directs the user to emergency care for stuck objects."
+        },
+        {
+          "text": "Step 1 — High — Russian narrows the object shortcut to confirmed penetration, making guidance harder to find for a stuck object (MedlinePlus L112–117).",
+          "resolution": "MedlinePlus distinguishes embedded objects from loose particles. Both step 3 shortcuts now name stuck objects and include cuts, scratches and blows."
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages omit continued flushing after removing remaining contact lenses and need a timer completion warning to continue rinsing while awaiting help (MedlinePlus L119–123, NHS Eye injuries L17).",
+          "resolution": "Steps 1 and 2 say to continue until help arrives and to continue after lens removal as in NHS Eye injuries and MedlinePlus Eye emergencies."
+        },
+        {
+          "text": "Steps 1–2 — Moderate — Both languages apply the general 20-minute minimum to superglue without distinguishing its specific 15-minute rinse and poison-centre guidance (Poison Control L68–70).",
+          "resolution": "Poison Control Super glue, lines 69–70. Step 1 gives the no-force warning, separate sourced rinse duration and poison centre referral before the open-lid instruction for other chemicals."
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages omit protective gloves and avoiding chemical contamination before handling affected clothing (NHS Acid and chemical burns L38–41).",
+          "resolution": "Step 2 puts chemical protection and gloves before clothing removal, as in NHS chemical burn guidance."
+        },
+        {
+          "text": "Step 3 — High — Both languages omit protecting a protruding object from pressure with a rigid shield and loosely covering both eyes (MedlinePlus L114–117).",
+          "resolution": "Step 3 adds protection with a clean cup and loose coverage of both eyes, from MedlinePlus Eye emergencies."
+        },
+        {
+          "text": "Step 5 — High — The dust shortcut bypasses emergency warning signs in both languages and should exclude high-speed debris, vision changes and severe pain before recommending home rinsing (NHS Eye injuries L16–25).",
+          "resolution": "Step 5 now starts with the emergency exclusions from NHS Eye injuries and limits the rinse to loose dust or shampoo."
+        }
+      ]
     },
     {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "04dd8ac31a000330",
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1aced318102341b1",
       "findings": []
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1e543dc6baeadb3c",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 — High — Both languages restrict emergency object precautions to penetration and omit objects stuck in the cornea without penetrating the eyeball (MedlinePlus L80, L112–117).",
+          "resolution": "MedlinePlus Eye emergencies, lines 112–117. Step 3 now includes stuck objects without penetration. Step 5 is limited to loose dust or shampoo and directs the user to emergency care for stuck objects."
+        },
+        {
+          "text": "Step 1 — High — The Russian object shortcut specifies penetration while the English shortcut covers any object, obscuring the route for embedded objects in Russian (MedlinePlus L112–117).",
+          "resolution": "MedlinePlus distinguishes embedded objects from loose particles. Both step 3 shortcuts now name stuck objects and include cuts, scratches and blows."
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages omit shower irrigation when both eyes or other body areas are contaminated (MedlinePlus L119–120).",
+          "resolution": "MedlinePlus Eye emergencies, line 120. Step 2 includes shower irrigation when both eyes or other body areas are affected."
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages leave the timing of contact lens removal and subsequent flushing unclear, omitting the specified minimum 15 minutes of continued irrigation after the initial flush (MedlinePlus L119–123).",
+          "resolution": "MedlinePlus Eye emergencies, lines 119–122. Step 2 now specifies initial flushing before removing remaining lenses and a minimum continued flush after that."
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages apply the general 20-minute minimum to glued eyelids without distinguishing the specific 15-minute rinse and poison-center guidance for super glue (Poison Control L68–70).",
+          "resolution": "Poison Control Super glue, lines 69–70. Step 1 gives the no-force warning, separate sourced rinse duration and poison centre referral before the open-lid instruction for other chemicals."
+        },
+        {
+          "text": "Step 1 timer — High — The generic completion message in both languages can imply that chemical irrigation should stop, so repeat the instruction to continue until help arrives at timer expiry (NHS eye injuries L17).",
+          "resolution": "NHS Eye injuries, Immediate action, says to keep rinsing while waiting for medical help. The new timerEnd message in step 1 tells the reader in both languages to continue until medical help takes over. The current finding about the timer duration stays open."
+        },
+        {
+          "text": "Steps 1 and 3 — High — Neither language provides a clear first-screen route for a cut, scratch or blow requiring immediate medical attention, and the relevant instruction is under an object shortcut (MedlinePlus L124–128).",
+          "resolution": "MedlinePlus Eye emergencies, lines 124–128. The first screen now has a shortcut for a cut, scratch or blow. Step 3 directs the reader to immediate care."
+        },
+        {
+          "text": "Step 3 — High — Both languages leave the instruction to cover both eyes unqualified after discussing cuts and blows, although the source specifies embedded objects or blood pooling inside the eye (MedlinePlus L116, L126–128).",
+          "resolution": "MedlinePlus Eye emergencies, lines 116 and 127. Step 3 limits bilateral covering to a stuck object or blood pooling inside the eye."
+        },
+        {
+          "text": "Step 3 — Moderate — Both languages omit securing the protective cup in place to prevent pressure on a protruding object (MedlinePlus L116).",
+          "resolution": "MedlinePlus Eye emergencies, line 116. Step 3 now directs the helper to tape the cup in place without contacting the object."
+        },
+        {
+          "text": "Step 5 — Moderate — The prohibition on rinsing a pierced eye is not explicitly established by the supplied excerpts, which prohibit removal, contact and pressure (NHS eye injuries L43–45, MedlinePlus L114–117).",
+          "resolution": "Step 5 now limits routine rinsing to loose dust or shampoo. It does not infer a universal ban on chemical irrigation from MedlinePlus object precautions."
+        },
+        {
+          "text": "Step 5 — Moderate — Both languages omit following product-specific packaging instructions for cosmetics and household products (NHS eye injuries L36–38).",
+          "resolution": "NHS Eye injuries, lines 36–38. Step 5 includes instructions on the product label."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "1e543dc6baeadb3c",
+      "findings": [
+        {
+          "text": "Step 5 (low, UI warning): Instructs rinsing for at least 20 minutes for loose dust or shampoo but does not attach the rinse timer to this step (eye).",
+          "resolution": "NHS Eye injuries. The loose dust and shampoo step uses its own rinse timer. GuideTopicsTests checks the duration against the source value."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
       "date": "2026-12-30",
-      "content": "04dd8ac31a000330",
+      "content": "a8744df939a15cab",
+      "findings": [
+        {
+          "text": "Steps 1–2 | Critical | EN/RU instruct users to hold the eye open before displaying the exception for glued eyelids, risking forced separation (Poison Control L68–69).",
+          "resolution": "Poison Control Super glue, lines 69–70. Step 1 gives the no-force warning, separate sourced rinse duration and poison centre referral before the open-lid instruction for other chemicals."
+        },
+        {
+          "text": "Steps 1–2 | High | EN/RU apply the general chemical rinse duration to superglue without a separate 15-minute rinse and poison-centre guidance (Poison Control L68–70).",
+          "resolution": "Poison Control Super glue, lines 69–70. Step 1 gives the no-force warning, separate sourced rinse duration and poison centre referral before the open-lid instruction for other chemicals."
+        },
+        {
+          "text": "Step 1 | High | EN/RU use a silent 20-minute timer for an approximately one-hour chemical rinse, creating a premature stopping cue despite the completion warning (NHS Acid L42, NHS Eye L17).",
+          "resolution": "NHS Acid and chemical burns and NHS Eye injuries. The chemical timer now uses the hour value and the end message continues irrigation until handover. The shorter timer belongs to step 5."
+        },
+        {
+          "text": "Step 1 | High | EN/RU omit positioning the affected eye downward and sideways during chemical irrigation (MedlinePlus L119).",
+          "resolution": "MedlinePlus Eye emergencies, line 119. Step 1 now directs the affected eye down and to the side."
+        },
+        {
+          "text": "Steps 1–2 | High | EN/RU defer contact-lens removal until after an ambiguously prolonged flush instead of specifying the initial 15-minute flush followed by continued irrigation (MedlinePlus L119–122).",
+          "resolution": "MedlinePlus Eye emergencies, lines 119–122. Step 2 now specifies initial flushing before removing remaining lenses and a minimum continued flush after that."
+        },
+        {
+          "text": "Steps 1 and 5 | High | EN/RU allow direct navigation to home rinsing without displaying the emergency exclusions that step 5 requires users to have checked (NHS Eye L16–25).",
+          "resolution": "The dust or shampoo shortcut now lists the emergency exclusions on step 5 itself before giving the NHS home rinsing procedure."
+        },
+        {
+          "text": "Steps 3 and 5 | Critical | EN/RU restrict the leave-in-place warning to penetrating objects and permit rinsing other stuck objects, while the RU shortcut further narrows access to penetration cases (MedlinePlus L110–117).",
+          "resolution": "MedlinePlus Eye emergencies, lines 112–117. Step 3 now includes stuck objects without penetration. Step 5 is limited to loose dust or shampoo and directs the user to emergency care for stuck objects."
+        },
+        {
+          "text": "Step 3 | Medium | EN/RU leave the instruction to cover both eyes unqualified after discussing cuts, scratches and blows, although that advice depends on an embedded object or pooled blood (MedlinePlus L116–128).",
+          "resolution": "MedlinePlus Eye emergencies, lines 116 and 127. Step 3 limits bilateral covering to a stuck object or blood pooling inside the eye."
+        },
+        {
+          "text": "Step 5 | Medium | EN/RU omit the instruction to follow packaging advice for cosmetics and household products (NHS Eye L38).",
+          "resolution": "NHS Eye injuries, lines 36–38. Step 5 includes instructions on the product label."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a8744df939a15cab",
+      "findings": [
+        {
+          "text": "Step 1, low, language difference: the Step 3 shortcut label says Object in the eye in English but specifies that an object pierced the eye in Russian (source: eye).",
+          "resolution": "MedlinePlus distinguishes embedded objects from loose particles. Both step 3 shortcuts now name stuck objects and include cuts, scratches and blows."
+        },
+        {
+          "text": "Step 5, low, UI issue: the step instructs rinsing for at least 20 minutes but omits the 20-minute timer that is only attached to Step 1 (source: eye).",
+          "resolution": "NHS Eye injuries. The loose dust and shampoo step uses its own rinse timer. GuideTopicsTests checks the duration against the source value."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "73854ad93135b128",
+      "findings": [
+        {
+          "text": "Steps 1–2 — High — Gloves are advised only after handling the exposed eye, and contaminated clothing removal comes after prolonged rinsing instructions. Protect the rescuer and remove contaminated clothing promptly without delaying eye irrigation. Source: NHS Acid and chemical burns L38–42.",
+          "resolution": "Steps 1 and 2 cover gloves, removal of contamination, dry chemicals before showering and no creams or neutralisers per NHS."
+        },
+        {
+          "text": "Step 2 — High — Directs showering affected body areas without first brushing dry chemicals off the skin. Source: NHS Acid and chemical burns L40–42.",
+          "resolution": "Steps 1 and 2 cover gloves, removal of contamination, dry chemicals before showering and no creams or neutralisers per NHS."
+        },
+        {
+          "text": "Steps 1–2 — High — Omit the warning against applying creams or other chemicals to a chemical burn. Source: NHS Acid and chemical burns L43–45.",
+          "resolution": "Steps 1 and 2 cover gloves, removal of contamination, dry chemicals before showering and no creams or neutralisers per NHS."
+        },
+        {
+          "text": "Steps 1, 2 and 5 — Moderate — Instructions to handle eyelids or contact lenses omit handwashing before touching the eye or eyelid. Source: MedlinePlus Eye emergencies L101.",
+          "resolution": "Hand hygiene now applies before contact without delaying urgent irrigation per MedlinePlus."
+        },
+        {
+          "text": "Step 3 — Moderate — Omits a clean, cool compress applied gently without pressure for an eye cut, scratch or blow. Source: MedlinePlus Eye emergencies L124–128.",
+          "resolution": "Step 3 adds the MedlinePlus clean cool compress without pressure for trauma without embedded objects."
+        },
+        {
+          "text": "Step 4 shortcut — High — Users entering after a chemical-related vision change are told to keep rinsing without instructions to start immediately, use gentle cool water, position the eye or observe the chemical-specific duration and glued-lid precautions. Source: MedlinePlus Eye emergencies L118–123; NHS Acid and chemical burns L38–42; Poison Control Super glue L68–70.",
+          "resolution": "Step 4 now repeats chemical irrigation and embedded-object protection per NHS and MedlinePlus."
+        },
+        {
+          "text": "Step 4 shortcut — High — High-speed impact users bypass the instructions to shield a protruding object and loosely cover both eyes for an embedded object or pooled blood. Source: MedlinePlus Eye emergencies L69, L112–117, L127.",
+          "resolution": "Step 4 now repeats chemical irrigation and embedded-object protection per NHS and MedlinePlus."
+        },
+        {
+          "text": "Step 4 — High — Both languages allow calling an emergency department instead of calling emergency services or going directly to the department. Source: NHS Eye injuries L16–29.",
+          "resolution": "Step 4 names emergency services explicitly in both languages per NHS."
+        },
+        {
+          "text": "Step 5 shortcut — High — The emergency exclusions omit high-speed particle impact, allowing apparently loose dust from power tools or mowing to be treated at home. Source: NHS Eye injuries L19; MedlinePlus Eye emergencies L69.",
+          "resolution": "The home rinse step now excludes high-speed particles and inability to keep the eye open per NHS."
+        },
+        {
+          "text": "Step 5 shortcut — High — Difficulty opening the eye does not cover inability to keep it open. Users with that emergency sign can miss immediate referral. Source: NHS Eye injuries L24.",
+          "resolution": "The home rinse step now excludes high-speed particles and inability to keep the eye open per NHS."
+        },
+        {
+          "text": "Steps 5–6 — Moderate — Persistent pain or redness after dust exposure is not identified as a reason to seek treatment, potentially leaving users to wait 24 hours despite an embedded particle. Source: MedlinePlus Eye emergencies L80.",
+          "resolution": "Step 5 escalates persistent redness or pain after dust without the routine wait per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "73854ad93135b128",
+      "findings": [
+        {
+          "text": "Step 5 (shortcut 'Dust or shampoo') | Severity: moderate | Issue: The step repeats the emergency warning signs for users who skipped earlier steps, but leaves out something hitting the eye at high speed. A person with grit from grinding, power tools or mowing may choose 'Dust' and not see it as a 'blow', so they rinse at home for 20 minutes instead of getting emergency care. EN and RU are both affected. | Source: NHS Eye injuries, 'Go to A&E or call 999 if' (something has hit your eye at high speed, for example power tools or mowing); MedlinePlus Eye emergencies, 'Penetrating trauma'.",
+          "resolution": "The home rinse step now excludes high-speed particles and inability to keep the eye open per NHS."
+        },
+        {
+          "text": "Step 4 (shortcut 'High-speed impact or change in vision') | Severity: low | Issue: 'Call or go to an emergency department' (RU 'звоните или поезжайте в приёмное отделение') does not say to call the emergency number and can be read as phoning the hospital department. A user who starts here has not seen the earlier instruction to call emergency services. | Source: NHS Eye injuries, 'Go to A&E or call 999 if', and the information note to call 999 for an ambulance if nobody can drive you.",
+          "resolution": "Step 4 names emergency services explicitly in both languages per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1d24ce1cfc45b30b",
+      "findings": [
+        {
+          "text": "Steps 1–2, high: Both languages give super glue a 15-minute rinse but then instruct continued rinsing, contact lens removal and another 15 minutes without clearly excluding glue. This can prompt manipulation of bonded lids. Keep the glue pathway separate. Source: Poison Control, Super glue L68–70.",
+          "resolution": "Step 2 now explicitly excludes glue and shampoo before any instruction per Poison Control."
+        },
+        {
+          "text": "Step 1, moderate: English says to turn the affected eye down and sideways, whereas Russian correctly directs the person to tilt the head. Moving the eye alone does not establish the required drainage position. Source: MedlinePlus, Eye emergencies L119.",
+          "resolution": "The English direction specifies head tilt per MedlinePlus."
+        },
+        {
+          "text": "Steps 1–2, moderate: The instructions to rinse for about an hour and until medical handover can be read as requiring completion of the hour even when professionals arrive earlier. Make clear that medical takeover supersedes the remaining rinse time. Sources: NHS, Acid and chemical burns L38–48 and Eye injuries L16–17.",
+          "resolution": "Steps 1 and 2 expressly allow earlier handover. Timers do not postpone transfer per NHS."
+        },
+        {
+          "text": "Step 5, high: For shampoo exposure with warning signs, both languages direct emergency care instead of rinsing. This can leave the irritant in the eye while help is sought. Distinguish these cases from penetrating or embedded injuries. Source: NHS, Eye injuries L15–25, L36–38 and L50–58.",
+          "resolution": "Step 5 continues shampoo irrigation during emergency assessment per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1d24ce1cfc45b30b",
+      "findings": [
+        {
+          "text": "Step 1 | severity: medium | Issue: The English says 'turn the affected eye down and sideways', which a layperson can read as moving the gaze, not tilting the head. The Russian correctly says to tilt the head ('наклоните голову пострадавшим глазом вниз и вбок'). The English can therefore lead to wrong positioning and contaminated water running into the other eye. It should say to turn the head so the injured eye is down and to the side. | Source: MedlinePlus Eye emergencies, 'Chemical in the eye' item 1 (L119).",
+          "resolution": "The English direction specifies head tilt per MedlinePlus."
+        },
+        {
+          "text": "Step 1 | severity: low | Issue: In speech order, gloves and hand cleaning come before the chemical question and 'Rinse now' (EN and RU). 'Clean your hands ... without delaying irrigation' refers to irrigation before the listener has been told to rinse, and it gives no clear priority. The time-critical action should be heard first, with gloves and hand cleaning after it as things that must not delay it. The glove advice is also repeated later in the step. | Source: MedlinePlus Eye emergencies, 'Chemical in the eye' item 1, flush 'right away' (L119).",
+          "resolution": "Step 1 starts irrigation at once. Hand hygiene must not delay it."
+        },
+        {
+          "text": "Step 1 shortcut to step 4, and step 4 | severity: low | Issue: 'High-speed impact' / 'Удар на высокой скорости' does not say that an object or particle hit the eye. The Russian reads like a high-speed collision. Someone hit by a fragment from a power tool or mower may not recognise this route and may choose 'Dust' instead, although step 5 does redirect them. Step 5 already has clearer wording ('high-speed particle impact' / 'попадание частицы на большой скорости'). | Source: NHS Eye injuries, 'something has hit your eye at high speed', for example power tools or mowing (L19).",
+          "resolution": "The emergency shortcut now names a high-speed particle per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3838a028cd26a11b",
+      "findings": [
+        {
+          "text": "Step 5, moderate (EN/RU): Restricting rinsing to loose dust or shampoo leaves other loose surface particles without removal instructions. Gently rinse loose foreign matter with clean water. Source: MedlinePlus Eye emergencies L103–110, NHS Eye injuries L36, L50–58.",
+          "resolution": "Step 5 covers loose surface particles while retaining all trauma exclusions per MedlinePlus."
+        },
+        {
+          "text": "Step 5, moderate (EN/RU): Handwashing comes after the instruction to hold the eyelids open and rinse. For loose particles, wash hands before touching the eyelids. Source: MedlinePlus Eye emergencies L101.",
+          "resolution": "Handwashing now precedes touching the eye in this non-emergency route per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3838a028cd26a11b",
+      "findings": [
+        {
+          "text": "Step 5 | Severity: low | Issue: Order problem in both languages. The step tells the reader to hold the lids open and rinse for at least 20 minutes, and only afterwards says to wash hands before touching the eye. Read in sequence, a layperson handles the lids with unwashed hands. The clean-hands advice in step 1 applies only to chemicals. Move hand washing before holding the lids open. | Source: MedlinePlus Eye emergencies, First Aid, L101 ('Always wash your hands with soap and water before touching the eye or eyelid').",
+          "resolution": "Handwashing now precedes touching the eye in this non-emergency route per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "03793a596154881c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "03793a596154881c",
       "findings": []
     }
   ],

@@ -1,5 +1,4 @@
 {
-  "content": "da7746ba5e000bd3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,39 +9,39 @@
       "findings": [
         {
           "text": "Step 1 | High | EN/RU | The general soon urgency conflicts with the immediate emergency response required for suspected anaphylaxis (NHS Insect Bites and Stings L189–199).",
-          "resolution": null
+          "resolution": "The immediate priority matches the NHS emergency path for suspected anaphylaxis."
         },
         {
           "text": "Step 1 | High | EN/RU | Include children who respond abnormally even without limpness and colour changes affecting the lips or tongue (NHS Insect Bites and Stings L193–196).",
-          "resolution": null
+          "resolution": "Step 1 includes abnormal response even without limpness and colour changes of lips and tongue per NHS."
         },
         {
           "text": "Step 1 | High | EN/RU | Direct users to follow the injector's own instructions and measure five minutes from the first injection (NHS Anaphylaxis L46–50,56).",
-          "resolution": null
+          "resolution": "Step 1 gives device directions and times the second injector from the first injection per RCUK."
         },
         {
           "text": "Step 1 | High | EN/RU | State that standing or walking remains unsafe after improvement and immediate hospital treatment is still required (NHS Anaphylaxis L51,62).",
-          "resolution": null
+          "resolution": "Step 1 states the NHS walking restriction even after improvement and requires hospital care."
         },
         {
           "text": "Step 1 | High | EN/RU | Add a response and breathing emergency pathway for collapse, with supporting CPR evidence absent from the supplied excerpts (NHS Anaphylaxis L38–39, NHS Insect Bites and Stings L195–196).",
-          "resolution": null
+          "resolution": "Step 1 includes RCUK cardiac arrest recognition and immediate CPR."
         },
         {
           "text": "Steps 1 and 3 | Moderate | EN/RU | Include retained-stinger removal after initial anaphylaxis actions instead of limiting removal to local reactions (NHS Anaphylaxis L46–50).",
-          "resolution": null
+          "resolution": "Steps 1 and 3 permit removal after urgent care starts per NHS Anaphylaxis."
         },
         {
           "text": "Step 2 | Moderate | EN/RU | An uncomplicated bite or sting in a child under one requires non-urgent GP assessment under the supplied NHS guidance (NHS Insect Bites and Stings L173–175).",
-          "resolution": null
+          "resolution": "Step 2 refers infants under one to a doctor even for an uncomplicated sting per NHS."
         },
         {
           "text": "Step 3 | Moderate | EN/RU | Explicitly prohibit pulling a stinger out with tweezers and cover retained wasp and hornet stingers as well (NHS Insect Bites and Stings L117–121).",
-          "resolution": null
+          "resolution": "Step 3 covers all three insects and prohibits tweezers per NHS."
         },
         {
           "text": "Step 4 | Moderate | EN/RU | Restore the maximum cold-pack application time of 20 minutes (NHS Insect Bites and Stings L146).",
-          "resolution": null
+          "resolution": "Step 4 uses the NHS maximum in a tested table value."
         }
       ]
     },
@@ -57,301 +56,217 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "69c73885b36b2750",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7af4eabce43d0b87",
       "findings": [
         {
-          "text": "Steps 1 and 3: Severe dizziness is routed to urgent advice instead of emergency services. NHS also requires an immediate call for marked drowsiness, very fast breathing, blue, grey or pale skin or lips, and a limp or unusually unresponsive child.",
-          "resolution": "Added emergency escalation for severe dizziness and drowsiness."
+          "text": "Step 1 — High — Both languages give treatment instructions before explaining how to recognize anaphylaxis. Laypeople may miss the emergency branch. Put recognition first and include very rapid breathing and throat tightness as independent emergency signs. NHS Anaphylaxis L32–42.",
+          "resolution": "Step 1 now names recognition signs before the emergency pathway per NHS."
         },
         {
-          "text": "Step 3: Add urgent assessment after a previous severe allergic reaction to an insect bite or sting, or fever with swollen glands. NHS lists both as urgent triggers.",
-          "resolution": "Added previous severe reaction and fever with swollen glands."
+          "text": "Steps 1–2 — High — Abdominal pain, vomiting and dizziness are routed to urgent advice without explaining that gastrointestinal symptoms, faintness, hives or clammy skin after a sting can indicate anaphylaxis. This can delay adrenaline and emergency care. RCUK L95–103.",
+          "resolution": "Step 2 identifies RCUK gastrointestinal symptoms as possible anaphylaxis before routine triage."
         },
         {
-          "text": "Step 3 EN: 'Stomach pain with vomiting or dizziness' can imply that dizziness requires stomach pain. NHS treats dizziness or lightheadedness alone as an urgent trigger.",
-          "resolution": "Separated dizziness from abdominal pain with vomiting."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "80a5b1333a322ec3",
-      "findings": [
-        {
-          "text": "Step 1: Add emergency calls for blue, grey or pale skin, tongue or lips and a limp or poorly responsive child, explicitly listed by NHS as anaphylaxis warning signs.",
-          "resolution": "Added skin, mouth and child emergency signs."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "f5596912c263c0d7",
-      "findings": [
-        {
-          "text": "Step 1: Include very fast breathing as an independent ambulance trigger, as NHS specifies “breathing very fast or struggling to breathe”.",
-          "resolution": "Added very fast breathing."
+          "text": "Step 1 — High — Both languages initially instruct any helper to administer adrenaline without establishing training or dispatcher direction. Distinguish self-administration, assistance and administration by a trained or dispatcher-directed rescuer. RCUK L55–58, L103.",
+          "resolution": "The first injection instruction names self-use or trained or dispatcher-guided help per RCUK."
         },
         {
-          "text": "Step 1: Include throat tightness without visible swelling as an ambulance trigger, as NHS specifies “your throat feels tight or you're struggling to swallow”.",
-          "resolution": "Added throat tightness."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "c51841a966da87b8",
-      "findings": [
-        {
-          "text": "Step 1 separates throat tightness and difficulty swallowing from immediate adrenaline use, although NHS Anaphylaxis advises using the injector whenever anaphylaxis is suspected.",
-          "resolution": "Grouped the signs of anaphylaxis before immediate adrenaline use."
+          "text": "Step 1 — High — The instruction to lie down or sit up follows CPR without a separate branch for reduced responsiveness with normal breathing. Such patients need a side-lying recovery position when there is no trauma. RCUK L69–71, L82–83.",
+          "resolution": "Step 1 separates arrest, reduced response and alert positioning per RCUK."
         },
         {
-          "text": "Step 1 omits checking breathing after collapse and starting CPR for unresponsiveness with abnormal breathing, as required by RCUK 2025.",
-          "resolution": "Added a response and breathing check and immediate CPR for cardiac arrest."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "6dd1a37d54e8beb9",
-      "findings": [
-        {
-          "text": "Step 1: Move the unresponsive branch before injection and positioning to avoid delaying the emergency call and CPR required by RCUK.",
-          "resolution": "Moved the collapse branch before positioning."
-        },
-        {
-          "text": "Step 1: Replace the combined child warning signs with alternatives, as NHS specifies “limp, floppy or not responding like they normally do”.",
-          "resolution": "Made either child sign sufficient."
-        },
-        {
-          "text": "Step 3: Distinguish mild dizziness from severe dizziness to prevent emergency care being downgraded, as NHS lists “very confused, drowsy or dizzy” under immediate action.",
-          "resolution": "Separated emergency and milder symptoms."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "e5901b62779999c6",
-      "findings": [
-        {
-          "text": "Step 1: Add the missing second auto-injector instruction if symptoms persist after five minutes, as required by RCUK and NHS.",
-          "resolution": "Added the repeat injector rule for persistent symptoms."
-        },
-        {
-          "text": "Step 3: Flag abdominal pain with vomiting after a sting as possible anaphylaxis requiring emergency help, since RCUK lists both among its warning signs.",
-          "resolution": "Included abdominal pain with vomiting as possible anaphylaxis."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "7092964866fb6ec0",
-      "findings": [
-        {
-          "text": "Step 3: Do not require abdominal pain and vomiting together to suspect anaphylaxis after a sting because RCUK lists “Abdominal pain, vomiting, or diarrhoea.”",
-          "resolution": "Separated the gastrointestinal warning signs."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "3fa087e96066e8a2",
-      "findings": [
-        {
-          "text": "Step 3: Direct rescuers back to immediate adrenaline treatment for suspected anaphylaxis with gastrointestinal symptoms, because RCUK lists “Abdominal pain, vomiting, or diarrhoea” and requires adrenaline as soon as possible.",
-          "resolution": "Added immediate auto-injector use and a direct return to anaphylaxis care."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "280c2c48f50354d6",
-      "findings": [
-        {
-          "text": "Step 3: Include abdominal pain with vomiting after an insect bite in urgent medical advice, as NHS specifies “you have tummy pain and are being sick” after either a bite or sting.",
-          "resolution": "Included urgent advice for stomach pain with vomiting after a bite as well as a sting."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "6a9824385ede6141",
-      "findings": [
-        {
-          "text": "Step 3: Remove post-sting abdominal pain with vomiting from the urgent-advice branch to avoid delaying emergency treatment, as RCUK lists 'Abdominal pain, vomiting, or diarrhoea' under suspected anaphylaxis.",
-          "resolution": "Escalate gastrointestinal symptoms after a sting immediately. The separate urgent advice is for a bite without signs of anaphylaxis."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "4e94ab79d2024258",
-      "findings": [
-        {
-          "text": "Steps 1 and 3: Distinguish feeling faint from mild dizziness to avoid delaying emergency treatment, as RCUK lists “feeling faint” among signs of suspected anaphylaxis.",
-          "resolution": "Distinguished feeling faint from mild dizziness."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "282d274320a5e9c1",
-      "findings": [
-        {
-          "text": "Step 3: Move gastrointestinal warning signs after a sting to step 1 to prevent delayed emergency treatment; RCUK lists “Abdominal pain, vomiting, or diarrhoea” under suspected anaphylaxis.",
-          "resolution": "Included gastrointestinal symptoms in the initial anaphylaxis check."
-        },
-        {
-          "text": "Step 3: Linking back to step 1 after directing immediate adrenaline use risks an immediate repeat injection; RCUK requires persistent symptoms five minutes after administration.",
-          "resolution": "Removed the return link and distinguished a first injection from a repeat injection."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "d996dbbd39b5be89",
-      "findings": [
-        {
-          "text": "Step 2: Limiting stinger removal to local reactions risks continued venom exposure during anaphylaxis, for which NHS explicitly advises removing any retained sting after emergency treatment begins.",
-          "resolution": "Included retained stings after emergency care starts. Do not delay adrenaline or an emergency call."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "91878622149d85f3",
-      "findings": [
-        {
-          "text": "Step 2: Restrict scraping to stingers embedded in skin to prevent eye injury, as NHS Anaphylaxis specifies “if it's still in the skin.”",
-          "resolution": "Limited removal to a sting in the skin."
+          "text": "Steps 1 and 3 — Medium — Step 1 directs immediate stinger removal before the sideways scraping technique and warning against tweezers appear in step 3. Give those precautions at the first removal instruction to avoid squeezing more venom into the skin. NHS Insect bites and stings L115–121.",
+          "resolution": "The first removal instruction now includes the NHS sideways method and excludes tweezers."
         }
       ]
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "8da6eef90d315959",
+      "content": "7af4eabce43d0b87",
       "findings": [
         {
-          "text": "Step 1: \"Lie down\" omits the pregnancy exception, so a pregnant person with anaphylaxis may lie flat on their back and their circulation may worsen (EN and RU); NHS Anaphylaxis: \"if you're pregnant, lie on your left side.\"",
-          "resolution": "Added the NHS left side position during pregnancy."
+          "text": "Step 2 (with step 1) | Severity: moderate | Issue: Abdominal pain with vomiting after a sting is sent only to 'urgent care', and step 1 does not list it, feeling faint, hives/flushing or clammy skin as anaphylaxis signs. RCUK says to suspect anaphylaxis and call 999 for these signs after a recent insect sting. The sources conflict (NHS lists tummy pain with vomiting as urgent advice), so the more cautious emergency route should apply. EN and RU are both affected. | Source: RCUK First Aid Guidelines 2025, Anaphylaxis L95-L100; NHS Insect bites and stings L179-L183",
+          "resolution": "Step 2 identifies RCUK gastrointestinal symptoms as possible anaphylaxis before routine triage."
+        },
+        {
+          "text": "Step 1 | Severity: moderate | Issue: Collapse, drowsiness and poor responsiveness are listed as signs, but there is no instruction for a person who is unresponsive or less responsive and still breathing normally. The card gives only CPR or 'Lay them down', which can leave them on their back with an unprotected airway. The side-lying recovery position is missing in EN and RU. | Source: RCUK First Aid Guidelines 2025, Recovery position L80-L82",
+          "resolution": "Step 1 separates arrest, reduced response and alert positioning per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "6c24acb66f7dc204",
+      "content": "fa66579be490444c",
       "findings": [
         {
-          "text": "Step 1: Specify the outer thigh and follow the injector instructions to prevent ineffective administration, as directed by RCUK and NHS.",
-          "resolution": "Specified the outer thigh and use of the instructions on the device."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "7f8a2111b73dbc91",
-      "findings": [
+          "text": "Step 1 — High — Both languages omit throat tightness and very rapid breathing as explicit ambulance triggers. These can occur before obvious difficulty swallowing or breathing. Source: NHS Anaphylaxis L32–37.",
+          "resolution": "Step 1 adds tight throat and fast breathing per NHS."
+        },
         {
-          "text": "Step 1: Add airway protection and continuous breathing monitoring for an unresponsive person breathing normally, as RCUK recommends the recovery position for reduced responsiveness without CPR indications.",
-          "resolution": "Added airway care and monitoring during normal breathing without a response."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-opus-5-6",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "7f8a2111b73dbc91",
-      "findings": []
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-30",
-      "content": "8518eeb6bde9f036",
-      "findings": [
+          "text": "Step 1 — High — Both languages omit cold or clammy skin and flushing or hives from the signs that can suggest anaphylaxis after a sting. Source: RCUK L95–100.",
+          "resolution": "Step 2 adds the RCUK supporting skin signs."
+        },
         {
-          "text": "Step 1: Add hoarseness and wheezing as possible anaphylaxis signs to prevent delayed emergency treatment, as NHS lists 'a hoarse voice' and 'wheezing, coughing or noisy breathing'.",
-          "resolution": "Added hoarseness and wheezing in both languages."
+          "text": "Step 1 — High — The instruction to self-inject switches from addressing a rescuer to addressing the patient without identifying the recipient. This is particularly ambiguous when treating a child or an unresponsive person. Specify that the affected person receives the adrenaline. Source: RCUK L103, NHS Anaphylaxis L45–46.",
+          "resolution": "Step 1 explicitly identifies the patient as the recipient of adrenaline."
+        },
+        {
+          "text": "Step 1 — High — The ambulance instruction omits telling the dispatcher that anaphylaxis is suspected. Source: NHS Anaphylaxis L47.",
+          "resolution": "The ambulance call reports suspected anaphylaxis per NHS."
+        },
+        {
+          "text": "Step 1 — High — Both languages place stinger removal after the five-minute second-dose decision, potentially delaying removal. Remove it as soon as feasible after immediate lifesaving actions, before reassessing for the second dose. Source: NHS Anaphylaxis L46–50, RCUK L102–104.",
+          "resolution": "Step 1 moves safe scraping before the later second-injection decision per NHS."
+        },
+        {
+          "text": "Step 1 — High — Russian «Человека в сознании уложите» includes partially responsive people and can override the preceding side-position instruction. Restrict this direction to fully alert people, as in English. Source: RCUK L82–83, L101.",
+          "resolution": "Russian now distinguishes full alertness from reduced response."
         }
       ]
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "8518eeb6bde9f036",
-      "findings": []
+      "content": "fa66579be490444c",
+      "findings": [
+        {
+          "text": "Step 1 | medium | The addressee changes mid-step. The text tells a bystander to start CPR if the person is unresponsive, then says 'Otherwise self-inject adrenaline' (RU 'Иначе сразу введите себе адреналин'). Read literally, a helper is told to inject themselves, most clearly in Russian. It should say that the affected person uses their own injector, or that a trained or dispatcher-guided helper gives it to them. | Source: RCUK Anaphylaxis L103 (self-administered or given by trained individuals); NHS Anaphylaxis L46.",
+          "resolution": "Step 1 explicitly identifies the patient as the recipient of adrenaline."
+        },
+        {
+          "text": "Step 1 | medium | Changed sequence. 'Then scrape out any visible stinger' (RU 'Затем соскоблите') comes after the second injection, which is given 5 minutes after the first. Read in order, this delays stinger removal by at least 5 minutes or ties it to the second dose. The source removes the sting after the first injection, the call and positioning, and before the 5-minute second dose. | Source: NHS Anaphylaxis L46-50; RCUK L102-104 (remove the trigger, then second dose if symptoms persist).",
+          "resolution": "Step 1 moves safe scraping before the later second-injection decision per NHS."
+        },
+        {
+          "text": "Step 2 | medium | Conflicting triage for the same symptoms. Abdominal pain, vomiting or faintness after a sting 'can also mean anaphylaxis' and calls for step 1 action, but the same step then sends 'abdominal pain with vomiting, dizziness' to urgent care only. Nothing tells a layperson which route applies, so an ambulance and adrenaline could be delayed. The more cautious anaphylaxis route should clearly take priority. The English list can also be misread as dizziness or fever mattering only together with abdominal pain; the Russian grammar avoids this. | Source: RCUK Anaphylaxis L95-100; NHS Insect bites L182-184 and L194.",
+          "resolution": "Anaphylaxis takes priority. The NHS urgent path is for symptoms without emergency signs."
+        },
+        {
+          "text": "Steps 1-2 | low | The anaphylaxis signs omit flushing or hives and cold or clammy skin, although step 2 adds the other RCUK signs (abdominal symptoms, faintness). A reader with a sudden widespread rash after a sting gets no prompt to consider anaphylaxis and may continue to the cold pack step. | Source: RCUK Anaphylaxis L97; NHS Anaphylaxis L29 and L31.",
+          "resolution": "Step 2 adds the RCUK supporting skin signs."
+        }
+      ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "9e8d33293b798d46",
+      "content": "07e702ec30b90a9f",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "9e8d33293b798d46",
+      "content": "07e702ec30b90a9f",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU) | Severity: medium | Issue: The same signs get two different responses. The step first says abdominal pain, vomiting or faintness after a sting can mean anaphylaxis and to act as in step 1 (ambulance, adrenaline). It then lists abdominal pain with vomiting, and dizziness, under urgent care for when there are 'no emergency signs'. A layperson cannot tell which applies and may choose the slower route. After a sting, the cautious rule should win: treat these signs as suspected anaphylaxis and call an ambulance. | Source: RCUK First Aid Guidelines 2025, Anaphylaxis, L95-L100 and L103 (suspect anaphylaxis with feeling faint, abdominal pain or vomiting and recent insect sting exposure, call 999, give adrenaline as soon as possible). This conflicts with the less cautious NHS Insect bites and stings, L177-L183.",
+          "resolution": "The overlapping stomach signs now appear only in the RCUK anaphylaxis check. The urgent route is expressly limited to absence of emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bf6599ff6b1b93e1",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate — Both languages treat rapid breathing alone as an indication for emergency anaphylaxis treatment. The NHS specifies very fast breathing or difficulty breathing. Source: NHS Anaphylaxis L33–35 and Insect bites and stings L190–192.",
+          "resolution": "Both languages now specify very fast breathing per NHS."
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages omit urgent assessment for abdominal pain with vomiting when anaphylaxis is not suspected. Listing these symptoms as possible anaphylaxis does not cover that fallback. Source: NHS Insect bites and stings L177–183.",
+          "resolution": "Step 2 includes the NHS urgent fallback for stomach pain with vomiting when there are no emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bf6599ff6b1b93e1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0840ffb1d10b4edb",
+      "findings": [
+        {
+          "text": "Step 1 — High — English does not explicitly specify an adrenaline auto-injector for the first dose. The Russian text does. Specify the device to avoid ambiguity about how to administer adrenaline. NHS Anaphylaxis L46, RCUK L103.",
+          "resolution": "The first injection now explicitly names the auto-injector in English as well as Russian per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0840ffb1d10b4edb",
+      "findings": [
+        {
+          "text": "Step 2 | Severity: moderate | Issue: The same symptoms get two different responses in one step, in both EN and RU. Abdominal pain, vomiting and faintness are first listed as possible anaphylaxis (use step one immediately). Then 'dizziness' and 'abdominal pain with vomiting' are listed for urgent, non-emergency advice. The only separators are 'if suspected' and 'only without emergency signs', and the card does not say whether these symptoms count as emergency signs. A layperson could therefore choose the slower route for anaphylaxis with abdominal symptoms. The sources conflict, so the cautious one should prevail: new abdominal pain, vomiting or faintness soon after a sting should lead to step one and should not be repeated in the urgent-advice list. | Source: RCUK First Aid Guidelines 2025, Anaphylaxis, L95-L100 (suspect anaphylaxis with feeling faint, abdominal pain, vomiting or diarrhoea and recent insect sting exposure; call 999), versus NHS Insect bites and stings, Urgent advice, L182-L183.",
+          "resolution": "The RCUK emergency route takes precedence for sudden systemic symptoms. NHS urgent advice covers later symptoms without emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b4116102a24f9690",
+      "findings": [
+        {
+          "text": "Step 2 | Moderate | Both languages require cold and clammy skin together, narrowing the warning sign and potentially delaying recognition of anaphylaxis. Either cold or clammy skin is sufficient to raise suspicion after a sting. Source: RCUK First Aid Guidelines, L95–99.",
+          "resolution": "Either cold or clammy skin can raise suspicion per RCUK. The two signs are now alternatives."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b4116102a24f9690",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4c9f401133292d5d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4c9f401133292d5d",
       "findings": []
     }
   ],
+  "content": "4c9f401133292d5d",
   "decision": null
 }

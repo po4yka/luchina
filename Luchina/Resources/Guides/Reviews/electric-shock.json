@@ -1,43 +1,6 @@
 {
-  "content": "6e6302398ec57036",
+  "content": "d134a354d837986d",
   "checks": [
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "e63d941d206a9567",
-      "findings": [
-        {
-          "text": "High — Steps 1–3, EN/RU: Display the fallen-line safety distance on the first screen before users approach or navigate to the detailed instructions (Better Health Channel L213–220).",
-          "resolution": null
-        },
-        {
-          "text": "Moderate — Step 3, EN/RU: The selected distance exceeds 10 metres, whereas the cited sources specify more than 8–10 metres or at least 6 metres, so identify it as a conservative choice (Better Health Channel L213–219, Healthdirect L98).",
-          "resolution": null
-        },
-        {
-          "text": "High — Step 8, EN/RU: Move the ambulance instruction before cooling and the linked guide so the burn shortcut and silent 20-minute timer do not delay emergency contact (NHS Burns L29–35).",
-          "resolution": null
-        },
-        {
-          "text": "Moderate — Step 8, EN/RU: Include loose non-stick burn coverage after cooling because the supplied material does not establish what the linked guide contains (Better Health Channel L200–202, Healthdirect L104).",
-          "resolution": null
-        },
-        {
-          "text": "High — Step 9, EN/RU: Put the requirement for medical assessment after even a mild shock on the first screen so users without emergency signs receive it (Healthdirect L86–88 and L147).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "e63d941d206a9567",
-      "findings": []
-    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -461,119 +424,146 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "9ca3ff3d25769c91",
+      "content": "e63d941d206a9567",
       "findings": [
         {
-          "text": "Step 3: The instruction to shuffle away is unsupported by the supplied powerline passages. Better Health Channel specifies jumping with feet together for unavoidable vehicle evacuation.",
-          "resolution": "Removed the unsupported movement instruction."
+          "text": "High — Steps 1–3, EN/RU: Display the fallen-line safety distance on the first screen before users approach or navigate to the detailed instructions (Better Health Channel L213–220).",
+          "resolution": "Step 1 leads with the fallen-line distance and includes objects in contact, per Better Health Channel."
         },
         {
-          "text": "Step 3: Qualify the instruction not to move for vehicle occupants facing immediate danger. Better Health Channel requires staying inside unless a hazard such as fire forces evacuation.",
-          "resolution": "Added the vehicle danger exception."
+          "text": "Moderate — Step 3, EN/RU: The selected distance exceeds 10 metres, whereas the cited sources specify more than 8–10 metres or at least 6 metres, so identify it as a conservative choice (Better Health Channel L213–219, Healthdirect L98).",
+          "resolution": "Use more than ten metres, beyond the upper end in Better Health Channel. This also meets the smaller Healthdirect minimum. It does not authorise approach."
         },
         {
-          "text": "Step 8 and cooling timer: Add the child-shivering stop condition specified by QVH to prevent excessive cooling.",
-          "resolution": "Added the shivering stop condition to the text and clock."
+          "text": "High — Step 8, EN/RU: Move the ambulance instruction before cooling and the linked guide so the burn shortcut and silent 20-minute timer do not delay emergency contact (NHS Burns L29–35).",
+          "resolution": "Step 8 calls an ambulance before cooling or navigation per NHS electrical burn advice."
+        },
+        {
+          "text": "Moderate — Step 8, EN/RU: Include loose non-stick burn coverage after cooling because the supplied material does not establish what the linked guide contains (Better Health Channel L200–202, Healthdirect L104).",
+          "resolution": "Step 8 covers the cooled burn loosely with a non-stick dressing per Healthdirect and Better Health Channel."
+        },
+        {
+          "text": "High — Step 9, EN/RU: Put the requirement for medical assessment after even a mild shock on the first screen so users without emergency signs receive it (Healthdirect L86–88 and L147).",
+          "resolution": "Step 1 repeats the Healthdirect requirement for prompt assessment even after mild shocks."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e63d941d206a9567",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe620018acfdc30d",
+      "findings": [
+        {
+          "text": "Step 3 — High: The spoken sequence tells rescuers to wait for clearance before telling the casualty to remain still or explaining when vehicle occupants must escape. Give these safety instructions immediately from a safe distance. Source: Healthdirect L98; Better Health Channel L218–221.",
+          "resolution": "Step 3 gives immediate line and vehicle instructions before waiting for clearance per Better Health Channel."
+        },
+        {
+          "text": "Steps 1 and 4 — High: The initial assessment omits an explicit airway check before assessing breathing, including through the 'Power is off' shortcut. Source: Better Health Channel L194; RCUK L34, L76–77.",
+          "resolution": "Steps 1 and 4 now check the airway once safe per RCUK."
+        },
+        {
+          "text": "Step 8, Burn shortcut — Critical: Users entering here receive no instruction to avoid touching a potentially energised casualty, disconnect power safely, or start CPR for an unresponsive person who is not breathing normally. The cooling condition alone does not provide these actions. Source: Healthdirect L93–101; Better Health Channel L190–195.",
+          "resolution": "The burn shortcut repeats isolation, safety and arrest checks before cooling per Healthdirect and RCUK."
+        },
+        {
+          "text": "Step 8, Burn shortcut — High: Cooling instructions can lead users to move someone who fell from a height to running water without first receiving the spinal injury precautions in Step 7. Source: Better Health Channel L203; RCUK L174–178.",
+          "resolution": "Step 8 now protects possible spinal injury before cooling per RCUK."
+        },
+        {
+          "text": "Step 8 — Moderate: Omits removal of nearby clothing and jewellery unless stuck to the burn, and the warning against applying ointments or oils. These precautions are absent from the supplied immediate burn instructions. Source: NHS Burns and scalds L27, L71; Better Health Channel L202.",
+          "resolution": "Step 8 gives removal, stuck-item and topical precautions per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe620018acfdc30d",
+      "findings": [
+        {
+          "text": "Step 8, shortcut 'Burn' | moderate | Cooling is allowed only if the power is off and the person responds and breathes steadily, but the step does not say what to do otherwise. A user who starts here is not told to keep from touching the person while the power is on, or to start CPR if the person is unresponsive and not breathing normally. EN and RU. | Source: Better Health Channel, First aid for electric shock and Treating burns (L191-198); Healthdirect, First aid (L101)",
+          "resolution": "The burn shortcut repeats isolation, safety and arrest checks before cooling per Healthdirect and RCUK."
+        },
+        {
+          "text": "Steps 1 and 2 | moderate | RU translates 'household current' and 'household electricity only' as 'при бытовой травме' (in a household or non-work injury). This describes the type of accident, not the power supply, so it blurs the safety limit on switching off the power and using a broom handle. It should refer to household mains electricity. | Source: EN/RU comparison; Better Health Channel, First aid for electric shock and Fallen powerlines (L191-193, L213)",
+          "resolution": "Both Russian steps now specify household current, not location or type of injury."
+        },
+        {
+          "text": "Step 8 | low | Omits removing clothing and jewellery near the burn, but not anything stuck to it. The Burns card is opened only after at least 20 minutes of cooling, so tight items may stay on while the area swells. EN and RU. | Source: NHS, Burns and scalds, What to do, step 2 (L27)",
+          "resolution": "Step 8 gives removal, stuck-item and topical precautions per NHS."
+        },
+        {
+          "text": "Step 8 | low | The instruction to open the 'Burns and scalds' card comes before the instruction to cover the cooled burn. A user following the spoken order may leave this card before hearing the covering step. EN and RU. | Source: Healthdirect, First aid (L104); Better Health Channel, Treating burns (L200-201)",
+          "resolution": "Step 8 covers the cooled burn directly without earlier navigation per Healthdirect."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "c215aca07a57c97f",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599040a345c798ce",
       "findings": [
         {
-          "text": "Step 3: If immediate danger forces vehicle evacuation, add Better Health Channel’s instruction to “keep their feet close together and to jump away, not walk” to reduce electrocution risk.",
-          "resolution": "Added the vehicle evacuation technique for immediate danger."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "6162f5204f6cc751",
-      "findings": [
-        {
-          "text": "Step 3: Tell anyone near a fallen line to remain still, as Healthdirect says “Ask the person not to move.”",
-          "resolution": "Added a warning to stay still near fallen lines."
+          "text": "Step 3 — High: On the sequential household-shock path, the instructions to stay back and wait for authorised clearance are not explicitly conditional on a fallen power line. This can delay hands-on care after safe household disconnection. Source: Better Health Channel, L190–195 and L213–221; Healthdirect, L99–101.",
+          "resolution": "Step 3 is explicitly limited to fallen lines per Better Health Channel."
         },
         {
-          "text": "Step 8: Remove nearby jewellery unless firmly stuck, as QVH warns that swelling can cause jewellery to block blood flow.",
-          "resolution": "Added jewellery removal with the stuck-item exception."
+          "text": "Step 8 — Moderate: The unconditional ambulance instruction precedes any indication that this step applies to burns. Sequential readers with a mild shock and no emergency signs are told to call an ambulance despite the earlier triage criteria. Source: Healthdirect, L80–86; NHS Burns and scalds, L29–35.",
+          "resolution": "Step 8 is explicitly limited to burns."
         }
       ]
     },
     {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "be30f42226c027b1",
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599040a345c798ce",
       "findings": [
         {
-          "text": "Step 4: Tell rescuers to apply immediate pressure for life-threatening bleeding instead of relying solely on another card (RCUK: “Apply firm, direct manual pressure to any bleeding injury site”).",
-          "resolution": "Included immediate pressure for ordinary wounds with exceptions."
+          "text": "Step 3 | Severity: medium | Sequence problem in EN and RU: step 3 has no opening condition limiting it to fallen lines. A household-shock reader going from step 2 to step 3 meets the unconditional \"Wait for authorised clearance\" (\"Дождитесь разрешения специалистов\") before the detailed response, breathing and CPR check in step 4. This could delay CPR after household power is already off. Open with \"Only for a fallen power line\" and send others to step 4. | Source: Healthdirect, First aid for an electric shock or burn, L101; Better Health Channel, First aid, L191-194",
+          "resolution": "Step 3 is explicitly limited to fallen lines per Better Health Channel."
         },
         {
-          "text": "Step 5: Specify side-lying recovery positioning for an unresponsive person breathing normally without suspected trauma to protect the airway (RCUK: “lateral (side-lying) recovery position”).",
-          "resolution": "Added side positioning with a trauma exception."
+          "text": "Steps 1 and 3 | Severity: medium | Order problem in EN and RU: both steps first say to stay more than 10 metres from fallen lines \"and anything they touch\". Someone inside a vehicle touched by a line could take this as an instruction to get out. The life-critical exception, to stay inside unless in immediate danger, appears only midway through step 3. It should come with or before the distance rule. | Source: Better Health Channel, Powerlines and vehicle accidents, L216-221",
+          "resolution": "Steps 1 and 3 put the vehicle exception before distance instructions per Better Health Channel."
+        },
+        {
+          "text": "Step 4 | Severity: low | Wrong check order in EN and RU: the text says to check the airway first, then repeats \"when it is safe\" and says to talk to the person, touch the shoulder and check breathing. The sources and step 1 use response, then airway, then breathing. This step is also a direct shortcut target (\"Power is off\"), so the order should be corrected and the duplicate safety condition removed. | Source: Better Health Channel, First aid (DRSABCD), L194; Healthdirect, L101",
+          "resolution": "Step 4 checks response before airway and breathing per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "ce118ad14fd7877d",
-      "findings": [
-        {
-          "text": "Step 4: Call emergency services immediately for life-threatening bleeding even if the person responds, as RCUK specifies “Call 999.”",
-          "resolution": "Added an emergency call for severe bleeding regardless of responsiveness."
-        },
-        {
-          "text": "Step 4: Explain how to control severe bleeding around embedded objects and fractures, as NHS and St John Ambulance advise pressure beside the object or around the wound.",
-          "resolution": "Added pressure beside an object or around a fracture."
-        },
-        {
-          "text": "Step 7: Allow necessary movement for CPR or bleeding control, as the American Red Cross specifies “unless you must move for safety, to perform CPR or to control bleeding.”",
-          "resolution": "Included movement if CPR or bleeding control requires it."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "396b833419c158ea",
-      "findings": [
-        {
-          "text": "Step 4: Include uncertain breathing in the CPR trigger to prevent delay, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
-          "resolution": "Added uncertain breathing to the CPR criterion."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "a8034c5c51a8684e",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d134a354d837986d",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 3,
       "date": "2026-12-30",
-      "content": "a8034c5c51a8684e",
+      "content": "d134a354d837986d",
       "findings": []
     }
   ],

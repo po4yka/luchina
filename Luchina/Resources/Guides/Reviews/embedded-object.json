@@ -1,5 +1,4 @@
 {
-  "content": "40be9c9a233664f8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,19 +9,19 @@
       "findings": [
         {
           "text": "Step 2 | High | Both languages omit stabilising an embedded object with bulky dressings secured around it where bandaging is appropriate (Red Cross Bleeding 173–176).",
-          "resolution": null
+          "resolution": "Step 2 stabilises the object with secured padding per Red Cross. Eye, chest opening and open abdomen are excluded."
         },
         {
           "text": "Step 2 | High | Both languages omit protective shielding for a large object embedded in the eye and loose covering of both eyes (MedlinePlus 114–117).",
-          "resolution": null
+          "resolution": "Step 2 adds the MedlinePlus loose bilateral eye covering and protective cup without contact or pressure."
         },
         {
           "text": "Step 3 | High | Both languages omit continued pressure beside the object during tourniquet placement and when no tourniquet is available on the shortcut destination screen (Red Cross Bleeding 158–161, 174–177).",
-          "resolution": null
+          "resolution": "Step 3 repeats Red Cross pressure beside the object until bleeding stops, with or without a tourniquet."
         },
         {
           "text": "Step 5 | High | Both languages instruct users to monitor breathing without repeating the emergency call and CPR response to deterioration on the final screen (RCUK 69–71).",
-          "resolution": null
+          "resolution": "Step 5 repeats emergency contact and CPR for deterioration per RCUK."
         }
       ]
     },
@@ -37,27 +36,234 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "7988fffecd94f60c",
-      "findings": []
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ec3ab815a1ff1498",
+      "findings": [
+        {
+          "text": "Steps 1–2 — Moderate: Omits protection against blood exposure before applying pressure. Use disposable gloves or appropriate protective equipment when available without delaying lifesaving care. Source: NHS Cuts and grazes L22; American Red Cross Bleeding L104.",
+          "resolution": "Step 1 covers available gloves per Red Cross."
+        },
+        {
+          "text": "Steps 1–2 — High: Open abdominal injuries receive only a prohibition on pressure. Explicitly prohibit pushing protruding organs back inside and loosely cover the wound with dressings moistened with clean warm water or saline, with a loose protective covering if available. Source: American Red Cross Abdominal Injury L142–149.",
+          "resolution": "Step 1 adds Red Cross abdominal protection without replacing organs."
+        },
+        {
+          "text": "Steps 2–3 — High: Tourniquet use is directed without the training or emergency-dispatcher guidance qualification for lay rescuers. Source: RCUK L55–58; American Red Cross Bleeding L132.",
+          "resolution": "Both tourniquet steps now specify training or dispatcher direction under RCUK."
+        },
+        {
+          "text": "Steps 2–3 — Critical: Step 3 begins with an unconditional instruction to press beside the object before stating the limb-bleeding restriction. Sequential readers can apply it to an eye or open abdomen despite earlier warnings. State the applicability condition before any pressure instruction. Source: MedlinePlus Eye emergencies L114; American Red Cross Abdominal Injury L145; RCUK L187.",
+          "resolution": "Step 3 opens with the limb restriction, calls an ambulance and protects the object while maintaining pressure per Red Cross."
+        },
+        {
+          "text": "Step 3, limb-bleeding shortcut — Critical: The shortcut bypasses the immediate ambulance call and instructions against removing or pressing on the object. Step 4 only directs emergency department attendance, which can delay emergency assistance during uncontrolled bleeding. Source: RCUK L183–187; American Red Cross Bleeding L121, L173–177.",
+          "resolution": "Step 3 opens with the limb restriction, calls an ambulance and protects the object while maintaining pressure per Red Cross."
+        },
+        {
+          "text": "Steps 2–3 — High: The card does not explain how to recognise life-threatening bleeding before deciding whether to use a tourniquet. Include continuous or spurting flow and substantial blood loss, with a lower threshold for small children. Source: American Red Cross Bleeding L89–90, L112–116.",
+          "resolution": "Step 3 includes continuous and spurting blood per Red Cross."
+        },
+        {
+          "text": "Steps 2 and 5 — Moderate: Omits circulation checks beyond a bandaged limb before and after securing the dressing and during continued care. Distinguish adjusting an overly tight ordinary bandage from the prohibition on loosening a tourniquet. Source: American Red Cross Bleeding L146–149, L170; NHS Cuts and grazes L29; RCUK L191.",
+          "resolution": "Steps 2 and 5 check distal circulation and only loosen a regular bandage per Red Cross and NHS."
+        },
+        {
+          "text": "Step 5 — High: Monitoring covers breathing and responsiveness but omits recurrent bleeding and the instruction to resume firm manual pressure beside the object if bleeding restarts. Source: American Red Cross Bleeding L150–153, L174.",
+          "resolution": "Step 5 checks for further bleeding and restores pressure beside the object on a limb per Red Cross."
+        },
+        {
+          "text": "Step 5 — Moderate: Omits the specific positioning for abdominal injury when tolerated, lying on the back with knees bent, while preserving spinal precautions and avoiding pressure on the object. Source: American Red Cross Abdominal Injury L134–135.",
+          "resolution": "Step 5 limits knee flexion to safe painless abdominal positioning per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ec3ab815a1ff1498",
+      "findings": [
+        {
+          "text": "Step 3, shortcut 'Life-threatening limb bleeding despite pressure' | moderate | 'Only if direct pressure fails to stop life-threatening limb bleeding.' is a detached fragment. When read aloud it can attach to the previous sentence about pressing, which leaves 'Place the tourniquet' sounding unconditional. The step also mentions 'during application' before introducing the tourniquet. The condition should be joined to the tourniquet instruction. EN and RU. | Source: RCUK, Control of life-threatening bleeding (L187-188)",
+          "resolution": "Step 3 opens with the limb restriction, calls an ambulance and protects the object while maintaining pressure per Red Cross."
+        },
+        {
+          "text": "Step 2 | moderate | 'Shield a large object with a clean paper cup' is not limited to the eye. The source gives this only for a large object in the eye. A user could apply it to other wounds, including a chest wound that must stay uncovered. EN and RU. | Source: MedlinePlus Eye emergencies, Object stuck or embedded in the eye (L116); RCUK, Open chest wounds (L197)",
+          "resolution": "The cup instruction is now explicitly eye-only per MedlinePlus."
+        },
+        {
+          "text": "Step 2 | moderate | An open abdomen is excluded from pressure, packing and bandaging, but no alternative care is given. The source directs loosely applied moistened dressings, loosely covered with plastic wrap or foil if available, without pushing organs back in. EN and RU. | Source: American Red Cross, Abdominal Injury, Open Abdominal Injury (L144-149)",
+          "resolution": "Step 1 adds Red Cross abdominal protection without replacing organs."
+        },
+        {
+          "text": "Steps 2 and 3 | moderate | Tourniquet use is directed without the sources' qualifier that the user should be trained, or be directed by the emergency services. EN and RU. | Source: American Red Cross, How to Stop Bleeding (L132); RCUK, Expectations of a first aid provider (L57-58)",
+          "resolution": "Both tourniquet steps now specify training or dispatcher direction under RCUK."
+        },
+        {
+          "text": "Step 4 | low | 'Get emergency department care immediately' follows the ambulance call in step 1 and comes before the shock care in step 5. In sequence it can sound like an instruction to leave for hospital instead of staying put for the ambulance. It should say to wait for the ambulance if one is coming. EN and RU. | Source: American Red Cross, Bleeding (L137) and Abdominal Injury (L136); NHS, Cuts and grazes (L66)",
+          "resolution": "Step 4 states to wait for the responding ambulance and not drive, consistent with NHS and Red Cross."
+        },
+        {
+          "text": "Step 2 | low | Says to bandage dressings in place but omits checking circulation beyond the bandage and loosening it slightly if colour does not return within 2 seconds. EN and RU. | Source: NHS, Cuts and grazes, step 8 (L29); American Red Cross, Applying Direct Pressure (L147-149)",
+          "resolution": "Steps 2 and 5 check distal circulation and only loosen a regular bandage per Red Cross and NHS."
+        }
+      ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "40be9c9a233664f8",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e61f094abc9cc49e",
+      "findings": [
+        {
+          "text": "Steps 1–2 — High: Both languages defer the first instruction to apply pressure beside a bleeding object until after unrelated wound-specific instructions. For life-threatening bleeding, direct pressure where safe should begin immediately, with the eye, open-abdomen and chest precautions preserved. Source: American Red Cross Bleeding, L91 and L171–175; RCUK, L76 and L183–185.",
+          "resolution": "Step 1 now gives immediate pressure beside the embedded object for a bleeding skin wound per Red Cross."
+        },
+        {
+          "text": "Step 2 — High: Both languages first instruct users to apply a tourniquet without qualification, then give the training or dispatcher requirement only after several unrelated instructions. Put that restriction before the first application instruction. Source: RCUK, L55–58; American Red Cross Bleeding, L131–132.",
+          "resolution": "Step 2 states the training condition at first mention per RCUK."
+        },
+        {
+          "text": "Step 2 — Moderate: The instruction to check circulation before securing the bandage comes after the instruction to secure it. Move the initial check before bandaging and retain the subsequent check. Source: American Red Cross Bleeding, L145–149.",
+          "resolution": "Step 2 now checks circulation before bandaging per Red Cross."
+        },
+        {
+          "text": "Step 5 — High: Renewed bleeding instructions cover only limbs and omit removing the ordinary securing bandage while retaining the original wound dressing before resuming manual pressure. This leaves recurrent bleeding at other compressible sites untreated and the response to bleeding through a secured dressing incomplete. Source: American Red Cross Bleeding, L150–153 and L171–176.",
+          "resolution": "Step 5 now applies the Red Cross rebleeding action to ordinary wounds without disturbing the first dressing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e61f094abc9cc49e",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: high | Critical action missing from the opening step in EN and RU: it says to check for severe bleeding but not to press firmly on both sides of the object. It goes on to gloves, organs and moist abdominal dressings instead. The shortcut then refers to bleeding \"despite pressure\", although pressure has not yet been instructed, and it skips step 2, where pressure is first taught. Add pressure beside the object, except on the eye or open abdomen, to step 1 before the abdominal care. | Source: American Red Cross, Life-threatening bleeding, L91 and L174; NHS, Cuts and grazes, L25; RCUK 2025, L76 and L184",
+          "resolution": "Step 1 now gives immediate pressure beside the embedded object for a bleeding skin wound per Red Cross."
+        },
+        {
+          "text": "Step 2 | Severity: medium | Condition given too late in EN and RU: the text says to use a tourniquet if pressure fails, but the limit \"if trained or as directed by the dispatcher\" comes several sentences later, after the bandaging and eye instructions. A layperson following the text in order may act before hearing it. Put the condition in the same sentence as the tourniquet instruction. | Source: RCUK 2025, Expectations of a first aid provider, L57-58; American Red Cross, L132",
+          "resolution": "Step 2 states the training condition at first mention per RCUK."
+        },
+        {
+          "text": "Step 2 | Severity: low | Order problem in EN and RU: the instruction to check warmth, colour and feeling \"before and after\" securing the bandage comes after the instruction to bandage. A reader following in sequence has already lost the baseline check. Place the first check before bandaging. | Source: American Red Cross, Applying direct pressure, L146-149",
+          "resolution": "Step 2 now checks circulation before bandaging per Red Cross."
+        },
+        {
+          "text": "Step 5 | Severity: medium | Unsupported restriction in EN and RU: renewed pressure beside the object is instructed only for \"limb\" bleeding. This leaves no action if bleeding restarts at another compressible site such as the scalp, neck, shoulder, groin or back. The source calls for manual pressure when bleeding recurs, without a limb-only limit. Apply the instruction to any site where pressure is safe, keeping the eye and open-abdomen exceptions. | Source: American Red Cross, Applying direct pressure, L150-153",
+          "resolution": "Step 5 now applies the Red Cross rebleeding action to ordinary wounds without disturbing the first dressing."
+        },
+        {
+          "text": "Steps 1 and 5 | Severity: low | Omission in EN and RU: the card gives an action only for a person who is unresponsive and not breathing normally. It says nothing about one who becomes unresponsive but still breathes normally, which is foreseeable with severe bleeding or shock, and it never mentions the airway. State that the airway must be kept open, breathing watched and the dispatcher told, without routinely rolling an injured person. | Source: RCUK 2025, ABCDE, L34 and L76-77; Recovery position, L82-83; Cervical spinal motion restriction, L177-178",
+          "resolution": "Step 5 adds the trauma airway exception for reduced responsiveness per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a528333d200f2d58",
+      "findings": [
+        {
+          "text": "Step 2 — High — Both languages repeat an instruction to use a tourniquet immediately after the eye-shield instructions, without restating the limb-bleeding condition. In spoken sequence this can associate tourniquet use with an eye injury or other non-limb wound. Remove the misplaced instruction. Source: RCUK L187–192, American Red Cross bleeding L131–133, MedlinePlus eye emergencies L112–117.",
+          "resolution": "Step 2 now has a single limb-specific tourniquet instruction with the training requirement per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a528333d200f2d58",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU) | severity: medium | Contradictory condition at the point of airway care. \"If less responsive or vomiting but breathing normally, turn onto the side unless trauma is suspected\" / \"поверните на бок, если нет подозрения на травму\" cannot apply as written, because everyone on this card has a penetrating injury. In Russian, \"травма\" plainly includes the wound itself. A layperson may hesitate, or may turn the person routinely. The turning instruction also does not say to keep pressure off the object. Remove the \"unless trauma\" branch and keep one rule: turn only if needed to keep the airway open, for example when vomiting, with head and spine aligned and without pressing on or moving the object. | Source: RCUK First Aid Guidelines 2025, Recovery position, L82-L83 (do not move trauma cases into the recovery position); American Red Cross Shock, L133 (recovery position for airway risk such as decreased alertness or active vomiting); NHS Cuts and grazes, L25 (do not press down on the object).",
+          "resolution": "Step 5 explicitly treats the injury as trauma. Turn only if the airway is threatened per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "31a2a8c4cb4d748e",
+      "findings": [
+        {
+          "text": "Step 1 — High (EN/RU): Limiting immediate pressure to an 'ordinary bleeding skin wound' may exclude severe bleeding around a deeply embedded object and delay bleeding control. Apply pressure beside the object immediately wherever anatomically appropriate. Red Cross Bleeding L90–91, L171–175; RCUK L183–185.",
+          "resolution": "Step 1 now explicitly covers severe external bleeding around the object per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "31a2a8c4cb4d748e",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU) | Severity: moderate | Issue: The step says not to block the chest opening, then limits firm pressure to 'bleeding elsewhere' ('При другом кровотечении'). In sequence this excludes a chest wound from bleeding control. No step says that localised bleeding at a chest wound may be pressed, so a layperson may leave it untreated. Allow pressure beside the object on localised chest bleeding if necessary, keeping the opening uncovered and unblocked. | Source: RCUK First Aid Guidelines 2025, Open chest wounds, L197-L198 ('If necessary, control localised bleeding with direct pressure'); Red Cross Bleeding, embedded object, L174 ('Apply pressure around the object').",
+          "resolution": "Step 2 permits RCUK local bleeding control without sealing the chest opening."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "569dd93848549e2a",
+      "findings": [
+        {
+          "text": "Step 2–3, high: Both languages instruct users to apply a tourniquet before giving the placement, tightening and timing instructions in step 3. Sequential readers may apply it incorrectly or interpret step 3 as another application. Give the complete procedure at the first instruction to apply it. Source: RCUK L187–192, Red Cross Bleeding L177.",
+          "resolution": "Step 2 directs the reader immediately to the single complete placement sequence while maintaining pressure."
+        },
+        {
+          "text": "Step 5, high: Both languages advise lying flat and bending the knees without explicitly excluding suspected head, neck or back injury. The general safety qualification does not identify when the person must remain in the position found. Source: Red Cross Abdominal Injury L134–135.",
+          "resolution": "Both position changes now exclude potential head, neck or back injury per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "569dd93848549e2a",
+      "findings": [
+        {
+          "text": "Step 5 (RU) | severity: low | issue: Translation defect with a possible reversed meaning. EN says 'lie flat unless another position helps breathing or comfort'. RU says 'можно лечь ровно, если безопасно и в другой позе не удобнее или легче дышать'. The 'не' attaches only to 'удобнее', so the text can be read as allowing the person to lie flat when breathing is easier in another position. The rib-injury card has the correct form ('если только в другой позе не удобнее или легче дышать'). Use that form or 'если в другой позе не удобнее и не легче дышать'. | source: Red Cross Shock L132 (lie flat 'unless they prefer a different position for their comfort and breathing')",
+          "resolution": "The Russian text now explicitly permits a different position that makes breathing easier."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "88336ce4d5bc2563",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "40be9c9a233664f8",
+      "content": "88336ce4d5bc2563",
       "findings": []
     }
   ],
+  "content": "88336ce4d5bc2563",
   "decision": null
 }

@@ -1,51 +1,6 @@
 {
-  "content": "131a17dcb767e88d",
+  "content": "930241bc317df78c",
   "checks": [
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "70c512672b13f5bb",
-      "findings": [
-        {
-          "text": "Step 1 | High | EN/RU | Move immediate injector and ambulance instructions ahead of the lengthy read-aloud symptom list to reduce treatment delay (NHS Anaphylaxis L45–47,92, RCUK L103).",
-          "resolution": null
-        },
-        {
-          "text": "Step 1 | High | EN/RU | Include the device instructions and outer-thigh injection site on the screen that first directs injection (NHS Anaphylaxis L46,56, RCUK L103).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 1–4 | High | EN/RU | Give immediate positioning and no-standing precautions before the timer and additional symptom discussion (NHS Anaphylaxis L48–51, RCUK L101).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 2 and 8 | Moderate | EN/RU | Clarify the source difference because persistent symptoms support repeat dosing under RCUK while the cited NHS threshold requires no improvement (RCUK L104, NHS Anaphylaxis L50).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 2 and 8 | High | EN/RU | Repeat the silent-timer warning and first-injection timing rule on the second-injector shortcut so users do not wait for an audible alert (NHS Anaphylaxis L50, RCUK L104, supplied timer UI).",
-          "resolution": null
-        },
-        {
-          "text": "Step 4 | High | EN/RU | Repeat the prohibition on standing or walking because the position shortcut bypasses that warning (NHS Anaphylaxis L51).",
-          "resolution": null
-        },
-        {
-          "text": "Steps 6–8 | High | EN/RU | Explicitly prevent navigation to repeat dosing from interrupting ongoing CPR (RCUK L69–71).",
-          "resolution": null
-        }
-      ]
-    },
-    {
-      "vendor": "Google",
-      "model": "google/gemini-4-neon",
-      "version": 2,
-      "date": "2026-12-29",
-      "content": "70c512672b13f5bb",
-      "findings": []
-    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -438,73 +393,150 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "c0dadc6df683b9f6",
+      "content": "70c512672b13f5bb",
       "findings": [
         {
-          "text": "Steps 1, 6 and 7: The no-response link bypasses the ambulance call for someone breathing normally. RCUK requires an immediate call for any unresponsive person before assessing breathing.",
-          "resolution": "Added an immediate call for any loss of response."
+          "text": "Step 1 | High | EN/RU | Move immediate injector and ambulance instructions ahead of the lengthy read-aloud symptom list to reduce treatment delay (NHS Anaphylaxis L45–47,92, RCUK L103).",
+          "resolution": "NHS emergency actions now start the first screen and spoken step before the symptom list."
         },
         {
-          "text": "Step 2 timer, link and step 8: Restricting the second injector to no improvement can delay treatment after partial improvement. RCUK specifies a second injector if symptoms persist at five minutes.",
-          "resolution": "Use the RCUK persistent symptom criterion. NHS uses no improvement. Follow the dispatcher if unsure."
+          "text": "Step 1 | High | EN/RU | Include the device instructions and outer-thigh injection site on the screen that first directs injection (NHS Anaphylaxis L46,56, RCUK L103).",
+          "resolution": "Step 1 gives the outer thigh and device directions at first use, per RCUK Anaphylaxis."
+        },
+        {
+          "text": "Steps 1–4 | High | EN/RU | Give immediate positioning and no-standing precautions before the timer and additional symptom discussion (NHS Anaphylaxis L48–51, RCUK L101).",
+          "resolution": "Step 1 now covers lying down, pregnancy, breathing difficulty and no walking before timing, per NHS and RCUK."
+        },
+        {
+          "text": "Steps 2 and 8 | Moderate | EN/RU | Clarify the source difference because persistent symptoms support repeat dosing under RCUK while the cited NHS threshold requires no improvement (RCUK L104, NHS Anaphylaxis L50).",
+          "resolution": "Use RCUK Anaphylaxis for both repeat instructions. Persistent symptoms still require action even after partial improvement. This is more cautious than waiting for no improvement under NHS wording."
+        },
+        {
+          "text": "Steps 2 and 8 | High | EN/RU | Repeat the silent-timer warning and first-injection timing rule on the second-injector shortcut so users do not wait for an audible alert (NHS Anaphylaxis L50, RCUK L104, supplied timer UI).",
+          "resolution": "Steps 2 and 8 both explain silent timing from injection one. Step 8 prevents duplicate administration."
+        },
+        {
+          "text": "Step 4 | High | EN/RU | Repeat the prohibition on standing or walking because the position shortcut bypasses that warning (NHS Anaphylaxis L51).",
+          "resolution": "Step 4 repeats the NHS no-standing and no-walking rule even after improvement."
+        },
+        {
+          "text": "Steps 6–8 | High | EN/RU | Explicitly prevent navigation to repeat dosing from interrupting ongoing CPR (RCUK L69–71).",
+          "resolution": "Steps 2, 7 and 8 protect ongoing CPR. RCUK cardiac arrest actions take priority over moving between instructions."
         }
       ]
     },
     {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "70c512672b13f5bb",
+      "findings": []
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "4e99457719a1c594",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4317f840a160da47",
       "findings": [
         {
-          "text": "Step 7: The no-response link bypasses immediate adrenaline for an unconscious person breathing normally; NHS instructs immediate injector use for suspected anaphylaxis.",
-          "resolution": "Moved the injector check and first dose before the recovery link."
+          "text": "Steps 1, 2 and 8 — High: Both languages direct any bystander to administer adrenaline without distinguishing self-administration, trained assistance or emergency-service guidance for an untrained rescuer. Source: RCUK L55–58, L103.",
+          "resolution": "Steps 1, 2, 4, 6 and 8 distinguish self-injection, trained help and dispatcher direction per RCUK."
+        },
+        {
+          "text": "Step 1 — High: The initial positioning instruction permits sitting up without specifying a slow transition. The qualification appears only later in step 4. Source: NHS Anaphylaxis L48.",
+          "resolution": "The first step now includes the NHS slow transition to sitting."
+        },
+        {
+          "text": "Step 1 — High: The Russian wording joins limpness and poor responsiveness with 'и', potentially requiring both signs in a child. Either sign independently warrants emergency action. Source: NHS Anaphylaxis L39.",
+          "resolution": "Russian now treats either limpness or poor response as sufficient per NHS."
+        },
+        {
+          "text": "Steps 1, 4 and 7 — High: The general instruction to lie down does not distinguish reduced responsiveness with normal breathing. Step 7 addresses only complete unresponsiveness, leaving drowsy or poorly responsive patients without side-lying airway protection. Source: RCUK L80–83.",
+          "resolution": "Steps 1, 4 and 7 distinguish reduced response with normal breathing and no trauma per RCUK."
+        },
+        {
+          "text": "Steps 2 and 8 — High: 'Never interrupt CPR' is unconditional and can override instructions to stop when normal breathing or responsiveness returns, professionals take over or direct stopping, or the rescuer becomes exhausted. Source: RCUK L69–71.",
+          "resolution": "Both timer instructions prohibit pausing for the injection only. Dispatcher CPR instructions still apply."
+        },
+        {
+          "text": "Steps 4, 6 and 8 shortcuts — Critical: Direct entry can bypass the immediate ambulance call and first adrenaline dose. The no-response shortcut calls only for abnormal breathing, and the second-injector shortcut assumes the first dose was given. Include the missing emergency actions for each applicable entry path. Source: NHS Anaphylaxis L45–50 and RCUK L100–104.",
+          "resolution": "Each position, collapse and second-injector shortcut repeats the emergency call and first-dose path. RCUK CPR takes priority for arrest."
         }
       ]
     },
     {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "f626c7946f1aec4c",
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4317f840a160da47",
       "findings": [
         {
-          "text": "Step 1: Direct any unresponsive person to step 6 immediately, since RCUK says “Initiate the call first, then assess breathing”.",
-          "resolution": "Matched the written trigger to the no-response link."
+          "text": "Step 4 (shortcut \"Position\") | high | Starting here, steps 4-9 never tell the user to give the first adrenaline dose. They mention an emergency call only if the person is unresponsive and not breathing normally (step 6). A responsive person with anaphylaxis could get neither instruction. Add a short \"if not done, use the injector and call now\". | Source: NHS Anaphylaxis L46-47; RCUK L100, L103",
+          "resolution": "Each position, collapse and second-injector shortcut repeats the emergency call and first-dose path. RCUK CPR takes priority for arrest."
+        },
+        {
+          "text": "Step 6 (shortcut \"No response\") | moderate | Starting here, the first adrenaline injection is never mentioned. Step 8 covers only a second dose after a first one. | Source: NHS Anaphylaxis L46; RCUK L103",
+          "resolution": "Each position, collapse and second-injector shortcut repeats the emergency call and first-dose path. RCUK CPR takes priority for arrest."
+        },
+        {
+          "text": "Step 8 (shortcut \"Second injector\") | moderate | Steps 8-9 do not tell the user to call an ambulance if this has not been done. They say only that hospital treatment is needed. | Source: NHS Anaphylaxis L47, L50; RCUK L100",
+          "resolution": "Each position, collapse and second-injector shortcut repeats the emergency call and first-dose path. RCUK CPR takes priority for arrest."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "1c4531860bb678ed",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "006fbb085f7204c8",
       "findings": [
         {
-          "text": "Step 7 omits immediate side positioning for an unresponsive person breathing normally without trauma, as required by RCUK Recovery position.",
-          "resolution": "Included immediate positioning before consulting the other card."
+          "text": "Step 1 | Critical | Both languages instruct a trained helper to inject before identifying cardiac arrest. For an already unresponsive person without normal breathing, this can delay the emergency call and CPR. The later warning against interrupting CPR does not prevent this initial delay. Source: RCUK lines 69–76, 103.",
+          "resolution": "Step 1 now recognises cardiac arrest before the adrenaline instruction per RCUK."
+        },
+        {
+          "text": "Step 8 | High | Both languages instruct the reader to give the second dose before warning against repeating an already administered second dose. Someone following step 2 may administer a third dose before hearing the warning. Put the condition before the instruction. Source: NHS Anaphylaxis line 50 and RCUK line 104.",
+          "resolution": "Step 8 requires a first injection and excludes a second one already given before directing repeat use."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "006fbb085f7204c8",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 | low | EN/RU mismatch: EN \"If alert\" is rendered \"Человека в сознании\" (conscious). A drowsy but conscious person then fits two consecutive RU instructions, turn onto the side and lay down. RU should say fully awake/alert. | Source: RCUK Recovery position L82; Anaphylaxis L101.",
+          "resolution": "The Russian text now distinguishes full alertness from reduced response on steps 1 and 4."
+        },
+        {
+          "text": "Step 8 | low | The text says \"The timer is silent. Count from the first injection\", but this step has no timer; the only one is on step 2. A user who takes the \"Second injector\" shortcut from step 1 skips step 2 and is referred to a timer that is not there. Remove the timer sentence or attach the 5-minute timer here. | Source: card structure (timer on step 2 only); 5-minute interval in NHS Anaphylaxis L50 and RCUK L104.",
+          "resolution": "Step 8 refers specifically to the earlier silent timer. Elapsed time still starts at the first injection per RCUK."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "714e38a6a33170d0",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "930241bc317df78c",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 3,
       "date": "2026-12-30",
-      "content": "714e38a6a33170d0",
+      "content": "930241bc317df78c",
       "findings": []
     }
   ],

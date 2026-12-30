@@ -1,5 +1,4 @@
 {
-  "content": "f9aba9e7f28af71a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,15 +9,15 @@
       "findings": [
         {
           "text": "Steps 1–2, High, EN/RU: Move emergency escalation for embedded objects to the first screen alongside the pressure instructions (NHS Cuts and grazes L55–62).",
-          "resolution": null
+          "resolution": "NHS emergency care for an embedded object is now on the first screen with safe pressure directions."
         },
         {
           "text": "Steps 1–2, Moderate, EN/RU: Distinguish cuts over approximately 5 cm needing urgent assessment from very large cuts needing emergency care (NHS Cuts and grazes L51–61).",
-          "resolution": null
+          "resolution": "Step 2 distinguishes the NHS approximate length referral from emergency care for very large or deep wounds."
         },
         {
           "text": "Step 5, High, EN/RU: Add urgent assessment for soil, body fluids, persistent contamination and human, wild or stray animal bites (NHS Cuts and grazes L46–49).",
-          "resolution": null
+          "resolution": "Steps 2 and 5 specify contamination, remaining dirt and relevant bites per NHS."
         }
       ]
     },
@@ -31,47 +30,111 @@
       "findings": [
         {
           "text": "Step 2 (low): Repeats emergency red flags and the stuck-object warning already covered in Step 1 (source cuts-and-grazes).",
-          "resolution": null
+          "resolution": "Step 2 now covers urgent triage instead of repeating the whole emergency list from step 1."
         },
         {
           "text": "Step 5 (medium): Omits urgent advice for cuts larger than 5 cm or wounds that remain dirty after cleaning (source cuts-and-grazes).",
-          "resolution": null
+          "resolution": "Step 5 includes both the NHS length criterion and dirt remaining after washing."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "762765be043d6185",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "81354a21220ecaa7",
       "findings": [
         {
-          "text": "Step 1 EN: 'Loss of movement' sets a higher emergency threshold than the NHS instruction for difficulty moving. RU already includes impaired movement.",
-          "resolution": "Use difficulty moving in both languages."
+          "text": "Step 1 — Moderate: Handwashing is delayed until after bleeding stops, and disposable gloves are omitted. Wash and dry hands before wound contact and use gloves if available. Source: NHS Cuts and grazes L22–24, L33.",
+          "resolution": "Step 1 includes hand hygiene and available gloves per NHS."
         },
         {
-          "text": "Step 3: Add urgent assessment for cuts larger than about 5 cm and for feeling generally unwell without fever. NHS lists both independently.",
-          "resolution": "Added the size threshold and general illness."
+          "text": "Step 1 — Moderate: The heavy-bleeding instructions omit raising an injured hand or arm above the head, or lying down and raising an injured lower limb above heart level. Source: NHS Cuts and grazes L26.",
+          "resolution": "This guide covers small shallow wounds. For severe bleeding use direct pressure and emergency referral. Elevation can be unsafe with a fracture and is not essential in RCUK bleeding control."
+        },
+        {
+          "text": "Step 1 — High: Emergency referral omits the warning against driving yourself to hospital. Arrange another driver or an ambulance. Source: NHS Cuts and grazes L55–66.",
+          "resolution": "Steps 1 and 2 include the NHS no-driving precaution."
+        },
+        {
+          "text": "Step 4 — Moderate: The surrounding skin is washed without first covering the cleaned wound or specifying a clean swab or cloth for each stroke. Both precautions reduce contamination. Source: NHS Cuts and grazes L36–38.",
+          "resolution": "Step 4 now protects the wound during cleaning and uses a fresh swab for each outward stroke per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "81354a21220ecaa7",
+      "findings": [
+        {
+          "text": "Step 1 (also step 2) | Severity: low | Issue: Both steps send people with uncontrolled bleeding, a stuck object or a very large or deep wound to emergency help, but neither language says not to drive themselves. The source puts this warning directly with the emergency criteria: ask someone else to drive or call an ambulance. | Source: NHS Cuts and grazes, 'Immediate action required' information box (L66).",
+          "resolution": "Steps 1 and 2 include the NHS no-driving precaution."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "f9aba9e7f28af71a",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ca39100cd48bd15b",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "f9aba9e7f28af71a",
+      "content": "ca39100cd48bd15b",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: medium | Issue: The emergency sign 'numbness or difficulty moving' is not tied to the injured part. The Russian 'трудно двигаться' reads as general difficulty moving around, so a reader who cannot bend a cut finger may miss a sign of nerve or tendon damage. Say 'numbness near the wound or trouble moving the injured part' / 'онемение рядом с раной или трудно двигать повреждённой частью тела'. | Source: NHS Cuts and grazes, Immediate action required (L59: 'you lose feeling near the wound or have trouble moving it').",
+          "resolution": "Step 1 explicitly localises NHS loss of sensation or movement to the injured area."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "41ec85210a24f7b4",
+      "findings": [
+        {
+          "text": "Step 5 — Moderate (EN/RU): The card makes isolated redness, swelling or increasing pain sufficient for urgent assessment. The NHS specifies swelling and redness with increasing pain, or pus. This materially broadens the urgent-care threshold for minor wounds. Source: NHS, Cuts and grazes, L46–52.",
+          "resolution": "The infection criterion now combines redness, swelling and worsening pain as in NHS Cuts and grazes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "41ec85210a24f7b4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8859399a236e22a8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8859399a236e22a8",
       "findings": []
     }
   ],
+  "content": "8859399a236e22a8",
   "decision": null
 }

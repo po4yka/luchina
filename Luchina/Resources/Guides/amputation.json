@@ -1,20 +1,29 @@
 {
   "format": 1,
   "id": "amputation",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
     "fracture": {
       "title": "Broken bones and fractures",
       "publisher": "St John Ambulance",
       "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
@@ -23,7 +32,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -32,17 +41,8 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
-    },
-    "adult": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -64,8 +64,8 @@
     "ru": "Травматическая ампутация"
   },
   "scope": {
-    "en": "If a finger or limb is partly or completely torn off.",
-    "ru": "Если палец или конечность оторваны полностью или частично."
+    "en": "For a finger or limb torn off completely.",
+    "ru": "Если палец или конечность оторваны полностью."
   },
   "terms": {
     "en": "severed finger cut off limb amputated",
@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call an ambulance. Press firmly on bleeding soft tissue, never on exposed bone. Check response and breathing. If unresponsive and not breathing normally start CPR immediately. If hand pressure fails for life-threatening limb bleeding, use a tourniquet if trained or directed by the dispatcher. Place {above-min}–{above-max} cm above the wound towards the body, away from joints. Tighten until bleeding stops, record the time and never loosen.",
-        "ru": "Вызывайте скорую. Сильно прижмите кровоточащие мягкие ткани, не выступающую кость. Проверьте реакцию и дыхание. Нет реакции и нормального дыхания — сразу начинайте СЛР. Если прижатие не остановило опасное для жизни кровотечение из конечности, наложите жгут, если обучены или по указанию оператора. Расположите на {above-min}–{above-max} см выше раны к туловищу, вне сустава. Затяните до остановки крови, отметьте время и не ослабляйте."
+        "en": "Ensure safety. Call an ambulance. Check response, breathing and bleeding. If unresponsive and not breathing normally start CPR. Press firmly on the bleeding wound with clean cloth, around any suspected fracture or object. Do not remove objects. If pressure fails for life-threatening limb bleeding use a tourniquet now if trained or under dispatcher direction. Keep pressing until bleeding stops. Treat bleeding before collecting the part.",
+        "ru": "Убедитесь в безопасности. Вызовите скорую. Проверьте реакцию, дыхание и кровотечение. Если нет реакции и нормального дыхания, начните СЛР. Сильно прижмите кровоточащую рану чистой тканью, обходя возможный перелом или предмет. Не вынимайте предметы. Если давление не остановило опасное для жизни кровотечение из конечности, сразу примените жгут, если обучены или по указанию диспетчера. Давите до остановки крови. Сначала остановите кровь, затем подберите отделившуюся часть."
       },
       "support": [
         {
@@ -91,26 +91,76 @@
           "passage": "What to do for an open fracture"
         },
         {
-          "source": "adult",
-          "passage": "Recognition of cardiac arrest"
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects and trained tourniquet use"
         }
       ],
-      "links": [
+      "shortcuts": [
         {
-          "guide": "severe-bleeding",
-          "version": 2,
-          "step": 1,
+          "step": 2,
           "label": {
-            "en": "Severe bleeding",
-            "ru": "Сильное кровотечение"
+            "en": "Life-threatening limb bleeding despite pressure",
+            "ru": "Давление не останавливает опасное для жизни кровотечение из конечности"
           }
         }
       ]
     },
     {
       "text": {
-        "en": "After bleeding control, act quickly. Only for a completely detached part, wrap it in clean cloth moistened with water or saline. Seal it in a clean waterproof bag or container.",
-        "ru": "После остановки крови действуйте быстро. Только полностью отделившуюся часть заверните в чистую ткань, смоченную водой или физраствором. Поместите в чистый герметичный пакет или контейнер."
+        "en": "If not already done call an ambulance now. For life-threatening limb bleeding despite pressure apply a tourniquet immediately if trained or as the dispatcher directs. Maintain pressure with clean cloth around fractures or objects during application. Leave objects in place. Place the tourniquet {above-min}–{above-max} cm above the wound, above any object and off joints. Tighten until bleeding stops. Record time. Never loosen. If needed apply a second above the first. Once controlled, secure the dressing and watch for fresh bleeding.",
+        "ru": "Если скорую ещё не вызвали, вызовите сейчас. Если давление не остановило опасное для жизни кровотечение из конечности, немедленно наложите жгут, если обучены или по указанию диспетчера. Во время наложения продолжайте давить чистой тканью вокруг перелома или предмета. Предметы не извлекайте. Наложите жгут на {above-min}–{above-max} см выше раны, выше предмета, вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте. При необходимости наложите второй выше первого. После остановки крови закрепите повязку и следите, не возобновилось ли кровотечение."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "fracture",
+          "passage": "Pressure around a suspected fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "bleed",
+          "passage": "Monitor for rebleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a completely detached part, wrap it in clean cloth moistened with water or saline. Seal it in a clean waterproof bag or container.",
+        "ru": "Только полностью отделившуюся часть заверните в чистую ткань, смоченную водой или физраствором. Положите в чистый водонепроницаемый пакет или контейнер и герметично закройте."
       },
       "support": [
         {
@@ -121,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Put that bag inside another with ice or ice water. Avoid direct ice contact and freezing. Mark the container with the name and time of storage. Send it to hospital with the person.",
-        "ru": "Поместите пакет в другой пакет со льдом или ледяной водой. Избегайте прямого контакта со льдом и замерзания. Укажите имя и время упаковки на упаковке. Передайте её в больницу вместе с человеком."
+        "en": "Put the sealed container in a bag with ice or ice water. Keep it cold without freezing or direct ice contact. Mark the patient’s name and storage time. Send it with them to the same hospital immediately.",
+        "ru": "Положите закрытую ёмкость в пакет со льдом или ледяной водой. Держите в холоде без замораживания и контакта со льдом. Укажите имя пострадавшего и время упаковки. Сразу отправьте вместе с ним в ту же больницу."
       },
       "support": [
         {
@@ -133,13 +183,25 @@
     },
     {
       "text": {
-        "en": "Stay with the person. Protect from cold and overheating. Give nothing by mouth. Monitor breathing and response.",
-        "ru": "Будьте рядом. Защитите от холода и перегрева. Не давайте ничего в рот. Следите за дыханием и реакцией."
+        "en": "After injury do not routinely turn the person. If less responsive or vomiting with normal breathing, turn onto the side only if needed to protect the airway, keeping the spine aligned. If alert and safe lie flat unless another position helps breathing or comfort. Do not raise legs. Avoid heat and cold. Give nothing by mouth. Watch response and breathing. If unresponsive and not breathing normally call emergency services and start CPR.",
+        "ru": "После травмы не поворачивайте человека без необходимости. При снижении реакции или рвоте и нормальном дыхании поверните на бок только для защиты дыхательных путей, удерживая позвоночник ровно. В ясном сознании можно лечь ровно, если безопасно и в другой позе не удобнее или легче дышать. Не поднимайте ноги. Берегите от жары и холода. Не давайте есть или пить. Следите за реакцией и дыханием. При отсутствии реакции и нормального дыхания вызовите экстренную помощь и начните СЛР."
       },
       "support": [
         {
           "source": "shock",
           "passage": "Giving First Aid Care"
+        },
+        {
+          "source": "shock",
+          "passage": "Care for shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Protect the airway"
         }
       ]
     },
@@ -152,26 +214,6 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and recovery position"
-        }
-      ],
-      "links": [
-        {
-          "guide": "cpr-adult",
-          "version": 2,
-          "step": 1,
-          "label": {
-            "en": "CPR for an adult",
-            "ru": "СЛР взрослому"
-          }
-        },
-        {
-          "guide": "cpr-child",
-          "version": 2,
-          "step": 1,
-          "label": {
-            "en": "CPR for a child or an infant",
-            "ru": "СЛР ребёнку или младенцу"
-          }
         }
       ]
     }

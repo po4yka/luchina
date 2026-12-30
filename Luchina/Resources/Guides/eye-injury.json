@@ -1,30 +1,48 @@
 {
   "format": 1,
   "id": "eye-injury",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "eye.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "eye": {
-      "title": "Eye injuries",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/eye-injuries/",
-      "region": "GB",
-      "published": "2026-03-12",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "acid": {
       "title": "Acid and chemical burns",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
       "region": "GB",
       "published": "2024-06-05",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "eye": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "glue": {
+      "title": "Super glue",
+      "publisher": "Poison Control",
+      "url": "https://www.poison.org/articles/super-glue",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -45,6 +63,18 @@
       "unit": "hour",
       "source": "eye",
       "quote": "it is not getting better after 24 hours"
+    },
+    "flush": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "eyepro",
+      "quote": "allow running water from the faucet to flush the eye for 15 minutes"
+    },
+    "glue": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "glue",
+      "quote": "Rinse the eye with water for 15 minutes"
     }
   },
   "title": {
@@ -62,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number (for shampoo, see the step about dust). Do not get the chemical on yourself: wear gloves if you have them. Hold the eye open and use plenty of clean, cool or lukewarm water, without a strong flow, for about {chemical} hour, and continue until medical help takes over.",
-        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу (про шампунь есть в шаге о пыли). Следите, чтобы вещество не попало на вас: наденьте перчатки, если они есть. Держите глаз открытым и промывайте большим количеством чистой прохладной или чуть тёплой воды без сильной струи примерно {chemical} час, и продолжайте, пока вас не сменят медики."
+        "en": "Chemical in the eye? Start rinsing immediately with clean cool water. For shampoo see the shampoo step. For other chemicals call emergency services. Never force glued lids apart. For super glue rinse for {glue} minutes and contact a poison centre. For other chemicals tilt the head so the affected eye faces down and sideways. Hold lids open under a gentle stream. Aim for about {chemical} hour. Keep rinsing until help takes over, even during transfer. Do not delay care to finish the timer. Use clean hands and gloves if available without delaying rinsing. Read on while rinsing. Timer excludes super glue and shampoo.",
+        "ru": "Химикат в глазу? Сразу промывайте чистой прохладной водой. Для шампуня см. шаг о шампуне. При других химикатах вызовите экстренную помощь. Не разлепляйте веки силой. При попадании суперклея промывайте {glue} минут и обратитесь в токсикологический центр. При других веществах наклоните голову пострадавшим глазом вниз и вбок. Держите веки открытыми под слабой струёй. Ориентир — около {chemical} часа. Продолжайте до передачи помощи медикам, в том числе в дороге. Не откладывайте помощь до конца таймера. Касайтесь чистыми руками, по возможности в перчатках, не задерживая промывание. Читайте дальше во время промывания. Таймер не для суперклея и шампуня."
       },
       "support": [
         {
@@ -81,33 +111,61 @@
         {
           "source": "acid",
           "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Embedded objects and chemicals"
+        },
+        {
+          "source": "glue",
+          "passage": "Super glue in the eye"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Chemical in the eye"
+        },
+        {
+          "source": "acid",
+          "passage": "Protect yourself"
+        },
+        {
+          "source": "eyepro",
+          "passage": "First aid, wash hands"
         }
       ],
-      "timer": "rinse",
-      "links": [
+      "timer": "chemical",
+      "shortcuts": [
         {
-          "guide": "eye-injury",
-          "version": 2,
           "step": 3,
           "label": {
-            "en": "Piercing injury",
-            "ru": "Проникающая травма"
+            "en": "Stuck object, cut, scratch or blow",
+            "ru": "Застрял предмет, порез, царапина или удар"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "High-speed particle or vision change",
+            "ru": "Частица на большой скорости или изменение зрения"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Dust or shampoo",
+            "ru": "Пыль или шампунь"
           }
         }
       ],
-      "timerAction": {
-        "en": "Minimum rinse time. For chemicals keep rinsing until help takes over.",
-        "ru": "Минимальное время промывания. При химической травме продолжайте до передачи медикам."
-      },
       "timerEnd": {
-        "en": "{rinse} minutes have passed. Do not stop: rinse a chemical out for about {chemical} hour, until medical help takes over.",
-        "ru": "Прошло {rinse} минут. Не останавливайтесь: химическое вещество вымывайте примерно {chemical} час, пока вас не сменят медики."
+        "en": "Keep rinsing until medical help takes over.",
+        "ru": "Продолжайте промывать глаз, пока вас не сменят медики."
       }
     },
     {
       "text": {
-        "en": "While you rinse, take off clothing that has the chemical on it. If the chemical is on the skin, also use the card “Burns and scalds”. Follow the advice on the packaging and take the container with you. Put nothing on the burn, such as creams. A chemical burn must be checked in hospital, even if it feels better. The person must not drive there themselves.",
-        "ru": "Пока промываете, снимите одежду, на которую попало вещество. Если оно попало на кожу, действуйте и по карточке «Ожоги». Следуйте указаниям на упаковке и возьмите ёмкость с собой. Ничего не наносите на ожог, в том числе кремы. Химический ожог должны осмотреть в больнице, даже если стало легче. Самому ехать туда за рулём человеку нельзя."
+        "en": "Only chemicals other than shampoo and super glue. Keep rinsing until medical handover. Remove contaminated clothing safely. Brush dry chemicals off skin before showering. Use a shower for both eyes or other affected areas. After the first {flush} minutes remove remaining lenses if possible. Continue at least another {flush} minutes, aiming for about {chemical} hour in total unless medical help takes over sooner. No creams or neutralisers. Take the container if safe. Get hospital care now, even if better. Do not drive.",
+        "ru": "Только для химикатов, кроме шампуня и суперклея. Промывайте до передачи помощи медикам. Безопасно снимите загрязнённую одежду. Перед душем смахните сухие вещества с кожи. Если затронуты оба глаза или другие участки, используйте душ. После первых {flush} минут по возможности снимите оставшиеся линзы. Промывайте ещё не менее {flush} минут, ориентируясь в сумме примерно на {chemical} часа, если медики не примут помощь раньше. Без кремов и нейтрализации. Если безопасно, возьмите упаковку. Немедленно в больницу, даже если стало лучше. Не садитесь за руль."
       },
       "support": [
         {
@@ -133,13 +191,29 @@
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Chemical in the eye"
+        },
+        {
+          "source": "glue",
+          "passage": "Super glue in the eye"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Chemicals in the eye"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid"
         }
       ]
     },
     {
       "text": {
-        "en": "If something has pierced the eye, do not remove it, and do not touch or rub the eye. Call the emergency number or go to an emergency department at once. The person must not drive.",
-        "ru": "Если что-то проткнуло глаз, не вынимайте это, не трогайте и не трите глаз. Сразу звоните в экстренную службу или поезжайте в приёмное отделение. Самому за руль человеку нельзя."
+        "en": "For any stuck or penetrating object, cut, scratch or blow get emergency care now. Do not drive. Do not press on the eye. Leave stuck objects alone. For a large protruding object tape a clean paper cup over it without touching it. For a stuck object or blood pooling inside the eye loosely cover both eyes. For a cut, scratch or blow without a stuck object gently lay a clean cool compress without pressure.",
+        "ru": "Если предмет застрял или пробил глаз, а также при порезе, царапине или ударе срочно обратитесь за экстренной помощью. Не садитесь за руль. Не давите на глаз. Не трогайте застрявший предмет. Над крупным выступающим предметом закрепите пластырем чистый бумажный стаканчик, не касаясь предмета. Если предмет застрял или внутри глаза скопилась кровь, свободно прикройте оба глаза. При порезе, царапине или ударе без застрявшего предмета бережно приложите чистый прохладный компресс без давления."
       },
       "support": [
         {
@@ -153,25 +227,45 @@
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Cuts scratches or blows"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Objects stuck in the eye"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Cuts, scratches and blows"
         }
       ]
     },
     {
       "text": {
-        "en": "Also call or go to an emergency department at once if something hit the eye at high speed, vision has changed, there is severe pain, headache or sensitivity to light, the person feels sick or vomits, cannot move the eye or keep it open, or blood or pus comes from it. The person must not drive.",
-        "ru": "Сразу звоните или поезжайте в приёмное отделение и тогда, когда по глазу что-то ударило на большой скорости, изменилось зрение, есть сильная боль, головная боль или мешает свет, человека тошнит или рвёт, он не может двигать глазом или держать его открытым либо из глаза идёт кровь или гной. Самому за руль человеку нельзя."
+        "en": "For chemical splashes rinse immediately with clean water and call emergency services as in the first step. Never rub, press or remove a stuck object. Protect a protruding object with a taped paper cup and loosely cover both eyes for an embedded object. Call emergency services or go to an emergency department now for a high-speed impact, changed vision, severe pain, headache, light sensitivity, nausea, vomiting, difficulty moving the eye or keeping it open, bleeding or pus. Do not drive.",
+        "ru": "При попадании химиката сразу промывайте чистой водой и вызовите экстренную помощь по первому шагу. Не трите глаз, не давите и не удаляйте застрявший предмет. Защитите выступающий предмет закреплённым пластырем бумажным стаканчиком. При застрявшем предмете свободно прикройте оба глаза. Вызовите экстренную помощь или сразу обратитесь в приёмное отделение при ударе на высокой скорости, изменении зрения, сильной боли, головной боли, светобоязни, тошноте, рвоте, трудности движения глаза или удержания его открытым, кровотечении или гное. Не садитесь за руль."
       },
       "support": [
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Embedded object"
+        },
+        {
+          "source": "acid",
+          "passage": "Chemical burn"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is no sign from the steps above, and only dust, shampoo or something that has not pierced the eye, hold the eye open and rinse it with plenty of clean water that is not hot, without a strong flow, for at least {rinse} minutes. Do not rub the eye.",
-        "ru": "Если нет признаков из шагов выше и в глазу только пыль, шампунь или то, что не проткнуло глаз, держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз."
+        "en": "Only for loose surface particles such as dust or for shampoo. Wash hands before touching the eye. For a stuck object, cut, scratch, blow, high-speed particle impact, change in vision, severe pain, headache, light sensitivity, nausea, vomiting, bleeding, pus or difficulty opening, keeping open or moving the eye, get emergency help now. For shampoo continue rinsing while getting help. Do not drive. Do not rub or remove a stuck object. For loose particles or shampoo hold the lids open and rinse gently with clean water that is not hot for at least {rinse} minutes. Follow the product label. Get medical care if pain or redness persists after dust.",
+        "ru": "Только для незастрявших поверхностных частиц, например пыли, или шампуня. Вымойте руки до касания глаза. Если застрял предмет, есть порез, царапина, удар, попадание частицы на большой скорости, изменение зрения, сильная боль, головная боль, светобоязнь, тошнота, рвота, кровь, гной, трудно открыть глаз, держать открытым или двигать им, сразу обратитесь за экстренной помощью. При шампуне продолжайте промывание во время обращения. Не садитесь за руль. Не трите глаз и не извлекайте застрявший предмет. При попадании незастрявших частиц или шампуня придерживайте веки открытыми и промывайте чистой негорячей водой под слабым напором не менее {rinse} минут. Следуйте указаниям на упаковке. Если после попадания пыли боль или покраснение сохраняются, обратитесь к врачу."
       },
       "support": [
         {
@@ -185,13 +279,34 @@
         {
           "source": "eye",
           "passage": "Introduction"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Objects stuck in the eye"
+        },
+        {
+          "source": "eye",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Cuts, scratches or blows"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Dust and persistent symptoms"
         }
-      ]
+      ],
+      "timer": "rinse"
     },
     {
       "text": {
-        "en": "Get medical advice urgently if an eye injury is not better after {better} hours or worries you, especially in a child.",
-        "ru": "Срочно получите медицинский совет, если после травмы глаза не стало лучше через {better} часа или травма вас беспокоит, особенно у ребёнка."
+        "en": "Only for minor injuries without warning signs. Get medical advice urgently if an eye injury is not better after {better} hours or worries you, especially in a child.",
+        "ru": "Только при лёгкой травме без опасных признаков. Срочно получите медицинский совет, если после травмы глаза не стало лучше через {better} часа или травма вас беспокоит, особенно у ребёнка."
       },
       "support": [
         {

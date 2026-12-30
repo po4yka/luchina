@@ -166,7 +166,10 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
             verifier["check_references"]({"recovery-position": source, **guides})
         self.reject("missing or unknown language", lambda guide: guide["steps"][0].update(timerAction={"en": "Stop"}))
-        self.reject("invalid link", lambda guide: guide["steps"][0]["links"][0].update(step=0))
+        source["discreet"] = False
+        step["links"][0]["step"] = 0
+        with self.assertRaisesRegex(ValueError, "invalid link"):
+            verifier["check_guide"](source, source["id"])
 
     def test_navigation_and_regional_text(self):
         choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}

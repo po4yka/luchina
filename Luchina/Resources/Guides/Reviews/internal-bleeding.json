@@ -1,5 +1,4 @@
 {
-  "content": "6adc69df395d4bf3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,27 +9,27 @@
       "findings": [
         {
           "text": "Step 1 | High | EN/RU | Give an immediate bleeding-control action or direct users to the severe-bleeding guide before the symptom list (RCUK L76,183–187).",
-          "resolution": null
+          "resolution": "Step 1 addresses severe external bleeding before the shock signs per RCUK."
         },
         {
           "text": "Step 2 | High | EN/RU | Add breathing difficulty, abnormal chest movement and a sucking chest wound as emergency signs (Red Cross Chest Injury L111–121).",
-          "resolution": null
+          "resolution": "Step 2 includes breathing difficulty, abnormal chest movement and a sucking wound per Red Cross."
         },
         {
           "text": "Step 2 | High | EN/RU | Warn against direct pressure on protruding abdominal organs and covering open chest wounds when controlling external bleeding (Red Cross Abdominal Injury L145, RCUK L196–198).",
-          "resolution": null
+          "resolution": "Steps 1 and 2 protect abdominal organs and leave chest openings clear per Red Cross and RCUK."
         },
         {
           "text": "Step 3 | High | EN/RU | State trauma and spinal precautions before instructions to lie down or turn sideways so read-aloud users hear the restrictions first (Red Cross Chest Injury L138–139, RCUK L82–83, St John Ambulance Recovery Position L172–179).",
-          "resolution": null
+          "resolution": "Step 3 puts trauma restrictions before positioning and prioritises the airway per RCUK."
         },
         {
           "text": "Step 3 | High | EN/RU | Include reduced alertness and active vomiting as airway risks requiring positioning assessment before complete unresponsiveness (Red Cross Shock L133, RCUK L82–83).",
-          "resolution": null
+          "resolution": "Step 3 assesses reduced alertness and vomiting with normal breathing, preserving the trauma exception per Red Cross and RCUK."
         },
         {
           "text": "Step 3 | Moderate | EN/RU | Distinguish abdominal injury positioning with knees bent when tolerable from general shock positioning (Red Cross Abdominal Injury L134–135, Red Cross Shock L132).",
-          "resolution": null
+          "resolution": "Step 3 distinguishes painless knee flexion when already supine after abdominal injury from shock positioning."
         }
       ]
     },
@@ -45,57 +44,195 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "97173d0cd8d5b3d6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "23616f7a03036a42",
       "findings": [
         {
-          "text": "Step 3: Add airway protection for non-traumatic shock with reduced responsiveness and normal breathing. RCUK recommends the recovery position in this case, and Red Cross Shock L133 identifies vomiting and reduced alertness as airway risks.",
-          "resolution": "Added the normal breathing branch for a person without injury."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "578e1abbf1adca7c",
-      "findings": [
-        {
-          "text": "Step 3: Allow movement to open a blocked airway despite suspected spinal injury, as RCUK states “Airway opening, if required, always has priority over in-line immobilisation.”",
-          "resolution": "Added airway opening as an exception to keeping still."
+          "text": "Step 1 — High — The Russian instruction broadens firm pressure from severe external bleeding to any bleeding wound. Both versions also leave bleeding eyelids subject to firm pressure despite the need for gentle pressure only. MedlinePlus Eye emergencies L124–131, RCUK L180–185.",
+          "resolution": "Step 1 limits pressure to severe external bleeding, protects embedded objects, maintains pressure and links escalation per Red Cross and RCUK."
         },
         {
-          "text": "Step 3: Include reduced responsiveness with normal breathing and no trauma in recovery-position advice to prevent airway obstruction (RCUK Recovery position, Red Cross Shock L133).",
-          "resolution": "Included reduced responsiveness without trauma."
+          "text": "Step 1 — High — Pressure around an embedded object is specified, but the essential warning to leave the object in place is missing. Removal can substantially worsen bleeding. American Red Cross External Bleeding L171–176.",
+          "resolution": "Step 1 limits pressure to severe external bleeding, protects embedded objects, maintains pressure and links escalation per Red Cross and RCUK."
+        },
+        {
+          "text": "Step 1 — High — The card tells users to press severe bleeding but gives no instruction to maintain pressure until controlled or relieved, or to escalate uncontrolled life-threatening limb bleeding to a tourniquet when trained or directed. The reference to another card leaves these immediate actions unspecified. American Red Cross External Bleeding L130–145, L156–164, RCUK L183–191.",
+          "resolution": "Step 1 limits pressure to severe external bleeding, protects embedded objects, maintains pressure and links escalation per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 1–2 — High — Open abdominal injuries receive only a pressure warning. Explicitly prohibit pushing protruding organs back inside and instruct users to loosely cover the wound with dressings moistened with clean warm water or saline. American Red Cross Abdominal Injury L142–149.",
+          "resolution": "Step 2 adds Red Cross moist protection and prohibits replacing organs."
+        },
+        {
+          "text": "Step 3 — Medium — The blanket restriction on movement after any trauma omits the option for a responsive chest-injury patient without suspected spinal injury to adopt a position that eases breathing. American Red Cross Chest Injury L137–139, L155–156.",
+          "resolution": "Step 3 limits spinal precautions to suspected injury and permits a comfortable breathing position per Red Cross."
+        },
+        {
+          "text": "Step 3 — Medium — For shock without trauma or injury, the card omits raising the feet approximately 6–12 inches when comfortable and compatible with breathing. American Red Cross Shock L131–133.",
+          "resolution": "Red Cross leg elevation is optional only without injury. Internal traumatic bleeding is in scope, so use the safer flat position when tolerated."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "23616f7a03036a42",
+      "findings": [
+        {
+          "text": "Step 3 | Severity: moderate | Issue: The no-movement rule applies to all trauma, while the source limits 'leave in position found' to suspected head, neck or back injury. The exceptions cover airway but not breathing difficulty or comfort. A responsive person with a chest injury and no suspected spinal injury is therefore not told they may take the position that makes breathing easiest. EN and RU are both affected. | Source: American Red Cross Chest Injury L138-L139, L155-L156",
+          "resolution": "Step 3 limits spinal precautions to suspected injury and permits a comfortable breathing position per Red Cross."
+        },
+        {
+          "text": "Step 3 (RU) | Severity: low | Issue: EN says to help them lie flat 'if comfortable'. RU 'помогите удобно лечь на спину' means 'help them lie comfortably on their back', so the condition is lost and lying on the back becomes a direct instruction, even for someone who breathes better in another position. | Source: American Red Cross Shock L132",
+          "resolution": "Step 3 limits spinal precautions to suspected injury and permits a comfortable breathing position per Red Cross."
         }
       ]
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "c3b37befb83ee92a",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "71ec086b4a408ab9",
+      "findings": [
+        {
+          "text": "Step 1 — High — The general instruction to press firmly comes before the fracture and embedded-object exceptions. Someone following the spoken instructions immediately could press directly on a protruding bone or embedded object. Give these exceptions before directing pressure. Source: St John Ambulance Fractures L160, American Red Cross External Bleeding L173–175.",
+          "resolution": "Step 1 puts the exceptions before contact and names transfer to another helper as the endpoint per Red Cross."
+        },
+        {
+          "text": "Steps 1–3 — High — Airway protection for a less responsive or vomiting person breathing normally is deferred until after reporting injuries and dressing an abdominal wound. Address an endangered airway during the initial assessment, retaining the trauma precautions. Source: RCUK L34, L76–83, L177–178, American Red Cross Shock L133.",
+          "resolution": "Step 2 now protects a threatened airway before dressing. RCUK avoids routine trauma turning."
+        },
+        {
+          "text": "Steps 1 and 4 — High — After severe external bleeding stops, the card omits securing a pressure dressing and checking for renewed bleeding, with renewed manual pressure if it recurs. Source: RCUK L185–186, American Red Cross External Bleeding L146–153.",
+          "resolution": "Step 4 secures dressings, monitors and resumes pressure as needed per RCUK and Red Cross."
+        },
+        {
+          "text": "Step 3 — High — The positioning instructions do not identify a road crash as grounds to suspect spinal injury. A layperson could reposition a crash victim who has no obvious neck injury. Source: RCUK L174–178.",
+          "resolution": "Step 3 identifies crash risk and protects possible leg, hip and pelvis injuries before positioning per RCUK and St John."
+        },
+        {
+          "text": "Step 3 — High — The instruction to bend the knees for abdominal injury relies only on absence of pain and omits protection of a suspected leg, hip or pelvic fracture. Avoid moving an unsecured suspected fracture merely to achieve this position. Source: St John Ambulance Fractures L164–166, L183–186, American Red Cross Abdominal Injury L87.",
+          "resolution": "Step 3 identifies crash risk and protects possible leg, hip and pelvis injuries before positioning per RCUK and St John."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "71ec086b4a408ab9",
+      "findings": [
+        {
+          "text": "Step 3 | medium | The card covers blows and crashes, so trauma will usually be suspected. The text withholds the side position for vomiting or reduced alertness when trauma is suspected and allows turning 'only if the airway cannot stay open'. It does not say that vomit or blood in the mouth of a person who cannot clear it counts as an airway that cannot stay open. A layperson may leave a drowsy, vomiting person on their back. Both languages are affected. | Source: Red Cross Shock L133 (decreased alertness or active vomiting: recovery position); St John Ambulance recovery position L133 and L172; RCUK L83 and L177 (airway has priority).",
+          "resolution": "Step 2 now protects a threatened airway before dressing. RCUK avoids routine trauma turning."
+        },
+        {
+          "text": "Step 1 | low | Unclear end point for direct pressure. 'Until controlled or relieved' does not say that another person must take over, and can be read as the bleeding or pain being relieved. The Russian 'до ... передачи помощи' is also unclear. This could lead to early release of pressure. | Source: Red Cross Bleeding L158-162 (until bleeding stops or another person relieves you).",
+          "resolution": "Step 1 puts the exceptions before contact and names transfer to another helper as the endpoint per Red Cross."
+        },
+        {
+          "text": "Step 2 | low | Translation. 'Clean dressings' is rendered as 'чистыми салфетками', which laypeople can understand as paper napkins or wet wipes. Wet paper can break up on an open abdominal wound or exposed organs. The Russian should specify gauze or dressings, for example 'марлевыми салфетками' or 'повязками'. | Source: Red Cross Abdominal Injury L146-147 (moistened dressings).",
+          "resolution": "Russian explicitly uses gauze dressings for the open abdominal wound per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "384e24b978f2676d",
+      "findings": [
+        {
+          "text": "Step 1 — High (EN): The instruction to press firmly around fractures lacks the Russian version’s condition of external bleeding. It could prompt pressure around a closed fracture. Limit pressure to bleeding wounds and avoid the fracture site. Source: St John Ambulance, Broken bones and fractures, L133, L160–164.",
+          "resolution": "Step 1 expressly limits contact to severe external bleeding and uses clean material per RCUK."
+        },
+        {
+          "text": "Steps 1 and 4 — Moderate (EN/RU): The card instructs users to secure a dressing without first directing them to apply one to an ordinary bleeding wound. It also omits checking circulation beyond a limb injury before and after securing the bandage. Sources: RCUK, L184–186; American Red Cross, Bleeding, L142–149.",
+          "resolution": "Step 1 expressly limits contact to severe external bleeding and uses clean material per RCUK."
+        },
+        {
+          "text": "Step 4 — Moderate (EN/RU): For renewed bleeding after bandaging, simply resuming pressure omits removing the outer bandage while retaining the original wound dressing before applying manual pressure. Source: American Red Cross, Bleeding, L150–153.",
+          "resolution": "Step 4 now keeps the first pad while removing the outer bandage per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "384e24b978f2676d",
       "findings": []
     },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "6adc69df395d4bf3",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "52ecf71520e81c2e",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages instruct users to obtain a dressing or clean cloth before applying pressure, potentially delaying control of life-threatening bleeding when materials are unavailable. Apply immediate manual pressure with the stated injury precautions. Source: RCUK L183–185 and American Red Cross External Bleeding L91.",
+          "resolution": "Manual pressure does not wait for supplies per RCUK."
+        },
+        {
+          "text": "Step 4 — Moderate — Both languages omit checking circulation beyond an injured limb before and after securing the dressing. A tight bandage can compromise circulation. Source: American Red Cross External Bleeding L146–149, L168–170.",
+          "resolution": "Step 4 adds the Red Cross distal checks on both sides of securing a dressing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "52ecf71520e81c2e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d6f8b20e4b43b907",
+      "findings": [
+        {
+          "text": "Step 4 — Moderate — Russian instructs the reader to secure the dressing before explaining that circulation must be checked beforehand. Give the initial circulation check first, then secure the dressing and recheck. American Red Cross Bleeding L146–149.",
+          "resolution": "The Russian step now follows the Red Cross sequence of check, secure and recheck."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d6f8b20e4b43b907",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b30ec90f4d58672b",
       "findings": []
     },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-30",
-      "content": "6adc69df395d4bf3",
+      "content": "b30ec90f4d58672b",
       "findings": []
     }
   ],
+  "content": "b30ec90f4d58672b",
   "decision": null
 }
