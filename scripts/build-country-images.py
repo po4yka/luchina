@@ -7,10 +7,13 @@
 
 import argparse
 import calendar
+import http.client
 import importlib.util
 import json
 import os
 import subprocess
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -26,9 +29,16 @@ images = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(images)
 
 
-def get(address):
-    with urllib.request.urlopen(address, timeout=60) as response:
-        return response.read()
+def get(address, tries=5, pause=5):
+    """The body of an address. It starts again after a lost connection and after an error of the server."""
+    for left in reversed(range(tries)):
+        try:
+            with urllib.request.urlopen(address, timeout=60) as response:
+                return response.read()
+        except (OSError, http.client.HTTPException) as error:
+            if not left or isinstance(error, urllib.error.HTTPError) and error.code < 500:
+                raise
+            time.sleep(pause)
 
 
 def box_of(rings):
