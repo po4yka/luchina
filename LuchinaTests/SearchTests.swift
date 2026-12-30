@@ -40,7 +40,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         ("ru", "бабушка не узнаёт меня", "sudden-confusion"), ("ru", "бабушка упала не может встать", "older-fall"),
         ("ru", "младенец не ест и вялый", "newborn-ill"), ("ru", "у малыша понос", "child-dehydration"),
         ("en", "seizure after fever", "febrile-seizure"), ("ru", "у ребёнка жар и судороги", "febrile-seizure"),
-        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite")
+        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite"),
+        ("ru", "собака укусила меня!", "animal-bite"), ("en", "a cat bit me", "animal-bite")
     ])
     func familyQuestions(_ language: String, _ query: String, _ id: String) throws {
         let locale = app(try #require(AppLanguage(rawValue: language)))

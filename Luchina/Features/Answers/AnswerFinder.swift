@@ -116,7 +116,13 @@ final class AnswerFinder {
         guard !question.isEmpty else { return }
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, String?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
-            let near = search.near(question), certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
+            let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
+            // A pet name alone does not indicate an emergency. A question about camp rules
+            // can match the text of a veterinary guide before it matches the book.
+            func relevant(_ guide: Guide) -> Bool {
+                isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
+            }
+            let near = search.near(question).filter { relevant($0.guide) }
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
             // For an urgent question, a guide about another subject is wrong.
             let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
@@ -127,7 +133,7 @@ final class AnswerFinder {
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
             let guides = Guide.catalog(app, library: library).filter {
-                isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id)
+                relevant($0) && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id))
             }
             return (result, Self.steps(guides, app), certain, best)
         }.value
