@@ -119,6 +119,10 @@ struct GuideSearch: Sendable {
                 }
             }
         }
+        // A complete title must find its guide even when the word index uses only subject names.
+        for guide in guides where CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
+            aliases[Self.key(guide.title)] = guide.id
+        }
         exact = aliases
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
@@ -170,7 +174,7 @@ struct GuideSearch: Sendable {
 
     /// The subjects of a complete text. The emergency call is not a subject.
     func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
-        if let id = exact[Self.key(text)] {
+        if let id = exact[Self.key(text)] ?? rolePhrase(text) {
             guard let guide = guides[id] else { return [] }
             return [(guide, TextSubject(id: id, isCertain: true))]
         }

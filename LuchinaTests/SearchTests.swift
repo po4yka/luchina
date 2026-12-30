@@ -407,6 +407,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             #expect(guide.steps.last?.text.contains(app(language).guides.language == .russian ? "Если" : "If") == true)
         }
         let search = GuideSearch(app(language), library: complete)
+        for guide in shown {
+            #expect(search.find(guide.title).first?.id == guide.id, "\(guide.title)")
+        }
         for id in ["hostage-witness", "silent-help", "child-abducted", "forced-travel", "relative-abducted", "sexual-exploitation"] {
             let name = try #require(SearchTerms.bundled[id]?[language.rawValue]?.phrase)
             #expect(search.find(name).first?.id == id, "\(name)")
