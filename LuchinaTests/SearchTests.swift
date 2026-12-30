@@ -61,6 +61,23 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func gasLeakQueriesRespectWithdrawalsAndTheCurrentRegion(_ language: AppLanguage) throws {
+        let queries = try #require(SearchTerms.bundled["gas-smell"]?[language.rawValue]?.exact)
+        #expect(!queries.isEmpty)
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles.filter {
+            $0.key != "gas-smell" && $0.key != "gas-cylinder"
+        }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let available = GuideSearch(app(language, "001"), library: complete)
+        let local = GuideSearch(app(language, "GE"), library: hidden)
+        let worldwide = GuideSearch(app(language, "001"), library: hidden)
+        for query in queries {
+            #expect(available.find(query).first?.id == "gas-smell", "\(query)")
+            #expect(local.find(query).map(\.id) == [SearchTerms.call], "\(query)")
+            #expect(worldwide.find(query).isEmpty, "\(query)")
+        }
+    }
+
     @Test func aCampfireIsNotAWildfireOnTheTrail() {
         let search = GuideSearch(app(.french), library: complete)
         for (query, id) in [("Feu de camp ?", "campfire"), ("Éteindre le feu de camp", "campfire-out"),
