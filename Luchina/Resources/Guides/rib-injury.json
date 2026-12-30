@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "id": "rib-injury",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "broken-or-bruised-ribs": {
+      "title": "Broken or bruised ribs",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-or-bruised-ribs/",
+      "region": "GB",
+      "published": "2024-01-10",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Chest impact and rib injury",
+    "ru": "Удар в грудь и травма рёбер"
+  },
+  "scope": {
+    "en": "For pain after a fall or a blow to the chest.",
+    "ru": "Если грудь болит после падения или удара."
+  },
+  "terms": {
+    "en": "bruised cracked ribs pain inhale chest impact",
+    "ru": "рёбра ребро больно вдохнуть ушиб грудной клетки"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood. Also call for an open or sucking wound, severe pain, chest deformity, uneven chest movement, racing heart or pale, blue or grey skin. Leave an open wound uncovered.",
+        "ru": "При серьёзной аварии, затруднении дыхания, усилении боли в груди, боли в животе или плече или кашле с кровью сразу вызывайте скорую. Также вызывайте скорую при открытой ране или всасывании воздуха, сильной боли, деформации, неравномерном движении груди, частом сердцебиении, бледной, синей или серой коже. Открытую рану груди не закрывайте."
+      },
+      "support": [
+        {
+          "source": "broken-or-bruised-ribs",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "chest",
+          "passage": "Emergency Steps"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "chest",
+          "passage": "Emergency signs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a minor closed injury, breathe normally and cough when needed. Hold a pillow against the ribs when coughing. Take slow deep breaths regularly.",
+        "ru": "При лёгкой закрытой травме дышите как обычно и кашляйте, когда нужно. При кашле прижимайте подушку к рёбрам. Регулярно делайте медленные глубокие вдохи."
+      },
+      "support": [
+        {
+          "source": "broken-or-bruised-ribs",
+          "passage": "How to treat broken or bruised ribs yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a cold pack wrapped in cloth. Avoid heavy lifting and prolonged bed rest. Seek urgent advice for fever, chills, yellow or green mucus or pain that does not improve.",
+        "ru": "Прикладывайте холод через ткань. Не поднимайте тяжести и не лежите подолгу без движения. При жаре, ознобе, жёлтой или зелёной мокроте или сохраняющейся боли срочно обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "broken-or-bruised-ribs",
+          "passage": "How to treat broken or bruised ribs yourself"
+        },
+        {
+          "source": "broken-or-bruised-ribs",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}

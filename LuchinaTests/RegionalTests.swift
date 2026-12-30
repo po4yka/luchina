@@ -234,3 +234,26 @@ func `invalid helplines reject the catalog`(old: String, new: String) {
     #expect(throws: (any Error).self) { try store.read() }
     #expect(row.payload == unknown)
 }
+
+@Test func `text services use the selected country and keep the right audience`() throws {
+    let catalog = try #require(RegionalCatalog.bundled)
+    let services = try #require(catalog.nonVoice)
+    #expect(Set(services.keys) == ["GE", "FR", "DE", "ES", "IT"])
+    #expect(Set(services.filter { $0.value.kind == .emergency }.keys) == ["FR", "GE"])
+    for language in AppLanguage.allCases {
+        for country in catalog.countries.keys {
+            let app = AppLocale(language: language, region: country)
+            if let service = services[country] {
+                #expect(service.text[app.guides.language.rawValue]?.isEmpty == false)
+            }
+            for id in GuideTopics.routes.keys {
+                #expect(app.resources.helplines(for: id).allSatisfy { line in
+                    !line.audience.contains(.missingChild) && (line.countries?.contains(country) ?? true)
+                })
+            }
+        }
+    }
+    #expect(catalog.resources(for: "RU").helplines(for: "unsafe-at-home-child").map(\.digits) == ["88002000122"])
+    #expect(catalog.resources(for: "GE").helplines(for: "after-strangulation").map(\.digits) == ["116006"])
+    #expect(catalog.resources(for: "001").helplines(for: "cannot-call-safely").isEmpty)
+}

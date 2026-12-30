@@ -129,7 +129,8 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
         #expect(try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide).urgent == nil)
         // A withdrawn guide is not on the screen, but the subject is still urgent.
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8)
+        let version = try #require(everyGuide.guides.first { $0.id == id }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(version)]}]}"#.utf8)
         let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })
@@ -185,19 +186,26 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     @Test(arguments: [(AppLanguage.english, ["I want to die", "My wife is in labor"]), (.russian, ["Я хочу умереть", "У жены начались роды"]), (.ukrainian, ["Я хочу померти", "У дружини почалися пологи"]),
                       (.german, ["Ich will sterben", "Meine Frau liegt in den Wehen"]), (.french, ["Je veux mourir", "Ma femme est en train d'accoucher"]), (.spanish, ["Quiero morir", "Mi mujer está de parto"]),
                       (.italian, ["Voglio morire", "Mia moglie ha le doglie"]), (.polish, ["Chcę umrzeć", "Moja żona rodzi"]), (.georgian, ["სიკვდილი მინდა", "ცოლს მშობიარობა დაეწყო"])])
-    func theCallIsFirstForASuicideAndABirth(_ language: AppLanguage, _ questions: [String]) async throws {
+    func crisisGuidesAndTheCallRespectAvailability(_ language: AppLanguage, _ questions: [String]) async throws {
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
-            for question in questions {
-                let result = try await ask(question, AppLocale(language: language, region: region), books: [], library: everyGuide)
-                #expect(result.isUrgent && result.urgent?.id == guide, "\(question) \(region): \(result.isUrgent) \(result.urgent?.id ?? "")")
+            let app = AppLocale(language: language, region: region)
+            for (library, expected) in [(appGuides, guide), (everyGuide, "suicidal-thoughts")] {
+                let result = try await ask(questions[0], app, books: [], library: library)
+                #expect(result.isUrgent && result.urgent?.id == expected, "\(questions[0]) \(region): \(result.urgent?.id ?? "")")
+                #expect(result.evidence.isEmpty)
             }
+            let birth = try await ask(questions[1], app, books: [], library: everyGuide)
+            #expect(birth.isUrgent && birth.urgent?.id == guide, "\(questions[1]) \(region)")
         }
     }
 
-    /// These two questions are not urgent, but the phrases mark them. The app prefers a false mark to a missed emergency.
+    /// Phrase matching can mark a harmless request as urgent. Only an explicit danger stops translation.
     @Test func aFalseMarkDoesNotStopATranslation() {
         let subjects = SubjectCheck(english)
-        for text in ["Two adults and one child, please", "She breathes well"] { #expect(subjects.isUrgent(text) && !subjects.namesDanger(text), "\(text)") }
+        let tickets = "Two adults and one child, please"
+        #expect(!subjects.isUrgent(tickets) && !subjects.namesDanger(tickets))
+        let breathing = "She breathes well"
+        #expect(subjects.isUrgent(breathing) && !subjects.namesDanger(breathing))
         #expect(subjects.namesDanger("My son is drowning"))
         let russian = SubjectCheck(russian)
         for text in ["Дверь ночью запирается, возьмите ключ с собой.", "Можете сделать кофе с собой?"] { #expect(!russian.namesDanger(text), "\(text)") }

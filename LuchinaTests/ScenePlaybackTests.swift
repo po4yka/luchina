@@ -203,7 +203,7 @@ import UIKit
                             .wipeSeals, .returnNotice,
                             .dryRefuge, .leaveTrailer, .roadCover, .wheelGap, .reportWire, .stormKit,
                             .wetEquipment,
-                            .crashPerimeter, .crashReport, .crashCabin, .crashResponse,
+                            .crashPerimeter, .crashWarningLights, .crashReport, .crashCabin, .crashResponse,
                             .crashDressing, .crashCover,
                             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp,
                             .fieldVerge, .fieldBoundaries,
@@ -271,9 +271,9 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 85)
+        #expect(home.count == 86)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
-        #expect(home.filter { $0.comparison != nil }.count == 35)
+        #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
         #expect(outdoor.count == 88)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
@@ -338,7 +338,7 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 271)
+        #expect(additional.count == 272)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),

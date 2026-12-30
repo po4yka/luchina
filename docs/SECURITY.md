@@ -79,9 +79,9 @@ An aggressor can take the phone while the reader has a guide about violence open
 | Threat | Protection | What remains |
 | --- | --- | --- |
 | The person opens the app after the reader left it | The app closes a discreet guide in the background and does not keep its place. It shows the start screen. The app switcher shows the privacy cover. | The app itself, its name and the list of guides stay visible. The person can find the same guide in the list. |
-| The person comes near while the guide is open | Quick close needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
+| The person comes near while the guide is open | A nonempty search, the violence collection and each discreet guide have Quick close. It needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
 | People nearby hear the guide | The app asks before it reads a step aloud. Quick close stops speech. | VoiceOver reads the screen without this question. |
-| The person looks for calls | Each step tells that a call stays in the call history. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks for calls | Each discreet step warns that the phone can keep a call record. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
 | The person looks at the browser | None. A source link opens only after a tap. | The browser can keep the page in its history. |
 
 This mode does not hide the app and does not remove all traces. It gives no protection against a person who watches the phone with other software or who can unlock it and read other apps.

@@ -1,4 +1,17 @@
-# Review of 56 scenes with unchanged steps
+# Guide step comparisons
+
+## Injury guides
+
+The injury review covers 13 existing guides, including the related allergy guide. It retains the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. The comparison with `42bac4b7` keeps all six public scenes and 416 available studies. Three studies move to new steps. The eye rinse moves to step 2. The floor reach and the return to a seat in the older fall guide move to steps 9 and 8. The comparison checks the mapping only. It does not approve the medical text.
+
+- Check pressure on an unobstructed forearm only. Exclude an eye injury, a fracture, an embedded object and an open chest or abdominal wound. Keep the two tourniquet positions and the time record separate.
+- Check the eye rinse without penetration or glued lids. The loose fabric example applies to a heat burn only. Keep the fallen cable exclusion area separate from the household example.
+- Check the supported limb in the UK snake bite example. Keep the Australian pressure procedure separate. The tweezers example does not apply to an Australian live tick.
+- Check the step numbers after the new initial assessment in older falls, fractures and head injuries. Do not infer that someone can safely stand from a movement study.
+
+Ten new entries are plans only. The [immediate plans](immediate.json) cover `amputation/3`, `amputation/4`, `tourniquet/2`, `tourniquet/3`, `open-chest/2`, `embedded-object/2` and `abdominal-injury/2`. The [other plans](soon.json) cover `tooth-injury/2`, `sprain/4` and `finger-injury/2`.
+
+## Review of 56 scenes with unchanged steps
 
 At `939fb7f`, the [study register](../../Luchina/Resources/StudySources.json) still pointed to earlier copies of 28 [guides](../../Luchina/Resources/Guides). Each full guide had a different content code. The app hid these scenes even though the step numbers still matched. The old codes match the guide files at `c84ffc3` for 52 scenes and at `183fcb6` for the four scenes in `being-followed`.
 
@@ -129,21 +142,21 @@ The following comparison uses the [source steps](../../Luchina/Resources/Guides)
 
 ## Revised family guides
 
-On 30 December 2026 we checked these 14 studies again against the revised instructions. The register uses the current guide codes. The two infant feeding studies follow their actions to new steps. All six public scenes stay available. This comparison checks the sources and step assignments. It does not test playback on an iPhone.
+On 30 December 2026 we checked these 14 studies again against the revised instructions. The earlier step is the step in `2de5d890`. The register uses the current guide codes. The two infant feeding studies follow their actions to new steps. All six public scenes stay available. This comparison checks the sources and step assignments. It does not test playback on an iPhone.
 
 | Guide | Earlier step | Current step | Study |
 | --- | ---: | ---: | --- |
-| `child-dehydration` | 2 | 7 | `childEyeContour` |
-| `child-dehydration` | 8 | 13 | `separateBedding` |
+| `child-dehydration` | 4 | 7 | `childEyeContour` |
+| `child-dehydration` | 10 | 13 | `separateBedding` |
 | `child-fever` | 2 | 1 | `childBreathing` |
-| `child-fever` | 7 | 11 | `feverLayers` |
+| `child-fever` | 8 | 11 | `feverLayers` |
 | `food-supply` | 3 | 3 | `canOpener` |
 | `infant-feeding` | 1 | 4 | `feedingPause` |
 | `infant-feeding` | 9 | 16 | `wristDrops` |
-| `older-fall` | 3 | 7 | `coverAtRest` |
-| `older-fall` | 6 | 6 | `floorReach` |
-| `older-fall` | 2 | 3 | `restAfterFall` |
-| `older-fall` | 5 | 9 | `riseToSeat` |
-| `older-fall` | 4 | 8 | `rollToSupport` |
-| `sudden-confusion` | 5 | 6 | `introduction` |
-| `sudden-confusion` | 3 | 3 | `mouthCorner` |
+| `older-fall` | 6 | 7 | `coverAtRest` |
+| `older-fall` | 9 | 6 | `floorReach` |
+| `older-fall` | 5 | 3 | `restAfterFall` |
+| `older-fall` | 8 | 9 | `riseToSeat` |
+| `older-fall` | 7 | 8 | `rollToSupport` |
+| `sudden-confusion` | 6 | 6 | `introduction` |
+| `sudden-confusion` | 4 | 3 | `mouthCorner` |

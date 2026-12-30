@@ -165,6 +165,17 @@ Status on 26 December 2026: the guide format, the approval rule and the withdraw
 
 On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review rules](GUIDES.md#publication-check) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
 
+### Injury guides, 30 December 2026
+
+The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. It includes 22 new guides, 11 revised guides and the frostbite guide from the weather update. The related guide for a severe allergic reaction stays in Health and first aid. The new guides extend the original targets below.
+
+- Immediate danger covers internal bleeding, open chest wounds, abdominal injuries, embedded objects, amputation, tourniquets, spinal injuries and crush injuries.
+- Other injuries cover small wounds, punctures, wound infections, sprains, dislocations, rib injuries, finger injuries, splinters, face injuries, tooth injuries and sunburn. Separate guides cover insect stings, spiders and scorpions, and marine stings.
+- The topic, [search](SEARCH.md#guides-and-urgent-terms), links and step shortcuts use the local catalog. All nine interface languages have topic labels and search terms. The new [scene plans](guide-scenes/step-comparisons.md#injury-guides) do not enable public scenes.
+- **Before merge** — Resolve each open finding in the [review records](../Luchina/Resources/Guides/Reviews) and run the [publication check](GUIDES.md#publication-check). The release shows each merged guide. The owner requested a separate decision on `severe-bleeding` version 2 before the merge. Four guides refer to it, including `recovery-position`.
+
+### Original targets
+
 | Topics | Target |
 | --- | ---: |
 | First aid | 20 |
@@ -193,20 +204,20 @@ Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Model
 
 ### Children, older adults and pets
 
-30 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **46 guides with 234 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guides for sudden confusion and a child in a hot car. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We also corrected the sequence of actions for missing people, evacuation, animal poisoning and breathing emergencies. The first version of `missing-child` stays withdrawn.
+30 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **45 guides with 223 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guides for sudden confusion and a child in a hot car. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We also corrected the sequence of actions for missing people, evacuation, animal poisoning and breathing emergencies. The first version of `missing-child` stays withdrawn.
 
 | Group | Added | Total | New subjects |
 | --- | ---: | ---: | --- |
 | Children and infants | 11 | 18 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
-| Older adults and people who need help | 8 | 11 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
+| Older adults and people who need help | 8 | 10 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
 | Pets and other animals | 11 | 12 | Poisoning, overheating, breathing and collapse, injuries, evacuation, a lost pet, shelter, supplies, small animals, livestock and return home |
 | Family contact | 0 | 5 | Family drills, separation, tracing, a missed check-in and a missing relative come from the evacuation and communication guides. |
 
 The app has search names in nine languages. It separates veterinary care from first aid for a person. The first step about a building fire in each of the two pet evacuation guides keeps the regional call button. The breathing guide for dogs and cats links directly to the action for each condition.
 
-We checked the content codes and review records of all 46 guides and the two linked guides `food-supply` and `safer-water`. Each current version has checks from two model vendors. The [records](../Luchina/Resources/Guides/Reviews) list the findings and their resolutions. These checks do not constitute a professional review or an owner decision. The app shows valid guides unless their version is withdrawn.
+We checked the content codes and review records of all 45 guides and three linked guides, `older-fall`, `food-supply` and `safer-water`. Each current version has checks from two model vendors. The [records](../Luchina/Resources/Guides/Reviews) list the findings and their resolutions. These checks do not constitute a professional review or an owner decision. The app shows valid guides unless their version is withdrawn.
 
-The design register covers all 234 steps, including the 108 steps of the 30 new guides. For 128 steps, keep text first. The other entries describe what an illustration must show and how to check it. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
+The guide for a helper after a fall now belongs to Injuries. The guide for a person who fell alone links to it. The design register covers all 234 steps of the family topic and the linked fall guide, including the 108 steps of the 30 new guides. For 128 steps, keep text first. The other entries describe what an illustration must show and how to check it. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
 
 ## 0.9 — Maps and travel
 
@@ -294,9 +305,9 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 | LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
 | LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
 
-### Progress on 29 December 2026
+### Progress on 30 December 2026
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 416 studies on 412 steps in 105 guides**. The study `crashIgnition` was deleted, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 417 studies on 413 steps in 105 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -307,7 +318,7 @@ The public gallery has three tools, six examples of objects and people, and six 
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers the infant studies that moved to new steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-We then compared the [remaining 112 models](guide-scenes/revisions.json) with 108 steps in 47 guides. The source step changed for 41 models. During this review, the base branch restored 19 of these models and added five water and sanitation studies. Then new transport, industrial and weather text changed the source of 13 models. Twelve match the new steps. The instruction for `crashIgnition` is no longer in its guide, so 111 models on 107 steps in 46 guides keep a comparison. The comparison with `9d1d0c5` shows 92 more available models (324 to 416). Count each model once. Five steps have two models each.
+The [112 viewer checks](guide-scenes/revisions.json) cover 108 steps in 47 guides. The step number changed for 41 models. When the road crash guide changed, the old engine example lost its source. The new `crashWarningLights` model shows the warning part of step 1. The switch must be within safe reach. The lamps flash together and no other vehicle is shown stopping. This brings the gallery from 416 to 417 studies. Six steps have two models each.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -315,7 +326,7 @@ We then compared the [remaining 112 models](guide-scenes/revisions.json) with 10
 | `eye-injury/1` | Water flow during a call and the position of the eyelids |
 | `home-fire/3` | Movement below smoke and a separate check of the door and handle |
 | `clothes-on-fire/2` | Cover of the face during the drop and the roll on the ground |
-| `older-fall/7` | Transfer to a support and the rise to a seat |
+| `road-crash/1` | Approaching traffic and a close view of the hazard switch and lamps |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to see both models with the current text. The report omits obsolete design instructions when the full guide needs review.
 

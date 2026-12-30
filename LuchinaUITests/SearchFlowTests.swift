@@ -48,6 +48,17 @@ final class SearchFlowTests: XCTestCase {
             ("pl-PL", "Zdrowie i pierwsza pomoc", "Dzieci, osoby starsze i zwierzęta domowe"), ("uk-UA", "Здоров’я та перша допомога", "Діти, літні люди та домашні тварини"),
             ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება", "ბავშვები, ხანდაზმულები და შინაური ცხოველები"),
         ]
+        let injuryTitles = [
+            "en": "Injuries, wounds and bites",
+            "ru": "Травмы, ранения и укусы",
+            "de": "Verletzungen, Wunden und Bisse",
+            "fr": "Traumatismes, plaies et morsures",
+            "es": "Lesiones, heridas y mordeduras",
+            "it": "Traumi, ferite e morsi",
+            "pl": "Urazy, rany i ukąszenia",
+            "uk": "Травми, поранення й укуси",
+            "ka": "ტრავმები, ჭრილობები და ნაკბენები",
+        ]
         for (locale, title, familyTitle) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
@@ -55,10 +66,79 @@ final class SearchFlowTests: XCTestCase {
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
+            let injuries = any("browse.group.injuries")
+            XCTAssertTrue(app.reach(injuries), locale)
+            XCTAssertEqual(injuryTitles[String(locale.prefix(2))].map { injuries.label.contains($0) }, true, locale)
             let family = any("browse.group.family")
             XCTAssertTrue(app.reach(family), locale)
             XCTAssertTrue(family.label.contains(familyTitle), "\(locale) \(family.label)")
             capture("Topics \(locale)")
+            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
+            capture("Psychological support \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testInjuryStepsAndRelatedGuides() {
+        for locale in ["ru-GE", "en-001"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.group.injuries"))
+            tap(any("guide.severe-bleeding"))
+            XCTAssertTrue(any("guide.instruction").appears())
+            capture("Bleeding first step \(locale)")
+            tap(any("guide.jump.4"))
+            let action = any("guide.instruction")
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            tap(any("guide.severe-bleeding"))
+            tap(any("guide.related.tourniquet"))
+            let russian = locale.hasPrefix("ru")
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 5" : "Step 1 of 5"].appears())
+            XCTAssertTrue(any("guide.instruction").appears())
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            // Back restores the scroll position at the link, below the step shortcuts.
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
+            XCTAssertTrue(any("guide.related.tourniquet").appears())
+            XCTAssertTrue(any("guide.jump.4").exists)
+            app.terminate()
+        }
+    }
+
+    func testCrisisGuideQuickCloseWithLargeText() {
+        // A full swipe can move a tall row behind the search field on a small screen.
+        func open(_ id: String, above bottom: CGFloat) {
+            let row = any(id)
+            for _ in 0 ..< 20 {
+                if row.exists && row.isHittable && row.frame.midY < bottom {
+                    row.tap()
+                    return
+                }
+                app.dragUp()
+            }
+            XCTFail("Could not reach \(id)")
+        }
+
+        for locale in ["ru-GE", "ru-001", "en-GE"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
+            open("browse.group.psychology", above: app.tabBars.firstMatch.frame.minY)
+            capture("Crisis guides \(locale)")
+            open("guide.suicidal-thoughts", above: app.tabBars.firstMatch.frame.minY)
+            let close = app.buttons["guide.quickClose"]
+            XCTAssertTrue(close.becomesHittable(timeout: 6))
+            XCTAssertTrue(any("guide.instruction").appears())
+            capture("Crisis first step \(locale)")
+            if locale == "en-GE" {
+                open("guide.read", above: close.frame.minY)
+                XCTAssertTrue(app.alerts.buttons["Read aloud"].firstMatch.appears())
+                app.alerts.buttons["Quick close"].firstMatch.tap()
+            } else {
+                close.tap()
+            }
+            XCTAssertTrue(app.buttons["guide.next"].disappears())
             app.terminate()
         }
     }

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "older-fall",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "figure.fall",
@@ -61,6 +61,33 @@
       "published": "2024-09-12",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -92,8 +119,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. If unresponsive, call now. If also not breathing normally, start CPR. See “CPR for an adult”. With normal breathing keep the airway open. After trauma turn only if needed for the airway. Gasping is not normal breathing.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Если реакции нет, вызывайте скорую. Если при этом нет нормального дыхания, начните СЛР. См. «СЛР взрослому». При нормальном дыхании следите за проходимостью дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Редкие судорожные вдохи — не нормальное дыхание."
+        "en": "Check safety, response, breathing and heavy bleeding. Call now if unresponsive, unable to get up, bleeding heavily or if the head, neck, back or hip may be injured. If unresponsive and not breathing normally, start CPR. Gasping is not normal breathing. See “CPR for an adult”. With normal breathing keep the airway open. After trauma turn only if needed for the airway. If a roll is necessary, get help if available. Roll the body as a unit with the neck stable and in line. Never delay airway care. Control heavy bleeding immediately.",
+        "ru": "Убедитесь, что помогать безопасно. Проверьте реакцию, дыхание и нет ли сильного кровотечения. Сразу вызовите скорую, если человек не реагирует, не может встать, теряет много крови или мог повредить голову, шею, спину или тазобедренный сустав. Нет реакции и нормального дыхания — начните реанимацию. Судорожные вдохи не считаются нормальным дыханием. См. «Реанимация взрослого». При нормальном дыхании следите за проходимостью дыхательных путей. После травмы поворачивайте только для обеспечения проходимости дыхательных путей. Если поворот необходим, по возможности позовите помощников. Поворачивайте голову и туловище вместе, удерживая шею на одной линии с туловищем. Не откладывайте помощь с дыханием. Сразу останавливайте сильное кровотечение."
       },
       "support": [
         {
@@ -115,13 +142,37 @@
         {
           "source": "rcuk",
           "passage": "Key points: Expectations of a first aid provider"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Heavy bleeding",
+            "ru": "Сильное кровотечение"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "Cannot get up — call now and wait safely",
+            "ru": "Не может встать — вызовите скорую и ждите помощи"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "For heavy bleeding call now. If a bone shows or a fracture is possible under the wound, press only around it. Otherwise press firmly on the wound. See the card “Severe bleeding”.",
-        "ru": "При сильном кровотечении сразу вызывайте скорую. Если видна кость или под раной возможен перелом, нажимайте только вокруг раны. В остальных случаях крепко прижмите рану. Откройте карточку «Сильное кровотечение»."
+        "en": "Call an ambulance now for heavy bleeding or an open chest or abdominal wound. Do not press on an injured eye or an open abdominal wound. Leave open chest wounds uncovered. Elsewhere, press around a stuck object or possible fracture under the wound, never on it. Leave the object in place. For any stuck object, even without heavy bleeding, call an ambulance or get emergency department care immediately. For other heavy bleeding press firmly on the wound until bleeding stops. See “Severe bleeding”.",
+        "ru": "Сразу вызовите скорую при сильном кровотечении, открытой ране груди или живота. Не давите на травмированный глаз или открытую рану живота. Открытую рану груди не закрывайте. В других местах при застрявшем предмете или возможном переломе под раной давите только вокруг. Предмет не вынимайте. Даже без сильного кровотечения при застрявшем предмете сразу вызовите скорую или обратитесь в отделение неотложной помощи. В остальных случаях сильного кровотечения сильно прижимайте рану до остановки крови. См. «Сильное кровотечение»."
       },
       "support": [
         {
@@ -131,6 +182,34 @@
         {
           "source": "sjabone",
           "passage": "Open fracture, pressure around the wound"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fractures"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "eyepro",
+          "passage": "First aid"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Emergency signs"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Call 999 or go to A&E for an object stuck in the cut"
         }
       ]
     },
@@ -212,13 +291,17 @@
     },
     {
       "text": {
-        "en": "Stay with the person and keep them warm. Never lift them yourself. Call the emergency number now if they cannot get up.",
-        "ru": "Оставайтесь рядом и укройте человека. Не поднимайте его самостоятельно. Если он не может встать, вызывайте скорую."
+        "en": "Stay with the person and keep them warm. Never lift them yourself. Call the emergency number now if they cannot get up. Get urgent medical advice for any possible pain, injury or illness. In these cases, do not encourage or help the person to stand.",
+        "ru": "Оставайтесь рядом и укройте человека. Не поднимайте его самостоятельно. Если он не может встать, вызывайте скорую. При возможной боли, травме или недомогании срочно обратитесь за медицинской помощью. В этих случаях не предлагайте и не помогайте человеку вставать."
       },
       "support": [
         {
           "source": "falls",
           "passage": "Call 999 if: If someone else has fallen"
+        },
+        {
+          "source": "falls",
+          "passage": "Urgent advice after a fall"
         }
       ]
     },
@@ -248,8 +331,8 @@
     },
     {
       "text": {
-        "en": "While waiting for help on the floor: Keep the person still if the head, neck, back, hip or leg may be injured or a bone may be broken. Otherwise suggest gentle movement of uninjured limbs and changes of position about every {move} minutes. Do not move an injured part.",
-        "ru": "Пока человек лежит на полу и ждёт помощи, действуйте так. При возможной травме головы, шеи, спины, тазобедренного сустава, ноги или переломе попросите не двигаться. Иначе предложите слегка двигать неповреждёнными конечностями и менять положение примерно каждые {move} минут. Не двигайте травмированной частью тела."
+        "en": "If unable to get up, call now. Keep warm. Do not lift the person. While waiting for help on the floor: Keep the person still if the head, neck, back, hip or leg may be injured or a bone may be broken. Otherwise suggest gentle movement of uninjured limbs and changes of position about every {move} minutes. Do not move an injured part. Use the timer only if movement is safe. Watch the silent timer. When it ends, check again that movement is safe.",
+        "ru": "Если человек не может встать, сразу вызовите скорую. Укройте человека. Не поднимайте его. Пока человек лежит на полу и ждёт помощи, действуйте так. При возможной травме головы, шеи, спины, тазобедренного сустава, ноги или переломе попросите не двигаться. Иначе предложите слегка двигать неповреждёнными конечностями и менять положение примерно каждые {move} минут. Не двигайте травмированной частью тела. Включайте таймер, только если двигаться безопасно. Следите за таймером, он работает без звука. Когда время истечёт, снова оцените безопасность движения."
       },
       "support": [
         {
@@ -263,6 +346,10 @@
         {
           "source": "fracture",
           "passage": "What should I do while waiting for the ambulance?"
+        },
+        {
+          "source": "falls",
+          "passage": "Call 999 if"
         }
       ],
       "timer": "move"
