@@ -695,7 +695,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // A study can illustrate only part of a step. Keep the gallery order when two share a step.
+    // A study can illustrate only part of a step. Keep the gallery order when several studies share a step.
     private static let studiesByGuide: [String: [Int: [Self]]] = {
         var index: [String: [Int: [Self]]] = [:]
         for scene in allCases {
