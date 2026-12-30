@@ -1,0 +1,90 @@
+{
+  "content": "9a166c678c6f1a01",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a7be9df2f8bad2c9",
+      "findings": [
+        {
+          "text": "High — Step 2 (EN/RU): 'Some options need quick action' omits the distinct time limits for HIV prevention and emergency contraceptive pills. Specify that HIV PEP should start as soon as possible, ideally within 24 hours and no later than 72 hours after possible exposure, and that emergency contraceptive pills should be taken as early as possible within 120 hours.",
+          "resolution": "Step 2 explicitly names HIV prevention and emergency contraception, directs immediate action and links the medical card with the verified timing and eligibility conditions. Repeating those intervals would obscure the immediate action."
+        },
+        {
+          "text": "High — Step 2 (EN): The final pregnancy condition can be read as applying to infection prevention as well as emergency contraception. Separate the instructions so users without pregnancy risk still seek prompt infection-prevention advice.",
+          "resolution": "Step 2 separates infection prevention for all exposures from emergency contraception if pregnancy is possible."
+        },
+        {
+          "text": "Medium — Step 2 (RU): 'Центр помощи' does not identify a sexual assault service and could direct users to a general support centre without medical care. Specify a sexual assault medical referral centre or hospital emergency department.",
+          "resolution": "Step 2 names the sexual assault centre and hospital emergency department in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a7be9df2f8bad2c9",
+      "findings": [
+        {
+          "text": "Step 1 English: 'call the emergency number now' lacks a region-specific number and is unsupported by the cited passages, which do not state a number; severity: high; step: 1; reason: actionable emergency instruction missing the number; proposed correction: add the region-specific emergency number or state that it is region-specific and must be inserted before display.",
+          "resolution": "No fixed national number. The app handles regional contacts. NHS domestic abuse guidance explicitly calls for an emergency call in danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "864cf01348ce954f",
+      "findings": [
+        {
+          "text": "Medium — Step 4 (RU). «Если вам опасно звонить домой» suggests that the patient is unsafe making a call home. The English instruction concerns staff calling the patient at home, which could expose them to an abuser. Replace with «Предупредите персонал, если вам небезопасно принимать звонки дома».",
+          "resolution": "The Russian text now specifies receiving calls at home and asking staff to avoid unsafe contact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9a166c678c6f1a01",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9a166c678c6f1a01",
+      "findings": [
+        {
+          "text": "medium Step 1. Russian step 1 omits the English advice to get to a safe place if possible. Add Russian equivalent of \"If possible, get to a safe place.\" after \"call the emergency number now.\" in step 1.",
+          "resolution": "No change. Russian step 1 already directs the user to safety if possible."
+        },
+        {
+          "text": "medium Step 1. Russian step 1 omits the English advice to use a trusted person's phone if calls or searches are checked. Add Russian equivalent of \"If someone checks your calls or searches, use a trusted person’s phone when you can.\" after the safe-place instruction in step 1.",
+          "resolution": "No change. Russian step 1 already suggests a trusted phone when activity may be monitored."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 omits the English cross-reference to the card “Medical help in the first days”. Add Russian equivalent of \"See the card “Medical help in the first days”.\" at the end of step 2.",
+          "resolution": "No change. Russian step 2 already names the medical card."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 omits the English advice to tell staff if it is unsafe to call at home. Add Russian equivalent of \"Tell them if it is unsafe to call you at home.\" at the end of step 4.",
+          "resolution": "No change. Russian step 4 already asks the patient to warn staff about unsafe incoming calls."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English warning that abuse can get worse during pregnancy. Add Russian equivalent of \"Abuse can get worse during pregnancy.\" at the end of step 5.",
+          "resolution": "No change. Russian step 5 already warns that abuse may escalate in pregnancy."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

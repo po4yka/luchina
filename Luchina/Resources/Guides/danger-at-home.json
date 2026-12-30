@@ -1,21 +1,66 @@
 {
   "format": 1,
   "id": "danger-at-home",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "discreet": true,
   "symbol": "key.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "owh": {
+    "paovs": {
+      "title": "Safety Planning",
+      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
+      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "leaving": {
       "title": "Leaving an abusive relationship",
       "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
       "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
       "region": "US",
       "published": "2026-12-07",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kens": {
+      "title": "Domestic Abuse Safety Planning",
+      "publisher": "Royal Borough of Kensington and Chelsea",
+      "url": "https://www.rbkc.gov.uk/community-and-local-life/community-safety/domestic-abuse-housing-support/domestic-abuse-safety-planning",
+      "region": "GB",
+      "published": "2023-10-31",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ojd": {
+      "title": "Domestic Violence Safety Plan",
+      "publisher": "Oregon Judicial Department",
+      "url": "https://www.courts.oregon.gov/programs/family/domestic-violence/Documents/DVSafetyPlan.pdf",
+      "region": "US",
+      "published": "2020-04-17",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "wok": {
+      "title": "Thinking of leaving an abusive relationship",
+      "publisher": "Wokingham Borough Council",
+      "url": "https://www.wokingham.gov.uk/community/community-and-safety/domestic-abuse/how-get-help/tips-keeping-safe/thinking-leaving-abusive-relationship",
+      "region": "GB",
+      "published": "2025-07-25",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "govuk": {
@@ -24,8 +69,26 @@
       "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
       "region": "GB",
       "published": "2026-11-25",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "callback": {
+      "title": "The two-digit number everyone needs to know in an emergency",
+      "publisher": "Office of the Police and Crime Commissioner for Surrey",
+      "url": "https://www.surrey-pcc.gov.uk/two-digit-number-everyone-needs-to-know-in-an-emergency/",
+      "region": "GB",
+      "published": "2023-06-18",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsabuse": {
+      "title": "Getting help for domestic violence and abuse",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
+      "region": "GB",
+      "published": "2026-06-23",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -34,163 +97,211 @@
     "ru": "Безопасный уход из дома"
   },
   "scope": {
-    "en": "If a partner, a former partner, a family member or someone you live with hurts, threatens or controls you, for example your money, your contacts or your phone.",
-    "ru": "Если партнёр, бывший партнёр, родственник или тот, с кем вы живёте, причиняет вам вред, угрожает вам или контролирует вас, например ваши деньги, общение или телефон."
+    "en": "If you are thinking about leaving because of abuse. You can plan before you decide.",
+    "ru": "Если вы думаете об уходе из-за насилия. Составить план можно ещё до решения."
   },
   "terms": {
-    "en": "domestic violence abuse abusive partner husband wife safety plan",
-    "ru": "домашнее насилие бьёт муж жена партнёр угрожает уйти из дома абьюз"
+    "en": "escape domestic abuse leaving home partner children shelter refuge packing bag police safe exit",
+    "ru": "уйти от мужа жены партнёра побег с детьми домашнее насилие приют убежище документы сумка"
   },
   "steps": [
     {
       "text": {
-        "en": "If you or your children are in danger now, call the emergency number at once and ask for the police. If you cannot call safely but can get out safely, leave first, together with the children and without your things, and call from a safe place. Your life and the lives of your children are more important than your things. If you cannot speak in the United Kingdom, listen to the operator and answer with a cough or a tap on the handset. On a mobile phone there, also press five twice when you are told to. In other countries, the rules can be different.",
-        "ru": "Если вы или ваши дети в опасности прямо сейчас, сразу звоните в экстренную службу и просите прислать полицию. Если звонить опасно, но можно безопасно выйти, сначала уходите вместе с детьми и без вещей, а звоните из безопасного места. Ваша жизнь и жизнь детей важнее вещей. Если говорить нельзя, в Великобритании слушайте оператора и отвечайте кашлем или стуком по трубке. На мобильном там нужно ещё дважды нажать пять, когда об этом попросят. В других странах правила могут быть другими."
+        "en": "In immediate danger, leave with your children if safe, without your things. Call emergency services as soon as you safely can. If you cannot speak, listen and follow prompts if safe. Silence alone may not bring help.",
+        "ru": "При прямой угрозе уходите с детьми без вещей, если это безопасно. Как только сможете безопасно вызвать помощь, звоните в экстренную службу. Если говорить нельзя, слушайте и следуйте указаниям, если это безопасно. Молчания может не хватить."
       },
       "support": [
         {
-          "source": "govuk",
-          "passage": "Opening text: immediate danger"
+          "source": "paovs",
+          "passage": "What is a safety plan?"
         },
         {
-          "source": "owh",
+          "source": "leaving",
           "passage": "How can I plan to leave and keep myself safe?"
         },
         {
-          "source": "owh",
-          "passage": "What do I need to include in my safety packing list?"
+          "source": "kens",
+          "passage": "Separating and post separation"
         },
         {
           "source": "govuk",
           "passage": "How to call the police when you can’t speak"
+        },
+        {
+          "source": "callback",
+          "passage": "The two-digit number everyone needs to know in an emergency"
         }
       ]
     },
     {
       "text": {
-        "en": "A person who can use your phone or computer can see which sites you visit, and can possibly read your messages, learn about your plans and see that you read this card. You cannot clear the internet history completely. It can be safer to make your plan on a public computer, for example in a library, or on the phone of a person whom you trust.",
-        "ru": "Тот, у кого есть доступ к вашему телефону или компьютеру, может увидеть, какие сайты вы открывали, а возможно, и прочитать сообщения, узнать о ваших планах и увидеть, что вы читали эту карточку. Полностью очистить историю посещений в интернете нельзя. Возможно, безопаснее составлять план на общественном компьютере, например в библиотеке, или с телефона того, кому доверяете."
+        "en": "Searches and messages can be visible. You cannot reliably erase all traces. Try a friend’s phone or a library computer only if the person has no access to it and never has, in person or remotely.",
+        "ru": "Запросы и сообщения могут увидеть. Надёжно стереть все следы нельзя. Планируйте с телефона друга или библиотечного компьютера, только если у обидчика нет и никогда не было доступа к этому устройству, даже удалённого."
       },
       "support": [
         {
-          "source": "owh",
+          "source": "leaving",
           "passage": "Warning"
         },
         {
-          "source": "owh",
-          "passage": "How can I plan to leave and keep myself safe?"
-        },
-        {
-          "source": "govuk",
-          "passage": "Recognise domestic abuse"
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
         }
       ]
     },
     {
       "text": {
-        "en": "The violence is not your fault. If you are not in danger now, you do not have to leave today or do everything at once. A plan helps even before you decide. But violence usually becomes worse over time, so ask for help as soon as you can. It can be dangerous if the person who hurts you learns that you think about leaving. Try to tell only people who will not tell that person, for example a friend, a doctor or someone at your child’s school, and speak with them alone. Violence often becomes even worse after you leave, so agree with people whom you trust on a plan that helps to keep you and your children safe after you leave.",
-        "ru": "В насилии нет вашей вины. Если прямо сейчас опасности нет, не обязательно уходить сегодня или делать всё сразу. План полезен ещё до того, как вы решите. Но со временем насилие обычно усиливается, поэтому просите о помощи как можно скорее. Если обидчик узнает, что вы думаете об уходе, это может быть опасно. Старайтесь говорить об этом только с теми, кто не расскажет обидчику, например с другом, врачом или сотрудником школы вашего ребёнка, и говорите с ними наедине. После ухода насилие часто становится ещё сильнее, поэтому договоритесь с теми, кому доверяете, о плане, который поможет вам и детям быть в безопасности после ухода."
+        "en": "The abuse is not your fault. You do not have to leave today. Danger can increase if the person suspects your plan or after you leave. Speak privately to a domestic abuse service about safety before and after leaving.",
+        "ru": "Вы не виноваты в насилии. Необязательно уходить сегодня. Опасность может возрасти, если человек догадается о ваших планах, а также после ухода. Наедине обсудите со службой помощи при домашнем насилии, как защититься до и после ухода."
       },
       "support": [
         {
-          "source": "owh",
-          "passage": "Leaving an abusive relationship: opening text"
-        },
-        {
-          "source": "owh",
+          "source": "leaving",
           "passage": "What are some things to consider as I decide whether to leave?"
         },
         {
-          "source": "owh",
-          "passage": "Who can I talk to about leaving an abusive relationship?"
+          "source": "kens",
+          "passage": "Separating and post separation"
         },
         {
-          "source": "owh",
-          "passage": "How can I plan to leave and keep myself safe?"
+          "source": "leaving",
+          "passage": "Who can I talk to about leaving an abusive relationship?"
         }
       ]
     },
     {
       "text": {
-        "en": "Choose a safe place to go, for example with friends or in a shelter for victims of violence, if there is one that can take you. Choose friends, family or neighbours who will not tell the person who hurts you, and agree with them on a secret code word. It tells them that you are in danger. Agree also on what they do then. If possible, agree on a secret place where they can pick you up.",
-        "ru": "Выберите безопасное место, например у друзей или в убежище для пострадавших от насилия, если есть такое, где вас могут принять. Выберите друзей, родных или соседей, которые ничего не расскажут обидчику, и договоритесь с ними о тайном слове. Оно сообщит им, что вы в опасности. Договоритесь и о том, что они тогда сделают. Если можно, договоритесь и о тайном месте, где вас смогут забрать."
+        "en": "Choose a safe place and route, for example to a trusted friend or a shelter. Agree on a private pickup point and a code word. Decide who will call for help when they hear it.",
+        "ru": "Выберите безопасное место и маршрут, например к другу или в приют. Договоритесь, где вас смогут тайно забрать. Выберите кодовое слово и решите, кто вызовет помощь, услышав его."
       },
       "support": [
         {
-          "source": "owh",
+          "source": "leaving",
           "passage": "How can I plan to leave and keep myself safe?"
         },
         {
-          "source": "owh",
+          "source": "ojd",
+          "passage": "Safety During an Incident"
+        },
+        {
+          "source": "ojd",
+          "passage": "Safety When Preparing to Leave"
+        },
+        {
+          "source": "leaving",
           "passage": "Where can I go if I decide to leave?"
         }
       ]
     },
     {
       "text": {
-        "en": "Learn the phone numbers of friends, family or a shelter for victims of violence by heart, because your phone can be taken from you. If it is safe, keep near you a second mobile phone that the person who hurts you does not know about. When you call for help, try not to use a home phone or a shared phone: that person can possibly find out whom you called. But if you are in danger now, call the emergency number from any phone that you can reach safely.",
-        "ru": "Выучите наизусть номера друзей, родных или убежища для пострадавших от насилия: телефон у вас могут отобрать. Если это безопасно, держите рядом второй мобильный телефон, о котором обидчик не знает. Когда звоните за помощью, старайтесь не пользоваться домашним или общим телефоном: обидчик, возможно, узнает, кому вы звонили. Но если вы в опасности прямо сейчас, звоните в экстренную службу с любого телефона, до которого можете безопасно добраться."
+        "en": "Memorise the number of a trusted person or shelter. If safe, keep a spare private phone nearby. Calls from home or shared phones can be traced. In an emergency, do not delay a call to find another phone.",
+        "ru": "Запомните номер близкого человека или приюта. Если безопасно, держите рядом запасной телефон, о котором обидчик не знает. Вызовы с домашнего или общего телефона могут отследить. В экстренной ситуации не откладывайте звонок ради поиска другого телефона."
       },
       "support": [
         {
-          "source": "owh",
+          "source": "leaving",
           "passage": "How can I plan to leave and keep myself safe?"
         },
         {
-          "source": "govuk",
-          "passage": "Opening text: immediate danger"
+          "source": "ojd",
+          "passage": "Safety When Preparing to Leave"
+        },
+        {
+          "source": "paovs",
+          "passage": "What is a safety plan?"
         }
       ]
     },
     {
       "text": {
-        "en": "If you can prepare safely, put documents or their copies, money, medicines and clothes for you and your children where the person who hurts you will not find them, for example outside your home. The most important are money and identity documents, birth certificates and immigration papers. Write down important phone numbers and addresses on paper, and hide it too. If you can, hide spare car keys in case your usual keys are taken. If it is safe, take evidence of the violence with you, for example photos of injuries or damage, or threatening notes. Ask a doctor in private how to get extra medicines and spare glasses or hearing aids for you and your children.",
-        "ru": "Если можно подготовиться безопасно, соберите для себя и детей документы или их копии, деньги, лекарства и одежду там, где обидчик их не найдёт, например вне дома. Важнее всего деньги и удостоверения личности, свидетельства о рождении и миграционные документы. Запишите на бумаге важные телефоны и адреса и тоже спрячьте её. Если можете, спрячьте запасные ключи от машины на случай, если обычные отберут. Если это безопасно, возьмите с собой доказательства насилия, например фотографии травм и повреждений или записки с угрозами. Спросите врача наедине, как получить запас лекарств и запасные очки или слуховые аппараты для вас и детей."
+        "en": "Only if safe, leave a bag with someone you trust. Include money, identity and immigration papers, birth certificates or copies, spare keys, clothes and medicines for you and the children. Hide a paper list of important contacts.",
+        "ru": "Только если безопасно, оставьте сумку у того, кому доверяете. Положите деньги, паспорта, миграционные документы, свидетельства о рождении или их копии, запасные ключи, одежду и лекарства для себя и детей. Спрячьте бумажный список важных контактов."
       },
       "support": [
         {
-          "source": "owh",
-          "passage": "How can I plan to leave and keep myself safe?"
-        },
-        {
-          "source": "owh",
+          "source": "leaving",
           "passage": "What do I need to include in my safety packing list?"
         },
         {
-          "source": "owh",
-          "passage": "Who can I talk to about leaving an abusive relationship?"
+          "source": "kens",
+          "passage": "What to pack if you are planning to leave"
+        },
+        {
+          "source": "leaving",
+          "passage": "How can I plan to leave and keep myself safe?"
         }
       ]
     },
     {
       "text": {
-        "en": "On a safe phone or computer, look for a domestic violence helpline for the country where you are now. It can possibly help you to make a plan and find a shelter for victims of violence. Also find out how to contact the police in this country from a mobile phone and from a landline if you cannot speak, and how to do it if you cannot make calls. If one of these ways needs registration, register in advance when it is safe.",
-        "ru": "С безопасного телефона или компьютера поищите линию помощи при домашнем насилии в стране, где вы сейчас находитесь. Там, возможно, помогут составить план и найти убежище для пострадавших от насилия. Узнайте также, как в этой стране вызвать полицию с мобильного и со стационарного телефона, если вы не можете говорить, и как это сделать, если вы не можете звонить. Если для какого-то из этих способов нужна регистрация, пройдите её заранее, когда это безопасно."
+        "en": "Ask a doctor privately about spare medicines, glasses or hearing aids. Plan for anyone who depends on your care. Ask a shelter about transport if you have no money.",
+        "ru": "Наедине спросите врача о запасе лекарств, запасных очках или слуховых аппаратах. Продумайте уход за теми, кто от вас зависит. Если денег нет, спросите в приюте, могут ли вам помочь с дорогой."
+      },
+      "support": [
+        {
+          "source": "leaving",
+          "passage": "How can I plan to leave and keep myself safe?"
+        },
+        {
+          "source": "leaving",
+          "passage": "Who can I talk to about leaving an abusive relationship?"
+        },
+        {
+          "source": "leaving",
+          "passage": "What if I’m too scared to leave?"
+        },
+        {
+          "source": "leaving",
+          "passage": "How can I leave if I don’t have any money?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Your phone, shared accounts or car may reveal where you go. Losing access can trigger more abuse. Before changing access or removing a tracker, make a safety plan with a support service and document evidence if safe.",
+        "ru": "Телефон, общие аккаунты или машина могут выдать, куда вы едете. Потеря доступа может спровоцировать новое насилие. Прежде чем закрыть доступ или убрать трекер, составьте план со службой помощи и, если безопасно, зафиксируйте доказательства."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Steps to Increase Security"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you can plan ahead, choose a time when the person will be away. Take the children and, if safe, pets. Tell only people you trust to keep your destination private. Tell the school who can collect the children.",
+        "ru": "Если есть время на подготовку, выберите момент, когда обидчика не будет дома. Возьмите детей и, если безопасно, питомцев. Говорите, куда направляетесь, только тем, кто сохранит это в тайне. Сообщите школе, кто может забрать детей."
+      },
+      "support": [
+        {
+          "source": "wok",
+          "passage": "Thinking of leaving an abusive relationship"
+        },
+        {
+          "source": "kens",
+          "passage": "Separating and post separation"
+        },
+        {
+          "source": "nhsabuse",
+          "passage": "If you’re considering leaving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, check local options for calling for help without speaking, including any text service. Rules can differ by phone type. Some services require advance registration.",
+        "ru": "Когда безопасно, узнайте, как в вашем регионе вызвать помощь без разговора и можно ли сделать это сообщением. Правила могут зависеть от типа телефона. Иногда нужна предварительная регистрация."
       },
       "support": [
         {
           "source": "govuk",
           "passage": "How to call the police when you can’t speak"
-        },
-        {
-          "source": "owh",
-          "passage": "Who can I talk to about leaving an abusive relationship?"
-        },
-        {
-          "source": "owh",
-          "passage": "How can I plan to leave and keep myself safe?"
-        },
-        {
-          "source": "govuk",
-          "passage": "Get help and support"
-        },
-        {
-          "source": "govuk",
-          "passage": "If you are deaf or can’t use a phone"
-        },
-        {
-          "source": "owh",
-          "passage": "Where can I go if I decide to leave?"
         }
       ]
     }
