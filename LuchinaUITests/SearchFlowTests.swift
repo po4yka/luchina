@@ -312,8 +312,12 @@ final class SearchFlowTests: XCTestCase {
         tap(field)
         field.typeText("fire")
         XCTAssertTrue(best.appears())
+        // On a small screen, the button above the keyboard is in the middle of the screen, and a drag from it does not move the list.
+        let close = any("search.quickClose"), top = app.coordinate(withNormalizedOffset: .zero)
+        XCTAssertTrue(close.appears() && app.keyboards.firstMatch.appears())
         for _ in 0 ..< 4 {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)))
+            let start = min(app.frame.height * 0.55, close.frame.minY - 24)
+            top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: app.frame.height * 0.15)))
         }
         XCTAssertFalse(best.exists && best.isHittable)
         // The field keeps the cursor, and the query is never empty.
