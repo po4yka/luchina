@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bolt.trianglebadge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "line": {
       "title": "Motor vehicle accidents involving power lines",
@@ -65,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay at least {line} metres ({line-feet} feet) from wires, vehicles and anything touching them. Already close? Shuffle away, feet together. Inside a vehicle, stay in unless in immediate danger. Fire forces you out? Jump clear, land feet together and shuffle away. Never touch the vehicle and ground together.",
-        "ru": "Не приближайтесь к проводам, машинам и предметам в контакте с ними ближе чем на {line} метров ({line-feet} фута). Уже рядом? Удаляйтесь скользящими шажками, не размыкая стоп. В машине оставайтесь внутри, кроме прямой угрозы. Пожар вынуждает выйти? Выпрыгните, приземлитесь на сомкнутые стопы и удаляйтесь скользящими шажками. Не касайтесь одновременно машины и земли."
+        "en": "Stay at least {line} metres ({line-feet} feet) from wires, vehicles and anything touching them. Already close on foot? Shuffle away, feet together. Inside a vehicle, stay in unless in immediate danger. Forced out by immediate danger? Jump clear, land feet together and shuffle away. Never touch the vehicle and ground together.",
+        "ru": "Не приближайтесь к проводам, машинам и предметам в контакте с ними ближе чем на {line} метров ({line-feet} фута). Уже рядом и идёте пешком? Удаляйтесь скользящими шажками, не размыкая стоп. В машине оставайтесь внутри, кроме прямой угрозы. Прямая угроза вынуждает выйти? Выпрыгните, приземлитесь на сомкнутые стопы и удаляйтесь скользящими шажками. Не касайтесь одновременно машины и земли."
       },
       "support": [
         {
@@ -85,8 +85,8 @@
       "choices": [
         {
           "label": {
-            "en": "Fire forces me out",
-            "ru": "Вынужден выйти из-за пожара"
+            "en": "I must get out now",
+            "ru": "Нужно срочно выйти"
           },
           "step": 8
         },
@@ -115,21 +115,17 @@
     },
     {
       "text": {
-        "en": "If you are on foot and already nearer, do not walk or run. Shuffle away with tiny steps: keep your feet on the ground, with the heel of one foot against the toe of the other. Go on until you are at least {line} metres away.",
-        "ru": "Если вы идёте пешком и уже оказались ближе, не шагайте и не бегите. Уходите мелкими скользящими шагами: не отрывайте ступни от земли, пятка одной касается носка другой. Так отойдите не меньше чем на {line} метров."
+        "en": "If already close on foot, do not walk or run. Shuffle away with both soles on the ground and feet touching throughout. Slide one foot until its heel is level with the other foot’s toes, then slide the other foot. Move at least {line} metres away. Call emergency services and the utility from safety.",
+        "ru": "Если вы пешком и уже близко, не шагайте и не бегите. Уходите скользящими шажками, не размыкая стоп и не отрывая подошвы от земли. Скользите одной стопой, пока пятка не окажется у носка другой. Затем сдвиньте вторую стопу. Отойдите минимум на {line} м. Из безопасного места вызовите экстренную службу и сетевую компанию."
       },
       "support": [
-        {
-          "source": "shuffle",
-          "passage": "National Electrical Safety Month: Downed Power Lines"
-        },
         {
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
         },
         {
-          "source": "line",
-          "passage": "Electricity can energize vehicles and objects in car accidents"
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     },
@@ -160,8 +156,8 @@
     },
     {
       "text": {
-        "en": "From safety, call emergency services and the electricity company. Keep others away. Tell occupants to stay in unless in immediate danger. If fire forces them out, tell them to jump clear, land feet together and shuffle away. Do not try to extinguish the vehicle.",
-        "ru": "Из безопасного места вызовите экстренные службы и электросетевую компанию. Никого не подпускайте. Скажите людям оставаться в машине, если нет прямой угрозы. При вынужденном выходе из-за огня велите выпрыгнуть, приземлиться на сомкнутые стопы и удаляться скользящими шажками. Не тушите машину."
+        "en": "From safety, call emergency services and the utility. Keep others away. Never fight a vehicle fire. Tell occupants to stay inside unless forced out by danger. If forced out, tell them to remove loose clothing, jump clear without touching vehicle and ground together, land feet together and shuffle at least {line} metres with feet touching each other and the ground.",
+        "ru": "Из безопасного места вызовите экстренную службу и сетевую компанию. Никого не подпускайте. Не тушите машину. Велите людям оставаться внутри, если нет прямой угрозы. При вынужденном выходе скажите им снять свободную одежду, отпрыгнуть, не касаясь машины и земли одновременно, приземлиться на сомкнутые стопы и отойти минимум на {line} метров скользящими шажками, не размыкая стоп и не отрывая их от земли."
       },
       "support": [
         {
@@ -189,12 +185,15 @@
           "passage": "Protect yourself from electrical hazards"
         }
       ],
-      "end": true
+      "end": true,
+      "links": [
+        "electric-shock"
+      ]
     },
     {
       "text": {
-        "en": "If already moving as a line falls on the vehicle, continue only if uninjured and the vehicle and route are safe. Stop at least {line} metres clear and call. If stopped, injured or blocked, stay inside and call immediately. If the engine stalls, do not turn the ignition off.",
-        "ru": "Если провод упал на ходу, продолжайте движение только без травм, на исправной машине и при свободном пути. Остановитесь не ближе {line} метров от провода и вызовите помощь. Если уже остановились, травмированы или путь перекрыт, оставайтесь внутри и сразу звоните. Если двигатель заглох, не выключайте зажигание."
+        "en": "If fire or another immediate danger forces you out, select the emergency exit below. Otherwise stay inside. If uninjured and you can safely drive clear, do so. Never drive through water with fallen wires. Stop at least {line} metres away. If a wire fell across your moving car and it stalled, leave the ignition on. Call emergency services and the utility.",
+        "ru": "Если пожар или другая прямая угроза вынуждает выйти, выберите аварийный выход ниже. Иначе оставайтесь внутри. Если нет травм и можно безопасно отъехать, сделайте это. Не въезжайте в воду с проводами. Остановитесь минимум в {line} м от опасности. Если провод упал на движущуюся машину и мотор заглох, не выключайте зажигание. Вызовите экстренную службу и сетевую компанию."
       },
       "support": [
         {
@@ -209,12 +208,28 @@
           "source": "shuffle",
           "passage": "If you are near a downed power line"
         }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I must get out now",
+            "ru": "Нужно срочно выйти"
+          },
+          "step": 8
+        },
+        {
+          "label": {
+            "en": "I can wait inside",
+            "ru": "Я могу ждать в машине"
+          },
+          "step": 7
+        }
       ]
     },
     {
       "text": {
-        "en": "While stranded, warn people not to approach. Wait for the electricity company to confirm safety. If fire forces you out, jump clear without touching car and ground together. Land with feet together and shuffle away.",
-        "ru": "Пока ждёте, не подпускайте людей. Не выходите до подтверждения безопасности электросетевой компанией. Если из-за пожара надо выйти, выпрыгните, не касаясь одновременно машины и земли. Приземлитесь на сомкнутые стопы и удаляйтесь скользящими шажками."
+        "en": "If safe inside, keep others away and wait for the utility to confirm safety. If danger forces you out, remove loose clothing, jump clear without touching car and ground at once, land feet together and shuffle with feet touching each other and the ground at least {line} metres away. Go back for the emergency exit steps.",
+        "ru": "Если внутри безопасно, никого не подпускайте и ждите разрешения сетевой компании. Если опасность вынуждает выйти, снимите свободную одежду, отпрыгните, не касаясь машины и земли одновременно. Приземлитесь на сомкнутые стопы и, не размыкая стоп и не отрывая их от земли, скользящими шажками отойдите минимум на {line} метров. Для подробных указаний вернитесь к выбору выхода."
       },
       "support": [
         {
@@ -242,8 +257,8 @@
     },
     {
       "text": {
-        "en": "Open the door by the handle. Keep your elbows against your stomach and your hands close to your chest, and jump clear. Land with your feet together and do not stumble.",
-        "ru": "Откройте дверь за ручку. Прижмите локти к животу, кисти держите у груди и выпрыгните, не касаясь машины. Приземлитесь, держа ступни вместе, и постарайтесь не споткнуться."
+        "en": "Open the door by the handle. Stand in the doorway. Keep your elbows against your stomach and your hands close to your chest, and jump clear. Land with your feet together and do not stumble.",
+        "ru": "Откройте дверь за ручку. Встаньте в проёме. Прижмите локти к животу, кисти держите у груди и отпрыгните от машины. Не касайтесь машины и земли одновременно. Приземлитесь, держа ступни вместе, и постарайтесь не споткнуться."
       },
       "support": [
         {
@@ -254,13 +269,17 @@
     },
     {
       "text": {
-        "en": "Then shuffle away with tiny steps: keep your feet on the ground, with the heel of one foot against the toe of the other. Get at least {line} metres from the car and line. Then call the emergency number.",
-        "ru": "Затем уходите мелкими скользящими шагами: не отрывайте ступни от земли, пятка одной касается носка другой. Отойдите не меньше чем на {line} метров от машины и провода и позвоните в экстренную службу."
+        "en": "After jumping clear, keep your feet together. Shuffle away with both soles on the ground and feet touching throughout. Slide one foot until its heel is level with the other foot’s toes, then slide the other foot. Move at least {line} metres away. Call emergency services and the utility from safety.",
+        "ru": "После вынужденного прыжка сомкните стопы. Уходите скользящими шажками, не размыкая стоп и не отрывая подошвы от земли. Скользите одной стопой, пока пятка не окажется у носка другой. Затем сдвиньте вторую стопу. Отойдите минимум на {line} м. Из безопасного места вызовите экстренную службу и сетевую компанию."
       },
       "support": [
         {
           "source": "line",
           "passage": "If your vehicle contacts a power pole"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     }

@@ -166,6 +166,54 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(any("settings.tour").appears())
     }
 
+    func testOutageLinksAndVehicleChoice() {
+        launch("en-GE")
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+        tap(app.buttons["now.mode"])
+        tap(app.buttons["Power outage"])
+        tap(any("now.guide.power-line-down"))
+        tap(any("guide.choice.6"))
+        XCTAssertTrue(any("guide.instruction").label.contains("safely drive clear"))
+        capture("Inside the vehicle")
+        tap(any("guide.choice.8"))
+        XCTAssertTrue(any("guide.instruction").label.contains("Get out only if"))
+        back()
+        tap(any("now.guide.power-cut"))
+        tap(any("guide.link.medical-devices-without-power"))
+        XCTAssertTrue(any("guide.instruction").label.contains("life depends"))
+        back()
+        XCTAssertTrue(any("guide.link.medical-devices-without-power").appears())
+    }
+
+    func testLockedOutagePlanner() {
+        let languages = [
+            ("en-GE", "Power outage"), ("ru-GE", "Нет электричества"), ("ru-KZ", "Нет электричества"),
+            ("de-DE", "Stromausfall"), ("fr-FR", "Coupure de courant"), ("es-ES", "Apagón"),
+            ("it-IT", "Blackout"), ("pl-PL", "Brak prądu"), ("uk-UA", "Без світла"), ("ka-GE", "უშუქობა"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, large: locale != "en-GE")
+            XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+            tap(app.buttons["now.mode"])
+            tap(app.buttons[title])
+            tap(any("outage.planner"))
+            XCTAssertTrue(app.reach(any("outage.temporary")), locale)
+            XCTAssertTrue(app.reach(any("outage.unknown")), locale)
+            XCTAssertFalse(any("outage.save").exists)
+            capture("Outage-" + locale)
+            // A full swipe can move the field from below the tab bar to behind the navigation bar.
+            let reserve = app.textFields["outage.reserve"]
+            for _ in 0 ..< 12 {
+                if reserve.exists, reserve.isHittable, reserve.frame.midY < app.frame.height * 0.8 { break }
+                app.dragUp()
+            }
+            XCTAssertTrue(reserve.exists && reserve.isHittable, locale)
+            XCTAssertFalse(reserve.label.isEmpty, locale)
+            capture("Reserve-" + locale)
+            app.terminate()
+        }
+    }
+
     /// A locked plan shows only public lines in the mode that the user selected. The simple view keeps Urgent and asks to unlock for the plan.
     func testLockedModeAndSimpleView() {
         launch("en-GE")

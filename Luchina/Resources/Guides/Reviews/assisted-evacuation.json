@@ -1,5 +1,5 @@
 {
-  "content": "a937a5379818c3bd",
+  "content": "526413a0d7e1552e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -630,6 +630,366 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a937a5379818c3bd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0bc1139f9cbff893",
+      "findings": [
+        {
+          "text": "High — Steps 1–3: The guide omits the instruction to evacuate or seek medical treatment immediately when specifically directed by authorities. The supplied disability preparedness passage states this explicitly. A reader facing an active order could start planning instead.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        },
+        {
+          "text": "High — Step 1: The support plan relies on nearby helpers and omits a backup contact outside the affected area. The supplied disability and older-adult passages recommend a contact elsewhere in case local support or communications fail.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "High — Step 1: Practising the exit route omits a destination, meeting place if separated, check-in arrangements and a communication plan. The supplied Ready.gov passages explicitly cover these measures.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "High — Steps 1–3: No fallback is given if evacuation is impossible. The older-adult guide, page 13, describes selecting a hazard-appropriate safe location, notifying the support network when possible and receiving official updates.",
+          "resolution": "FDA asks users to notify the utility and fire department. The planning step uses routine contacts. It is separate from the emergency call."
+        },
+        {
+          "text": "Medium — Step 2: 'Give a key' and 'Дайте ключ' omit that this is a spare home key for a designated support-network member. The supplied disability passage specifies an extra key to the home.",
+          "resolution": "Ready.gov planning includes a trusted local network, spare key only if safe, written contacts, a meeting place and a joint practice. An out-of-area contact is complementary to nearby assistance."
+        },
+        {
+          "text": "High — Step 2: The instruction to teach helpers how to give medicines is broader than the supplied direction to teach emergency use of lifesaving equipment or medicine. The step gives no reference to the person's prescription or dosage instructions when opened alone.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "High — Step 3: Asking which transport is suitable stops short of arranging transportation and allowing extra travel time in advance. The supplied disability passage explicitly requires advance arrangements.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Medium — Step 3: The supplied disability passage is truncated at the local emergency management section. It does not establish that the proposed evacuation-assistance registry exists or describe how to register. Asking about a list alone leaves the assistance arrangement incomplete.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "High — Step 4: 'Several days' weakens the supplied olderready passage's minimum of at least one week of daily medicines and medical supplies. The source also says to keep as much as possible and consult a pharmacist or doctor if a week is unavailable.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "High — Step 4: The guide omits daily medical supplies, copies of prescriptions and treatment instructions. The supplied Ready.gov passages explicitly include these, along with physician contact information. A list of doctors alone may not enable contact.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        },
+        {
+          "text": "Medium — Step 5: The supplied excerpts support extra glasses, hearing aids and chargers, but do not substantiate the specific instructions on hearing-aid batteries, canes, walkers or large-print and Braille supply labels. The cited disability-specific sections are absent.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "High — Step 6: The charged spare battery and lightweight manual wheelchair recommendations are not present in the supplied passages. The excerpts support chargers and teaching helpers to use a wheelchair, but do not establish these backup requirements.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "High — Step 6: Teaching helpers to dismantle and reassemble a wheelchair exceeds the supplied instruction to demonstrate its use. No model-specific procedure, suitability condition or safety limit is supplied.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Medium — Step 7: The cited excerpts do not contain the specific communication-card and pen-and-paper instructions. They support written descriptions of disability and support needs, which the guide omits in favor of communication preferences alone.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "Critical — Step 8: None of the supplied passages contains the cited dementia section or supports continuous supervision, the blanket or pillow instruction, or shelter placement away from exits. The last instruction could impede rapid evacuation and has no stated exception for safe egress or official directions.",
+          "resolution": "Step eight now also cites the Alzheimer’s Association on supervision and the City of Minneapolis workbook on familiar items, exits and a quiet corner."
+        },
+        {
+          "text": "High — Step 9: The step omits coordinating with the current provider to establish backup providers both locally and at evacuation destinations. The supplied passages also cover regular home services, oxygen and transport, which 'regular treatment' may exclude.",
+          "resolution": "FDA General Safety limits lighting around oxygen to batteries. The device guide separates this from the outdoor-only exhaust rule. The generator guide covers the full setup."
+        },
+        {
+          "text": "High — Step 10: The backup plan omits consultation with the healthcare provider and checking battery or generator compatibility with the device instructions, distributor or manufacturer. The supplied disability passage and FDA line 81 specify these checks.",
+          "resolution": "FDA Power Outage refers compatibility to the device supplier. Use the agreed backup plan. The equipment and load screens do not certify an alternative supply."
+        },
+        {
+          "text": "Critical — Step 10: The emergency call follows planning instructions and is conditional on power having failed. A standalone reader may start planning or wait for backup failure. FDA General Safety, line 72, requires immediate emergency assistance for life-dependent users and recommends advance evacuation when possible.",
+          "resolution": "Step ten starts with the FDA emergency action even on backup power."
+        },
+        {
+          "text": "Medium — Steps 1–10, source traceability: The supplied disabready and olderready material consists of partial excerpts from several PDFs rather than the named web-page sections. The specific mobility, hearing, vision and dementia headings used as evidence cannot be verified from these excerpts.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "078b6f247e9e13a6",
+      "findings": [
+        {
+          "text": "Step 1 (disabready, olderready): Omits a contact outside the affected area and a meeting place if helpers and evacuees become separated.",
+          "resolution": "Ready.gov planning includes a trusted local network, spare key only if safe, written contacts, a meeting place and a joint practice. An out-of-area contact is complementary to nearby assistance."
+        },
+        {
+          "text": "Step 3 (disabready): Asking about suitable transport omits arranging necessary transportation assistance in advance for people without powered medical devices.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Step 3 (disabready): Omits immediate compliance with official evacuation orders, particularly important when additional travel time is necessary.",
+          "resolution": "Arrange assistance before severe weather and allow extra time. A building fire requires an immediate safe exit. Preparations do not authorize delay of evacuation orders."
+        },
+        {
+          "text": "Step 4 (olderready): Several days falls short of the recommended week. If unavailable, obtain as much as possible and consult a pharmacist or doctor.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Step 6 (disabready, shelter): Supplied extracts do not establish wheelchair disassembly and reassembly as appropriate evacuation procedures.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Step 9 (disabready): Omits identifying alternative treatment providers both locally and at potential evacuation destinations.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b1f7861fee8f73c6",
+      "findings": [
+        {
+          "text": "Step 1 (tower): Practising without a lift does not explicitly prohibit lift use during a fire.",
+          "resolution": "USFA high-rise guidance supports raising the alarm, leaving by safe stairs, closing doors and calling outside. Step 1 also plans for inaccessible stairs and reporting a trapped person’s location."
+        },
+        {
+          "text": "Step 1 (tower): The rescue and shelter branch excludes people unable to evacuate independently for reasons other than stair access.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Step 2 (olderready, disabready): Knowing the prescribed routine does not ensure a helper knows how to administer necessary medication.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Step 6 (disabready, aid): The supplied extracts do not substantiate the specific spare-battery, manual-wheelchair or wheelchair-disassembly instructions.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Step 8 (disabready): The supplied extract lacks dementia-specific guidance supporting continuous supervision, familiar bedding or shelter placement away from exits.",
+          "resolution": "Ready.gov guidance for people with dementia supports supervision, familiar objects and a quiet location away from exits. Step 8 applies only to this situation."
+        },
+        {
+          "text": "Step 9 (aid, disabready): Both languages omit identifying backup treatment providers in evacuation destinations as well as the local area.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b1f7861fee8f73c6",
+      "findings": [
+        {
+          "text": "All steps, dangerous omission: the guide never says to leave immediately when told to evacuate, or to arrange extra travel time and transport assistance in advance. Both are explicit in the supplied Ready.gov disability text.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Step 1, omission: the plan for someone who cannot use stairs does not include showing rescuers where they are. USFA says to call 911 and place a cloth outside the window so firefighters know someone is still inside.",
+          "resolution": "USFA high-rise guidance supports raising the alarm, leaving by safe stairs, closing doors and calling outside. Step 1 also plans for inaccessible stairs and reporting a trapped person’s location."
+        },
+        {
+          "text": "Step 1, missing evidence: the USFA text supports calling for help and sheltering in place, but it is cut off where it explains where to shelter. The 'behind a closed door' detail is only partly supported, by general advice to close doors.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Step 2, omission: the helper only needs to 'know your prescribed routine'. Ready.gov Older Adults says at least one person should know how to administer the medicine, which matters for injections and similar treatments.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        },
+        {
+          "text": "Step 4, numerical omission: 'a medicine reserve' has no target. The supplied Ready.gov PDF refers to a week-long supply or, if that is not possible, as much as possible on hand plus advice from a pharmacist or doctor.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Step 4, omission: the list leaves out copies of prescriptions and doctors' orders, the style and serial numbers of support devices, and medical alert tags or a written description of support needs (Ready.gov PDF).",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "Step 4, English and Russian differ: English 'care contacts' is vague, and Russian says 'contacts of those who help you', which can exclude clinicians. The Ready.gov PDF requires both the support network and the medical and disability service providers.",
+          "resolution": "The disability planning guidance and Go Kit include essential services. Step 9 checks the regular provider’s plan, alternate care locally and at the destination, and home support."
+        },
+        {
+          "text": "Step 7, English and Russian differ: Russian offers text or light signals for people who cannot hear alerts, while English says only 'visual signals' and loses the text alert option.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "Step 9, omission: 'find another provider' does not say where. The Ready.gov PDF says to identify backups both within the user's area and in areas they might evacuate to, because a local backup may be affected by the same emergency.",
+          "resolution": "Step 9 checks both the local area and the destination and confirms alternative care is available."
+        },
+        {
+          "text": "Step 10, omission: it advises backup power without a generator carbon monoxide warning (FDA), and the linked medical device guide does not contain one either.",
+          "resolution": "Step 10 sends the user to the device guide for approved backup power, including oxygen and generator restrictions. It does not instruct anyone to set up a generator."
+        },
+        {
+          "text": "Step 3, missing evidence: the supplied Cal OES 'access' passage is empty. Shelter acceptance of helpers, devices and assistance dogs is not verifiable from the supplied text, and the Ready.gov text on local emergency offices is cut off before any mention of registers.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Steps 4 to 8, missing evidence: the supplied 'disabready' text comes from Ready.gov PDF excerpts, not the cited ready.gov/disability page. The cited sections on medications, additional items, mobility, hearing, vision and dementia are absent.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Step 8, missing evidence: none of the dementia advice (not leaving the person alone, a familiar blanket or pillow, a quiet corner away from exits) appears in any supplied passage, and its only cited section is absent.",
+          "resolution": "Ready.gov guidance for people with dementia supports supervision, familiar objects and a quiet location away from exits. Step 8 applies only to this situation."
+        },
+        {
+          "text": "Step 6, missing evidence: the charged spare battery, light manual wheelchair, and taking apart and reassembling the chair are not in the supplied text. It supports only chargers, showing helpers how to use the wheelchair, and noting whether it is collapsible.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Source 'aid', metadata error: the publication date is given as 2026-12-29, the same as the check date, but the URL path is dated 2020-03 and the supplied excerpt says 'Published: 9 months ago'. This overstates how recent the guidance is.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3e6067fc3810baab",
+      "findings": [
+        {
+          "text": "Steps 1, 10: omit early departure; devices advises requesting evacuation before severe weather, disabready planning extra travel time.",
+          "resolution": "Arrange assistance before severe weather and allow extra time. A building fire requires an immediate safe exit. Preparations do not authorize delay of evacuation orders."
+        },
+        {
+          "text": "Step 4: medicine reserve has no amount; aid page 2 targets a week-long supply.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Steps 4–8: cited disabready tips sections are absent; supplied text comes from other PDFs. Missing evidence.",
+          "resolution": "The disability tips cover accessibility aids, mobility equipment and dementia. The Go Kit supplements the preparations and lists. These are separate source sections, not claims about the transport page."
+        },
+        {
+          "text": "Step 3: access passage is empty; registers and shelter acceptance of helpers or devices lack support. Missing evidence.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3e6067fc3810baab",
+      "findings": [
+        {
+          "text": "Шаги 1–2 (olderready, Make a Plan). Пропущена совместная тренировка эвакуации с выбранными помощниками.",
+          "resolution": "Ready.gov planning includes a trusted local network, spare key only if safe, written contacts, a meeting place and a joint practice. An out-of-area contact is complementary to nearby assistance."
+        },
+        {
+          "text": "Шаг 1 (planready, шаги 1–3). Не согласованы способ связи и место встречи с помощниками при разделении.",
+          "resolution": "Ready.gov planning includes a trusted local network, spare key only if safe, written contacts, a meeting place and a joint practice. An out-of-area contact is complementary to nearby assistance."
+        },
+        {
+          "text": "Шаг 1 (tower, If a fire occurs). Пропущено закрывание дверей при выходе для защиты пути эвакуации от дыма.",
+          "resolution": "USFA high-rise guidance supports raising the alarm, leaving by safe stairs, closing doors and calling outside. Step 1 also plans for inaccessible stairs and reporting a trapped person’s location."
+        },
+        {
+          "text": "Шаг 3 (access). Предоставленный отрывок пуст. Требования к доступности транспорта подтверждает aid, раздел 2.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Шаги 4–5 (aid, Go Kit). Пропущена письменная информация о необходимой помощи на случай невозможности объяснить свои потребности.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "Шаг 6 (disabready). Предоставленные отрывки не подтверждают рекомендации о запасном аккумуляторе, ручной коляске и обучении разборке.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Шаг 8 (disabready). Предоставленные отрывки не подтверждают инструкции по присмотру при деменции и размещению вдали от выходов.",
+          "resolution": "Ready.gov guidance for people with dementia supports supervision, familiar objects and a quiet location away from exits. Step 8 applies only to this situation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c677b5231b03f6b1",
+      "findings": [
+        {
+          "text": "Step 1: 'Leave when told' amid fire instructions implies waiting; tower says proceed quickly to the nearest stair exit.",
+          "resolution": "USFA high-rise guidance supports raising the alarm, leaving by safe stairs, closing doors and calling outside. Step 1 also plans for inaccessible stairs and reporting a trapped person’s location."
+        },
+        {
+          "text": "Step 4 'reserve' gives no amount; aid indicates a week-long supply of medicines where possible.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Missing evidence, step 3: access passage is empty; assistance registers and shelter acceptance are unsupported by supplied excerpts.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Missing evidence, steps 5–8: disabready excerpt lacks cited tips on Braille labels, wheelchair batteries, visual alerts and dementia.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c677b5231b03f6b1",
+      "findings": [
+        {
+          "text": "Step 1 (tower): Fire instructions omit prompt escape via safe stairs, raising the alarm and calling rescuers even after escaping.",
+          "resolution": "USFA high-rise guidance supports raising the alarm, leaving by safe stairs, closing doors and calling outside. Step 1 also plans for inaccessible stairs and reporting a trapped person’s location."
+        },
+        {
+          "text": "Step 3 (access): The supplied passage is empty. Other excerpts do not establish availability or use of assistance registers.",
+          "resolution": "Cal OES Evacuation and Transportation and the Ready.gov network checklist support arranging accessible options and keeping people with equipment and helpers. Step 3 asks about local availability, with no promise of admission or registration."
+        },
+        {
+          "text": "Steps 4–5 (aid, Go Kit): Planning reserves and listing supplies omit packing medicines and essential medical supplies for evacuation.",
+          "resolution": "The Go Kit calls for supplies and written health information. Steps 2 and 4 include prescribed assistance, packing, cold storage, allergies and records. The clinician sets the feasible reserve, so a week is not a universal requirement."
+        },
+        {
+          "text": "Steps 4–7 (aid): Missing device model and serial numbers and operating instructions needed for replacement or assistance.",
+          "resolution": "The Ready.gov disability checklist and Go Kit support accessible labels, a written note, visual signals and replacement information. Steps 5–7 implement the options according to need."
+        },
+        {
+          "text": "Step 6 (disabready): Supplied excerpts do not substantiate spare wheelchair batteries, manual backup wheelchairs or disassembly training.",
+          "resolution": "Ready.gov mobility tips cover a spare battery, a manual alternative where feasible and teaching helpers to disassemble and use the chair. These are preparations before evacuation."
+        },
+        {
+          "text": "Step 8 (disabready): Supplied excerpts contain no dementia-specific guidance supporting constant supervision or shelter placement away from exits.",
+          "resolution": "Ready.gov guidance for people with dementia supports supervision, familiar objects and a quiet location away from exits. Step 8 applies only to this situation."
+        },
+        {
+          "text": "Step 9 (aid): Backup planning omits essential home services, including oxygen delivery and home health care.",
+          "resolution": "FDA General Safety limits lighting around oxygen to batteries. The device guide separates this from the outdoor-only exhaust rule. The generator guide covers the full setup."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "526413a0d7e1552e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "526413a0d7e1552e",
       "findings": []
     }
   ],
