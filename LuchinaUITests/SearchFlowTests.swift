@@ -170,6 +170,8 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.emergency-call"))
         XCTAssertTrue(any("guide.instruction").appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
+        // Back restores the emergency row below the menu. Start the menu search from the top.
+        for _ in 0 ..< 3 where !any("guides.browse").isHittable { app.swipeDown() }
         openGuideMenu("guides.browse")
         tap(any("browse.group.evacuation"))
         tap(any("guide.meeting-point"))

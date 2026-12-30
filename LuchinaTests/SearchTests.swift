@@ -32,6 +32,18 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
+    @Test func aFerryNeedsASignOfDanger() {
+        let locale = app(.russian)
+        let check = SubjectCheck(locale)
+        let search = GuideSearch(locale, library: complete)
+        let question = "Есть ли на пароме ресторан?"
+        #expect(!check.isUrgent(question))
+        for alarm in ["Тревога на пароме!", "На пароме объявили тревогу, куда идти?", "Паром тонет"] {
+            #expect(check.isUrgent(alarm), "\(alarm)")
+            #expect(search.find(alarm).first?.id == "ferry-emergency", "\(alarm)")
+        }
+    }
+
     @Test(arguments: [(AppLanguage.english, "baby is not breathing"), (.russian, "Ребёнок НЕ дышит!"),
                       (.german, "Kind atmet nicht"), (.french, "bébé ne respire plus"), (.spanish, "niño no respira"),
                       (.italian, "neonato non respira"), (.polish, "dziecko nie oddycha"), (.ukrainian, "дитина не дихає"),
