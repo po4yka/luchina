@@ -16,16 +16,16 @@
     ]
   },
   "allergic-reaction": {
-    "version": 2,
-    "content": "70c512672b13f5bb",
+    "version": 4,
+    "content": "ae314f6e8a1f3423",
     "steps": [
-      ["body", "The adult and child views compare possible face, throat and skin signs. The child view also shows a change in response. Suspicion opens the next step without requiring a rash.", "Compare the adult and child views and find the child response change without requiring a rash."],
+      ["body", "The adult and child views compare possible face, throat, breathing and skin colour signs. The child view also shows limpness. Suspicion opens the injection in the outer thigh and the call in this step, without requiring a rash.", "Compare the adult and child views and find the limp child without requiring a rash. Check that the injection and the call do not wait for the next step."],
       ["equipment", "If present, the person's adrenaline injector aligns with the outer thigh. Its own instructions remain in focus.", "Rotate from the front to the side to identify the outer thigh relative to the knee."],
       ["communication", "The phone shows the same report of suspected anaphylaxis with or without an injector.", "Remove the injector from the scenario and verify that the emergency call still appears."],
       ["decision", "A lying figure branches to optional leg elevation, slow sitting with legs out for difficult breathing, or left side for pregnancy. Standing stays blocked.", "Compare the breathing and pregnancy branches from the foot of the bed. Check leg position and the person's left side."],
       ["hand", "The camera isolates a retained sting and shows separation only when removal is possible.", "Magnify the contact point and compare a removable sting with a cause that cannot be removed."],
       ["decision", "If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "With a poor response, normal breathing and no injury, turn the person onto the side. Without response and normal breathing, continue CPR as the dispatcher directs.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "At the guide interval, no improvement and a spare injector reveal the other thigh as the preferred site.", "Replay with no spare and then with a spare. Check the preferred side against the first site."],
       ["decision", "Hospital care stays in the sequence after improvement. Without a response, normal breathing opens the recovery guide. Abnormal breathing opens age-specific CPR.", "Switch to reported improvement and verify that the hospital path remains available."]
     ]
@@ -153,7 +153,7 @@
   },
   "cpr-adult": {
     "version": 2,
-    "content": "fc3afcc6bf15e6dd",
+    "content": "da75573b549b08e8",
     "steps": [
       ["pair", "The helper kneels beside the adult, touches both shoulders and watches for a reply.", "Pause at the touch and find both hands on the shoulders. The adult does not move by themselves."],
       ["pair", "The helper calls, turns on the speaker, puts the phone down and checks the breathing.", "Find the phone beside the head while both hands of the helper hold the head."],
@@ -216,8 +216,8 @@
     ]
   },
   "electric-shock": {
-    "version": 4,
-    "content": "f5f3803c6994dc61",
+    "version": 5,
+    "content": "5e2947f524652bc0",
     "steps": [
       ["home", "A barrier blocks direct contact. Show line clearance and a safe dry mains switch. Keep water marked.", "Check the safe distance before the shortcuts. Check that no hand reaches the person."],
       ["equipment", "Only the dry household branch with dispatcher guidance and no shutoff shows a dry nonconductive handle separating the contact. Direct touch stays blocked.", "Make household shutoff unavailable and inspect the gap between the helper and the person."],
@@ -295,8 +295,8 @@
     ]
   },
   "head-injury": {
-    "version": 2,
-    "content": "aabac06601624ac7",
+    "version": 4,
+    "content": "bf7880ad5c2dcc90",
     "steps": [
       ["body", "The same neck position remains visible from the accident view through the emergency call. No forced change follows a fall, dive, collision or crush.", "Change the accident type and inspect head position from the side before and after the helper arrives."],
       ["decision", "No response reveals a call and breathing check. Abnormal breathing highlights CPR. With normal breathing and an open airway, a kneeling helper holds alignment without turning.", "Rotate behind the head to inspect hand support and alignment without a side turn."],
@@ -517,8 +517,8 @@
     ]
   },
   "severe-bleeding": {
-    "version": 2,
-    "content": "a8e333076711e756",
+    "version": 4,
+    "content": "9792dc33a3e442f8",
     "steps": [
       ["hand", "The palm reaches the mark on an unobstructed forearm after the safety and response check.", "Keep the eye, open chest, abdomen, fractures and embedded objects out of this example."],
       ["decision", "Separate the pressure exclusions from local control of chest bleeding.", "Keep the opening clear and leave the object in place."],
@@ -807,15 +807,15 @@
     ]
   },
   "snake-bite": {
-    "version": 2,
-    "content": "8f7be76c5c556b80",
+    "version": 4,
+    "content": "00c1b0d5024b6564",
     "steps": [
       ["terrain", "The observer and the bitten person move away from the snake’s location. A wider view shows the increasing separation without a capture route.", "Track the gap over time. The camera never follows the observer closer for identification or intervention."],
-      ["decision", "Suspected bite alone opens urgent care. An ambulance leaves the hospital after the call. A journey to the hospital with another driver is only for the case when no ambulance can come.", "Hide symptoms. The call stays immediate. Check that the ambulance leaves the hospital only after the call and that no part of the scene sends the bitten person to the hospital."],
-      ["body", "The UK example shows a person who can lie on their side with the limb still.", "Keep the support fixed. Other locations do not inherit this position."],
+      ["decision", "Suspected bite alone opens urgent care. The person keeps still and waits for the ambulance, which leaves the hospital after the call. The UK option also shows another person at the wheel. The bitten person never drives.", "Hide symptoms. The call stays immediate. Check that the transport by another person is marked as the UK option and that the bitten person is never the driver."],
+      ["body", "The person rests still with the bitten limb supported. A helper stays beside them and watches response and breathing.", "The person and the limb do not move. No view turns a responsive person onto the side."],
       ["hand", "A helper releases a loose fastener and removes free jewellery beside a stationary limb. A separate outline explains possible loss of clearance.", "Change the outline size without changing the limb position. Never pull a stuck item or represent swelling as certain."],
       ["decision", "Compare local guidance for the UK and Australia.", "Text first. Keep compression instructions inside the Australian case."],
-      ["decision", "Keep the two named medicines and the reason for the restriction together in the guide text.", "Text first. No dose, substitute, tablet identification by appearance or treatment choice is inferred."],
+      ["decision", "Separate three cases: no response and no normal breathing, poor response with normal breathing, and suspected anaphylaxis.", "Text first. Keep the conditions and exceptions in the reviewed step. CPR does not stop for an injection."],
       ["decision", "A distant observer can recall a colour or pattern. A photo remains conditional on distance and safety.", "Disable the photo branch. No approach, species identification or risk estimate should replace the observations."]
     ]
   },
@@ -1099,8 +1099,8 @@
     ]
   },
   "internal-bleeding": {
-    "version": 1,
-    "content": "0476d817672f9425",
+    "version": 3,
+    "content": "db582515216c7a3f",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Look for severe chest or belly pain, bruising, a swollen belly or blood when coughing or vomiting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1110,8 +1110,8 @@
     ]
   },
   "open-chest": {
-    "version": 1,
-    "content": "beed19d88f2b0339",
+    "version": 3,
+    "content": "485839dbf6bd3b06",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Mark the opening and a separate bleeding point.", "The pressure marker must never seal the opening."],
@@ -1121,8 +1121,8 @@
     ]
   },
   "abdominal-injury": {
-    "version": 1,
-    "content": "f33e63a3a9472504",
+    "version": 3,
+    "content": "7f3c6794f3db29b5",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["supplies", "Place a loose dressing above a raised reference surface.", "There must be no compression or inward motion."],
@@ -1132,8 +1132,8 @@
     ]
   },
   "embedded-object": {
-    "version": 1,
-    "content": "2fdca4cdfd530d0d",
+    "version": 3,
+    "content": "2d0be94aca602057",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Mark the bleeding edges beside the object.", "The object stays fixed. The pressure area excludes the object."],
@@ -1143,8 +1143,8 @@
     ]
   },
   "amputation": {
-    "version": 1,
-    "content": "ff3c7200e5b1bd9f",
+    "version": 3,
+    "content": "5285fdba5be28c4b",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only if direct pressure fails to stop life-threatening limb bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1155,8 +1155,8 @@
     ]
   },
   "tourniquet": {
-    "version": 1,
-    "content": "6e81b936759266f2",
+    "version": 3,
+    "content": "19bfc9ed40a466c5",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Place the strap on the limb with the injury and joint in view.", "Check the guide distance, joint exclusion and direction toward the body."],
@@ -1166,8 +1166,8 @@
     ]
   },
   "spine-injury": {
-    "version": 1,
-    "content": "21725d9b47dd9d83",
+    "version": 3,
+    "content": "59207eef17174149",
     "steps": [
       ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "If unresponsive and face down, check the airway.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1176,8 +1176,8 @@
     ]
   },
   "crush-injury": {
-    "version": 1,
-    "content": "907ab5790ea41a4d",
+    "version": 3,
+    "content": "839c657a32e16dcf",
     "steps": [
       ["decision", "Stay clear of hazards.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only for actual or expected life-threatening limb bleeding, apply a tourniquet before or immediately after release.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1268,8 +1268,8 @@
     ]
   },
   "dislocation": {
-    "version": 2,
-    "content": "af1bc853a5e36675",
+    "version": 3,
+    "content": "3e57e8c975b39e6a",
     "steps": [
       ["decision", "Assess breathing and bleeding before attending to the joint.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Protect broken skin and immobilise the joint.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1277,8 +1277,8 @@
     ]
   },
   "insect-sting": {
-    "version": 2,
-    "content": "4c9f401133292d5d",
+    "version": 3,
+    "content": "09b19d4792a3bdb8",
     "steps": [
       ["decision", "Check for anaphylaxis and give emergency care.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Distinguish other urgent signs and the infant referral.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1287,8 +1287,8 @@
     ]
   },
   "marine-sting": {
-    "version": 2,
-    "content": "eeec8c15e5f77f5d",
+    "version": 3,
+    "content": "dee8b8f50da61ece",
     "steps": [
       ["decision", "Get out safely and call for tropical Australian stings or emergency signs.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Check breathing and protect embedded spines.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1298,8 +1298,8 @@
     ]
   },
   "spider-scorpion": {
-    "version": 2,
-    "content": "f15484892ae6f162",
+    "version": 3,
+    "content": "a00a16bbbc3993c1",
     "steps": [
       ["decision", "Recognise emergency signs after either injury.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Wash the sting and seek poison advice. Get care for a spider bite.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -1347,7 +1347,7 @@
   },
   "after-drowning": {
     "version": 1,
-    "content": "ff29c85a3177d843",
+    "content": "a8c8dc384e866326",
     "steps": [
       ["decision", "Response and breathing determine the immediate action.", "Text first. Check what to do if normal breathing is absent or uncertain."],
       ["pair", "After rescue, a responsive person with normal breathing receives dry cover while a helper watches the chest.", "Follow the dry layer over the trunk. Confirm that it leaves the face visible and that observation continues."],
@@ -1440,7 +1440,7 @@
   },
   "marine-injury": {
     "version": 1,
-    "content": "09debdef7ba41c61",
+    "content": "668e5a719b9ebca5",
     "steps": [
       ["decision", "Get out of the water safely and identify urgent symptoms.", "Text first. Check the signs that require an ambulance."],
       ["decision", "The animal and location affect the choice of treatment.", "Text first. Keep the restriction on vinegar with the local advice."],

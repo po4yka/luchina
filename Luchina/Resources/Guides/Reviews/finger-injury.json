@@ -290,8 +290,124 @@
       "date": "2026-12-30",
       "content": "64f0b597792174ab",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5200a19b96c75ea",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The first instruction gives unconditional direct pressure until bleeding stops. The exception for a possible fracture or embedded object comes afterwards. A listener could already be pressing on exposed bone or a foreign object. NHS Cuts and grazes, What to do if the wound is bleeding a lot, requires checking for a stuck object before applying pressure. St John Ambulance, What to do, prohibits pressure over a suspected fracture. Replace the opening two sentences.",
+          "resolution": "Step 1 now gives the condition before the action: press on the wound only if nothing is stuck and no bone may be broken."
+        },
+        {
+          "text": "Step 1 | harm | high | The ambulance list omits heavy bleeding as an immediate trigger and uses 'does not stop', which can invite waiting to see whether pressure works. Red Cross, Emergency Steps, identifies dangerous blood volume, continuous flow or spurting as indications for immediate emergency treatment. The later tourniquet instruction does not tell the helper to call immediately. Replace the ambulance sentence and remove 'until the bleeding stops' from the opening sentence.",
+          "resolution": "Step 1 now names heavy bleeding as a reason to call at once and no longer tells the reader to wait for pressure to work."
+        },
+        {
+          "text": "Step 1 | language | medium | English 'confused' describes altered mental status. Russian «растерян» can simply mean frightened or unsure what to do. Red Cross Shock, Emergency Steps, lists confusion and altered responsiveness as emergency signs. Russian «липкий от пота» is also unnatural when describing a person.",
+          "resolution": "The Russian text of step 1 now says that the skin is pale and clammy or that consciousness is confused."
+        },
+        {
+          "text": "Step 2 | harm | high | The instruction to loosen the bandage follows a step that can lead to tourniquet use. It no longer explicitly limits loosening to an ordinary bandage. A helper could release a tourniquet because the finger is cold or numb, restarting life-threatening bleeding. RCUK, Control of life-threatening bleeding, explicitly prohibits releasing a tourniquet. Replace the circulation and loosening sentences.",
+          "resolution": "Step 2 now limits loosening to an ordinary bandage and says never to loosen a tourniquet."
+        },
+        {
+          "text": "Step 2 | error | medium | The rebleeding instruction says to retain the first pad but omits removing the outer bandage before renewed manual pressure. Red Cross, Applying Direct Pressure to Control Bleeding, explicitly says to remove the bandage and leave only the original dressing. The pressure exceptions from step 1 still apply. Replace the rebleeding sentence.",
+          "resolution": "Step 2 now says to take off the outer bandage, keep the first pad and press as in step 1."
+        },
+        {
+          "text": "Step 2 | wording | low | Russian «палец должен ... чувствовать прикосновение» assigns sensation to the finger and sounds unnatural. Red Cross, How do I check for circulation, asks the helper to assess temperature, colour and feeling.",
+          "resolution": "The Russian text of step 2 now asks the helper to check warmth, colour and feeling."
+        },
+        {
+          "text": "Step 3 | error | medium | Both languages change the NHS urgent-care combination 'painful, swollen and bruised' into separate triggers. NHS Broken finger or thumb, Urgent advice, lists that combination or stiffness or difficulty moving. The short version also loses general difficulty moving without a cut. Replace the urgent-care sentence.",
+          "resolution": "Step 3 now uses the NHS combination: painful, swollen and bruised, or stiff or difficult to move."
+        },
+        {
+          "text": "Step 3 | language | medium | English 'stiff' is broader than Russian «плохо сгибается». A person unable to straighten the finger could miss the urgent-care instruction. NHS Broken finger or thumb, Urgent advice, says 'stiff or difficult to move'.",
+          "resolution": "The Russian text of step 3 now says stiff or difficult to move."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5200a19b96c75ea",
+      "findings": [
+        {
+          "text": "Step 3 | error | low | 'a painful, swollen, bruised or stiff finger' changes the condition to any one sign. NHS (broken finger): 'painful, swollen and bruised' or 'stiff or difficult to move'. This is on the safe side, but it sends each painful finger to urgent care.",
+          "resolution": "Step 3 now uses the NHS combination: painful, swollen and bruised, or stiff or difficult to move."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51949fc247ac8b07",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The ambulance instruction covers heavy bleeding but no longer covers continuous or spurting bleeding that the listener may not consider heavy. The American Red Cross, Life-Threatening External Bleeding, Emergency Steps, lists continuous or spurting blood as a separate emergency sign. NHS Cuts and grazes also requires emergency care if bleeding cannot be stopped. No later step gives that escalation. Delayed help could allow significant blood loss. To save words, shorten the opening condition to the equivalent of 'For a simple bleeding wound'.",
+          "resolution": "Step 1 now names heavy, spurting or continuous bleeding."
+        },
+        {
+          "text": "Step 1 | language | medium | English treats pallor and clammy skin as separate warning signs. Russian requires both together. The American Red Cross, Shock, Emergency Steps, lists pale, grey, cool or moist skin as alternatives. A Russian listener could delay calling when only one sign is present.",
+          "resolution": "The Russian text of step 1 now says pale or clammy skin."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51949fc247ac8b07",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ac709df8a48b5c0c",
+      "findings": [
+        {
+          "text": "Step 1 | language | high | The Russian instruction 'Если давление не помогает' omits the English condition that bleeding is heavy. It could direct someone with a minor persistent fingertip bleed to the tourniquet guide. RCUK, Control of life-threatening bleeding, restricts tourniquets to life-threatening limb bleeding uncontrolled by pressure. Replace the final sentence and shorten 'Вызовите скорую, если кровь идёт сильно, струёй или не останавливается' to 'Вызовите скорую при сильном, пульсирующем или непрерывном кровотечении'.",
+          "resolution": "The Russian text of step 1 now says heavy bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ac709df8a48b5c0c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aa3d820b47d21d23",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aa3d820b47d21d23",
+      "findings": []
     }
   ],
-  "content": "64f0b597792174ab",
+  "content": "aa3d820b47d21d23",
   "decision": null
 }

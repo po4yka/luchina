@@ -336,7 +336,7 @@ import UIKit
         let protection = all.filter(\.protectionStudy)
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
-        #expect(protection.filter { $0.comparison != nil }.count == 52)
+        #expect(protection.filter { $0.comparison != nil }.count == 51)
         let hidden = GuideLibrary(files: [:], withdrawals: list)
         for scene in all {
             #expect(scene.reviewSource(in: hidden, language: .english) == nil)

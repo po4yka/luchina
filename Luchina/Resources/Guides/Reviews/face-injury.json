@@ -154,8 +154,153 @@
       "date": "2026-12-30",
       "content": "e95e58606d906609",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a9918e14732c1ee3",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The first sentence directs firm pressure on any bleeding wound before the embedded-object exception. It also no longer specifies a skin wound. A listener could press on glass or an injured eyeball after a facial blow. NHS Cuts and grazes requires checking for stuck objects first. MedlinePlus Eye emergencies, Eye cut, scratch, or blow, prohibits pressure on the eye. Replace the first two sentences.",
+          "resolution": "Step 1 now gives the condition first: press on a skin wound only if nothing is stuck. It also says never to press on an eye."
+        },
+        {
+          "text": "Step 1 | error | high | Both languages omit tingling in the arms when the neck hurts or is stiff. NHS Broken nose, Immediate action required, explicitly includes 'numbness or tingling in your arms'. Tingling without numbness could indicate a serious neck injury. No later step supplies this condition.",
+          "resolution": "Step 1 now says numb or tingling arms."
+        },
+        {
+          "text": "Step 1 | harm | high | The nosebleed instruction unconditionally tells the person to sit up and lean forward, even though this same step includes suspected neck injury and collapse. A helper could move someone with a neck injury or try to sit up an unconscious person. NHS Broken nose describes upright positioning for self-care. RCUK, Cervical spinal motion restriction, requires minimising neck movement. Restore the safety condition and shorten the pressure wording to make room.",
+          "resolution": "Step 1 now limits sitting up for a nosebleed to a person without neck pain. Collapse and neck signs come first, with the call for an ambulance."
+        },
+        {
+          "text": "Step 1 | wording | medium | Russian «если кровь сильная» is ungrammatical in this context. The adjacent list also makes it difficult to hear which symptoms are independent and which must occur together. MedlinePlus Broken or dislocated jaw names heavy bleeding and breathing difficulty as emergency symptoms. NHS Broken nose lists the remaining emergency signs.",
+          "resolution": "The Russian text of step 1 now says that the blood flows heavily. The signs are separate parts of one list."
+        },
+        {
+          "text": "Step 2 | error | high | The card requires a deep or very large wound, or a wound over a possibly broken nose. This excludes a serious facial cut that is not obviously deep or very large and an open facial wound associated with a suspected broken nose. NHS Cuts and grazes, Immediate action required, independently includes a bad cut on the face. NHS Broken nose includes a large cut or open wound on the nose or face. Replace the wound list.",
+          "resolution": "Step 2 now names a bad cut on the face and an open wound with a possibly broken nose."
+        },
+        {
+          "text": "Step 2 | language | medium | English refers to a possibly broken nose. Russian «ране у сломанного носа» implies that the fracture is already established and describes an imprecise location. NHS Broken nose, Immediate action required, covers the nose or face. English 'very large' is also reduced to Russian «большой» in the general wound criterion.",
+          "resolution": "The Russian text of step 2 now says a possible break of the nose."
+        },
+        {
+          "text": "Step 2 | wording | low | The Russian sentence beginning «Также при глубокой или большой ране» has no verb. When heard separately after the jaw symptoms, the listener must reconstruct the required action. NHS Broken nose, Immediate action required, directs the person to emergency care.",
+          "resolution": "The Russian sentence of step 2 now has a verb."
+        },
+        {
+          "text": "Step 2 | harm | medium | uncertain: The shortened list of jaw signs omits difficulty chewing, pain with jaw movement and a visibly protruding jaw. MedlinePlus Broken or dislocated jaw, Symptoms, identifies these signs and says suspected injury needs immediate attention because of breathing and bleeding risks. Someone with an obviously displaced jaw but no recognised change in bite could miss the emergency. Shorten 'the teeth meet differently' to 'the bite has changed' and combine the movement symptoms.",
+          "resolution": "Step 2 now names a jaw that sticks out and pain or difficulty when opening, closing or chewing."
+        },
+        {
+          "text": "Step 3 | error | low | The card changes regular nosebleeds into any recurrence and a very high temperature or feeling hot, cold or shivery into fever or chills. NHS Broken nose, Urgent advice, uses the former criteria. This can overstate the recurrence threshold and miss someone who feels unusually hot or cold without a measured fever. Replace the end of the urgent-care list.",
+          "resolution": "Step 3 now says a very high temperature or feeling hot, cold or shivery, and nosebleeds that come back."
+        },
+        {
+          "text": "Step 3 | wording | low | The prohibition on blowing the nose has no endpoint. NHS Broken nose, How to treat a broken nose yourself, says not to pick or blow the nose until it has healed. The current wording can be understood as applying only during active bleeding.",
+          "resolution": "Step 3 now says not to blow the nose until it has healed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a9918e14732c1ee3",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | 'a stiff or painful neck with numb arms' ('немеют руки') does not include tingling, which is an early sign of a spine injury. NHS (broken nose): 'neck pain or a stiff neck with numbness or tingling in your arms'.",
+          "resolution": "Step 1 now says numb or tingling arms."
+        },
+        {
+          "text": "Step 1 | wording | low | 'если кровь сильная' is not natural Russian.",
+          "resolution": "The Russian text of step 1 now says that the blood flows heavily."
+        },
+        {
+          "text": "Step 2 | language | medium | EN 'a wound over a possibly broken nose'; RU 'ране у сломанного носа' means a known break. A person who only suspects a break may not go. The first sign list in RU keeps 'возможен' only for the jaw.",
+          "resolution": "The Russian text of step 2 now says a possible break of the nose."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ced9c97f2a5f8b0f",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The card tells the listener to pinch the nose for up to 15 minutes but gives no emergency action if bleeding continues and is not judged heavy. NHS Broken nose, Immediate action required, specifically lists a nosebleed that will not stop. Step 3 concerns recurring nosebleeds, which are different. Continued blood loss could go untreated. Replace 'heavy bleeding' in the ambulance list.",
+          "resolution": "Step 1 now names bleeding that does not stop."
+        },
+        {
+          "text": "Step 1 | error | high | Both languages omit a stiff neck without pain when the arms are numb or tingling. NHS Broken nose, Immediate action required, specifies neck pain or stiffness with those arm symptoms. The following instruction also tells someone with painless neck stiffness to lean forward. This could move an injured neck and delay emergency care. Replace the neck warning and the nosebleed sentence. Save words by shortening the first two sentences to 'Press on a bleeding skin wound, or on either side of a stuck object. Leave it in place.'",
+          "resolution": "Step 1 now names a painful or stiff neck in the call and in the condition for a nosebleed."
+        },
+        {
+          "text": "Step 3 | language | low | English and NHS Broken nose, Urgent advice, specify a very high temperature or feeling hot, cold or shivery. Russian lowers the temperature threshold to high and omits feeling cold without shivering. Replace the end of the last sentence.",
+          "resolution": "The Russian text of step 3 now says a very high temperature and feeling hot, cold or shivery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ced9c97f2a5f8b0f",
+      "findings": [
+        {
+          "text": "Step 1 | harm | low | Uncertain. The card tells the person to press firmly on a skin wound if nothing is stuck in it. The scope includes a possible broken nose or jaw, and no step says not to press over the break. Harm: firm pressure on broken bone. Source: sja fractures, What to do, step 1 (\"Apply pressure around the wound, but not over the protruding bone or suspected fracture site\"). The fix replaces the first two sentences.",
+          "resolution": "Step 1 now says to press only around a possible break."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "14202eb4709fdfde",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | The Russian phrase 'шея болит или скована и руки немеют или покалывает' is grammatically broken and makes the combination of symptoms difficult to understand aloud. NHS, Broken nose, Immediate action, specifies 'neck pain or a stiff neck with numbness or tingling in your arms'. Replace the final item in the ambulance list.",
+          "resolution": "The Russian grammar of step 1 is corrected."
+        },
+        {
+          "text": "Step 2 | language | medium | English lists difficulty opening or closing the mouth as separate warning signs. Russian 'трудно открывать и закрывать рот' can imply that both movements must be impaired. MedlinePlus, Broken or dislocated jaw, Symptoms, specifically lists inability to close the mouth as a sign of dislocation.",
+          "resolution": "The Russian text of step 2 now gives open, close and chew separately."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "14202eb4709fdfde",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cfd32caafdffc87b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cfd32caafdffc87b",
+      "findings": []
     }
   ],
-  "content": "e95e58606d906609",
+  "content": "cfd32caafdffc87b",
   "decision": null
 }

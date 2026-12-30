@@ -381,12 +381,12 @@ With the first aid, family, fire, outdoor and water safety updates, the bundle c
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 229 | 1,340 | 318 | 1,022 |
-| Compare again | 71 | 552 | 160 | 392 |
+| Current | 258 | 1,514 | 362 | 1,152 |
+| Compare again | 42 | 378 | 116 | 262 |
 | First design needed | 122 | 605 | 0 | 605 |
 | Total | 422 | 2,497 | 478 | 2,019 |
 
-Of the 1,022 current steps without a model, 845 use text first. The other **177 proposals** cover 12 decisions, 51 communication tasks, 36 supply tasks, 30 equipment tasks, 27 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 1,152 current steps without a model, 939 use text first. The other **213 proposals** cover 26 decisions, 55 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 

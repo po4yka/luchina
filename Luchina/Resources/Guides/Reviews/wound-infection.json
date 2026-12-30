@@ -249,8 +249,182 @@
       "date": "2026-12-30",
       "content": "4a73c364c9c4765f",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5aa76df5c10c3684",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The opening action addresses any bleeding wound, although the card covers possible infection and shock. An unresponsive person may have no bleeding. RCUK, Structured first aid assessment, lines 57–59, prioritises responsiveness and life-threatening bleeding. Red Cross, Shock, lines 129–138, requires immediate emergency care for unresponsiveness. Move the CPR sentence to the beginning and replace it with the following.",
+          "resolution": "No change. Step 1: the card starts with bleeding by the rule for this set; one CPR sentence in the step is enough."
+        },
+        {
+          "text": "Step 1 | harm | high | No step explicitly calls for an ambulance if the person is unresponsive but breathing normally. The CPR condition does not cover this emergency. Red Cross, Shock, lines 133–138, includes unresponsiveness among the signs requiring immediate emergency care. Replace the last sentence or use the revised opening above.",
+          "resolution": "Step 1: \"no response\" is now one of the signs that need emergency help."
+        },
+        {
+          "text": "Step 1 | language | medium | English says to press firmly and allows for a wound without an object. Russian 'прижмите чистой тканью рядом с предметом' assumes an object exists and omits the strength of pressure. NHS Cuts and grazes, lines 13–14, gives separate instructions for an empty wound and an embedded object. Replace the first two sentences.",
+          "resolution": "Step 1 now separates a wound with nothing stuck from a stuck object, with firm pressure in both languages."
+        },
+        {
+          "text": "Step 1 | error | medium | The emergency list changes the source thresholds. NHS Cuts and grazes, lines 43–44, specifies a bad face or palm cut and a very large or deep wound. NHS Animal and human bites, line 30, specifies a large or deep bite. The short card treats every face or palm cut and every large cut as an emergency. Replace these list items.",
+          "resolution": "Step 1 now says very large or deep wound, large bite and bad face or palm cut (NHS)."
+        },
+        {
+          "text": "Step 1 | wording | medium | Russian 'Вызовите помощь' does not distinguish an emergency ambulance call from asking someone nearby for help. 'Трудно двигаться' can mean difficulty walking rather than inability to move the injured area. NHS Cuts and grazes, lines 39–48, specifies emergency care and movement near the wound. Replace these phrases. Shorten the shock introduction to 'при спутанности сознания, частом дыхании или холодной липкой коже'.",
+          "resolution": "Step 1 now says \"скорую\" and difficulty moving the injured part."
+        },
+        {
+          "text": "Step 2 | harm | medium | The card no longer identifies fluid leaking from a bite as an urgent sign unless there is pus or a bad smell. Neither step 3 nor step 4 restores this distinction. NHS Animal and human bites, lines 20–23, lists leaking fluid separately. A person with a draining bite could delay assessment. Replace 'pus, a bad smell' and shorten 'Also get it for' to 'Also for'.",
+          "resolution": "Step 2 now lists fluid from a bite (NHS bites)."
+        },
+        {
+          "text": "Step 2 | error | low | The 10-year tetanus criterion now appears to apply to every cut and scrape. NHS Animal and human bites, line 26, gives this criterion for bites. NHS Cuts and grazes, line 54, says a tetanus injection may be needed but gives no universal interval here. The CDC file is unavailable, so a broader rule is uncertain. Replace the last clause.",
+          "resolution": "No change. The CDC tetanus page gives a booster after this period for clean minor wounds too, so the rule for any wound is right."
+        },
+        {
+          "text": "Step 2 | wording | low | Russian 'при ... земле или биологических жидкостях в ране, оставшейся грязи' is difficult to understand when spoken. The English 'in it' can refer only to the preceding cut over 5 cm. NHS Cuts and grazes, lines 33–36, treats contamination and wound length as separate reasons. Replace the second sentence through 'dirt that stays'.",
+          "resolution": "Step 2: the Russian and English conditions are now separate and clear."
+        },
+        {
+          "text": "Step 3 | error | medium | The exposure list drops nibbling of uncovered skin. WHO, Exposure risk, line 184, explicitly classifies this and minor scratches without bleeding as exposures. A person may interpret 'bite' as requiring broken skin. Replace the exposure list and shorten 'Get urgent advice after' to 'Also seek urgent care for'.",
+          "resolution": "Step 3 now lists a nibble on bare skin and even a small scratch (WHO)."
+        },
+        {
+          "text": "Step 3 | wording | medium | The 15-minute wash does not explicitly mention water, and 'the skin wound' can be heard as referring to every wound on this infection card. WHO, lines 137 and 177, specifies soap and water for possible rabies exposure. Replace the two washing sentences.",
+          "resolution": "Step 3 now says soap and water."
+        },
+        {
+          "text": "Step 4 | wording | low | The opening condition is difficult to parse aloud in English and Russian. 'Для небольшой раны после остановки крови' is unnatural Russian. NHS Cuts and grazes, lines 20–21, requires a small wound and bleeding that has stopped. Replace the first sentence.",
+          "resolution": "Step 4 now opens with \"If the wound is small and bleeding has stopped\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5aa76df5c10c3684",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | Russian 'прижмите её чистой тканью рядом с предметом. Не вынимайте его' speaks as if an object is always in the wound. A person with no object does not know what to press beside. English 'beside any object. Do not remove it' is only a little clearer.",
+          "resolution": "Step 1 now presses on the wound only if nothing is stuck and gives the stuck object its own sentence."
+        },
+        {
+          "text": "Step 1 | language | low | English 'Press firmly', Russian only 'прижмите'. Source shock/cuts: firm pressure. 'Сильно' is missing.",
+          "resolution": "Step 1: \"сильно\" was added."
+        },
+        {
+          "text": "Step 1 | error | low | 'a face or palm cut' / 'порезаны лицо или ладонь' lost the condition 'bad'. Source cuts-and-grazes (Immediate action required): 'you have a bad cut on your face or the palm of your hand'. As written, any scratch on the face or palm needs emergency help.",
+          "resolution": "Step 1 now says bad face or palm cut (NHS cuts)."
+        },
+        {
+          "text": "Step 3 | harm | low | The 15-minute wash has no condition about bleeding. A person with a bleeding bite could release pressure to wash. Source cuts-and-grazes (How to clean and dress): 'If the bleeding has stopped, you can clean a small wound'. Step 4 has the condition, but only for its own wash.",
+          "resolution": "Step 3 now says to wash when bleeding stops."
+        },
+        {
+          "text": "Step 3 | wording | low | The step gives two urgencies for the same event: 'Get help at once' for a mammal bite, then 'Get urgent advice after a ... wild or stray animal bite'. A human is also a mammal. 'Other bites' is then unclear. Remove 'wild or stray animal' from the last sentence and say 'animal' (not human) in the first.",
+          "resolution": "No change. Step 3: a wild or stray bite needs urgent advice also where rabies is not possible, so it stays in the last sentence."
+        },
+        {
+          "text": "Step 3 | harm | low | Uncertain: the step names saliva in eyes, nose or mouth but tells only to wash the skin wound. Nothing in this card says to flush the eyes, nose or mouth with water; the animal-bite card says it. The scope is a cut, scrape or bite, so the case is rare here. If the wording stays, add the flush and remove 'Wash other bites with warm water and soap'.",
+          "resolution": "Step 3 now says to flush saliva from eyes, nose or mouth with water."
+        },
+        {
+          "text": "Step 2 | wording | low | The last Russian sentence mixes 'при' with four nouns and then 'если': 'То же при порезе ..., земле или биологических жидкостях в ране, оставшейся грязи или если 10 лет не было ... или вы не уверены'. Hard to follow when heard once.",
+          "resolution": "Step 2: the Russian sentence was rebuilt with verbs."
+        },
+        {
+          "text": "Step 4 | wording | low | 'протирая от раны' is not clear Russian for 'wiping outwards'; it can be heard as wiping something off the wound. The meaning is the direction: away from the wound (cuts-and-grazes: 'Wipe away from the wound').",
+          "resolution": "Step 4: the Russian now says to wipe from the wound outwards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd6ae0580d0869af",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English limits firm pressure to a bleeding wound. Russian instructs the listener to press any wound with nothing stuck in it, including a painful, inflamed wound that is not bleeding. NHS Cuts and grazes gives this instruction under “What to do if the wound is bleeding a lot”. Replace the first sentence.",
+          "resolution": "The Russian text of step 1 now limits the pressure to a bleeding wound."
+        },
+        {
+          "text": "Step 3 | wording | low | The Russian list “после укуса человека, дикого или бездомного животного, кисти, стопы, лица или головы” combines who inflicted the bite with where the bite occurred, without marking the change. A listener may miss that location alone warrants urgent advice. NHS Animal and human bites lists “you were bitten on your hands, feet, face or head” separately from “you were bitten by a person”. Replace the last sentence.",
+          "resolution": "The Russian text of step 3 now separates who bit from where the bite is."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd6ae0580d0869af",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | The English limits pressure to 'a bleeding wound'. The Russian has no bleeding condition: 'Если в ране ничего не застряло, сильно прижмите её'. This card is for an inflamed wound that usually does not bleed, so a Russian reader is told to press hard on a painful infected wound. NHS Cuts and grazes gives pressure only under 'What to do if the wound is bleeding a lot'. The Russian text of minor-wound step 1 has the condition.",
+          "resolution": "The Russian text of step 1 now limits the pressure to a bleeding wound."
+        },
+        {
+          "text": "Step 3 | wording | low | In the last Russian sentence, 'после укуса человека, дикого или бездомного животного, кисти, стопы, лица или головы' puts the biter and the bitten body part in one genitive list. Heard once, it does not separate 'bite by a person or animal' from 'bite on a hand, foot, face or head'. The English repeats 'or a bite on'.",
+          "resolution": "The Russian text of step 3 now separates who bit from where the bite is."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "28bec58317e9f869",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | For suspected wound infection, the first instruction addresses any bleeding before checking responsiveness or recognising shock. A listener may spend time treating a minor bleed while the person is unresponsive. RCUK, Structured first aid assessment, line 59, prioritises responsiveness and life-threatening bleeding. Red Cross, Shock, lines 129–139, requires immediate emergency treatment for altered responsiveness. Move the existing shock signs to the beginning and remove them from the later list.",
+          "resolution": "No change. The card is for a wound that is some days old. Step 1 names no response, shock signs and CPR in the same step, and a person who reads it for another person sees them at once."
+        },
+        {
+          "text": "Step 2 | error | low | The ten-year tetanus rule now applies to every cut and scrape. NHS, Animal and human bites, lines 17–26, makes this an urgent referral criterion after a bite. NHS, Cuts and grazes, lines 32–37, does not give that criterion for all cuts. The previous text also limited it to bites. Replace the final tetanus clause.",
+          "resolution": "Step 2 now limits the tetanus rule to a bite."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "28bec58317e9f869",
+      "findings": [
+        {
+          "text": "Step 3 | language | low | English says 'saliva on broken skin', Russian says 'слюна на ране' (saliva on a wound). Broken skin is wider: it includes an abrasion or cracked skin that a listener may not call 'рана'. WHO rabies fact sheet, Category III: 'contamination of mucous membrane or broken skin with saliva from animal licks'. The animal-bite card step 6 uses 'повреждённую кожу'.",
+          "resolution": "The Russian text of step 3 now says broken skin."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88c0f2cedd8e8913",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88c0f2cedd8e8913",
+      "findings": []
     }
   ],
-  "content": "4a73c364c9c4765f",
+  "content": "88c0f2cedd8e8913",
   "decision": null
 }

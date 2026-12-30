@@ -140,8 +140,157 @@
       "date": "2026-12-30",
       "content": "61f14ccd6872b747",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "56497d97e8e9b034",
+      "findings": [
+        {
+          "text": "Step 1 | error | high | The heatstroke check is restricted to hot weather and omits agitation. RCUK, Heat stroke, lines 205–206, includes agitation and disorientation and explicitly says exertional heatstroke can occur at any ambient temperature. Someone who collapses or becomes agitated during exertion could miss emergency cooling and an ambulance. Replace the question. Remove the sentence about medics measuring core temperature to make room for the revised emergency instructions.",
+          "resolution": "Step 1 now includes exertion and agitation (RCUK heat stroke)."
+        },
+        {
+          "text": "Step 1 | error | high | The stopping condition has changed from resolution of neurological symptoms to resolution of confusion alone. RCUK, Heat stroke, line 211, says to cool for 15 minutes or until neurological symptoms resolve, whichever comes first, when core temperature cannot be obtained. Confusion can resolve while other signs remain, or be absent from the start. Replace the cooling duration and remove the separate sentence about medics to make room.",
+          "resolution": "Step 1 now cools until these signs stop, not only confusion."
+        },
+        {
+          "text": "Step 1 | harm | high | The card orders cooling for up to 15 minutes before mentioning CPR. A lone rescuer could delay CPR for an unresponsive person who is not breathing normally. RCUK, Cardiac arrest, lines 54–55, gives saving the person's life priority. The previous step explicitly protected CPR from interruption. Move the CPR instruction immediately after the ambulance call and remove the sentence about medics.",
+          "resolution": "Step 1 now gives CPR before cooling and says not to stop it."
+        },
+        {
+          "text": "Step 1 | harm | medium | The wording makes water and a fan sound jointly necessary. A person outdoors without a fan could waste time obtaining one. RCUK, Heat stroke, lines 208–209, calls for any immediately available cooling technique and includes a fan alone or a cold shower. Replace 'with water and a fan' and remove the separate professional-temperature sentence.",
+          "resolution": "Step 1 now gives water or a fan as examples."
+        },
+        {
+          "text": "Step 1 | wording | medium | 'Medics who measure core temperature cool to below 39 °C' can sound like a general instruction for the listener to use a household thermometer or continue cooling indefinitely. RCUK, lines 208–211, describes the below-39 °C endpoint for monitored cold-water immersion and a separate rule when core temperature is unavailable. The Russian 'медики с датчиком внутренней температуры' is unnatural. The simplest fix is to remove this sentence from the lay step. If retained, replace it with the following.",
+          "resolution": "Step 1: the Russian sentence about medics was reworded; it stays because the core temperature value must remain in the card."
+        },
+        {
+          "text": "Step 2 | error | low | The source specifies a very high temperature. English says 'high temperature', and Russian uses 'жар', which can also mean simply feeling hot. NHS Sunburn, line 37, distinguishes a very high measured temperature from feeling hot, cold or shivery. Replace both temperature references and remove the final explanatory sentence.",
+          "resolution": "Step 2 now says very high temperature (NHS)."
+        },
+        {
+          "text": "Step 4 | language | low | Russian 'холодные пакеты' is broader and less specific than 'ice packs'. It could be heard as prohibiting any cool compress, despite the damp towel advice in step 3. NHS Sunburn, lines 18 and 25, permits a damp towel and prohibits ice and ice packs. Replace the opening sentence.",
+          "resolution": "Step 4: the Russian now says \"пакеты со льдом\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "56497d97e8e9b034",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | For a person with no response, the text first gives 15 minutes of cooling, then a sentence about medics, and only then the breathing check and CPR. Someone who hears the step and acts sentence by sentence starts cooling a person in cardiac arrest. The previous text had CPR before cooling. Move the CPR sentence to directly after the ambulance and delete 'Medics who measure core temperature cool to below 39 °C'.",
+          "resolution": "Step 1: CPR now comes directly after the ambulance call."
+        },
+        {
+          "text": "Step 1 | wording | low | 'Medics who measure core temperature cool to below 39 °C' / 'Медики с датчиком внутренней температуры охлаждают ниже 39 °C' is no action for the listener. It can be heard as a target that he must reach or measure. The source (rcuk, Heat stroke) gives it for immersion with core temperature monitoring. Delete it.",
+          "resolution": "Step 1: the sentence was reworded as what medics do, but kept because the core temperature value must remain in the card."
+        },
+        {
+          "text": "Step 1 | wording | low | 'In heat, confusion, seizures, collapse or no response?' is hard to understand when heard once, and Russian 'В жару спутанность ...' can also mean 'in a fever'. The question has no subject.",
+          "resolution": "Step 1: the question now names the person and heat or exertion."
+        },
+        {
+          "text": "Step 2 | wording | low | 'This includes feeling hot or cold' / 'Это касается и ощущения жара или холода' is a loose last sentence with an unclear 'this'. Source: 'your temperature is very high, or you feel hot, cold or shivery'. Put it into the list in place of 'chills' and delete the sentence.",
+          "resolution": "Step 2: feeling hot or cold is now inside the list."
+        },
+        {
+          "text": "Step 4 | wording | low | 'холодные пакеты' is not natural Russian for 'ice packs'.",
+          "resolution": "Step 4: the Russian now says \"пакеты со льдом\"."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "924de637f6c019f0",
+      "findings": [
+        {
+          "text": "Step 1 | error | high | “After exertion” and “после нагрузки” exclude symptoms that begin during exertion in cool surroundings. RCUK, “Heat stroke”, says exertional heat stroke can occur “at any ambient temperature, especially during endurance sporting events”. Someone exercising in cool weather could miss a heatstroke emergency. Replace the opening condition of the question.",
+          "resolution": "Step 1 now says during or after exertion."
+        },
+        {
+          "text": "Step 1 | wording | medium | The whole-body cooling instruction has no explicit condition. Heard after the CPR sentence, it can sound like an instruction for every sunburn or only for someone receiving CPR. RCUK, “Heat stroke”, starts active cooling for suspected heatstroke. NHS Sunburn recommends cooling the skin and warns against letting young children get too cold. Replace the cooling sentence and remove the example “for example with water or a fan” to make room.",
+          "resolution": "Step 1 now ties the cooling of the whole body to these signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "924de637f6c019f0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fbcb0356234d05b9",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | The 15-minute limit immediately follows 'without stopping CPR' in both languages. Heard once, it can sound like a time limit on CPR. RCUK, Heat stroke, line 211, applies the limit to cooling when core temperature cannot be measured. Cardiac arrest, line 56, gives separate CPR stopping conditions. Replace the cooling sentence and remove the separate sentence about medics to save space.",
+          "resolution": "Step 1 now has a separate sentence for CPR, so the time applies only to the cooling."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fbcb0356234d05b9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e05df9a1ef62055c",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | In both languages, 'For these signs' immediately follows the CPR condition. A listener could understand that whole-body cooling is needed only for an unresponsive person who is not breathing normally, delaying cooling for someone who is confused but breathing. RCUK, Heat stroke, lines 205–208, identifies confusion and agitation as warning signs and requires immediate active cooling. Replace the cooling sentence and remove 'for example' to make room.",
+          "resolution": "Step 1 now gives the cooling directly after the call and CPR after it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e05df9a1ef62055c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "adb3543b6a0abd47",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "adb3543b6a0abd47",
+      "findings": []
     }
   ],
-  "content": "61f14ccd6872b747",
+  "content": "adb3543b6a0abd47",
   "decision": null
 }

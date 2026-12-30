@@ -1,5 +1,5 @@
 {
-  "content": "3716555b258b2c4a",
+  "content": "a814fa43e639e259",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1073,6 +1073,32 @@
         {
           "text": "Step 7: Qualify the instruction to start compressions after five attempts with absence of clear signs of life, since NHS says “Continue rescue breathing until your child begins to breathe normally for themselves.”",
           "resolution": "The compression paragraph starts with the no-clear-signs condition in both languages. The preceding paragraph and the direct link to step 15 give breaths alone while definite signs persist. Keep the immediate start without a second pause, per RCUK PBLS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a814fa43e639e259",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a814fa43e639e259",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
         }
       ]
     }
