@@ -98,7 +98,13 @@ final class SearchFlowTests: XCTestCase {
             // Back restores the scroll position at the link, below the step shortcuts.
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
             XCTAssertTrue(any("guide.related.tourniquet").appears())
-            XCTAssertTrue(any("guide.jump.4").exists)
+            // A large text size can put the shortcut above the visible rows of the list.
+            let jump = any("guide.jump.4")
+            for _ in 0 ..< 6 where !jump.isHittable { app.swipeDown() }
+            XCTAssertTrue(jump.exists)
+            tap(jump)
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.terminate()
         }
     }
