@@ -42,6 +42,24 @@ An exact match selects the same guide in the list, in question suggestions and i
 
 For first aid, a unique exact name can select the guide before general ranking. For an explicit electric shock with absent breathing, show electrical safety before CPR, including for a child. Otherwise, a child or infant with an explicit report of absent breathing needs the child CPR guide even if the choking guide is hidden. Use the same route for search, related questions and urgent answers. If the CPR guide is unavailable, show the emergency call if the region has a verified number. Otherwise report that the guide is unavailable. Never substitute adult CPR.
 
+### Fire and smoke
+
+Keep separate entries for a burning vehicle and a wildfire around a vehicle,
+a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
+Keep the trail guide under Natural disasters. Use trail and hiking terms to
+distinguish it from a wildfire near a home. Keep the home storage system in
+the power group. Use its storage terms for search. A house fire alone does not
+identify a storage system. Use signs such as arcing, sparks or a burning socket
+to distinguish a wiring fault from a person who received an electric shock.
+Use the complete example phrases in both guide languages before ranking single
+words. Match the full title of a visible fire guide before ranking its words.
+Index the scenario names separately from low-weight words in the full
+instructions. For example, a breathing check by itself does not imply smoke.
+When a withdrawn urgent fire guide wins, show only the regional call if available.
+For a multiword search that selects an immediate fire guide, keep that guide and
+any call result. A second set of instructions can contradict the first one.
+Test both the list and the example phrases in `GuideSearchTests`.
+
 ### Children, older adults and pets
 
 The 30 new subjects have a search name in each interface language. The app checks those names separately. It uses separate indexes for their examples in English and Russian and for animal care. This keeps the terms of a new scenario from changing the weights for unrelated questions. For a complete title, keyword list or step copied from a guide, the index returns all exact matches in catalog order. It uses only the guides available in the selected language and region. A withdrawn version can never supply an instruction. When a single word occurs in several instructions, the search also checks the titles and search terms. A word in the body alone cannot select a subject from several guides. The emergency call keeps its priority.

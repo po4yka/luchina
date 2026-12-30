@@ -306,8 +306,17 @@ struct KnowledgeView: View {
         // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
+        let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
         List {
-            EmergencyCall().id(Self.start)
+            EmergencyCall(compact: textSize.isAccessibilitySize && !words.isEmpty).id(Self.start)
+            if words.isEmpty, session?.urgent != false, cards.contains(where: { GuideTopics.fireIDs.contains($0.id) }) {
+                NavigationLink(value: GuideBrowser.Page.collection(.fire)) {
+                    let label = GuideGroup.fire.label(app)
+                    Label(label.title, systemImage: label.symbol)
+                        .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guide.fire-section")
+            }
             if session?.urgent == false {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
@@ -316,8 +325,6 @@ struct KnowledgeView: View {
                     .accessibilityIdentifier("answers.open")
                 }
             }
-            // The urgent screen shows only what helps at once.
-            let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
             if words.isEmpty, FirstAidSection.hasGuides(in: cards) {
                 NavigationLink(value: GuideBrowser.Page.collection(.health)) {
                     Label(app.text("First aid", table: "GuideBrowser"), systemImage: "cross.case.fill")
@@ -371,7 +378,7 @@ struct KnowledgeView: View {
                 }
                 ForEach(cards) { GuideLink(guide: $0) }
             } header: {
-                Text(app.text("Offline guides"))
+                if words.isEmpty || !textSize.isAccessibilitySize { Text(app.text("Offline guides")) }
             }
             if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
@@ -380,6 +387,7 @@ struct KnowledgeView: View {
             query = ""
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
+        .scrollDismissesKeyboard(textSize.isAccessibilitySize ? .immediately : .automatic)
         .speechInput(speech, language: app.language.rawValue)
         // The cover hides the stop button.
         .onChange(of: opened != nil) { if $1 { speech.cancel() } }
@@ -503,6 +511,7 @@ private struct DiscreetExit: ViewModifier {
 }
 
 struct EmergencyCall: View {
+    var compact = false
     /// The identity of the row without a number, for a scroll. The other rows have the number.
     static let noNumber = "call.none"
     @Environment(\.dynamicTypeSize) private var textSize
@@ -528,6 +537,7 @@ struct EmergencyCall: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                     }
+                    .dynamicTypeSize(...(compact ? DynamicTypeSize.xxxLarge : .accessibility5))
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(.rect)
                 }
@@ -709,6 +719,7 @@ struct GuideView: View {
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
     @AccessibilityFocusState private var reading: Bool
+    @AccessibilityFocusState private var focusedChoice: Int?
     private var guide: Guide { place.guide }
     @State private var showTimer = false
     private var activeTimers: [OpenGuide.Countdown] {
@@ -783,8 +794,10 @@ struct GuideView: View {
                         }
                     }
                 }
-                instructions
-                if !place.selecting { stepControls } else if sensitive { quickClose }
+                ScrollViewReader { proxy in
+                    instructions
+                    if !place.selecting { stepControls(proxy) } else if sensitive { quickClose }
+                }
             }
         }
         .id(place.position)
@@ -1081,6 +1094,8 @@ struct GuideView: View {
                     Label(choice.label, systemImage: "arrow.turn.down.right")
                         .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                 }
+                .id("choice.\(target)")
+                .accessibilityFocused($focusedChoice, equals: target)
                 .accessibilityIdentifier("guide.choice.\(target + 1)")
             } else if let id = choice.guide {
                 RelatedGuides(links: [id], label: choice.label)
@@ -1088,7 +1103,7 @@ struct GuideView: View {
         }
     }
 
-    private var stepControls: some View {
+    private func stepControls(_ proxy: ScrollViewProxy) -> some View {
         // A landscape screen is too short for two rows.
         let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
         return GlassEffectContainer {
@@ -1102,7 +1117,16 @@ struct GuideView: View {
                             .accessibilityIdentifier("guide.previous")
                     }
                     Spacer()
-                    if guide.steps[step].choices.isEmpty {
+                    if let target = guide.steps[step].choices.compactMap(\.step).first {
+                        // The reader may need several swipes to reach the choices at large sizes.
+                        // Only the row for a specific situation changes the step.
+                        Button(app.text("Choices", table: "GuideBrowser"), systemImage: "arrow.down") {
+                            proxy.scrollTo("choice.\(target)", anchor: .top)
+                            focusedChoice = target
+                        }
+                        .buttonStyle(.glassProminent)
+                        .accessibilityIdentifier("guide.choices")
+                    } else {
                         Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
                             if place.canAdvance { place.advance(to: step + 1) } else { finish() }
                         }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
@@ -1183,7 +1207,7 @@ extension Guide {
     var hasChoices: Bool { steps.contains { $0.choice != nil } }
 
     func stepSummary(_ app: AppLocale) -> String {
-        if hasChoices, let scope { return scope }
+        if hasChoices || steps.contains(where: { !$0.choices.isEmpty }), let scope { return scope }
         return app.text("Steps — \(steps.count)")
     }
 

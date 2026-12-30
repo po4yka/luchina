@@ -467,7 +467,10 @@
   },
   "en": {
    "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
-   "terms": "stab stabbed"
+   "terms": "stab stabbed",
+   "exact": [
+    "shooting in the mall"
+   ]
   },
   "es": {
    "names": "tiroteo atentado terrorista apuñalamiento cuchillo",
@@ -491,7 +494,10 @@
   },
   "ru": {
    "names": "стрельба стреляют стрелок теракт террорист нож ножом",
-   "terms": "ножевое пырнули"
+   "terms": "ножевое пырнули",
+   "exact": [
+    "стреляют в торговом центре"
+   ]
   },
   "uk": {
    "names": "стрілянина стріляють теракт терорист ніж ножем",
@@ -576,7 +582,7 @@
    "terms": "Asthma Asthmaanfall Inhalator Atemnot Pfeifen keuchen Atmung Spray Salbutamol"
   },
   "en": {
-   "names": "asthma"
+   "names": "asthma inhaler"
   },
   "es": {
    "names": "asma asmática",
@@ -710,7 +716,7 @@
    "terms": "Lithium Akku Batterie brennt Akkubrand Rauch aufgebläht E-Bike E-Scooter Handy Laptop Ladegerät"
   },
   "en": {
-   "names": "battery lithium"
+   "names": "battery fire smoking burning lithium powerbank"
   },
   "es": {
    "names": "batería litio",
@@ -733,7 +739,7 @@
    "terms": "bateria litowa akumulator pożar pali dym spuchnięta rower elektryczny hulajnoga telefon laptop ładowarka"
   },
   "ru": {
-   "names": "аккумулятор литиевый батарея"
+   "names": "аккумулятор литиевый батарея дымит горит пауэрбанк"
   },
   "uk": {
    "names": "акумулятор літієвий батарея",
@@ -1709,7 +1715,10 @@
   },
   "en": {
    "names": "choking choke",
-   "terms": "not breathing no pulse"
+   "terms": "not breathing no pulse",
+   "exact": [
+    "my friend is choking"
+   ]
   },
   "es": {
    "names": "atragantamiento atragantado",
@@ -1915,7 +1924,7 @@
    "terms": "Küchenbrand Küche brennt Fettbrand Öl Fett Pfanne Herd Fritteuse Toaster Mikrowelle"
   },
   "en": {
-   "names": "kitchen cooking pan fire"
+   "names": "kitchen pan skillet grease oil fire frying saucepan"
   },
   "es": {
    "names": "cocina aceite sartén incendio",
@@ -1938,7 +1947,7 @@
    "terms": "pożar w kuchni olej tłuszcz patelnia kuchenka frytownica toster mikrofalówka"
   },
   "ru": {
-   "names": "кухня масло сковорода пожар"
+   "names": "кухня масло сковорода сковородка кастрюля пожар загорелась"
   },
   "uk": {
    "names": "кухня олія сковорода пожежа",
@@ -4351,7 +4360,8 @@
    "terms": "Feuer Brand Hausbrand brennt Rauch Haus Wohnung Rauchmelder fliehen Flammen"
   },
   "en": {
-   "names": "fire"
+   "names": "fire",
+   "terms": "home house"
   },
   "es": {
    "names": "incendio fuego",
@@ -4374,7 +4384,8 @@
    "terms": "pożar ogień pali się dym dom mieszkanie czujnik ewakuacja płomienie"
   },
   "ru": {
-   "names": "пожар"
+   "names": "пожар горит",
+   "terms": "дома квартира дом"
   },
   "uk": {
    "names": "пожежа пожар вогонь",
@@ -7892,7 +7903,7 @@
    "terms": "eingeschlossen Feuer Rauch Ausgang versperrt Fenster Rettung"
   },
   "en": {
-   "names": "trapped fire"
+   "names": "trapped fire blocked exit escape"
   },
   "es": {
    "names": "atrapado incendio",
@@ -7915,7 +7926,7 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал"
+   "names": "пожар отрезал выход заблокирован не могу выйти горит"
   },
   "uk": {
    "names": "пожежа відрізала",
@@ -8581,7 +8592,8 @@
    "terms": "Waldbrand Feuer nähert sich Haus Evakuierung Wiese brennt"
   },
   "en": {
-   "names": "wildfire forest fire"
+   "names": "wildfire forest fire",
+   "terms": "near home"
   },
   "es": {
    "names": "incendio forestal",
@@ -8604,7 +8616,8 @@
    "terms": "pożar lasu ogień blisko domu ewakuacja trawa"
   },
   "ru": {
-   "names": "лесной пожар горит лес"
+   "names": "лесной пожар горит лес",
+   "terms": "рядом домом"
   },
   "uk": {
    "names": "лісова пожежа ліс",
@@ -8619,7 +8632,8 @@
    ]
   },
   "en": {
-   "names": "wildfire outdoors forest fire hiking"
+   "names": "outdoors hiking trail campsite",
+   "terms": "wildfire forest fire camp flames trapped outside"
   },
   "es": {
    "names": "senderismoincendio",
@@ -8641,16 +8655,20 @@
    ]
   },
   "ka": {
-   "names": "ხანძარი ტყეში"
+   "names": "ტყეში ლაშქრობა",
+   "terms": "ხანძარი"
   },
   "pl": {
-   "names": "pożar w lesie"
+   "names": "lesie szlaku",
+   "terms": "pożar w"
   },
   "ru": {
-   "names": "пожар в лесу огонь в походе"
+   "names": "походе тропа палатка поход",
+   "terms": "пожар в лесу огонь горит лес лагерь трава склон"
   },
   "uk": {
-   "names": "пожежа в лісі"
+   "names": "лісі поході",
+   "terms": "пожежа в"
   }
  },
  "wildfire-smoke": {
@@ -8658,7 +8676,7 @@
    "terms": "Waldbrand Rauch Smog Luftqualität Atemschutzmaske Dunst"
   },
   "en": {
-   "names": "wildfire smoke"
+   "names": "wildfire smoke haze air quality"
   },
   "es": {
    "terms": "incendio forestal humo smog calidad del aire mascarilla calima"
@@ -8676,7 +8694,7 @@
    "terms": "pożar lasu dym smog jakość powietrza maska torf"
   },
   "ru": {
-   "names": "дым от природного пожара"
+   "names": "смог лесной дым задымление гарь качество воздуха природного пожара"
   },
   "uk": {
    "terms": "лісова пожежа дим смог гар якість повітря респіратор торф"
@@ -8716,6 +8734,363 @@
   "uk": {
    "names": "піч камін",
    "terms": "піч камін дрова димохід попіл"
+  }
+ },
+ "after-fire": {
+  "de": {
+   "names": "nach Brand Rückkehr Reinigung Asche"
+  },
+  "en": {
+   "names": "after fire return cleanup ashes debris cleaning"
+  },
+  "es": {
+   "names": "después incendio volver limpieza ceniza"
+  },
+  "fr": {
+   "names": "après incendie retour nettoyage cendres"
+  },
+  "it": {
+   "names": "dopo incendio ritorno pulizia cenere"
+  },
+  "ka": {
+   "names": "ხანძრის შემდეგ დაბრუნება დასუფთავება ფერფლი"
+  },
+  "pl": {
+   "names": "po pożarze powrót sprzątanie popiół"
+  },
+  "ru": {
+   "names": "после пожара возвращение уборка зола пепел пепелище"
+  },
+  "uk": {
+   "names": "після пожежі повернення прибирання попіл"
+  }
+ },
+ "battery-warning": {
+  "de": {
+   "names": "Akku aufgebläht überhitzt zischt heiß",
+   "terms": "Akku aufgebläht zischt heiß"
+  },
+  "en": {
+   "names": "swollen bulging overheating hissing leaking hot battery"
+  },
+  "es": {
+   "names": "batería hinchada sobrecalentada silba caliente",
+   "terms": "batería hinchada silba caliente"
+  },
+  "fr": {
+   "names": "batterie gonflée surchauffe siffle brûlante",
+   "terms": "batterie gonflée siffle brûlante"
+  },
+  "it": {
+   "names": "batteria gonfia surriscaldata sibila calda",
+   "terms": "batteria gonfia sibila calda"
+  },
+  "ka": {
+   "names": "ბატარეა გაიბერა გახურდა შიშინი გაბერილი ცხელია შიშინებს",
+   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
+  },
+  "pl": {
+   "names": "spuchnięta bateria syczy przegrzany akumulator gorąca",
+   "terms": "bateria spuchnięta syczy gorąca"
+  },
+  "ru": {
+   "names": "вздулся вздулась распух шипит перегрелся греется аккумулятор батарея"
+  },
+  "uk": {
+   "names": "здувся акумулятор батарея шипить перегрілась гарячий",
+   "terms": "акумулятор здувся шипить гарячий"
+  }
+ },
+ "electrical-fire": {
+  "de": {
+   "names": "Kabelbrand Elektrobrand Steckdose Funken Sicherungskasten",
+   "terms": "Steckdose Funken Kabelbrand"
+  },
+  "en": {
+   "names": "wires wiring socket outlet fusebox sparks appliance arcing switchboard"
+  },
+  "es": {
+   "names": "incendio eléctrico enchufe chispas cables aparato",
+   "terms": "enchufe chispas incendio eléctrico"
+  },
+  "fr": {
+   "names": "incendie prise étincelles câblage appareil feu électrique",
+   "terms": "prise étincelles feu électrique"
+  },
+  "it": {
+   "names": "incendio elettrico presa scintille cavi apparecchio",
+   "terms": "presa scintille incendio elettrico"
+  },
+  "ka": {
+   "names": "ელექტრო ხანძარი სადენი როზეტი ნაპერწკლები გაყვანილობა იწვის",
+   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
+  },
+  "pl": {
+   "names": "pożar instalacji elektrycznej gniazdko iskrzy kable",
+   "terms": "gniazdko iskrzy pożar instalacji"
+  },
+  "ru": {
+   "names": "электропроводка проводка горит искрит розетка щиток электроприбор удлинитель"
+  },
+  "uk": {
+   "names": "пожежа електропроводка розетка іскрить проводка горить",
+   "terms": "розетка іскрить проводка горить"
+  }
+ },
+ "home-fire-plan": {
+  "de": {
+   "names": "Brandschutz Fluchtplan Rauchmelder Übung"
+  },
+  "en": {
+   "names": "fire drill smoke alarm escape plan detectors"
+  },
+  "es": {
+   "names": "plan evacuación detector humo simulacro"
+  },
+  "fr": {
+   "names": "plan évacuation détecteur fumée exercice"
+  },
+  "it": {
+   "names": "piano evacuazione rilevatore fumo esercitazione"
+  },
+  "ka": {
+   "names": "ევაკუაციის გეგმა კვამლის დეტექტორი წვრთნა"
+  },
+  "pl": {
+   "names": "plan ewakuacji czujnik dymu ćwiczenia"
+  },
+  "ru": {
+   "names": "план выхода при пожаре пожарная безопасность тренировка датчик извещатель сигнализация"
+  },
+  "uk": {
+   "names": "план евакуації датчик диму тренування"
+  }
+ },
+ "oven-fire": {
+  "de": {
+   "names": "Backofen Mikrowelle brennt Ofenbrand"
+  },
+  "en": {
+   "names": "oven microwave toaster oven fire burning"
+  },
+  "es": {
+   "names": "horno microondas fuego ardiendo"
+  },
+  "fr": {
+   "names": "four micro-ondes feu brûle"
+  },
+  "it": {
+   "names": "forno microonde fuoco brucia"
+  },
+  "ka": {
+   "names": "ღუმელი მიკროტალღური იწვის"
+  },
+  "pl": {
+   "names": "piekarnik mikrofalówka pali ogień"
+  },
+  "ru": {
+   "names": "горит духовка духовке духовки микроволновка микроволновке свч"
+  },
+  "uk": {
+   "names": "духовка мікрохвильовка горить"
+  }
+ },
+ "public-building-fire": {
+  "de": {
+   "names": "HotelbrandFeueralarm",
+   "terms": "Hotel Schule Büro Hotelbrand Feueralarm",
+   "exact": [
+    "Hotelbrand Feueralarm"
+   ]
+  },
+  "en": {
+   "names": "firealarm",
+   "terms": "hotel hostel school office shop public building",
+   "exact": [
+    "fire alarm"
+   ]
+  },
+  "es": {
+   "names": "incendioalarma",
+   "terms": "hotel escuela oficina comercial incendio alarma",
+   "exact": [
+    "incendio alarma"
+   ]
+  },
+  "fr": {
+   "names": "incendiealarme",
+   "terms": "hôtel école bureau incendie alarme",
+   "exact": [
+    "incendie alarme"
+   ]
+  },
+  "it": {
+   "names": "incendio",
+   "terms": "albergo hotel scuola ufficio"
+  },
+  "ka": {
+   "names": "ხანძარი",
+   "terms": "სასტუმროში სკოლაში ოფისში"
+  },
+  "pl": {
+   "names": "pożar",
+   "terms": "hotelu szkole biurze"
+  },
+  "ru": {
+   "names": "пожар",
+   "terms": "гостинице отеле школе офисе кинотеатре общественное здание"
+  },
+  "uk": {
+   "names": "пожежа",
+   "terms": "готелі школі офісі"
+  }
+ },
+ "smoke-inhalation": {
+  "de": {
+   "names": "Rauchvergiftung Rauch eingeatmet",
+   "exact": [
+    "Rauchvergiftung"
+   ]
+  },
+  "en": {
+   "names": "smoke fumes soot hoarse",
+   "terms": "inhaled inhaling inhalation",
+   "exact": [
+    "smoke inhalation"
+   ]
+  },
+  "es": {
+   "names": "inhalación humo inhalé respiré",
+   "exact": [
+    "inhalación de humo"
+   ]
+  },
+  "fr": {
+   "names": "fumée respiré",
+   "exact": [
+    "inhalation de fumée"
+   ]
+  },
+  "it": {
+   "names": "inalazione fumo respirato inalato",
+   "exact": [
+    "inalazione di fumo"
+   ]
+  },
+  "ka": {
+   "names": "კვამლით კვამლი ჩავისუნთქე",
+   "exact": [
+    "კვამლით მოწამვლა"
+   ]
+  },
+  "pl": {
+   "names": "dymem wdychanie nawdychałem",
+   "exact": [
+    "zatrucie dymem"
+   ]
+  },
+  "ru": {
+   "names": "надышался надышалась наглотался вдохнул вдыхание дымом гарью",
+   "exact": [
+    "надышался дымом"
+   ]
+  },
+  "uk": {
+   "names": "надихався надихалась вдихнув димом",
+   "exact": [
+    "надихався димом"
+   ]
+  }
+ },
+ "stairwell-smoke": {
+  "de": {
+   "names": "Rauch Treppenhaus Flur Nachbarwohnung"
+  },
+  "en": {
+   "names": "smoke stairwell stairway corridor hallway",
+   "exact": [
+    "smoke stairwell stairway corridor hallway neighbour apartment block"
+   ]
+  },
+  "es": {
+   "names": "humo escalera pasillo vecinos edificio"
+  },
+  "fr": {
+   "names": "fumée escalier couloir voisins immeuble"
+  },
+  "it": {
+   "names": "fumo scale corridoio condominio",
+   "terms": "vicini"
+  },
+  "ka": {
+   "names": "სადარბაზოში კვამლი კიბეზე მეზობელთან"
+  },
+  "pl": {
+   "names": "dym klatce schodowej korytarzu sąsiadów"
+  },
+  "ru": {
+   "names": "дым подъезде подъезд лестнице лестничная площадка соседи соседей коридоре"
+  },
+  "uk": {
+   "names": "дим підʼїзді сходах сусідів коридор"
+  }
+ },
+ "wildfire-preparation": {
+  "de": {
+   "names": "Waldbrand Vorsorge Vorbereitung Vegetation"
+  },
+  "en": {
+   "names": "prepare wildfire season defensible space vegetation"
+  },
+  "es": {
+   "names": "prevención incendios forestales vegetación preparación"
+  },
+  "fr": {
+   "names": "prévention feux forêt débroussaillage"
+  },
+  "it": {
+   "names": "prevenzione incendi boschivi vegetazione"
+  },
+  "ka": {
+   "names": "ტყის ხანძრის პრევენცია მომზადება მცენარეულობა"
+  },
+  "pl": {
+   "names": "przygotowanie pożar lasu roślinność"
+  },
+  "ru": {
+   "names": "подготовка сезон лесных пожаров расчистка участок"
+  },
+  "uk": {
+   "names": "підготовка лісових пожеж ділянка"
+  }
+ },
+ "wildfire-trapped": {
+  "de": {
+   "names": "eingeschlossen Fluchtweg abgeschnitten"
+  },
+  "en": {
+   "names": "wildfire trapped forest escape blocked surrounded"
+  },
+  "es": {
+   "names": "atrapado rodeado salida bloqueada"
+  },
+  "fr": {
+   "names": "encerclé bloqué piégé"
+  },
+  "it": {
+   "names": "intrappolato circondato strada bloccata"
+  },
+  "ka": {
+   "names": "გზა ჩაკეტილია ალყაში"
+  },
+  "pl": {
+   "names": "odcięta droga uwięziony"
+  },
+  "ru": {
+   "names": "лесной пожар отрезал дорогу окружил огонь лесу ловушка"
+  },
+  "uk": {
+   "names": "відрізала шлях оточив вогонь"
   }
  },
  "abdominal-injury": {
@@ -10976,42 +11351,6 @@
    "terms": "зворотне живлення генератор розетка"
   }
  },
- "battery-warning": {
-  "de": {
-   "names": "Akku aufgebläht zischt heiß",
-   "terms": "Akku aufgebläht zischt heiß"
-  },
-  "en": {
-   "names": "swollen hissing"
-  },
-  "es": {
-   "names": "batería hinchada silba caliente",
-   "terms": "batería hinchada silba caliente"
-  },
-  "fr": {
-   "names": "batterie gonflée siffle brûlante",
-   "terms": "batterie gonflée siffle brûlante"
-  },
-  "it": {
-   "names": "batteria gonfia sibila calda",
-   "terms": "batteria gonfia sibila calda"
-  },
-  "ka": {
-   "names": "ბატარეა გაბერილი ცხელია შიშინებს",
-   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
-  },
-  "pl": {
-   "names": "bateria spuchnięta syczy gorąca",
-   "terms": "bateria spuchnięta syczy gorąca"
-  },
-  "ru": {
-   "names": "вздулся шипит"
-  },
-  "uk": {
-   "names": "акумулятор здувся шипить гарячий",
-   "terms": "акумулятор здувся шипить гарячий"
-  }
- },
  "cold-medicines": {
   "de": {
    "terms": "Medikamente Kühlung Kühlschrank"
@@ -11033,42 +11372,6 @@
   },
   "uk": {
    "terms": "ліки холод холодильник"
-  }
- },
- "electrical-fire": {
-  "de": {
-   "names": "Steckdose Funken Kabelbrand",
-   "terms": "Steckdose Funken Kabelbrand"
-  },
-  "en": {
-   "names": "socket arcing"
-  },
-  "es": {
-   "names": "enchufe chispas incendio eléctrico",
-   "terms": "enchufe chispas incendio eléctrico"
-  },
-  "fr": {
-   "names": "prise étincelles feu électrique",
-   "terms": "prise étincelles feu électrique"
-  },
-  "it": {
-   "names": "presa scintille incendio elettrico",
-   "terms": "presa scintille incendio elettrico"
-  },
-  "ka": {
-   "names": "როზეტი ნაპერწკლები გაყვანილობა იწვის",
-   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
-  },
-  "pl": {
-   "names": "gniazdko iskrzy pożar instalacji",
-   "terms": "gniazdko iskrzy pożar instalacji"
-  },
-  "ru": {
-   "names": "искрит розетка"
-  },
-  "uk": {
-   "names": "розетка іскрить проводка горить",
-   "terms": "розетка іскрить проводка горить"
   }
  },
  "electricity-water": {
@@ -11389,7 +11692,8 @@
    "terms": "Batteriespeicher Haus Rauch"
   },
   "en": {
-   "names": "BESS"
+   "names": "BESS",
+   "terms": "storage solar garage cabinet vapour"
   },
   "es": {
    "names": "batería doméstica humo",
@@ -11412,7 +11716,8 @@
    "terms": "magazyn energii dym"
   },
   "ru": {
-   "names": "накопитель"
+   "names": "накопитель",
+   "terms": "энергии солнечная гараж"
   },
   "uk": {
    "names": "домашній накопичувач дим",
@@ -13557,35 +13862,6 @@
   },
   "ka": {
    "names": "სეფსისი"
-  }
- },
- "smoke-inhalation": {
-  "en": {
-   "names": "smoke inhalation"
-  },
-  "ru": {
-   "names": "надышался дымом"
-  },
-  "de": {
-   "names": "Rauchvergiftung"
-  },
-  "fr": {
-   "names": "inhalation de fumée"
-  },
-  "es": {
-   "names": "inhalación de humo"
-  },
-  "it": {
-   "names": "inalazione di fumo"
-  },
-  "pl": {
-   "names": "zatrucie dymem"
-  },
-  "uk": {
-   "names": "надихався димом"
-  },
-  "ka": {
-   "names": "კვამლით მოწამვლა"
   }
  },
  "suicide-risk": {
