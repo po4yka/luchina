@@ -23,13 +23,15 @@ from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
 OUTPUT = Path(__file__).resolve().parent.parent / "Luchina/Resources/Bodies"
 # Age and height positions on the MakeHuman scales for an average person, for the male and the female half of the mix.
+# `press` is the distance from the neck to the middle of the lower half of the breastbone, for a trunk of scale 1. The place is 12 mm above
+# the line of the nipples in the adult and the child, and 5 mm below it in the infant.
 FIGURES = {
-    "adult": {"age": 0.779, "height": {"male": 0.391, "female": 0.347}},
-    "child": {"age": 0.301, "height": {"male": 0.340, "female": 0.381}},
+    "adult": {"age": 0.779, "height": {"male": 0.391, "female": 0.347}, "press": 0.21},
+    "child": {"age": 0.301, "height": {"male": 0.340, "female": 0.381}, "press": 0.18},
     # An infant of 6 months. The mix gives the size of the head for the length of the body, and `length` the medians of the WHO
     # growth standards: 66.7 cm long, 42.8 cm around the head. The scale by height does not fit, so `scale` is the scale of the trunk
     # and `face` the scale of the head.
-    "infant": {"age": 0.0, "height": {"male": 0.21, "female": 0.21}, "length": 0.667, "scale": 0.46, "face": 0.70},
+    "infant": {"age": 0.0, "height": {"male": 0.21, "female": 0.21}, "length": 0.667, "scale": 0.46, "face": 0.70, "press": 0.172},
 }
 AGES = ["newborn", "baby", "child", "young", "old"]
 # The face moves with the head. These joints of the source rig join their parent.
@@ -89,7 +91,7 @@ class Source:
     """The neutral MakeHuman mesh, blended to an age and height, with the joints of the default rig."""
 
     def __init__(self, root, figure, units=None, shape=None, expressions=None):
-        data, self.scale, self.face = root / "src/anny/data/mpfb2", figure.get("scale"), figure.get("face")
+        data, self.scale, self.face, self.breastbone = root / "src/anny/data/mpfb2", figure.get("scale"), figure.get("face"), figure["press"]
         vertices, uvs, groups, group = [], [], {}, None
         for line in (data / "3dobjs/base.obj").read_text().splitlines():
             p = line.split()
@@ -416,7 +418,7 @@ class Body:
         """The press of the compressions and the rise of a rescue breath. Both change only the front."""
         x, k = self.points, self.scale
         # The middle of the lower half of the breastbone.
-        y = self.at("neck01")[1] - 0.21 * k
+        y = self.at("neck01")[1] - self.source.breastbone * k
         line = (abs(x[:, 0]) < 0.02 * k) & (abs(x[:, 1] - y) < 0.02 * k) & (x[:, 2] > 0) & ~self.arm
         center = np.array([0, y, x[line, 2].max()])
         front = ramp(x[:, 2], center[2] - 0.13 * k, center[2] - 0.05 * k) * ~self.arm

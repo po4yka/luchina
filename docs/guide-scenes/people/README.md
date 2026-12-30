@@ -144,6 +144,33 @@ Known limits: the picture does not show the removal of the clothes and of the ba
 
 The card has a change of helpers every one to two minutes in step 5, but the scene of step 5 has one helper. The approval of the owner is for version 1. Version 2 needs a new approval.
 
+#### Child and infant CPR, 19 scenes
+
+Comparison on 2026-12-30 and 2026-12-31 of 18 scenes with the text of the [card](../../../Luchina/Resources/Guides/cpr-child.json). The region is the UK. The sources of the card are the RCUK guidelines of 2025-10-27 for paediatric life support, adult basic life support and first aid, and the NHS page of 2026-05-21 on the resuscitation of a child. The [review record](../../../Luchina/Resources/Guides/Reviews/cpr-child.json) has the checks of the card with these sources. The scenes add no facts to the card. This is a check by two models. It is not a medical review.
+
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the card, all captions and one picture for each caption. Neither saw the answer of the other. They did three rounds. The third round also covered the translations of all captions, titles and descriptions into the eight other languages.
+
+| Step | Finding | Result from the card |
+| --- | --- | --- |
+| 1 | The hand stayed above the shoulder. "Call for help" looked like a shout. | Corrected. The hand touches the near shoulder. The caption names the emergency number and the speaker. |
+| 2 | The advice to stay with the child had no condition. | Corrected. The caption says "and the call connects". |
+| 3 | The usual tilt came before the case of a neck injury. The fingertips went past the bone of the chin. | Corrected. The case of an injury comes first. The two fingertips are on the bone. |
+| 4 | The check took longer than 10 seconds. The start of CPR had no condition. | Corrected. The check takes less than 10 seconds. The caption says "if the child does not respond". |
+| 5 | The mouth stayed on the face for a long time. The second way to breathe for an infant was missing. | Corrected. The scenes say that they are slow. The caption gives both ways. |
+| 6 | The caption had no limit of attempts. | Corrected. The caption says "fewer than 5 attempts". |
+| 7 | The scene of the infant did not show the heel of the hand. The start of compressions had no condition. | Corrected. |
+| 7 to 9, 14, 15 | The hand looked too low on the chest. | Confirmed by a measurement on the model and corrected. The place was 11 mm below the line of the nipples of the child and 22 mm below that of the infant. It is now 12 mm above this line in the child, as in the adult, and 5 mm below it in the infant. |
+| 7, 8 | The fingers of the upper hand look near the ribs. | Not changed. They do not touch the clothes in the model. |
+| 8 | The chest stayed down during a pause. | Corrected. The pause comes after the release. |
+| 10 | The second helper is in the picture when the caption speaks of a person who is alone. | Corrected. The caption first says who goes for the device. |
+| 11 | "You" changed from one helper to the other. | Corrected. The caption names one person and the other person. |
+| 13 | The hands looked near the child. The device without a button looked like a second shock. | Corrected. The camera shows the space. The device without a button is in the caption before the button. |
+| 14 | The child had open eyes and a raised arm in the caption about the card "Unconscious but breathing". | Corrected. The child lies still with closed eyes and breathes. |
+| 15 | Any movement looked like a sign of life. | Corrected. The caption says "on purpose". |
+| All | Translations were not exact or not natural. For example, the tilt of the head had no direction in four languages. | Corrected, 108 translations. |
+
+Known limits: the children always wear clothes, so the pads are under the shirt and only the cables are visible. The scene of step 12 keeps the training torso. The mouth of the models does not open, so the object in step 6 lies at the lips. A row of compressions in a scene is a part of a series and not a count. The movement does not show the real force. The approval of the owner for this card is open.
+
 ### Working together
 
 Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the original 46 entries in [pair.json](pair.json). Select **Working together** in the gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.

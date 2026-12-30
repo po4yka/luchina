@@ -334,7 +334,7 @@ enum CPRStories {
         var watch = atHead
         watch.head = P.yaw(0.5) * P.tilt(0.6)
         var story = SceneStory("The person does not respond.", hold: 1.4, { var first = stage(watch, back: 0.2); first.point = face; first.focus = shot(.adultStart, [0.02, 0.50, -0.20], 0.74, yaw: -0.40, up: 0.38); return first }())
-        story.go(4, hold: 1, "Slow, laboured breathing, gasps and panting are not normal.", cycle: .init { stage, part in
+        story.go(4, hold: 2, "Slow, laboured breathing, gasps and panting are not normal.", cycle: .init { stage, part in
             // Two short gasps with a long pause between them.
             let gasp = max(0, 1 - abs(part - 0.12) * 14) + max(0, 1 - abs(part - 0.78) * 14)
             stage.people[0].breath = 0.6 * gasp

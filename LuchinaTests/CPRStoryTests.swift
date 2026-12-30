@@ -7,7 +7,8 @@ import Testing
 /// The steps of both CPR guides on the skinned bodies. Lengths are in metres.
 @Suite struct CPRStoryTests {
     static let scenes = VisualScene.allCases.filter { $0.story != nil }
-    static let child = VisualScene.allCases.filter { $0.childStory != nil }, adult = scenes.filter { !child.contains($0) }
+    static let child = scenes.filter { $0.childStory != nil }
+    static let adult = scenes.filter { $0.childStory == nil }
     private static let sides = BodyPose.Side.allCases
 
     private func people(_ scene: VisualScene, _ t: Float) -> [SceneDrawing.Figure] { scene.drawing(at: t).people }
@@ -102,6 +103,15 @@ import Testing
             let nose = patient.point("head", child.nose)
             let thumb = CPRPoses.tip(helper, "finger1", .left) - nose, index = CPRPoses.tip(helper, "finger2", .left) - nose
             #expect(simd_length(thumb) < 0.03 && simd_length(index) < 0.03 && thumb.z * index.z < 0, "\(scene) \(step)")
+        }
+    }
+
+    /// The lower half of the breastbone, as a share of the trunk below the collarbones. A larger share is on the soft end or on the belly.
+    @Test func theHandsAreNotTooLowOnTheChest() throws {
+        for (rig, place) in [(BodyRig.adult, CPRPoses.breastbone), (.child, ChildPoses.childChest), (.infant, ChildPoses.infantChest)] {
+            let joints = Dictionary(uniqueKeysWithValues: zip(rig.names, rig.rest.map(\.position.y)))
+            let top = try #require(joints["clavicle_L"]), low = try #require(joints["root"])
+            #expect((0.21 ... 0.28).contains((top - place.y) / (top - low)), "\(place)")
         }
     }
 
