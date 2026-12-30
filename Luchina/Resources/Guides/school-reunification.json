@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "building.columns.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cdcradstay": {
       "title": "What to Do to Shelter in Place for a Chemical Emergency",
@@ -79,6 +79,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -97,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you think your child is missing, call police immediately. Do not wait for pickup. Follow emergency instructions. If told to shelter, stay inside until officials give the all-clear. Check the school or day care notice. The children may have moved.",
-        "ru": "Если думаете, что ребёнок пропал, сразу звоните в полицию. Не ждите, пока начнут выдавать детей. Следуйте указаниям экстренных служб. Если велели укрыться, не выходите, пока службы не разрешат. Проверьте сообщение школы или детского сада. Детей могли перевести в другое место."
+        "en": "If you think your child is missing, call police immediately. Do not wait for pickup. Follow emergency instructions. If told to shelter, stay inside until officials give the all-clear. Check the school or day care notice. The children may have moved. If the shelter becomes unsafe or officials order evacuation, leave for a safer place. Tell rescuers when you can.",
+        "ru": "Если думаете, что ребёнок пропал, сразу звоните в полицию. Не ждите, пока начнут выдавать детей. Следуйте указаниям экстренных служб. Если велели укрыться, не выходите, пока службы не разрешат. Проверьте сообщение школы или детского сада. Детей могли перевести в другое место. Если в укрытии опасно или службы объявили эвакуацию, перейдите в безопасное место. По возможности сообщите спасателям."
       },
       "support": [
         {
@@ -120,6 +129,10 @@
         {
           "source": "ncmec",
           "passage": "What to do if your child is missing"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape from a fire"
         }
       ]
     },

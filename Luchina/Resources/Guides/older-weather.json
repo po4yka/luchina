@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "older-weather",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "az": {
+      "title": "Preparing for Emergencies",
+      "publisher": "Alzheimer’s Association",
+      "url": "https://www.alz.org/help-support/caregiving/safety/in-a-disaster",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cdchypo": {
+      "title": "Preventing Hypothermia",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "confusion": {
+      "title": "Sudden confusion (delirium)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/confusion/",
+      "region": "GB",
+      "published": "2024-05-28",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nhshypo": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2023-06-09",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "summer": {
+      "title": "Heat and Older Adults",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "age": {
+      "amount": 65,
+      "unit": "year",
+      "source": "summer",
+      "quote": "People aged 65 years or older"
+    }
+  },
+  "title": {
+    "en": "Check on an older person in heat or cold",
+    "ru": "Пожилой человек один в жару или холод"
+  },
+  "scope": {
+    "en": "For a relative, neighbour or caregiver.",
+    "ru": "Для родственника, соседа или помощника."
+  },
+  "terms": {
+    "en": "elderly alone extreme heat cold winter check neighbour",
+    "ru": "пожилой один жара холод мороз сосед проверить отопление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call now for sudden confusion, suspected heatstroke or hypothermia. In heat, watch for very high temperature, hot skin, poor coordination, rapid heartbeat, breathing problems, seizures or collapse. In cold, watch for shivering, slow breathing, slurred speech, drowsiness, unusual tiredness, clumsy hands or cold skin. For suspected hypothermia move to warmth and remove wet clothing. Cover with dry blankets. Do not use direct heat. See “Hypothermia”.",
+        "ru": "Сразу вызывайте скорую при внезапной спутанности, подозрении на тепловой удар или переохлаждение. В жару опасны очень высокая температура, горячая кожа, нарушение координации, частый пульс, проблемы с дыханием, судороги или потеря сознания. На холоде — дрожь, редкое дыхание, невнятная речь, сонливость, необычная усталость, неловкость рук или холодная кожа. При подозрении на переохлаждение перенесите в тепло и снимите мокрую одежду. Укройте сухими одеялами. Не применяйте прямой нагрев. См. «Переохлаждение»."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Heatstroke"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "Hypothermia"
+        },
+        {
+          "source": "cdchypo",
+          "passage": "First aid"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "What to do while waiting for help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical care immediately for heat symptoms in people aged {age} years or older, even cramps, headache, nausea or vomiting. Suspect heatstroke? Call now. Move to a cool place, remove extra clothing and cool with cool wet cloths and fanning. See “Heatstroke and heat exhaustion”.",
+        "ru": "С {age} лет при признаках перегрева, даже спазмах, головной боли, тошноте или рвоте, немедленно обращайтесь за медицинской помощью. Подозреваете тепловой удар? Вызывайте скорую, переместите человека в прохладное место, снимите лишнюю одежду, охлаждайте прохладной влажной тканью и обмахивайте. См. «Тепловой удар и перегрев»."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action and cooling"
+        },
+        {
+          "source": "summer",
+          "passage": "Signs of heat-related illness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree on regular calls and visits and a backup helper. Check the forecast, room temperature and whether the person can reach a safer place. In hot weather visit at least twice a day.",
+        "ru": "Договоритесь о регулярных звонках, визитах и запасном помощнике. Следите за прогнозом, температурой в комнате и возможностью перейти в безопасное место. В жару навещайте как минимум дважды в день."
+      },
+      "support": [
+        {
+          "source": "summer",
+          "passage": "Check on older adults"
+        },
+        {
+          "source": "az",
+          "passage": "Extreme temperatures"
+        },
+        {
+          "source": "summer",
+          "passage": "Caregivers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In heat, arrange a cool place and drinking water. If a doctor limits fluids or the person takes water pills, ask the doctor how much to drink. Otherwise, encourage the person to drink more water than usual without waiting for thirst.",
+        "ru": "В жару обеспечьте прохладное место и питьевую воду. Если врач ограничил жидкость или человек принимает мочегонные препараты, уточните у врача, сколько пить. В остальных случаях предложите человеку пить больше воды, чем обычно, не дожидаясь жажды."
+      },
+      "support": [
+        {
+          "source": "summer",
+          "passage": "Stay cool and hydrated"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In cold weather check heating, dry layers of clothing and safe paths. Arrange help with outdoor errands and a warm place if the home is cold. If hypothermia is suspected, call now, move to warmth, remove wet clothing and gently warm the trunk. See “Hypothermia”. Cover with dry blankets or layers. Do not use direct heat.",
+        "ru": "В холод проверьте отопление, наличие сухой многослойной одежды и безопасность дорожек. Организуйте помощь с делами на улице и тёплое место, если дома холодно. При подозрении на переохлаждение вызовите скорую, перенесите в тепло, снимите мокрую одежду и мягко согревайте туловище. См. «Переохлаждение». Укройте сухими одеялами или сухой одеждой в несколько слоёв. Не применяйте прямой нагрев."
+      },
+      "support": [
+        {
+          "source": "az",
+          "passage": "Extreme cold"
+        },
+        {
+          "source": "cdchypo",
+          "passage": "Prevent hypothermia"
+        },
+        {
+          "source": "cdchypo",
+          "passage": "First aid"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "What to do while waiting for help"
+        }
+      ]
+    }
+  ]
+}

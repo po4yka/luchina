@@ -93,17 +93,30 @@
       ["terrain", "Each part of the written plan opens onto the corresponding stretch of the route the family practises together.", "Step through the written plan and locate each corresponding stop in the family practice route."]
     ]
   },
+  "family-drill": {
+    "version": 1,
+    "content": "f8676215ea666df7",
+    "steps": [
+      ["communication", "The family announces a drill and assigns a helper to each person who needs one.", "Ask each participant to show their first action."],
+      ["decision", "Emergency call practice", "Text first. Check that the exercise never starts a call. Find what to say after an accidental call."],
+      ["communication", "A contact outside the region agrees to a practice message.", "Put the phone away and find the number on paper. Do not imply delivery."],
+      ["terrain", "A route leads to the backup meeting point outside the area.", "Distinguish the backup from the nearby meeting point."],
+      ["home", "The household stays indoors with two sources of official alerts.", "Remove one source and locate the other. Wait for official clearance."],
+      ["communication", "The family compares the revised plan with the copies held by caregivers.", "Identify which copy still has an old contact."]
+    ]
+  },
   "food-supply": {
     "version": 1,
-    "content": "de77abf620d16367",
+    "content": "a34f46e077760712",
     "steps": [
-      ["supplies", "Day rows compare the minimum supply period on the card with foods that need neither refrigeration nor cooking.", "Compare the day rows with the minimum period on the card. Check which foods remain usable with the fridge and cooker unavailable."],
-      ["supplies", "Example families choose foods they eat from canned meat, fruit and vegetables, dried fruit, dry cereal, bars and peanut butter. Unselected foods stay on the tray.", "Compare two example family selections and identify which foods move to each shelf and which remain on the tray."],
-      ["hand", "A hand turns a manual opener before storing it with the canned food.", "Turn the opener to see the hand mechanism, then locate it beside the cans on the shelf."],
-      ["supplies", "Bottled water forms a row for each person and day. The rows follow the daily and duration minimums on the card.", "Change the example household size and count the daily bottle groups per person across the minimum period."],
-      ["supplies", "Separate shelf sections open for special diets, ready-made infant formula and pet food. The last two show the matching guides.", "Open each shelf section and match the infant and pet supplies to their own guides."],
-      ["home", "Cans move to cool, dry storage. In the flood risk view all food moves to high shelves.", "Switch on the flood risk view and check that the whole food supply moves up, including food outside cans."],
-      ["supplies", "Date checks separate old food for replacement. Swollen, dented or rusty cans stay out of the food supply and reveal the warning guide.", "Rotate each can to inspect its ends and sides. Distinguish damage from the separate date check."]
+      ["decision", "Food reserve", "Text first. Check the UK power-cut planning scope."],
+      ["decision", "Familiar food", "Text first. Confirm that the chosen supplies can be eaten without cooking."],
+      ["hand", "Manual opener", "Trace the handle and pivot beside the stored tins."],
+      ["decision", "Drinking water", "Text first. Read the per-person amount separately from duration."],
+      ["decision", "Infant and pet supplies", "Text first. Locate the cup fallback if safe washing is impossible."],
+      ["decision", "Storage", "Text first. Keep supplies above flood level."],
+      ["decision", "Rotation", "Text first. Find the expiry and replacement check."],
+      ["decision", "Damaged containers", "Text first. Reject suspect containers without tasting."]
     ]
   },
   "generator-safety": {
@@ -150,7 +163,7 @@
   },
   "pets": {
     "version": 1,
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "steps": [
       ["decision", "In a fire, the person leaves immediately and alerts firefighters to anyone still inside.", "No search or return for a pet can delay the exit."],
       ["pair", "In a planned evacuation the person and pets cross the doorway together.", "Follow the dog and the cat. This example is for a safe departure without a fire."],
@@ -580,6 +593,90 @@
       ["decision", "Even with home backup, the provider or a mobile tower can lose power. Keep a charged phone, a power bank, a battery radio and important numbers on paper. Limit phone use and turn on power saving. Find local stations and listen for official updates.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Agree when to check in with family and who will relay news. For family updates, try short texts first. Ask for a reply.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "In danger, call the local emergency number immediately, even if your provider has no signal. Another network may carry the call. If it fails, seek help nearby if safe. Try a wired landline if available.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "accessible-alerts": {
+    "version": 1,
+    "content": "fd74dac25a9ce90f",
+    "steps": [
+      ["communication", "The listener selects a warning format and a helper.", "Switch from speech to text and check that the helper follows the selected channel."],
+      ["equipment", "A text alert and a flashing light work without sound.", "Mute the device and find the backup batteries."],
+      ["equipment", "A warning plays beside a route with spoken directions.", "Hide the screen and follow the direction changes by sound."]
+    ]
+  },
+  "child-coping": {
+    "version": 1,
+    "content": "eeb106d9c3469a69",
+    "steps": [
+      ["decision", "Listening without pressure", "Text first. Find the invitation to talk and the option to stay silent."],
+      ["home", "The news screen switches off as a family returns to its routine.", "Identify an ordinary activity away from the news."],
+      ["decision", "Worsening distress", "Text first. Check that worsening symptoms need help before the time limit."]
+    ]
+  },
+  "child-support": {
+    "version": 1,
+    "content": "35a2249b7b6240af",
+    "steps": [
+      ["decision", "Planning with the child and the care team", "Text first. Identify who knows how to meet the support need."],
+      ["supplies", "Communication aids and essential medical equipment go into the travel kit.", "Disconnect mains power and identify the backup."],
+      ["communication", "A helper gives a short explanation and waits for a gesture.", "Find the pause for the child to respond."]
+    ]
+  },
+  "fall-prevention": {
+    "version": 1,
+    "content": "b36a8ec55cbc4737",
+    "steps": [
+      ["decision", "Review after a fall", "Text first. Identify the check even when there is no visible injury."],
+      ["home", "Loose cables and rugs move out of a lit path.", "Follow the full path from the bed to the door."],
+      ["equipment", "A shoe rests flat with the tread visible.", "Compare the fit and grip before the person moves."]
+    ]
+  },
+  "infant-sleep": {
+    "version": 1,
+    "content": "092cce3432893a0e",
+    "steps": [
+      ["home", "A baby lies on the back on a flat sleep surface.", "Inspect the head and the surface from the side."],
+      ["home", "The cot stands beside the adult bed.", "Check that the two sleep surfaces stay separate."],
+      ["home", "Toys and loose bedding move out of the cot.", "Check the full perimeter for remaining soft objects."]
+    ]
+  },
+  "older-weather": {
+    "version": 1,
+    "content": "8de9e403bf392939",
+    "steps": [
+      ["decision", "Sudden confusion or exposure to heat or cold", "Text first. Find the emergency action and initial protection from cold."],
+      ["decision", "Heat symptoms in an older adult", "Text first. Check the action for mild symptoms and the emergency route."],
+      ["communication", "A helper and a backup arrange visits on a heat warning day.", "Find the second visit and the backup contact."],
+      ["decision", "Water during heat", "Text first. Identify both reasons to ask a doctor about fluid intake."],
+      ["home", "A helper checks heating, warm clothes and the route outside.", "Separate prevention from first aid for suspected hypothermia."]
+    ]
+  },
+  "pet-livestock": {
+    "version": 1,
+    "content": "229d19600a6add4c",
+    "steps": [
+      ["supplies", "Identification and health records go into a travel folder.", "Match each record to its animal without real personal data."],
+      ["terrain", "A trailer moves along a primary and a backup route.", "Block the first route and locate a trained helper."],
+      ["supplies", "Feed and drinking water stay separate by species.", "Find the supply for each group."],
+      ["decision", "Evacuation is impossible", "Text first. Find the local hazard plan before selecting shelter."]
+    ]
+  },
+  "pet-small": {
+    "version": 1,
+    "content": "6a090483eeb8e719",
+    "steps": [
+      ["equipment", "A bird travel cage closes before transport.", "Inspect the door and the housing at the destination."],
+      ["equipment", "A reptile enclosure fits in a secure travel space.", "Compare transport and longer stays."],
+      ["equipment", "A small mammal carrier closes with ventilation clear.", "Inspect the gaps and fastening from both sides."]
+    ]
+  },
+  "school-pickup": {
+    "version": 1,
+    "content": "75aa4d78b268e65b",
+    "steps": [
+      ["decision", "An emergency at school", "Text first. Find the instruction to wait for school directions."],
+      ["communication", "Staff confirm the collection point before departure.", "Compare the school address and the designated pickup site."],
+      ["communication", "The family names a backup adult for pickup.", "Check that the school knows who can collect the child."]
     ]
   }
 }

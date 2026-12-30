@@ -1,0 +1,144 @@
+{
+  "content": "6ee6be1ebff645b8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "30c398f8a943f006",
+      "findings": [
+        {
+          "text": "Step 1: Skin and eye exposure is within scope, but immediate decontamination is omitted. If the product label directs flushing with water, do so promptly when safe and contact a veterinarian immediately.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        },
+        {
+          "text": "Step 1: Russian limits collapse to loss of consciousness. Include sudden collapse even when the animal remains conscious.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        },
+        {
+          "text": "Step 1: The animal poison service appears only in the prohibition on treatment. Include it as an immediate contact option where available, distinguish it from human poison control and note that fees may apply.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8997ad63fa58c345",
+      "findings": [
+        {
+          "text": "Step 1: Calling first can delay label-directed decontamination. For exposed skin or eyes, start the specified water flush immediately if safe and contact a veterinarian without delay.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        },
+        {
+          "text": "Step 1: The English emergency transport criteria omit loss of consciousness, which the Russian text includes. Explicitly include unconsciousness and declining consciousness in both languages.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "df4847b95e62444e",
+      "findings": [
+        {
+          "text": "Step 1 (EN): The instruction specifies water whenever the label calls for flushing, even if it specifies another fluid. Use water only when the label directs flushing with water, as in the Russian text.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53694f23d2d6249a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "53694f23d2d6249a",
+      "findings": [
+        {
+          "text": "Step 1: The scope includes inhaled poisons, but no step says to get the animal away from fumes, or not to enter a contaminated space if unsafe. Add this so the owner is not exposed and the animal's exposure does not continue.",
+          "resolution": "Step 1 protects the rescuer and specifies fresh air when safe."
+        },
+        {
+          "text": "Step 1 (RU): \"Внезапное падение\" suggests an accidental fall, not collapse. Say the animal suddenly becomes very weak, falls or cannot stand.",
+          "resolution": "The Russian text now describes sudden weakness or inability to stand."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1267bf7bf8865dd0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1267bf7bf8865dd0",
+      "findings": [
+        {
+          "text": "Step 1 (both languages): Removal from ongoing exposure is addressed only for fumes. Pet Poison Helpline, ‘Triaging a Potentially Poisoned Pet’, says to remove the pet from the affected area first to prevent further exposure. Stop further exposure immediately if safe, regardless of the exposure route.",
+          "resolution": "Step 1 first stops exposure by any route if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ddfeb1e71ddc01cd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ddfeb1e71ddc01cd",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Excessive bleeding is missing from the immediate emergency transport criteria. Pet Poison Helpline, “Triaging a Potentially Poisoned Pet,” explicitly requires immediate veterinary care for excessive bleeding. Add it to the emergency signs.",
+          "resolution": "Step 1 includes heavy bleeding as an emergency sign in both languages."
+        },
+        {
+          "text": "Step 1 (RU): “В ветклинику” loses the English requirement for emergency veterinary care. Cornell’s “Urgent Care” excludes collapse, respiratory distress and seizures from ordinary urgent care. Specify “в ветеринарную клинику неотложной помощи” to avoid misrouting.",
+          "resolution": "The Russian text now specifies an emergency veterinary clinic."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6ee6be1ebff645b8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6ee6be1ebff645b8",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

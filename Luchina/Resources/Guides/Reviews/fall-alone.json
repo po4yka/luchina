@@ -1,0 +1,89 @@
+{
+  "content": "d0607250c4064bc9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5d215a71baf3b610",
+      "findings": [
+        {
+          "text": "Step 1: Russian «бедро» does not clearly cover the hip joint. Include «тазобедренный сустав» explicitly in the emergency criteria.",
+          "resolution": "Step 1 names the hip joint, major trauma, bleeding, pain, open fractures and changes of sensation or temperature. See NHS Falls and St John Ambulance fractures."
+        },
+        {
+          "text": "Steps 1 and 4: The guide omits emergency escalation for heavy bleeding, severe pain, abnormal limb shape or colour, visible bone and suspected fracture after a major accident. Add these before the routine medical-advice branch.",
+          "resolution": "Step 1 names the hip joint, major trauma, bleeding, pain, open fractures and changes of sensation or temperature. See NHS Falls and St John Ambulance fractures."
+        },
+        {
+          "text": "Steps 2–3: Instructions to bang on surfaces and reach for coverings precede the warning to stay still with suspected serious injury. State the movement restriction first and prioritize shouting or an accessible alarm.",
+          "resolution": "Steps 2–3 place the movement restriction before signalling and allow action to escape danger. Only safe signalling or covering is suggested."
+        },
+        {
+          "text": "Step 4: Both versions switch to referring to another person despite the self-help scope. Address the reader directly, especially for feeling unwell and seeking urgent advice.",
+          "resolution": "Step 4 uses the second person throughout and keeps immediate assessment for suspected fractures."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d91b218b5c052007",
+      "findings": [
+        {
+          "text": "Steps 1–2: Severe bleeding triggers a call but no action to control it while waiting. Give immediate pressure instructions, avoiding pressure directly over a suspected fracture or protruding bone.",
+          "resolution": "Step 2 directs pressure around a possible fracture and excludes direct pressure on it. See St John Ambulance."
+        },
+        {
+          "text": "Step 1: The emergency criteria omit a suspected fracture after a major accident and changes in sensation around an injured limb. Include both as reasons to call immediately.",
+          "resolution": "Step 1 names the hip joint, major trauma, bleeding, pain, open fractures and changes of sensation or temperature. See NHS Falls and St John Ambulance fractures."
+        },
+        {
+          "text": "Step 1: An open fracture is not explained. A wound over a suspected fracture requires emergency help even when no bone is visible.",
+          "resolution": "Step 1 names the hip joint, major trauma, bleeding, pain, open fractures and changes of sensation or temperature. See NHS Falls and St John Ambulance fractures."
+        },
+        {
+          "text": "Steps 2–3: The blanket instruction to remain still after any injury conflicts with the subsequent movement advice and lacks an immediate-danger exception. Specify when to remain still and allow essential movement to escape danger.",
+          "resolution": "Steps 2–3 place the movement restriction before signalling and allow action to escape danger. Only safe signalling or covering is suggested."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5236c295150c2f7b",
+      "findings": [
+        {
+          "text": "Step 1: The emergency criteria omit an unusually hot sensation at a suspected fracture site. Include this alongside coldness, tingling and numbness.",
+          "resolution": "Step 1 names the hip joint, major trauma, bleeding, pain, open fractures and changes of sensation or temperature. See NHS Falls and St John Ambulance fractures."
+        },
+        {
+          "text": "Step 2: The English instruction to press around a protruding bone or suspected break can still permit pressure directly on an open fracture wound. Specify pressure around the wound, avoiding the bone and suspected fracture site.",
+          "resolution": "Step 2 directs pressure around a possible fracture and excludes direct pressure on it. See St John Ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d0607250c4064bc9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d0607250c4064bc9",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

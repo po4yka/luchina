@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "infant-sleep",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "sleep": {
+      "title": "Providing Care for Babies to Sleep Safely",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/",
+      "region": "US",
+      "published": "2024-09-17",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "room": {
+      "amount": 6,
+      "unit": "month",
+      "source": "sleep",
+      "quote": "at least 6 months old"
+    }
+  },
+  "title": {
+    "en": "Safe sleep away from home",
+    "ru": "Безопасный сон младенца при эвакуации"
+  },
+  "scope": {
+    "en": "At a shelter or temporary home, for naps and at night.",
+    "ru": "В убежище или временном жилье, днём и ночью."
+  },
+  "terms": {
+    "en": "baby sleep cot crib shelter bedding",
+    "ru": "сон грудничок спать кроватка люлька укрытие"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Put the baby on their back for every sleep. Ask for a safety-approved crib or bassinet with a firm, flat, level surface and a fitted sheet.",
+        "ru": "Для любого сна укладывайте младенца на спину. Попросите детскую кроватку или люльку, отвечающую требованиям безопасности, с твёрдой ровной горизонтальной поверхностью и натяжной простынёй."
+      },
+      "support": [
+        {
+          "source": "sleep",
+          "passage": "Safe sleep recommendations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the baby’s sleep space in your room but separate from your bed. If no crib is available, ask shelter staff for a safe infant sleep space. Ideally share a room until at least {room} months of age.",
+        "ru": "Расположите спальное место ребёнка в вашей комнате отдельно от вашей постели. Если кроватки нет, попросите сотрудников убежища найти безопасное спальное место для младенца. Лучше спать в одной комнате минимум до {room} месяцев."
+      },
+      "support": [
+        {
+          "source": "sleep",
+          "passage": "Room sharing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep pillows, loose sheets, blankets, toys and bumpers out. Do not cover the head. Check for sweating or a hot chest. These signs warn of overheating. Avoid overheating.",
+        "ru": "Уберите подушки, свободные простыни, одеяла, игрушки и мягкие бортики. Не накрывайте голову. Проверяйте, не вспотел ли ребёнок и не горячая ли у него грудь. Это признаки перегрева. Не перегревайте малыша."
+      },
+      "support": [
+        {
+          "source": "sleep",
+          "passage": "Soft bedding and overheating"
+        }
+      ]
+    }
+  ]
+}

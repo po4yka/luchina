@@ -1,5 +1,5 @@
 {
-  "content": "6facbce73b2d2ff8",
+  "content": "762f87e9e3ef7aa9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -74,6 +74,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "6facbce73b2d2ff8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6facbce73b2d2ff8",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): the shelter instruction is unconditional. Correction: leave if the shelter becomes unsafe, for example because of fire, flooding or damage, or if officials order evacuation.",
+          "resolution": "The shelter instruction now excludes a dangerous building and an evacuation order."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "762f87e9e3ef7aa9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "762f87e9e3ef7aa9",
       "findings": []
     }
   ],

@@ -6,23 +6,59 @@
   "medical": true,
   "symbol": "figure.child",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
-    "dv": {
-      "title": "Diarrhoea and vomiting",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
-      "region": "GB",
-      "published": "2023-12-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "dehyd": {
       "title": "Dehydration",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/dehydration/",
       "region": "GB",
       "published": "2026-05-01",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "dv": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fever": {
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "region": "GB",
+      "published": "2024-01-03",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "imci": {
+      "title": "Integrated Management of Childhood Illness: Treat the child",
+      "publisher": "WHO",
+      "url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci_in_servicetraining_mod03.pdf",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
@@ -32,7 +68,7 @@
       "url": "https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks",
       "region": "001",
       "published": "2026-09-29",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -74,28 +110,28 @@
       "quote": "diarrhoea for more than 7 days"
     },
     "vomiting": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "keeps being sick (vomiting) for 24 hours"
+    },
+    "dry": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a pee in the past 12 hours"
+    },
+    "stay": {
       "amount": 2,
       "unit": "day",
       "source": "dv",
-      "quote": "vomiting for more than 2 days"
+      "quote": "at least 2 days"
     },
-    "water": {
-      "amount": 1,
-      "unit": "litre",
-      "source": "whoors",
-      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
-    },
-    "sugar": {
-      "amount": 6,
-      "unit": "teaspoon",
-      "source": "whoors",
-      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
-    },
-    "salt": {
-      "amount": 0.5,
-      "unit": "teaspoon",
-      "source": "whoors",
-      "quote": "half a teaspoon of salt"
+    "awake": {
+      "amount": 8,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a drink in the past 8 hours"
     }
   },
   "title": {
@@ -113,8 +149,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the child is hard to wake, confused or not responding as usual, breathes with great difficulty or with many quick short breaths, or has blue, grey, pale or blotchy skin, lips or tongue. With signs of dehydration, such as sunken eyes, call also for any breathing difficulty, quick breaths, unusual sleepiness or cold skin.",
-        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, сознание спутано, он реагирует не как обычно, дышит очень тяжело или часто и неглубоко или кожа, губы или язык синие, серые, бледные или пятнистые. При признаках обезвоживания, например запавших глазах, звоните при затруднённом или частом дыхании, необычной сонливости или холодной коже."
+        "en": "Call now for difficulty waking, confusion, unusual responses, trouble breathing, very fast or shallow breathing, cold skin or blue, grey, pale or blotchy skin, lips or tongue. Check palms and soles too. Call if no urine for {dry} hours.",
+        "ru": "Сразу вызывайте скорую, если ребёнка трудно разбудить, сознание спутано, реакция необычная, дыхание затруднённое, очень частое или поверхностное, кожа холодная, кожа, губы или язык синие, серые, бледные или пятнистые. Осмотрите ладони и подошвы. Вызывайте скорую, если мочи нет {dry} часов."
       },
       "support": [
         {
@@ -124,13 +160,29 @@
         {
           "source": "dehyd",
           "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number also for vomit with blood or like coffee grounds, green or yellow-green vomit, a stiff neck, pain from bright light, sudden severe pain in the head or belly, or if the child may have swallowed poison. Do not drive the child to hospital yourself: ask somebody to drive or call an ambulance.",
-        "ru": "Звоните в экстренную службу и в этих случаях: рвота с кровью или похожая на кофейную гущу; зелёная или жёлто-зелёная рвота; шея плохо сгибается; больно смотреть на яркий свет; внезапная сильная боль в голове или животе; ребёнок мог проглотить что-то ядовитое. Не садитесь за руль сами: пусть вас отвезут в больницу, или вызовите скорую."
+        "en": "Call now for a seizure, fainting, a non-fading rash or clammy skin. Check infant fever limits now in “Signs of serious illness in a child”. Also check “Signs of serious illness in a child” for other warning signs.",
+        "ru": "При судорогах, обмороке, не бледнеющей при нажатии сыпи или липкой коже вызывайте скорую. При жаре у младенца сразу проверьте пороги в карточке «Опасные признаки у ребёнка». Другие тревожные признаки см. в карточке «Опасные признаки у ребёнка»."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for bloody, coffee-ground, green or yellow-green vomit, a stiff neck with light sensitivity, or either sign with fever. Call now for sudden severe head or belly pain. Possible poisoning? Call now, give nothing by mouth and do not cause vomiting. See “Poisoning”. Get urgent help for brown or black vomit. Red vomit needs urgent help. If you suspect blood, call emergency services now.",
+        "ru": "Сразу вызывайте скорую при рвоте с кровью, как кофейная гуща, зелёной или жёлто-зелёной, скованности шеи со светобоязнью, при жаре с любым из этих признаков, внезапной сильной боли в голове или животе. Возможно отравление? Вызывайте скорую, ничего не давайте через рот, не вызывайте рвоту. См. «Отравление». При коричневой или чёрной рвоте срочно обратитесь за помощью. При красной рвоте срочно обратитесь к врачу. Если подозреваете кровь, сразу вызывайте скорую."
       },
       "support": [
         {
@@ -140,29 +192,101 @@
         {
           "source": "dehyd",
           "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for medical help"
+        },
+        {
+          "source": "fever",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "Vomiting"
         }
       ]
     },
     {
       "text": {
-        "en": "Cholera is possible with a lot of watery diarrhoea, sometimes like rice water, or if there is cholera where you are. If the child is awake and can drink, give oral rehydration solution at once to replace the lost fluid, even if it comes back, and go to a health centre fast. Call the emergency number for drowsiness, confusion, weakness too great to sit up without help, or if the child cannot drink enough because of vomiting. With possible cholera, call also for severe diarrhoea, muscle cramps or dizziness.",
-        "ru": "Возможна холера, если обильный водянистый понос, иногда как рисовый отвар, или вокруг есть холера. Если ребёнок в сознании и может пить, сразу давайте раствор для регидратации взамен потерянной жидкости, даже если он выходит обратно, и срочно везите ребёнка в медучреждение. Звоните в экстренную службу, если ребёнок сонный, сознание спутано, он не может от слабости сидеть сам или из-за рвоты пить достаточно. При возможной холере звоните и при сильном поносе, судорогах мышц, головокружении."
+        "en": "With signs of dehydration such as sunken eyes, call now for unusual drowsiness, fast breathing or poor drinking. If the child cannot drink, get emergency help now. Give nothing by mouth if swallowing is unsafe.",
+        "ru": "При признаках обезвоживания, например запавших глазах, сразу вызывайте скорую при необычной сонливости, частом дыхании или если ребёнок плохо пьёт. Совсем не может пить — вызывайте скорую. Если глотать небезопасно, ничего не давайте через рот."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "imci",
+          "passage": "Severe dehydration, ability to drink"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Possible cholera with profuse watery diarrhoea or diarrhoea in a cholera outbreak? Get care immediately. Call now for severe diarrhoea, muscle cramps, dizziness, confusion, drowsiness, extreme weakness or inability to drink enough, including from vomiting.",
+        "ru": "Обильный водянистый понос или понос при вспышке холеры? Возможна холера. Немедленно обратитесь за помощью. При сильном поносе, мышечных спазмах, головокружении, спутанности, сонливости, резкой слабости или если ребёнок не может достаточно пить, в том числе из-за рвоты, вызывайте скорую."
       },
       "support": [
         {
           "source": "whoors",
-          "passage": "What are the signs and symptoms of cholera?"
+          "passage": "Signs and treatment of cholera"
         },
         {
-          "source": "whoors",
-          "passage": "What should I do if I am caring for someone with cholera?"
+          "source": "imci",
+          "passage": "Severe dehydration, ability to drink"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
         }
       ]
     },
     {
       "text": {
-        "en": "Without those emergency signs, get medical help urgently for any sign of dehydration: less urine or fewer wet nappies, dark urine, few or no tears when crying, sunken eyes, a sunken soft spot on the head, dry mouth, fast breathing or heartbeat, drowsiness, irritability, unusual tiredness or lasting dizziness on standing.",
-        "ru": "Без этих опасных признаков срочно обратитесь к врачу при любом признаке обезвоживания: меньше мочи или мокрых подгузников, чем обычно, тёмная моча, мало слёз или их нет при плаче, запавшие глаза или запавший родничок, сухой рот, частое дыхание или сердцебиение, сонливость, раздражительность, необычная усталость или стойкое головокружение при вставании."
+        "en": "Suspect cholera? Only if swallowing is safe and poisoning is not suspected, make oral rehydration solution with safe water as the packet directs, start giving it now and continue on the way. If unavailable use safe fluids. Under the same conditions continue breastfeeding or usual-strength formula with or without the solution.",
+        "ru": "Подозреваете холеру? Только если ребёнок безопасно глотает и нет подозрения на отравление, приготовьте раствор для регидратации на безопасной воде по инструкции на пакете, сразу давайте его и продолжайте по пути. Если его нет, давайте безопасное питьё. При тех же условиях с раствором или без него продолжайте кормить грудью или смесью обычной концентрации."
+      },
+      "support": [
+        {
+          "source": "whoors",
+          "passage": "Cholera treatment"
+        },
+        {
+          "source": "imci",
+          "passage": "Ability to drink"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
+        },
+        {
+          "source": "dv",
+          "passage": "Feeding children"
+        },
+        {
+          "source": "dehyd",
+          "passage": "A pharmacist can help with dehydration"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated"
+        },
+        {
+          "source": "whoors",
+          "passage": "How can I use oral rehydration solution to treat someone with cholera?"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Without those emergency signs, seek urgent medical help for fewer wet nappies, less or darker urine, few tears, sunken eyes or soft spot, dry mouth, fast heartbeat, irritability, tiredness or persistent dizziness on standing. With dehydration and rapid breathing or unusual drowsiness, call emergency services now. Rapid breathing or drowsiness alone also needs urgent assessment.",
+        "ru": "Если этих экстренных признаков нет, срочно обратитесь к врачу, когда мало мокрых подгузников, мочи меньше или она тёмная, мало слёз, запали глаза или родничок, пересох рот, сердце бьётся часто, ребёнок раздражителен, утомлён или при вставании долго кружится голова. При обезвоживании с частым дыханием или необычной сонливостью сразу вызывайте скорую. Даже без других признаков частое дыхание или сонливость требуют срочного осмотра врача."
       },
       "support": [
         {
@@ -181,20 +305,44 @@
     },
     {
       "text": {
-        "en": "Get help just as urgently if the child stops breast or bottle feeding or cannot keep fluid down, has blood in the diarrhoea or bleeds from the bottom, if you are worried about an infant under {infant} months, or if diarrhoea lasts over {diarrhoea} days or vomiting over {vomiting} days.",
-        "ru": "Так же срочно обратитесь за помощью, если ребёнок перестал брать грудь или бутылочку или жидкость не удерживается, в поносе или из заднего прохода кровь, вас беспокоит младенец до {infant} месяцев, понос дольше {diarrhoea} дней или рвота дольше {vomiting} дней."
+        "en": "Also get urgent help if the child stops breast or bottle feeds, cannot keep fluids down, has blood in the stool or rectal bleeding, if worried about a baby under {infant} months, or if diarrhoea lasts over {diarrhoea} days or vomiting persists for {vomiting} hours. Also seek urgent help after {awake} waking hours without drinking.",
+        "ru": "Срочно обратитесь за помощью и при отказе от груди или бутылочки, если питьё не удерживается, есть кровь в стуле или кровотечение из заднего прохода, вы тревожитесь за малыша до {infant} месяцев, понос длится больше {diarrhoea} дней или рвота продолжается {vomiting} часа. Срочная помощь нужна и если ребёнок не пьёт {awake} часов бодрствования."
       },
       "support": [
         {
           "source": "dv",
           "passage": "Call 111 now if"
+        },
+        {
+          "source": "ill",
+          "passage": "Vomiting, dehydration"
         }
       ]
     },
     {
       "text": {
-        "en": "Continue to breastfeed or bottle-feed, in small frequent feeds if the child vomits. Give plenty of fluid, in small sips after vomiting. Never make formula weaker. Let the child eat usual food when able.",
-        "ru": "Продолжайте кормить грудью или из бутылочки, при рвоте часто и понемногу. Давайте много жидкости, после рвоты маленькими глотками. Смесь не разводите слабее. Когда сможет, давайте обычную еду."
+        "en": "Only when swallowing is safe and poisoning is not suspected, continue breastfeeding or normal-strength formula. Offer small frequent feeds after vomiting and food when able. Never delay medical help. Check urine, alertness and breathing again.",
+        "ru": "Только если ребёнок может безопасно глотать и нет подозрения на отравление, продолжайте кормить грудью или смесью обычной концентрации. После рвоты кормите часто и понемногу. Когда сможет есть, предложите еду. Не откладывайте помощь врача. Снова проверьте мочеиспускание, реакцию и дыхание."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If swallowing is safe and poisoning is not suspected, offer a child on formula or solids small sips of safe water between feeds. Under {boil} months, boil the water first and let it cool.",
+        "ru": "Если ребёнок может безопасно глотать и нет подозрения на отравление, при кормлении смесью или прикормом давайте между кормлениями безопасную воду маленькими глотками. До {boil} месяцев сначала прокипятите и остудите воду."
       },
       "support": [
         {
@@ -209,24 +357,8 @@
     },
     {
       "text": {
-        "en": "A child on formula or solid food also needs sips of safe water between feeds. For an infant under {boil} months, boil it and let it cool.",
-        "ru": "Ребёнку на смеси или твёрдой пище давайте между кормлениями и безопасную воду глотками. Младенцу до {boil} месяцев кипятите её и остужайте."
-      },
-      "support": [
-        {
-          "source": "dv",
-          "passage": "How to treat diarrhoea and vomiting yourself"
-        },
-        {
-          "source": "dehyd",
-          "passage": "Keeping your child hydrated"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Water alone does not replace lost salts. Mix rehydration powder suitable for the child’s age with safe water as the packet says and give small sips. If you can, ask a pharmacist. Without the powder, continue feeds and water as above, and get medical help fast. With possible cholera and no powder, also mix {water} litre of safe water, {sugar} level teaspoons of sugar and only {salt} of a level teaspoon (half a teaspoon) of salt, and give small sips. Never add more salt.",
-        "ru": "Одна вода не возвращает соли. Порошок для регидратации, подходящий по возрасту, разведите безопасной водой по инструкции и давайте маленькими глотками. Если можно, спросите фармацевта. Без порошка продолжайте кормить и поить, как выше, и скорее обратитесь за медицинской помощью. Если возможна холера, а порошка нет, смешайте ещё {water} литр безопасной воды, {sugar} чайных ложек сахара без горки и только {salt} чайной ложки соли без горки (половину чайной ложки) и давайте маленькими глотками. Больше соли не кладите."
+        "en": "Only if swallowing is safe and poisoning is not suspected, offer small sips of oral rehydration solution. Use safe water and follow the packet exactly. Ask a pharmacist to help select it. Without it continue feeds under the same conditions and seek help promptly. Water alone cannot replace salts.",
+        "ru": "Только если ребёнок безопасно глотает и нет подозрения на отравление, давайте раствор для регидратации маленькими глотками. Разведите его безопасной водой строго по инструкции. Средство подскажет фармацевт. Если его нет, при тех же условиях продолжайте кормление и срочно обратитесь за помощью. Вода не восполняет потерю солей."
       },
       "support": [
         {
@@ -240,6 +372,10 @@
         {
           "source": "whoors",
           "passage": "How can I use oral rehydration solution to treat someone with cholera?"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
         }
       ]
     },
@@ -261,8 +397,8 @@
     },
     {
       "text": {
-        "en": "Wash your hands and the child’s hands with soap often, and wash soiled clothes and bedding separately. With possible cholera, use safe water and do not touch stool or vomit directly.",
-        "ru": "Часто мойте с мылом руки себе и ребёнку, испачканные одежду и постельное бельё стирайте отдельно. При возможной холере используйте только безопасную воду и не трогайте понос и рвоту руками."
+        "en": "Wash hands with soap often. Wash dirty clothes and bedding separately on a hot wash. Clean toilet seats, flush handles, taps and door handles daily. Avoid contact with stool and vomit. Do not share towels or utensils. Stay away from school or childcare until symptoms have stopped for at least {stay} days.",
+        "ru": "Часто мойте руки с мылом. Стирайте испачканные вещи и бельё отдельно при высокой температуре. Ежедневно очищайте сиденье унитаза, кнопку слива, краны и дверные ручки. Избегайте прямого контакта с калом и рвотой. Не делитесь полотенцами и посудой. Возвращайтесь в школу или детский сад не раньше чем через {stay} дня после прекращения рвоты и поноса."
       },
       "support": [
         {

@@ -1,5 +1,5 @@
 {
-  "content": "12095e9d0a9b558c",
+  "content": "b52098e74d1dcf3a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -7,6 +7,72 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "12095e9d0a9b558c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "12095e9d0a9b558c",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): says to get the child out but not what to do if the car is locked, the central problem here. Correction: tell the user to get help with entry at once and, if the child is in distress and there is no quicker safe way, to break a window away from the child. The supplied excerpts do not cover window breaking, so source it.",
+          "resolution": "Step 2 reports a locked vehicle and gets help with entry immediately. NHTSA calls for rapid safe removal but does not specify breaking a window. Do not prescribe it across regions."
+        },
+        {
+          "text": "Step 2 (EN/RU): no action for a child who does not yet seem distressed; a user may think it is fine to leave. Correction: stay by the car, watch continuously, keep emergency services updated and act at once if the child's condition changes or the dispatcher advises.",
+          "resolution": "Step 2 requires continuous observation and updates even if the child seems well."
+        },
+        {
+          "text": "Step 3 (EN/RU): omits the child who is unresponsive but breathing normally. Correction: place in an age-appropriate recovery position with an open airway, keep cooling, and recheck breathing; start CPR if normal breathing stops.",
+          "resolution": "Step 3 adds the normal breathing branch with trauma precautions and escalation."
+        },
+        {
+          "text": "Step 2 link: only child CPR is linked, although the guide covers infants. Correction: also provide infant CPR, unless the linked guide clearly covers it.",
+          "resolution": "The existing cpr-child link opens CPR for a child or an infant. Both age groups are in its title and instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "49cbd2b09325292b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "49cbd2b09325292b",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): The breathing check precedes opening the airway in an unresponsive child. RCUK Paediatric Life Support, ABCDE management, and NHS child CPR steps 3b–4 require an open airway. Open it before checking breathing, assess for no more than 10 seconds and treat gasping as abnormal.",
+          "resolution": "Step 2 opens the airway before a time-limited assessment and excludes gasps."
+        },
+        {
+          "text": "Steps 2–3 (EN/RU): A responsive child breathing rapidly falls outside both the CPR and cooling instructions. NHS Heat exhaustion and heatstroke lists rapid breathing as a heatstroke sign, and NHTSA Act Fast requires rapid cooling for heat distress. Start cooling promptly when CPR is not indicated, including when the child is responsive but breathing rapidly.",
+          "resolution": "Step 3 includes responsive children with rapid breathing and retains the CPR condition."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b52098e74d1dcf3a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b52098e74d1dcf3a",
       "findings": []
     }
   ],
