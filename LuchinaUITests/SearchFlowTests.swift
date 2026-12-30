@@ -40,6 +40,19 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    // A full swipe can move a tall row behind the search field on a small screen.
+    private func open(_ id: String, above bottom: CGFloat) {
+        let row = any(id)
+        for _ in 0 ..< 20 {
+            if row.exists && row.isHittable && row.frame.midY < bottom {
+                row.tap()
+                return
+            }
+            app.dragUp()
+        }
+        XCTFail("Could not reach \(id)")
+    }
+
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
             ("en-GE", "Health and first aid", "Children, older adults and pets"), ("ru-KZ", "Здоровье и первая помощь", "Дети, пожилые и домашние животные"),
@@ -62,7 +75,7 @@ final class SearchFlowTests: XCTestCase {
         for (locale, title, familyTitle) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
@@ -107,19 +120,6 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testCrisisGuideQuickCloseWithLargeText() {
-        // A full swipe can move a tall row behind the search field on a small screen.
-        func open(_ id: String, above bottom: CGFloat) {
-            let row = any(id)
-            for _ in 0 ..< 20 {
-                if row.exists && row.isHittable && row.frame.midY < bottom {
-                    row.tap()
-                    return
-                }
-                app.dragUp()
-            }
-            XCTFail("Could not reach \(id)")
-        }
-
         for locale in ["ru-GE", "ru-001", "en-GE"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
