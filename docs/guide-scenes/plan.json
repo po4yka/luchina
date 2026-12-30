@@ -343,5 +343,39 @@
       ["decision", "Keep a usable supply of liquid water. If you use melted ice, use only ice made from safe water and protected from contamination.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
       ["decision", "Check the container and seal. Discard water from a cracked, leaking or contaminated container. If bottled water has an unusual smell, discard it even if the seal was intact. Replace it with safe water.", "Text first. Identify the storage hazard and the condition of the container before continuing."]
     ]
+  },
+  "living-with-uncertainty": {
+    "version": 1,
+    "content": "d64054536c51a55b",
+    "steps": [
+      ["communication", "The reader can name a worry and discuss it.", "Text first. Avoid saving personal details."],
+      ["decision", "The reader divides a task into manageable parts.", "Text first. Leave the choice of task open."],
+      ["decision", "A familiar routine can provide structure.", "Text first. Avoid a fixed schedule."],
+      ["decision", "Attention returns to the current activity.", "Text first. Keep the option of support visible."],
+      ["communication", "The reader can request an urgent assessment.", "Text first. Do not imply a booked visit."]
+    ]
+  },
+  "caregiver-exhaustion": {
+    "version": 1,
+    "content": "cb5d72347a11b98b",
+    "steps": [
+      ["decision", "A risk to either person can require a call.", "Text first. Check both people in the condition."],
+      ["communication", "The caregiver asks for cover for a task or a period.", "Text first. Do not imply agreement."],
+      ["decision", "A schedule identifies the person who takes over.", "Text first. Show no real calendar or names."],
+      ["communication", "Local services may offer temporary care.", "Text first. Do not promise that a place is available."],
+      ["communication", "The caregiver can discuss duties and exhaustion with a doctor.", "Text first. Do not present a diagnosis."]
+    ]
+  },
+  "explain-crisis-to-child": {
+    "version": 1,
+    "content": "ed9a5d4da0f27168",
+    "steps": [
+      ["communication", "The adult checks what the child knows and feels.", "Text first. Keep reassurance specific to current safety."],
+      ["communication", "An honest answer can include uncertainty.", "Text first. Avoid fictitious details of the event."],
+      ["communication", "The adult explains helpers and changes of plan.", "Text first. Keep the order of events specific to the family."],
+      ["communication", "The adult checks distress before ending the conversation.", "Text first. Allow more comfort now and questions later."],
+      ["decision", "Persistent reactions after a disaster have a specific referral interval.", "Text first. Separate the time range from worsening and prolonged functional difficulties."],
+      ["decision", "The adult discusses news with older children.", "Text first. Do not show frightening footage."]
+    ]
   }
 }

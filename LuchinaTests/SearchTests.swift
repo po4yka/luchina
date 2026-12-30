@@ -10,7 +10,7 @@ private struct Queries: Decodable {
     let urgent: [[String]]
     let other: [[String]]
     let none: [String]
-    /// The texts for each subject that has no guide.
+    /// Original call queries, also for subjects that now have a guide.
     let call: [String: [String]]
     /// Who needs help, and life-threatening conditions.
     let people: [String]
@@ -164,17 +164,48 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(found.count * 3 <= queries.count, "\(found)")
     }
 
-    /// The call is first with all guides and with only the app guides. Without a number to call, no guide is better than a similar one.
     @Test(arguments: AppLanguage.allCases, ["birth", "suicide"])
-    func aSubjectWithoutAGuideGivesTheCall(_ language: AppLanguage, _ subject: String) throws {
+    func aMissingUrgentGuideGivesTheCall(_ language: AppLanguage, _ subject: String) throws {
         let queries = try #require(Queries.load(language).call[subject])
         #expect(!queries.isEmpty)
-        for library in [complete, withdrawn] {
+        for library in subject == "birth" ? [complete, withdrawn] : [withdrawn] {
             let search = GuideSearch(app(language), library: library), noNumber = GuideSearch(app(language, "001"), library: library)
             for query in queries {
                 #expect(search.find(query).first?.id == "emergency-call", "\(query)")
                 #expect(noNumber.find(query).isEmpty, "\(query)")
             }
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func suicideQueriesFindCrisisSupportInEachRegion(_ language: AppLanguage) throws {
+        let queries = try #require(Queries.load(language).call["suicide"])
+        for region in ["GE", "001"] {
+            let search = GuideSearch(app(language, region), library: complete)
+            for query in queries {
+                let first = try #require(search.find(query).first, "\(query)").id
+                #expect(["suicidal-thoughts", "suicide-concern"].contains(first), "\(query) -> \(first)")
+            }
+        }
+    }
+
+    @Test(arguments: [(AppLanguage.english, "i want to die", "he wants to kill himself", "self harm"),
+                      (.russian, "хочу умереть", "он хочет покончить с собой", "самоповреждение")])
+    func crisisSearchDistinguishesWhoNeedsHelp(_ language: AppLanguage, _ myself: String, _ other: String, _ harm: String) {
+        let search = GuideSearch(app(language), library: complete)
+        for (query, id) in [(myself, "suicidal-thoughts"), (other, "suicide-concern"), (harm, "self-harm-risk")] {
+            #expect(search.find(query).first?.id == id, "\(query)")
+            #expect(search.near(query).first?.guide.id == id, "\(query)")
+        }
+    }
+
+    @Test func withdrawalKeepsTheCallForThePersonAtRisk() {
+        let data = Data(#"{"format":1,"withdrawn":[{"id":"suicidal-thoughts","versions":[1]}]}"#.utf8)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data)
+        for (region, expected) in [("GE", SearchTerms.call), ("001", nil)] {
+            let search = GuideSearch(app(.english, region), library: library)
+            #expect(search.find("i want to die").first?.id == expected)
+            #expect(search.near("i want to die").first?.guide.id == expected)
         }
     }
 
@@ -203,7 +234,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let terms = try JSONDecoder().decode([String: [String: SearchTerms.Words]].self, from: Data(contentsOf: url))
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
         // A subject without a guide has words, but it is not a guide.
-        let subjects: Set = ["call.birth", "call.suicide"]
+        let subjects: Set = ["call.birth"]
         let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") }).subtracting(subjects)
         #expect(guides.symmetricDifference(GuideLibrary.bundledFiles.keys) == ["emergency-call"])
         #expect(subjects.isSubset(of: terms.keys))

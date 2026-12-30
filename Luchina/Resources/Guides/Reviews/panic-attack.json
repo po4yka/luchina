@@ -1,0 +1,129 @@
+{
+  "content": "326a428d00e23487",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ab03a49cd1115cec",
+      "findings": [
+        {
+          "text": "Step 1, both languages omit pain spreading to either arm, the neck, jaw, stomach or back and chest pain accompanied by sweating, nausea, light-headedness or breathlessness, which NHS chest identifies as independent emergency indications even without persistent pain.",
+          "resolution": "Added a separate emergency step for spreading pain and the associated symptoms in NHS Chest pain."
+        },
+        {
+          "text": "Step 1, both languages omit lips or skin turning very pale, blue or grey, an emergency sign in NHS breath that could be missed before proceeding to panic self-care.",
+          "resolution": "Step 1 includes the colour changes in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 2, both languages require immediate medical help for every first or different episode regardless of symptoms, whereas NHS panic recommends medical assessment and NHS chest and breath distinguish emergency, urgent and routine indications.",
+          "resolution": "The step on unfamiliar symptoms now says to seek medical advice. The preceding steps specify when to call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca046e5946786325",
+      "findings": [
+        {
+          "text": "Step 1 in Russian uses «резко побледнели», which can imply sudden onset rather than the marked degree of pallor specified by NHS Shortness of breath and the English step.",
+          "resolution": "The Russian description now specifies the degree of pallor as in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 3 in both languages gives no urgency level for new or different breathing difficulty below the emergency threshold, although NHS Shortness of breath directs people with breathing difficulty or increased breathlessness to urgent medical advice.",
+          "resolution": "Step 3 now gives the urgent route for other breathing difficulties and increased breathlessness from NHS Urgent advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ca046e5946786325",
+      "findings": [
+        {
+          "text": "Step 1 omits the NHS breath note that pale, blue or grey skin changes may be easier to see on the palms on brown or black skin, and the Russian «резко побледнели» shifts «very pale» to «suddenly pale».",
+          "resolution": "Step 1 now names the palms for brown or black skin and describes the degree of pallor, as in NHS Shortness of breath."
+        },
+        {
+          "text": "Step 2 says «Call now» without naming the emergency service or repeating «do not drive yourself», which is less clear on a standalone step screen than NHS chest («Call 999 straight away»).",
+          "resolution": "The chest pain step now names the emergency service and repeats the instruction to avoid driving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "990c0e0d3c241db6",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU) omits urgent assessment for breathlessness accompanied by palpitations, nausea or vomiting, coughing up blood, or pain or swelling in one leg, which NHS Shortness of breath lists under Urgent advice.",
+          "resolution": "Step 3 already routes any breathing difficulty below the emergency threshold to urgent care. NHS Urgent advice lists the additional signs independently. The updated step names them too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f05f6144fd8e8b30",
+      "findings": [
+        {
+          "text": "Step 3, RU «перебоях в сердцебиении» can exclude a fast or slow but regular heartbeat from urgent assessment, whereas NHS Shortness of breath explicitly includes both under palpitations.",
+          "resolution": "Named a fast, slow or irregular heartbeat in Russian and English, as in NHS Urgent advice."
+        },
+        {
+          "text": "Step 3, both languages omit the advice to see a doctor for recurring chest pain or brief chest pain that still causes concern, even when familiar, as specified in NHS Chest pain, Non-urgent advice.",
+          "resolution": "Added the two non-emergency chest pain indications to the step on medical advice, as in NHS Chest pain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1a3cd9beb4b8b727",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) ambiguously makes continued worry a condition for seeking advice about recurring chest pain, whereas NHS Chest pain, Non-urgent advice, recommends assessment whenever chest pain comes and goes.",
+          "resolution": "Separated recurrent chest pain from brief pain that still causes concern. Each matches a separate NHS indication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "326a428d00e23487",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "326a428d00e23487",
+      "findings": [
+        {
+          "text": "Step 3 adds \"Do not assume panic\" (EN) and its RU equivalent, which is not stated in the cited chest pain or shortness of breath passages.",
+          "resolution": "NHS Panic disorder warns that other conditions can cause the same symptoms just before When to get help. That section explains how a doctor checks for other causes. Step 3 cites it in addition to the two symptom pages."
+        },
+        {
+          "text": "Step 4 advises consulting a doctor about \"new, different or unexplained symptoms\", a general claim not found in the cited chest pain or panic disorder passages.",
+          "resolution": "NHS Panic disorder, When to get help, recommends assessment and describes how to exclude other causes. The instruction applies this precaution to symptoms outside a familiar attack. The preceding steps identify urgent cases."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
