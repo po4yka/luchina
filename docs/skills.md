@@ -44,7 +44,7 @@ These files support development. They do not belong in the application target.
 | `luchina-human-animation` | 1.0.0 | Luchina | [Check joints, poses and contact](../.agents/skills/luchina-human-animation/SKILL.md) |
 | `luchina-mechanisms` | 1.0.0 | Luchina | [Model equipment and moving parts](../.agents/skills/luchina-mechanisms/SKILL.md) |
 | `luchina-environments` | 1.0.0 | Luchina | [Build rooms, terrain and meeting points](../.agents/skills/luchina-environments/SKILL.md) |
-| `luchina-motion` | 1.0.0 | Luchina | [Control playback and test key positions](../.agents/skills/luchina-motion/SKILL.md) |
+| `luchina-motion` | 1.0.1 | Luchina | [Control playback and test key positions](../.agents/skills/luchina-motion/SKILL.md) |
 | `luchina-visual-review` | 1.0.1 | Luchina | [Review scenes against their sources](../.agents/skills/luchina-visual-review/SKILL.md) |
 | `luchina-asset-optimization` | 1.0.0 | Luchina | [Measure rendering cost and reduce resource use](../.agents/skills/luchina-asset-optimization/SKILL.md) |
 
