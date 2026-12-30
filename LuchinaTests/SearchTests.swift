@@ -58,6 +58,27 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: ["001", "GE"])
+    func specificInjuryDoesNotOpenASimilarGuide(_ region: String) {
+        let locale = app(.russian, region)
+        let visible = GuideSearch(locale, library: complete)
+        let hidden = GuideSearch(locale, library: withdrawn)
+        for (query, id) in [("Кровь из носа!", "nosebleed"), ("nose bleeding", "nosebleed"),
+                            ("прищемил палец дверью", "finger-injury"), ("ЗАНОЗА", "splinter"),
+                            ("брызнула хлорка в глаз", "eye-injury"), ("рана груди засасывает воздух", "open-chest")] {
+            #expect(visible.find(query).first?.id == id)
+            #expect(visible.near(query).first?.guide.id == id)
+            #expect(hidden.isUnavailable(query))
+            #expect(hidden.find(query).allSatisfy { $0.id == SearchTerms.call })
+            #expect(hidden.near(query).allSatisfy { $0.guide.id == SearchTerms.call })
+        }
+        let chest = "рана груди засасывает воздух"
+        #expect(visible.urgent(chest, certain: [])?.id == "open-chest")
+        let call = hidden.find(chest).first?.id
+        #expect(hidden.urgent(chest, certain: [])?.id == call)
+        #expect(call == (region == "GE" ? SearchTerms.call : nil))
+    }
+
     @Test func violencePhrasesResolveOnlyToAvailableGuides() throws {
         let search = GuideSearch(app(.russian), library: complete)
         let fallback = GuideSearch(app(.russian), library: withdrawn)
