@@ -362,14 +362,12 @@ class GuideTests(unittest.TestCase):
                 {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})
 
     def test_routes_cannot_skip_the_review_or_fall_through(self):
-        def branch(guide):
-            guide["format"] = 2
-            guide["steps"][0]["choices"] = [
-                {"label": {"en": "First", "ru": "Первый"}, "step": 2},
-                {"label": {"en": "Other", "ru": "Другой"}, "step": 3}
-            ]
-        branch(self.guide)
-        verifier["check_guide"](self.guide, "burns")
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
+        self.guide["steps"][0]["choices"] = [
+            {"label": {"en": "First", "ru": "Первый"}, "step": 2},
+            {"label": {"en": "Other", "ru": "Другой"}, "step": 3}
+        ]
+        verifier["check_guide"](self.guide, "vehicle-fire")
         self.reject("unknown step field", lambda g: g.update(format=1))
         self.reject("invalid end", lambda g: g["steps"][0].update(end=True))
         for bad in (1, 0, 900, True, 1.5):
@@ -381,7 +379,7 @@ class GuideTests(unittest.TestCase):
 
     def test_step_fields_cannot_mix_navigation_formats(self):
         self.reject("unknown step field", lambda g: g["steps"][-1].update(end=True))
-        self.guide["format"] = 2
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
         self.reject("invalid choices", lambda g: g["steps"][0].update(choice=self.guide["title"]))
         self.reject("unknown step field", lambda g: g["steps"][0].update(shortcuts=[]))
         self.reject("invalid guide link", lambda g: g["steps"][0].update(choices=[
@@ -390,12 +388,12 @@ class GuideTests(unittest.TestCase):
         ]))
 
     def test_regional_text_keeps_the_same_choices_in_format_two(self):
-        self.guide["format"] = 2
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
         step = self.guide["steps"][0]
         step["choices"] = [{"label": {"en": "First", "ru": "Первый"}, "step": 2},
                            {"label": {"en": "Other", "ru": "Другой"}, "step": 3}]
         step["regional"] = {"GE": {"text": step["text"], "support": step["support"]}}
-        verifier["check_guide"](self.guide, "burns")
+        verifier["check_guide"](self.guide, "vehicle-fire")
         self.reject("unknown step field", lambda g: g["steps"][0].update(shortcuts=[step["choices"][0]]))
         self.reject("wrong regional step", lambda g: g["steps"][0]["regional"]["GE"].update(choices=step["choices"]))
         self.reject("wrong regional step", lambda g: g["steps"][0]["regional"]["GE"].update(support=[]))

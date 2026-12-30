@@ -120,7 +120,7 @@ For water, hygiene and sanitation, speech includes the scope and the selected ch
 
 Use format 2 for explicit destinations, as in [Fire at home](../Luchina/Resources/Guides/home-fire.json).
 A reader that cannot follow these branches must reject format 2.
-Do not use `choice`, `anchor`, `timerEnd`, `shortcuts` or links to named steps in this format.
+Do not use `choice`, `anchor`, `shortcuts` or links to named steps in this format.
 
 - `choices` replaces Next. Supply at least two distinct labels in English and
   Russian. For each choice, set either `step` (a later step, counted from one)
